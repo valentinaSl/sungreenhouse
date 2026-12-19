@@ -1413,6 +1413,231 @@
     }
   }
 
+  const CLOUD_SLOT_KEY = (() => {
+    try {
+      const p = new URLSearchParams(location.search).get('slot');
+      if (p && /^[a-zA-Z0-9_-]{3,40}$/.test(p)) return p;
+    } catch {}
+    return 'valya_main';
+  })();
+  let cloudSyncTimer = null;
+  let cloudSyncInFlight = false;
+  let cloudInitialSynced = false;
+  let cloudLastSavedAt = null;
+  let cloudLastPayloadHash = '';
+  let cloudSyncState = 'idle'; // 'idle' | 'syncing' | 'ok' | 'offline'
+
+  function computeLocalProgressScore(st) {
+    if (!st || typeof st !== 'object') return 0;
+    const lvl = Math.max(1, Math.floor(Number(st.level) || 1));
+    const xp = Math.max(0, Math.floor(Number(st.xp) || 0));
+    const subs = Math.max(0, Math.floor(Number(st.totalSubmissions) || 0));
+    const harvests = Math.max(0, Math.floor(Number(st.totalHarvests) || 0));
+    const served = Math.max(0, Math.floor(Number(st.cafe?.totalServed) || 0));
+    const soldB = Math.max(0, Math.floor(Number(st.bouquetShop?.totalSold) || 0));
+    const coins = Math.max(0, Math.floor(Number(st.coins) || 0));
+    const unlocked =
+      (Array.isArray(st.unlockedPlants) ? st.unlockedPlants.length : 0) +
+      (Array.isArray(st.unlockedCats) ? st.unlockedCats.length : 0) +
+      (Array.isArray(st.unlockedDishes) ? st.unlockedDishes.length : 0) +
+      (Array.isArray(st.unlockedBouquets) ? st.unlockedBouquets.length : 0) +
+      (Array.isArray(st.decor?.owned) ? st.decor.owned.length : 0) +
+      (Array.isArray(st.roomDecor?.owned) ? st.roomDecor.owned.length : 0);
+    return lvl * 100000 + subs * 10000 + harvests * 500 + (served + soldB) * 400 + unlocked * 250 + xp * 10 + coins;
+  }
+
+  function isFreshEmptyState(st) {
+    if (!st || typeof st !== 'object') return true;
+    return (
+      (Number(st.level) || 1) <= 1 &&
+      (Number(st.xp) || 0) === 0 &&
+      (Number(st.coins) || 0) < 10 &&
+      (Number(st.totalSubmissions) || 0) === 0 &&
+      (Number(st.totalHarvests) || 0) === 0
+    );
+  }
+
+  function formatCloudTime(iso) {
+    if (!iso) return '';
+    try {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      return d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    } catch {
+      return '';
+    }
+  }
+
+  function updateCloudStatusUI() {
+    const el = document.getElementById('cloudSyncStatus');
+    if (!el) return;
+    el.classList.remove('cloud-ok', 'cloud-offline', 'cloud-syncing');
+    if (cloudSyncState === 'syncing') {
+      el.classList.add('cloud-syncing');
+      el.textContent = '☁️ Синхронизируемся с облаком Supabase…';
+    } else if (cloudSyncState === 'offline') {
+      el.classList.add('cloud-offline');
+      el.textContent = '📡 Нет интернета — всё сохранено локально и улетит в облако, как только вернётся сеть.';
+    } else if (cloudSyncState === 'ok' && cloudLastSavedAt) {
+      el.classList.add('cloud-ok');
+      const t = formatCloudTime(cloudLastSavedAt);
+      el.textContent = `☁️ Облако Supabase защищено · синхронизировано${t ? ` в ${t}` : ''} (Ур. ${state.level}, ${Math.floor(state.coins)} 🪙)`;
+    } else {
+      el.textContent = '☁️ Облачное автосохранение Supabase активно.';
+    }
+  }
+
+  function applyCloudState(cloudState, updatedAt, silentToast = false) {
+    if (!cloudState || typeof cloudState !== 'object') return;
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(cloudState));
+    } catch {}
+    state = loadState();
+    cloudLastPayloadHash = JSON.stringify(state);
+    if (updatedAt) cloudLastSavedAt = updatedAt;
+    cloudSyncState = 'ok';
+    switchZone(state.currentZone || 'greenhouse');
+    renderHud();
+    if (activeDrawer) renderDrawerContent();
+    updateCloudStatusUI();
+    if (!silentToast) {
+      showToast(`☁️ Прогресс загружен из облака (Ур. ${state.level}, ${Math.floor(state.coins)} 🪙)`);
+    }
+  }
+
+  async function pushCloudSave({ forceReset = false, keepalive = false, showFeedback = false } = {}) {
+    if (!persistenceEnabled) return false;
+    if (!cloudInitialSynced && !forceReset && !showFeedback) return false;
+    if (cloudSyncInFlight && !keepalive) return false;
+    if (!navigator.onLine) {
+      cloudSyncState = 'offline';
+      updateCloudStatusUI();
+      if (showFeedback) showToast('📡 Нет интернета — копия уже в браузере, в облако улетит автоматически.');
+      return false;
+    }
+
+    const payloadStr = JSON.stringify(state);
+    if (!forceReset && !showFeedback && payloadStr === cloudLastPayloadHash) {
+      return true;
+    }
+
+    cloudSyncInFlight = true;
+    if (!keepalive) {
+      cloudSyncState = 'syncing';
+      updateCloudStatusUI();
+    }
+    try {
+      const res = await fetch(VERIFY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: Boolean(keepalive),
+        body: JSON.stringify({
+          action: 'cloud_save',
+          slot_key: CLOUD_SLOT_KEY,
+          state,
+          client_updated_at: state.lastTickAt || Date.now(),
+          force_reset: Boolean(forceReset)
+        })
+      });
+      const data = await res.json().catch(() => null);
+      if (data?.ok && data.saved) {
+        cloudLastPayloadHash = payloadStr;
+        cloudLastSavedAt = data.updated_at || new Date().toISOString();
+        cloudSyncState = 'ok';
+        updateCloudStatusUI();
+        if (showFeedback) showToast('☁️ Прогресс надёжно сохранён в облако Supabase!');
+        return true;
+      }
+      if ((data?.guard === 'empty_blocked' || data?.guard === 'stale_blocked') && data.cloud_state) {
+        applyCloudState(data.cloud_state, data.updated_at, false);
+        return true;
+      }
+      cloudSyncState = 'offline';
+      updateCloudStatusUI();
+      if (showFeedback) showToast('☁️ Облако временно недоступно — локальное сохранение в порядке.');
+      return false;
+    } catch {
+      cloudSyncState = 'offline';
+      updateCloudStatusUI();
+      if (showFeedback) showToast('📡 Не удалось достучаться до облака — прогресс сохранён в браузере.');
+      return false;
+    } finally {
+      cloudSyncInFlight = false;
+    }
+  }
+
+  function scheduleCloudSave(delayMs = 6000) {
+    if (!persistenceEnabled || !cloudInitialSynced) return;
+    if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      cloudSyncTimer = null;
+      pushCloudSave();
+    }, delayMs);
+  }
+
+  async function pullCloudSyncOnBoot() {
+    if (!persistenceEnabled) return;
+    if (!navigator.onLine) {
+      cloudInitialSynced = true;
+      cloudSyncState = 'offline';
+      updateCloudStatusUI();
+      return;
+    }
+    cloudSyncState = 'syncing';
+    updateCloudStatusUI();
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const to = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
+      const res = await fetch(VERIFY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify({ action: 'cloud_load', slot_key: CLOUD_SLOT_KEY })
+      });
+      if (to) clearTimeout(to);
+      const data = await res.json().catch(() => null);
+      cloudInitialSynced = true;
+
+      if (data?.ok && data.found && data.state) {
+        const localScore = computeLocalProgressScore(state);
+        const cloudScore = Number(data.progress_score) || computeLocalProgressScore(data.state);
+        const localUpdated = Number(state.lastTickAt) || 0;
+        const cloudUpdated = Number(data.client_updated_at) || 0;
+
+        const shouldRestoreCloud =
+          (isFreshEmptyState(state) && !isFreshEmptyState(data.state)) ||
+          cloudScore > localScore ||
+          (cloudScore === localScore && cloudUpdated > localUpdated + 10000);
+
+        if (shouldRestoreCloud) {
+          applyCloudState(data.state, data.updated_at, false);
+          return;
+        }
+
+        cloudLastSavedAt = data.updated_at || null;
+        if (localScore > cloudScore || localUpdated > cloudUpdated + 5000) {
+          await pushCloudSave();
+        } else {
+          cloudLastPayloadHash = JSON.stringify(state);
+          cloudSyncState = 'ok';
+          updateCloudStatusUI();
+        }
+        return;
+      }
+
+      if (data?.ok && !data.found && !isFreshEmptyState(state)) {
+        await pushCloudSave();
+      } else {
+        cloudSyncState = 'ok';
+        updateCloudStatusUI();
+      }
+    } catch {
+      cloudInitialSynced = true;
+      cloudSyncState = 'offline';
+      updateCloudStatusUI();
+    }
+  }
+
   function saveState() {
     if (!persistenceEnabled) return;
     try {
@@ -1420,6 +1645,7 @@
     } catch {
       // Ignore storage quota errors
     }
+    scheduleCloudSave();
   }
 
   // ===== Subtle Cozy WebAudio =====
@@ -7840,6 +8066,7 @@
   function openSettings() {
     if (isShopPreviewActive()) return;
     geminiKeyInput.value = localStorage.getItem(API_KEY_STORAGE) || '';
+    updateCloudStatusUI();
     settingsModalEl.hidden = false;
   }
 
@@ -8228,7 +8455,8 @@
         switchZone(state.currentZone || 'greenhouse');
         renderHud();
         if (activeDrawer) renderDrawerContent();
-        showToast('Сохранение загружено!');
+        pushCloudSave({ forceReset: true });
+        showToast('Сохранение загружено и отправлено в облако!');
         closeSettings();
       } catch {
         showToast('Не удалось прочитать файл сохранения.');
@@ -8237,10 +8465,19 @@
     r.readAsText(file);
   });
 
+  const syncCloudNowBtn = document.getElementById('syncCloudNowBtn');
+  if (syncCloudNowBtn) {
+    syncCloudNowBtn.addEventListener('click', () => {
+      cloudInitialSynced = true;
+      pushCloudSave({ showFeedback: true });
+    });
+  }
+
   document.getElementById('resetSaveBtn').addEventListener('click', () => {
     if (!confirm('Точно сбросить оранжерею и начать сначала?')) return;
     state = createInitialState();
     saveState();
+    pushCloudSave({ forceReset: true });
     switchZone('greenhouse');
     renderHud();
     if (activeDrawer) renderDrawerContent();
@@ -8334,14 +8571,28 @@
   switchZone(state.currentZone || 'greenhouse');
   tickGame();
   saveState();
+  pullCloudSyncOnBoot();
 
   if (notifyV18HashReset) {
     showToast('☀️ Прошлое фото разблокировано! Закинь его ещё раз — ИИ честно пересчитает награду, а прогресс сохраняется.');
   }
 
-  window.addEventListener('beforeunload', saveState);
+  window.addEventListener('beforeunload', () => {
+    saveState();
+    pushCloudSave({ keepalive: true });
+  });
+  window.addEventListener('pagehide', () => {
+    saveState();
+    pushCloudSave({ keepalive: true });
+  });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) saveState();
+    if (document.hidden) {
+      saveState();
+      pushCloudSave({ keepalive: true });
+    }
+  });
+  window.addEventListener('online', () => {
+    pushCloudSave();
   });
 
   setInterval(tickGame, 1000);

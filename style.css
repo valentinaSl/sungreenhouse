@@ -2283,6 +2283,36 @@ html, body {
   color: var(--wood);
 }
 
+.cloud-sync-status {
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  background: rgba(246, 240, 230, 0.85);
+  border: 1px solid rgba(196, 168, 138, 0.45);
+  font-size: 12.2px;
+  font-weight: 700;
+  color: var(--wood);
+  line-height: 1.4;
+}
+
+.cloud-sync-status.cloud-ok {
+  background: linear-gradient(135deg, rgba(235, 249, 238, 0.94), rgba(245, 252, 240, 0.92));
+  border-color: rgba(124, 178, 134, 0.55);
+  color: #365d3f;
+}
+
+.cloud-sync-status.cloud-offline {
+  background: rgba(252, 242, 232, 0.92);
+  border-color: rgba(214, 164, 120, 0.55);
+  color: #7a5436;
+}
+
+.cloud-sync-status.cloud-syncing {
+  background: rgba(242, 238, 254, 0.92);
+  border-color: rgba(158, 144, 206, 0.55);
+  color: #4f4176;
+}
+
 .settings-actions {
   display: flex;
   flex-wrap: wrap;

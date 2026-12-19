@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=47" />
+  <link rel="stylesheet" href="./style.css?v=48" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -321,16 +321,18 @@
           <section class="settings-section">
             <h3>Как установить на компьютер</h3>
             <p class="settings-note">
-              Запусти <code>Открыть Оранжерею.bat</code> → в правом краю адресной строки Chrome или Edge нажми значок <strong>«Установить приложение»</strong> (или кнопку ⬇ вверху игры). Оранжерея появится как отдельная программа на ПК.
+              Открой <code>https://valentinasl.github.io/sungreenhouse/</code> → в правом краю адресной строки Chrome или Edge нажми значок <strong>«Установить приложение»</strong> (или кнопку ⬇ вверху игры), либо пользуйся ярлыком <strong>«Солнечная оранжерея»</strong> на рабочем столе.
             </p>
           </section>
 
           <section class="settings-section">
-            <h3>Сохранение прогресса</h3>
+            <h3>Сохранение прогресса (Браузер + Облако ☁️)</h3>
             <p class="settings-note">
-              <strong>Автосохранение включено:</strong> весь твой солнечный свет, посаженные растения, монеты и доверие котов сохраняются автоматически.
+              <strong>Двойная защита включена:</strong> весь прогресс мгновенно сохраняется в браузере (работает даже без интернета) и автоматически синхронизируется в облако Supabase.
             </p>
+            <div class="cloud-sync-status" id="cloudSyncStatus">☁️ Проверка облака…</div>
             <div class="settings-actions">
+              <button type="button" class="btn-soft" id="syncCloudNowBtn">☁️ Сохранить в облако сейчас</button>
               <button type="button" class="btn-soft" id="exportSaveBtn">Скачать копию сохранения</button>
               <button type="button" class="btn-soft" id="importSaveBtn">Загрузить сохранение</button>
               <input type="file" id="importSaveInput" accept="application/json" hidden />
@@ -426,7 +428,7 @@
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   </div>
 
-  <script src="./music.js?v=47"></script>
-  <script src="./app.js?v=47"></script>
+  <script src="./music.js?v=48"></script>
+  <script src="./app.js?v=48"></script>
 </body>
 </html>
