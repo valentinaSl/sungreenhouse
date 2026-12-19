@@ -612,7 +612,7 @@ html, body {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 10px 14px rgba(74, 52, 36, 0.24));
+  filter: drop-shadow(0 2px 3px rgba(64, 44, 30, 0.22));
   animation: catBreathe 4.6s ease-in-out infinite;
   transform-origin: bottom center;
 }
@@ -5054,10 +5054,11 @@ html, body {
   white-space: nowrap;
 }
 
-/* 24h Expiry States (Wilted Plants, Spoiled Stove, Wilted Bouquets) */
+/* 24h Expiry States (Wilted Plants, Spoiled Stove, Wilted Bouquets — keep ceramic pot dead-flat and upright!) */
 .planter-slot.wilted .plant-sprite {
-  filter: grayscale(0.78) sepia(0.38) brightness(0.76);
-  transform: rotate(7deg) scaleY(0.92);
+  filter: grayscale(0.82) sepia(0.42) brightness(0.74);
+  transform: scaleY(0.93);
+  transform-origin: bottom center;
 }
 
 .planter-slot.wilted .plant-status-pill {
@@ -5075,8 +5076,9 @@ html, body {
 }
 
 .room-display-item.item-wilted img {
-  filter: grayscale(0.78) sepia(0.35) brightness(0.76);
-  transform: rotate(6deg);
+  filter: grayscale(0.82) sepia(0.4) brightness(0.74);
+  transform: scaleY(0.93);
+  transform-origin: bottom center;
 }
 
 .room-display-item.item-wilted .room-display-tag,
@@ -5389,16 +5391,16 @@ html, body {
 }
 
 
-/* Soft grounded contact shadow under every cat so paws visibly rest on floor/cushion */
+/* Tight grounded contact shadow directly under paws (zero floating gap!) */
 .cat-ground-shadow {
   position: absolute;
-  left: 50%;
-  bottom: 2px;
+  left: 48%;
+  bottom: 6px;
   transform: translateX(-50%);
-  width: 78%;
-  height: 12px;
+  width: 68%;
+  height: 9px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(64, 44, 30, 0.34), rgba(64, 44, 30, 0) 72%);
+  background: radial-gradient(ellipse at center, rgba(64, 44, 30, 0.24), rgba(64, 44, 30, 0) 70%);
   pointer-events: none;
   z-index: 0;
 }
