@@ -1129,6 +1129,8 @@
       lastCatCareAt: now,
       lastCleanedAt: now,
       windowsDusty: false,
+      lastDustCoinDrainAt: 0,
+      lastDustFriendDrainAt: 0,
       freezeTokens: 0,
       freezeUntil: 0,
       streak: { days: 0, best: 0, lastStudyDay: null, lastRewardDay: null },
@@ -1379,6 +1381,8 @@
       merged.lastCatCareAt = Number(parsed.lastCatCareAt) || merged.lastVisitAt;
       merged.lastCleanedAt = Number(parsed.lastCleanedAt) || Number(parsed.lastVisitAt) || nowInit;
       merged.windowsDusty = Boolean(parsed.windowsDusty);
+      merged.lastDustCoinDrainAt = Number(parsed.lastDustCoinDrainAt) || (merged.windowsDusty ? nowInit : 0);
+      merged.lastDustFriendDrainAt = Number(parsed.lastDustFriendDrainAt) || (merged.windowsDusty ? nowInit : 0);
       merged.freezeTokens = Math.max(0, Math.min(3, Math.floor(Number(parsed.freezeTokens) || 0)));
       merged.freezeUntil = Math.max(0, Number(parsed.freezeUntil) || 0);
       merged.streak = {
@@ -1966,6 +1970,7 @@
   const CAT_DECAY_24H_MS = 24 * 60 * 60 * 1000;
   const CAT_SULK_48H_MS = 48 * 60 * 60 * 1000;
   const DUST_48H_MS = 48 * 60 * 60 * 1000;
+  const DUST_COIN_DRAIN_PER_HOUR = 15;
   const FREEZE_PRICE = 180;
   const FREEZE_MAX_STOCK = 3;
   // Real HIT Semester A exam end: last Moed A exam is 11.02.2027 (Complex Functions) → 1 week auto-vacation 12–18 Feb 2027!
@@ -2216,12 +2221,47 @@
       }
     }
 
-    // 4. Dusty windows after 48h away or 48h since last study clean (unprotected)
+    // 4. Dusty windows after 48h away or 48h since last study clean (unprotected):
+    //    Drains -15 coins every hour (floor at 0) + -1 guest friendship heart every 24h in dust!
     const sinceCleanMs = Math.max(0, now - (state.lastCleanedAt || now));
     if (!isTimeProtected(now) && (effectiveAwayMs >= DUST_48H_MS || (sinceCleanMs >= DUST_48H_MS && rawAwayMs > 10000))) {
       if (!state.windowsDusty) {
         state.windowsDusty = true;
-        notes.push('🕸 За 48ч окна оранжереи запылились (−30% рост) — сдай учёбу, чтобы протереть!');
+        const dustStart = Math.max(prevVisit, (state.lastCleanedAt || prevVisit) + DUST_48H_MS);
+        state.lastDustCoinDrainAt = dustStart;
+        state.lastDustFriendDrainAt = dustStart;
+        notes.push('🕸 За 48ч окна запылились (−15 🪙/ч и −1 ♥ гостям/сутки) — сдай учёбу, чтобы протереть!');
+      }
+    }
+    if (state.windowsDusty && !isTimeProtected(now)) {
+      const coinAnchor = Number(state.lastDustCoinDrainAt) || prevVisit;
+      const dustyMsForCoins = Math.max(0, (now - coinAnchor) - protectedMs);
+      const drainHours = Math.floor(dustyMsForCoins / (3600 * 1000));
+      if (drainHours > 0) {
+        const beforeCoins = Math.floor(state.coins);
+        state.coins = Math.max(0, state.coins - drainHours * DUST_COIN_DRAIN_PER_HOUR);
+        const lostCoins = Math.max(0, beforeCoins - Math.floor(state.coins));
+        state.lastDustCoinDrainAt = coinAnchor + drainHours * 3600 * 1000;
+        if (lostCoins > 0) {
+          notes.push(`💸 За простой в пыли (${drainHours}ч) списалось −${lostCoins} 🪙`);
+        }
+      }
+      const friendAnchor = Number(state.lastDustFriendDrainAt) || prevVisit;
+      const dustyMsForFriends = Math.max(0, (now - friendAnchor) - protectedMs);
+      const drainDays = Math.floor(dustyMsForFriends / (24 * 3600 * 1000));
+      if (drainDays > 0) {
+        let affectedGuests = 0;
+        Object.keys(state.cafe?.friendship || {}).forEach((gId) => {
+          const curLvl = state.cafe.friendship[gId] || 0;
+          if (curLvl > 0) {
+            state.cafe.friendship[gId] = Math.max(0, curLvl - drainDays);
+            affectedGuests++;
+          }
+        });
+        state.lastDustFriendDrainAt = friendAnchor + drainDays * 24 * 3600 * 1000;
+        if (affectedGuests > 0) {
+          notes.push(`💔 За ${drainDays} сут. в пыли гости потеряли по −${drainDays} ♥ дружбы`);
+        }
       }
     }
 
@@ -2267,6 +2307,8 @@
     const cleanedWindows = Boolean(state.windowsDusty);
     state.windowsDusty = false;
     state.lastCleanedAt = now;
+    state.lastDustCoinDrainAt = 0;
+    state.lastDustFriendDrainAt = 0;
     state.lastCatCareAt = now;
     state.lastVisitAt = now;
 
@@ -2330,9 +2372,6 @@
     }
     if (isSunboostActive(now)) {
       mult *= 2.0;
-    }
-    if (state.windowsDusty) {
-      mult *= 0.7;
     }
     return mult;
   }
@@ -3904,12 +3943,12 @@
     const dustRemMs = Math.max(0, DUST_48H_MS - (now - (state.lastCleanedAt || now)));
     const dustFreshPct = Math.max(0, Math.min(100, Math.round((dustRemMs / DUST_48H_MS) * 100)));
     const dustHtml = state.windowsDusty
-      ? `<div class="streak-card streak-card-warn"><div class="streak-card-title">🕸 Окна оранжереи запылились (48ч)</div><div class="streak-card-sub">Рост растений замедлен на −30%. Сдай любую учебную работу, чтобы окна снова засияли!</div></div>`
+      ? `<div class="streak-card streak-card-warn"><div class="streak-card-title">🕸 Окна оранжереи запылились (48ч)</div><div class="streak-card-sub">Каждый час уходит <strong>−${DUST_COIN_DRAIN_PER_HOUR} 🪙</strong> (до 0) и каждые сутки <strong>−1 ♥ дружбы</strong> у гостей. Сдай любую учебную работу, чтобы навести чистоту!</div></div>`
       : `<div class="streak-card streak-card-done">
-           <div class="streak-card-title">✨ Окна оранжереи чистые · рост 100%</div>
+           <div class="streak-card-title">✨ Окна оранжереи чистые · штрафа нет</div>
            <div class="streak-card-sub">${isTimeProtected(now)
              ? '🧊 На паузе (заморозка / каникулы) — пыль не садится!'
-             : `До запыления (48ч): осталось <strong>${formatCountdownShort(dustRemMs)}</strong>`}</div>
+             : `До запыления (48ч): осталось <strong>${formatCountdownShort(dustRemMs)}</strong> (потом −${DUST_COIN_DRAIN_PER_HOUR} 🪙/ч и −1 ♥ гостям/сут.)`}</div>
            <div class="streak-bar dust-fresh-bar"><div class="streak-bar-fill dust-fresh-fill" style="width:${dustFreshPct}%"></div></div>
          </div>`;
 
@@ -5934,20 +5973,17 @@
 
   function buildSadCatFaceSvg(cat) {
     const f = cat?.sadFace || { x: 45, y: 32, w: 38 };
+    // Preserves every cat's real cute dark eyes 100% uncovered — adds ONLY sad tilted eyebrows above,
+    // a tiny glistening teardrop neatly below one eye, and a gentle sad pouty mouth!
     return `
-      <svg class="cat-sad-face-svg" viewBox="0 0 100 66" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;" aria-hidden="true">
-        <path d="M10 18 Q24 10 38 14" stroke="#fff7ef" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.55"/>
-        <path d="M62 14 Q76 10 90 18" stroke="#fff7ef" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.55"/>
-        <path d="M12 18 Q25 11 37 14" stroke="#462d24" stroke-width="3.4" stroke-linecap="round" fill="none"/>
-        <path d="M63 14 Q75 11 88 18" stroke="#462d24" stroke-width="3.4" stroke-linecap="round" fill="none"/>
-        <ellipse cx="26" cy="27" rx="9" ry="5.5" fill="rgba(130, 206, 255, 0.78)"/>
-        <ellipse cx="74" cy="27" rx="9" ry="5.5" fill="rgba(130, 206, 255, 0.78)"/>
-        <circle cx="23" cy="25" r="2.6" fill="#ffffff"/>
-        <circle cx="71" cy="25" r="2.6" fill="#ffffff"/>
-        <path class="sad-tear-drop" d="M21 31 C17 39 17 44 21 44 C25 44 25 39 21 31 Z" fill="#7cc8ff" stroke="#ffffff" stroke-width="1.2"/>
-        <path class="sad-tear-drop sad-tear-right" d="M79 31 C75 39 75 44 79 44 C83 44 83 39 79 31 Z" fill="#7cc8ff" stroke="#ffffff" stroke-width="1.2"/>
-        <path d="M40 50 Q50 40 60 50" stroke="#fff7ef" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55"/>
-        <path d="M41 50 Q50 41 59 50" stroke="#462d24" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+      <svg class="cat-sad-face-svg" viewBox="0 0 100 68" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;" aria-hidden="true">
+        <path d="M10 13 Q23 4 36 8" stroke="#fff7ef" stroke-width="5.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+        <path d="M64 8 Q77 4 90 13" stroke="#fff7ef" stroke-width="5.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+        <path d="M12 13 Q24 5 35 8" stroke="#3e261d" stroke-width="3.3" stroke-linecap="round" fill="none"/>
+        <path d="M65 8 Q76 5 88 13" stroke="#3e261d" stroke-width="3.3" stroke-linecap="round" fill="none"/>
+        <path class="sad-tear-drop" d="M23 35 C19.5 42 19.5 47 23 47 C26.5 47 26.5 42 23 35 Z" fill="#8ad0ff" stroke="#ffffff" stroke-width="1.2"/>
+        <path d="M40 53 Q50 43 60 53" stroke="#fff7ef" stroke-width="4.8" stroke-linecap="round" fill="none" opacity="0.55"/>
+        <path d="M41 53 Q50 44 59 53" stroke="#3e261d" stroke-width="3.0" stroke-linecap="round" fill="none"/>
       </svg>
     `;
   }
@@ -8880,16 +8916,38 @@
           }
         }
       });
-      // 5. Urgent Order & 48h Window Dust (paused while frozen/on vacation!)
+      // 5. Urgent Order & 48h Window Dust Penalty (-15 coins/h down to 0, -1 guest heart/24h; paused under Freeze/Vacation!)
       if (protectedNow) {
         state.lastCleanedAt = (state.lastCleanedAt || now) + dtMs;
         state.lastCatCareAt = (state.lastCatCareAt || now) + dtMs;
+        if (state.lastDustCoinDrainAt) state.lastDustCoinDrainAt += dtMs;
+        if (state.lastDustFriendDrainAt) state.lastDustFriendDrainAt += dtMs;
         if (state.urgentOrder && !state.urgentOrder.completed && !state.urgentOrder.expired && state.urgentOrder.expiresAt) {
           state.urgentOrder.expiresAt += dtMs;
         }
       } else {
         if (!state.windowsDusty && now - (state.lastCleanedAt || now) >= DUST_48H_MS) {
           state.windowsDusty = true;
+          state.lastDustCoinDrainAt = now;
+          state.lastDustFriendDrainAt = now;
+        }
+        if (state.windowsDusty) {
+          const coinAnchor = Number(state.lastDustCoinDrainAt) || now;
+          const drainHrs = Math.floor((now - coinAnchor) / (3600 * 1000));
+          if (drainHrs > 0) {
+            state.coins = Math.max(0, state.coins - drainHrs * DUST_COIN_DRAIN_PER_HOUR);
+            state.lastDustCoinDrainAt = coinAnchor + drainHrs * 3600 * 1000;
+          }
+          const friendAnchor = Number(state.lastDustFriendDrainAt) || now;
+          const drainDays = Math.floor((now - friendAnchor) / (24 * 3600 * 1000));
+          if (drainDays > 0) {
+            Object.keys(state.cafe?.friendship || {}).forEach((gId) => {
+              if ((state.cafe.friendship[gId] || 0) > 0) {
+                state.cafe.friendship[gId] = Math.max(0, state.cafe.friendship[gId] - drainDays);
+              }
+            });
+            state.lastDustFriendDrainAt = friendAnchor + drainDays * 24 * 3600 * 1000;
+          }
         }
         const prevUoExpired = Boolean(state.urgentOrder?.expired);
         ensureUrgentOrder(now);
