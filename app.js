@@ -1245,7 +1245,9 @@
       recipeId: null,
       progress: 0,
       lastStirAt: 0,
-      perfect: false
+      perfect: false,
+      readyAt: 0,
+      spoiled: false
     }));
     if (!Array.isArray(raw)) return slots;
     raw.forEach((entry) => {
@@ -1258,6 +1260,8 @@
         target.progress = Number(entry.progress) || 0;
         target.lastStirAt = Number(entry.lastStirAt) || 0;
         target.perfect = Boolean(entry.perfect);
+        target.readyAt = Number(entry.readyAt) || 0;
+        target.spoiled = Boolean(entry.spoiled);
       }
     });
     return slots;
@@ -6404,7 +6408,14 @@
       `;
       drawerBodyEl.appendChild(catTimerCard);
 
-      Object.values(CATS).filter((cat) => isCatUnlocked(cat.id)).forEach((cat) => {
+      Object.values(CATS)
+        .filter((cat) => isCatUnlocked(cat.id))
+        .sort((a, b) => {
+          const sa = state.cats[a.id]?.permanent && state.cats[a.id]?.sulking ? 1 : 0;
+          const sb = state.cats[b.id]?.permanent && state.cats[b.id]?.sulking ? 1 : 0;
+          return sb - sa;
+        })
+        .forEach((cat) => {
         const cState = state.cats[cat.id];
         const present = isCatPresent(cat.id, now);
         const fav = PLANTS[cat.favPlant];
