@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=48" />
+  <link rel="stylesheet" href="./style.css?v=49" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -46,6 +46,21 @@
 
         <!-- Floating Reward / Purr Particles -->
         <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+        <!-- Subtle Dusty Windows Overlay (triggers after 48h away; cleared on study) -->
+        <div class="dust-overlay" id="dustOverlay" hidden aria-hidden="true">
+          <svg class="cobweb cobweb-tl" viewBox="0 0 140 140" fill="none">
+            <path d="M0 0 L140 0 M0 0 L125 46 M0 0 L95 95 M0 0 L46 125 M0 0 L0 140" stroke="rgba(255,250,242,0.55)" stroke-width="1.2"/>
+            <path d="M28 0 Q24 18 19 19 Q18 24 0 28 M58 0 Q50 36 40 40 Q36 50 0 58 M92 0 Q78 58 64 64 Q58 78 0 92 M122 0 Q104 78 86 86 Q78 104 0 122" stroke="rgba(255,250,242,0.42)" stroke-width="1"/>
+          </svg>
+          <svg class="cobweb cobweb-tr" viewBox="0 0 140 140" fill="none">
+            <path d="M0 0 L140 0 M0 0 L125 46 M0 0 L95 95 M0 0 L46 125 M0 0 L0 140" stroke="rgba(255,250,242,0.55)" stroke-width="1.2"/>
+            <path d="M28 0 Q24 18 19 19 Q18 24 0 28 M58 0 Q50 36 40 40 Q36 50 0 58 M92 0 Q78 58 64 64 Q58 78 0 92 M122 0 Q104 78 86 86 Q78 104 0 122" stroke="rgba(255,250,242,0.42)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="dust-status-pill" id="dustStatusPill" hidden>
+          🕸 Окна запылились (−30% рост) · сдай учёбу, чтобы протереть
+        </div>
       </div>
     </main>
 
@@ -118,6 +133,10 @@
         </button>
         <button class="icon-btn" id="installPwaBtn" type="button" title="Установить как приложение на компьютер" aria-label="Установить приложение на компьютер" hidden>
           ⬇
+        </button>
+        <button class="streak-hud-btn" id="streakPopoverBtn" type="button" title="Серия учёбы, заказ дня, заморозка и каникулы" aria-label="Серия учёбы и защита">
+          <span class="streak-hud-icon" id="streakHudIcon">🔥</span>
+          <span class="streak-hud-count" id="streakHudCount">0</span>
         </button>
         <button class="icon-btn light-btn" id="lightPopoverBtn" type="button" title="Свет и время суток во всех комнатах" aria-label="Свет и время суток во всех комнатах">
           ☀️
@@ -380,6 +399,15 @@
       <div class="level-popover-body" id="levelPopoverBody"></div>
     </div>
 
+    <!-- Study Streak, Urgent Order of the Day, Freeze & Vacation Popover -->
+    <div class="streak-popover" id="streakPopover" hidden>
+      <div class="popover-head">
+        <span>🔥 Серия учёбы и защита</span>
+        <button type="button" class="popover-close" id="closeStreakPopoverBtn" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="streak-popover-body" id="streakPopoverBody"></div>
+    </div>
+
     <!-- Global Lighting & Time-of-Day Switcher Popover (Applies to All 5 Rooms) -->
     <div class="light-popover" id="lightPopover" hidden>
       <div class="popover-head">
@@ -428,7 +456,7 @@
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   </div>
 
-  <script src="./music.js?v=48"></script>
-  <script src="./app.js?v=48"></script>
+  <script src="./music.js?v=49"></script>
+  <script src="./app.js?v=49"></script>
 </body>
 </html>

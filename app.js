@@ -757,14 +757,14 @@
   const BOUQUET_RECIPES = {
     lavMini: {
       id: 'lavMini',
-      name: 'Лавандовый комплимент',
+      name: 'Лавандовый пучок Прованса',
       starter: true,
-      img: './assets/bouquet-pastel.png',
+      img: './assets/bouquet-lavender.png',
       ingredients: { lavender: 2 },
       craftSec: 25 * 60,
       sellCoins: 46,
       xp: 18,
-      desc: 'Ароматный букетик лаванды в крафт-бумаге с розовой лентой.'
+      desc: 'Ароматные веточки лаванды в тёплом крафте с сиреневой лентой.'
     },
     peonyMorning: {
       id: 'peonyMorning',
@@ -775,11 +775,11 @@
       craftSec: 30 * 60,
       sellCoins: 88,
       xp: 32,
-      desc: 'Пышные розовые пионы и веточки лаванды — любимый букет мастерской!'
+      desc: 'Пышные розовые и кремовые пионы с веточками лаванды — любимый букет мастерской!'
     },
     summerMeadow: {
       id: 'summerMeadow',
-      name: 'Летняя полянка',
+      name: 'Ромашковая полянка',
       chestTier: 'wood',
       img: './assets/bouquet-summer.png',
       ingredients: { chamomile: 2 },
@@ -787,30 +787,30 @@
       craftSec: 30 * 60,
       sellCoins: 68,
       xp: 26,
-      desc: 'Солнечный букет в мятной обёртке.'
+      desc: 'Персиковые тюльпаны, белые ромашки и черника в мятной обёртке.'
     },
     cloudHydrangea: {
       id: 'cloudHydrangea',
-      name: 'Облачный букет',
+      name: 'Небесная гортензия',
       chestTier: 'floral',
-      img: './assets/bouquet-royal.png',
+      img: './assets/bouquet-hydrangea.png',
       ingredients: { hydrangea: 2, peony: 1 },
       craftSec: 35 * 60,
       sellCoins: 138,
       xp: 48,
-      desc: 'Небесно-сиреневая гортензия с нежным пионом — облако в руках.'
+      desc: 'Воздушное облако голубой и лиловой гортензии в кремовом льне с голубым бантом.'
     },
     sakuraSpark: {
       id: 'sakuraSpark',
-      name: 'Цветущая ветвь',
+      name: 'Весенняя ветка сакуры',
       chestTier: 'floral',
-      img: './assets/bouquet-royal.png',
+      img: './assets/bouquet-sakura.png',
       ingredients: { sakura: 2 },
       altIngredients: { starflower: 2 },
       craftSec: 35 * 60,
       sellCoins: 185,
       xp: 62,
-      desc: 'Изящная воздушная композиция для особых гостей.'
+      desc: 'Тонкие цветущие ветви розовой сакуры в нежной креповой бумаге.'
     },
     dreamRoyal: {
       id: 'dreamRoyal',
@@ -821,7 +821,7 @@
       craftSec: 40 * 60,
       sellCoins: 270,
       xp: 90,
-      desc: 'Сказочный букет из редчайших цветов — гордость мастерской!'
+      desc: 'Сказочный букет из редчайших роз, гортензии и сакуры в кружеве — гордость мастерской!'
     }
   };
 
@@ -1113,11 +1113,18 @@
       submittedHashes: [],
       v18HashResetDone: true,
       lastTickAt: now,
+      lastVisitAt: now,
+      lastCleanedAt: now,
+      windowsDusty: false,
+      freezeTokens: 0,
+      freezeUntil: 0,
+      streak: { days: 0, best: 0, lastStudyDay: null, lastRewardDay: null },
+      urgentOrder: null,
       pots: [
-        { plantId: null, progress: 0 },
-        { plantId: null, progress: 0 },
-        { plantId: null, progress: 0 },
-        { plantId: null, progress: 0 }
+        { plantId: null, progress: 0, readyAt: 0, wilted: false },
+        { plantId: null, progress: 0, readyAt: 0, wilted: false },
+        { plantId: null, progress: 0, readyAt: 0, wilted: false },
+        { plantId: null, progress: 0, readyAt: 0, wilted: false }
       ],
       basket: {
         peony: 0,
@@ -1148,13 +1155,13 @@
       bouquets: {},
       dishes: {},
       kitchenQueue: [
-        { station: 'kettle', recipeId: null, progress: 0, lastStirAt: 0, perfect: false },
-        { station: 'pot', recipeId: null, progress: 0, lastStirAt: 0, perfect: false },
-        { station: 'oven', recipeId: null, progress: 0, lastStirAt: 0, perfect: false }
+        { station: 'kettle', recipeId: null, progress: 0, lastStirAt: 0, perfect: false, readyAt: 0, spoiled: false },
+        { station: 'pot', recipeId: null, progress: 0, lastStirAt: 0, perfect: false, readyAt: 0, spoiled: false },
+        { station: 'oven', recipeId: null, progress: 0, lastStirAt: 0, perfect: false, readyAt: 0, spoiled: false }
       ],
       bouquetQueue: [
-        { recipeId: null, progress: 0 },
-        { recipeId: null, progress: 0 }
+        { recipeId: null, progress: 0, readyAt: 0, wilted: false },
+        { recipeId: null, progress: 0, readyAt: 0, wilted: false }
       ],
       bouquetShop: {
         customer: null,
@@ -1345,16 +1352,45 @@
           vases: Array.isArray(parsed.home?.vases) && parsed.home.vases.length === 2 ? parsed.home.vases : [null, null]
         },
         cats: Object.keys(base.cats).reduce((acc, id) => {
-          acc[id] = { ...base.cats[id], ...(parsed.cats?.[id] || {}) };
+          acc[id] = { sulking: false, ...base.cats[id], ...(parsed.cats?.[id] || {}) };
           if (!ZONE_IDS.includes(acc[id].room)) acc[id].room = 'greenhouse';
           return acc;
         }, {})
       };
+      const nowInit = Date.now();
+      merged.lastVisitAt = Number(parsed.lastVisitAt) || Number(parsed.lastTickAt) || nowInit;
+      merged.lastCleanedAt = Number(parsed.lastCleanedAt) || Number(parsed.lastVisitAt) || nowInit;
+      merged.windowsDusty = Boolean(parsed.windowsDusty);
+      merged.freezeTokens = Math.max(0, Math.min(3, Math.floor(Number(parsed.freezeTokens) || 0)));
+      merged.freezeUntil = Math.max(0, Number(parsed.freezeUntil) || 0);
+      merged.streak = {
+        days: Math.max(0, Math.floor(Number(parsed.streak?.days) || 0)),
+        best: Math.max(0, Math.floor(Number(parsed.streak?.best) || 0)),
+        lastStudyDay: typeof parsed.streak?.lastStudyDay === 'string' ? parsed.streak.lastStudyDay : null,
+        lastRewardDay: typeof parsed.streak?.lastRewardDay === 'string' ? parsed.streak.lastRewardDay : null
+      };
+      merged.urgentOrder = parsed.urgentOrder && typeof parsed.urgentOrder === 'object' ? { ...parsed.urgentOrder } : null;
       const basketTotal = Object.values(merged.basket).reduce((a, b) => a + (Number(b) || 0), 0);
       merged.totalHarvests = Math.max(Number(parsed.totalHarvests || 0), Math.floor(basketTotal / 2));
       if (!Array.isArray(merged.pots) || merged.pots.length !== 4) {
         merged.pots = base.pots;
+      } else {
+        merged.pots = merged.pots.map((p) => {
+          const readyAt = p.plantId && p.progress >= 1 ? (Number(p.readyAt) || nowInit) : 0;
+          return { plantId: p.plantId || null, progress: Number(p.progress) || 0, readyAt, wilted: Boolean(p.wilted) };
+        });
       }
+      merged.kitchenQueue = (merged.kitchenQueue || []).map((s) => ({
+        ...s,
+        readyAt: s.recipeId && s.progress >= 1 ? (Number(s.readyAt) || nowInit) : 0,
+        spoiled: Boolean(s.spoiled)
+      }));
+      merged.bouquetQueue = (merged.bouquetQueue || []).map((s) => ({
+        recipeId: s.recipeId || null,
+        progress: Number(s.progress) || 0,
+        readyAt: s.recipeId && s.progress >= 1 ? (Number(s.readyAt) || nowInit) : 0,
+        wilted: Boolean(s.wilted)
+      }));
       // Migrate legacy duplicated room prop IDs to unique v41 per-room decor props (zero coin loss!)
       const legacyPropMap = {
         bouquets: { wisteria_arch: 'ribbon_wreath', woven_rug: 'florist_sign' },
@@ -1906,10 +1942,359 @@
     return 1;
   }
 
+  // ===== 24h Deadlines, 48h Dust/Cat Sulking, Duolingo Streak, Urgent Order & Semester Vacation =====
+  const EXPIRY_24H_MS = 24 * 60 * 60 * 1000;
+  const WARN_6H_MS = 6 * 60 * 60 * 1000;
+  const CAT_DECAY_24H_MS = 24 * 60 * 60 * 1000;
+  const CAT_SULK_48H_MS = 48 * 60 * 60 * 1000;
+  const DUST_48H_MS = 48 * 60 * 60 * 1000;
+  const FREEZE_PRICE = 180;
+  const FREEZE_MAX_STOCK = 3;
+  // Real HIT Semester A exam end: last Moed A exam is 11.02.2027 (Complex Functions) → 1 week auto-vacation 12–18 Feb 2027!
+  const VACATION_WINDOWS = [
+    { id: 'sem_a_2027', label: 'Каникулы после сессии (Моэд А)', start: '2027-02-12', end: '2027-02-18' }
+  ];
+
+  function getLocalDayKey(ms = Date.now()) {
+    const d = new Date(ms);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function shiftDayKey(dayKey, deltaDays) {
+    const [y, m, d] = dayKey.split('-').map(Number);
+    const dt = new Date(y, m - 1, d + deltaDays, 12, 0, 0);
+    return getLocalDayKey(dt.getTime());
+  }
+
+  function getActiveVacation(ms = Date.now()) {
+    const key = getLocalDayKey(ms);
+    return VACATION_WINDOWS.find((v) => key >= v.start && key <= v.end) || null;
+  }
+
+  function isDayKeyInVacation(dayKey) {
+    return VACATION_WINDOWS.some((v) => dayKey >= v.start && dayKey <= v.end);
+  }
+
+  function isFreezeActive(now = Date.now()) {
+    return (state.freezeUntil || 0) > now;
+  }
+
+  function isTimeProtected(now = Date.now()) {
+    return Boolean(getActiveVacation(now) || isFreezeActive(now));
+  }
+
+  function formatCountdownShort(ms) {
+    const clamped = Math.max(0, ms);
+    const totalMin = Math.ceil(clamped / 60000);
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    if (h >= 24) {
+      const d = Math.floor(h / 24);
+      const rh = h % 24;
+      return rh > 0 ? `${d}д ${rh}ч` : `${d}д`;
+    }
+    if (h > 0) return m > 0 ? `${h}ч ${String(m).padStart(2, '0')}м` : `${h}ч`;
+    return `${Math.max(1, m)}м`;
+  }
+
+  function getNextStreakMilestone(days) {
+    const d = Math.max(0, days || 0);
+    const next7 = Math.floor(d / 7) * 7 + 7;
+    const isLeg = next7 % 14 === 0;
+    return { target: next7, left: next7 - d, isLegendary: isLeg };
+  }
+
+  function buyFreezeToken() {
+    if ((state.freezeTokens || 0) >= FREEZE_MAX_STOCK) {
+      showToast(`🧊 У тебя уже максимум заморозок в запасе (${FREEZE_MAX_STOCK}/${FREEZE_MAX_STOCK})!`);
+      return;
+    }
+    if (state.coins < FREEZE_PRICE) {
+      showToast(`Нужно ${FREEZE_PRICE} 🪙, чтобы купить заморозку на 1 день.`);
+      return;
+    }
+    state.coins -= FREEZE_PRICE;
+    state.freezeTokens = (state.freezeTokens || 0) + 1;
+    SFX.sunburst();
+    showToast(`🧊 Куплена «Заморозка на 1 день»! В запасе: ${state.freezeTokens}/${FREEZE_MAX_STOCK}.`);
+    renderHud();
+    if (streakPopoverEl && !streakPopoverEl.hidden) renderStreakPopover();
+    if (activeDrawer === 'shop') renderDrawerContent();
+    saveState();
+  }
+
+  function activateFreeze24h() {
+    if ((state.freezeTokens || 0) <= 0) {
+      showToast(`Сначала купи «Заморозку на 1 день» (${FREEZE_PRICE} 🪙).`);
+      return;
+    }
+    const now = Date.now();
+    state.freezeTokens -= 1;
+    state.freezeUntil = Math.max(now, state.freezeUntil || 0) + EXPIRY_24H_MS;
+    SFX.plant();
+    showToast(`🧊 Заморозка активирована на 24 часа! Все цветы, плита, букеты, коты и серия под защитой.`);
+    renderHud();
+    renderPlanters();
+    renderRoomScene();
+    if (streakPopoverEl && !streakPopoverEl.hidden) renderStreakPopover();
+    if (activeDrawer === 'shop') renderDrawerContent();
+    saveState();
+  }
+
+  function ensureUrgentOrder(now = Date.now()) {
+    const todayKey = getLocalDayKey(now);
+    const cur = state.urgentOrder;
+    if (cur && cur.dayKey === todayKey) {
+      if (!cur.completed && !cur.expired && !isTimeProtected(now) && now >= (cur.expiresAt || 0)) {
+        cur.expired = true;
+      }
+      return cur;
+    }
+    // New calendar day → generate 1 fresh Urgent Order from UNLOCKED dishes or bouquets (zero spoilers!)
+    const unlockedGuests = getUnlockedGuests();
+    const guest = unlockedGuests[Math.floor(Math.random() * unlockedGuests.length)] || CAFE_GUESTS.student;
+    const unlockedDishes = Object.values(KITCHEN_RECIPES).filter((r) => !r.forCats && isDishUnlocked(r.id));
+    const unlockedBouquets = Object.values(BOUQUET_RECIPES).filter((r) => isBouquetUnlocked(r.id));
+    const candidates = [
+      ...unlockedDishes.map((r) => ({ kind: 'dish', itemId: r.id })),
+      ...unlockedBouquets.map((r) => ({ kind: 'bouquet', itemId: r.id }))
+    ];
+    if (!candidates.length) {
+      state.urgentOrder = null;
+      return null;
+    }
+    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    state.urgentOrder = {
+      dayKey: todayKey,
+      kind: pick.kind,
+      itemId: pick.itemId,
+      guestId: guest.id,
+      createdAt: now,
+      expiresAt: now + EXPIRY_24H_MS,
+      completed: false,
+      expired: false
+    };
+    return state.urgentOrder;
+  }
+
+  function fulfillUrgentOrder() {
+    if (!requireActiveSession('отдать срочный заказ дня')) return;
+    const now = Date.now();
+    const uo = ensureUrgentOrder(now);
+    if (!uo || uo.completed || uo.expired) return;
+    const info = getOrderItemInfo(uo.kind, uo.itemId);
+    const guest = CAFE_GUESTS[uo.guestId] || CAFE_GUESTS.student;
+    if (!info) return;
+    if (info.have <= 0) {
+      const targetZone = uo.kind === 'dish' ? 'kitchen' : 'bouquets';
+      showToast(uo.kind === 'dish'
+        ? `Сначала приготовь «${info.name}» на 🍲 Кухне!`
+        : `Сначала собери «${info.name}» на стойке 💐 Букетов!`);
+      switchZone(targetZone);
+      openDrawer(targetZone);
+      return;
+    }
+    if (uo.kind === 'dish') state.dishes[uo.itemId] -= 1;
+    else state.bouquets[uo.itemId] -= 1;
+
+    const friendLvl = state.cafe.friendship[guest.id] || 0;
+    const friendMult = 1 + Math.min(5, friendLvl) * 0.12 + (guest.tipBonus || 0);
+    const bonusMult = (uo.kind === 'dish' ? getCafeTipMultiplier() : 1) * (1 + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier();
+    const payout = Math.round(info.baseCoins * 2.0 * friendMult * bonusMult);
+
+    state.coins += payout;
+    state.chests.wood = (state.chests.wood || 0) + 1;
+    state.cafe.friendship[guest.id] = Math.min(5, friendLvl + 1);
+    if (uo.kind === 'dish') state.cafe.totalServed = (state.cafe.totalServed || 0) + 1;
+    else state.bouquetShop.totalSold = (state.bouquetShop.totalSold || 0) + 1;
+    uo.completed = true;
+    addXp(36);
+    SFX.sunburst();
+    spawnFx(50, 36, `⚡ Заказ дня! +${payout} 🪙 · +1 🎁 Сундук`);
+    showToast(`⚡ Срочный заказ дня выполнен! ${guest.name} в восторге: +${payout} 🪙 (×2!) и бонусный Уютный сундук 🎁`);
+    syncRoomVisitors();
+    renderHud();
+    renderRoomScene();
+    if (streakPopoverEl && !streakPopoverEl.hidden) renderStreakPopover();
+    if (activeDrawer) renderDrawerContent();
+    checkAchievementToast();
+    saveState();
+  }
+
+  function applyAwayConsequences(now = Date.now()) {
+    const prevVisit = Number(state.lastVisitAt) || now;
+    const rawAwayMs = Math.max(0, now - prevVisit);
+    const notes = [];
+
+    // Compute how much of the away interval was protected by Freeze or Auto-Vacation
+    let protectedMs = 0;
+    if (state.freezeUntil && state.freezeUntil > prevVisit) {
+      protectedMs = Math.max(protectedMs, Math.min(now, state.freezeUntil) - prevVisit);
+    }
+    // Check if today or yesterday falls inside fixed Semester Vacation
+    if (getActiveVacation(now) || getActiveVacation(prevVisit)) {
+      protectedMs = rawAwayMs;
+    }
+    const effectiveAwayMs = Math.max(0, rawAwayMs - protectedMs);
+
+    // 1. Streak continuity check across calendar days
+    const todayKey = getLocalDayKey(now);
+    const yesterdayKey = shiftDayKey(todayKey, -1);
+    if (state.streak?.days > 0 && state.streak.lastStudyDay && state.streak.lastStudyDay < yesterdayKey) {
+      // Missed at least 1 full day — check if every missed day was covered by vacation or freeze
+      let allCovered = true;
+      let cursor = shiftDayKey(state.streak.lastStudyDay, 1);
+      let guard = 0;
+      while (cursor < todayKey && guard < 40) {
+        guard++;
+        const dayEndMs = new Date(`${cursor}T23:59:59`).getTime();
+        const coveredByFreeze = (state.freezeUntil || 0) >= dayEndMs - 12 * 3600 * 1000;
+        if (!isDayKeyInVacation(cursor) && !coveredByFreeze) {
+          allCovered = false;
+          break;
+        }
+        cursor = shiftDayKey(cursor, 1);
+      }
+      if (!allCovered) {
+        notes.push(`🔥 Серия учёбы (${state.streak.days} дн.) погасла — сдай работу, чтобы зажечь огонёк заново`);
+        state.streak.days = 0;
+      }
+    }
+
+    // 2. Non-permanent cats lose 1 heart (-10 trust) per full 24h away (unprotected)
+    if (effectiveAwayMs >= CAT_DECAY_24H_MS) {
+      const fullDays = Math.floor(effectiveAwayMs / CAT_DECAY_24H_MS);
+      let decayedCats = 0;
+      Object.keys(CATS).forEach((id) => {
+        const c = state.cats[id];
+        if (c && !c.permanent && (c.trust || 0) > 0) {
+          const nextTrust = Math.max(0, c.trust - fullDays * 10);
+          if (nextTrust < c.trust) {
+            c.trust = nextTrust;
+            decayedCats++;
+          }
+        }
+      });
+      if (decayedCats > 0) {
+        notes.push(`😿 Пока тебя не было (${fullDays} дн.), ${decayedCats} неприруч. кот(а) потеряли по ${fullDays} ♥`);
+      }
+    }
+
+    // 3. Permanent cats sulk after 48h away (until given any treat!)
+    if (effectiveAwayMs >= CAT_SULK_48H_MS) {
+      let sulked = 0;
+      Object.keys(CATS).forEach((id) => {
+        const c = state.cats[id];
+        if (c && c.permanent && !c.sulking) {
+          c.sulking = true;
+          sulked++;
+        }
+      });
+      if (sulked > 0) {
+        notes.push(`😾 Постоянные котики обиделись за 48ч без внимания — угости их вкусняшкой в «🐱 Коты»!`);
+      }
+    }
+
+    // 4. Dusty windows after 48h away or 48h since last study clean (unprotected)
+    const sinceCleanMs = Math.max(0, now - (state.lastCleanedAt || now));
+    if (!isTimeProtected(now) && (effectiveAwayMs >= DUST_48H_MS || (sinceCleanMs >= DUST_48H_MS && rawAwayMs > 10000))) {
+      if (!state.windowsDusty) {
+        state.windowsDusty = true;
+        notes.push('🕸 За 48ч окна оранжереи запылились (−30% рост) — сдай учёбу, чтобы протереть!');
+      }
+    }
+
+    // 5. Check 24h expiry on already-ready pots, kitchen stove slots, and bouquet workbench slots
+    if (!isTimeProtected(now)) {
+      let wiltedPots = 0;
+      (state.pots || []).forEach((pot) => {
+        if (pot.plantId && pot.progress >= 1 && !pot.wilted && pot.readyAt && now - pot.readyAt >= EXPIRY_24H_MS) {
+          pot.wilted = true;
+          wiltedPots++;
+        }
+      });
+      if (wiltedPots > 0) notes.push(`🥀 Завяло цветов в горшках: ${wiltedPots}`);
+
+      let spoiledDishes = 0;
+      (state.kitchenQueue || []).forEach((slot) => {
+        if (slot.recipeId && slot.progress >= 1 && !slot.spoiled && slot.readyAt && now - slot.readyAt >= EXPIRY_24H_MS) {
+          slot.spoiled = true;
+          spoiledDishes++;
+        }
+      });
+      if (spoiledDishes > 0) notes.push(`💨 Подгорело блюд на плите: ${spoiledDishes}`);
+
+      let wiltedBouquets = 0;
+      (state.bouquetQueue || []).forEach((slot) => {
+        if (slot.recipeId && slot.progress >= 1 && !slot.wilted && slot.readyAt && now - slot.readyAt >= EXPIRY_24H_MS) {
+          slot.wilted = true;
+          wiltedBouquets++;
+        }
+      });
+      if (wiltedBouquets > 0) notes.push(`🥀 Осыпалось букетов на стойке: ${wiltedBouquets}`);
+    }
+
+    state.lastVisitAt = now;
+    ensureUrgentOrder(now);
+
+    if (notes.length > 0) {
+      setTimeout(() => showToast(notes.join(' · ')), 600);
+    }
+  }
+
+  function recordDailyStudyStreak(now = Date.now()) {
+    const cleanedWindows = Boolean(state.windowsDusty);
+    state.windowsDusty = false;
+    state.lastCleanedAt = now;
+    state.lastVisitAt = now;
+
+    const todayKey = getLocalDayKey(now);
+    const yesterdayKey = shiftDayKey(todayKey, -1);
+    if (!state.streak) state.streak = { days: 0, best: 0, lastStudyDay: null, lastRewardDay: null };
+
+    let streakChest = null;
+    if (state.streak.lastStudyDay !== todayKey) {
+      // Continue streak if studied yesterday OR protected yesterday
+      const prev = state.streak.lastStudyDay;
+      let canContinue = prev === yesterdayKey;
+      if (!canContinue && prev && prev < yesterdayKey) {
+        let allCov = true;
+        let cur = shiftDayKey(prev, 1);
+        let g = 0;
+        while (cur < todayKey && g < 40) {
+          g++;
+          const dayEnd = new Date(`${cur}T23:59:59`).getTime();
+          if (!isDayKeyInVacation(cur) && (state.freezeUntil || 0) < dayEnd - 12 * 3600 * 1000) {
+            allCov = false;
+            break;
+          }
+          cur = shiftDayKey(cur, 1);
+        }
+        canContinue = allCov;
+      }
+      state.streak.days = canContinue ? (state.streak.days || 0) + 1 : 1;
+      state.streak.best = Math.max(state.streak.best || 0, state.streak.days);
+      state.streak.lastStudyDay = todayKey;
+
+      // Exact daily chest schedule: every 14d → Legendary, every 7d → Rare, every other day → Wood (Cozy)!
+      if (state.streak.lastRewardDay !== todayKey) {
+        const d = state.streak.days;
+        streakChest = d % 14 === 0 ? 'sun' : (d % 7 === 0 ? 'floral' : 'wood');
+        state.chests[streakChest] = (state.chests[streakChest] || 0) + 1;
+        state.streak.lastRewardDay = todayKey;
+      }
+    }
+
+    return { streakDays: state.streak.days, streakChest, cleanedWindows };
+  }
+
   function getPassiveCoinsPerMin(now = Date.now()) {
     let rate = 0;
     for (const id of Object.keys(CATS)) {
-      if (isCatPresent(id, now)) {
+      if (isCatPresent(id, now) && !state.cats[id]?.sulking) {
         rate += CATS[id].passiveCoinsPerMin;
       }
     }
@@ -1920,12 +2305,15 @@
     const perks = getLevelPerks(state.level);
     let mult = 1 + state.upgrades.wateringCan * 0.08 + perks.growthBonus;
     for (const id of Object.keys(CATS)) {
-      if (isCatPresent(id, now)) {
+      if (isCatPresent(id, now) && !state.cats[id]?.sulking) {
         mult += CATS[id].growthBonus;
       }
     }
     if (isSunboostActive(now)) {
       mult *= 2.0;
+    }
+    if (state.windowsDusty) {
+      mult *= 0.7;
     }
     return mult;
   }
@@ -2001,6 +2389,13 @@
   const cookingModalBodyEl = document.getElementById('cookingModalBody');
   const closeCookingModalBtn = document.getElementById('closeCookingModalBtn');
   const soundToggleBtn = document.getElementById('soundToggleBtn');
+  const streakPopoverBtn = document.getElementById('streakPopoverBtn');
+  const streakHudIconEl = document.getElementById('streakHudIcon');
+  const streakHudCountEl = document.getElementById('streakHudCount');
+  const streakPopoverEl = document.getElementById('streakPopover');
+  const streakPopoverBodyEl = document.getElementById('streakPopoverBody');
+  const dustOverlayEl = document.getElementById('dustOverlay');
+  const dustStatusPillEl = document.getElementById('dustStatusPill');
   const lightPopoverBtn = document.getElementById('lightPopoverBtn');
   const lightPopoverEl = document.getElementById('lightPopover');
   const lightPopoverBodyEl = document.getElementById('lightPopoverBody');
@@ -2331,6 +2726,28 @@
       lightPopoverBtn.title = `Свет во всех комнатах: ${gl.name} (нажми, чтобы переключить)`;
       lightPopoverBtn.classList.toggle('custom-light', gl.key !== 'home:morning');
     }
+    if (streakPopoverBtn && streakHudIconEl && streakHudCountEl) {
+      const vac = getActiveVacation(now);
+      const frz = isFreezeActive(now);
+      const stDays = state.streak?.days || 0;
+      const doneToday = state.streak?.lastStudyDay === getLocalDayKey(now);
+      streakHudIconEl.textContent = vac ? '🏖' : (frz ? '🧊' : '🔥');
+      streakHudCountEl.textContent = vac ? 'отпуск' : (frz ? formatCountdownShort(state.freezeUntil - now) : `${stDays}`);
+      streakPopoverBtn.classList.toggle('streak-lit', doneToday && !vac && !frz);
+      streakPopoverBtn.classList.toggle('streak-frozen', Boolean(frz || vac));
+      streakPopoverBtn.classList.toggle('streak-dusty', Boolean(state.windowsDusty && !frz && !vac));
+      streakPopoverBtn.title = vac
+        ? `🏖 ${vac.label} (${vac.start}..${vac.end}) — всё под защитой!`
+        : frz
+          ? `🧊 Заморозка активна ещё ${formatCountdownShort(state.freezeUntil - now)} · Серия: ${stDays} дн.`
+          : `🔥 Серия учёбы: ${stDays} дн. · Нажми, чтобы увидеть заказ дня, заморозку и каникулы`;
+      if (streakPopoverEl && !streakPopoverEl.hidden) renderStreakPopover();
+    }
+    if (sceneStageEl) {
+      sceneStageEl.classList.toggle('windows-dusty', Boolean(state.windowsDusty));
+    }
+    if (dustOverlayEl) dustOverlayEl.hidden = !state.windowsDusty;
+    if (dustStatusPillEl) dustStatusPillEl.hidden = !state.windowsDusty;
     if (musicPopoverBtn) {
       musicPopoverBtn.classList.toggle('playing', Boolean(state.musicOn));
     }
@@ -3421,6 +3838,106 @@
     });
   }
 
+  function renderStreakPopover() {
+    if (!streakPopoverBodyEl) return;
+    const now = Date.now();
+    const todayKey = getLocalDayKey(now);
+    const st = state.streak || { days: 0, best: 0, lastStudyDay: null };
+    const doneToday = st.lastStudyDay === todayKey;
+    const mile = getNextStreakMilestone(st.days);
+    const pct = Math.min(100, Math.round(((st.days % 7 || (st.days > 0 && st.days % 7 === 0 ? 7 : 0)) / 7) * 100));
+    const vac = getActiveVacation(now);
+    const frz = isFreezeActive(now);
+    const tokens = state.freezeTokens || 0;
+    const uo = ensureUrgentOrder(now);
+
+    let urgentHtml = '';
+    if (uo) {
+      const info = getOrderItemInfo(uo.kind, uo.itemId);
+      const guest = CAFE_GUESTS[uo.guestId] || CAFE_GUESTS.student;
+      const roomLabel = uo.kind === 'dish' ? '☕ Кафешка' : '💐 Букеты';
+      if (uo.completed) {
+        urgentHtml = `
+          <div class="streak-card streak-card-done">
+            <div class="streak-card-title">⚡ Заказ дня выполнен!</div>
+            <div class="streak-card-sub">Ты успела порадовать ${guest.name} и забрала ×2 🪙 + Уютный сундук 🎁. Новый срочный заказ придёт завтра!</div>
+          </div>
+        `;
+      } else if (uo.expired) {
+        urgentHtml = `
+          <div class="streak-card streak-card-warn">
+            <div class="streak-card-title">⏳ Срочный заказ дня истёк</div>
+            <div class="streak-card-sub">${guest.name} не дождался «${info?.name || 'заказ'}» за 24ч. Завтра придёт новый заказ дня!</div>
+          </div>
+        `;
+      } else if (info) {
+        const remMs = Math.max(0, (uo.expiresAt || now) - now);
+        urgentHtml = `
+          <div class="streak-card streak-card-urgent">
+            <div class="streak-card-title">⚡ Заказ дня · ⏳ ${formatCountdownShort(remMs)}</div>
+            <div class="streak-card-sub">${guest.name} ждёт «<strong>${info.name}</strong>» (готово: ${info.have}) → награда <strong>×2 🪙 + 🎁 Уютный сундук</strong>!</div>
+            <button type="button" class="btn-soft small" data-streak-act="go-urgent">Перейти в ${roomLabel} →</button>
+          </div>
+        `;
+      }
+    }
+
+    const dustHtml = state.windowsDusty
+      ? `<div class="streak-card streak-card-warn"><div class="streak-card-title">🕸 Окна запылились (48ч без учёбы)</div><div class="streak-card-sub">Рост растений замедлен на −30%. Сдай любую учебную работу, чтобы окна снова засияли!</div></div>`
+      : `<div class="streak-mini-row"><span>✨ Окна чистые</span><span class="streak-mini-ok">рост 100%</span></div>`;
+
+    const freezeHtml = `
+      <div class="streak-card streak-card-ice">
+        <div class="streak-card-title">🧊 Заморозка на 1 день (в запасе: ${tokens}/${FREEZE_MAX_STOCK})</div>
+        <div class="streak-card-sub">${frz
+          ? `Активна ещё <strong>${formatCountdownShort(state.freezeUntil - now)}</strong> — цветы, плита, букеты, коты, окна и серия на паузе!`
+          : 'На случай болезни или выходного: ставит на паузу ВСЕ 24ч/48ч таймеры, котов и серию на 24 часа.'}</div>
+        <div class="streak-card-actions">
+          <button type="button" class="btn-soft small" data-streak-act="buy-freeze" ${tokens >= FREEZE_MAX_STOCK || state.coins < FREEZE_PRICE ? 'disabled' : ''}>
+            Купить · ${FREEZE_PRICE} 🪙
+          </button>
+          <button type="button" class="btn-soft small ${tokens > 0 ? 'chest-open-btn' : ''}" data-streak-act="use-freeze" ${tokens <= 0 ? 'disabled' : ''}>
+            ${frz ? '+24ч к заморозке' : 'Активировать 24ч'}
+          </button>
+        </div>
+      </div>
+    `;
+
+    const vacInfo = VACATION_WINDOWS[0];
+    const vacHtml = `
+      <div class="streak-card streak-card-vac">
+        <div class="streak-card-title">${vac ? '🏖 Сейчас активны каникулы!' : '🏖 Авто-отпуск после сессии'}</div>
+        <div class="streak-card-sub">Фиксированные даты после последнего экзамена (11.02.2027): <strong>12–18 февраля 2027</strong> (${vacInfo.label}). В эту неделю всё автоматически заморожено — отдыхай спокойно!</div>
+      </div>
+    `;
+
+    streakPopoverBodyEl.innerHTML = `
+      <div class="streak-hero-box${doneToday ? ' lit' : ''}">
+        <div class="streak-flame">${doneToday ? '🔥' : '🕯️'} <strong>${st.days}</strong> <span>дн. подряд</span></div>
+        <div class="streak-status-tag">${doneToday ? '✅ Зачтено сегодня!' : '⏳ Сдай учёбу сегодня, чтобы не погас!'}</div>
+        <div class="streak-best">Рекорд: ${st.best || 0} дн. · До ${mile.isLegendary ? '☀️ Легендарки' : '🌸 Редкого сундука'}: ещё <strong>${mile.left} дн.</strong></div>
+        <div class="streak-bar"><div class="streak-bar-fill" style="width:${pct}%"></div></div>
+        <div class="streak-ladder">Каждый день: 🎁 Уютный · 7 дн.: 🌸 Редкий · 14 дн.: ☀️ Легендарка</div>
+      </div>
+      ${urgentHtml}
+      ${dustHtml}
+      ${freezeHtml}
+      ${vacHtml}
+    `;
+
+    const goBtn = streakPopoverBodyEl.querySelector('[data-streak-act="go-urgent"]');
+    if (goBtn && uo) {
+      goBtn.addEventListener('click', () => {
+        streakPopoverEl.hidden = true;
+        switchZone(uo.kind === 'dish' ? 'cafe' : 'bouquets');
+      });
+    }
+    const buyFrzBtn = streakPopoverBodyEl.querySelector('[data-streak-act="buy-freeze"]');
+    if (buyFrzBtn) buyFrzBtn.addEventListener('click', buyFreezeToken);
+    const useFrzBtn = streakPopoverBodyEl.querySelector('[data-streak-act="use-freeze"]');
+    if (useFrzBtn) useFrzBtn.addEventListener('click', activateFreeze24h);
+  }
+
   function renderDecor(zoneOverride = null) {
     if (!sceneStageEl || !decorLayerEl) return;
     const zone = zoneOverride || getPreviewRoom();
@@ -3824,12 +4341,23 @@
   }
 
   function collectBouquetSlot(slotIdx) {
-    if (!requireActiveSession('забрать готовый букет')) return;
     const slot = state.bouquetQueue?.[slotIdx];
     if (!slot || !slot.recipeId || slot.progress < 1) return;
+    if (slot.wilted) {
+      const r = BOUQUET_RECIPES[slot.recipeId];
+      state.bouquetQueue[slotIdx] = { recipeId: null, progress: 0, readyAt: 0, wilted: false };
+      SFX.plant();
+      showToast(`🥀 Осыпавшийся букет «${r?.name || 'букет'}» убран со стойки (0 🪙).`);
+      renderHud();
+      renderRoomScene();
+      if (activeDrawer) renderDrawerContent();
+      saveState();
+      return;
+    }
+    if (!requireActiveSession('забрать готовый букет')) return;
     const r = BOUQUET_RECIPES[slot.recipeId];
     state.bouquets[slot.recipeId] = (state.bouquets[slot.recipeId] || 0) + 1;
-    state.bouquetQueue[slotIdx] = { recipeId: null, progress: 0 };
+    state.bouquetQueue[slotIdx] = { recipeId: null, progress: 0, readyAt: 0, wilted: false };
     addXp(r.xp);
     SFX.harvest();
     spawnFx(66, 56, `✨ Готов: ${r.name} (+${r.xp} XP)`);
@@ -4369,11 +4897,27 @@
   }
 
   function collectKitchenSlot(stationOrIdx) {
-    if (!requireActiveSession('забрать блюдо с плиты')) return;
     const slot = typeof stationOrIdx === 'string'
       ? getKitchenStationSlot(stationOrIdx)
       : state.kitchenQueue?.[stationOrIdx];
     if (!slot || !slot.recipeId || slot.progress < 1) return;
+    if (slot.spoiled) {
+      const r = KITCHEN_RECIPES[slot.recipeId];
+      slot.recipeId = null;
+      slot.progress = 0;
+      slot.lastStirAt = 0;
+      slot.perfect = false;
+      slot.readyAt = 0;
+      slot.spoiled = false;
+      SFX.plant();
+      showToast(`💨 Подгоревшее блюдо «${r?.name || 'блюдо'}» убрано с плиты (0 🪙).`);
+      renderHud();
+      renderRoomScene();
+      if (activeDrawer) renderDrawerContent();
+      saveState();
+      return;
+    }
+    if (!requireActiveSession('забрать блюдо с плиты')) return;
     const r = KITCHEN_RECIPES[slot.recipeId];
     const wasPerfect = Boolean(slot.perfect);
     const st = STOVE_STATIONS[slot.station || r?.station || 'oven'];
@@ -4382,6 +4926,8 @@
     slot.progress = 0;
     slot.lastStirAt = 0;
     slot.perfect = false;
+    slot.readyAt = 0;
+    slot.spoiled = false;
     const bonusXp = wasPerfect ? Math.round(r.xp * 1.2) : r.xp;
     addXp(bonusXp);
     if (wasPerfect) state.coins += 12;
@@ -4740,19 +5286,54 @@
         if (!r) return;
         const sp = counterSpots[spotCursor++];
         const done = slot.progress >= 1;
+        const wilted = Boolean(done && slot.wilted);
+        const nowMs = Date.now();
+        const remExpireMs = done && !wilted && slot.readyAt ? Math.max(0, EXPIRY_24H_MS - (nowMs - slot.readyAt)) : EXPIRY_24H_MS;
+        const warnExpire = done && !wilted && !isTimeProtected(nowMs) && remExpireMs <= WARN_6H_MS;
         const remSec = Math.ceil(((1 - slot.progress) * (r.craftSec || 1800)) / speed);
         const el = document.createElement('div');
-        el.className = `room-display-item ${done ? 'ready-pulse' : ''}`;
+        el.className = `room-display-item ${wilted ? 'item-wilted' : (done ? 'ready-pulse' : '')}${warnExpire ? ' expire-warn' : ''}`;
         el.style.left = sp.left;
         el.style.bottom = sp.bottom;
         el.style.width = sp.width;
+        const tagText = wilted
+          ? `🥀 Осыпался — убрать`
+          : done
+            ? (isTimeProtected(nowMs) ? `✨ Забрать: ${r.name} · 🧊` : (warnExpire ? `⚠️ Осыпается: ${formatCountdownShort(remExpireMs)}` : `✨ Забрать · ⏳ ${formatCountdownShort(remExpireMs)}`))
+            : `🎀 ${formatGrowTime(remSec)}`;
         el.innerHTML = `
           <img src="${r.img}" alt="${r.name}" draggable="false" style="${done ? '' : 'opacity:0.78'}" />
-          <span class="room-display-tag">${done ? `✨ Забрать: ${r.name}` : `🎀 ${formatGrowTime(remSec)}`}</span>
+          <span class="room-display-tag">${tagText}</span>
         `;
         el.addEventListener('click', () => (done ? collectBouquetSlot(idx) : openDrawer('bouquets')));
         roomLayerEl.appendChild(el);
       });
+
+      // Urgent Order of the Day Banner (if today's urgent order is a Bouquet!)
+      const uoBq = ensureUrgentOrder(Date.now());
+      if (uoBq && uoBq.kind === 'bouquet' && !uoBq.completed && !uoBq.expired && !isNightShiftMode()) {
+        const uInfo = getOrderItemInfo('bouquet', uoBq.itemId);
+        const uGuest = CAFE_GUESTS[uoBq.guestId] || CAFE_GUESTS.student;
+        if (uInfo) {
+          const uRem = Math.max(0, (uoBq.expiresAt || Date.now()) - Date.now());
+          const banner = document.createElement('div');
+          banner.className = `urgent-order-banner${uInfo.have > 0 ? ' ready-urgent' : ''}`;
+          banner.innerHTML = `
+            <img src="${uInfo.img}" alt="${uInfo.name}" />
+            <div class="urgent-order-meta">
+              <div class="urgent-order-head">⚡ Заказ дня · ⏳ ${isTimeProtected() ? '🧊 пауза' : formatCountdownShort(uRem)}</div>
+              <div class="urgent-order-desc">${uGuest.name}: <strong>${uInfo.name}</strong> → <strong>×2 🪙 + 🎁</strong></div>
+            </div>
+            <button type="button" class="btn-soft small ${uInfo.have > 0 ? 'chest-open-btn' : ''}">${uInfo.have > 0 ? '⚡ Отдать!' : 'Собрать'}</button>
+          `;
+          banner.querySelector('button').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (uInfo.have > 0) fulfillUrgentOrder();
+            else openDrawer('bouquets');
+          });
+          roomLayerEl.appendChild(banner);
+        }
+      }
 
       const crafted = Object.entries(state.bouquets || {}).filter(([, qty]) => qty > 0);
       crafted.forEach(([id, qty]) => {
@@ -4804,8 +5385,13 @@
           : `Нажми на ${st.name.toLowerCase()}, чтобы открыть поле готовки`;
 
         let pillHtml = '';
-        if (activeRecipe && done) {
-          pillHtml = `<span class="stove-pill done-pill"><img src="${activeRecipe.img}" alt="" />✨ Забрать!</span>`;
+        const spoiled = Boolean(activeRecipe && done && slot.spoiled);
+        const remExpireMs = activeRecipe && done && !spoiled && slot.readyAt ? Math.max(0, EXPIRY_24H_MS - (nowMs - slot.readyAt)) : EXPIRY_24H_MS;
+        const warnExpire = Boolean(activeRecipe && done && !spoiled && !isTimeProtected(nowMs) && remExpireMs <= WARN_6H_MS);
+        if (spoiled) {
+          pillHtml = `<span class="stove-pill spoiled-pill">💨 Подгорело — убрать</span>`;
+        } else if (activeRecipe && done) {
+          pillHtml = `<span class="stove-pill done-pill${warnExpire ? ' warn-pill' : ''}"><img src="${activeRecipe.img}" alt="" />${warnExpire ? `⚠️ ${formatCountdownShort(remExpireMs)}` : `✨ Забрать · ${isTimeProtected(nowMs) ? '🧊' : formatCountdownShort(remExpireMs)}`}</span>`;
         } else if (activeRecipe) {
           const remSec = Math.ceil(((1 - slot.progress) * (activeRecipe.cookSec || 1800)) / speed);
           pillHtml = stirReady
@@ -4989,6 +5575,32 @@
       counterBtn.textContent = '☕ Прилавок и альбом гостей';
       counterBtn.addEventListener('click', () => openDrawer('cafe'));
       roomLayerEl.appendChild(counterBtn);
+
+      // Urgent Order of the Day Banner (if today's urgent order is a Dish!)
+      const uoCf = ensureUrgentOrder(Date.now());
+      if (uoCf && uoCf.kind === 'dish' && !uoCf.completed && !uoCf.expired && !isNightShiftMode()) {
+        const uInfo = getOrderItemInfo('dish', uoCf.itemId);
+        const uGuest = CAFE_GUESTS[uoCf.guestId] || CAFE_GUESTS.student;
+        if (uInfo) {
+          const uRem = Math.max(0, (uoCf.expiresAt || Date.now()) - Date.now());
+          const banner = document.createElement('div');
+          banner.className = `urgent-order-banner${uInfo.have > 0 ? ' ready-urgent' : ''}`;
+          banner.innerHTML = `
+            <img src="${uInfo.img}" alt="${uInfo.name}" />
+            <div class="urgent-order-meta">
+              <div class="urgent-order-head">⚡ Заказ дня · ⏳ ${isTimeProtected() ? '🧊 пауза' : formatCountdownShort(uRem)}</div>
+              <div class="urgent-order-desc">${uGuest.name}: <strong>${uInfo.name}</strong> → <strong>×2 🪙 + 🎁</strong></div>
+            </div>
+            <button type="button" class="btn-soft small ${uInfo.have > 0 ? 'chest-open-btn' : ''}">${uInfo.have > 0 ? '⚡ Отдать!' : 'На Кухню'}</button>
+          `;
+          banner.querySelector('button').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (uInfo.have > 0) fulfillUrgentOrder();
+            else { switchZone('kitchen'); openDrawer('kitchen'); }
+          });
+          roomLayerEl.appendChild(banner);
+        }
+      }
       return;
     }
 
@@ -5070,13 +5682,26 @@
       } else {
         const plant = PLANTS[pot.plantId];
         const ready = pot.progress >= 1;
+        const wilted = Boolean(ready && pot.wilted);
         const canWaterNow = !ready && (state.breakWatersLeft || 0) > 0;
         const waterPct = 8 + getWateringCanBonus();
-        slot.classList.add(ready ? 'ready' : 'growing');
+        const remExpireMs = ready && !wilted && pot.readyAt ? Math.max(0, EXPIRY_24H_MS - (now - pot.readyAt)) : EXPIRY_24H_MS;
+        const warnExpire = Boolean(ready && !wilted && !isTimeProtected(now) && remExpireMs <= WARN_6H_MS);
+        slot.classList.add(wilted ? 'wilted' : (ready ? 'ready' : 'growing'));
+        if (warnExpire) slot.classList.add('expire-warn');
         if (canWaterNow) slot.classList.add('can-water');
         const spriteSrc = ready ? plant.img : './assets/plant-sprout.png';
         const remainingSec = Math.ceil(((1 - pot.progress) * plant.growSec) / speed);
         const pct = Math.min(100, Math.round(pot.progress * 100));
+        const statusText = wilted
+          ? `🥀 Завяло (${plant.name}) — убрать`
+          : ready
+            ? (isTimeProtected(now)
+              ? `✨ Собрать: ${plant.name} · 🧊`
+              : warnExpire
+                ? `⚠️ Вянет (${formatCountdownShort(remExpireMs)}): ${plant.name}`
+                : `✨ Собрать: ${plant.name} · ⏳ ${formatCountdownShort(remExpireMs)}`)
+            : `${plant.name} · ${formatGrowTime(remainingSec)}`;
 
         slot.innerHTML = `
           ${canWaterNow ? `<div class="pot-water-badge" title="Нажми на горшок, чтобы полить (+${waterPct}%)">💧 +${waterPct}%</div>` : ''}
@@ -5084,7 +5709,7 @@
             <img class="plant-sprite" src="${spriteSrc}" alt="${plant.name}" draggable="false" />
           </div>
           <div class="plant-status-pill">
-            <span class="plant-status-label">${ready ? `✨ Собрать: ${plant.name}` : `${plant.name} · ${formatGrowTime(remainingSec)}`}</span>
+            <span class="plant-status-label">${statusText}</span>
             ${ready ? '' : `<div class="plant-progress-bar"><div class="plant-progress-fill" style="width:${pct}%"></div></div>`}
           </div>
         `;
@@ -5114,10 +5739,12 @@
       const slot = plantersLayerEl.querySelector(`[data-pot-idx="${idx}"]`);
       if (!slot) return;
       const isReadyNow = pot.progress >= 1;
-      const wasReady = slot.classList.contains('ready');
+      const isWiltedNow = Boolean(isReadyNow && pot.wilted);
+      const wasReady = slot.classList.contains('ready') || slot.classList.contains('wilted');
+      const wasWilted = slot.classList.contains('wilted');
       const canWaterNow = !isReadyNow && (state.breakWatersLeft || 0) > 0;
       const hadWaterBadge = slot.classList.contains('can-water');
-      if (isReadyNow !== wasReady || canWaterNow !== hadWaterBadge) {
+      if (isReadyNow !== wasReady || isWiltedNow !== wasWilted || canWaterNow !== hadWaterBadge) {
         needFullRerender = true;
         return;
       }
@@ -5129,6 +5756,19 @@
         const fill = slot.querySelector('.plant-progress-fill');
         if (label) label.textContent = `${plant.name} · ${formatGrowTime(remainingSec)}`;
         if (fill) fill.style.width = `${pct}%`;
+      } else if (!isWiltedNow && pot.readyAt) {
+        const plant = PLANTS[pot.plantId];
+        const remExpireMs = Math.max(0, EXPIRY_24H_MS - (now - pot.readyAt));
+        const warnExpire = !isTimeProtected(now) && remExpireMs <= WARN_6H_MS;
+        slot.classList.toggle('expire-warn', warnExpire);
+        const label = slot.querySelector('.plant-status-label');
+        if (label) {
+          label.textContent = isTimeProtected(now)
+            ? `✨ Собрать: ${plant.name} · 🧊`
+            : warnExpire
+              ? `⚠️ Вянет (${formatCountdownShort(remExpireMs)}): ${plant.name}`
+              : `✨ Собрать: ${plant.name} · ⏳ ${formatCountdownShort(remExpireMs)}`;
+        }
       }
     });
 
@@ -5148,7 +5788,7 @@
       return;
     }
     state.sunlight -= plant.seedCost;
-    state.pots[potIdx] = { plantId, progress: 0.01 };
+    state.pots[potIdx] = { plantId, progress: 0.01, readyAt: 0, wilted: false };
     SFX.plant();
     const spot = getActivePotSpots()[potIdx];
     spawnFx(parseFloat(spot.left), 72, `🌱 ${plant.name}`);
@@ -5203,10 +5843,22 @@
   }
 
   function harvestPot(potIdx) {
-    if (!requireActiveSession('собрать урожай')) return;
     const pot = state.pots[potIdx];
     if (!pot || !pot.plantId || pot.progress < 1) return;
     const plant = PLANTS[pot.plantId];
+    if (pot.wilted) {
+      state.pots[potIdx] = { plantId: null, progress: 0, readyAt: 0, wilted: false };
+      SFX.plant();
+      const spot = getActivePotSpots()[potIdx];
+      spawnFx(parseFloat(spot.left), 68, `🥀 Убрано (0 🪙)`);
+      showToast(`🥀 Завядшее растение «${plant.name}» убрано — горшок снова свободен!`);
+      renderHud();
+      renderPlanters();
+      if (activeDrawer) renderDrawerContent();
+      saveState();
+      return;
+    }
+    if (!requireActiveSession('собрать урожай')) return;
     const doubleChance = state.upgrades.richSoil * 0.12;
     const isDouble = Math.random() < doubleChance;
     const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
@@ -5216,7 +5868,7 @@
     state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
     state.totalHarvests = (state.totalHarvests || 0) + 1;
     state.coins += coinGain;
-    state.pots[potIdx] = { plantId: null, progress: 0 };
+    state.pots[potIdx] = { plantId: null, progress: 0, readyAt: 0, wilted: false };
     addXp(plant.xp);
     SFX.harvest();
 
@@ -5263,12 +5915,13 @@
       spotEl.style.width = spot.width;
       spotEl.dataset.catId = cat.id;
 
-      const canPetGift = now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
+      const canPetGift = !cState.sulking && now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
       if (canPetGift) spotEl.classList.add('has-gift');
+      if (cState.sulking) spotEl.classList.add('cat-sulking');
 
       spotEl.innerHTML = `
         <img class="cat-sprite" src="${cat.img}" alt="${cat.name}" draggable="false" />
-        <div class="cat-tag">${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}</div>
+        <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'}` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`}</div>
       `;
 
       spotEl.addEventListener('click', (e) => {
@@ -5299,6 +5952,12 @@
     if (existingBubble) existingBubble.remove();
     const bubble = document.createElement('div');
     bubble.className = 'cat-bubble';
+    if (cState.sulking) {
+      bubble.textContent = `Фырк… меня 48ч не гладили! Дай вкусняшку в «🐱 Коты», и я сразу растаю…`;
+      spotEl.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 3800);
+      return;
+    }
     bubble.textContent = cat.quotes[Math.floor(Math.random() * cat.quotes.length)];
     spotEl.appendChild(bubble);
     setTimeout(() => bubble.remove(), 3600);
@@ -5343,7 +6002,7 @@
     const cState = state.cats[catId];
     if (!cat || !cState) return;
     const now = Date.now();
-    if (now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
+    if (!cState.sulking && now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
       const waitMin = Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - cState.lastTreatAt)) / 60000);
       showToast(`${cat.name} пока сыт${cat.female ? 'а' : ''} — угости через ${waitMin} мин.`);
       return;
@@ -5354,6 +6013,8 @@
     }
     state.dishes.catTreat -= 1;
     cState.lastTreatAt = now;
+    const wasSulking = Boolean(cState.sulking);
+    cState.sulking = false;
     const wasPresent = isCatPresent(catId, now);
     const wasPermanent = cState.permanent;
     if (cState.trust < CAT_MAX_TRUST) {
@@ -5372,7 +6033,9 @@
         window.ConservatoryMusic.playCozyPurr(true);
       }
     }
-    if (cState.permanent && !wasPermanent) {
+    if (wasSulking) {
+      showToast(`💖 ${cat.name} растаял${cat.female ? 'а' : ''} от печенья, простил${cat.female ? 'а' : ''} обиду и снова мурчит рядом!`);
+    } else if (cState.permanent && !wasPermanent) {
       showToast(`💖 ${cat.name} в восторге от печенья с кухни и теперь живёт во всех твоих комнатах навсегда!`);
     } else {
       showToast(`🐱 ${cat.name} в полном восторге от печенья с кухни! (+18 ♥ доверия, ${cState.trust}/${CAT_MAX_TRUST})`);
@@ -5427,7 +6090,7 @@
     if (!cat || !plant || !cState) return;
     const now = Date.now();
 
-    if (now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
+    if (!cState.sulking && now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
       const waitMin = Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - cState.lastTreatAt)) / 60000);
       showToast(`${cat.name} пока сыт${cat.female ? 'а' : ''} — угости через ${waitMin} мин.`);
       return;
@@ -5440,6 +6103,8 @@
     const eff = getTreatEffect(catId, plantId);
     state.basket[plantId] -= CAT_TREAT_COST_QTY;
     cState.lastTreatAt = now;
+    const wasSulking = Boolean(cState.sulking);
+    cState.sulking = false;
 
     const wasPresent = isCatPresent(catId, now);
     const wasPermanent = cState.permanent;
@@ -5462,7 +6127,9 @@
       }
     }
 
-    if (cState.permanent && !wasPermanent) {
+    if (wasSulking) {
+      showToast(`💖 ${cat.name} схрумкал${cat.female ? 'а' : ''} «${plant.name}», простил${cat.female ? 'а' : ''} обиду и снова дарит свои бонусы!`);
+    } else if (cState.permanent && !wasPermanent) {
       showToast(`💖 ${cat.name} в восторге и теперь живёт в твоей оранжерее навсегда!`);
     } else if (eff.isFav) {
       showToast(`💖 ${cat.name} обожает «${plant.name}»! (+${eff.trust} доверия, ${cState.trust}/${CAT_MAX_TRUST} · +${eff.xp} XP)`);
@@ -5689,29 +6356,35 @@
         const treatWaitMin = treatReady ? 0 : Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - (cState.lastTreatAt || 0))) / 60000);
         const filledHearts = Math.floor((cState.trust || 0) / 10);
         const hearts = '♥'.repeat(filledHearts) + '♡'.repeat(10 - filledHearts);
-        const isPickerOpen = openTreatCatId === cat.id && treatReady && !cState.permanent;
+        const isSulking = Boolean(cState.permanent && cState.sulking);
+        const isPickerOpen = openTreatCatId === cat.id && (isSulking || (treatReady && !cState.permanent));
 
         const card = document.createElement('div');
-        card.className = 'item-card cat-card';
+        card.className = `item-card cat-card${isSulking ? ' cat-card-sulking' : ''}`;
         card.innerHTML = `
           <div class="cat-card-top">
             <div class="item-thumb"><img src="${cat.img}" alt="${cat.name}" /></div>
             <div class="item-meta">
               <div class="item-title">
                 ${cat.name}
-                <span class="mini-badge">${cState.trust || 0}/${CAT_MAX_TRUST}</span>
+                <span class="mini-badge">${isSulking ? '😿 Обижен' : `${cState.trust || 0}/${CAT_MAX_TRUST}`}</span>
               </div>
               <div class="hearts-row" title="Доверие (${cState.trust || 0}/100)">${hearts}</div>
               <div class="item-desc">
-                ${cat.title} · +${cat.passiveCoinsPerMin} 🪙/мин${cat.growthBonus ? ` · +${Math.round(cat.growthBonus * 100)}% рост` : ''}
+                ${isSulking ? '😿 Не видел тебя 48ч и обиделся (бонус на паузе — дай любую вкусняшку!)' : `${cat.title} · +${cat.passiveCoinsPerMin} 🪙/мин${cat.growthBonus ? ` · +${Math.round(cat.growthBonus * 100)}% рост` : ''}`}
               </div>
               <div class="item-desc">
                 ${cState.permanent
-                  ? `<span class="cat-room-chip">📍 Сейчас в: ${ZONES[getCatRoom(cat.id)].icon} ${ZONES[getCatRoom(cat.id)].name}</span> · 🏡 живёт навсегда`
+                  ? `<span class="cat-room-chip">📍 Сейчас в: ${ZONES[getCatRoom(cat.id)].icon} ${ZONES[getCatRoom(cat.id)].name}</span> · ${isSulking ? 'ждёт вкусняшку' : '🏡 живёт навсегда'}`
                   : present ? `✨ В гостях ещё ${formatDuration(cState.presentUntil - now)} · ❤️ любит: ${favLabel}` : `❤️ Любимое: ${favLabel}`}
               </div>
               ${cState.permanent ? `
                 <div class="item-actions">
+                  ${isSulking ? `
+                    <button type="button" class="btn-soft small chest-open-btn" data-action="toggle-treat">
+                      ${isPickerOpen ? '✕ Закрыть выбор' : '🍪 Помириться вкусняшкой'}
+                    </button>
+                  ` : ''}
                   <button type="button" class="btn-soft small" data-action="visit-cat-room">
                     Пойти к коту (${ZONES[getCatRoom(cat.id)].icon} ${ZONES[getCatRoom(cat.id)].name}) →
                   </button>
@@ -5953,6 +6626,34 @@
         exitInlineBtn.addEventListener('click', () => clearShopPreview());
         drawerBodyEl.appendChild(exitInlineBtn);
       }
+
+      // Freeze 1-Day Protection Card (available in EVERY room's shop!)
+      const frzTokens = state.freezeTokens || 0;
+      const frzActive = isFreezeActive(now);
+      const freezeShopCard = document.createElement('div');
+      freezeShopCard.className = 'item-card freeze-shop-card';
+      freezeShopCard.innerHTML = `
+        <div class="swatch-thumb" style="background:linear-gradient(135deg,#e2f2ff,#d6e4ff)">🧊</div>
+        <div class="item-meta">
+          <div class="item-title">
+            Заморозка на 1 день
+            <span class="mini-badge">В запасе: ${frzTokens}/${FREEZE_MAX_STOCK}</span>
+          </div>
+          <div class="item-desc">${frzActive
+            ? `✨ Активна ещё ${formatCountdownShort(state.freezeUntil - now)} — все 24ч/48ч таймеры, коты и серия на паузе!`
+            : 'Если заболела или выходной: ставит на паузу цветы, плиту, букеты, котов, пыль и 🔥 серию на 24 часа.'}</div>
+          <div class="item-actions">
+            <button type="button" class="btn-soft small" data-frz="buy" ${frzTokens >= FREEZE_MAX_STOCK || state.coins < FREEZE_PRICE ? 'disabled' : ''}>
+              Купить · ${FREEZE_PRICE} 🪙
+            </button>
+            ${frzTokens > 0 ? `<button type="button" class="btn-soft small chest-open-btn" data-frz="use">${frzActive ? '+24ч к паузе' : 'Активировать 24ч'}</button>` : ''}
+          </div>
+        </div>
+      `;
+      freezeShopCard.querySelector('[data-frz="buy"]').addEventListener('click', buyFreezeToken);
+      const useFrzShopBtn = freezeShopCard.querySelector('[data-frz="use"]');
+      if (useFrzShopBtn) useFrzShopBtn.addEventListener('click', activateFreeze24h);
+      drawerBodyEl.appendChild(freezeShopCard);
 
       if (room === 'greenhouse') {
         if (!['walls', 'table', 'pots', 'decor'].includes(activeShopTab)) activeShopTab = 'walls';
@@ -7414,9 +8115,11 @@
     state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + totalWaters);
     state.breakWatersMax = WATER_MAX_CHARGES;
 
-    // Big epic homework rewards a real Chest!
+    // Big epic homework rewards a real Chest + Daily Study Streak (Wood every day, Rare every 7d, Legendary every 14d) + Clean Dusty Windows!
     let droppedChestTier = null;
+    let streakRes = { streakDays: state.streak?.days || 0, streakChest: null, cleanedWindows: false };
     if (!isDemo) {
+      streakRes = recordDailyStudyStreak(now);
       if (tier === 'epic') {
         droppedChestTier = (Number(effortScore) >= 10 || crit) ? 'sun' : 'floral';
       } else if (tier === 'rich' && Math.random() < 0.35) {
@@ -7425,6 +8128,10 @@
       if (droppedChestTier) {
         state.chests[droppedChestTier] = (state.chests[droppedChestTier] || 0) + 1;
       }
+    } else if (state.windowsDusty) {
+      state.windowsDusty = false;
+      state.lastCleanedAt = now;
+      streakRes.cleanedWindows = true;
     }
 
     addXp(xpGain);
@@ -7440,7 +8147,14 @@
 
     spawnFx(50, 29, `${crit ? '🌟 КРИТ! ' : `${cfg.label} · `}+${sunGain} ☀️  +${coinGain} 🪙`);
     spawnFx(50, 41, `☀️ Смена открыта на 1 час · +${totalWaters} 💧 (+${waterPct}%)`);
-    if (droppedChestTier) {
+    if (streakRes.cleanedWindows) {
+      spawnFx(50, 52, '✨ Окна оранжереи снова сияют!');
+    }
+    if (streakRes.streakChest) {
+      const sDef = CHESTS[streakRes.streakChest];
+      const extraEpic = droppedChestTier ? ` + ${CHESTS[droppedChestTier].name} за мега-труд!` : '';
+      showToast(`🔥 Серия ${streakRes.streakDays} дн.! Награда дня: ${sDef.name} (${sDef.rarityLabel})${extraEpic} (+${sunGain} ☀️, +${coinGain} 🪙)`);
+    } else if (droppedChestTier) {
       const cDef = CHESTS[droppedChestTier];
       showToast(`🎁 За огромную домашку выпал ${cDef.name} (${cDef.rarityLabel})! Открой «Сундуки» внизу!`);
     } else {
@@ -7979,39 +8693,72 @@
   // ===== Main Tick Loop (Synchronized Plants + Kitchen + Bouquets + Café Dining + Wandering Cats) =====
   function tickGame() {
     const now = Date.now();
-    const dtSec = Math.min(3600, Math.max(0, (now - (state.lastTickAt || now)) / 1000));
+    const dtMs = Math.max(0, now - (state.lastTickAt || now));
+    const dtSec = Math.min(3600, dtMs / 1000);
     state.lastTickAt = now;
+    state.lastVisitAt = now;
     let anyRoomProgressFinished = false;
+    const protectedNow = isTimeProtected(now);
 
     if (dtSec > 0) {
       const coinsPerSec = getPassiveCoinsPerMin(now) / 60;
       state.coins += coinsPerSec * dtSec;
 
       const speed = getGrowthSpeedMultiplier(now);
-      // 1. Plants in Conservatory
+      // 1. Plants in Conservatory (+24h wilt timer once mature!)
       state.pots.forEach((pot) => {
         if (pot.plantId && pot.progress < 1) {
           const plant = PLANTS[pot.plantId];
           pot.progress = Math.min(1, pot.progress + (dtSec * speed) / plant.growSec);
+          if (pot.progress >= 1 && !pot.readyAt) pot.readyAt = now;
+        } else if (pot.plantId && pot.progress >= 1 && !pot.wilted) {
+          if (!pot.readyAt) pot.readyAt = now;
+          if (protectedNow) {
+            pot.readyAt += dtMs;
+          } else if (now - pot.readyAt >= EXPIRY_24H_MS) {
+            pot.wilted = true;
+          }
         }
       });
-      // 2. Kitchen Cooking Slots (synced!)
+      // 2. Kitchen Cooking Slots (synced + 24h spoil timer once cooked!)
       (state.kitchenQueue || []).forEach((slot) => {
         if (slot.recipeId && slot.progress < 1) {
           const r = KITCHEN_RECIPES[slot.recipeId];
           if (r) {
             slot.progress = Math.min(1, slot.progress + (dtSec * speed) / (r.cookSec || 1800));
-            if (slot.progress >= 1 && state.currentZone === 'kitchen') anyRoomProgressFinished = true;
+            if (slot.progress >= 1) {
+              if (!slot.readyAt) slot.readyAt = now;
+              if (state.currentZone === 'kitchen') anyRoomProgressFinished = true;
+            }
+          }
+        } else if (slot.recipeId && slot.progress >= 1 && !slot.spoiled) {
+          if (!slot.readyAt) slot.readyAt = now;
+          if (protectedNow) {
+            slot.readyAt += dtMs;
+          } else if (now - slot.readyAt >= EXPIRY_24H_MS) {
+            slot.spoiled = true;
+            if (state.currentZone === 'kitchen') anyRoomProgressFinished = true;
           }
         }
       });
-      // 3. Bouquet Crafting Slots (synced!)
+      // 3. Bouquet Crafting Slots (synced + 24h wither timer once crafted!)
       (state.bouquetQueue || []).forEach((slot) => {
         if (slot.recipeId && slot.progress < 1) {
           const r = BOUQUET_RECIPES[slot.recipeId];
           if (r) {
             slot.progress = Math.min(1, slot.progress + (dtSec * speed) / (r.craftSec || 1800));
-            if (slot.progress >= 1 && state.currentZone === 'bouquets') anyRoomProgressFinished = true;
+            if (slot.progress >= 1) {
+              if (!slot.readyAt) slot.readyAt = now;
+              if (state.currentZone === 'bouquets') anyRoomProgressFinished = true;
+            }
+          }
+        } else if (slot.recipeId && slot.progress >= 1 && !slot.wilted) {
+          if (!slot.readyAt) slot.readyAt = now;
+          if (protectedNow) {
+            slot.readyAt += dtMs;
+          } else if (now - slot.readyAt >= EXPIRY_24H_MS) {
+            slot.wilted = true;
+            if (state.currentZone === 'bouquets') anyRoomProgressFinished = true;
           }
         }
       });
@@ -8025,6 +8772,22 @@
           }
         }
       });
+      // 5. Urgent Order & 48h Window Dust (paused while frozen/on vacation!)
+      if (protectedNow) {
+        state.lastCleanedAt = (state.lastCleanedAt || now) + dtMs;
+        if (state.urgentOrder && !state.urgentOrder.completed && !state.urgentOrder.expired && state.urgentOrder.expiresAt) {
+          state.urgentOrder.expiresAt += dtMs;
+        }
+      } else {
+        if (!state.windowsDusty && now - (state.lastCleanedAt || now) >= DUST_48H_MS) {
+          state.windowsDusty = true;
+        }
+        const prevUoExpired = Boolean(state.urgentOrder?.expired);
+        ensureUrgentOrder(now);
+        if (!prevUoExpired && state.urgentOrder?.expired && (state.currentZone === 'cafe' || state.currentZone === 'bouquets')) {
+          anyRoomProgressFinished = true;
+        }
+      }
     }
 
     renderHud();
@@ -8087,6 +8850,9 @@
     if (lightPopoverEl && !lightPopoverEl.hidden && !lightPopoverEl.contains(e.target) && !lightPopoverBtn.contains(e.target)) {
       lightPopoverEl.hidden = true;
     }
+    if (streakPopoverEl && !streakPopoverEl.hidden && !streakPopoverEl.contains(e.target) && !streakPopoverBtn.contains(e.target)) {
+      streakPopoverEl.hidden = true;
+    }
     if (!musicPopoverEl.hidden && !musicPopoverEl.contains(e.target) && !musicPopoverBtn.contains(e.target)) {
       musicPopoverEl.hidden = true;
     }
@@ -8101,8 +8867,28 @@
       closePotPopover();
       musicPopoverEl.hidden = true;
       if (levelPopoverEl) levelPopoverEl.hidden = true;
+      if (streakPopoverEl) streakPopoverEl.hidden = true;
       renderLightPopover();
       lightPopoverEl.hidden = !lightPopoverEl.hidden;
+    });
+  }
+
+  if (streakPopoverBtn) {
+    streakPopoverBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePotPopover();
+      musicPopoverEl.hidden = true;
+      if (lightPopoverEl) lightPopoverEl.hidden = true;
+      if (levelPopoverEl) levelPopoverEl.hidden = true;
+      renderStreakPopover();
+      streakPopoverEl.hidden = !streakPopoverEl.hidden;
+    });
+  }
+
+  const closeStreakPopoverBtn = document.getElementById('closeStreakPopoverBtn');
+  if (closeStreakPopoverBtn) {
+    closeStreakPopoverBtn.addEventListener('click', () => {
+      if (streakPopoverEl) streakPopoverEl.hidden = true;
     });
   }
 
@@ -8538,6 +9324,7 @@
       closeCookingField();
       closePotPopover();
       if (lightPopoverEl) lightPopoverEl.hidden = true;
+      if (streakPopoverEl) streakPopoverEl.hidden = true;
       musicPopoverEl.hidden = true;
       if (levelPopoverEl) levelPopoverEl.hidden = true;
       closeDrawer();
@@ -8564,6 +9351,7 @@
   }
 
   // ===== Boot =====
+  applyAwayConsequences();
   lastNotifiedReadyAch = getReadyAchievements().length;
   syncStageRect();
   initMotes();
