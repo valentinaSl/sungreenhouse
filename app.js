@@ -1114,6 +1114,7 @@
       v18HashResetDone: true,
       lastTickAt: now,
       lastVisitAt: now,
+      lastCatCareAt: now,
       lastCleanedAt: now,
       windowsDusty: false,
       freezeTokens: 0,
@@ -1359,6 +1360,7 @@
       };
       const nowInit = Date.now();
       merged.lastVisitAt = Number(parsed.lastVisitAt) || Number(parsed.lastTickAt) || nowInit;
+      merged.lastCatCareAt = Number(parsed.lastCatCareAt) || merged.lastVisitAt;
       merged.lastCleanedAt = Number(parsed.lastCleanedAt) || Number(parsed.lastVisitAt) || nowInit;
       merged.windowsDusty = Boolean(parsed.windowsDusty);
       merged.freezeTokens = Math.max(0, Math.min(3, Math.floor(Number(parsed.freezeTokens) || 0)));
@@ -2249,6 +2251,7 @@
     const cleanedWindows = Boolean(state.windowsDusty);
     state.windowsDusty = false;
     state.lastCleanedAt = now;
+    state.lastCatCareAt = now;
     state.lastVisitAt = now;
 
     const todayKey = getLocalDayKey(now);
@@ -3882,9 +3885,17 @@
       }
     }
 
+    const dustRemMs = Math.max(0, DUST_48H_MS - (now - (state.lastCleanedAt || now)));
+    const dustFreshPct = Math.max(0, Math.min(100, Math.round((dustRemMs / DUST_48H_MS) * 100)));
     const dustHtml = state.windowsDusty
-      ? `<div class="streak-card streak-card-warn"><div class="streak-card-title">🕸 Окна запылились (48ч без учёбы)</div><div class="streak-card-sub">Рост растений замедлен на −30%. Сдай любую учебную работу, чтобы окна снова засияли!</div></div>`
-      : `<div class="streak-mini-row"><span>✨ Окна чистые</span><span class="streak-mini-ok">рост 100%</span></div>`;
+      ? `<div class="streak-card streak-card-warn"><div class="streak-card-title">🕸 Окна оранжереи запылились (48ч)</div><div class="streak-card-sub">Рост растений замедлен на −30%. Сдай любую учебную работу, чтобы окна снова засияли!</div></div>`
+      : `<div class="streak-card streak-card-done">
+           <div class="streak-card-title">✨ Окна оранжереи чистые · рост 100%</div>
+           <div class="streak-card-sub">${isTimeProtected(now)
+             ? '🧊 На паузе (заморозка / каникулы) — пыль не садится!'
+             : `До запыления (48ч): осталось <strong>${formatCountdownShort(dustRemMs)}</strong>`}</div>
+           <div class="streak-bar dust-fresh-bar"><div class="streak-bar-fill dust-fresh-fill" style="width:${dustFreshPct}%"></div></div>
+         </div>`;
 
     const freezeHtml = `
       <div class="streak-card streak-card-ice">
@@ -5299,9 +5310,13 @@
         const tagText = wilted
           ? `🥀 Осыпался — убрать`
           : done
-            ? (isTimeProtected(nowMs) ? `✨ Забрать: ${r.name} · 🧊` : (warnExpire ? `⚠️ Осыпается: ${formatCountdownShort(remExpireMs)}` : `✨ Забрать · ⏳ ${formatCountdownShort(remExpireMs)}`))
+            ? (warnExpire ? `⚠️ Осыпается: ${r.name}` : `✨ Забрать: ${r.name}`)
             : `🎀 ${formatGrowTime(remSec)}`;
+        const hoverTipHtml = done && !wilted
+          ? `<span class="expire-hover-tip">${isTimeProtected(nowMs) ? '🧊 Заморозка — не осыплется' : `⏳ Свежий ещё: ${formatCountdownShort(remExpireMs)}`}</span>`
+          : '';
         el.innerHTML = `
+          ${hoverTipHtml}
           <img src="${r.img}" alt="${r.name}" draggable="false" style="${done ? '' : 'opacity:0.78'}" />
           <span class="room-display-tag">${tagText}</span>
         `;
@@ -5385,13 +5400,15 @@
           : `Нажми на ${st.name.toLowerCase()}, чтобы открыть поле готовки`;
 
         let pillHtml = '';
+        let hoverTipHtml = '';
         const spoiled = Boolean(activeRecipe && done && slot.spoiled);
         const remExpireMs = activeRecipe && done && !spoiled && slot.readyAt ? Math.max(0, EXPIRY_24H_MS - (nowMs - slot.readyAt)) : EXPIRY_24H_MS;
         const warnExpire = Boolean(activeRecipe && done && !spoiled && !isTimeProtected(nowMs) && remExpireMs <= WARN_6H_MS);
         if (spoiled) {
           pillHtml = `<span class="stove-pill spoiled-pill">💨 Подгорело — убрать</span>`;
         } else if (activeRecipe && done) {
-          pillHtml = `<span class="stove-pill done-pill${warnExpire ? ' warn-pill' : ''}"><img src="${activeRecipe.img}" alt="" />${warnExpire ? `⚠️ ${formatCountdownShort(remExpireMs)}` : `✨ Забрать · ${isTimeProtected(nowMs) ? '🧊' : formatCountdownShort(remExpireMs)}`}</span>`;
+          pillHtml = `<span class="stove-pill done-pill${warnExpire ? ' warn-pill' : ''}"><img src="${activeRecipe.img}" alt="" />${warnExpire ? '⚠️ Забрать скорей!' : '✨ Забрать!'}</span>`;
+          hoverTipHtml = `<span class="expire-hover-tip">${isTimeProtected(nowMs) ? '🧊 Заморозка — не подгорит' : `⏳ До подгорания: ${formatCountdownShort(remExpireMs)}`}</span>`;
         } else if (activeRecipe) {
           const remSec = Math.ceil(((1 - slot.progress) * (activeRecipe.cookSec || 1800)) / speed);
           pillHtml = stirReady
@@ -5402,7 +5419,7 @@
         }
 
         const steamHtml = activeRecipe && st.steam ? '<span class="stove-steam" aria-hidden="true"><i></i><i></i><i></i></span>' : '';
-        spot.innerHTML = `${steamHtml}${pillHtml}`;
+        spot.innerHTML = `${hoverTipHtml}${steamHtml}${pillHtml}`;
 
         spot.addEventListener('click', () => {
           if (isShopPreviewActive()) return;
@@ -5696,14 +5713,14 @@
         const statusText = wilted
           ? `🥀 Завяло (${plant.name}) — убрать`
           : ready
-            ? (isTimeProtected(now)
-              ? `✨ Собрать: ${plant.name} · 🧊`
-              : warnExpire
-                ? `⚠️ Вянет (${formatCountdownShort(remExpireMs)}): ${plant.name}`
-                : `✨ Собрать: ${plant.name} · ⏳ ${formatCountdownShort(remExpireMs)}`)
+            ? (warnExpire ? `⚠️ Вянет: ${plant.name}` : `✨ Собрать: ${plant.name}`)
             : `${plant.name} · ${formatGrowTime(remainingSec)}`;
+        const hoverTipHtml = ready && !wilted
+          ? `<div class="expire-hover-tip">${isTimeProtected(now) ? '🧊 Заморозка — не завянет' : `⏳ Осталось жить: ${formatCountdownShort(remExpireMs)}`}</div>`
+          : '';
 
         slot.innerHTML = `
+          ${hoverTipHtml}
           ${canWaterNow ? `<div class="pot-water-badge" title="Нажми на горшок, чтобы полить (+${waterPct}%)">💧 +${waterPct}%</div>` : ''}
           <div class="plant-sprite-wrap">
             <img class="plant-sprite" src="${spriteSrc}" alt="${plant.name}" draggable="false" />
@@ -5763,11 +5780,13 @@
         slot.classList.toggle('expire-warn', warnExpire);
         const label = slot.querySelector('.plant-status-label');
         if (label) {
-          label.textContent = isTimeProtected(now)
-            ? `✨ Собрать: ${plant.name} · 🧊`
-            : warnExpire
-              ? `⚠️ Вянет (${formatCountdownShort(remExpireMs)}): ${plant.name}`
-              : `✨ Собрать: ${plant.name} · ⏳ ${formatCountdownShort(remExpireMs)}`;
+          label.textContent = warnExpire ? `⚠️ Вянет: ${plant.name}` : `✨ Собрать: ${plant.name}`;
+        }
+        const tip = slot.querySelector('.expire-hover-tip');
+        if (tip) {
+          tip.textContent = isTimeProtected(now)
+            ? '🧊 Заморозка — не завянет'
+            : `⏳ Осталось жить: ${formatCountdownShort(remExpireMs)}`;
         }
       }
     });
@@ -5920,8 +5939,9 @@
       if (cState.sulking) spotEl.classList.add('cat-sulking');
 
       spotEl.innerHTML = `
+        ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">💢 обида</div>' : ''}
         <img class="cat-sprite" src="${cat.img}" alt="${cat.name}" draggable="false" />
-        <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'}` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`}</div>
+        <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`}</div>
       `;
 
       spotEl.addEventListener('click', (e) => {
@@ -5964,6 +5984,7 @@
 
     if (now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS) {
       cState.lastPetAt = now;
+      state.lastCatCareAt = now;
       const perks = getLevelPerks(state.level);
       const trustGain = 4 + state.upgrades.cozyCushions;
       const bonusCoins = Math.round((4 + state.upgrades.cozyCushions * 2) * (1 + perks.coinBonus));
@@ -6013,6 +6034,7 @@
     }
     state.dishes.catTreat -= 1;
     cState.lastTreatAt = now;
+    state.lastCatCareAt = now;
     const wasSulking = Boolean(cState.sulking);
     cState.sulking = false;
     const wasPresent = isCatPresent(catId, now);
@@ -6103,6 +6125,7 @@
     const eff = getTreatEffect(catId, plantId);
     state.basket[plantId] -= CAT_TREAT_COST_QTY;
     cState.lastTreatAt = now;
+    state.lastCatCareAt = now;
     const wasSulking = Boolean(cState.sulking);
     cState.sulking = false;
 
@@ -6346,6 +6369,40 @@
       intro.className = 'drawer-intro';
       intro.textContent = 'Угостить кота можно любым урожаем (3 шт.): за любимое он даёт максимум доверия, а за обычное — поменьше (чем дольше растёт растение, тем приятнее коту).';
       drawerBodyEl.appendChild(intro);
+
+      // Unified Cat Attention Timer Card inside Cat Catalog!
+      const sinceCareMs = Math.max(0, now - (state.lastCatCareAt || now));
+      const rem24Ms = Math.max(0, CAT_DECAY_24H_MS - sinceCareMs);
+      const rem48Ms = Math.max(0, CAT_SULK_48H_MS - sinceCareMs);
+      const pct24 = Math.max(0, Math.min(100, Math.round((rem24Ms / CAT_DECAY_24H_MS) * 100)));
+      const pct48 = Math.max(0, Math.min(100, Math.round((rem48Ms / CAT_SULK_48H_MS) * 100)));
+      const protCats = isTimeProtected(now);
+      const sulkingCount = Object.values(CATS).filter((c) => state.cats[c.id]?.permanent && state.cats[c.id]?.sulking).length;
+
+      const catTimerCard = document.createElement('div');
+      catTimerCard.className = `cats-timer-banner${sulkingCount > 0 ? ' has-sulking' : ''}`;
+      catTimerCard.innerHTML = `
+        <div class="cats-timer-head">
+          <span>⏳ Единый таймер внимания котиков</span>
+          <span class="cats-timer-pill">${protCats ? '🧊 На паузе' : (sulkingCount > 0 ? `😿 Обиделись: ${sulkingCount}` : '🐾 Всё хорошо')}</span>
+        </div>
+        <div class="cats-timer-row">
+          <div class="cats-timer-labels">
+            <span>🐾 Неприрученные (−1 ♥ через 24ч)</span>
+            <strong>${protCats ? '🧊 пауза' : formatCountdownShort(rem24Ms)}</strong>
+          </div>
+          <div class="cats-timer-bar"><div class="cats-timer-fill" style="width:${pct24}%"></div></div>
+        </div>
+        <div class="cats-timer-row">
+          <div class="cats-timer-labels">
+            <span>🏡 Постоянные (обида через 48ч)</span>
+            <strong>${protCats ? '🧊 пауза' : formatCountdownShort(rem48Ms)}</strong>
+          </div>
+          <div class="cats-timer-bar"><div class="cats-timer-fill perm-fill" style="width:${pct48}%"></div></div>
+        </div>
+        <div class="cats-timer-hint">Таймер обновляется, когда гладишь, угощаешь любого котика или сдаёшь учёбу.</div>
+      `;
+      drawerBodyEl.appendChild(catTimerCard);
 
       Object.values(CATS).filter((cat) => isCatUnlocked(cat.id)).forEach((cat) => {
         const cState = state.cats[cat.id];
@@ -8775,6 +8832,7 @@
       // 5. Urgent Order & 48h Window Dust (paused while frozen/on vacation!)
       if (protectedNow) {
         state.lastCleanedAt = (state.lastCleanedAt || now) + dtMs;
+        state.lastCatCareAt = (state.lastCatCareAt || now) + dtMs;
         if (state.urgentOrder && !state.urgentOrder.completed && !state.urgentOrder.expired && state.urgentOrder.expiresAt) {
           state.urgentOrder.expiresAt += dtMs;
         }

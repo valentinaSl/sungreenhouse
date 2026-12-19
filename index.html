@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=49" />
+  <link rel="stylesheet" href="./style.css?v=50" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -49,13 +49,17 @@
 
         <!-- Subtle Dusty Windows Overlay (triggers after 48h away; cleared on study) -->
         <div class="dust-overlay" id="dustOverlay" hidden aria-hidden="true">
-          <svg class="cobweb cobweb-tl" viewBox="0 0 140 140" fill="none">
-            <path d="M0 0 L140 0 M0 0 L125 46 M0 0 L95 95 M0 0 L46 125 M0 0 L0 140" stroke="rgba(255,250,242,0.55)" stroke-width="1.2"/>
-            <path d="M28 0 Q24 18 19 19 Q18 24 0 28 M58 0 Q50 36 40 40 Q36 50 0 58 M92 0 Q78 58 64 64 Q58 78 0 92 M122 0 Q104 78 86 86 Q78 104 0 122" stroke="rgba(255,250,242,0.42)" stroke-width="1"/>
+          <svg class="cobweb cobweb-tl" viewBox="0 0 210 210" fill="none">
+            <path d="M0 0 L205 0 M0 0 L185 56 M0 0 L146 146 M0 0 L68 188 M0 0 L0 205" stroke="rgba(255,251,244,0.72)" stroke-width="1.6"/>
+            <path d="M36 0 Q30 22 24 24 Q22 30 0 36 M76 0 Q64 46 52 52 Q46 64 0 76 M118 0 Q100 74 82 82 Q74 100 0 118 M160 0 Q136 102 112 112 Q102 136 0 160 M196 0 Q168 126 140 140 Q126 168 0 196" stroke="rgba(255,251,244,0.58)" stroke-width="1.25"/>
+            <line x1="114" y1="84" x2="114" y2="128" stroke="rgba(255,251,244,0.65)" stroke-width="1.1"/>
+            <circle cx="114" cy="133" r="4.5" fill="rgba(96,74,62,0.78)"/>
+            <circle cx="114" cy="127" r="2.6" fill="rgba(96,74,62,0.78)"/>
+            <path d="M110 131 L104 127 M110 134 L103 135 M110 136 L105 141 M118 131 L124 127 M118 134 L125 135 M118 136 L123 141" stroke="rgba(96,74,62,0.72)" stroke-width="1.1" stroke-linecap="round"/>
           </svg>
-          <svg class="cobweb cobweb-tr" viewBox="0 0 140 140" fill="none">
-            <path d="M0 0 L140 0 M0 0 L125 46 M0 0 L95 95 M0 0 L46 125 M0 0 L0 140" stroke="rgba(255,250,242,0.55)" stroke-width="1.2"/>
-            <path d="M28 0 Q24 18 19 19 Q18 24 0 28 M58 0 Q50 36 40 40 Q36 50 0 58 M92 0 Q78 58 64 64 Q58 78 0 92 M122 0 Q104 78 86 86 Q78 104 0 122" stroke="rgba(255,250,242,0.42)" stroke-width="1"/>
+          <svg class="cobweb cobweb-tr" viewBox="0 0 210 210" fill="none">
+            <path d="M0 0 L205 0 M0 0 L185 56 M0 0 L146 146 M0 0 L68 188 M0 0 L0 205" stroke="rgba(255,251,244,0.72)" stroke-width="1.6"/>
+            <path d="M36 0 Q30 22 24 24 Q22 30 0 36 M76 0 Q64 46 52 52 Q46 64 0 76 M118 0 Q100 74 82 82 Q74 100 0 118 M160 0 Q136 102 112 112 Q102 136 0 160 M196 0 Q168 126 140 140 Q126 168 0 196" stroke="rgba(255,251,244,0.58)" stroke-width="1.25"/>
           </svg>
         </div>
         <div class="dust-status-pill" id="dustStatusPill" hidden>
@@ -456,7 +460,7 @@
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   </div>
 
-  <script src="./music.js?v=49"></script>
-  <script src="./app.js?v=49"></script>
+  <script src="./music.js?v=50"></script>
+  <script src="./app.js?v=50"></script>
 </body>
 </html>

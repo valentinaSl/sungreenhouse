@@ -5108,3 +5108,158 @@ html, body {
   border-color: rgba(136, 182, 228, 0.62) !important;
   margin-bottom: 10px;
 }
+
+
+/* ===== v50: Hover-only Expiry Tooltips, Unified Cat Catalog Timer & Enhanced Dust/Sulking ===== */
+.expire-hover-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translate(-50%, 6px);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.97);
+  border: 1.5px solid rgba(224, 174, 118, 0.72);
+  box-shadow: 0 8px 20px rgba(84, 58, 42, 0.2);
+  color: #6b462e;
+  font-family: 'Nunito', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 36;
+}
+
+.planter-slot:hover .expire-hover-tip,
+.stove-hotspot:hover .expire-hover-tip,
+.room-display-item:hover .expire-hover-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.planter-slot.expire-warn .expire-hover-tip,
+.room-display-item.expire-warn .expire-hover-tip {
+  background: linear-gradient(135deg, #fff1da, #fde0b8);
+  border-color: rgba(226, 134, 62, 0.8);
+  color: #8c3d12;
+}
+
+.dust-fresh-bar {
+  margin: 4px 0 0;
+  height: 6px;
+  background: rgba(132, 184, 140, 0.24);
+}
+
+.dust-fresh-fill {
+  background: linear-gradient(90deg, #7cc289, #a8d696);
+}
+
+.cobweb {
+  width: 215px;
+  height: 215px;
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 4px rgba(86, 66, 52, 0.18));
+}
+
+.cat-sulk-badge {
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  transform: translateX(-50%);
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff1f5, #fadce6);
+  border: 1.3px solid rgba(206, 126, 154, 0.72);
+  box-shadow: 0 4px 12px rgba(122, 62, 86, 0.2);
+  color: #853554;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.cats-timer-banner {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff8ef, #f9efe2);
+  border: 1.5px solid rgba(220, 178, 138, 0.6);
+  box-shadow: 0 6px 16px rgba(96, 68, 52, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cats-timer-banner.has-sulking {
+  background: linear-gradient(145deg, #fff4f7, #fce6ee);
+  border-color: rgba(212, 132, 158, 0.65);
+}
+
+.cats-timer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--wood);
+}
+
+.cats-timer-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(204, 168, 134, 0.55);
+  font-size: 11px;
+  font-weight: 800;
+  color: #6b4e3c;
+  white-space: nowrap;
+}
+
+.cats-timer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cats-timer-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.8px;
+  font-weight: 700;
+  color: var(--wood-soft);
+}
+
+.cats-timer-labels strong {
+  color: var(--wood);
+  font-weight: 900;
+}
+
+.cats-timer-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(196, 162, 130, 0.24);
+  overflow: hidden;
+}
+
+.cats-timer-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f0a462, #e87a7a);
+  transition: width 0.35s ease;
+}
+
+.cats-timer-fill.perm-fill {
+  background: linear-gradient(90deg, #b89ae0, #e692b4);
+}
+
+.cats-timer-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8c6d58;
+  line-height: 1.35;
+}
