@@ -240,6 +240,7 @@
       title: 'Рыжий соня в шапочке-акуле',
       img: './assets/cat-peach.png',
       spot: { left: '75.5%', bottom: '32.2%', width: '9.4%' },
+      sadFace: { x: 27.5, y: 48.5, w: 36 },
       favPlant: 'strawberry',
       lureSunCost: 45,
       passiveCoinsPerMin: 1.2,
@@ -258,6 +259,7 @@
       title: 'Белоснежка в розовом чепчике',
       img: './assets/cat-zefir.png',
       spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
+      sadFace: { x: 42.5, y: 28.5, w: 36 },
       favPlant: 'peony',
       lureSunCost: 65,
       passiveCoinsPerMin: 1.8,
@@ -274,7 +276,8 @@
       name: 'Барон',
       title: 'Шоколадный интеллигент в очках',
       img: './assets/cat-baron.png',
-      spot: { left: '44.0%', bottom: '22.5%', width: '8.2%' },
+      spot: { left: '31.5%', bottom: '25.2%', width: '8.2%' },
+      sadFace: { x: 46.5, y: 25.5, w: 40 },
       favPlant: 'lavender',
       lureSunCost: 90,
       passiveCoinsPerMin: 2.5,
@@ -293,6 +296,7 @@
       title: 'Трёхцветный гурман в берете',
       img: './assets/cat-muffin.png',
       spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
+      sadFace: { x: 59.5, y: 33.5, w: 34 },
       favPlant: 'tulip',
       lureSunCost: 50,
       passiveCoinsPerMin: 1.5,
@@ -312,6 +316,7 @@
       title: 'Полосатая садовница в панамке',
       img: './assets/cat-minty.png',
       spot: { left: '28.0%', bottom: '17.2%', width: '8.6%' },
+      sadFace: { x: 41.0, y: 34.0, w: 40 },
       favPlant: 'blueberry',
       lureSunCost: 55,
       passiveCoinsPerMin: 1.6,
@@ -330,6 +335,7 @@
       title: 'Сиамский принц в клубничном чепчике',
       img: './assets/cat-mochi.png',
       spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
+      sadFace: { x: 41.0, y: 37.5, w: 38 },
       favPlant: 'hydrangea',
       lureSunCost: 70,
       passiveCoinsPerMin: 2.2,
@@ -347,7 +353,8 @@
       chestTier: 'floral',
       title: 'Пушистый сыщик в косынке',
       img: './assets/cat-noir.png',
-      spot: { left: '35.2%', bottom: '25.8%', width: '7.6%' },
+      spot: { left: '24.5%', bottom: '24.5%', width: '7.6%' },
+      sadFace: { x: 37.5, y: 32.5, w: 36 },
       favPlant: 'peachTree',
       lureSunCost: 75,
       passiveCoinsPerMin: 2.4,
@@ -366,6 +373,7 @@
       title: 'Солнечный король с мандаринкой',
       img: './assets/cat-yuzu.png',
       spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
+      sadFace: { x: 38.0, y: 34.5, w: 38 },
       favPlant: 'starflower',
       lureSunCost: 95,
       passiveCoinsPerMin: 3.4,
@@ -385,6 +393,7 @@
       title: 'Звёздная чародейка в шляпке',
       img: './assets/cat-stella.png',
       spot: { left: '56.0%', bottom: '38.8%', width: '8.4%' },
+      sadFace: { x: 39.5, y: 45.5, w: 38 },
       favPlant: 'rainbowRose',
       lureSunCost: 100,
       passiveCoinsPerMin: 3.8,
@@ -403,6 +412,7 @@
       title: 'Чайный мечтатель в лягушачьем капюшоне',
       img: './assets/cat-secret1.png',
       spot: { left: '12.5%', bottom: '13.5%', width: '8.8%' },
+      sadFace: { x: 45.0, y: 36.5, w: 38 },
       favPlant: 'chamomile',
       lureSunCost: 52,
       passiveCoinsPerMin: 1.7,
@@ -421,6 +431,7 @@
       title: 'Пушистая соня в овечьем чепчике',
       img: './assets/cat-secret2.png',
       spot: { left: '66.5%', bottom: '36.8%', width: '8.2%' },
+      sadFace: { x: 52.0, y: 34.5, w: 36 },
       favPlant: 'sakura',
       lureSunCost: 78,
       passiveCoinsPerMin: 2.6,
@@ -438,6 +449,7 @@
       title: 'Полосатый добряк в пчелином свитере',
       img: './assets/cat-secret3.png',
       spot: { left: '46.5%', bottom: '10.2%', width: '8.8%' },
+      sadFace: { x: 41.5, y: 30.0, w: 38 },
       favPlant: 'lemon',
       lureSunCost: 88,
       passiveCoinsPerMin: 3.1,
@@ -5422,7 +5434,9 @@
           pillHtml = `<span class="stove-pill">${st.emoji} ${st.name}</span>`;
         }
 
-        const steamHtml = activeRecipe && st.steam ? '<span class="stove-steam" aria-hidden="true"><i></i><i></i><i></i></span>' : '';
+        const steamHtml = spoiled
+          ? '<span class="burnt-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>'
+          : (activeRecipe && st.steam ? '<span class="stove-steam" aria-hidden="true"><i></i><i></i><i></i></span>' : '');
         spot.innerHTML = `${hoverTipHtml}${steamHtml}${pillHtml}`;
 
         spot.addEventListener('click', () => {
@@ -5918,6 +5932,26 @@
     return list[roomIndex % list.length];
   }
 
+  function buildSadCatFaceSvg(cat) {
+    const f = cat?.sadFace || { x: 45, y: 32, w: 38 };
+    return `
+      <svg class="cat-sad-face-svg" viewBox="0 0 100 66" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;" aria-hidden="true">
+        <path d="M10 18 Q24 10 38 14" stroke="#fff7ef" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.55"/>
+        <path d="M62 14 Q76 10 90 18" stroke="#fff7ef" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.55"/>
+        <path d="M12 18 Q25 11 37 14" stroke="#462d24" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+        <path d="M63 14 Q75 11 88 18" stroke="#462d24" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="26" cy="27" rx="9" ry="5.5" fill="rgba(130, 206, 255, 0.78)"/>
+        <ellipse cx="74" cy="27" rx="9" ry="5.5" fill="rgba(130, 206, 255, 0.78)"/>
+        <circle cx="23" cy="25" r="2.6" fill="#ffffff"/>
+        <circle cx="71" cy="25" r="2.6" fill="#ffffff"/>
+        <path class="sad-tear-drop" d="M21 31 C17 39 17 44 21 44 C25 44 25 39 21 31 Z" fill="#7cc8ff" stroke="#ffffff" stroke-width="1.2"/>
+        <path class="sad-tear-drop sad-tear-right" d="M79 31 C75 39 75 44 79 44 C83 44 83 39 79 31 Z" fill="#7cc8ff" stroke="#ffffff" stroke-width="1.2"/>
+        <path d="M40 50 Q50 40 60 50" stroke="#fff7ef" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55"/>
+        <path d="M41 50 Q50 41 59 50" stroke="#462d24" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+      </svg>
+    `;
+  }
+
   function renderCats(zoneOverride = null) {
     const now = Date.now();
     catsLayerEl.innerHTML = '';
@@ -5943,8 +5977,11 @@
       if (cState.sulking) spotEl.classList.add('cat-sulking');
 
       spotEl.innerHTML = `
-        ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">💢 обида</div>' : ''}
-        <img class="cat-sprite" src="${cat.img}" alt="${cat.name}" draggable="false" />
+        ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
+        <div class="cat-sprite-wrap">
+          <img class="cat-sprite" src="${cat.img}" alt="${cat.name}" draggable="false" />
+          ${cState.sulking ? buildSadCatFaceSvg(cat) : ''}
+        </div>
         <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`}</div>
       `;
 
@@ -6431,7 +6468,10 @@
         card.className = `item-card cat-card${isSulking ? ' cat-card-sulking' : ''}`;
         card.innerHTML = `
           <div class="cat-card-top">
-            <div class="item-thumb"><img src="${cat.img}" alt="${cat.name}" /></div>
+            <div class="item-thumb cat-thumb-wrap">
+              <img src="${cat.img}" alt="${cat.name}" />
+              ${isSulking ? buildSadCatFaceSvg(cat) : ''}
+            </div>
             <div class="item-meta">
               <div class="item-title">
                 ${cat.name}
