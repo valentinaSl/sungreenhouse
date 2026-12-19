@@ -239,7 +239,7 @@
       name: 'Персик',
       title: 'Рыжий соня в шапочке-акуле',
       img: './assets/cat-peach.png',
-      spot: { left: '75.5%', bottom: '32.2%', width: '9.4%' },
+      spot: { left: '75.5%', bottom: '30.2%', width: '9.4%' },
       sadFace: { x: 27.5, y: 48.5, w: 36 },
       favPlant: 'strawberry',
       lureSunCost: 45,
@@ -276,7 +276,7 @@
       name: 'Барон',
       title: 'Шоколадный интеллигент в очках',
       img: './assets/cat-baron.png',
-      spot: { left: '31.5%', bottom: '25.2%', width: '8.2%' },
+      spot: { left: '31.0%', bottom: '15.5%', width: '8.2%' },
       sadFace: { x: 46.5, y: 25.5, w: 40 },
       favPlant: 'lavender',
       lureSunCost: 90,
@@ -315,7 +315,7 @@
       chestTier: 'wood',
       title: 'Полосатая садовница в панамке',
       img: './assets/cat-minty.png',
-      spot: { left: '28.0%', bottom: '17.2%', width: '8.6%' },
+      spot: { left: '25.5%', bottom: '13.5%', width: '8.6%' },
       sadFace: { x: 41.0, y: 34.0, w: 40 },
       favPlant: 'blueberry',
       lureSunCost: 55,
@@ -353,7 +353,7 @@
       chestTier: 'floral',
       title: 'Пушистый сыщик в косынке',
       img: './assets/cat-noir.png',
-      spot: { left: '24.5%', bottom: '24.5%', width: '7.6%' },
+      spot: { left: '23.0%', bottom: '18.5%', width: '7.6%' },
       sadFace: { x: 37.5, y: 32.5, w: 36 },
       favPlant: 'peachTree',
       lureSunCost: 75,
@@ -392,7 +392,7 @@
       chestTier: 'sun',
       title: 'Звёздная чародейка в шляпке',
       img: './assets/cat-stella.png',
-      spot: { left: '56.0%', bottom: '38.8%', width: '8.4%' },
+      spot: { left: '69.5%', bottom: '31.8%', width: '8.4%' },
       sadFace: { x: 39.5, y: 45.5, w: 38 },
       favPlant: 'rainbowRose',
       lureSunCost: 100,
@@ -411,7 +411,7 @@
       chestTier: 'wood',
       title: 'Чайный мечтатель в лягушачьем капюшоне',
       img: './assets/cat-secret1.png',
-      spot: { left: '12.5%', bottom: '13.5%', width: '8.8%' },
+      spot: { left: '14.5%', bottom: '13.5%', width: '8.8%' },
       sadFace: { x: 45.0, y: 36.5, w: 38 },
       favPlant: 'chamomile',
       lureSunCost: 52,
@@ -430,7 +430,7 @@
       chestTier: 'floral',
       title: 'Пушистая соня в овечьем чепчике',
       img: './assets/cat-secret2.png',
-      spot: { left: '66.5%', bottom: '36.8%', width: '8.2%' },
+      spot: { left: '79.5%', bottom: '27.5%', width: '8.2%' },
       sadFace: { x: 52.0, y: 34.5, w: 36 },
       favPlant: 'sakura',
       lureSunCost: 78,
@@ -448,7 +448,7 @@
       chestTier: 'sun',
       title: 'Полосатый добряк в пчелином свитере',
       img: './assets/cat-secret3.png',
-      spot: { left: '46.5%', bottom: '10.2%', width: '8.8%' },
+      spot: { left: '38.5%', bottom: '11.5%', width: '8.8%' },
       sadFace: { x: 41.5, y: 30.0, w: 38 },
       favPlant: 'lemon',
       lureSunCost: 88,
@@ -566,24 +566,25 @@
   ];
 
   // Perspective wooden potting table layouts (player can rearrange pots via Shop!)
+  // Verified against greenhouse-bg.jpg 5%-grid tabletop polygon (all pot bases strictly inside wooden surface!)
   const POT_LAYOUTS = {
     diamond: [
-      { left: '49.2%', bottom: '25.8%', width: '8.5%', z: 14, pillTop: true },
-      { left: '61.8%', bottom: '24.8%', width: '8.5%', z: 14, pillTop: true },
-      { left: '54.8%', bottom: '10.8%', width: '9.2%', z: 16 },
-      { left: '70.5%', bottom: '10.2%', width: '9.2%', z: 17 }
+      { left: '49.2%', bottom: '25.8%', width: '8.4%', z: 14, pillTop: true },
+      { left: '61.2%', bottom: '24.8%', width: '8.4%', z: 14, pillTop: true },
+      { left: '59.8%', bottom: '13.8%', width: '8.8%', z: 16 },
+      { left: '72.2%', bottom: '12.8%', width: '8.8%', z: 17 }
     ],
     line: [
-      { left: '47.2%', bottom: '24.5%', width: '8.3%', z: 14, pillTop: true },
-      { left: '55.2%', bottom: '19.8%', width: '8.6%', z: 15, pillTop: true },
-      { left: '63.4%', bottom: '15.2%', width: '8.9%', z: 16 },
-      { left: '71.8%', bottom: '10.4%', width: '9.2%', z: 17 }
+      { left: '49.0%', bottom: '25.8%', width: '8.2%', z: 14, pillTop: true },
+      { left: '56.5%', bottom: '22.5%', width: '8.4%', z: 15, pillTop: true },
+      { left: '63.8%', bottom: '15.2%', width: '8.6%', z: 16 },
+      { left: '72.2%', bottom: '12.8%', width: '8.8%', z: 17 }
     ],
     corners: [
-      { left: '47.4%', bottom: '26.2%', width: '8.4%', z: 14, pillTop: true },
-      { left: '65.4%', bottom: '25.0%', width: '8.4%', z: 14, pillTop: true },
-      { left: '51.5%', bottom: '10.5%', width: '9.1%', z: 16 },
-      { left: '72.0%', bottom: '10.2%', width: '9.1%', z: 17 }
+      { left: '48.8%', bottom: '26.2%', width: '8.3%', z: 14, pillTop: true },
+      { left: '61.5%', bottom: '25.2%', width: '8.3%', z: 14, pillTop: true },
+      { left: '58.8%', bottom: '13.6%', width: '8.8%', z: 16 },
+      { left: '73.5%', bottom: '13.2%', width: '8.8%', z: 17 }
     ]
   };
 
@@ -6015,6 +6016,7 @@
       spotEl.innerHTML = `
         ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
         <div class="cat-sprite-wrap">
+          <div class="cat-ground-shadow" aria-hidden="true"></div>
           <img class="cat-sprite" src="${cat.img}" alt="${cat.name}" draggable="false" />
           ${cState.sulking ? buildSadCatFaceSvg(cat) : ''}
         </div>

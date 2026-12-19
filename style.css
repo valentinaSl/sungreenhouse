@@ -5387,3 +5387,23 @@ html, body {
     transform: translate(calc(-50% - 8px), -96px) scale(2.15);
   }
 }
+
+
+/* Soft grounded contact shadow under every cat so paws visibly rest on floor/cushion */
+.cat-ground-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(64, 44, 30, 0.34), rgba(64, 44, 30, 0) 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cat-sprite-wrap .cat-sprite {
+  position: relative;
+  z-index: 1;
+}
