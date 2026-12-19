@@ -1,0 +1,8355 @@
+(() => {
+  'use strict';
+
+  const SAVE_KEY = 'sun_greenhouse_save_v2';
+  const API_KEY_STORAGE = 'sun_greenhouse_gemini_key';
+  const VERIFY_ENDPOINT = 'https://ejvtqymqxwasdcsgnpwq.supabase.co/functions/v1/greenhouse-verify';
+  // Сохранение прогресса включено — вся учёба и прогресс оранжереи сохраняются локально
+  const SAVE_ENABLED_BY_DEFAULT = true;
+
+  // ===== Catalogs (Balanced for real study effort) =====
+  const PLANTS = {
+    lavender: {
+      id: 'lavender',
+      name: 'Лаванда',
+      category: 'Цветок',
+      isVeg: false,
+      seedCost: 30,
+      growSec: 25 * 60, // 25 минут
+      harvestYield: 2,
+      harvestCoins: 16,
+      sellCoins: 8,
+      xp: 16,
+      img: './assets/plant-lavender.png',
+      desc: 'Ароматные сиреневые веточки. Растут 25 мин. Любимый цветок Барона.'
+    },
+    strawberry: {
+      id: 'strawberry',
+      name: 'Садовая клубника',
+      category: 'Ягода',
+      isVeg: true,
+      seedCost: 40,
+      growSec: 35 * 60, // 35 минут
+      harvestYield: 2,
+      harvestCoins: 22,
+      sellCoins: 10,
+      xp: 22,
+      img: './assets/plant-strawberry.png',
+      desc: 'Сладкие ягоды для будущих тартов в кафешке. Растут 35 мин. Персик их обожает.'
+    },
+    peony: {
+      id: 'peony',
+      name: 'Нежный пион',
+      category: 'Цветок',
+      isVeg: false,
+      seedCost: 55,
+      growSec: 50 * 60, // 50 минут
+      harvestYield: 2,
+      harvestCoins: 30,
+      sellCoins: 14,
+      xp: 30,
+      img: './assets/plant-peony.png',
+      desc: 'Пышный розовый пион — основа для букетиков. Растёт 50 мин. Любимец Зефирки.'
+    },
+    tomato: {
+      id: 'tomato',
+      name: 'Черри-томаты',
+      category: 'Овощ',
+      isVeg: true,
+      unlockType: 'starter',
+      seedCost: 75,
+      growSec: 65 * 60, // 65 минут
+      harvestYield: 3,
+      harvestCoins: 42,
+      sellCoins: 16,
+      xp: 40,
+      img: './assets/plant-tomato.png',
+      desc: 'Солнечные томаты для уютного супа. Растут 65 мин — самый щедрый урожай.'
+    },
+    chamomile: {
+      id: 'chamomile',
+      name: 'Ромашковый чай',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'wood',
+      seedCost: 35,
+      growSec: 30 * 60, // 30 минут
+      harvestYield: 2,
+      harvestCoins: 24,
+      sellCoins: 11,
+      xp: 20,
+      img: './assets/plant-chamomile.png',
+      desc: 'Нежные пушистые ромашки для вечернего чая. Растут 30 мин.'
+    },
+    lemon: {
+      id: 'lemon',
+      name: 'Мятный лимончик',
+      category: 'Плод',
+      isVeg: true,
+      unlockType: 'mystery',
+      chestTier: 'wood',
+      seedCost: 60,
+      growSec: 45 * 60, // 45 минут
+      harvestYield: 2,
+      harvestCoins: 38,
+      sellCoins: 16,
+      xp: 34,
+      img: './assets/plant-lemon.png',
+      desc: 'Карликовое лимонное деревце в полосатом горшке. Растёт 45 мин.'
+    },
+    sakura: {
+      id: 'sakura',
+      name: 'Сакура-бонсай',
+      category: 'Деревце',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      seedCost: 85,
+      growSec: 75 * 60, // 75 минут
+      harvestYield: 2,
+      harvestCoins: 60,
+      sellCoins: 26,
+      xp: 55,
+      img: './assets/plant-sakura.png',
+      desc: 'Нежный цветущий бонсай. Растёт 75 мин и даёт +8 ♥ доверия любому коту!'
+    },
+    lotus: {
+      id: 'lotus',
+      name: 'Лунный лотос',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'sun',
+      seedCost: 100,
+      growSec: 90 * 60, // 90 минут
+      harvestYield: 2,
+      harvestCoins: 80,
+      sellCoins: 34,
+      xp: 70,
+      img: './assets/plant-lotus.png',
+      desc: 'Пушистый лунный цветок из сказки. Растёт 90 мин и даёт +10 ♥ доверия любому коту!'
+    },
+    tulip: {
+      id: 'tulip',
+      name: 'Крем-тюльпаны',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'wood',
+      seedCost: 42,
+      growSec: 35 * 60, // 35 минут
+      harvestYield: 2,
+      harvestCoins: 28,
+      sellCoins: 13,
+      xp: 25,
+      img: './assets/plant-tulip.png',
+      desc: 'Персиково-розовые пушистые тюльпаны для весенних букетов. Растут 35 мин.'
+    },
+    blueberry: {
+      id: 'blueberry',
+      name: 'Голубичный кустик',
+      category: 'Ягода',
+      isVeg: true,
+      unlockType: 'mystery',
+      chestTier: 'wood',
+      seedCost: 45,
+      growSec: 40 * 60, // 40 минут
+      harvestYield: 2,
+      harvestCoins: 32,
+      sellCoins: 14,
+      xp: 28,
+      img: './assets/plant-blueberry.png',
+      desc: 'Пастельная голубика в кремовом горшке для домашней выпечки. Растёт 40 мин.'
+    },
+    hydrangea: {
+      id: 'hydrangea',
+      name: 'Облачная гортензия',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      seedCost: 65,
+      growSec: 55 * 60, // 55 минут
+      harvestYield: 2,
+      harvestCoins: 48,
+      sellCoins: 20,
+      xp: 42,
+      img: './assets/plant-hydrangea.png',
+      desc: 'Воздушная небесно-сиреневая гортензия. Растёт 55 мин.'
+    },
+    peachTree: {
+      id: 'peachTree',
+      name: 'Мини-персик',
+      category: 'Плод',
+      isVeg: true,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      seedCost: 80,
+      growSec: 70 * 60, // 70 минут
+      harvestYield: 3,
+      harvestCoins: 62,
+      sellCoins: 22,
+      xp: 52,
+      img: './assets/plant-peach.png',
+      desc: 'Карликовое персиковое деревце с румяными плодами. Растёт 70 мин.'
+    },
+    starflower: {
+      id: 'starflower',
+      name: 'Звёздный жасмин',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'sun',
+      seedCost: 95,
+      growSec: 85 * 60, // 85 минут
+      harvestYield: 2,
+      harvestCoins: 88,
+      sellCoins: 36,
+      xp: 72,
+      img: './assets/plant-starflower.png',
+      desc: 'Сияющие звёздные цветы. Растут 85 мин и дают +9 ♥ доверия любому коту!'
+    },
+    rainbowRose: {
+      id: 'rainbowRose',
+      name: 'Радужная роза',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'sun',
+      seedCost: 110,
+      growSec: 95 * 60, // 95 минут
+      harvestYield: 2,
+      harvestCoins: 105,
+      sellCoins: 44,
+      xp: 85,
+      img: './assets/plant-rainbowrose.png',
+      desc: 'Сказочная пастельно-радужная роза. Растёт 95 мин и даёт +11 ♥ любому коту!'
+    }
+  };
+
+  const CAT_MAX_TRUST = 100;
+  const CAT_PET_COOLDOWN_MS = 15 * 60 * 1000;   // 15 минут между поглаживаниями
+  const CAT_TREAT_COOLDOWN_MS = 30 * 60 * 1000; // 30 минут между угощениями
+  const CAT_TREAT_COST_QTY = 3;                 // Нужно 3 штуки любимого урожая
+
+  const CATS = {
+    peach: {
+      id: 'peach',
+      name: 'Персик',
+      title: 'Рыжий соня в шапочке-акуле',
+      img: './assets/cat-peach.png',
+      spot: { left: '75.5%', bottom: '32.2%', width: '9.4%' },
+      favPlant: 'strawberry',
+      lureSunCost: 45,
+      passiveCoinsPerMin: 1.2,
+      growthBonus: 0,
+      quotes: [
+        'Мрр… на этой клетчатой подушке солнце теплее всего.',
+        'Не бойся акулы, она вязаная и очень добрая.',
+        'Если принесёшь три спелых клубнички, я начну тебе доверять.',
+        'Оранжерея пахнет летом и тёплой булкой.'
+      ]
+    },
+    zefir: {
+      id: 'zefir',
+      name: 'Зефирка',
+      female: true,
+      title: 'Белоснежка в розовом чепчике',
+      img: './assets/cat-zefir.png',
+      spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
+      favPlant: 'peony',
+      lureSunCost: 65,
+      passiveCoinsPerMin: 1.8,
+      growthBonus: 0.05,
+      quotes: [
+        'Этот розовый чепчик идеально подходит к пионам.',
+        'Моё сердце не так просто завоевать — приходи чаще с пионами.',
+        'Когда откроем кафешку, я буду сидеть на самом красивом стуле.',
+        'Я проверила каждый лучик на полу — качество одобрено.'
+      ]
+    },
+    baron: {
+      id: 'baron',
+      name: 'Барон',
+      title: 'Шоколадный интеллигент в очках',
+      img: './assets/cat-baron.png',
+      spot: { left: '44.0%', bottom: '22.5%', width: '8.2%' },
+      favPlant: 'lavender',
+      lureSunCost: 90,
+      passiveCoinsPerMin: 2.5,
+      growthBonus: 0.1,
+      quotes: [
+        'По моим расчётам, лаванда и честная учёба — лучший дуэт.',
+        'Доверие строится не за минуту, коллега. Но ты на верном пути.',
+        'Очки? Чтобы лучше видеть, когда созреют черри-томаты.',
+        'Вязаная накидка + солнечный луч = идеальный день.'
+      ]
+    },
+    muffin: {
+      id: 'muffin',
+      name: 'Маффин',
+      chestTier: 'wood',
+      title: 'Трёхцветный гурман в берете',
+      img: './assets/cat-muffin.png',
+      spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
+      favPlant: 'tulip',
+      lureSunCost: 50,
+      passiveCoinsPerMin: 1.5,
+      growthBonus: 0.03,
+      quotes: [
+        'Бонжур! Я принёс круассан, а ты принесла решённую задачку.',
+        'Мой голубой берет создан для прогулок среди тюльпанов.',
+        'Шарфик тёплый, но солнце в оранжерее ещё теплее.',
+        'Когда откроется кафешка, я стану главным дегустатором!'
+      ]
+    },
+    minty: {
+      id: 'minty',
+      name: 'Мятка',
+      female: true,
+      chestTier: 'wood',
+      title: 'Полосатая садовница в панамке',
+      img: './assets/cat-minty.png',
+      spot: { left: '28.0%', bottom: '17.2%', width: '8.6%' },
+      favPlant: 'blueberry',
+      lureSunCost: 55,
+      passiveCoinsPerMin: 1.6,
+      growthBonus: 0.06,
+      quotes: [
+        'Фартучек надет, панамка на месте — пора ухаживать за кустиками!',
+        'Голубика сегодня особенно пушистая, я проверяла лапкой.',
+        'В кармашке фартука у меня запасные семечки на удачу.',
+        'Если поливать с любовью, всё вырастет в два раза краше!'
+      ]
+    },
+    mochi: {
+      id: 'mochi',
+      name: 'Моти',
+      chestTier: 'floral',
+      title: 'Сиамский принц в клубничном чепчике',
+      img: './assets/cat-mochi.png',
+      spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
+      favPlant: 'hydrangea',
+      lureSunCost: 70,
+      passiveCoinsPerMin: 2.2,
+      growthBonus: 0.06,
+      quotes: [
+        'Этот клубничный чепчик связан специально под цвет заката.',
+        'На подоконнике отличный обзор на облачные гортензии.',
+        'Мрр… за такую красивую учёбу я готов мурчать целый час.',
+        'Голубые глаза видят каждую золотую пылинку в воздухе.'
+      ]
+    },
+    noir: {
+      id: 'noir',
+      name: 'Уголёк',
+      chestTier: 'floral',
+      title: 'Пушистый сыщик в косынке',
+      img: './assets/cat-noir.png',
+      spot: { left: '35.2%', bottom: '25.8%', width: '7.6%' },
+      favPlant: 'peachTree',
+      lureSunCost: 75,
+      passiveCoinsPerMin: 2.4,
+      growthBonus: 0.08,
+      quotes: [
+        'Дело раскрыто: твоя задача решена блестяще!',
+        'Я осмотрел через лупу все персики — они идеальны.',
+        'Бирюзовая косынка отлично маскирует меня среди листьев.',
+        'Ни один сбежавший знак минуса не скроется от моего взгляда!'
+      ]
+    },
+    yuzu: {
+      id: 'yuzu',
+      name: 'Юзу',
+      chestTier: 'sun',
+      title: 'Солнечный король с мандаринкой',
+      img: './assets/cat-yuzu.png',
+      spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
+      favPlant: 'starflower',
+      lureSunCost: 95,
+      passiveCoinsPerMin: 3.4,
+      growthBonus: 0.12,
+      quotes: [
+        'Держать мандаринку на голове — древнее искусство равновесия.',
+        'Моя мантия согрета лучшими лучами твоей оранжереи.',
+        'Звёздный жасмин пахнет так, будто все экзамены уже сданы на 100!',
+        'Улыбайся, хозяйка: ты справляешься просто волшебно.'
+      ]
+    },
+    stella: {
+      id: 'stella',
+      name: 'Стелла',
+      female: true,
+      chestTier: 'sun',
+      title: 'Звёздная чародейка в шляпке',
+      img: './assets/cat-stella.png',
+      spot: { left: '56.0%', bottom: '38.8%', width: '8.4%' },
+      favPlant: 'rainbowRose',
+      lureSunCost: 100,
+      passiveCoinsPerMin: 3.8,
+      growthBonus: 0.14,
+      quotes: [
+        'Взмах хвостиком — и оранжерея наполняется золотыми искорками!',
+        'Радужные розы цветут только у самых упорных хозяек.',
+        'Моя звёздочка светится ярче с каждой решённой задачей.',
+        'Немного магии лавандового неба тебе на удачу ✨'
+      ]
+    },
+    miso: {
+      id: 'miso',
+      name: 'Матча',
+      chestTier: 'wood',
+      title: 'Чайный мечтатель в лягушачьем капюшоне',
+      img: './assets/cat-secret1.png',
+      spot: { left: '12.5%', bottom: '13.5%', width: '8.8%' },
+      favPlant: 'chamomile',
+      lureSunCost: 52,
+      passiveCoinsPerMin: 1.7,
+      growthBonus: 0.05,
+      quotes: [
+        'Ква-мрр… горячая чашка матча и тихий сад — лучшее лекарство от усталости.',
+        'Моя вязаная шапочка-лягушка приносит удачу на контрольных!',
+        'Сначала один глоток чая, потом ещё пара задачек — и ты герой.'
+      ]
+    },
+    cloud: {
+      id: 'cloud',
+      name: 'Облачко',
+      female: true,
+      chestTier: 'floral',
+      title: 'Пушистая соня в овечьем чепчике',
+      img: './assets/cat-secret2.png',
+      spot: { left: '66.5%', bottom: '36.8%', width: '8.2%' },
+      favPlant: 'sakura',
+      lureSunCost: 78,
+      passiveCoinsPerMin: 2.6,
+      growthBonus: 0.09,
+      quotes: [
+        'В моей звёздной сумочке спрятаны запасные лучики для тебя ✨',
+        'Я такая мягкая, что меня легко перепутать с подушкой на диване.',
+        'Мрр… когда ты учишься спокойно, даже облака за окном улыбаются.'
+      ]
+    },
+    bumble: {
+      id: 'bumble',
+      name: 'Шмелик',
+      chestTier: 'sun',
+      title: 'Полосатый добряк в пчелином свитере',
+      img: './assets/cat-secret3.png',
+      spot: { left: '46.5%', bottom: '10.2%', width: '8.8%' },
+      favPlant: 'lemon',
+      lureSunCost: 88,
+      passiveCoinsPerMin: 3.1,
+      growthBonus: 0.11,
+      quotes: [
+        'Бзз-мрр! Я не пчела, но мёд и солнечный свет чую за километр!',
+        'Крылышки вязаные, зато энтузиазм совершенно настоящий.',
+        'Трудишься как пчёлка — держи двойную порцию уютного мурчания!'
+      ]
+    }
+  };
+
+  // ===== Collectible Chests & Achievements (Surprise Cats & Seeds — Zero Spoilers!) =====
+  const WATER_MAX_CHARGES = 15;
+
+  const CHESTS = {
+    wood: {
+      id: 'wood',
+      name: 'Деревянный сундук',
+      rarityLabel: 'Уютный 🪵',
+      img: './assets/chest-wood.png',
+      desc: 'Уютный базовый сундук: шанс на базовый декор в магазин, букетик, рецепт или приятные бонусы (без имбы).',
+      bonusCoins: 15,
+      bonusSun: 0,
+      bonusXp: 10,
+      bonusWaters: 0,
+      bonusBoostMin: 0,
+      revealMs: 900,
+      fallbackLoot: { sun: 0, coins: 45, xp: 15, waters: 0 }
+    },
+    floral: {
+      id: 'floral',
+      name: 'Цветочный сундук',
+      rarityLabel: 'Редкий 🌸',
+      img: './assets/chest-floral.png',
+      desc: 'Редкий сундук: высокий шанс на редкого кота, семена, рецепт, букет или декор в магазин + щедрый бонус!',
+      bonusCoins: 65,
+      bonusSun: 20,
+      bonusXp: 30,
+      bonusWaters: 1,
+      bonusBoostMin: 0,
+      revealMs: 1100,
+      fallbackLoot: { sun: 55, coins: 120, xp: 40, waters: 2 }
+    },
+    sun: {
+      id: 'sun',
+      name: 'Солнечный сундук',
+      rarityLabel: 'Легендарный ✨',
+      img: './assets/chest-sun.png',
+      desc: 'Максимальный легендарный джекпот: самые редкие сказочные награды, гора монет, свет, поливы и Солнечный поток ×2!',
+      bonusCoins: 180,
+      bonusSun: 65,
+      bonusXp: 75,
+      bonusWaters: 4,
+      bonusBoostMin: 25,
+      revealMs: 1350,
+      fallbackLoot: { sun: 150, coins: 290, xp: 100, waters: 5 }
+    }
+  };
+
+  // Meaningful, longer-to-earn milestones (plus big epic homework directly drops chests!)
+  const ACHIEVEMENTS = [
+    { id: 'sub_2', title: 'Первые шаги в учёбе', desc: 'Сдай 2 учебные задачи', chest: 'wood', target: 2, getVal: (s) => s.totalSubmissions || 0 },
+    { id: 'harv_12', title: 'Уютный огород', desc: 'Собери 12 урожаев со стола', chest: 'wood', target: 12, getVal: (s) => s.totalHarvests || 0 },
+    { id: 'sub_5', title: 'Уверенный ритм', desc: 'Сдай 5 учебных задач', chest: 'wood', target: 5, getVal: (s) => s.totalSubmissions || 0 },
+    { id: 'cafe_8', title: 'Любимое местечко', desc: 'Обслужи 8 гостей (Кафешка + Букеты)', chest: 'wood', target: 8, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
+    { id: 'sub_10', title: 'Сияние знаний', desc: 'Сдай 10 учебных задач', chest: 'floral', target: 10, getVal: (s) => s.totalSubmissions || 0 },
+    { id: 'cat_2', title: 'Два пушистых друга', desc: 'Приручи 2 котов навсегда (100/100 ♥)', chest: 'floral', target: 2, getVal: (s) => Object.values(s.cats).filter((c) => c.permanent).length },
+    { id: 'harv_28', title: 'Пышный урожай', desc: 'Собери 28 урожаев', chest: 'floral', target: 28, getVal: (s) => s.totalHarvests || 0 },
+    { id: 'cafe_20', title: 'Душа оранжереи', desc: 'Обслужи 20 гостей (Кафешка + Букеты)', chest: 'floral', target: 20, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
+    { id: 'sub_18', title: 'Железная воля', desc: 'Сдай 18 учебных задач', chest: 'sun', target: 18, getVal: (s) => s.totalSubmissions || 0 },
+    { id: 'cat_4', title: 'Кошачья королева', desc: 'Приручи 4 котов навсегда', chest: 'sun', target: 4, getVal: (s) => Object.values(s.cats).filter((c) => c.permanent).length },
+    { id: 'harv_60', title: 'Мастер теплицы', desc: 'Собери 60 урожаев', chest: 'sun', target: 60, getVal: (s) => s.totalHarvests || 0 },
+    { id: 'sub_30', title: 'Легенда сессии', desc: 'Сдай 30 учебных задач', chest: 'sun', target: 30, getVal: (s) => s.totalSubmissions || 0 }
+  ];
+
+  const UPGRADES = [
+    {
+      id: 'wateringCan',
+      name: 'Латунная лейка',
+      icon: '🚿',
+      maxLevel: 5,
+      baseSun: 55,
+      baseCoins: 35,
+      desc: 'Тихо ускоряет естественный рост всех растений на +8% за уровень.'
+    },
+    {
+      id: 'sunGlass',
+      name: 'Солнечное стекло',
+      icon: '🪟',
+      maxLevel: 5,
+      baseSun: 70,
+      baseCoins: 45,
+      desc: 'Продлевает «Солнечный поток» после сданной задачи (+6 мин) и даёт +8% ☀️ за учёбу.'
+    },
+    {
+      id: 'richSoil',
+      name: 'Плодородная почва',
+      icon: '🪴',
+      maxLevel: 5,
+      baseSun: 60,
+      baseCoins: 40,
+      desc: 'Повышает шанс дополнительного урожая (+12%) и доход в монетах.'
+    },
+    {
+      id: 'cozyCushions',
+      name: 'Мягкие подушки',
+      icon: '🎀',
+      maxLevel: 5,
+      baseSun: 50,
+      baseCoins: 35,
+      desc: 'Коты гостят на 10 мин дольше и быстрее привыкают к тебе при поглаживании.'
+    }
+  ];
+
+  // Perspective wooden potting table layouts (player can rearrange pots via Shop!)
+  const POT_LAYOUTS = {
+    diamond: [
+      { left: '49.2%', bottom: '25.8%', width: '8.5%', z: 14, pillTop: true },
+      { left: '61.8%', bottom: '24.8%', width: '8.5%', z: 14, pillTop: true },
+      { left: '54.8%', bottom: '10.8%', width: '9.2%', z: 16 },
+      { left: '70.5%', bottom: '10.2%', width: '9.2%', z: 17 }
+    ],
+    line: [
+      { left: '47.2%', bottom: '24.5%', width: '8.3%', z: 14, pillTop: true },
+      { left: '55.2%', bottom: '19.8%', width: '8.6%', z: 15, pillTop: true },
+      { left: '63.4%', bottom: '15.2%', width: '8.9%', z: 16 },
+      { left: '71.8%', bottom: '10.4%', width: '9.2%', z: 17 }
+    ],
+    corners: [
+      { left: '47.4%', bottom: '26.2%', width: '8.4%', z: 14, pillTop: true },
+      { left: '65.4%', bottom: '25.0%', width: '8.4%', z: 14, pillTop: true },
+      { left: '51.5%', bottom: '10.5%', width: '9.1%', z: 16 },
+      { left: '72.0%', bottom: '10.2%', width: '9.1%', z: 17 }
+    ]
+  };
+
+  // ===== Mini-Shop Customization Catalog (Bought with Coins 🪙) =====
+  const SHOP_CATALOG = {
+    walls: [
+      { id: 'honey', name: 'Медовое утро', price: 0, icon: '☀️', swatch: 'linear-gradient(135deg,#fff5d6,#f5d8a8)', desc: 'Тёплый золотистый свет оранжереи по умолчанию.' },
+      { id: 'sakura', name: 'Розовый зефир', price: 120, icon: '🌸', swatch: 'linear-gradient(135deg,#ffe2ea,#f8c2d0)', desc: 'Нежный розово-пудровый оттенок стен и стёкол.' },
+      { id: 'sage', name: 'Шалфейный сад', price: 150, icon: '🌿', swatch: 'linear-gradient(135deg,#e2f2e4,#bdd8c2)', desc: 'Свежие ботанические мятно-шалфейные стены.' },
+      { id: 'lavender', name: 'Лавандовый вечер', price: 180, icon: '🪻', swatch: 'linear-gradient(135deg,#ebe2fb,#d2c0f0)', desc: 'Мечтательный сиренево-персиковый свет заката.' },
+      { id: 'peach_blossom', name: 'Персиковый рассвет', price: 220, icon: '🍑', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#ffe2cb,#f8b8b8)', desc: 'Редкий тёплый абрикосово-розовый рассвет в оранжерее.' },
+      { id: 'moonlight_glass', name: 'Лунная оранжерея', price: 320, icon: '🌙', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#c9d8ff,#7f8ed6)', desc: 'Сказочное лунное стекло и серебристое сияние ночи.' }
+    ],
+    outdoor: [
+      { id: 'none', name: 'Чистые стёкла', price: 0, icon: '🪟', swatch: 'linear-gradient(135deg,#f8f3e8,#e9e2d2)', desc: 'Спокойный вид на летний сад без лишнего.' },
+      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
+      { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png', desc: 'Нежные акварельные бабочки, плавно порхающие в солнечных лучах у окон.' },
+      { id: 'fireflies', name: 'Золотые светлячки', price: 240, icon: '✨', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#fff3c4,#d6d8ff)', desc: 'Тёплые светлячки и звёздные огоньки за стеклянными арками.' }
+    ],
+    table: [
+      { id: 'oak', name: 'Тёплый дуб', price: 0, icon: '🪵', swatch: 'linear-gradient(135deg,#e3bd90,#c49464)', desc: 'Натуральный деревянный садовый стол.' },
+      { id: 'gingham', name: 'Розовая скатерть-клетка', price: 160, img: './assets/decor-tablecloth.png', desc: 'Уютная розово-кремовая клетчатая скатерть с кружевом.' },
+      { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/decor-tablecloth.png', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
+    ],
+    layout: [
+      { id: 'diamond', name: 'Классический ромб', price: 0, icon: '💠', swatch: 'linear-gradient(135deg,#faf3e6,#efe0c6)', desc: '4 горшочка в шахматном порядке.' },
+      { id: 'line', name: 'Уютный ряд вдоль стола', price: 80, icon: '📐', swatch: 'linear-gradient(135deg,#f6f1e8,#e2ebd8)', desc: 'Переставить горшочки ровной витринной линией.' },
+      { id: 'corners', name: 'По углам стола', price: 95, icon: '🌿', swatch: 'linear-gradient(135deg,#f9efe8,#f4dce0)', desc: 'Широкая расстановка горшков по четырём углам.' }
+    ],
+    pots: [
+      { id: 'classic', name: 'Классическая керамика', price: 0, icon: '🪴', swatch: 'linear-gradient(135deg,#e8c6a6,#b8cdb5)', desc: 'Природные терракотовые и шалфейные горшочки.' },
+      { id: 'porcelain', name: 'Розовый фарфор', price: 130, icon: '🎀', swatch: 'linear-gradient(135deg,#ffe4ea,#f7c6d2)', desc: 'Розовые фарфоровые блюдца и нежные таблички у всех горшков.' },
+      { id: 'gold_mint', name: 'Мята с золотом', price: 180, icon: '✨', swatch: 'linear-gradient(135deg,#e2f4e6,#f8e3a8)', desc: 'Мятная керамика с золотой каёмкой на блюдцах и табличках.' },
+      { id: 'celestial_gold', name: 'Звёздное золото', price: 290, icon: '🌟', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#fff3c4,#e7d4ff)', desc: 'Редчайшая коллекция: горшки в мягком золотистом сиянии.' }
+    ],
+    wateringCan: [
+      { id: 'default', name: 'Жёлтая лейка', price: 0, icon: '🚿', swatch: 'linear-gradient(135deg,#ffebb3,#f2c86b)', bonusPct: 0, desc: 'Классическая жёлтая лейка на тумбе.' },
+      { id: 'pink_porcelain', name: 'Розовая фарфоровая лейка', price: 140, img: './assets/decor-can-pink.png', bonusPct: 1, desc: 'Нежная розовая лейка с ромашкой (+1% к каждому поливу в перерыве).' },
+      { id: 'vintage_gold', name: 'Золотая лейка с бантом', price: 250, img: './assets/decor-can-gold.png', bonusPct: 2, desc: 'Винтажная медово-золотая лейка (+2% к каждому поливу в перерыве).' }
+    ],
+    props: [
+      { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/decor-vase.png', desc: 'Поставить фарфоровую вазу с букетом роз на деревянную тумбу.' },
+      { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/decor-gh-lantern.png', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' }
+    ]
+  };
+
+  // ===== Individual Shops for Bouquets, Kitchen, Cafe & Home (all with Live Try-On!) =====
+  const ROOM_SHOP_CATALOG = {
+    bouquets: {
+      title: '🛍 Магазин мастерской букетов',
+      intro: 'Украшай цветочную стойку и открывай красивую упаковку для букетов!',
+      themes: [
+        { id: 'default', name: 'Медовый лён', price: 0, icon: '☀️', swatch: 'linear-gradient(135deg,#fff5dd,#ebd8b7)', desc: 'Тёплое классическое освещение мастерской.' },
+        { id: 'blush', name: 'Розовая пудра', price: 130, icon: '🌸', swatch: 'linear-gradient(135deg,#ffe2ec,#f5bfd2)', desc: 'Нежное розовое сияние среди лент и цветов.' },
+        { id: 'mint', name: 'Весенняя мята', price: 160, icon: '🌿', swatch: 'linear-gradient(135deg,#e2f4e8,#b9dfc6)', desc: 'Свежая ботаническая прохлада шалфея.' },
+        { id: 'golden', name: 'Золотой закат', price: 195, icon: '🌅', swatch: 'linear-gradient(135deg,#ffe9be,#f2be7a)', desc: 'Тёплый золотой свет вечернего солнца.' },
+        { id: 'champagne', name: 'Кремовое шампанское', price: 145, icon: '🥂', chestOnly: true, chestTier: 'wood', swatch: 'linear-gradient(135deg,#fff8e2,#eed9b4)', desc: 'Уютный воздушный сливочно-золотистый свет мастерской.' }
+      ],
+      styleLabel: 'Упаковка и ленты (повышают цену букетов)',
+      styles: [
+        { id: 'craft', name: 'Крафт-бумага', price: 0, icon: '🎀', bonus: 0, swatch: 'linear-gradient(135deg,#f4e4ce,#dec3a0)', desc: 'Уютная натуральная бумага с бантиком.' },
+        { id: 'silk', name: 'Шёлковые ленты', price: 170, img: './assets/style-bq-silk.png', bonus: 0.10, desc: 'Деревянные катушки с пастельными шёлковыми лентами и ножницами на стойке (+10% к букетам!).' },
+        { id: 'royal', name: 'Кружевная вуаль', price: 270, img: './assets/style-bq-royal.png', bonus: 0.20, desc: 'Рулон кремового кружева с бантом и шкатулка жемчужных булавок на стойке (+20% к букетам!).' }
+      ],
+      props: [
+        { id: 'florist_sign', name: 'Штендер «Свежие цветы»', price: 130, img: './assets/decor-bq-easel.png', css: 'room-bouquets-easel', desc: 'Мятно-кремовый деревянный штендер с акварельным букетом у входа.' },
+        { id: 'ribbon_wreath', name: 'Венок из сухоцветов на дверь', price: 155, img: './assets/decor-bq-wreath.png', css: 'room-bouquets-wreath', desc: 'Нежный венок из роз, лаванды и шёлкового банта прямо на стеклянной двери.' },
+        { id: 'petals_shower', name: 'Дождь из лепестков', price: 210, icon: '🌸', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#ffe4ee,#fff4dd)', desc: 'Парящие розовые лепестки пионов по всей мастерской.' }
+      ]
+    },
+    kitchen: {
+      title: '🛍 Магазин кухни',
+      intro: 'Настраивай уют кухни и покупай красивую посуду для более дорогих блюд!',
+      themes: [
+        { id: 'default', name: 'Сливочный прованс', price: 0, icon: '☀️', swatch: 'linear-gradient(135deg,#fff6e0,#ebd8ba)', desc: 'Уютный утренний свет домашней кухни.' },
+        { id: 'blush', name: 'Клубничный крем', price: 140, icon: '🍓', swatch: 'linear-gradient(135deg,#ffe4ea,#f6c6d0)', desc: 'Нежный пастельно-розовый свет выпечки.' },
+        { id: 'mint', name: 'Мятная свежесть', price: 170, icon: '🍃', swatch: 'linear-gradient(135deg,#e2f4e6,#b9dcc4)', desc: 'Лёгкий шалфейный уют для чаепитий.' },
+        { id: 'evening', name: 'Вечерняя лампа', price: 210, icon: '🕯️', swatch: 'linear-gradient(135deg,#ece0f8,#d0bde8)', desc: 'Мягкий тёплый вечерний полумрак на кухне.' },
+        { id: 'cinnamon', name: 'Коричный очаг', price: 155, icon: '🥨', chestOnly: true, chestTier: 'wood', swatch: 'linear-gradient(135deg,#f8dfc0,#dca272)', desc: 'Ароматный медово-коричный свет домашней пекарни.' }
+      ],
+      styleLabel: 'Посуда и подача (повышают цену блюд)',
+      styles: [
+        { id: 'ceramic', name: 'Домашняя керамика', price: 0, icon: '🍽️', bonus: 0, swatch: 'linear-gradient(135deg,#f8efe4,#e6d4bc)', desc: 'Классические уютные тарелки.' },
+        { id: 'porcelain', name: 'Фарфор с розами', price: 185, img: './assets/style-kt-porcelain.png', bonus: 0.10, desc: 'Фарфоровый чайник, тарелочки и чашка с розочками прямо на острове (+10% к цене блюд!).' },
+        { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
+      ],
+      props: [
+        { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
+        { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
+        { id: 'herb_sparkles', name: 'Искры трав и корицы', price: 195, icon: '🌿', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#e8f6df,#fff2c6)', desc: 'Тёплые золотые искры и веточки трав в воздухе кухни.' }
+      ]
+    },
+    cafe: {
+      title: '🛍 Магазин кафешки',
+      intro: 'Создавай атмосферу в кафешке и поднимай чаевые от гостей!',
+      themes: [
+        { id: 'default', name: 'Солнечная терраса', price: 0, icon: '☀️', swatch: 'linear-gradient(135deg,#fff5db,#eed7b0)', desc: 'Классическое дневное освещение кофейни.' },
+        { id: 'golden', name: 'Медовый закат', price: 150, icon: '🌅', swatch: 'linear-gradient(135deg,#ffe6b8,#f0b672)', desc: 'Романтичный золотой свет на столиках.' },
+        { id: 'lavender', name: 'Сиреневый вечер', price: 190, icon: '🪻', swatch: 'linear-gradient(135deg,#ece2fb,#cfb8f0)', desc: 'Мечтательная вечерняя атмосфера.' },
+        { id: 'mint', name: 'Садовая прохлада', price: 165, icon: '🌿', swatch: 'linear-gradient(135deg,#e2f3e6,#badcc2)', desc: 'Свежий зелёный оттенок плюща.' },
+        { id: 'paris_rose', name: 'Парижская роза', price: 230, icon: '🌹', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#ffe0ec,#e6a8c4)', desc: 'Романтичное розово-кремовое освещение уютной кофейни.' }
+      ],
+      styleLabel: 'Сервировка столиков (повышает чаевые)',
+      styles: [
+        { id: 'bistro', name: 'Уютное бистро', price: 0, icon: '☕', bonus: 0, swatch: 'linear-gradient(135deg,#f7ead9,#e3ccb0)', desc: 'Классическая сервировка кафе.' },
+        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png', bonus: 0.12, desc: 'Вязаная салфетка, розовый бантик и вазочка с розой на стойке (+12% к чаевым!).' },
+        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png', bonus: 0.22, desc: 'Деревянный поднос с цветочным фарфоровым сервизом на стойке (+22% к чаевым!).' }
+      ],
+      props: [
+        { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
+        { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
+        { id: 'butterflies_cafe', name: 'Бабочки за окнами', price: 160, img: './assets/decor-butterfly-blue.png', desc: 'Акварельные пастельные бабочки, плавно порхающие у светлых окон кафешки.' },
+        { id: 'fairy_lights_cafe', name: 'Огоньки звёздной гирлянды', price: 310, icon: '✨', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#fff4c2,#f2d8ff)', desc: 'Волшебные тёплые огоньки и звёздные блики под потолком.' }
+      ]
+    },
+    home: {
+      title: '🛍 Магазин домика',
+      intro: 'Выбирай свет, наряды, причёски и уютный декор домика — всё можно примерить!',
+      themes: [
+        { id: 'morning', name: 'Тёплое утро', price: 0, icon: '☀️', swatch: 'linear-gradient(135deg,#fff6de,#f2dcb2)', desc: 'Яркие утренние лучи из окна.' },
+        { id: 'sunset', name: 'Розовый закат', price: 0, icon: '🌅', swatch: 'linear-gradient(135deg,#ffe2d4,#f6bca8)', desc: 'Медово-персиковый свет заката.' },
+        { id: 'starry', name: 'Звёздная ночь', price: 0, icon: '🌙', swatch: 'linear-gradient(135deg,#dcd4f6,#b6aae0)', desc: 'Спокойный вечер и тёплая лампа на полке.' },
+        { id: 'berry', name: 'Ягодный рассвет', price: 160, icon: '🌸', swatch: 'linear-gradient(135deg,#ffe0ec,#f2b4ce)', desc: 'Нежный цветочно-розовый свет в комнате.' },
+        { id: 'mint', name: 'Сканди-мята', price: 190, icon: '🌿', swatch: 'linear-gradient(135deg,#e2f4e8,#b6dcc4)', desc: 'Свежий мятный уют утреннего домика.' },
+        { id: 'aurora_dream', name: 'Пастельное сияние', price: 340, icon: '🌌', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#ffd6ec,#c6c4ff,#c4f4e4)', desc: 'Сказочное переливающееся освещение для всех 5 комнат сразу!' }
+      ],
+      props: [
+        { id: 'home_plush', name: 'Плюшевый мишка на диванчике', price: 145, img: './assets/decor-hm-plush.png', css: 'room-home-plush', desc: 'Вязаный карамельный мишка в розовом шарфике со звёздочкой на диване.' },
+        { id: 'home_books', name: 'Стопка книг со свечкой', price: 135, img: './assets/decor-hm-books.png', css: 'room-home-books', desc: 'Три пастельные книжки с закладкой и тёплой свечой на круглом столике.' },
+        { id: 'home_dreamcatcher', name: 'Ловец снов со звёздочками', price: 175, img: './assets/decor-hm-mobile.png', css: 'room-home-mobile', desc: 'Фетровый полумесяц с подвесными звёздочками и помпонами над окном.' },
+        { id: 'fireflies_home', name: 'Светлячки у окна', price: 165, icon: '✨', chestOnly: true, chestTier: 'wood', swatch: 'linear-gradient(135deg,#fff4cc,#e8e4ff)', desc: 'Тёплые порхающие огоньки у вечернего окна.' }
+      ]
+    }
+  };
+
+  // ===== Multi-Room World Catalogs (Bouquets, Kitchen, Cafe, Home) =====
+  const ZONE_IDS = ['greenhouse', 'bouquets', 'kitchen', 'cafe', 'home'];
+
+  const ZONES = {
+    greenhouse: { id: 'greenhouse', name: 'Оранжерея', icon: '🌿', bg: './assets/greenhouse-bg.jpg' },
+    bouquets:   { id: 'bouquets',   name: 'Букеты',    icon: '💐', bg: './assets/bg-bouquets.jpg' },
+    kitchen:    { id: 'kitchen',    name: 'Кухня',     icon: '🍲', bg: './assets/bg-kitchen.jpg' },
+    cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/bg-cafe.jpg' },
+    home:       { id: 'home',       name: 'Домик',     icon: '🏡', bg: './assets/bg-home.jpg' }
+  };
+
+  // Distinct cozy floor/furniture spots in each room so wandering cats sit naturally & never overlap
+  const ROOM_CAT_SPOTS = {
+    bouquets: [
+      { left: '22.5%', bottom: '9.2%',  width: '9.6%' },
+      { left: '35.8%', bottom: '15.8%', width: '8.8%' },
+      { left: '47.5%', bottom: '32.0%', width: '8.0%' },
+      { left: '15.0%', bottom: '15.0%', width: '8.6%' },
+      { left: '84.5%', bottom: '28.5%', width: '8.8%' },
+      { left: '72.0%', bottom: '8.5%',  width: '9.2%' }
+    ],
+    kitchen: [
+      { left: '23.0%', bottom: '9.5%',  width: '9.8%' },
+      { left: '36.2%', bottom: '17.0%', width: '8.8%' },
+      { left: '79.5%', bottom: '16.5%', width: '9.0%' },
+      { left: '88.5%', bottom: '24.5%', width: '8.4%' },
+      { left: '45.0%', bottom: '10.0%', width: '9.2%' },
+      { left: '66.0%', bottom: '39.0%', width: '8.0%' }
+    ],
+    cafe: [
+      { left: '56.5%', bottom: '8.8%',  width: '9.8%' }, // Right on the cozy plaid floor cushion!
+      { left: '31.5%', bottom: '10.5%', width: '9.4%' }, // Warm floorboards by the counter
+      { left: '44.0%', bottom: '19.5%', width: '8.6%' }, // Near the sunlit middle window
+      { left: '18.5%', bottom: '13.5%', width: '9.0%' }, // Left wooden floor
+      { left: '71.0%', bottom: '11.5%', width: '9.0%' }, // Near foreground table
+      { left: '48.5%', bottom: '32.0%', width: '7.8%' }  // Back sunlit nook
+    ],
+    home: [
+      { left: '81.5%', bottom: '24.2%', width: '9.4%' }, // Right on the pink checkered daybed!
+      { left: '89.2%', bottom: '21.5%', width: '8.8%' }, // Pillows side of daybed
+      { left: '48.5%', bottom: '9.2%',  width: '9.8%' }, // Braided rug center
+      { left: '68.0%', bottom: '10.0%', width: '9.4%' }, // Floor right of tea table
+      { left: '25.5%', bottom: '11.5%', width: '9.2%' }, // Left floorboards near wardrobe
+      { left: '55.5%', bottom: '44.5%', width: '7.8%' }  // Sunny windowsill spot
+    ]
+  };
+
+  const BOUQUET_RECIPES = {
+    lavMini: {
+      id: 'lavMini',
+      name: 'Лавандовый комплимент',
+      starter: true,
+      img: './assets/bouquet-pastel.png',
+      ingredients: { lavender: 2 },
+      craftSec: 25 * 60,
+      sellCoins: 46,
+      xp: 18,
+      desc: 'Ароматный букетик лаванды в крафт-бумаге с розовой лентой.'
+    },
+    peonyMorning: {
+      id: 'peonyMorning',
+      name: 'Пионовое утро',
+      chestTier: 'wood',
+      img: './assets/bouquet-pastel.png',
+      ingredients: { peony: 2, lavender: 1 },
+      craftSec: 30 * 60,
+      sellCoins: 88,
+      xp: 32,
+      desc: 'Пышные розовые пионы и веточки лаванды — любимый букет мастерской!'
+    },
+    summerMeadow: {
+      id: 'summerMeadow',
+      name: 'Летняя полянка',
+      chestTier: 'wood',
+      img: './assets/bouquet-summer.png',
+      ingredients: { chamomile: 2 },
+      altIngredients: { tulip: 2 },
+      craftSec: 30 * 60,
+      sellCoins: 68,
+      xp: 26,
+      desc: 'Солнечный букет в мятной обёртке.'
+    },
+    cloudHydrangea: {
+      id: 'cloudHydrangea',
+      name: 'Облачный букет',
+      chestTier: 'floral',
+      img: './assets/bouquet-royal.png',
+      ingredients: { hydrangea: 2, peony: 1 },
+      craftSec: 35 * 60,
+      sellCoins: 138,
+      xp: 48,
+      desc: 'Небесно-сиреневая гортензия с нежным пионом — облако в руках.'
+    },
+    sakuraSpark: {
+      id: 'sakuraSpark',
+      name: 'Цветущая ветвь',
+      chestTier: 'floral',
+      img: './assets/bouquet-royal.png',
+      ingredients: { sakura: 2 },
+      altIngredients: { starflower: 2 },
+      craftSec: 35 * 60,
+      sellCoins: 185,
+      xp: 62,
+      desc: 'Изящная воздушная композиция для особых гостей.'
+    },
+    dreamRoyal: {
+      id: 'dreamRoyal',
+      name: 'Королевский букет мечты',
+      chestTier: 'sun',
+      img: './assets/bouquet-royal.png',
+      ingredients: { rainbowRose: 1, lotus: 1 },
+      craftSec: 40 * 60,
+      sellCoins: 270,
+      xp: 90,
+      desc: 'Сказочный букет из редчайших цветов — гордость мастерской!'
+    }
+  };
+
+  const STOVE_STATIONS = {
+    kettle: {
+      id: 'kettle',
+      name: 'Чайничек',
+      emoji: '🫖',
+      toolEmoji: '🫖',
+      verb: 'Завари аромат',
+      stirHint: 'Води кругами по чайничку, чтобы раскрылся аромат',
+      left: '15.2%',
+      top: '47.6%',
+      width: '8.8%',
+      height: '14.0%',
+      steam: true
+    },
+    pot: {
+      id: 'pot',
+      name: 'Кастрюлька',
+      emoji: '🍲',
+      toolEmoji: '🥄',
+      verb: 'Помешай супчик',
+      stirHint: 'Мешай деревянной ложкой по кругу (или кликай)',
+      left: '23.1%',
+      top: '48.8%',
+      width: '8.6%',
+      height: '11.5%',
+      steam: true
+    },
+    oven: {
+      id: 'oven',
+      name: 'Духовка',
+      emoji: '🧁',
+      toolEmoji: '🥄',
+      verb: 'Взбей тесто',
+      stirHint: 'Взбивай тесто кругами в миске перед духовкой',
+      left: '19.6%',
+      top: '69.2%',
+      width: '15.2%',
+      height: '15.2%',
+      steam: false
+    }
+  };
+  const STOVE_ORDER = ['kettle', 'pot', 'oven'];
+  const STIR_COOLDOWN_MS = 3 * 60 * 1000;
+
+  const KITCHEN_RECIPES = {
+    lavTea: {
+      id: 'lavTea',
+      name: 'Травяной чай с лавандой',
+      station: 'kettle',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #f4dfb4, #d29c68 62%, #a86f46 100%)',
+      forCats: false,
+      starter: true,
+      img: './assets/dish-tea.png',
+      ingredients: { lavender: 2 },
+      cookSec: 25 * 60,
+      sellCoins: 42,
+      xp: 16,
+      desc: 'Тёплый ароматный чай с веточкой лаванды в фарфоровой чашке.'
+    },
+    berryTart: {
+      id: 'berryTart',
+      name: 'Клубничный торт',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff3f4, #f7c5ce 62%, #e692a6 100%)',
+      forCats: false,
+      chestTier: 'wood',
+      img: './assets/dish-tart.png',
+      ingredients: { strawberry: 2 },
+      cookSec: 30 * 60,
+      sellCoins: 72,
+      xp: 26,
+      desc: 'Нежный домашний клубничный тортик со взбитыми сливками.'
+    },
+    tomatoSoup: {
+      id: 'tomatoSoup',
+      name: 'Томатный суп-крем',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #f28d64, #d95a3a 62%, #b53f26 100%)',
+      forCats: false,
+      chestTier: 'wood',
+      img: './assets/dish-soup.png',
+      ingredients: { tomato: 2 },
+      cookSec: 35 * 60,
+      sellCoins: 96,
+      xp: 34,
+      desc: 'Бархатный томатный суп со свежим базиликом и круассаном.'
+    },
+    lemonCake: {
+      id: 'lemonCake',
+      name: 'Лимонно-голубичный кекс',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff8d2, #f5d882 62%, #deb654 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-lemoncake.png',
+      ingredients: { lemon: 1, blueberry: 1 },
+      cookSec: 35 * 60,
+      sellCoins: 122,
+      xp: 44,
+      desc: 'Воздушный домашний кекс с лимонной глазурью и сладкой голубикой.'
+    },
+    peachPie: {
+      id: 'peachPie',
+      name: 'Персиковый пирог',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #ffe8cc, #f2b77c 62%, #d98c4e 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-peachpie.png',
+      ingredients: { peachTree: 2 },
+      cookSec: 40 * 60,
+      sellCoins: 152,
+      xp: 54,
+      desc: 'Румяный тёплый пирог из садовых персиков с корицей.'
+    },
+    catTreat: {
+      id: 'catTreat',
+      name: 'Сливочное печенье для котов',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff6e2, #ecd0a4 62%, #cfa672 100%)',
+      forCats: true,
+      starter: true,
+      img: './assets/dish-cattreat.png',
+      ingredients: { strawberry: 1, lavender: 1 },
+      altIngredients: { tomato: 1, strawberry: 1 },
+      cookSec: 25 * 60,
+      sellCoins: 35,
+      xp: 22,
+      desc: 'Мисочка печенек-рыбок и лапок! Угости любого кота в «🐱 Коты» → сразу +18 ♥ доверия!'
+    }
+  };
+
+  // Café Guests (order ONLY Kitchen food & drinks, or visit to pet cats! More VIP guests unlock with levels!)
+  const CAFE_GUESTS = {
+    student: {
+      id: 'student',
+      name: 'Даня',
+      role: 'Сонный студент-инженер',
+      minLevel: 1,
+      tipBonus: 0,
+      img: './assets/guest-student.png',
+      fullImg: './assets/guest-student-full.png',
+      favDishes: ['lavTea', 'berryTart', 'tomatoSoup'],
+      favBouquets: ['lavMini', 'summerMeadow'],
+      quotes: [
+        'После комплексного анализа мне срочно нужен чай и тишина…',
+        'У вас тут пахнет так, будто я уже сдал все экзамены на 95!',
+        'Можно ещё кусочек? Я честно решил целых три задачи сегодня.'
+      ]
+    },
+    artist: {
+      id: 'artist',
+      name: 'Лина',
+      role: 'Художница в розовом берете',
+      minLevel: 1,
+      tipBonus: 0,
+      img: './assets/guest-artist.png',
+      fullImg: './assets/guest-artist-full.png',
+      favDishes: ['berryTart', 'lavTea', 'lemonCake'],
+      favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
+      quotes: [
+        'Какой свет у вас в окнах! Можно я зарисую ваши букетики?',
+        'Палитра этого клубничного торта просто идеальна для моей акварели.',
+        'Обожаю, когда мимо столика важно проходит пушистый кот!'
+      ]
+    },
+    granny: {
+      id: 'granny',
+      name: 'Марта',
+      role: 'Бабушка-ботаник (+15% чаевых)',
+      minLevel: 2,
+      tipBonus: 0.15,
+      img: './assets/guest-granny.png',
+      fullImg: './assets/guest-granny-full.png',
+      favDishes: ['lavTea', 'tomatoSoup', 'peachPie'],
+      favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
+      quotes: [
+        'Деточка, твои цветы растут от чистого сердца — сразу видно!',
+        'Томатный суп просто как в детстве, спасибо тебе, солнышко.',
+        'Оставляю тебе щедрые чаевые, ты большая умница!'
+      ]
+    },
+    musician: {
+      id: 'musician',
+      name: 'Акира',
+      role: 'VIP-гость · инди-музыкант (+30% чаевых)',
+      minLevel: 4,
+      tipBonus: 0.30,
+      img: './assets/guest-musician.png',
+      fullImg: './assets/guest-musician-full.png',
+      favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie'],
+      favBouquets: ['summerMeadow', 'sakuraSpark', 'peonyMorning'],
+      quotes: [
+        'Под вашу музыку и аромат выпечки я написал лучший припев за месяц!',
+        'Этот кекс звучит как идеальный джазовый аккорд.',
+        'Держи большие чаевые — здесь самая душевная атмосфера в городе!'
+      ]
+    },
+    astrologer: {
+      id: 'astrologer',
+      name: 'Селеста',
+      role: 'VIP-гость · звёздный астролог (+50% чаевых)',
+      minLevel: 6,
+      tipBonus: 0.50,
+      img: './assets/guest-astrologer.png',
+      fullImg: './assets/guest-astrologer-full.png',
+      favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup'],
+      favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
+      quotes: [
+        'Звёзды подсказали, что сегодня здесь подают нечто волшебное ✨',
+        'Твои коты и букеты сияют мягче лунного света!',
+        'Возьми щедрый звёздный дар за такой чудесный приём!'
+      ]
+    }
+  };
+
+  const HERO_OUTFITS = [
+    { id: 'cozy',    name: 'Уютный свитер',        badge: '☕ Уютный свитер',  price: 0,   css: 'outfit-cozy',    img: './assets/avatar-outfit-cozy.png',    desc: 'Тёплый кремовый вязаный свитер, розовая юбка, пушистые тапочки и кружка чая.' },
+    { id: 'florist', name: 'Фартук флориста',      badge: '🌸 Флорист',       price: 0,   css: 'outfit-florist', img: './assets/avatar-outfit-florist.png', desc: 'Шалфейный льняной фартук с ножницами, букетик цветов и ботиночки.' },
+    { id: 'barista', name: 'Фартук бариста',       badge: '🥐 Бариста',       price: 0,   css: 'outfit-barista', img: './assets/avatar-outfit-barista.png', desc: 'Полосатый кофейный фартук, шоколадная юбка, туфельки и чашечка латте.' },
+    { id: 'bonnet',  name: 'Розовый кардиган и платье', badge: '🎀 Нежное платье', price: 95,  css: 'outfit-florist', img: './assets/avatar-outfit-bonnet.png',  desc: 'Розовый вязаный кардиган поверх кружевного платья, сердечко и тапочки-зайки.' },
+    { id: 'wreath',  name: 'Сарафан с ромашками',  badge: '🌼 Летний сарафан',price: 130, css: 'outfit-cozy',    img: './assets/avatar-outfit-wreath.png',  desc: 'Солнечный пастельный сарафан с вышитыми ромашками и плетёная корзинка.' },
+    { id: 'star',    name: 'Звёздный кардиган',    badge: '✨ Звёздный образ',price: 175, css: 'outfit-star',    img: './assets/avatar-outfit-star.png',    desc: 'Сиреневый кардиган со звёздами и луной, лавандовые ботинки и баночка звёздного света.' }
+  ];
+
+  const HERO_HAIRSTYLES = [
+    { id: 'waves',       name: 'Длинные кудряшки',       price: 0,   img: './assets/avatar-hair-waves.png',       desc: 'Пышные тёмно-каштановые волны и мягкая чёлка.' },
+    { id: 'high_bun',    name: 'Уютный высокий пучок',   price: 0,   img: './assets/avatar-hair-high_bun.png',    desc: 'Аккуратный пучок на макушке с лёгкими прядками у лица.' },
+    { id: 'buns',        name: 'Два пучка с бантиками',  price: 0,   img: './assets/avatar-hair-buns.png',        desc: 'Милые двойные пучки, перевязанные розовыми шёлковыми лентами.' },
+    { id: 'bob',         name: 'Пышное каре с заколкой', price: 85,  img: './assets/avatar-hair-bob.png',         desc: 'Короткое волнистое каре с золотой заколкой-листиком.' },
+    { id: 'braids',      name: 'Косички с ромашками',    price: 105, img: './assets/avatar-hair-braids.png',      desc: 'Две уютные косички с вплетёнными ромашками и бантиками.' },
+    { id: 'bonnet_hair', name: 'Пушистый розовый чепчик',price: 120, img: './assets/avatar-hair-bonnet_hair.png', desc: 'Вязаный розовый чепчик на завязках с мягкими локонами.' },
+    { id: 'beret_hair',  name: 'Звёздный сиреневый берет',price: 150, img: './assets/avatar-hair-beret_hair.png', desc: 'Сказочный сиреневый берет с золотым полумесяцем и звёздочками.' }
+  ];
+
+  function renderAvatarCompositeHtml(outfitId, hairId, extraClass = '') {
+    const o = HERO_OUTFITS.find((x) => x.id === outfitId) || HERO_OUTFITS[0];
+    const h = HERO_HAIRSTYLES.find((x) => x.id === hairId) || HERO_HAIRSTYLES[0];
+    return `
+      <div class="avatar-composite ${extraClass}">
+        <img class="avatar-layer avatar-layer-outfit" src="${o.img}" alt="${o.name}" draggable="false" />
+        <img class="avatar-layer avatar-layer-hair" src="${h.img}" alt="${h.name}" draggable="false" />
+      </div>
+    `;
+  }
+
+  const HOME_MOODS = [
+    { id: 'morning', name: 'Тёплое утро',    icon: '☀️', desc: 'Яркие золотые лучи и свежий сад за окном.' },
+    { id: 'sunset',  name: 'Розовый закат',  icon: '🌅', desc: 'Медово-персиковое вечернее свечение и уют.' },
+    { id: 'starry',  name: 'Звёздная ночь',  icon: '🌙', desc: 'Мягкий лавандовый полумрак и тёплая лампа на полке.' }
+  ];
+
+  // ===== Default State (Clean start: Sunlight comes strictly from studying!) =====
+  function createInitialState() {
+    const now = Date.now();
+    return {
+      sunlight: 0,
+      coins: 0,
+      level: 1,
+      xp: 0,
+      soundOn: true,
+      musicOn: true,
+      gardenVolume: 0.78,
+      pianoVolume: 0.36,
+      roomAudioMix: {
+        greenhouse: { ambient: 0.78, melody: 0.36 },
+        bouquets:   { ambient: 0.78, melody: 0.36 },
+        kitchen:    { ambient: 0.78, melody: 0.36 },
+        cafe:       { ambient: 0.78, melody: 0.36 },
+        home:       { ambient: 0.78, melody: 0.36 }
+      },
+      boostUntil: 0,
+      quizCoinBuffUntil: 0,
+      quizCoinBuffPct: 0,
+      totalQuizzesCompleted: 0,
+      perfectQuizzes: 0,
+      sessionUntil: 0,
+      sessionAutoPaused: false,
+      breakUntil: 0,
+      breakWatersLeft: 0,
+      breakWatersMax: 15,
+      breakDropsLeft: 0,
+      breakChores: [],
+      totalSubmissions: 0,
+      totalHarvests: 0,
+      submittedHashes: [],
+      v18HashResetDone: true,
+      lastTickAt: now,
+      pots: [
+        { plantId: null, progress: 0 },
+        { plantId: null, progress: 0 },
+        { plantId: null, progress: 0 },
+        { plantId: null, progress: 0 }
+      ],
+      basket: {
+        peony: 0,
+        lavender: 0,
+        strawberry: 0,
+        tomato: 0,
+        chamomile: 0,
+        lemon: 0,
+        sakura: 0,
+        lotus: 0,
+        tulip: 0,
+        blueberry: 0,
+        hydrangea: 0,
+        peachTree: 0,
+        starflower: 0,
+        rainbowRose: 0
+      },
+      unlockedPlants: ['lavender', 'strawberry', 'peony', 'tomato'],
+      unlockedCats: ['peach', 'zefir', 'baron'],
+      unlockedDishes: ['lavTea', 'catTreat'],
+      unlockedBouquets: ['lavMini'],
+      unlockedDecor: [],
+      chests: { wood: 0, floral: 0, sun: 0 },
+      claimedAchievements: [],
+      lastChestKind: 'seed',
+      chestStreakCount: 0,
+      currentZone: 'greenhouse',
+      bouquets: {},
+      dishes: {},
+      kitchenQueue: [
+        { station: 'kettle', recipeId: null, progress: 0, lastStirAt: 0, perfect: false },
+        { station: 'pot', recipeId: null, progress: 0, lastStirAt: 0, perfect: false },
+        { station: 'oven', recipeId: null, progress: 0, lastStirAt: 0, perfect: false }
+      ],
+      bouquetQueue: [
+        { recipeId: null, progress: 0 },
+        { recipeId: null, progress: 0 }
+      ],
+      bouquetShop: {
+        customer: null,
+        totalSold: 0
+      },
+      cafe: {
+        seats: [null, null],
+        friendship: { student: 0, artist: 0, granny: 0, musician: 0, astrologer: 0 },
+        totalServed: 0,
+        lastCatTipAt: 0
+      },
+      roomDecor: {
+        owned: [],
+        bouquets: { theme: 'default', style: 'craft', activeProps: [] },
+        kitchen: { theme: 'default', style: 'ceramic', activeProps: [] },
+        cafe: { theme: 'default', style: 'bistro', activeProps: [] },
+        home: { activeProps: [] }
+      },
+      home: {
+        avatarName: 'Хозяйка',
+        outfit: 'cozy',
+        ownedOutfits: ['cozy', 'florist', 'barista'],
+        hairstyle: 'waves',
+        ownedHairstyles: ['waves', 'high_bun', 'buns'],
+        mood: 'morning',
+        vases: [null, null]
+      },
+      globalLight: 'home:morning',
+      decor: {
+        owned: ['wall:honey', 'outdoor:none', 'table:oak', 'layout:diamond', 'pots:classic', 'can:default'],
+        wallTheme: 'honey',
+        outdoorDecor: 'none',
+        tableStyle: 'oak',
+        potLayout: 'diamond',
+        potStyle: 'classic',
+        wateringCanSkin: 'default',
+        activeProps: []
+      },
+      cats: {
+        peach:  { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        zefir:  { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        baron:  { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        muffin: { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        minty:  { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        mochi:  { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        noir:   { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        yuzu:   { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        stella: { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        miso:   { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        cloud:  { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
+        bumble: { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 }
+      },
+      upgrades: {
+        wateringCan: 0,
+        sunGlass: 0,
+        richSoil: 0,
+        cozyCushions: 0
+      }
+    };
+  }
+
+  let persistenceEnabled = SAVE_ENABLED_BY_DEFAULT;
+  let notifyV18HashReset = false;
+  let state = loadState();
+  let activeDrawer = null;
+  let activeShopRoom = 'greenhouse';
+  let activeShopTab = 'walls';
+  let shopPreview = null; // Live try-on overrides while Shop drawer is open (blocks gameplay until exited)
+  let activePotIndex = null;
+  let openTreatCatId = null;
+  let pendingImageDataUrl = null;
+  let pendingImageFile = null;
+  let deferredInstallPrompt = null;
+  let audioCtx = null;
+
+  // ===== Persistence (Active — localStorage + unload backup) =====
+  function normalizeKitchenQueue(raw) {
+    const slots = STOVE_ORDER.map((station) => ({
+      station,
+      recipeId: null,
+      progress: 0,
+      lastStirAt: 0,
+      perfect: false
+    }));
+    if (!Array.isArray(raw)) return slots;
+    raw.forEach((entry) => {
+      if (!entry || !entry.recipeId) return;
+      const rec = KITCHEN_RECIPES[entry.recipeId];
+      const st = entry.station || rec?.station || 'oven';
+      const target = slots.find((s) => s.station === st) || slots.find((s) => !s.recipeId);
+      if (target && !target.recipeId) {
+        target.recipeId = entry.recipeId;
+        target.progress = Number(entry.progress) || 0;
+        target.lastStirAt = Number(entry.lastStirAt) || 0;
+        target.perfect = Boolean(entry.perfect);
+      }
+    });
+    return slots;
+  }
+
+  function getKitchenStationSlot(station) {
+    if (!Array.isArray(state.kitchenQueue) || state.kitchenQueue.length !== 3) {
+      state.kitchenQueue = normalizeKitchenQueue(state.kitchenQueue);
+    }
+    return state.kitchenQueue.find((s) => s.station === station) || null;
+  }
+
+  function loadState() {
+    if (!persistenceEnabled) {
+      try {
+        localStorage.removeItem('sun_greenhouse_save_v1');
+      } catch {}
+      return createInitialState();
+    }
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return createInitialState();
+      const parsed = JSON.parse(raw);
+      const base = createInitialState();
+      const merged = {
+        ...base,
+        ...parsed,
+        basket: { ...base.basket, ...(parsed.basket || {}) },
+        upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
+        decor: {
+          ...base.decor,
+          ...(parsed.decor || {}),
+          owned: Array.isArray(parsed.decor?.owned) ? Array.from(new Set([...base.decor.owned, ...parsed.decor.owned])) : [...base.decor.owned],
+          activeProps: Array.isArray(parsed.decor?.activeProps) ? parsed.decor.activeProps : []
+        },
+        unlockedPlants: Array.isArray(parsed.unlockedPlants)
+          ? Array.from(new Set([...base.unlockedPlants, ...parsed.unlockedPlants]))
+          : [...base.unlockedPlants],
+        unlockedCats: Array.isArray(parsed.unlockedCats)
+          ? Array.from(new Set([...base.unlockedCats, ...parsed.unlockedCats]))
+          : [...base.unlockedCats],
+        unlockedDishes: Array.isArray(parsed.unlockedDishes)
+          ? Array.from(new Set([...base.unlockedDishes, ...parsed.unlockedDishes]))
+          : [...base.unlockedDishes],
+        unlockedBouquets: Array.isArray(parsed.unlockedBouquets)
+          ? Array.from(new Set([...base.unlockedBouquets, ...parsed.unlockedBouquets]))
+          : [...base.unlockedBouquets],
+        unlockedDecor: Array.isArray(parsed.unlockedDecor)
+          ? Array.from(new Set(parsed.unlockedDecor))
+          : [],
+        chests: { ...base.chests, ...(parsed.chests || {}) },
+        claimedAchievements: Array.isArray(parsed.claimedAchievements) ? parsed.claimedAchievements : [],
+        lastChestKind: parsed.lastChestKind || 'seed',
+        currentZone: ZONE_IDS.includes(parsed.currentZone) ? parsed.currentZone : 'greenhouse',
+        roomAudioMix: ZONE_IDS.reduce((acc, z) => {
+          const fallbackAmb = Number.isFinite(parsed.gardenVolume) ? parsed.gardenVolume : base.gardenVolume;
+          const fallbackMel = Number.isFinite(parsed.pianoVolume) ? parsed.pianoVolume : base.pianoVolume;
+          const saved = parsed.roomAudioMix?.[z];
+          acc[z] = {
+            ambient: Number.isFinite(saved?.ambient) ? saved.ambient : fallbackAmb,
+            melody: Number.isFinite(saved?.melody) ? saved.melody : fallbackMel
+          };
+          return acc;
+        }, {}),
+        bouquets: { ...(parsed.bouquets || {}) },
+        dishes: { ...(parsed.dishes || {}) },
+        kitchenQueue: normalizeKitchenQueue(parsed.kitchenQueue),
+        bouquetQueue: Array.isArray(parsed.bouquetQueue) && parsed.bouquetQueue.length === 2 ? parsed.bouquetQueue : base.bouquetQueue,
+        bouquetShop: { ...base.bouquetShop, ...(parsed.bouquetShop || {}) },
+        cafe: {
+          ...base.cafe,
+          ...(parsed.cafe || {}),
+          seats: Array.isArray(parsed.cafe?.seats) && parsed.cafe.seats.length === 2 ? parsed.cafe.seats : base.cafe.seats,
+          friendship: { ...base.cafe.friendship, ...(parsed.cafe?.friendship || {}) }
+        },
+        roomDecor: {
+          owned: Array.isArray(parsed.roomDecor?.owned) ? parsed.roomDecor.owned : [],
+          bouquets: { ...base.roomDecor.bouquets, ...(parsed.roomDecor?.bouquets || {}), activeProps: Array.isArray(parsed.roomDecor?.bouquets?.activeProps) ? parsed.roomDecor.bouquets.activeProps : [] },
+          kitchen: { ...base.roomDecor.kitchen, ...(parsed.roomDecor?.kitchen || {}), activeProps: Array.isArray(parsed.roomDecor?.kitchen?.activeProps) ? parsed.roomDecor.kitchen.activeProps : [] },
+          cafe: { ...base.roomDecor.cafe, ...(parsed.roomDecor?.cafe || {}), activeProps: Array.isArray(parsed.roomDecor?.cafe?.activeProps) ? parsed.roomDecor.cafe.activeProps : [] },
+          home: { activeProps: Array.isArray(parsed.roomDecor?.home?.activeProps) ? parsed.roomDecor.home.activeProps : [] }
+        },
+        home: {
+          ...base.home,
+          ...(parsed.home || {}),
+          ownedOutfits: Array.isArray(parsed.home?.ownedOutfits)
+            ? Array.from(new Set([...base.home.ownedOutfits, ...parsed.home.ownedOutfits]))
+            : [...base.home.ownedOutfits],
+          hairstyle: HERO_HAIRSTYLES.some((h) => h.id === parsed.home?.hairstyle) ? parsed.home.hairstyle : 'waves',
+          ownedHairstyles: Array.isArray(parsed.home?.ownedHairstyles)
+            ? Array.from(new Set([...base.home.ownedHairstyles, ...parsed.home.ownedHairstyles]))
+            : [...base.home.ownedHairstyles],
+          vases: Array.isArray(parsed.home?.vases) && parsed.home.vases.length === 2 ? parsed.home.vases : [null, null]
+        },
+        cats: Object.keys(base.cats).reduce((acc, id) => {
+          acc[id] = { ...base.cats[id], ...(parsed.cats?.[id] || {}) };
+          if (!ZONE_IDS.includes(acc[id].room)) acc[id].room = 'greenhouse';
+          return acc;
+        }, {})
+      };
+      const basketTotal = Object.values(merged.basket).reduce((a, b) => a + (Number(b) || 0), 0);
+      merged.totalHarvests = Math.max(Number(parsed.totalHarvests || 0), Math.floor(basketTotal / 2));
+      if (!Array.isArray(merged.pots) || merged.pots.length !== 4) {
+        merged.pots = base.pots;
+      }
+      // Migrate legacy duplicated room prop IDs to unique v41 per-room decor props (zero coin loss!)
+      const legacyPropMap = {
+        bouquets: { wisteria_arch: 'ribbon_wreath', woven_rug: 'florist_sign' },
+        kitchen:  { vase_island: 'bakery_stand', garland_lights: 'herb_bundle' },
+        cafe:     { wisteria_cafe: 'cafe_chalkboard', vase_counter: 'cafe_gramophone' },
+        home:     { rug_flower: 'home_plush', vase_wardrobe: 'home_books', garland_window: 'home_dreamcatcher' }
+      };
+      Object.entries(legacyPropMap).forEach(([rId, map]) => {
+        const rd = merged.roomDecor?.[rId];
+        if (rd && Array.isArray(rd.activeProps)) {
+          rd.activeProps = Array.from(new Set(rd.activeProps.map((id) => map[id] || id)));
+        }
+        if (Array.isArray(merged.roomDecor?.owned)) {
+          merged.roomDecor.owned = Array.from(new Set(merged.roomDecor.owned.map((k) => {
+            const prefix = `${rId}:prop:`;
+            if (k.startsWith(prefix)) {
+              const oldId = k.slice(prefix.length);
+              if (map[oldId]) return `${prefix}${map[oldId]}`;
+            }
+            return k;
+          })));
+        }
+      });
+      if (!Array.isArray(merged.submittedHashes)) {
+        merged.submittedHashes = [];
+      }
+      if (!Array.isArray(merged.breakChores)) {
+        merged.breakChores = [];
+      }
+      // Migrate globalLight cleanly for existing saves (preserve chosen mood / wall theme!)
+      if (typeof parsed.globalLight === 'string' && parsed.globalLight.includes(':')) {
+        merged.globalLight = parsed.globalLight;
+      } else {
+        const m = merged.home?.mood || 'morning';
+        if (m === 'sunset' || m === 'starry') {
+          merged.globalLight = `home:${m}`;
+        } else if (m && m !== 'morning') {
+          merged.globalLight = `room:${m}`;
+        } else if (merged.decor?.wallTheme && merged.decor.wallTheme !== 'honey') {
+          merged.globalLight = `wall:${merged.decor.wallTheme}`;
+        } else {
+          merged.globalLight = 'home:morning';
+        }
+      }
+      // One-time v18 unlock: clear hashes from pre-fix v16 HTTP-500 fallback while keeping all progress
+      if (!parsed.v18HashResetDone) {
+        if (merged.submittedHashes.length > 0) {
+          merged.submittedHashes = [];
+          notifyV18HashReset = true;
+        }
+        merged.v18HashResetDone = true;
+      }
+      return merged;
+    } catch {
+      return createInitialState();
+    }
+  }
+
+  function saveState() {
+    if (!persistenceEnabled) return;
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  // ===== Subtle Cozy WebAudio =====
+  function playTone(freqs, duration = 0.18, gainPeak = 0.055, type = 'sine') {
+    if (!state.soundOn) return;
+    try {
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCtor) return;
+      if (!audioCtx) audioCtx = new AudioContextCtor();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f, now + idx * 0.055);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.055);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, now + idx * 0.055 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.055 + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.055);
+        osc.stop(now + idx * 0.055 + duration + 0.02);
+      });
+    } catch {
+      // Audio blocked before gesture
+    }
+  }
+
+  const SFX = {
+    water: () => playTone([523.25, 659.25], 0.14, 0.045, 'triangle'),
+    plant: () => playTone([392, 523.25], 0.16, 0.045, 'sine'),
+    harvest: () => playTone([523.25, 659.25, 783.99, 1046.5], 0.22, 0.055, 'triangle'),
+    pet: () => playTone([440, 554.37, 659.25], 0.2, 0.04, 'sine'),
+    sunburst: () => playTone([392, 493.88, 587.33, 783.99, 987.77], 0.34, 0.065, 'triangle'),
+    coin: () => playTone([880, 1174.66], 0.14, 0.04, 'sine'),
+    chestTap: (p = 0) => {
+      const ratio = Math.max(0, Math.min(1, Number(p) || 0));
+      const base = 310 + ratio * 340;
+      playTone([base, base * 1.26], 0.11, 0.048, 'triangle');
+    },
+    cipherStep: (idx = 0) => {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      const f = notes[idx % notes.length];
+      playTone([f, f * 1.5], 0.15, 0.045, 'sine');
+    },
+    cipherUnlock: () => playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.22, 0.052, 'triangle'),
+    cipherWrong: () => playTone([260, 215], 0.14, 0.04, 'sine'),
+    quizCorrect: () => playTone([587.33, 739.99, 880], 0.19, 0.05, 'triangle'),
+    quizWrong: () => playTone([311.13, 261.63], 0.18, 0.038, 'sine'),
+    quizComplete: () => playTone([523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98], 0.28, 0.056, 'triangle')
+  };
+
+  // ===== Helpers & Level Rewards =====
+  const BREAK_CHORES = {
+    birds: {
+      id: 'birds',
+      label: '🐦 Покормить птичек',
+      left: '16%',
+      top: '44%',
+      rewardType: 'coins',
+      amount: 8,
+      xp: 6,
+      toast: '🐦 Птички у окна радостно зачирикали! (+8 🪙, +6 XP)'
+    },
+    glass: {
+      id: 'glass',
+      label: '✨ Протереть стекло',
+      left: '50%',
+      top: '21%',
+      rewardType: 'sun',
+      amount: 4,
+      xp: 6,
+      toast: '✨ Стекло сияет — в оранжерею попало больше лучей! (+4 ☀️, +6 XP)'
+    },
+    leaves: {
+      id: 'leaves',
+      label: '🌿 Поправить листья',
+      left: '84%',
+      top: '47%',
+      rewardType: 'coins',
+      amount: 8,
+      xp: 6,
+      toast: '🌿 Растения расправили листочки! (+8 🪙, +6 XP)'
+    }
+  };
+
+  function xpForLevel(lvl) {
+    return 45 + (lvl - 1) * 35;
+  }
+
+  function getLevelTitle(lvl) {
+    const titles = {
+      1: 'Первое утро',
+      2: 'Пробуждение ростка',
+      3: 'Тёплое стекло',
+      4: 'Любимица котов',
+      5: 'Хозяйка оранжереи',
+      6: 'Золотые руки'
+    };
+    return titles[lvl] || 'Хранительница солнца';
+  }
+
+  function getLevelReward(targetLvl) {
+    const table = {
+      2: {
+        chest: 'wood',
+        guestUnlock: 'granny',
+        title: 'Пробуждение ростка',
+        perk: '🌱 +5% к росту · ☕ Новый гость: Марта (+15% чаевых!)'
+      },
+      3: {
+        chest: 'wood',
+        title: 'Тёплое стекло',
+        perk: '🪙 +10% монет с урожая и поглаживания котов'
+      },
+      4: {
+        chest: 'floral',
+        guestUnlock: 'musician',
+        title: 'Любимица котов',
+        perk: '💧 +1 полив и +5% света · ☕ VIP-гость: Акира (+30% чаевых!)'
+      },
+      5: {
+        chest: 'floral',
+        title: 'Хозяйка оранжереи',
+        perk: '💐 +10% к скорости роста, готовки и сборки букетов'
+      },
+      6: {
+        chest: 'floral',
+        guestUnlock: 'astrologer',
+        title: 'Золотые руки',
+        perk: '🌟 +5% крит света · ☕ VIP-гость: Селеста (+50% чаевых!)'
+      }
+    };
+    if (table[targetLvl]) return table[targetLvl];
+    return {
+      chest: 'sun',
+      title: 'Хранительница солнца',
+      perk: '✨ +3% к скорости роста и монетам за каждый новый уровень'
+    };
+  }
+
+  function getLevelPerks(lvl = state.level) {
+    const extra = Math.max(0, lvl - 6);
+    return {
+      growthBonus: (lvl >= 2 ? 0.05 : 0) + (lvl >= 5 ? 0.10 : 0) + extra * 0.03,
+      coinBonus: (lvl >= 3 ? 0.10 : 0) + extra * 0.03,
+      studySunBonus: lvl >= 4 ? 0.05 : 0,
+      extraBreakWaters: lvl >= 4 ? 1 : 0,
+      critBonus: lvl >= 6 ? 0.05 : 0
+    };
+  }
+
+  function addXp(amount) {
+    state.xp += amount;
+    let gainedLevels = [];
+    while (state.xp >= xpForLevel(state.level)) {
+      state.xp -= xpForLevel(state.level);
+      state.level += 1;
+      const reward = getLevelReward(state.level);
+      if (reward.chest && state.chests) {
+        state.chests[reward.chest] = (state.chests[reward.chest] || 0) + 1;
+      }
+      gainedLevels.push({ lvl: state.level, reward });
+    }
+    if (gainedLevels.length > 0) {
+      const last = gainedLevels[gainedLevels.length - 1];
+      const chestDef = CHESTS[last.reward.chest] || CHESTS.wood;
+      SFX.sunburst();
+      spawnFx(50, 22, `🎉 Уровень ${last.lvl}! +1 ${chestDef.name}`);
+      const guestMsg = last.reward.guestUnlock ? ` · Кайфовый гость «${CAFE_GUESTS[last.reward.guestUnlock]?.name}» теперь заглядывает к тебе!` : '';
+      showToast(`✨ Уровень ${last.lvl} («${last.reward.title}»)! Награда: 🎁 ${chestDef.name} (${chestDef.rarityLabel})${guestMsg}`);
+      if (levelPopoverEl && !levelPopoverEl.hidden) renderLevelPopover();
+    }
+  }
+
+  function isSunboostActive(now = Date.now()) {
+    return state.boostUntil > now;
+  }
+
+  // 1-Hour Smart Action Window after submitting homework (replaces rigid Pomodoro break!)
+  function isSessionOpen(now = Date.now()) {
+    return Boolean((state.sessionUntil || 0) > now && !state.sessionAutoPaused);
+  }
+
+  function requireActiveSession(actionHint = 'это действие') {
+    if (isShopPreviewActive()) return false;
+    if (isSessionOpen()) return true;
+    showToast(`🌙 Оранжерея в тихом режиме — сдай решённую задачу, чтобы открыть 1 час действий (${actionHint})!`);
+    return false;
+  }
+
+  function hasMeaningfulActionsLeft() {
+    const now = Date.now();
+    // 1. Any pot ready to harvest OR empty pot with enough sunlight for cheapest unlocked seed
+    const minSeedCost = Math.min(...Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id)).map((p) => p.seedCost));
+    if (state.pots.some((p) => p.plantId && p.progress >= 1)) return true;
+    if (state.pots.some((p) => !p.plantId) && state.sunlight >= minSeedCost) return true;
+    // 2. Any watering charges left while something is growing
+    if ((state.breakWatersLeft || 0) > 0 && state.pots.some((p) => p.plantId && p.progress < 1)) return true;
+    // 3. Kitchen: slot ready to collect, ready to stir, OR free matching stove station with cookable unlocked recipe
+    if ((state.kitchenQueue || []).some((s) => s.recipeId && (s.progress >= 1 || now - (s.lastStirAt || 0) >= STIR_COOLDOWN_MS))) return true;
+    if (Object.values(KITCHEN_RECIPES).some((r) => {
+      if (!isDishUnlocked(r.id) || !getMatchingIngredients(r)) return false;
+      const stSlot = getKitchenStationSlot(r.station || 'oven');
+      return stSlot && !stSlot.recipeId;
+    })) return true;
+    // 4. Bouquets: slot ready to collect OR free slot with craftable unlocked bouquet OR customer ready to serve/collect
+    if ((state.bouquetQueue || []).some((s) => s.recipeId && s.progress >= 1)) return true;
+    const hasFreeBouquet = (state.bouquetQueue || []).some((s) => !s.recipeId);
+    if (hasFreeBouquet && Object.values(BOUQUET_RECIPES).some((r) => isBouquetUnlocked(r.id) && getMatchingIngredients(r))) return true;
+    const bCust = state.bouquetShop?.customer;
+    if (bCust && (bCust.phase === 'done' || (bCust.phase === 'ordering' && (state.bouquets[bCust.bouquetId] || 0) > 0))) return true;
+    // 5. Café: any guest ready to pay OR ordering a dish we already cooked
+    if ((state.cafe?.seats || []).some((s) => s && (s.phase === 'done' || (s.phase === 'ordering' && s.orderKind === 'dish' && (state.dishes[s.orderId] || 0) > 0)))) return true;
+    // 6. Unopened chests or ready achievements
+    if (getTotalChestNotifications() > 0) return true;
+    // 7. Treatable non-permanent cat if player has treats/harvest
+    const anyCatTreatable = Object.values(CATS).some((c) => {
+      if (!isCatUnlocked(c.id)) return false;
+      const cs = state.cats[c.id];
+      if (!cs || cs.permanent) return false;
+      if (now - (cs.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) return false;
+      if ((state.dishes?.catTreat || 0) > 0) return true;
+      return Object.values(state.basket).some((q) => q >= CAT_TREAT_COST_QTY);
+    });
+    if (anyCatTreatable) return true;
+    return false;
+  }
+
+  function checkAutoSleepSession() {
+    if (!isSessionOpen()) return;
+    // Only auto-sleep once the player actually placed plants/work (all 4 pots occupied & growing) and ran out of actions
+    const allPotsGrowing = state.pots.every((p) => p.plantId && p.progress < 1);
+    if (allPotsGrowing && !hasMeaningfulActionsLeft()) {
+      state.sessionAutoPaused = true;
+      showToast('🌙 Всё поставлено расти и готовиться! Дел на этот круг больше нет — оранжерея тихо работает, пока ты учишься 🌿');
+      renderHud();
+      renderPlanters();
+      renderRoomScene();
+      saveState();
+    }
+  }
+
+  function isBreakActive() {
+    return false; // Rigid 5-min Pomodoro breaks replaced by the 1-hour smart Study Session Window!
+  }
+
+  function isCatPresent(catId, now = Date.now()) {
+    const c = state.cats[catId];
+    return Boolean(c && (c.permanent || c.presentUntil > now));
+  }
+
+  function getQuizCoinMultiplier(now = Date.now()) {
+    if ((state.quizCoinBuffUntil || 0) > now && (state.quizCoinBuffPct || 0) > 0) {
+      return 1 + state.quizCoinBuffPct;
+    }
+    return 1;
+  }
+
+  function getPassiveCoinsPerMin(now = Date.now()) {
+    let rate = 0;
+    for (const id of Object.keys(CATS)) {
+      if (isCatPresent(id, now)) {
+        rate += CATS[id].passiveCoinsPerMin;
+      }
+    }
+    return rate * getQuizCoinMultiplier(now);
+  }
+
+  function getGrowthSpeedMultiplier(now = Date.now()) {
+    const perks = getLevelPerks(state.level);
+    let mult = 1 + state.upgrades.wateringCan * 0.08 + perks.growthBonus;
+    for (const id of Object.keys(CATS)) {
+      if (isCatPresent(id, now)) {
+        mult += CATS[id].growthBonus;
+      }
+    }
+    if (isSunboostActive(now)) {
+      mult *= 2.0;
+    }
+    return mult;
+  }
+
+  function formatGrowTime(totalSec) {
+    const sec = Math.max(1, Math.ceil(totalSec));
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    if (h > 0) return `${h}ч ${String(m).padStart(2, '0')}м`;
+    if (m > 0) return `${m}м ${String(s).padStart(2, '0')}с`;
+    return `${s}с`;
+  }
+
+  function formatDuration(ms) {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function upgradeCost(u) {
+    const lvl = state.upgrades[u.id] || 0;
+    const mult = Math.pow(1.65, lvl);
+    return {
+      sun: Math.round(u.baseSun * mult),
+      coins: Math.round(u.baseCoins * mult)
+    };
+  }
+
+  // ===== DOM Elements =====
+  const appEl = document.getElementById('app');
+  const viewportEl = document.getElementById('viewport');
+  const sceneStageEl = document.getElementById('sceneStage');
+  const sceneBgEl = document.getElementById('sceneBg');
+  const decorLayerEl = document.getElementById('decorLayer');
+  const roomLayerEl = document.getElementById('roomLayer');
+  const motesLayerEl = document.getElementById('motesLayer');
+  const choresLayerEl = document.getElementById('choresLayer');
+  const dropsLayerEl = document.getElementById('dropsLayer');
+  const catsLayerEl = document.getElementById('catsLayer');
+  const plantersLayerEl = document.getElementById('plantersLayer');
+  const fxLayerEl = document.getElementById('fxLayer');
+
+  const levelPopoverBtn = document.getElementById('levelPopoverBtn');
+  const levelPopoverEl = document.getElementById('levelPopover');
+  const levelPopoverBodyEl = document.getElementById('levelPopoverBody');
+  const levelBadgeEl = document.getElementById('levelBadge');
+  const xpFillEl = document.getElementById('xpFill');
+  const xpTextEl = document.getElementById('xpText');
+  const sunlightValEl = document.getElementById('sunlightVal');
+  const sunlightRateEl = document.getElementById('sunlightRate');
+  const coinsValEl = document.getElementById('coinsVal');
+  const waterPillEl = document.getElementById('waterPill');
+  const waterValEl = document.getElementById('waterVal');
+  const waterSubEl = document.getElementById('waterSub');
+  const boostLabelEl = document.getElementById('boostLabel');
+  const boostTimerEl = document.getElementById('boostTimer');
+  const breakPillEl = document.getElementById('breakPill');
+  const breakLabelEl = document.getElementById('breakLabel');
+  const breakSubEl = document.getElementById('breakSub');
+  const basketCountBadgeEl = document.getElementById('basketCountBadge');
+  const catsActiveBadgeEl = document.getElementById('catsActiveBadge');
+  const chestsToolBtn = document.getElementById('chestsToolBtn');
+  const chestsBadgeEl = document.getElementById('chestsBadge');
+  const chestModalEl = document.getElementById('chestModal');
+  const chestModalInnerEl = document.getElementById('chestModalInner');
+  const quizModalEl = document.getElementById('quizModal');
+  const quizModalInnerEl = document.getElementById('quizModalInner');
+  const cookingModalEl = document.getElementById('cookingModal');
+  const cookingStationBadgeEl = document.getElementById('cookingStationBadge');
+  const cookingModalTitleEl = document.getElementById('cookingModalTitle');
+  const cookingModalBodyEl = document.getElementById('cookingModalBody');
+  const closeCookingModalBtn = document.getElementById('closeCookingModalBtn');
+  const soundToggleBtn = document.getElementById('soundToggleBtn');
+  const lightPopoverBtn = document.getElementById('lightPopoverBtn');
+  const lightPopoverEl = document.getElementById('lightPopover');
+  const lightPopoverBodyEl = document.getElementById('lightPopoverBody');
+  const musicPopoverBtn = document.getElementById('musicPopoverBtn');
+  const musicPopoverEl = document.getElementById('musicPopover');
+  const musicPopoverTitleEl = document.getElementById('musicPopoverTitle');
+  const musicMasterLabelEl = document.getElementById('musicMasterLabel');
+  const ambientVolLabelEl = document.getElementById('ambientVolLabel');
+  const melodyVolLabelEl = document.getElementById('melodyVolLabel');
+  const musicRoomDescEl = document.getElementById('musicRoomDesc');
+  const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+  const toggleSfxBtn = document.getElementById('toggleSfxBtn');
+  const gardenVolSlider = document.getElementById('gardenVolSlider');
+  const gardenVolPctEl = document.getElementById('gardenVolPct');
+  const pianoVolSlider = document.getElementById('pianoVolSlider');
+  const pianoVolPctEl = document.getElementById('pianoVolPct');
+  const installPwaBtn = document.getElementById('installPwaBtn');
+
+  const sideDrawerEl = document.getElementById('sideDrawer');
+  const drawerTitleEl = document.getElementById('drawerTitle');
+  const drawerBodyEl = document.getElementById('drawerBody');
+  const previewBannerEl = document.getElementById('previewBanner');
+  const previewBannerTextEl = document.getElementById('previewBannerText');
+  const exitPreviewBtn = document.getElementById('exitPreviewBtn');
+  const potPopoverEl = document.getElementById('potPopover');
+  const popoverListEl = document.getElementById('popoverList');
+
+  const studyModalEl = document.getElementById('studyModal');
+  const studyPhotoPanelEl = document.getElementById('studyPhotoPanel');
+  const studyChatPanelEl = document.getElementById('studyChatPanel');
+  const studyAgentPanelEl = document.getElementById('studyAgentPanel');
+  const studyChatInputEl = document.getElementById('studyChatInput');
+  const studyChatCharCountEl = document.getElementById('studyChatCharCount');
+  const clearChatInputBtn = document.getElementById('clearChatInputBtn');
+  const agentClaimsListEl = document.getElementById('agentClaimsList');
+  const refreshAgentClaimsBtn = document.getElementById('refreshAgentClaimsBtn');
+  const agentCodeInputEl = document.getElementById('agentCodeInput');
+  const claimAgentCodeBtn = document.getElementById('claimAgentCodeBtn');
+  const agentClaimBadgeEl = document.getElementById('agentClaimBadge');
+  const agentTabBadgeEl = document.getElementById('agentTabBadge');
+  const studyOptionsRowEl = document.getElementById('studyOptionsRow');
+  const studyDropzoneEl = document.getElementById('studyDropzone');
+  const studyFileInput = document.getElementById('studyFileInput');
+  const dropzoneEmptyEl = document.getElementById('dropzoneEmpty');
+  const dropzonePreviewEl = document.getElementById('dropzonePreview');
+  const studyPreviewImg = document.getElementById('studyPreviewImg');
+  const bugHunterCheck = document.getElementById('bugHunterCheck');
+  const verifyModeTagEl = document.getElementById('verifyModeTag');
+  const studyStatusEl = document.getElementById('studyStatus');
+  const submitStudyBtn = document.getElementById('submitStudyBtn');
+  const demoSunlightBtn = document.getElementById('demoSunlightBtn');
+
+  const settingsModalEl = document.getElementById('settingsModal');
+  const geminiKeyInput = document.getElementById('geminiKeyInput');
+  const toastStackEl = document.getElementById('toastStack');
+
+  // ===== Keep 16:9 Scene Coordinates Locked to Background Cover =====
+  function syncStageRect() {
+    const vw = viewportEl.clientWidth;
+    const vh = viewportEl.clientHeight;
+    const imgRatio = 16 / 9;
+    const viewRatio = vw / Math.max(1, vh);
+    let w, h, left, top;
+    if (viewRatio > imgRatio) {
+      w = vw;
+      h = vw / imgRatio;
+      left = 0;
+      top = (vh - h) * 0.58; // keep table & bench visible
+    } else {
+      h = vh;
+      w = vh * imgRatio;
+      top = 0;
+      left = (vw - w) * 0.56; // keep potting table & bench nicely framed
+    }
+    sceneStageEl.style.width = `${w}px`;
+    sceneStageEl.style.height = `${h}px`;
+    sceneStageEl.style.left = `${left}px`;
+    sceneStageEl.style.top = `${top}px`;
+  }
+
+  // ===== Ambient Sunlit Dust Motes (abundant, dainty, luminous golden specks) =====
+  function initMotes() {
+    motesLayerEl.innerHTML = '';
+    for (let i = 0; i < 95; i++) {
+      const m = document.createElement('div');
+      const isSpark = i % 3 === 0;
+      m.className = isSpark ? 'mote spark' : 'mote';
+      const size = isSpark ? (2.0 + Math.random() * 1.8) : (2.6 + Math.random() * 2.2);
+      m.style.width = `${size.toFixed(1)}px`;
+      m.style.height = `${size.toFixed(1)}px`;
+      m.style.left = `${3 + Math.random() * 94}%`;
+      m.style.top = `${6 + Math.random() * 88}%`;
+      m.style.setProperty('--mote-alpha', (0.82 + Math.random() * 0.18).toFixed(2));
+      m.style.animationDuration = `${6.5 + Math.random() * 9.5}s`;
+      m.style.animationDelay = `${-Math.random() * 16}s`;
+      motesLayerEl.appendChild(m);
+    }
+  }
+
+  // Collectible sunlight (+2 ☀️) or coin (+4 🪙) drop ONLY during active Pomodoro break
+  function spawnBreakDrop(forceType = null) {
+    if (!isBreakActive()) return;
+    if ((state.breakDropsLeft || 0) <= 0) return;
+    if (dropsLayerEl.childElementCount >= 3) return;
+
+    state.breakDropsLeft -= 1;
+    const isCoin = forceType ? forceType === 'coin' : Math.random() < 0.52;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = isCoin ? 'sun-drop coin-drop' : 'sun-drop';
+    btn.title = isCoin ? 'Поймать монетки перерыва (+4 🪙)' : 'Поймать капельку света (+2 ☀️)';
+    const leftPct = 18 + Math.random() * 64;
+    const topPct = 14 + Math.random() * 20;
+    btn.style.left = `${leftPct}%`;
+    btn.style.top = `${topPct}%`;
+    btn.innerHTML = isCoin
+      ? '<span class="coin-drop-glyph">🪙</span>'
+      : '<img src="./assets/sunlight-icon.png" alt="Солнечный свет" draggable="false" />';
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isCoin) {
+        state.coins += 4;
+        SFX.coin();
+        spawnFx(leftPct, topPct + 8, '+4 🪙 · +2 XP');
+      } else {
+        state.sunlight += 2;
+        SFX.coin();
+        spawnFx(leftPct, topPct + 8, '+2 ☀️ · +2 XP');
+      }
+      addXp(2);
+      btn.remove();
+      renderHud();
+      saveState();
+    });
+    btn.addEventListener('animationend', () => btn.remove());
+    dropsLayerEl.appendChild(btn);
+  }
+
+  function renderBreakChores() {
+    if (!choresLayerEl) return;
+    choresLayerEl.innerHTML = '';
+    if (!isBreakActive() || !Array.isArray(state.breakChores) || state.breakChores.length === 0) return;
+
+    state.breakChores.forEach((choreId) => {
+      const chore = BREAK_CHORES[choreId];
+      if (!chore) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chore-btn';
+      btn.style.left = chore.left;
+      btn.style.top = chore.top;
+      btn.textContent = chore.label;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.breakChores = state.breakChores.filter((id) => id !== choreId);
+        if (chore.rewardType === 'sun') {
+          state.sunlight += chore.amount;
+          SFX.sunburst();
+          spawnFx(parseFloat(chore.left), parseFloat(chore.top), `+${chore.amount} ☀️ · +${chore.xp} XP`);
+        } else {
+          state.coins += chore.amount;
+          SFX.coin();
+          spawnFx(parseFloat(chore.left), parseFloat(chore.top), `+${chore.amount} 🪙 · +${chore.xp} XP`);
+        }
+        addXp(chore.xp);
+        showToast(chore.toast);
+        renderBreakChores();
+        renderHud();
+        saveState();
+      });
+      choresLayerEl.appendChild(btn);
+    });
+  }
+
+  function renderLevelPopover() {
+    if (!levelPopoverBodyEl) return;
+    const curLvl = state.level;
+    const needXp = xpForLevel(curLvl);
+    const curXp = Math.floor(state.xp);
+    const leftXp = Math.max(0, needXp - curXp);
+    const pct = Math.min(100, Math.round((curXp / needXp) * 100));
+    const perks = getLevelPerks(curLvl);
+
+    const activePerksList = [];
+    if (perks.growthBonus > 0) activePerksList.push(`🌱 Рост растений +${Math.round(perks.growthBonus * 100)}%`);
+    if (perks.coinBonus > 0) activePerksList.push(`🪙 Монеты +${Math.round(perks.coinBonus * 100)}%`);
+    if (perks.studySunBonus > 0) activePerksList.push(`☀️ Свет за учёбу +${Math.round(perks.studySunBonus * 100)}%`);
+    if (perks.extraBreakWaters > 0) activePerksList.push(`💧 +${perks.extraBreakWaters} полив в лейку`);
+    if (perks.critBonus > 0) activePerksList.push(`🌟 Шанс крита +${Math.round(perks.critBonus * 100)}%`);
+
+    let html = `
+      <div class="level-summary-box">
+        <div class="level-summary-top">
+          <strong>Уровень ${curLvl} · ${getLevelTitle(curLvl)}</strong>
+          <span>${curXp} / ${needXp} XP</span>
+        </div>
+        <div class="level-xp-bar-lg">
+          <div class="level-xp-fill-lg" style="width:${pct}%"></div>
+        </div>
+        <div class="level-summary-sub">До Уровня ${curLvl + 1} осталось <strong>${leftXp} XP</strong> (XP дают за задачи, урожай, котов и дела в перерыве)</div>
+      </div>
+    `;
+
+    if (activePerksList.length > 0) {
+      html += `<div class="level-perks-active">Твои активные бонусы: ${activePerksList.join(' · ')}</div>`;
+    }
+
+    for (let lvl = curLvl + 1; lvl <= curLvl + 4; lvl++) {
+      const r = getLevelReward(lvl);
+      const chestDef = CHESTS[r.chest] || CHESTS.wood;
+      const isNext = lvl === curLvl + 1;
+      html += `
+        <div class="level-reward-card ${isNext ? 'next-up' : ''}">
+          <div class="level-reward-head">
+            <strong>${isNext ? '🎁 Следующий · ' : ''}Уровень ${lvl} (${r.title})</strong>
+            <span class="level-reward-pill">${isNext ? `ещё ${leftXp} XP` : `${xpForLevel(lvl - 1)} XP`}</span>
+          </div>
+          <div class="level-reward-loot">🎁 ${chestDef.name} (${chestDef.rarityLabel})</div>
+          <div class="level-reward-perk">${r.perk}</div>
+        </div>
+      `;
+    }
+
+    levelPopoverBodyEl.innerHTML = html;
+  }
+
+  function spawnFx(leftPct, topPct, text) {
+    const el = document.createElement('div');
+    el.className = 'fx-float';
+    el.style.left = `${leftPct}%`;
+    el.style.top = `${topPct}%`;
+    el.textContent = text;
+    fxLayerEl.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+
+  function showToast(message) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = message;
+    toastStackEl.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.3s ease';
+      setTimeout(() => el.remove(), 320);
+    }, 3400);
+  }
+
+  // ===== Render HUD =====
+  function renderHud() {
+    const now = Date.now();
+    const boostOn = isSunboostActive(now);
+    appEl.classList.toggle('sunboost-active', boostOn);
+
+    levelBadgeEl.textContent = `Ур. ${state.level}`;
+    const needXp = xpForLevel(state.level);
+    const curXp = Math.floor(state.xp);
+    const xpPct = Math.min(100, Math.round((curXp / needXp) * 100));
+    xpFillEl.style.width = `${xpPct}%`;
+    if (xpTextEl) xpTextEl.textContent = `${curXp}/${needXp} XP`;
+    if (levelPopoverEl && !levelPopoverEl.hidden) renderLevelPopover();
+
+    sunlightValEl.textContent = Math.floor(state.sunlight);
+    sunlightRateEl.textContent = boostOn ? 'рост ×2 активен' : 'только за учёбу';
+    coinsValEl.textContent = Math.floor(state.coins);
+
+    const watersLeft = Math.max(0, Math.floor(state.breakWatersLeft || 0));
+    const waterPct = 8 + getWateringCanBonus();
+    if (waterValEl) waterValEl.textContent = watersLeft;
+    if (waterSubEl) waterSubEl.textContent = watersLeft > 0 ? `лейка · +${waterPct}%` : 'лейка пуста';
+    if (waterPillEl) waterPillEl.classList.toggle('has-water', watersLeft > 0);
+
+    const quizBuffOn = (state.quizCoinBuffUntil || 0) > now && (state.quizCoinBuffPct || 0) > 0;
+    const quizPctLabel = Math.round((state.quizCoinBuffPct || 0) * 100);
+    if (boostOn) {
+      boostLabelEl.textContent = quizBuffOn ? `🌱 ×2 · 🧠 +${quizPctLabel}% 🪙` : '🌱 Рост ×2';
+      boostTimerEl.textContent = quizBuffOn
+        ? `${formatDuration(state.boostUntil - now)} · баф ${formatDuration(state.quizCoinBuffUntil - now)}`
+        : `ещё ${formatDuration(state.boostUntil - now)}`;
+    } else if (quizBuffOn) {
+      boostLabelEl.textContent = `🧠 Квиз-баф +${quizPctLabel}% 🪙`;
+      boostTimerEl.textContent = `ещё ${formatDuration(state.quizCoinBuffUntil - now)}`;
+    } else {
+      boostLabelEl.textContent = 'Рост ×1';
+      boostTimerEl.textContent = 'задача → ×2';
+    }
+
+    const sessionOpen = isSessionOpen(now);
+    if (breakPillEl) {
+      breakPillEl.hidden = false;
+      breakPillEl.classList.toggle('session-sleeping', !sessionOpen);
+      const iconEl = breakPillEl.querySelector('.break-icon');
+      if (iconEl) iconEl.textContent = sessionOpen ? '☀️' : '🌙';
+      if (sessionOpen) {
+        breakLabelEl.textContent = `Смена · ${formatDuration(state.sessionUntil - now)}`;
+        breakSubEl.textContent = 'можно действовать';
+      } else {
+        breakLabelEl.textContent = 'Тихий режим';
+        breakSubEl.textContent = 'задача → 1ч дел';
+      }
+    }
+
+    const totalBasket = Object.values(state.basket).reduce((a, b) => a + b, 0);
+    basketCountBadgeEl.textContent = totalBasket;
+
+    const unlockedCatIds = Object.keys(CATS).filter((id) => isCatUnlocked(id));
+    const activeCats = unlockedCatIds.filter((id) => isCatPresent(id, now)).length;
+    const currentRoomId = state.currentZone || 'greenhouse';
+    const roomCatsCount = unlockedCatIds.filter((id) => isCatPresent(id, now) && getCatRoom(id) === currentRoomId).length;
+    catsActiveBadgeEl.textContent = `${activeCats}/${unlockedCatIds.length}`;
+
+    const chestNotif = getTotalChestNotifications();
+    if (chestsBadgeEl) {
+      chestsBadgeEl.hidden = chestNotif <= 0;
+      chestsBadgeEl.textContent = String(chestNotif);
+    }
+    if (chestsToolBtn) {
+      chestsToolBtn.classList.toggle('has-reward', chestNotif > 0);
+    }
+
+    const anyAudioOn = Boolean(state.musicOn || state.soundOn);
+    soundToggleBtn.textContent = anyAudioOn ? '🔊' : '🔇';
+    if (lightPopoverBtn) {
+      const gl = resolveGlobalLight(getGlobalLightKey());
+      lightPopoverBtn.textContent = gl.icon || '☀️';
+      lightPopoverBtn.title = `Свет во всех комнатах: ${gl.name} (нажми, чтобы переключить)`;
+      lightPopoverBtn.classList.toggle('custom-light', gl.key !== 'home:morning');
+    }
+    if (musicPopoverBtn) {
+      musicPopoverBtn.classList.toggle('playing', Boolean(state.musicOn));
+    }
+    if (window.ConservatoryMusic) {
+      window.ConservatoryMusic.setSunBoost(boostOn);
+      if (typeof window.ConservatoryMusic.setCatsState === 'function') {
+        window.ConservatoryMusic.setCatsState(roomCatsCount, activeCats);
+      } else {
+        window.ConservatoryMusic.setActiveCatsCount(activeCats);
+      }
+    }
+  }
+
+  // ===== 5-Room Shop Live Try-On Preview Engine (View-Only Lock Mode) =====
+  function isShopPreviewActive() {
+    return Boolean(shopPreview && shopPreview.active);
+  }
+
+  function getPreviewRoom() {
+    return isShopPreviewActive() ? (shopPreview.room || 'greenhouse') : state.currentZone;
+  }
+
+  function getEffectiveDecor() {
+    const base = state.decor || {};
+    if (!isShopPreviewActive() || shopPreview.room !== 'greenhouse') return base;
+    const p = shopPreview;
+    const props = new Set(Array.isArray(base.activeProps) ? base.activeProps : []);
+    (p.propsAdd || []).forEach((id) => props.add(id));
+    (p.propsRemove || []).forEach((id) => props.delete(id));
+    return {
+      ...base,
+      wallTheme: p.wallTheme ?? base.wallTheme,
+      outdoorDecor: p.outdoorDecor ?? base.outdoorDecor,
+      tableStyle: p.tableStyle ?? base.tableStyle,
+      potLayout: p.potLayout ?? base.potLayout,
+      potStyle: p.potStyle ?? base.potStyle,
+      wateringCanSkin: p.wateringCanSkin ?? base.wateringCanSkin,
+      activeProps: Array.from(props)
+    };
+  }
+
+  function getEffectiveRoomDecor(roomId) {
+    if (roomId === 'home') {
+      const baseProps = new Set(Array.isArray(state.roomDecor?.home?.activeProps) ? state.roomDecor.home.activeProps : []);
+      let mood = state.home?.mood || 'morning';
+      let outfit = state.home?.outfit || 'cozy';
+      let hairstyle = state.home?.hairstyle || 'waves';
+      if (isShopPreviewActive() && shopPreview.room === 'home') {
+        if (shopPreview.roomTheme !== undefined) mood = shopPreview.roomTheme;
+        if (shopPreview.homeOutfit !== undefined) outfit = shopPreview.homeOutfit;
+        if (shopPreview.homeHairstyle !== undefined) hairstyle = shopPreview.homeHairstyle;
+        (shopPreview.propsAdd || []).forEach((id) => baseProps.add(id));
+        (shopPreview.propsRemove || []).forEach((id) => baseProps.delete(id));
+      }
+      return { theme: mood, outfit, hairstyle, activeProps: Array.from(baseProps) };
+    }
+    const base = state.roomDecor?.[roomId] || { theme: 'default', style: '', activeProps: [] };
+    if (!isShopPreviewActive() || shopPreview.room !== roomId) return base;
+    const props = new Set(Array.isArray(base.activeProps) ? base.activeProps : []);
+    (shopPreview.propsAdd || []).forEach((id) => props.add(id));
+    (shopPreview.propsRemove || []).forEach((id) => props.delete(id));
+    return {
+      ...base,
+      theme: shopPreview.roomTheme ?? base.theme,
+      style: shopPreview.roomStyle ?? base.style,
+      activeProps: Array.from(props)
+    };
+  }
+
+  function hasAnyPreviewOverrides(p) {
+    if (!p) return false;
+    return Boolean(
+      p.wallTheme !== undefined ||
+      p.outdoorDecor !== undefined ||
+      p.tableStyle !== undefined ||
+      p.potLayout !== undefined ||
+      p.potStyle !== undefined ||
+      p.wateringCanSkin !== undefined ||
+      p.roomTheme !== undefined ||
+      p.roomStyle !== undefined ||
+      p.homeOutfit !== undefined ||
+      p.homeHairstyle !== undefined ||
+      (p.propsAdd && p.propsAdd.length > 0) ||
+      (p.propsRemove && p.propsRemove.length > 0)
+    );
+  }
+
+  function getPreviewSummaryNames() {
+    if (!isShopPreviewActive()) return [];
+    const p = shopPreview;
+    const names = [];
+    const addName = (list, id) => {
+      const found = (list || []).find((x) => x.id === id);
+      if (found) names.push(found.name);
+    };
+    if (p.room === 'greenhouse') {
+      if (p.wallTheme !== undefined) addName(SHOP_CATALOG.walls, p.wallTheme);
+      if (p.outdoorDecor !== undefined) addName(SHOP_CATALOG.outdoor, p.outdoorDecor);
+      if (p.tableStyle !== undefined) addName(SHOP_CATALOG.table, p.tableStyle);
+      if (p.potLayout !== undefined) addName(SHOP_CATALOG.layout, p.potLayout);
+      if (p.potStyle !== undefined) addName(SHOP_CATALOG.pots, p.potStyle);
+      if (p.wateringCanSkin !== undefined) addName(SHOP_CATALOG.wateringCan, p.wateringCanSkin);
+      (p.propsAdd || []).forEach((id) => addName(SHOP_CATALOG.props, id));
+      (p.propsRemove || []).forEach((id) => addName(SHOP_CATALOG.props, id));
+    } else {
+      const cat = ROOM_SHOP_CATALOG[p.room];
+      if (cat) {
+        if (p.roomTheme !== undefined) addName(cat.themes, p.roomTheme);
+        if (p.roomStyle !== undefined) addName(cat.styles, p.roomStyle);
+        if (p.homeOutfit !== undefined) addName(HERO_OUTFITS, p.homeOutfit);
+        if (p.homeHairstyle !== undefined) addName(HERO_HAIRSTYLES, p.homeHairstyle);
+        (p.propsAdd || []).forEach((id) => addName(cat.props, id));
+        (p.propsRemove || []).forEach((id) => addName(cat.props, id));
+      }
+    }
+    return names;
+  }
+
+  function syncPreviewModeUI() {
+    const active = isShopPreviewActive();
+    if (appEl) appEl.classList.toggle('preview-mode-active', active);
+    if (previewBannerEl) {
+      previewBannerEl.hidden = !active;
+      if (active && previewBannerTextEl) {
+        const names = getPreviewSummaryNames();
+        const zName = ZONES[shopPreview.room]?.name || '';
+        const label = names.length <= 2 ? names.join(' + ') : `${names[0]} и ещё ${names.length - 1}`;
+        previewBannerTextEl.textContent = `Примерка (${zName}): ${label} · действия на паузе`;
+      }
+    }
+    if (active) {
+      const pr = shopPreview.room || 'greenhouse';
+      const zone = ZONES[pr] || ZONES.greenhouse;
+      const isGh = pr === 'greenhouse';
+      if (sceneBgEl) {
+        sceneBgEl.src = zone.bg;
+        sceneBgEl.alt = zone.name;
+      }
+      if (decorLayerEl) decorLayerEl.hidden = false;
+      if (plantersLayerEl) plantersLayerEl.hidden = !isGh;
+      if (choresLayerEl) choresLayerEl.hidden = true;
+      if (roomLayerEl) roomLayerEl.hidden = isGh;
+      renderDecor(pr);
+      if (isGh) {
+        renderPlanters();
+      } else {
+        renderRoomScene(pr);
+      }
+      renderCats(pr);
+    }
+  }
+
+  function ensureShopPreviewObj(roomId = 'greenhouse') {
+    if (!shopPreview || shopPreview.room !== roomId) {
+      const prevReturn = shopPreview?.returnZone || state.currentZone;
+      shopPreview = {
+        active: true,
+        room: roomId,
+        returnZone: prevReturn,
+        propsAdd: [],
+        propsRemove: []
+      };
+    } else {
+      shopPreview.active = true;
+    }
+    return shopPreview;
+  }
+
+  function toggleShopPreviewSingle(field, itemId, roomId = 'greenhouse') {
+    const p = ensureShopPreviewObj(roomId);
+    if (p[field] === itemId) {
+      delete p[field];
+    } else {
+      p[field] = itemId;
+    }
+    if (!hasAnyPreviewOverrides(p)) {
+      clearShopPreview();
+      return;
+    }
+    SFX.plant();
+    closePotPopover();
+    if (lightPopoverEl) lightPopoverEl.hidden = true;
+    if (musicPopoverEl) musicPopoverEl.hidden = true;
+    if (levelPopoverEl) levelPopoverEl.hidden = true;
+    syncPreviewModeUI();
+    if (activeDrawer === 'shop') renderDrawerContent();
+  }
+
+  function toggleShopPreviewProp(propId, roomId = 'greenhouse') {
+    const p = ensureShopPreviewObj(roomId);
+    const realList = roomId === 'greenhouse'
+      ? (state.decor.activeProps || [])
+      : (state.roomDecor?.[roomId]?.activeProps || []);
+    const realActive = realList.includes(propId);
+    const inAdd = p.propsAdd.includes(propId);
+    const inRem = p.propsRemove.includes(propId);
+
+    if (realActive) {
+      if (inRem) p.propsRemove = p.propsRemove.filter((x) => x !== propId);
+      else p.propsRemove.push(propId);
+    } else {
+      if (inAdd) p.propsAdd = p.propsAdd.filter((x) => x !== propId);
+      else p.propsAdd.push(propId);
+    }
+
+    if (!hasAnyPreviewOverrides(p)) {
+      clearShopPreview();
+      return;
+    }
+    SFX.plant();
+    closePotPopover();
+    if (lightPopoverEl) lightPopoverEl.hidden = true;
+    if (musicPopoverEl) musicPopoverEl.hidden = true;
+    if (levelPopoverEl) levelPopoverEl.hidden = true;
+    syncPreviewModeUI();
+    if (activeDrawer === 'shop') renderDrawerContent();
+  }
+
+  function clearShopPreview(silent = false) {
+    if (!shopPreview) return;
+    const returnZone = shopPreview.returnZone || state.currentZone || 'greenhouse';
+    shopPreview = null;
+    if (appEl) appEl.classList.remove('preview-mode-active');
+    if (previewBannerEl) previewBannerEl.hidden = true;
+
+    const isGh = returnZone === 'greenhouse';
+    const zone = ZONES[returnZone] || ZONES.greenhouse;
+    if (sceneBgEl) {
+      sceneBgEl.src = zone.bg;
+      sceneBgEl.alt = zone.name;
+    }
+    if (decorLayerEl) decorLayerEl.hidden = false;
+    if (plantersLayerEl) plantersLayerEl.hidden = !isGh;
+    if (choresLayerEl) choresLayerEl.hidden = true;
+    if (roomLayerEl) roomLayerEl.hidden = isGh;
+    renderDecor(returnZone);
+    if (isGh) {
+      renderPlanters();
+    } else {
+      renderRoomScene(returnZone);
+    }
+    renderCats(returnZone);
+    if (activeDrawer === 'shop') renderDrawerContent();
+    if (!silent) SFX.water();
+  }
+
+  function getActivePotSpots() {
+    const d = getEffectiveDecor();
+    return POT_LAYOUTS[d?.potLayout] || POT_LAYOUTS.diamond;
+  }
+
+  function getWateringCanBonus() {
+    const skinId = state.decor?.wateringCanSkin || 'default';
+    const found = SHOP_CATALOG.wateringCan.find((c) => c.id === skinId);
+    return found ? (found.bonusPct || 0) : 0;
+  }
+
+  function isPlantUnlocked(plantId) {
+    return Array.isArray(state.unlockedPlants) && state.unlockedPlants.includes(plantId);
+  }
+
+  function isCatUnlocked(catId) {
+    return Array.isArray(state.unlockedCats) && state.unlockedCats.includes(catId);
+  }
+
+  function isDishUnlocked(dishId) {
+    const r = KITCHEN_RECIPES[dishId];
+    if (!r) return false;
+    const recipeKnown = Boolean(r.starter || (Array.isArray(state.unlockedDishes) && state.unlockedDishes.includes(dishId)));
+    return recipeKnown && isRecipeUnlocked(r);
+  }
+
+  function isBouquetUnlocked(bouquetId) {
+    const r = BOUQUET_RECIPES[bouquetId];
+    if (!r) return false;
+    const recipeKnown = Boolean(r.starter || (Array.isArray(state.unlockedBouquets) && state.unlockedBouquets.includes(bouquetId)));
+    return recipeKnown && isRecipeUnlocked(r);
+  }
+
+  function getAllChestDecorEntries() {
+    const out = [];
+    [
+      { list: SHOP_CATALOG.walls, prefix: 'wall', tab: 'walls' },
+      { list: SHOP_CATALOG.outdoor, prefix: 'outdoor', tab: 'walls' },
+      { list: SHOP_CATALOG.table, prefix: 'table', tab: 'table' },
+      { list: SHOP_CATALOG.pots, prefix: 'pot', tab: 'pots' },
+      { list: SHOP_CATALOG.wateringCan, prefix: 'can', tab: 'pots' },
+      { list: SHOP_CATALOG.props, prefix: 'prop', tab: 'decor' }
+    ].forEach(({ list, prefix, tab }) => {
+      (list || []).forEach((item) => {
+        if (item.chestOnly) {
+          out.push({
+            unlockKey: `greenhouse:${prefix}:${item.id}`,
+            room: 'greenhouse',
+            tab,
+            chestTier: item.chestTier || 'floral',
+            item
+          });
+        }
+      });
+    });
+    Object.entries(ROOM_SHOP_CATALOG).forEach(([roomId, cat]) => {
+      [
+        { list: cat.themes, kind: 'theme' },
+        { list: cat.styles, kind: 'style' },
+        { list: cat.props, kind: 'prop' }
+      ].forEach(({ list, kind }) => {
+        (list || []).forEach((item) => {
+          if (item.chestOnly) {
+            out.push({
+              unlockKey: `${roomId}:${kind}:${item.id}`,
+              room: roomId,
+              tab: null,
+              chestTier: item.chestTier || 'floral',
+              item
+            });
+          }
+        });
+      });
+    });
+    return out;
+  }
+
+  function isDecorItemUnlocked(item, unlockKey) {
+    if (!item || !item.chestOnly) return true;
+    return Array.isArray(state.unlockedDecor) && state.unlockedDecor.includes(unlockKey);
+  }
+
+  function getRoomStyleBonus(roomId) {
+    const cat = ROOM_SHOP_CATALOG[roomId];
+    if (!cat || !cat.styles) return 0;
+    const curId = state.roomDecor?.[roomId]?.style;
+    const found = cat.styles.find((s) => s.id === curId);
+    return found ? (found.bonus || 0) : 0;
+  }
+
+  function getReadyAchievements() {
+    const claimed = new Set(state.claimedAchievements || []);
+    return ACHIEVEMENTS.filter((a) => !claimed.has(a.id) && a.getVal(state) >= a.target);
+  }
+
+  function getTotalChestNotifications() {
+    const c = state.chests || {};
+    const unopened = (c.wood || 0) + (c.floral || 0) + (c.sun || 0);
+    return unopened + getReadyAchievements().length;
+  }
+
+  let lastNotifiedReadyAch = 0;
+  function checkAchievementToast() {
+    const readyNow = getReadyAchievements().length;
+    if (readyNow > lastNotifiedReadyAch) {
+      showToast('🎁 Новое достижение выполнено! Открой «Сундуки» внизу и забери награду!');
+    }
+    lastNotifiedReadyAch = readyNow;
+  }
+
+  function claimAchievement(achId) {
+    const ach = ACHIEVEMENTS.find((a) => a.id === achId);
+    if (!ach) return;
+    if ((state.claimedAchievements || []).includes(achId)) return;
+    if (ach.getVal(state) < ach.target) return;
+
+    state.claimedAchievements.push(achId);
+    state.chests[ach.chest] = (state.chests[ach.chest] || 0) + 1;
+    lastNotifiedReadyAch = getReadyAchievements().length;
+    SFX.sunburst();
+    const chestDef = CHESTS[ach.chest];
+    showToast(`🎁 Получен ${chestDef.name} (${chestDef.rarityLabel})! Открывай прямо здесь!`);
+    renderHud();
+    if (activeDrawer === 'chests') renderDrawerContent();
+    saveState();
+  }
+
+  let chestRevealTimer = null;
+  let activeChestSession = null;
+
+  function clearChestSession() {
+    if (chestRevealTimer) {
+      clearTimeout(chestRevealTimer);
+      chestRevealTimer = null;
+    }
+    if (activeChestSession?.decayTimer) {
+      clearInterval(activeChestSession.decayTimer);
+      activeChestSession.decayTimer = null;
+    }
+    activeChestSession = null;
+  }
+
+  function closeChestModal() {
+    clearChestSession();
+    if (chestModalEl) chestModalEl.hidden = true;
+  }
+
+  function getChestPools(tier) {
+    const lockedCats = Object.values(CATS).filter((c) => c.chestTier === tier && !isCatUnlocked(c.id));
+    const lockedPlants = Object.values(PLANTS).filter((p) => p.chestTier === tier && !isPlantUnlocked(p.id));
+    // Kitchen & Bouquet recipes ONLY drop once their required plants are ALREADY unlocked!
+    const lockedDishes = Object.values(KITCHEN_RECIPES).filter((d) =>
+      d.chestTier === tier &&
+      !(state.unlockedDishes || []).includes(d.id) &&
+      !d.starter &&
+      isRecipeUnlocked(d)
+    );
+    const lockedBouquets = Object.values(BOUQUET_RECIPES).filter((b) =>
+      b.chestTier === tier &&
+      !(state.unlockedBouquets || []).includes(b.id) &&
+      !b.starter &&
+      isRecipeUnlocked(b)
+    );
+    // Exclusive shop decor blueprints (unlocks item in room's shop for try-on & optional purchase!)
+    const lockedDecor = getAllChestDecorEntries().filter((d) =>
+      d.chestTier === tier && !(state.unlockedDecor || []).includes(d.unlockKey)
+    );
+    return { lockedCats, lockedPlants, lockedDishes, lockedBouquets, lockedDecor };
+  }
+
+  // Tuned Chest Rarity Table (richer pool -> rewarding drop odds across all 3 tiers!):
+  // - wood (Уютный): 55% cozy-tier unlock (cozy decor blueprint / basic bouquet / basic recipe / wood surprise), 45% cozy boost pack (NO rare/legendary imba!)
+  // - floral (Редкий): 65% rare prize (cat / seed / recipe / bouquet / rare decor blueprint), 35% generous floral pack
+  // - sun (Легендарный): 100% GUARANTEED top-tier legendary prize (+ royal jackpot)!
+  function pickChestReward(tier = 'wood') {
+    const chestDef = CHESTS[tier] || CHESTS.wood;
+    const pickFromTier = (t) => {
+      const { lockedCats, lockedPlants, lockedDishes, lockedBouquets, lockedDecor } = getChestPools(t);
+      const kinds = [];
+      if (lockedCats.length > 0) kinds.push('cat');
+      if (lockedPlants.length > 0) kinds.push('seed');
+      if (lockedDishes.length > 0) kinds.push('dish');
+      if (lockedBouquets.length > 0) kinds.push('bouquet');
+      if (lockedDecor.length > 0) kinds.push('decor');
+      if (kinds.length === 0) return null;
+      let chosenKind;
+      if (kinds.length === 1) {
+        chosenKind = kinds[0];
+      } else {
+        const nonRepeat = kinds.filter((k) => k !== state.lastChestKind);
+        chosenKind = ((state.chestStreakCount || 0) >= 2 && nonRepeat.length > 0)
+          ? nonRepeat[Math.floor(Math.random() * nonRepeat.length)]
+          : kinds[Math.floor(Math.random() * kinds.length)];
+      }
+      const pool = chosenKind === 'cat'
+        ? lockedCats
+        : chosenKind === 'seed'
+          ? lockedPlants
+          : chosenKind === 'dish'
+            ? lockedDishes
+            : chosenKind === 'bouquet'
+              ? lockedBouquets
+              : lockedDecor;
+      return { kind: chosenKind, item: pool[Math.floor(Math.random() * pool.length)] };
+    };
+
+    if (tier === 'wood') {
+      if (Math.random() < 0.55) {
+        const basic = pickFromTier('wood');
+        if (basic) return basic;
+      }
+      const cozyPacks = [
+        { sun: 25, coins: 35, xp: 12, waters: 0, boostMin: 0, label: 'Тёплый солнечный мешочек' },
+        { sun: 0, coins: 40, xp: 12, waters: 2, boostMin: 0, label: 'Запас свежей воды в лейку' },
+        { sun: 0, coins: 30, xp: 15, waters: 0, boostMin: 15, label: 'Короткий луч ускорения ×2' },
+        { sun: 0, coins: 65, xp: 15, waters: 0, boostMin: 0, label: 'Копилка монеток на декор' }
+      ];
+      return { kind: 'treasure', loot: cozyPacks[Math.floor(Math.random() * cozyPacks.length)] };
+    }
+
+    if (tier === 'floral') {
+      if (Math.random() < 0.65) {
+        const rare = pickFromTier('floral') || pickFromTier('wood');
+        if (rare) return rare;
+      }
+      const floralPacks = [
+        { sun: 55, coins: 110, xp: 35, waters: 2, boostMin: 0, label: 'Цветочный ларец со светом и монетами' },
+        { sun: 30, coins: 95, xp: 35, waters: 3, boostMin: 20, label: 'Ускоритель оранжереи ×2 и полная лейка' }
+      ];
+      return { kind: 'treasure', loot: floralPacks[Math.floor(Math.random() * floralPacks.length)] };
+    }
+
+    // Legendary (sun): 100% GUARANTEED IMBA!
+    const leg = pickFromTier('sun') || pickFromTier('floral') || pickFromTier('wood');
+    if (leg) return leg;
+    return { kind: 'treasure', loot: chestDef.fallbackLoot };
+  }
+
+  function recordSurpriseKind(kind) {
+    if (state.lastChestKind === kind) {
+      state.chestStreakCount = (state.chestStreakCount || 0) + 1;
+    } else {
+      state.lastChestKind = kind;
+      state.chestStreakCount = 1;
+    }
+  }
+
+  const CHEST_CIPHER_POOLS = {
+    floral: ['🌸', '🌿', '☀️', '🐱'],
+    sun:    ['☀️', '🌸', '🐱', '⭐']
+  };
+
+  function shuffleArray(list) {
+    const arr = [...list];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function buildChestCipher(tier) {
+    const pool = CHEST_CIPHER_POOLS[tier];
+    if (!pool) return null;
+    const len = tier === 'sun' ? 4 : 3;
+    const code = shuffleArray(pool).slice(0, len);
+    const buttons = shuffleArray(pool);
+    return { code, buttons, progressIdx: 0 };
+  }
+
+  function spawnChestTapSparkle(stageEl, tier) {
+    if (!stageEl) return;
+    const glyphs = tier === 'sun' ? ['✨', '⭐', '☀️', '🌟'] : tier === 'floral' ? ['🌸', '✨', '🌷', '💫'] : ['✨', '🌿', '💫', '🍃'];
+    for (let i = 0; i < 3; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'chest-tap-sparkle';
+      sp.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      const angle = (Math.random() * Math.PI * 2);
+      const dist = 46 + Math.random() * 44;
+      sp.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
+      sp.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist - 14)}px`);
+      stageEl.appendChild(sp);
+      setTimeout(() => sp.remove(), 620);
+    }
+  }
+
+  function openChest(tier) {
+    const chestDef = CHESTS[tier];
+    if (!chestDef || (state.chests[tier] || 0) <= 0) return;
+    if (!chestModalEl || !chestModalInnerEl) return;
+
+    clearChestSession();
+    const cipher = buildChestCipher(tier);
+    const tapStep = tier === 'sun' ? 13.5 : tier === 'floral' ? 22 : 18;
+    activeChestSession = {
+      tier,
+      chestDef,
+      phase: cipher ? 'cipher' : 'tap', // 'cipher' -> 'tap' -> 'bursting' -> 'revealed'
+      cipher,
+      charge: 0,
+      tapStep,
+      lastTapAt: 0,
+      tapsCount: 0,
+      decayTimer: null
+    };
+
+    const cardEl = chestModalEl.querySelector('.chest-modal-card');
+    if (cardEl) cardEl.classList.toggle('legendary-burst', tier === 'sun');
+
+    SFX.plant();
+    renderInteractiveChestModal();
+    chestModalEl.hidden = false;
+  }
+
+  function updateChestTapVisuals() {
+    const sess = activeChestSession;
+    if (!sess) return;
+    const fillEl = document.getElementById('chestChargeFill');
+    const pctEl = document.getElementById('chestChargePct');
+    const auraEl = document.getElementById('chestInteractiveAura');
+    const titleEl = document.getElementById('chestModalTitle');
+    const pct = Math.max(0, Math.min(100, Math.round(sess.charge)));
+
+    if (fillEl) fillEl.style.width = `${pct}%`;
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (auraEl) {
+      const scale = 0.88 + (pct / 100) * 0.42;
+      const opacity = 0.48 + (pct / 100) * 0.52;
+      auraEl.style.transform = `scale(${scale.toFixed(2)})`;
+      auraEl.style.opacity = opacity.toFixed(2);
+    }
+    if (titleEl && sess.phase === 'tap') {
+      if (pct === 0) {
+        titleEl.textContent = sess.tier === 'sun' ? 'Легендарный сундук ждёт!' : sess.tier === 'floral' ? 'Замок открыт! Стучи!' : 'Уютный сундук закрыт';
+      } else if (pct < 55) {
+        titleEl.textContent = 'Ещё чуть-чуть, крышка дрожит…';
+      } else if (pct < 90) {
+        titleEl.textContent = 'Свет уже пробивается наружу ✨';
+      } else {
+        titleEl.textContent = 'ПОЧТИ ОТКРЫЛСЯ!!';
+      }
+    }
+  }
+
+  function startChestDecayLoop() {
+    const sess = activeChestSession;
+    if (!sess || sess.decayTimer) return;
+    sess.decayTimer = setInterval(() => {
+      if (!activeChestSession || activeChestSession !== sess || sess.phase !== 'tap') {
+        clearInterval(sess.decayTimer);
+        sess.decayTimer = null;
+        return;
+      }
+      if (sess.charge > 0 && Date.now() - sess.lastTapAt > 1250) {
+        sess.charge = Math.max(0, sess.charge - (sess.tier === 'sun' ? 4.5 : 3.5));
+        updateChestTapVisuals();
+      }
+    }, 260);
+  }
+
+  function handleChestInteractiveTap() {
+    const sess = activeChestSession;
+    if (!sess) return;
+    const stageEl = document.getElementById('chestInteractiveStage');
+    const imgEl = document.getElementById('chestClosedImg');
+
+    if (sess.phase === 'cipher') {
+      SFX.cipherWrong();
+      if (imgEl) {
+        imgEl.classList.remove('chest-locked-wiggle');
+        void imgEl.offsetWidth;
+        imgEl.classList.add('chest-locked-wiggle');
+      }
+      const hintEl = document.getElementById('chestActionHint');
+      if (hintEl) hintEl.textContent = 'Сначала открой замочек — нажми символы по порядку ✨';
+      return;
+    }
+
+    if (sess.phase !== 'tap') return;
+
+    sess.tapsCount += 1;
+    sess.lastTapAt = Date.now();
+    sess.charge = Math.min(100, sess.charge + sess.tapStep);
+    startChestDecayLoop();
+
+    SFX.chestTap(sess.charge / 100);
+    if (imgEl) {
+      imgEl.classList.remove('chest-tap-hit');
+      void imgEl.offsetWidth;
+      imgEl.classList.add('chest-tap-hit');
+    }
+    spawnChestTapSparkle(stageEl, sess.tier);
+    updateChestTapVisuals();
+
+    if (sess.charge >= 100) {
+      sess.phase = 'bursting';
+      if (sess.decayTimer) {
+        clearInterval(sess.decayTimer);
+        sess.decayTimer = null;
+      }
+      if (imgEl) {
+        imgEl.classList.remove('chest-tap-hit', 'chest-idle-img');
+        imgEl.classList.add('chest-burst-pop');
+      }
+      spawnChestTapSparkle(stageEl, sess.tier);
+      spawnChestTapSparkle(stageEl, sess.tier);
+      chestRevealTimer = setTimeout(() => {
+        finalizeAndRevealChest(sess.tier);
+      }, 280);
+    }
+  }
+
+  function handleChestCipherInput(sym, btnEl) {
+    const sess = activeChestSession;
+    if (!sess || sess.phase !== 'cipher' || !sess.cipher) return;
+    const expected = sess.cipher.code[sess.cipher.progressIdx];
+    if (sym === expected) {
+      SFX.cipherStep(sess.cipher.progressIdx);
+      sess.cipher.progressIdx += 1;
+      const stageEl = document.getElementById('chestInteractiveStage');
+      spawnChestTapSparkle(stageEl, sess.tier);
+      if (sess.cipher.progressIdx >= sess.cipher.code.length) {
+        sess.phase = 'tap';
+        SFX.cipherUnlock();
+      }
+      renderInteractiveChestModal();
+    } else {
+      SFX.cipherWrong();
+      if (btnEl) {
+        btnEl.classList.remove('cipher-wrong');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('cipher-wrong');
+      }
+      const hintEl = document.getElementById('chestActionHint');
+      if (hintEl) hintEl.textContent = `Нужен символ «${expected}» — попробуй ещё раз ✨`;
+    }
+  }
+
+  function renderInteractiveChestModal() {
+    const sess = activeChestSession;
+    if (!sess || !chestModalInnerEl) return;
+    const { tier, chestDef, phase, cipher } = sess;
+
+    let interactiveHtml = '';
+    let titleText = '';
+    let descText = '';
+
+    if (phase === 'cipher' && cipher) {
+      titleText = tier === 'sun' ? 'Солнечная печать' : 'Цветочный замочек';
+      descText = tier === 'sun'
+        ? 'Рассмотри легендарный сундук и сними 4 печати по порядку, чтобы открыть крышку ✨'
+        : 'Сундук закрыт на цветочный шифр — нажми 3 символа по порядку ✨';
+
+      const slotsHtml = cipher.code.map((sym, idx) => {
+        const done = idx < cipher.progressIdx;
+        const active = idx === cipher.progressIdx;
+        return `<span class="cipher-slot ${done ? 'done' : active ? 'active' : ''}">${done ? '✓' : sym}</span>`;
+      }).join('<span class="cipher-arrow">→</span>');
+
+      const btnsHtml = cipher.buttons.map((sym) => (
+        `<button type="button" class="cipher-key-btn" data-cipher-sym="${sym}" aria-label="Символ ${sym}">${sym}</button>`
+      )).join('');
+
+      interactiveHtml = `
+        <div class="chest-cipher-box rarity-${tier}">
+          <div class="cipher-sequence">${slotsHtml}</div>
+          <div class="cipher-keys">${btnsHtml}</div>
+        </div>
+        <p class="chest-action-hint" id="chestActionHint">Нажми на следующий символ: <strong>${cipher.code[cipher.progressIdx]}</strong></p>
+      `;
+    } else {
+      const pct = Math.round(sess.charge);
+      titleText = tier === 'sun'
+        ? 'Замок снят! Стучи по сундуку!'
+        : tier === 'floral'
+          ? 'Замок щёлкнул! Постучи по ларцу!'
+          : 'Уютный сундук закрыт';
+      descText = tier === 'sun'
+        ? 'Быстро кликай по легендарному сундуку (или жми Пробел), чтобы зарядить солнечную вспышку!'
+        : 'Рассмотри сундук, а когда будешь готова — быстро покликай по нему, чтобы заполнить шкалу открывания ✨';
+
+      interactiveHtml = `
+        <div class="chest-charge-wrap">
+          <div class="chest-charge-head">
+            <span>Шкала открывания</span>
+            <strong id="chestChargePct">${pct}%</strong>
+          </div>
+          <div class="chest-charge-track rarity-${tier}">
+            <div class="chest-charge-fill rarity-${tier}" id="chestChargeFill" style="width:${pct}%"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-primary chest-tap-cta" id="chestTapBtn">✨ Постучать по сундуку</button>
+        <p class="chest-action-hint" id="chestActionHint">Кликай по самому сундуку, кнопке или жми Пробел</p>
+      `;
+    }
+
+    chestModalInnerEl.innerHTML = `
+      <button type="button" class="chest-modal-close-x" id="chestCancelBtn" title="Закрыть (сундук останется у тебя)" aria-label="Закрыть">✕</button>
+      <span class="chest-rarity-tag rarity-${tier}">${chestDef.name} · ${chestDef.rarityLabel}</span>
+      <button type="button" class="chest-stage-visual chest-interactive-stage ${phase === 'tap' ? 'ready-to-tap' : 'locked-stage'}" id="chestInteractiveStage" aria-label="Нажать на сундук">
+        <div class="chest-burst-aura" id="chestInteractiveAura"></div>
+        <img class="chest-idle-img" id="chestClosedImg" src="${chestDef.img}" alt="${chestDef.name}" draggable="false" />
+        ${phase === 'cipher' ? '<span class="chest-lock-badge">🔒</span>' : '<span class="chest-tap-badge">👆</span>'}
+      </button>
+      <h2 class="chest-reveal-title" id="chestModalTitle">${titleText}</h2>
+      <p class="chest-reveal-desc">${descText}</p>
+      ${interactiveHtml}
+    `;
+
+    const cancelBtn = document.getElementById('chestCancelBtn');
+    if (cancelBtn) cancelBtn.addEventListener('click', closeChestModal);
+
+    const stageBtn = document.getElementById('chestInteractiveStage');
+    if (stageBtn) stageBtn.addEventListener('click', handleChestInteractiveTap);
+
+    const tapBtn = document.getElementById('chestTapBtn');
+    if (tapBtn) tapBtn.addEventListener('click', handleChestInteractiveTap);
+
+    chestModalInnerEl.querySelectorAll('.cipher-key-btn').forEach((btn) => {
+      btn.addEventListener('click', () => handleChestCipherInput(btn.dataset.cipherSym, btn));
+    });
+
+    if (phase === 'tap') updateChestTapVisuals();
+  }
+
+  function finalizeAndRevealChest(tier) {
+    const chestDef = CHESTS[tier];
+    if (!chestDef || (state.chests[tier] || 0) <= 0) {
+      closeChestModal();
+      return;
+    }
+
+    state.chests[tier] -= 1;
+    const reward = pickChestReward(tier);
+    const now = Date.now();
+    const bonusParts = [];
+
+    if (reward.kind === 'cat' || reward.kind === 'seed' || reward.kind === 'dish' || reward.kind === 'bouquet' || reward.kind === 'decor') {
+      if (reward.kind === 'cat') {
+        const cat = reward.item;
+        if (!state.unlockedCats.includes(cat.id)) state.unlockedCats.push(cat.id);
+        recordSurpriseKind('cat');
+        state.cats[cat.id].presentUntil = Math.max(now, state.cats[cat.id].presentUntil || 0) + 45 * 60 * 1000;
+        if (window.ConservatoryMusic && state.musicOn && typeof window.ConservatoryMusic.playCatArrival === 'function') {
+          window.ConservatoryMusic.playCatArrival();
+        }
+      } else if (reward.kind === 'seed') {
+        const plant = reward.item;
+        if (!state.unlockedPlants.includes(plant.id)) state.unlockedPlants.push(plant.id);
+        recordSurpriseKind('seed');
+      } else if (reward.kind === 'dish') {
+        const dish = reward.item;
+        if (!state.unlockedDishes.includes(dish.id)) state.unlockedDishes.push(dish.id);
+        recordSurpriseKind('dish');
+      } else if (reward.kind === 'bouquet') {
+        const bq = reward.item;
+        if (!Array.isArray(state.unlockedBouquets)) state.unlockedBouquets = ['lavMini'];
+        if (!state.unlockedBouquets.includes(bq.id)) state.unlockedBouquets.push(bq.id);
+        recordSurpriseKind('bouquet');
+      } else if (reward.kind === 'decor') {
+        const dec = reward.item;
+        if (!Array.isArray(state.unlockedDecor)) state.unlockedDecor = [];
+        if (!state.unlockedDecor.includes(dec.unlockKey)) state.unlockedDecor.push(dec.unlockKey);
+        recordSurpriseKind('decor');
+      }
+
+      if (chestDef.bonusCoins > 0) { state.coins += chestDef.bonusCoins; bonusParts.push(`+${chestDef.bonusCoins} 🪙`); }
+      if (chestDef.bonusSun > 0) { state.sunlight += chestDef.bonusSun; bonusParts.push(`+${chestDef.bonusSun} ☀️`); }
+      if (chestDef.bonusWaters > 0) {
+        state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + chestDef.bonusWaters);
+        bonusParts.push(`+${chestDef.bonusWaters} 💧`);
+      }
+      if (chestDef.bonusBoostMin > 0) {
+        state.boostUntil = Math.max(now, state.boostUntil || 0) + chestDef.bonusBoostMin * 60 * 1000;
+        bonusParts.push(`+${chestDef.bonusBoostMin}м поток ×2`);
+      }
+      if (chestDef.bonusXp > 0) { addXp(chestDef.bonusXp); bonusParts.push(`+${chestDef.bonusXp} XP`); }
+    } else {
+      const l = reward.loot;
+      if (l.coins) { state.coins += l.coins; bonusParts.push(`+${l.coins} 🪙`); }
+      if (l.sun) { state.sunlight += l.sun; bonusParts.push(`+${l.sun} ☀️`); }
+      if (l.waters) { state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + l.waters); bonusParts.push(`+${l.waters} 💧`); }
+      if (l.boostMin) {
+        state.boostUntil = Math.max(now, state.boostUntil || 0) + l.boostMin * 60 * 1000;
+        bonusParts.push(`+${l.boostMin}м поток ×2`);
+      }
+      if (l.xp) { addXp(l.xp); bonusParts.push(`+${l.xp} XP`); }
+    }
+
+    if (activeChestSession) activeChestSession.phase = 'revealed';
+    saveState();
+    renderHud();
+    renderCats();
+    renderZoneTabs();
+    if (activeDrawer) renderDrawerContent();
+
+    if (!chestModalEl || !chestModalInnerEl) return;
+    SFX.sunburst();
+    const bonusLine = bonusParts.length > 0 ? `<div class="chest-reveal-bonus">Бонус сундука: ${bonusParts.join(' · ')}</div>` : '';
+    if (reward.kind === 'cat') {
+      const cat = reward.item;
+      const fav = PLANTS[cat.favPlant];
+      const favKnown = fav && isPlantUnlocked(fav.id);
+      chestModalInnerEl.innerHTML = `
+        <span class="chest-rarity-tag rarity-${tier}">🐱 Новый кот · ${chestDef.rarityLabel}</span>
+        <div class="chest-stage-visual">
+          <div class="chest-burst-aura"></div>
+          <img class="chest-reveal-sprite" src="${cat.img}" alt="${cat.name}" />
+        </div>
+        <h2 class="chest-reveal-title" id="chestModalTitle">${cat.name}!</h2>
+        <p class="chest-reveal-sub">${cat.title}</p>
+        <p class="chest-reveal-desc">
+          Уже прибежал${cat.female ? 'а' : ''} в оранжерею на 45 минут!
+          +${cat.passiveCoinsPerMin} 🪙/мин · +${Math.round(cat.growthBonus * 100)}% рост${favKnown ? ` · ❤️ любит: ${fav.name}` : ' · ❤️ любит редкое лакомство'}
+        </p>
+        ${bonusLine}
+        <button type="button" class="btn-primary" id="closeChestRevealBtn">Познакомиться ✨</button>
+      `;
+    } else if (reward.kind === 'seed') {
+      const plant = reward.item;
+      chestModalInnerEl.innerHTML = `
+        <span class="chest-rarity-tag rarity-${tier}">🌱 Новое семя · ${chestDef.rarityLabel}</span>
+        <div class="chest-stage-visual">
+          <div class="chest-burst-aura"></div>
+          <img class="chest-reveal-sprite" src="${plant.img}" alt="${plant.name}" />
+        </div>
+        <h2 class="chest-reveal-title" id="chestModalTitle">${plant.name}!</h2>
+        <p class="chest-reveal-sub">${plant.category} · ${Math.round(plant.growSec / 60)} мин · +${plant.harvestCoins} 🪙 за урожай</p>
+        <p class="chest-reveal-desc">${plant.desc}</p>
+        ${bonusLine}
+        <button type="button" class="btn-primary" id="closeChestRevealBtn">Ура, в семена ✨</button>
+      `;
+    } else if (reward.kind === 'dish') {
+      const dish = reward.item;
+      chestModalInnerEl.innerHTML = `
+        <span class="chest-rarity-tag rarity-${tier}">🍲 Новый рецепт кухни · ${chestDef.rarityLabel}</span>
+        <div class="chest-stage-visual">
+          <div class="chest-burst-aura"></div>
+          <img class="chest-reveal-sprite" src="${dish.img}" alt="${dish.name}" />
+        </div>
+        <h2 class="chest-reveal-title" id="chestModalTitle">${dish.name}!</h2>
+        <p class="chest-reveal-sub">Кухня · готовится ${Math.round((dish.cookSec || 1800) / 60)} мин · ~${dish.sellCoins} 🪙</p>
+        <p class="chest-reveal-desc">${dish.desc}</p>
+        ${bonusLine}
+        <button type="button" class="btn-primary" id="closeChestRevealBtn">Открыть на Кухне ✨</button>
+      `;
+    } else if (reward.kind === 'bouquet') {
+      const bq = reward.item;
+      chestModalInnerEl.innerHTML = `
+        <span class="chest-rarity-tag rarity-${tier}">💐 Новый букет мастерской · ${chestDef.rarityLabel}</span>
+        <div class="chest-stage-visual">
+          <div class="chest-burst-aura"></div>
+          <img class="chest-reveal-sprite" src="${bq.img}" alt="${bq.name}" />
+        </div>
+        <h2 class="chest-reveal-title" id="chestModalTitle">${bq.name}!</h2>
+        <p class="chest-reveal-sub">Мастерская букетов · ${Math.round((bq.craftSec || 1800) / 60)} мин · ~${bq.sellCoins} 🪙</p>
+        <p class="chest-reveal-desc">${bq.desc}</p>
+        ${bonusLine}
+        <button type="button" class="btn-primary" id="closeChestRevealBtn">Ура, в Букеты ✨</button>
+      `;
+    } else if (reward.kind === 'decor') {
+      const dec = reward.item;
+      const dItem = dec.item;
+      const z = ZONES[dec.room] || ZONES.greenhouse;
+      const visualHtml = dItem.img
+        ? `<img class="chest-reveal-sprite" src="${dItem.img}" alt="${dItem.name}" />`
+        : `<div class="swatch-thumb" style="width:94px;height:94px;font-size:40px;border-radius:26px;background:${dItem.swatch};box-shadow:0 10px 24px rgba(104,72,44,0.2)">${dItem.icon || '✨'}</div>`;
+      chestModalInnerEl.innerHTML = `
+        <span class="chest-rarity-tag rarity-${tier}">🛍 Новый декор в магазине · ${chestDef.rarityLabel}</span>
+        <div class="chest-stage-visual">
+          <div class="chest-burst-aura"></div>
+          ${visualHtml}
+        </div>
+        <h2 class="chest-reveal-title" id="chestModalTitle">${dItem.name}!</h2>
+        <p class="chest-reveal-sub">${z.icon} Магазин «${z.name}» · цена ${dItem.price} 🪙</p>
+        <p class="chest-reveal-desc">${dItem.desc} Вещь открылась в магазине — можешь примерить её и купить за монетки, если понравится!</p>
+        ${bonusLine}
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn-primary" id="openUnlockedDecorShopBtn">🛍 Примерить в магазине</button>
+          <button type="button" class="btn-soft" id="closeChestRevealBtn">Потом ✨</button>
+        </div>
+      `;
+      const goShopBtn = document.getElementById('openUnlockedDecorShopBtn');
+      if (goShopBtn) {
+        goShopBtn.addEventListener('click', () => {
+          closeChestModal();
+          if (state.currentZone !== dec.room) switchZone(dec.room);
+          activeShopRoom = dec.room;
+          if (dec.tab) activeShopTab = dec.tab;
+          openDrawer('shop');
+        });
+      }
+    } else {
+      chestModalInnerEl.innerHTML = `
+        <span class="chest-rarity-tag rarity-${tier}">✨ Клад · ${chestDef.rarityLabel}</span>
+        <div class="chest-stage-visual">
+          <div class="chest-burst-aura"></div>
+          <img class="chest-reveal-sprite" src="${chestDef.img}" alt="${chestDef.name}" />
+        </div>
+        <h2 class="chest-reveal-title" id="chestModalTitle">${reward.loot.label || 'Подарок оранжереи!'}</h2>
+        <p class="chest-reveal-desc">Приятные бонусы для уютного роста и декора оранжереи ✨</p>
+        ${bonusLine}
+        <button type="button" class="btn-primary" id="closeChestRevealBtn">Забрать ✨</button>
+      `;
+    }
+    const btn = document.getElementById('closeChestRevealBtn');
+    if (btn) btn.addEventListener('click', closeChestModal);
+  }
+
+  // ===== Unified Top-HUD Global Lighting & Time-of-Day Switcher (Applies to ALL 5 Rooms) =====
+  const BASE_GLOBAL_LIGHTS = [
+    { key: 'home:morning', cssClass: 'home-mood-morning', icon: '☀️', name: 'Тёплое утро',   swatch: 'linear-gradient(135deg,#fff6de,#f2dcb2)' },
+    { key: 'home:sunset',  cssClass: 'home-mood-sunset',  icon: '🌅', name: 'Розовый закат', swatch: 'linear-gradient(135deg,#ffe2d4,#f6bca8)' },
+    { key: 'home:starry',  cssClass: 'home-mood-starry',  icon: '🌙', name: 'Звёздная ночь', swatch: 'linear-gradient(135deg,#dcd4f6,#b6aae0)' }
+  ];
+
+  function getGlobalLightKey() {
+    return (typeof state.globalLight === 'string' && state.globalLight.includes(':'))
+      ? state.globalLight
+      : 'home:morning';
+  }
+
+  function isNightShiftMode() {
+    return getGlobalLightKey() === 'home:starry';
+  }
+
+  function resolveGlobalLight(lightKey) {
+    const key = typeof lightKey === 'string' ? lightKey : 'home:morning';
+    const baseHit = BASE_GLOBAL_LIGHTS.find((b) => b.key === key);
+    if (baseHit) return baseHit;
+    if (key.startsWith('wall:')) {
+      const id = key.slice(5);
+      const w = (SHOP_CATALOG.walls || []).find((x) => x.id === id);
+      if (w && w.id !== 'honey') {
+        return { key, cssClass: `theme-${w.id}`, icon: w.icon || '✨', name: w.name, swatch: w.swatch };
+      }
+    }
+    if (key.startsWith('room:')) {
+      const id = key.slice(5);
+      for (const rId of ['home', 'bouquets', 'kitchen', 'cafe']) {
+        const t = (ROOM_SHOP_CATALOG[rId]?.themes || []).find((x) => x.id === id && x.price > 0);
+        if (t) {
+          return { key, cssClass: `room-theme-${t.id}`, icon: t.icon || '✨', name: t.name, swatch: t.swatch };
+        }
+      }
+    }
+    return BASE_GLOBAL_LIGHTS[0];
+  }
+
+  function getOwnedGlobalLightOptions() {
+    const purchased = [];
+    const seenKeys = new Set();
+    const ghOwned = new Set(state.decor?.owned || []);
+    (SHOP_CATALOG.walls || []).forEach((w) => {
+      if (w.price <= 0) return;
+      if (!ghOwned.has(`wall:${w.id}`)) return;
+      const key = `wall:${w.id}`;
+      if (seenKeys.has(key)) return;
+      seenKeys.add(key);
+      purchased.push({ key, cssClass: `theme-${w.id}`, icon: w.icon || '✨', name: w.name, swatch: w.swatch });
+    });
+
+    const roomOwned = new Set(state.roomDecor?.owned || []);
+    ['home', 'bouquets', 'kitchen', 'cafe'].forEach((rId) => {
+      (ROOM_SHOP_CATALOG[rId]?.themes || []).forEach((t) => {
+        if (t.price <= 0) return;
+        if (!roomOwned.has(`${rId}:theme:${t.id}`)) return;
+        const key = `room:${t.id}`;
+        if (seenKeys.has(key)) return;
+        seenKeys.add(key);
+        purchased.push({ key, cssClass: `room-theme-${t.id}`, icon: t.icon || '✨', name: t.name, swatch: t.swatch });
+      });
+    });
+
+    return { base: BASE_GLOBAL_LIGHTS, purchased };
+  }
+
+  function selectGlobalLight(lightKey, silentToast = false) {
+    const wasNight = isNightShiftMode();
+    const meta = resolveGlobalLight(lightKey);
+    state.globalLight = meta.key;
+    if (meta.key.startsWith('home:')) {
+      state.home.mood = meta.key.slice(5);
+    } else if (meta.key.startsWith('room:')) {
+      state.home.mood = meta.key.slice(5);
+    }
+    if (shopPreview && (shopPreview.wallTheme !== undefined || shopPreview.roomTheme !== undefined)) {
+      delete shopPreview.wallTheme;
+      delete shopPreview.roomTheme;
+      if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true);
+      else syncPreviewModeUI();
+    }
+    const isNowNight = isNightShiftMode();
+    syncRoomVisitors();
+    SFX.plant();
+    renderDecor(getPreviewRoom());
+    renderRoomScene();
+    renderHud();
+    if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
+    if (activeDrawer === 'shop' || activeDrawer === 'home' || activeDrawer === 'cafe' || activeDrawer === 'bouquets') {
+      renderDrawerContent();
+    }
+    saveState();
+    if (!silentToast) {
+      if (!wasNight && isNowNight) {
+        showToast('🌙 Звёздная ночь: кафешка и букетная закрыты на ночь — только тишина, ты, растения и котики');
+      } else if (wasNight && !isNowNight) {
+        showToast(`${meta.icon} Свет во всех комнатах: ${meta.name} · кафешка и букетная снова открыты!`);
+      } else {
+        showToast(`${meta.icon} Свет во всех комнатах: ${meta.name}`);
+      }
+    }
+  }
+
+  function renderLightPopover() {
+    if (!lightPopoverBodyEl) return;
+    const activeKey = getGlobalLightKey();
+    const { base, purchased } = getOwnedGlobalLightOptions();
+    const makeChip = (opt) => `
+      <button type="button" class="light-chip${activeKey === opt.key ? ' active' : ''}" data-light-key="${opt.key}">
+        <span class="light-chip-swatch" style="background:${opt.swatch}">${opt.icon}</span>
+        <span class="light-chip-name">${opt.name}</span>
+        ${opt.key === 'home:starry' ? '<span class="light-chip-sub">Тишина · гости спят</span>' : ''}
+        ${activeKey === opt.key ? '<span class="light-chip-tag">✓ Включено</span>' : ''}
+      </button>
+    `;
+    let html = `
+      <div class="light-section-label">Время суток (всегда под рукой)</div>
+      <div class="light-grid">${base.map(makeChip).join('')}</div>
+      <div class="light-section-label">Купленный свет из магазинов${purchased.length ? ` (${purchased.length})` : ''}</div>
+    `;
+    if (purchased.length > 0) {
+      html += `<div class="light-grid owned-grid">${purchased.map(makeChip).join('')}</div>`;
+    } else {
+      html += `<p class="light-empty-hint">Пока здесь пусто — любой свет, который ты купишь в магазинах комнат, сразу перенесётся сюда ✨</p>`;
+    }
+    lightPopoverBodyEl.innerHTML = html;
+    lightPopoverBodyEl.querySelectorAll('[data-light-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectGlobalLight(btn.dataset.lightKey);
+      });
+    });
+  }
+
+  function renderDecor(zoneOverride = null) {
+    if (!sceneStageEl || !decorLayerEl) return;
+    const zone = zoneOverride || getPreviewRoom();
+    sceneStageEl.classList.remove(
+      'theme-honey', 'theme-sakura', 'theme-sage', 'theme-lavender',
+      'theme-peach_blossom', 'theme-moonlight_glass',
+      'pots-classic', 'pots-porcelain', 'pots-gold_mint', 'pots-celestial_gold',
+      'home-mood-morning', 'home-mood-sunset', 'home-mood-starry',
+      'room-theme-default', 'room-theme-blush', 'room-theme-mint',
+      'room-theme-golden', 'room-theme-evening', 'room-theme-lavender', 'room-theme-berry',
+      'room-theme-champagne', 'room-theme-cinnamon', 'room-theme-paris_rose', 'room-theme-aurora_dream'
+    );
+    decorLayerEl.innerHTML = '<div class="decor-wall-tint"></div>';
+
+    // Unified global lighting/time-of-day applies identically across ALL 5 rooms,
+    // EXCEPT when the player is actively previewing a lighting theme in a Shop (Try-On always shows cleanly!).
+    const isPreviewingRoomOwnTheme = isShopPreviewActive() && shopPreview.room === zone && (
+      (zone === 'greenhouse' && shopPreview.wallTheme !== undefined) ||
+      (zone !== 'greenhouse' && shopPreview.roomTheme !== undefined)
+    );
+
+    const applyGlobalLightClass = () => {
+      const gl = resolveGlobalLight(getGlobalLightKey());
+      if (gl && gl.cssClass && gl.cssClass !== 'home-mood-morning') {
+        sceneStageEl.classList.add(gl.cssClass);
+      } else {
+        sceneStageEl.classList.add('home-mood-morning');
+      }
+    };
+
+    if (zone === 'greenhouse') {
+      const d = getEffectiveDecor();
+      if (isPreviewingRoomOwnTheme) {
+        if (d.wallTheme && d.wallTheme !== 'honey') sceneStageEl.classList.add(`theme-${d.wallTheme}`);
+      } else {
+        applyGlobalLightClass();
+      }
+      sceneStageEl.classList.add(`pots-${d.potStyle || 'classic'}`);
+
+      if (d.outdoorDecor === 'wisteria') {
+        const img = document.createElement('img');
+        img.className = 'decor-prop decor-garland';
+        img.src = './assets/decor-garland.png';
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+      } else if (d.outdoorDecor === 'butterflies') {
+        [
+          { left: '22%', top: '26%', delay: '0s',    img: './assets/decor-butterfly-pink.png', size: '42px', flip: false },
+          { left: '43%', top: '20%', delay: '-2.4s', img: './assets/decor-butterfly-blue.png', size: '38px', flip: true },
+          { left: '61%', top: '24%', delay: '-4.2s', img: './assets/decor-butterfly-pink.png', size: '36px', flip: true },
+          { left: '80%', top: '29%', delay: '-1.3s', img: './assets/decor-butterfly-blue.png', size: '44px', flip: false }
+        ].forEach((s) => {
+          const el = document.createElement('img');
+          el.className = `painted-butterfly${s.flip ? ' flipped' : ''}`;
+          el.src = s.img;
+          el.alt = '';
+          el.style.left = s.left;
+          el.style.top = s.top;
+          el.style.width = s.size;
+          el.style.animationDelay = s.delay;
+          decorLayerEl.appendChild(el);
+        });
+      } else if (d.outdoorDecor === 'fireflies') {
+        [
+          { left: '18%', top: '24%', delay: '0s', glyph: '✨' },
+          { left: '34%', top: '18%', delay: '-1.8s', glyph: '🌟' },
+          { left: '52%', top: '22%', delay: '-3.4s', glyph: '✨' },
+          { left: '70%', top: '17%', delay: '-0.9s', glyph: '🌟' },
+          { left: '84%', top: '27%', delay: '-2.6s', glyph: '✨' }
+        ].forEach((s) => {
+          const el = document.createElement('span');
+          el.className = 'decor-ambient-particle';
+          el.style.left = s.left;
+          el.style.top = s.top;
+          el.style.animationDelay = s.delay;
+          el.textContent = s.glyph;
+          decorLayerEl.appendChild(el);
+        });
+      }
+      if (Array.isArray(d.activeProps) && d.activeProps.includes('woven_rug')) {
+        const img = document.createElement('img');
+        img.className = 'decor-prop decor-gh-lantern';
+        img.src = './assets/decor-gh-lantern.png';
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+      }
+      if (d.tableStyle === 'gingham' || d.tableStyle === 'mint_lace') {
+        const img = document.createElement('img');
+        img.className = `decor-prop decor-tablecloth${d.tableStyle === 'mint_lace' ? ' mint' : ''}`;
+        img.src = './assets/decor-tablecloth.png';
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+      }
+      if (Array.isArray(d.activeProps) && d.activeProps.includes('vase_roses')) {
+        const img = document.createElement('img');
+        img.className = 'decor-prop decor-vase';
+        img.src = './assets/decor-vase.png';
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+      }
+      if (d.wateringCanSkin === 'pink_porcelain' || d.wateringCanSkin === 'vintage_gold') {
+        const img = document.createElement('img');
+        img.className = 'decor-prop decor-can';
+        img.src = d.wateringCanSkin === 'vintage_gold' ? './assets/decor-can-gold.png' : './assets/decor-can-pink.png';
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+      }
+      return;
+    }
+
+    // Non-greenhouse individual room themes, style accents & props
+    const rd = getEffectiveRoomDecor(zone);
+    if (isPreviewingRoomOwnTheme) {
+      if (['morning', 'sunset', 'starry'].includes(rd.theme)) {
+        sceneStageEl.classList.add(`home-mood-${rd.theme}`);
+      } else if (rd.theme && rd.theme !== 'default') {
+        sceneStageEl.classList.add(`room-theme-${rd.theme}`);
+      }
+    } else {
+      applyGlobalLightClass();
+    }
+
+    // Real Hand-Painted Style Upgrade Objects for Bouquets / Kitchen / Cafe (ZERO floating emojis!)
+    const stylePropsMap = {
+      kitchen: {
+        porcelain: { img: './assets/style-kt-porcelain.png', cls: 'style-prop-kt-porcelain' },
+        copper:    { img: './assets/style-kt-copper.png',    cls: 'style-prop-kt-copper' }
+      },
+      bouquets: {
+        silk:  { img: './assets/style-bq-silk.png',  cls: 'style-prop-bq-silk' },
+        royal: { img: './assets/style-bq-royal.png', cls: 'style-prop-bq-royal' }
+      },
+      cafe: {
+        lace:      { img: './assets/style-cf-lace.png',      cls: 'style-prop-cf-lace' },
+        porcelain: { img: './assets/style-cf-porcelain.png', cls: 'style-prop-cf-porcelain' }
+      }
+    };
+    const stProp = stylePropsMap[zone]?.[rd.style];
+    if (stProp) {
+      const img = document.createElement('img');
+      img.className = `decor-prop ${stProp.cls}`;
+      img.src = stProp.img;
+      img.alt = '';
+      decorLayerEl.appendChild(img);
+    }
+
+    const cat = ROOM_SHOP_CATALOG[zone];
+    if (cat && Array.isArray(cat.props)) {
+      (rd.activeProps || []).forEach((pid) => {
+        const propDef = cat.props.find((x) => x.id === pid);
+        if (!propDef) return;
+        if (pid === 'butterflies_cafe') {
+          [
+            { left: '28%', top: '27%', delay: '0s',    img: './assets/decor-butterfly-blue.png', size: '38px', flip: false },
+            { left: '53%', top: '24%', delay: '-2.2s', img: './assets/decor-butterfly-pink.png', size: '36px', flip: true },
+            { left: '77%', top: '22%', delay: '-4.0s', img: './assets/decor-butterfly-blue.png', size: '40px', flip: true },
+            { left: '91%', top: '31%', delay: '-1.2s', img: './assets/decor-butterfly-pink.png', size: '38px', flip: false }
+          ].forEach((s) => {
+            const el = document.createElement('img');
+            el.className = `painted-butterfly${s.flip ? ' flipped' : ''}`;
+            el.src = s.img;
+            el.alt = '';
+            el.style.left = s.left;
+            el.style.top = s.top;
+            el.style.width = s.size;
+            el.style.animationDelay = s.delay;
+            decorLayerEl.appendChild(el);
+          });
+        } else if (pid === 'petals_shower') {
+          [
+            { left: '24%', top: '22%', delay: '0s', glyph: '🌸' },
+            { left: '42%', top: '30%', delay: '-1.7s', glyph: '🌷' },
+            { left: '61%', top: '19%', delay: '-3.1s', glyph: '🌸' },
+            { left: '77%', top: '28%', delay: '-0.8s', glyph: '✨' },
+            { left: '86%', top: '38%', delay: '-2.4s', glyph: '🌸' }
+          ].forEach((s) => {
+            const el = document.createElement('span');
+            el.className = 'decor-ambient-particle';
+            el.style.left = s.left;
+            el.style.top = s.top;
+            el.style.animationDelay = s.delay;
+            el.textContent = s.glyph;
+            decorLayerEl.appendChild(el);
+          });
+        } else if (pid === 'herb_sparkles') {
+          [
+            { left: '22%', top: '34%', delay: '0s', glyph: '✨' },
+            { left: '38%', top: '26%', delay: '-1.5s', glyph: '🌿' },
+            { left: '56%', top: '32%', delay: '-2.9s', glyph: '✨' },
+            { left: '74%', top: '24%', delay: '-0.7s', glyph: '🌟' },
+            { left: '82%', top: '42%', delay: '-3.6s', glyph: '🌿' }
+          ].forEach((s) => {
+            const el = document.createElement('span');
+            el.className = 'decor-ambient-particle';
+            el.style.left = s.left;
+            el.style.top = s.top;
+            el.style.animationDelay = s.delay;
+            el.textContent = s.glyph;
+            decorLayerEl.appendChild(el);
+          });
+        } else if (pid === 'fairy_lights_cafe') {
+          const strand = document.createElement('div');
+          strand.className = 'decor-fairy-strand';
+          for (let i = 0; i < 11; i += 1) {
+            const bulb = document.createElement('span');
+            bulb.className = 'decor-fairy-bulb';
+            bulb.style.marginTop = `${Math.round(Math.sin((i / 10) * Math.PI) * 24)}px`;
+            bulb.style.animationDelay = `${(-i * 0.35).toFixed(2)}s`;
+            strand.appendChild(bulb);
+          }
+          decorLayerEl.appendChild(strand);
+        } else if (pid === 'fireflies_home') {
+          [
+            { left: '36%', top: '28%', delay: '0s', glyph: '✨' },
+            { left: '49%', top: '22%', delay: '-1.6s', glyph: '🌟' },
+            { left: '61%', top: '31%', delay: '-3.2s', glyph: '✨' },
+            { left: '54%', top: '40%', delay: '-0.9s', glyph: '✨' }
+          ].forEach((s) => {
+            const el = document.createElement('span');
+            el.className = 'decor-ambient-particle';
+            el.style.left = s.left;
+            el.style.top = s.top;
+            el.style.animationDelay = s.delay;
+            el.textContent = s.glyph;
+            decorLayerEl.appendChild(el);
+          });
+        } else if (propDef.img) {
+          const img = document.createElement('img');
+          img.className = `decor-prop ${propDef.css || ''}`;
+          img.src = propDef.img;
+          img.alt = '';
+          decorLayerEl.appendChild(img);
+        }
+      });
+    }
+  }
+
+  // ===== Multi-Room Engine & Autonomous Wandering Permanent Cats =====
+  function getCatRoom(catId) {
+    const cState = state.cats[catId];
+    if (!cState) return 'greenhouse';
+    if (!cState.permanent) return 'greenhouse';
+    if (!ZONE_IDS.includes(cState.room)) cState.room = 'greenhouse';
+    return cState.room;
+  }
+
+  function tickCatWandering(now = Date.now()) {
+    let moved = false;
+    let enteredCurrentRoom = false;
+    const curRoom = state.currentZone || 'greenhouse';
+    Object.keys(CATS).forEach((id) => {
+      const cState = state.cats[id];
+      if (!cState || !cState.permanent || !isCatUnlocked(id)) return;
+      if (!ZONE_IDS.includes(cState.room)) {
+        cState.room = ZONE_IDS[Math.floor(Math.random() * ZONE_IDS.length)];
+        moved = true;
+      }
+      if (!cState.nextMoveAt) {
+        cState.nextMoveAt = now + (90 + Math.random() * 150) * 1000;
+        return;
+      }
+      if (now >= cState.nextMoveAt) {
+        const others = ZONE_IDS.filter((z) => z !== cState.room);
+        cState.room = others[Math.floor(Math.random() * others.length)];
+        cState.nextMoveAt = now + (150 + Math.random() * 150) * 1000; // 2.5 - 5 min
+        moved = true;
+        if (cState.room === curRoom) enteredCurrentRoom = true;
+      }
+    });
+    if (moved) {
+      renderCats();
+      renderZoneTabs();
+      renderHud();
+      if (enteredCurrentRoom && window.ConservatoryMusic && state.musicOn && typeof window.ConservatoryMusic.playCatArrival === 'function') {
+        window.ConservatoryMusic.playCatArrival();
+      }
+      if (activeDrawer === 'cats') renderDrawerContent();
+      saveState();
+    }
+  }
+
+  function renderZoneTabs() {
+    const now = Date.now();
+    const countsByZone = { greenhouse: 0, bouquets: 0, kitchen: 0, cafe: 0, home: 0 };
+    Object.keys(CATS).forEach((id) => {
+      if (isCatUnlocked(id) && isCatPresent(id, now)) {
+        const z = getCatRoom(id);
+        countsByZone[z] = (countsByZone[z] || 0) + 1;
+      }
+    });
+    document.querySelectorAll('.zone-tab').forEach((tab) => {
+      const z = tab.dataset.zone;
+      tab.classList.toggle('active', z === state.currentZone);
+      const badge = tab.querySelector(`[data-zone-paws="${z}"]`);
+      if (badge) {
+        const cnt = countsByZone[z] || 0;
+        badge.hidden = cnt <= 0;
+        badge.textContent = cnt > 1 ? `🐾${cnt}` : '🐾';
+      }
+    });
+  }
+
+  function switchZone(zoneId) {
+    if (isShopPreviewActive()) return;
+    if (!ZONES[zoneId]) return;
+    state.currentZone = zoneId;
+    closePotPopover();
+
+    const zone = ZONES[zoneId];
+    if (sceneBgEl) {
+      sceneBgEl.src = zone.bg;
+      sceneBgEl.alt = zone.name;
+    }
+
+    const isGh = zoneId === 'greenhouse';
+    if (decorLayerEl) decorLayerEl.hidden = false;
+    if (plantersLayerEl) plantersLayerEl.hidden = !isGh;
+    if (choresLayerEl) choresLayerEl.hidden = true;
+    if (roomLayerEl) roomLayerEl.hidden = isGh;
+
+    renderDecor(zoneId);
+    if (isGh) {
+      renderPlanters();
+    } else {
+      syncRoomVisitors();
+      renderRoomScene(zoneId);
+    }
+    renderCats(zoneId);
+    renderZoneTabs();
+    renderHud();
+    if (window.ConservatoryMusic) {
+      const mix = getRoomAudioMix(zoneId);
+      window.ConservatoryMusic.setGardenVolume(mix.ambient);
+      window.ConservatoryMusic.setPianoVolume(mix.melody);
+      window.ConservatoryMusic.setRoom(zoneId);
+    }
+    renderMusicPopover();
+    if (activeDrawer === 'shop') {
+      activeShopRoom = zoneId;
+      renderDrawerContent();
+    }
+    saveState();
+  }
+
+  function checkIngredients(ing) {
+    if (!ing) return false;
+    return Object.entries(ing).every(([plantId, qty]) => (state.basket[plantId] || 0) >= qty);
+  }
+
+  function getMatchingIngredients(recipe) {
+    if (checkIngredients(recipe.ingredients)) return recipe.ingredients;
+    if (recipe.altIngredients && checkIngredients(recipe.altIngredients)) return recipe.altIngredients;
+    return null;
+  }
+
+  function formatIngredientList(ing) {
+    return Object.entries(ing).map(([pid, qty]) => {
+      const p = PLANTS[pid];
+      const have = state.basket[pid] || 0;
+      return `${p ? p.name : pid} ${have}/${qty}`;
+    }).join(' + ');
+  }
+
+  function isRecipeUnlocked(recipe) {
+    if (!recipe) return false;
+    const okMain = recipe.ingredients && Object.keys(recipe.ingredients).every((pid) => isPlantUnlocked(pid));
+    const okAlt = recipe.altIngredients && Object.keys(recipe.altIngredients).every((pid) => isPlantUnlocked(pid));
+    return Boolean(okMain || okAlt);
+  }
+
+  function getUnlockedGuests() {
+    return Object.values(CAFE_GUESTS).filter((g) => (state.level || 1) >= (g.minLevel || 1));
+  }
+
+  // ===== Timed Bouquet Crafting (25-40m synced with plants) =====
+  function startCraftingBouquet(recipeId) {
+    if (!requireActiveSession('сборка букета')) return;
+    const r = BOUQUET_RECIPES[recipeId];
+    if (!r || !isBouquetUnlocked(recipeId)) return;
+    const freeIdx = (state.bouquetQueue || []).findIndex((s) => !s.recipeId);
+    if (freeIdx < 0) {
+      showToast('Оба места на цветочном верстаке заняты — дождись, пока соберутся текущие букеты!');
+      return;
+    }
+    const matched = getMatchingIngredients(r);
+    if (!matched) {
+      showToast('Не хватает цветов в корзинке — вырасти их в Оранжерее!');
+      return;
+    }
+    Object.entries(matched).forEach(([pid, qty]) => { state.basket[pid] -= qty; });
+    state.bouquetQueue[freeIdx] = { recipeId, progress: 0.01 };
+    SFX.plant();
+    const min = Math.round((r.craftSec || 1800) / 60);
+    spawnFx(66, 56, `💐 Ставим собирать: ${r.name} (${min}м)`);
+    showToast(`💐 Букет «${r.name}» собирается на стойке (~${min} мин, синхронно с оранжереей)!`);
+    renderHud();
+    renderRoomScene();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+    checkAutoSleepSession();
+  }
+
+  function collectBouquetSlot(slotIdx) {
+    if (!requireActiveSession('забрать готовый букет')) return;
+    const slot = state.bouquetQueue?.[slotIdx];
+    if (!slot || !slot.recipeId || slot.progress < 1) return;
+    const r = BOUQUET_RECIPES[slot.recipeId];
+    state.bouquets[slot.recipeId] = (state.bouquets[slot.recipeId] || 0) + 1;
+    state.bouquetQueue[slotIdx] = { recipeId: null, progress: 0 };
+    addXp(r.xp);
+    SFX.harvest();
+    spawnFx(66, 56, `✨ Готов: ${r.name} (+${r.xp} XP)`);
+    showToast(`💐 Букет «${r.name}» готов! Покупатели у стойки уже смотрят на него!`);
+    syncRoomVisitors();
+    renderHud();
+    renderRoomScene();
+    checkAchievementToast();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+  }
+
+  // ===== Interactive Kitchen Cooking Field ("Поле готовки") + Timed Stove Simmering =====
+  let cookingCtx = null;
+
+  function closeCookingField() {
+    if (cookingCtx?.rafId) {
+      cancelAnimationFrame(cookingCtx.rafId);
+    }
+    cookingCtx = null;
+    if (cookingModalEl) cookingModalEl.hidden = true;
+  }
+
+  function isSlotStirReady(slot, now = Date.now()) {
+    return Boolean(slot && slot.recipeId && slot.progress < 1 && now - (slot.lastStirAt || 0) >= STIR_COOLDOWN_MS);
+  }
+
+  function commitCookingDish(recipeId, { perfect = false, startProgress = 0.1 } = {}) {
+    if (!requireActiveSession('приготовить блюдо')) return false;
+    const r = KITCHEN_RECIPES[recipeId];
+    if (!r || !isDishUnlocked(recipeId)) return false;
+    const stId = r.station || 'oven';
+    const slot = getKitchenStationSlot(stId);
+    if (!slot || slot.recipeId) {
+      showToast(`${STOVE_STATIONS[stId]?.emoji || '🍲'} ${STOVE_STATIONS[stId]?.name || 'Эта зона плиты'} сейчас занята!`);
+      return false;
+    }
+    const matched = getMatchingIngredients(r);
+    if (!matched) {
+      showToast('Не хватает урожая в корзинке — вырасти его в Оранжерее!');
+      return false;
+    }
+    Object.entries(matched).forEach(([pid, qty]) => { state.basket[pid] -= qty; });
+    slot.recipeId = recipeId;
+    slot.progress = Math.min(0.95, Math.max(0.05, startProgress));
+    slot.lastStirAt = Date.now();
+    slot.perfect = Boolean(perfect);
+    SFX.plant();
+    const speed = getGrowthSpeedMultiplier();
+    const remMin = Math.max(1, Math.round(((1 - slot.progress) * (r.cookSec || 1800)) / (60 * speed)));
+    const st = STOVE_STATIONS[stId];
+    spawnFx(parseFloat(st.left), parseFloat(st.top), `${perfect ? '✨ Шеф!' : st.emoji} ${r.name} (~${remMin}м)`);
+    showToast(
+      perfect
+        ? `✨ Идеальный жар! «${r.name}» уже в ${st.name.toLowerCase()} (~${remMin} мин, +20% XP и +12 🪙 за мастерство)!`
+        : `${st.emoji} «${r.name}» томится (${st.name.toLowerCase()}, ~${remMin} мин). Заходи помешать каждые 3 мин!`
+    );
+    renderHud();
+    renderRoomScene();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+    checkAutoSleepSession();
+    return true;
+  }
+
+  function applyQuickStir(station) {
+    if (!requireActiveSession('помешать блюдо')) return;
+    const slot = getKitchenStationSlot(station);
+    if (!slot || !slot.recipeId || slot.progress >= 1) return;
+    const r = KITCHEN_RECIPES[slot.recipeId];
+    const st = STOVE_STATIONS[station];
+    slot.progress = Math.min(1, slot.progress + 0.1);
+    slot.lastStirAt = Date.now();
+    SFX.water();
+    spawnFx(parseFloat(st.left), parseFloat(st.top) - 4, slot.progress >= 1 ? '✨ Готово!' : '🥄 +10% готовности!');
+    showToast(
+      slot.progress >= 1
+        ? `✨ После помешивания «${r?.name || 'блюдо'}» полностью готово! Нажми, чтобы забрать.`
+        : `🥄 Помешала «${r?.name || 'блюдо'}» — стало ещё ароматнее (+10% к готовности)!`
+    );
+    renderHud();
+    renderRoomScene();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+  }
+
+  function startCookingDish(recipeId) {
+    const r = KITCHEN_RECIPES[recipeId];
+    if (!r || !isDishUnlocked(recipeId)) return;
+    const stId = r.station || 'oven';
+    const slot = getKitchenStationSlot(stId);
+    if (slot && slot.recipeId) {
+      showToast(`${STOVE_STATIONS[stId].emoji} ${STOVE_STATIONS[stId].name} сейчас занята — дождись готовности!`);
+      return;
+    }
+    if (!getMatchingIngredients(r)) {
+      showToast('Не хватает урожая в корзинке — вырасти его в Оранжерее!');
+      return;
+    }
+    if (!requireActiveSession('приготовить блюдо')) return;
+    if (activeDrawer) closeDrawer();
+    openCookingField({ station: stId, recipeId, mode: 'cook' });
+  }
+
+  function spawnCookBoardSpark(boardEl, xPct, yPct, text) {
+    if (!boardEl) return;
+    const el = document.createElement('span');
+    el.className = 'cook-spark-fx';
+    el.style.left = `${xPct}%`;
+    el.style.top = `${yPct}%`;
+    el.textContent = text;
+    boardEl.appendChild(el);
+    setTimeout(() => el.remove(), 880);
+  }
+
+  function openCookingField({ station = 'kettle', recipeId = null, mode = 'pick' } = {}) {
+    if (!cookingModalEl || !cookingModalBodyEl) return;
+    if (cookingCtx?.rafId) cancelAnimationFrame(cookingCtx.rafId);
+
+    const st = STOVE_STATIONS[station] || STOVE_STATIONS.kettle;
+    cookingCtx = {
+      station: st.id,
+      recipeId,
+      mode,
+      step: 1,
+      itemsToDrop: [],
+      dropped: [],
+      stirProgress: 0,
+      lastAngle: null,
+      swirlDeg: 0,
+      heatPos: 15,
+      heatDir: 1,
+      heatDone: false,
+      rafId: null
+    };
+
+    if (mode === 'cook' && recipeId) {
+      const r = KITCHEN_RECIPES[recipeId];
+      const matched = r ? getMatchingIngredients(r) : null;
+      if (!r || !matched) {
+        cookingCtx.mode = 'pick';
+      } else {
+        const list = [];
+        Object.entries(matched).forEach(([pid, qty]) => {
+          for (let i = 0; i < qty; i += 1) {
+            list.push({ id: `${pid}_${i}`, pid, added: false });
+          }
+        });
+        cookingCtx.itemsToDrop = list;
+      }
+    }
+
+    cookingModalEl.hidden = false;
+    renderCookingField();
+  }
+
+  function renderCookingField() {
+    if (!cookingCtx || !cookingModalBodyEl) return;
+    if (cookingCtx.rafId) {
+      cancelAnimationFrame(cookingCtx.rafId);
+      cookingCtx.rafId = null;
+    }
+    const st = STOVE_STATIONS[cookingCtx.station] || STOVE_STATIONS.kettle;
+    const slot = getKitchenStationSlot(st.id);
+    const speed = getGrowthSpeedMultiplier();
+    cookingStationBadgeEl.textContent = `${st.emoji} ${st.name}`;
+    cookingModalBodyEl.innerHTML = '';
+
+    // MODE 1: Station Picker ("Выбери блюдо на этой конфорке")
+    if (cookingCtx.mode === 'pick') {
+      cookingModalTitleEl.textContent = `Плита · ${st.name}`;
+      const tabs = document.createElement('div');
+      tabs.className = 'cook-station-tabs';
+      STOVE_ORDER.forEach((sid) => {
+        const info = STOVE_STATIONS[sid];
+        const sSlot = getKitchenStationSlot(sid);
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = `cook-station-tab${sid === st.id ? ' active' : ''}`;
+        const statusTxt = !sSlot?.recipeId ? 'свободно' : (sSlot.progress >= 1 ? 'готово ✨' : 'готовится 🔥');
+        tab.textContent = `${info.emoji} ${info.name} · ${statusTxt}`;
+        tab.addEventListener('click', () => openCookingField({ station: sid, mode: 'pick' }));
+        tabs.appendChild(tab);
+      });
+      cookingModalBodyEl.appendChild(tabs);
+
+      // If this station is currently busy, show live card with Stir or Collect right here
+      if (slot && slot.recipeId) {
+        const activeR = KITCHEN_RECIPES[slot.recipeId];
+        const done = slot.progress >= 1;
+        const canStir = isSlotStirReady(slot);
+        const rem = Math.ceil(((1 - slot.progress) * (activeR?.cookSec || 1800)) / speed);
+        const pct = Math.round(slot.progress * 100);
+        const busyCard = document.createElement('div');
+        busyCard.className = `item-card${done ? ' equipped-card' : ''}`;
+        busyCard.innerHTML = `
+          <div class="item-thumb"><img src="${activeR.img}" alt="${activeR.name}" /></div>
+          <div class="item-meta">
+            <div class="item-title">${activeR.name} <span class="tag-chip ${done ? 'veg' : ''}">${done ? 'Готово ✨' : `${pct}% · ${formatGrowTime(rem)}`}</span></div>
+            <div class="item-desc">${done ? 'Аромат стоит на всю кухню — можно снимать с плиты!' : (canStir ? 'Можно помешать и проверить жар (+10% к готовности)!' : 'Спокойно томится на плите — следующее помешивание скоро откроется.')}</div>
+            <div class="item-actions">
+              ${done ? '<button type="button" class="btn-soft small chest-open-btn" data-act="collect">🍽 Забрать блюдо</button>' : ''}
+              ${!done && canStir ? '<button type="button" class="btn-soft small chest-open-btn" data-act="stir">🥄 Помешать сейчас (+10%)</button>' : ''}
+            </div>
+          </div>
+        `;
+        const colBtn = busyCard.querySelector('[data-act="collect"]');
+        if (colBtn) {
+          colBtn.addEventListener('click', () => {
+            collectKitchenSlot(st.id);
+            closeCookingField();
+          });
+        }
+        const stirBtn = busyCard.querySelector('[data-act="stir"]');
+        if (stirBtn) {
+          stirBtn.addEventListener('click', () => {
+            if (!requireActiveSession('помешать блюдо')) return;
+            openCookingField({ station: st.id, recipeId: slot.recipeId, mode: 'stir' });
+          });
+        }
+        cookingModalBodyEl.appendChild(busyCard);
+      }
+
+      const recipesForStation = Object.values(KITCHEN_RECIPES).filter((r) => (r.station || 'oven') === st.id);
+      const visible = recipesForStation.filter((r) => isDishUnlocked(r.id));
+      const grid = document.createElement('div');
+      grid.className = 'cook-recipe-grid';
+
+      if (visible.length === 0) {
+        const emptyNote = document.createElement('p');
+        emptyNote.className = 'drawer-intro';
+        emptyNote.textContent = `Рецепты для «${st.name}» откроются из сундуков, когда вырастут нужные плоды. Пока можно переключиться на другую вкладку плиты сверху!`;
+        grid.appendChild(emptyNote);
+      } else {
+        visible.forEach((r) => {
+          const canCook = (!slot || !slot.recipeId) && Boolean(getMatchingIngredients(r));
+          const ingText = formatIngredientList(r.ingredients) + (r.altIngredients && Object.keys(r.altIngredients).every((pid) => isPlantUnlocked(pid)) ? ` ИЛИ ${formatIngredientList(r.altIngredients)}` : '');
+          const card = document.createElement('div');
+          card.className = `item-card${r.forCats ? ' rare-card' : ''}`;
+          card.innerHTML = `
+            <div class="item-thumb"><img src="${r.img}" alt="${r.name}" /></div>
+            <div class="item-meta">
+              <div class="item-title">${r.name} <span class="tag-chip ${r.forCats ? '' : 'veg'}">${r.forCats ? 'Для котов 🐱' : `⏱ ${Math.round((r.cookSec || 1800) / 60)}м`}</span></div>
+              <div class="item-desc"><strong>Нужно:</strong> ${ingText}</div>
+              <div class="item-actions">
+                <button type="button" class="btn-soft small ${canCook ? 'chest-open-btn' : ''}" data-act="start" ${canCook ? '' : 'disabled'}>
+                  ${slot?.recipeId ? `${st.name} занята` : (getMatchingIngredients(r) ? '👩‍🍳 Открыть поле готовки' : 'Не хватает урожая')}
+                </button>
+              </div>
+            </div>
+          `;
+          card.querySelector('[data-act="start"]').addEventListener('click', () => {
+            if (!requireActiveSession('приготовить блюдо')) return;
+            openCookingField({ station: st.id, recipeId: r.id, mode: 'cook' });
+          });
+          grid.appendChild(card);
+        });
+      }
+      cookingModalBodyEl.appendChild(grid);
+      return;
+    }
+
+    const r = KITCHEN_RECIPES[cookingCtx.recipeId];
+    if (!r) { closeCookingField(); return; }
+
+    // MODE 2: Quick Interactive Stir while already cooking on the stove
+    if (cookingCtx.mode === 'stir') {
+      cookingModalTitleEl.textContent = `Помешать: ${r.name}`;
+      const board = document.createElement('div');
+      board.className = 'cook-board';
+      const ringCircumference = 2 * Math.PI * 98;
+      board.innerHTML = `
+        <p class="cook-instruction">${st.toolEmoji} ${st.verb} — ускорь готовку на +10%!</p>
+        <p class="cook-sub-hint">${st.stirHint}</p>
+        <div class="cook-vessel-stage stir-active" id="cookVesselStage">
+          <svg class="cook-progress-ring" viewBox="0 0 214 214">
+            <circle class="cook-ring-bg" cx="107" cy="107" r="98"></circle>
+            <circle class="cook-ring-fill" id="cookRingFill" cx="107" cy="107" r="98" stroke-dasharray="${ringCircumference}" stroke-dashoffset="${ringCircumference}"></circle>
+          </svg>
+          <div class="cook-vessel vessel-${st.id}" id="cookVessel">
+            <div class="cook-liquid" style="--cook-liquid-color:${r.liquidColor}">
+              <div class="cook-swirl-lines" id="cookSwirlLines"></div>
+            </div>
+            <div class="cook-spoon" id="cookSpoon">${st.toolEmoji}</div>
+          </div>
+        </div>
+        <button type="button" class="btn-soft small chest-open-btn" id="cookTapStirBtn">${st.toolEmoji} Помешать (0%)</button>
+      `;
+      cookingModalBodyEl.appendChild(board);
+      attachStirHandlers(board, ringCircumference, () => {
+        applyQuickStir(st.id);
+        setTimeout(() => closeCookingField(), 420);
+      }, 1.65);
+      return;
+    }
+
+    // MODE 3: Full 3-Step Interactive Cooking Minigame ("Поле готовки")
+    cookingModalTitleEl.textContent = `Готовим: ${r.name}`;
+    const stepBar = document.createElement('div');
+    stepBar.className = 'cook-step-bar';
+    const stepsMeta = [
+      { n: 1, label: '1. Ингредиенты' },
+      { n: 2, label: `2. ${st.verb}` },
+      { n: 3, label: '3. Поймай жар' }
+    ];
+    stepsMeta.forEach((sm) => {
+      const p = document.createElement('div');
+      p.className = `cook-step-pill${cookingCtx.step === sm.n ? ' active' : ''}${cookingCtx.step > sm.n ? ' done' : ''}`;
+      p.textContent = cookingCtx.step > sm.n ? `✓ ${sm.label}` : sm.label;
+      stepBar.appendChild(p);
+    });
+    cookingModalBodyEl.appendChild(stepBar);
+
+    const board = document.createElement('div');
+    board.className = 'cook-board';
+    const ringCircumference = 2 * Math.PI * 98;
+    const droppedHtml = cookingCtx.dropped.map((pid) => {
+      const plant = PLANTS[pid];
+      return plant ? `<img src="${plant.img}" alt="${plant.name}" draggable="false" />` : '';
+    }).join('');
+
+    if (cookingCtx.step === 1) {
+      const remainingCount = cookingCtx.itemsToDrop.filter((it) => !it.added).length;
+      const donePct = cookingCtx.itemsToDrop.length > 0 ? (cookingCtx.dropped.length / cookingCtx.itemsToDrop.length) : 1;
+      board.innerHTML = `
+        <p class="cook-instruction">🥣 Нажми на ингредиенты, чтобы закинуть их в ${st.id === 'kettle' ? 'чайничек' : (st.id === 'pot' ? 'кастрюльку' : 'миску')} (осталось: ${remainingCount})</p>
+        <div class="cook-vessel-stage">
+          <svg class="cook-progress-ring" viewBox="0 0 214 214">
+            <circle class="cook-ring-bg" cx="107" cy="107" r="98"></circle>
+            <circle class="cook-ring-fill" cx="107" cy="107" r="98" stroke-dasharray="${ringCircumference}" stroke-dashoffset="${ringCircumference * (1 - donePct)}"></circle>
+          </svg>
+          <div class="cook-vessel vessel-${st.id}" id="cookVessel">
+            <div class="cook-liquid" style="--cook-liquid-color:${cookingCtx.dropped.length > 0 ? r.liquidColor : 'radial-gradient(circle at 38% 34%, #fff8eb, #e8d4b8)'}">
+              <div class="cook-dropped-items">${droppedHtml}</div>
+            </div>
+          </div>
+        </div>
+        <div class="cook-ingredients-tray" id="cookIngTray"></div>
+      `;
+      const tray = board.querySelector('#cookIngTray');
+      cookingCtx.itemsToDrop.forEach((it) => {
+        const plant = PLANTS[it.pid];
+        if (!plant) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `cook-ing-chip${it.added ? ' added' : ''}`;
+        btn.disabled = it.added;
+        btn.innerHTML = `<img src="${plant.img}" alt="${plant.name}" draggable="false" /><span>${it.added ? 'Добавлено ✓' : `+ ${plant.name}`}</span>`;
+        btn.addEventListener('click', () => {
+          if (it.added || !cookingCtx) return;
+          it.added = true;
+          cookingCtx.dropped.push(it.pid);
+          SFX.water();
+          spawnCookBoardSpark(board, 50 + (Math.random() - 0.5) * 20, 44, '✨');
+          if (cookingCtx.itemsToDrop.every((x) => x.added)) {
+            cookingCtx.step = 2;
+            cookingCtx.stirProgress = 0;
+            cookingCtx.lastAngle = null;
+            setTimeout(() => renderCookingField(), 320);
+          } else {
+            renderCookingField();
+          }
+        });
+        tray.appendChild(btn);
+      });
+      cookingModalBodyEl.appendChild(board);
+      return;
+    }
+
+    if (cookingCtx.step === 2) {
+      board.innerHTML = `
+        <p class="cook-instruction">${st.toolEmoji} ${st.verb} до 100%!</p>
+        <p class="cook-sub-hint">${st.stirHint}</p>
+        <div class="cook-vessel-stage stir-active" id="cookVesselStage">
+          <svg class="cook-progress-ring" viewBox="0 0 214 214">
+            <circle class="cook-ring-bg" cx="107" cy="107" r="98"></circle>
+            <circle class="cook-ring-fill" id="cookRingFill" cx="107" cy="107" r="98" stroke-dasharray="${ringCircumference}" stroke-dashoffset="${ringCircumference}"></circle>
+          </svg>
+          <div class="cook-vessel vessel-${st.id}" id="cookVessel">
+            <div class="cook-liquid" style="--cook-liquid-color:${r.liquidColor}">
+              <div class="cook-swirl-lines" id="cookSwirlLines"></div>
+              <div class="cook-dropped-items" style="opacity:0.55">${droppedHtml}</div>
+            </div>
+            <div class="cook-spoon" id="cookSpoon">${st.toolEmoji}</div>
+          </div>
+        </div>
+        <button type="button" class="btn-soft small chest-open-btn" id="cookTapStirBtn">${st.toolEmoji} Помешать (0%)</button>
+      `;
+      cookingModalBodyEl.appendChild(board);
+      attachStirHandlers(board, ringCircumference, () => {
+        if (!cookingCtx) return;
+        cookingCtx.step = 3;
+        cookingCtx.heatPos = 18;
+        cookingCtx.heatDir = 1;
+        cookingCtx.heatDone = false;
+        setTimeout(() => renderCookingField(), 360);
+      }, 1.0);
+      return;
+    }
+
+    // STEP 3: Catch the Golden Heat!
+    board.innerHTML = `
+      <p class="cook-instruction">🔥 Поймай «Идеальный жар» для бонуса шеф-повара!</p>
+      <p class="cook-sub-hint">Золотая зона даёт +18% стартовой готовности, +20% XP и +12 🪙 сверху.</p>
+      <div class="cook-vessel-stage" style="height:178px">
+        <div class="cook-vessel vessel-${st.id}" id="cookVessel">
+          <div class="cook-liquid" style="--cook-liquid-color:${r.liquidColor}">
+            <img src="${r.img}" alt="${r.name}" style="width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(84,52,28,0.22))" draggable="false" />
+          </div>
+        </div>
+      </div>
+      <div class="cook-heat-wrap">
+        <div class="cook-heat-bar" id="cookHeatBar">
+          <div class="cook-heat-sweet">✨ Идеальный жар</div>
+          <div class="cook-heat-needle" id="cookHeatNeedle" style="left:18%"></div>
+        </div>
+        <button type="button" class="btn-primary" id="cookLockHeatBtn">🔥 Поставить на плиту!</button>
+      </div>
+    `;
+    cookingModalBodyEl.appendChild(board);
+
+    const needleEl = board.querySelector('#cookHeatNeedle');
+    const heatBarEl = board.querySelector('#cookHeatBar');
+    const lockBtn = board.querySelector('#cookLockHeatBtn');
+    let lastTs = performance.now();
+
+    function animateHeat(ts) {
+      if (!cookingCtx || cookingCtx.step !== 3 || cookingCtx.heatDone) return;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      cookingCtx.heatPos += cookingCtx.heatDir * dt * 88;
+      if (cookingCtx.heatPos >= 94) { cookingCtx.heatPos = 94; cookingCtx.heatDir = -1; }
+      if (cookingCtx.heatPos <= 6) { cookingCtx.heatPos = 6; cookingCtx.heatDir = 1; }
+      if (needleEl) needleEl.style.left = `${cookingCtx.heatPos}%`;
+      cookingCtx.rafId = requestAnimationFrame(animateHeat);
+    }
+    cookingCtx.rafId = requestAnimationFrame(animateHeat);
+
+    function finishHeat() {
+      if (!cookingCtx || cookingCtx.heatDone) return;
+      cookingCtx.heatDone = true;
+      if (cookingCtx.rafId) cancelAnimationFrame(cookingCtx.rafId);
+      const perfect = cookingCtx.heatPos >= 37 && cookingCtx.heatPos <= 63;
+      if (lockBtn) {
+        lockBtn.disabled = true;
+        lockBtn.textContent = perfect ? '✨ Шедевр от шефа! Ставим на плиту…' : '💛 Вкусно и уютно! Ставим на плиту…';
+      }
+      spawnCookBoardSpark(board, 50, 42, perfect ? '✨ Шеф!' : '🔥 Готовится!');
+      const ok = commitCookingDish(r.id, { perfect, startProgress: perfect ? 0.18 : 0.10 });
+      setTimeout(() => closeCookingField(), ok ? 680 : 200);
+    }
+
+    if (heatBarEl) heatBarEl.addEventListener('click', finishHeat);
+    if (lockBtn) lockBtn.addEventListener('click', finishHeat);
+  }
+
+  function attachStirHandlers(board, ringCircumference, onComplete, speedFactor = 1.0) {
+    const stage = board.querySelector('#cookVesselStage');
+    const ring = board.querySelector('#cookRingFill');
+    const spoon = board.querySelector('#cookSpoon');
+    const swirl = board.querySelector('#cookSwirlLines');
+    const vessel = board.querySelector('#cookVessel');
+    const tapBtn = board.querySelector('#cookTapStirBtn');
+    let completed = false;
+    let pointerDown = false;
+    let lastSoundAt = 0;
+
+    function addStir(amount, angleRad = null) {
+      if (completed || !cookingCtx) return;
+      cookingCtx.stirProgress = Math.min(100, cookingCtx.stirProgress + amount * speedFactor);
+      cookingCtx.swirlDeg += amount * 5.2;
+      if (ring) {
+        ring.style.strokeDashoffset = String(ringCircumference * (1 - cookingCtx.stirProgress / 100));
+      }
+      if (swirl) {
+        swirl.style.transform = `rotate(${cookingCtx.swirlDeg}deg)`;
+      }
+      if (spoon) {
+        const ang = angleRad !== null ? angleRad : (cookingCtx.swirlDeg * Math.PI) / 180;
+        const rx = Math.cos(ang) * 34;
+        const ry = Math.sin(ang) * 34;
+        spoon.style.transform = `translate(${rx.toFixed(1)}px, ${ry.toFixed(1)}px) rotate(${(cookingCtx.swirlDeg * 0.4).toFixed(1)}deg)`;
+      }
+      if (tapBtn) {
+        tapBtn.textContent = `${STOVE_STATIONS[cookingCtx.station]?.toolEmoji || '🥄'} Помешать (${Math.round(cookingCtx.stirProgress)}%)`;
+      }
+      const now = Date.now();
+      if (now - lastSoundAt > 260) {
+        lastSoundAt = now;
+        SFX.water();
+        spawnCookBoardSpark(board, 50 + (Math.random() - 0.5) * 26, 46 + (Math.random() - 0.5) * 16, '🫧');
+      }
+      if (cookingCtx.stirProgress >= 100) {
+        completed = true;
+        SFX.harvest();
+        spawnCookBoardSpark(board, 50, 40, '✨ Ароматно!');
+        if (vessel) vessel.classList.add('splash-pop');
+        onComplete();
+      }
+    }
+
+    function handleMove(clientX, clientY) {
+      if (completed || !stage || !cookingCtx) return;
+      const rect = stage.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+      if (Math.hypot(dx, dy) < 12) return;
+      const ang = Math.atan2(dy, dx);
+      if (cookingCtx.lastAngle !== null) {
+        let delta = Math.abs(ang - cookingCtx.lastAngle);
+        if (delta > Math.PI) delta = 2 * Math.PI - delta;
+        if (delta > 0.04 && delta < 1.4) {
+          addStir(delta * 8.5, ang);
+        }
+      }
+      cookingCtx.lastAngle = ang;
+    }
+
+    if (stage) {
+      stage.addEventListener('pointerdown', (e) => {
+        pointerDown = true;
+        if (cookingCtx) cookingCtx.lastAngle = null;
+        handleMove(e.clientX, e.clientY);
+        addStir(7.5);
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!pointerDown && e.pointerType === 'touch') return;
+        handleMove(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointerup', () => { pointerDown = false; }, { passive: true });
+    }
+    if (tapBtn) {
+      tapBtn.addEventListener('click', () => addStir(14));
+    }
+  }
+
+  function collectKitchenSlot(stationOrIdx) {
+    if (!requireActiveSession('забрать блюдо с плиты')) return;
+    const slot = typeof stationOrIdx === 'string'
+      ? getKitchenStationSlot(stationOrIdx)
+      : state.kitchenQueue?.[stationOrIdx];
+    if (!slot || !slot.recipeId || slot.progress < 1) return;
+    const r = KITCHEN_RECIPES[slot.recipeId];
+    const wasPerfect = Boolean(slot.perfect);
+    const st = STOVE_STATIONS[slot.station || r?.station || 'oven'];
+    state.dishes[slot.recipeId] = (state.dishes[slot.recipeId] || 0) + 1;
+    slot.recipeId = null;
+    slot.progress = 0;
+    slot.lastStirAt = 0;
+    slot.perfect = false;
+    const bonusXp = wasPerfect ? Math.round(r.xp * 1.2) : r.xp;
+    addXp(bonusXp);
+    if (wasPerfect) state.coins += 12;
+    SFX.harvest();
+    spawnFx(parseFloat(st.left), parseFloat(st.top), `✨ Готово: ${r.name} (+${bonusXp} XP${wasPerfect ? ', +12 🪙' : ''})`);
+    showToast(
+      r.forCats
+        ? `🐱 Готово «${r.name}»${wasPerfect ? ' (идеальный жар · +12 🪙!)' : ''}! Открой «🐱 Коты → Угостить» (+18 ♥ доверия)!`
+        : `🍲 Блюдо «${r.name}» на столике${wasPerfect ? ' (идеальный жар · +12 🪙!)' : ''}! Неси в ☕ Кафешку — гости уже ждут!`
+    );
+    syncRoomVisitors();
+    renderHud();
+    renderRoomScene();
+    checkAchievementToast();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+  }
+
+  function getCafeTipMultiplier() {
+    const vasesCount = (state.home?.vases || []).filter(Boolean).length;
+    return 1 + vasesCount * 0.1 + getRoomStyleBonus('cafe');
+  }
+
+  function getOrderItemInfo(kind, id) {
+    if (kind === 'bouquet') {
+      const b = BOUQUET_RECIPES[id];
+      return b ? { name: b.name, img: b.img, baseCoins: Math.round(b.sellCoins * (1 + getRoomStyleBonus('bouquets'))), xp: Math.round(b.xp * 0.8), have: state.bouquets[id] || 0 } : null;
+    }
+    const d = KITCHEN_RECIPES[id];
+    return d ? { name: d.name, img: d.img, baseCoins: Math.round(d.sellCoins * (1 + getRoomStyleBonus('kitchen'))), xp: Math.round(d.xp * 0.8), have: state.dishes[id] || 0 } : null;
+  }
+
+  function hasAnyBasketItems() {
+    return Object.values(state.basket || {}).some((q) => (Number(q) || 0) > 0);
+  }
+
+  function hasAnyReadyDishes() {
+    return Object.entries(state.dishes || {}).some(([id, q]) => q > 0 && KITCHEN_RECIPES[id] && !KITCHEN_RECIPES[id].forCats);
+  }
+
+  function hasAnyReadyBouquets() {
+    return Object.values(state.bouquets || {}).some((q) => (Number(q) || 0) > 0);
+  }
+
+  function getPresentCatsList(roomOnly = null) {
+    const now = Date.now();
+    return Object.values(CATS).filter((c) =>
+      isCatUnlocked(c.id) && isCatPresent(c.id, now) && (!roomOnly || getCatRoom(c.id) === roomOnly)
+    );
+  }
+
+  function getAvailableDishIdsForGuests() {
+    // ONLY unlocked kitchen recipes (not cat treats) that player either already cooked OR has ingredients/unlocked crops for
+    return Object.values(KITCHEN_RECIPES)
+      .filter((r) => !r.forCats && isDishUnlocked(r.id))
+      .filter((r) => (state.dishes[r.id] || 0) > 0 || Boolean(getMatchingIngredients(r)) || Object.keys(r.ingredients).some((pid) => (state.basket[pid] || 0) > 0))
+      .map((r) => r.id);
+  }
+
+  function getAvailableBouquetIdsForGuests() {
+    return Object.values(BOUQUET_RECIPES)
+      .filter((r) => isBouquetUnlocked(r.id))
+      .filter((r) => (state.bouquets[r.id] || 0) > 0 || Boolean(getMatchingIngredients(r)) || Object.keys(r.ingredients).some((pid) => (state.basket[pid] || 0) > 0))
+      .map((r) => r.id);
+  }
+
+  function syncRoomVisitors() {
+    const nightClosed = isNightShiftMode();
+    // 1. Sync Café Guests (ONLY food/drinks from Kitchen, OR cat-visit if basket/food is empty & cats exist!)
+    const unlockedGuests = getUnlockedGuests();
+    const availDishes = getAvailableDishIdsForGuests();
+    const hasFoodStuff = hasAnyReadyDishes() || availDishes.length > 0 || hasAnyBasketItems();
+    const presentCats = getPresentCatsList();
+    const cafeCats = getPresentCatsList('cafe');
+
+    for (let i = 0; i < 2; i++) {
+      const seat = state.cafe.seats[i];
+      // Keep guests who are actively eating or waiting to pay (even after night falls!)
+      if (seat && (seat.phase === 'eating' || seat.phase === 'done')) continue;
+      if (nightClosed) {
+        if (seat && seat.phase === 'ordering') state.cafe.seats[i] = null;
+        continue;
+      }
+      // Validate existing ordering seat
+      if (seat && seat.orderKind === 'dish') {
+        if (!isDishUnlocked(seat.orderId) || (!hasFoodStuff && !hasAnyReadyDishes())) {
+          state.cafe.seats[i] = null;
+        }
+      } else if (seat && seat.orderKind === 'catVisit') {
+        if (presentCats.length === 0 || hasFoodStuff) {
+          state.cafe.seats[i] = null;
+        }
+      }
+    }
+
+    if (!nightClosed && hasFoodStuff && availDishes.length > 0) {
+      const wantCount = (hasAnyReadyDishes() || presentCats.length > 0 || availDishes.length >= 2) ? 2 : 1;
+      for (let i = 0; i < wantCount; i++) {
+        if (state.cafe.seats[i]) continue;
+        const otherId = state.cafe.seats[i === 0 ? 1 : 0]?.guestId;
+        const gPool = unlockedGuests.filter((g) => g.id !== otherId);
+        const chosen = (gPool.length > 0 ? gPool : unlockedGuests)[Math.floor(Math.random() * (gPool.length > 0 ? gPool : unlockedGuests).length)];
+        const favAvail = (chosen.favDishes || []).filter((id) => availDishes.includes(id));
+        const dPool = favAvail.length > 0 ? favAvail : availDishes;
+        const dishId = dPool[Math.floor(Math.random() * dPool.length)];
+        state.cafe.seats[i] = { guestId: chosen.id, orderKind: 'dish', orderId: dishId, phase: 'ordering', progress: 0, payout: 0 };
+      }
+    } else if (!nightClosed && presentCats.length > 0) {
+      // Pantry empty, but cats are here! 1 guest visits specifically to pet the cats!
+      if (!state.cafe.seats[0]) {
+        const chosen = unlockedGuests[Math.floor(Math.random() * unlockedGuests.length)];
+        const targetCat = (cafeCats.length > 0 ? cafeCats : presentCats)[0];
+        state.cafe.seats[0] = { guestId: chosen.id, orderKind: 'catVisit', orderId: targetCat.id, phase: 'ordering', progress: 0, payout: 16 };
+      }
+      if (state.cafe.seats[1] && state.cafe.seats[1].phase === 'ordering') {
+        state.cafe.seats[1] = null;
+      }
+    } else {
+      // Night shift OR (pantry empty AND no cats) → no new ordering guests
+      for (let i = 0; i < 2; i++) {
+        if (state.cafe.seats[i] && state.cafe.seats[i].phase === 'ordering') state.cafe.seats[i] = null;
+      }
+    }
+
+    // 2. Sync Bouquet Shop Customer (buys bouquets directly in 💐 Букеты!)
+    const availBouquets = getAvailableBouquetIdsForGuests();
+    const curCust = state.bouquetShop?.customer;
+    if (curCust && (curCust.phase === 'wrapping' || curCust.phase === 'done')) {
+      // Keep active buyer
+    } else if (nightClosed) {
+      if (curCust && curCust.phase === 'ordering') state.bouquetShop.customer = null;
+    } else if (availBouquets.length > 0) {
+      if (!curCust || !isBouquetUnlocked(curCust.bouquetId) || !availBouquets.includes(curCust.bouquetId)) {
+        const chosen = unlockedGuests[Math.floor(Math.random() * unlockedGuests.length)];
+        const favB = (chosen.favBouquets || []).filter((id) => availBouquets.includes(id));
+        const bPool = favB.length > 0 ? favB : availBouquets;
+        const bId = bPool[Math.floor(Math.random() * bPool.length)];
+        state.bouquetShop.customer = { guestId: chosen.id, bouquetId: bId, phase: 'ordering', progress: 0, payout: 0 };
+      }
+    } else {
+      if (curCust && curCust.phase === 'ordering') state.bouquetShop.customer = null;
+    }
+  }
+
+  function serveCafeGuest(seatIdx) {
+    if (!requireActiveSession('обслужить гостя в кафе')) return;
+    const seat = state.cafe.seats[seatIdx];
+    if (!seat || seat.phase !== 'ordering') return;
+    const guest = CAFE_GUESTS[seat.guestId];
+    if (!guest) return;
+
+    if (seat.orderKind === 'catVisit') {
+      const now = Date.now();
+      if (now - (state.cafe.lastCatTipAt || 0) < 5 * 60 * 1000) {
+        const waitMin = Math.ceil((5 * 60 * 1000 - (now - state.cafe.lastCatTipAt)) / 60000);
+        showToast(`🐾 ${guest.name} уже гладит котика — новые чаевые через ${waitMin} мин!`);
+        return;
+      }
+      state.cafe.lastCatTipAt = now;
+      const tip = Math.round(16 * (1 + (guest.tipBonus || 0)) * getCafeTipMultiplier());
+      state.coins += tip;
+      addXp(8);
+      SFX.pet();
+      showToast(`🐾 ${guest.name} в восторге от твоего котокафе и оставил чаевые (+${tip} 🪙)!`);
+      spawnFx(65, 42, `🐾 +${tip} 🪙`);
+      renderHud();
+      renderRoomScene();
+      saveState();
+      return;
+    }
+
+    const info = getOrderItemInfo('dish', seat.orderId);
+    if (!info || info.have <= 0) {
+      showToast(`Сначала приготовь «${info?.name || 'блюдо'}» на 🍲 Кухне!`);
+      return;
+    }
+
+    state.dishes[seat.orderId] -= 1;
+    const friendLvl = state.cafe.friendship[guest.id] || 0;
+    const friendMult = 1 + Math.min(5, friendLvl) * 0.12 + (guest.tipBonus || 0);
+    const vaseMult = getCafeTipMultiplier();
+    const perks = getLevelPerks(state.level);
+    const quizMult = getQuizCoinMultiplier();
+    const payout = Math.round(info.baseCoins * 1.25 * friendMult * vaseMult * (1 + perks.coinBonus) * quizMult);
+
+    // Guest now sits and enjoys eating (~25 min, synced with plants & cooking!)
+    seat.phase = 'eating';
+    seat.progress = 0.01;
+    seat.payout = payout;
+    seat.eatSec = 25 * 60;
+
+    SFX.plant();
+    showToast(`🍽 ${guest.name} с удовольствием пробует «${info.name}»! Оплата +${payout} 🪙 будет готова через ~25 мин.`);
+    spawnFx(seatIdx === 0 ? 66 : 84, 40, `🍽 Кушает (${info.name})`);
+    renderHud();
+    renderRoomScene();
+    saveState();
+    checkAutoSleepSession();
+  }
+
+  function collectCafeSeat(seatIdx) {
+    if (!requireActiveSession('забрать чаевые в кафе')) return;
+    const seat = state.cafe.seats[seatIdx];
+    if (!seat || seat.phase !== 'done') return;
+    const guest = CAFE_GUESTS[seat.guestId];
+    const payout = seat.payout || 50;
+    state.coins += payout;
+    if (guest) {
+      state.cafe.friendship[guest.id] = Math.min(5, (state.cafe.friendship[guest.id] || 0) + 1);
+    }
+    state.cafe.totalServed = (state.cafe.totalServed || 0) + 1;
+    addXp(24);
+    SFX.sunburst();
+
+    const quote = guest ? guest.quotes[Math.floor(Math.random() * guest.quotes.length)] : 'Было невероятно вкусно!';
+    showToast(`☕ ${guest?.name || 'Гость'}: «${quote}» (+${payout} 🪙, дружба ♥ ${state.cafe.friendship[guest?.id] || 1}/5)`);
+    spawnFx(seatIdx === 0 ? 66 : 84, 40, `+${payout} 🪙 · ♥`);
+
+    state.cafe.seats[seatIdx] = null;
+    syncRoomVisitors();
+    renderHud();
+    renderRoomScene();
+    checkAchievementToast();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+  }
+
+  function serveBouquetCustomer() {
+    if (!requireActiveSession('вручить букет покупателю')) return;
+    const cust = state.bouquetShop?.customer;
+    if (!cust || cust.phase !== 'ordering') return;
+    const guest = CAFE_GUESTS[cust.guestId];
+    const info = getOrderItemInfo('bouquet', cust.bouquetId);
+    if (!guest || !info) return;
+    if (info.have <= 0) {
+      showToast(`Сначала собери «${info.name}» на верстаке Букетов!`);
+      return;
+    }
+    state.bouquets[cust.bouquetId] -= 1;
+    const friendLvl = state.cafe.friendship[guest.id] || 0;
+    const mult = 1 + Math.min(5, friendLvl) * 0.12 + (guest.tipBonus || 0) + getLevelPerks(state.level).coinBonus;
+    const payout = Math.round(info.baseCoins * 1.28 * mult * getQuizCoinMultiplier());
+
+    state.coins += payout;
+    state.cafe.friendship[guest.id] = Math.min(5, friendLvl + 1);
+    state.bouquetShop.totalSold = (state.bouquetShop.totalSold || 0) + 1;
+    addXp(info.xp + 14);
+    SFX.sunburst();
+    showToast(`💐 ${guest.name} в восторге от букета «${info.name}»! (+${payout} 🪙)`);
+    spawnFx(42, 42, `💐 +${payout} 🪙`);
+
+    state.bouquetShop.customer = null;
+    syncRoomVisitors();
+    renderHud();
+    renderRoomScene();
+    checkAchievementToast();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+  }
+
+  function setHomeVase(slotIdx, bouquetId) {
+    if (!Array.isArray(state.home.vases) || state.home.vases.length !== 2) {
+      state.home.vases = [null, null];
+    }
+    const prev = state.home.vases[slotIdx];
+    if (prev === bouquetId) return;
+    if (bouquetId) {
+      if ((state.bouquets[bouquetId] || 0) <= 0) {
+        showToast('Сначала собери этот букет в «💐 Букетах»!');
+        return;
+      }
+      state.bouquets[bouquetId] -= 1;
+    }
+    if (prev) {
+      state.bouquets[prev] = (state.bouquets[prev] || 0) + 1;
+    }
+    state.home.vases[slotIdx] = bouquetId || null;
+    SFX.plant();
+    showToast(bouquetId ? `💐 Букет поставлен в вазу Домика! (+10% к чаевым в Кафешке)` : 'Букет убран обратно в запас.');
+    renderRoomScene();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+  }
+
+  function renderRoomScene(zoneOverride = null) {
+    if (!roomLayerEl) return;
+    roomLayerEl.innerHTML = '';
+    const zone = zoneOverride || getPreviewRoom();
+    if (zone === 'greenhouse') return;
+    const speed = getGrowthSpeedMultiplier();
+
+    if (zone === 'bouquets') {
+      // 1. Bouquet Customer right beside the gorgeous curved florist stand!
+      const cust = state.bouquetShop?.customer;
+      if (cust && CAFE_GUESTS[cust.guestId] && BOUQUET_RECIPES[cust.bouquetId]) {
+        const guest = CAFE_GUESTS[cust.guestId];
+        const info = getOrderItemInfo('bouquet', cust.bouquetId);
+        const fl = state.cafe.friendship[guest.id] || 0;
+        const estPay = Math.round(info.baseCoins * 1.28 * (1 + Math.min(5, fl) * 0.12 + (guest.tipBonus || 0) + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier());
+        const hasB = info.have > 0;
+        const wrap = document.createElement('div');
+        wrap.className = 'cafe-guest-spot bouquet-standing-guest';
+        wrap.style.left = '38.5%';
+        wrap.style.bottom = '11.5%';
+        wrap.style.width = '13.2%';
+        wrap.innerHTML = `
+          <div class="cafe-order-bubble ${hasB ? 'ready-order' : ''}">
+            <div class="cafe-order-top">
+              <img src="${info.img}" alt="${info.name}" />
+              <span>${info.name}</span>
+            </div>
+            <div class="cafe-order-reward">+${estPay} 🪙 · готово: ${info.have}</div>
+            <button type="button" class="btn-soft small ${hasB ? 'chest-open-btn' : ''}" data-bq-act="${hasB ? 'serve' : 'open'}">
+              ${hasB ? '💐 Вручить букет' : '🎀 Собрать на стойке'}
+            </button>
+          </div>
+          <div class="standing-guest-figure">
+            <div class="standing-guest-shadow" aria-hidden="true"></div>
+            <img class="cafe-guest-sprite standing-guest-sprite" src="${guest.fullImg || guest.img}" alt="${guest.name}" draggable="false" />
+          </div>
+          <div class="cafe-guest-name">${guest.name} · ♥ ${fl}/5</div>
+        `;
+        wrap.querySelector('[data-bq-act]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (hasB) serveBouquetCustomer();
+          else openDrawer('bouquets');
+        });
+        wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
+          const quote = guest.quotes[Math.floor(Math.random() * guest.quotes.length)];
+          showToast(`💬 ${guest.name} (${guest.role}): «${quote}»`);
+        });
+        roomLayerEl.appendChild(wrap);
+      } else if (isNightShiftMode()) {
+        const sign = document.createElement('div');
+        sign.className = 'cafe-empty-sign night-closed-sign bouquets-night-sign';
+        sign.innerHTML = `
+          <strong>🌙 Букетная закрыта на ночь</strong>
+          <span>Покупатели придут утром — можно спокойно собирать букеты в тишине под звёздами ✨</span>
+          <button type="button" class="btn-soft small night-reopen-btn">☀️ Открыть с рассветом</button>
+        `;
+        sign.querySelector('.night-reopen-btn').addEventListener('click', () => selectGlobalLight('home:morning'));
+        roomLayerEl.appendChild(sign);
+      }
+
+      // 2. Active timed crafting slots + ready bouquets on the lace florist counter!
+      const counterSpots = [
+        { left: '60%', bottom: '32%', width: '9.4%' },
+        { left: '72%', bottom: '30%', width: '9.6%' },
+        { left: '83%', bottom: '28%', width: '9.4%' }
+      ];
+      let spotCursor = 0;
+
+      (state.bouquetQueue || []).forEach((slot, idx) => {
+        if (!slot.recipeId || spotCursor >= counterSpots.length) return;
+        const r = BOUQUET_RECIPES[slot.recipeId];
+        if (!r) return;
+        const sp = counterSpots[spotCursor++];
+        const done = slot.progress >= 1;
+        const remSec = Math.ceil(((1 - slot.progress) * (r.craftSec || 1800)) / speed);
+        const el = document.createElement('div');
+        el.className = `room-display-item ${done ? 'ready-pulse' : ''}`;
+        el.style.left = sp.left;
+        el.style.bottom = sp.bottom;
+        el.style.width = sp.width;
+        el.innerHTML = `
+          <img src="${r.img}" alt="${r.name}" draggable="false" style="${done ? '' : 'opacity:0.78'}" />
+          <span class="room-display-tag">${done ? `✨ Забрать: ${r.name}` : `🎀 ${formatGrowTime(remSec)}`}</span>
+        `;
+        el.addEventListener('click', () => (done ? collectBouquetSlot(idx) : openDrawer('bouquets')));
+        roomLayerEl.appendChild(el);
+      });
+
+      const crafted = Object.entries(state.bouquets || {}).filter(([, qty]) => qty > 0);
+      crafted.forEach(([id, qty]) => {
+        if (spotCursor >= counterSpots.length) return;
+        const r = BOUQUET_RECIPES[id];
+        if (!r) return;
+        const sp = counterSpots[spotCursor++];
+        const el = document.createElement('div');
+        el.className = 'room-display-item';
+        el.style.left = sp.left;
+        el.style.bottom = sp.bottom;
+        el.style.width = sp.width;
+        el.innerHTML = `<img src="${r.img}" alt="${r.name}" draggable="false" /><span class="room-display-tag">${r.name} ×${qty}</span>`;
+        el.addEventListener('click', () => openDrawer('bouquets'));
+        roomLayerEl.appendChild(el);
+      });
+
+      const cta = document.createElement('button');
+      cta.type = 'button';
+      cta.className = 'room-action-pill';
+      cta.style.left = '71%';
+      cta.style.top = '82%';
+      const readyTotal = crafted.reduce((s, [, q]) => s + q, 0);
+      cta.textContent = readyTotal > 0 ? `💐 Стойка букетов (готово: ${readyTotal})` : '💐 Собрать букетик';
+      cta.addEventListener('click', () => openDrawer('bouquets'));
+      roomLayerEl.appendChild(cta);
+      return;
+    }
+
+    if (zone === 'kitchen') {
+      // 1. Directly clickable stove stations right on the painted kettle, pink pot & cream oven!
+      const nowMs = Date.now();
+      STOVE_ORDER.forEach((stId) => {
+        const st = STOVE_STATIONS[stId];
+        const slot = getKitchenStationSlot(stId);
+        const activeRecipe = slot?.recipeId ? KITCHEN_RECIPES[slot.recipeId] : null;
+        const done = Boolean(slot && slot.recipeId && slot.progress >= 1);
+        const stirReady = Boolean(slot && isSlotStirReady(slot, nowMs));
+
+        const spot = document.createElement('button');
+        spot.type = 'button';
+        spot.className = `stove-hotspot station-${stId}${activeRecipe ? (done ? ' ready' : ' cooking') : ''}`;
+        spot.style.left = st.left;
+        spot.style.top = st.top;
+        spot.style.width = st.width;
+        spot.style.height = st.height;
+        spot.title = activeRecipe
+          ? (done ? `Забрать: ${activeRecipe.name}` : (stirReady ? `Помешать: ${activeRecipe.name} (+10%)` : `${activeRecipe.name} готовится`))
+          : `Нажми на ${st.name.toLowerCase()}, чтобы открыть поле готовки`;
+
+        let pillHtml = '';
+        if (activeRecipe && done) {
+          pillHtml = `<span class="stove-pill done-pill"><img src="${activeRecipe.img}" alt="" />✨ Забрать!</span>`;
+        } else if (activeRecipe) {
+          const remSec = Math.ceil(((1 - slot.progress) * (activeRecipe.cookSec || 1800)) / speed);
+          pillHtml = stirReady
+            ? `<span class="stove-pill stir-ready"><img src="${activeRecipe.img}" alt="" />🥄 Помешать · ${formatGrowTime(remSec)}</span>`
+            : `<span class="stove-pill"><img src="${activeRecipe.img}" alt="" />🔥 ${formatGrowTime(remSec)}</span>`;
+        } else {
+          pillHtml = `<span class="stove-pill">${st.emoji} ${st.name}</span>`;
+        }
+
+        const steamHtml = activeRecipe && st.steam ? '<span class="stove-steam" aria-hidden="true"><i></i><i></i><i></i></span>' : '';
+        spot.innerHTML = `${steamHtml}${pillHtml}`;
+
+        spot.addEventListener('click', () => {
+          if (isShopPreviewActive()) return;
+          if (activeRecipe && done) {
+            collectKitchenSlot(stId);
+          } else if (activeRecipe && stirReady) {
+            if (!requireActiveSession('помешать блюдо')) return;
+            openCookingField({ station: stId, recipeId: activeRecipe.id, mode: 'stir' });
+          } else {
+            openCookingField({ station: stId, mode: 'pick' });
+          }
+        });
+        roomLayerEl.appendChild(spot);
+      });
+
+      // 2. Finished dishes neatly plated ON the wooden kitchen island tabletop in matched 3/4 perspective!
+      const islandTableSpots = [
+        { left: '55.4%', bottom: '36.8%', width: '6.3%', zIndex: 16 },
+        { left: '66.0%', bottom: '39.4%', width: '5.8%', zIndex: 15 },
+        { left: '75.2%', bottom: '41.6%', width: '5.3%', zIndex: 14 },
+        { left: '61.2%', bottom: '43.4%', width: '5.1%', zIndex: 13 }
+      ];
+      const cooked = Object.entries(state.dishes || {}).filter(([, qty]) => qty > 0);
+      cooked.slice(0, islandTableSpots.length).forEach(([id, qty], idx) => {
+        const r = KITCHEN_RECIPES[id];
+        if (!r) return;
+        const sp = islandTableSpots[idx];
+        const el = document.createElement('div');
+        el.className = 'kitchen-table-dish';
+        el.style.left = sp.left;
+        el.style.bottom = sp.bottom;
+        el.style.width = sp.width;
+        el.style.zIndex = String(sp.zIndex);
+        el.innerHTML = `
+          <div class="dish-perspective-wrap"><img src="${r.img}" alt="${r.name}" draggable="false" /></div>
+          <span class="dish-table-tag">${r.name}${qty > 1 ? ` ×${qty}` : ''}</span>
+        `;
+        el.addEventListener('click', () => openDrawer('kitchen'));
+        roomLayerEl.appendChild(el);
+      });
+
+      const cta = document.createElement('button');
+      cta.type = 'button';
+      cta.className = 'room-action-pill';
+      cta.style.left = '65%';
+      cta.style.top = '77%';
+      cta.textContent = '📖 Книга рецептов кухни';
+      cta.addEventListener('click', () => openDrawer('kitchen'));
+      roomLayerEl.appendChild(cta);
+      return;
+    }
+
+    if (zone === 'cafe') {
+      // Guests seated cleanly BEHIND the round tables / in their chairs!
+      const seatCoords = [
+        { left: '66.0%', bottom: '40.5%', width: '9.6%' },
+        { left: '84.5%', bottom: '32.0%', width: '10.4%' }
+      ];
+      let anyGuest = false;
+      (state.cafe?.seats || []).forEach((seat, idx) => {
+        if (!seat) return;
+        const guest = CAFE_GUESTS[seat.guestId];
+        if (!guest) return;
+        anyGuest = true;
+        const sc = seatCoords[idx];
+        const friendLvl = state.cafe.friendship[guest.id] || 0;
+        const wrap = document.createElement('div');
+        wrap.className = 'cafe-guest-spot seated-behind-chair';
+        wrap.style.left = sc.left;
+        wrap.style.bottom = sc.bottom;
+        wrap.style.width = sc.width;
+
+        if (seat.orderKind === 'catVisit') {
+          const catObj = CATS[seat.orderId];
+          wrap.innerHTML = `
+            <div class="cafe-order-bubble ready-order">
+              <div class="cafe-order-top"><span>🐾 Зашёл к котикам!</span></div>
+              <div class="cafe-order-reward">Хочет погладить ${catObj ? catObj.name : 'котика'}</div>
+              <button type="button" class="btn-soft small chest-open-btn" data-guest-act="cat">🐾 Познакомить (+16 🪙)</button>
+            </div>
+            <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+            <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+          `;
+          wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            serveCafeGuest(idx);
+          });
+        } else {
+          const info = getOrderItemInfo('dish', seat.orderId);
+          if (!info) return;
+          if (seat.phase === 'eating') {
+            const remSec = Math.ceil(((1 - (seat.progress || 0)) * (seat.eatSec || 1500)) / speed);
+            wrap.innerHTML = `
+              <div class="cafe-order-bubble">
+                <div class="cafe-order-top"><img src="${info.img}" alt="${info.name}" /><span>🍽 Кушает…</span></div>
+                <div class="cafe-order-reward">Осталось ${formatGrowTime(remSec)} · +${seat.payout} 🪙</div>
+              </div>
+              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+            `;
+          } else if (seat.phase === 'done') {
+            wrap.innerHTML = `
+              <div class="cafe-order-bubble ready-order">
+                <div class="cafe-order-top"><img src="${info.img}" alt="${info.name}" /><span>Было вкусно!</span></div>
+                <div class="cafe-order-reward">Оставил +${seat.payout} 🪙</div>
+                <button type="button" class="btn-soft small chest-open-btn" data-guest-act="collect">🪙 Забрать чаевые</button>
+              </div>
+              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+            `;
+            wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
+              e.stopPropagation();
+              collectCafeSeat(idx);
+            });
+          } else {
+            const estPayout = Math.round(info.baseCoins * 1.25 * (1 + Math.min(5, friendLvl) * 0.12 + (guest.tipBonus || 0)) * getCafeTipMultiplier() * (1 + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier());
+            const hasItem = info.have > 0;
+            wrap.innerHTML = `
+              <div class="cafe-order-bubble ${hasItem ? 'ready-order' : ''}">
+                <div class="cafe-order-top"><img src="${info.img}" alt="${info.name}" /><span>${info.name}</span></div>
+                <div class="cafe-order-reward">+${estPayout} 🪙 · готово: ${info.have}</div>
+                <button type="button" class="btn-soft small ${hasItem ? 'chest-open-btn' : ''}" data-guest-act="${hasItem ? 'serve' : 'go'}">
+                  ${hasItem ? '🍽 Подать блюдо' : '→ На Кухню'}
+                </button>
+              </div>
+              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+            `;
+            wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (hasItem) serveCafeGuest(idx);
+              else { switchZone('kitchen'); openDrawer('kitchen'); }
+            });
+          }
+        }
+        wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
+          const q = guest.quotes[Math.floor(Math.random() * guest.quotes.length)];
+          showToast(`💬 ${guest.name} (${guest.role}): «${q}»`);
+        });
+        roomLayerEl.appendChild(wrap);
+      });
+
+      if (!anyGuest) {
+        const sign = document.createElement('div');
+        if (isNightShiftMode()) {
+          sign.className = 'cafe-empty-sign night-closed-sign';
+          sign.innerHTML = `
+            <strong>🌙 Кафешка закрыта на ночь</strong>
+            <span>Гости ушли спать — сейчас только тишина, ты, растения и мурчащие котики 🐾</span>
+            <button type="button" class="btn-soft small night-reopen-btn">☀️ Открыть с рассветом</button>
+          `;
+          sign.querySelector('.night-reopen-btn').addEventListener('click', () => selectGlobalLight('home:morning'));
+        } else {
+          sign.className = 'cafe-empty-sign';
+          sign.innerHTML = '<strong>☕ Кафешка пока тихая</strong>Вырасти урожай в корзинку или позови котиков — гости сразу заглянут на угощения и погладить пушистиков 🐾';
+        }
+        roomLayerEl.appendChild(sign);
+      } else if (isNightShiftMode()) {
+        const badge = document.createElement('div');
+        badge.className = 'night-last-guest-pill';
+        badge.textContent = '🌙 Закрыто на ночь · последний гость спокойно доедает';
+        roomLayerEl.appendChild(badge);
+      }
+
+      const counterBtn = document.createElement('button');
+      counterBtn.type = 'button';
+      counterBtn.className = 'room-action-pill';
+      counterBtn.style.left = '27%';
+      counterBtn.style.top = '54%';
+      counterBtn.textContent = '☕ Прилавок и альбом гостей';
+      counterBtn.addEventListener('click', () => openDrawer('cafe'));
+      roomLayerEl.appendChild(counterBtn);
+      return;
+    }
+
+    if (zone === 'home') {
+      const effHome = getEffectiveRoomDecor('home');
+      const outfit = HERO_OUTFITS.find((o) => o.id === (effHome.outfit || 'cozy')) || HERO_OUTFITS[0];
+      const hairstyle = HERO_HAIRSTYLES.find((h) => h.id === (effHome.hairstyle || 'waves')) || HERO_HAIRSTYLES[0];
+      const hero = document.createElement('div');
+      hero.className = `home-avatar-spot ${outfit.css}`;
+      hero.style.left = '35.5%';
+      hero.style.bottom = '13.0%';
+      hero.style.width = '14.2%';
+      hero.innerHTML = `
+        <div class="home-avatar-accessory">${outfit.badge}</div>
+        <div class="standing-guest-figure home-avatar-figure">
+          <div class="standing-guest-shadow" aria-hidden="true"></div>
+          ${renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite')}
+        </div>
+        <div class="cafe-guest-name">${state.home?.avatarName || 'Хозяйка'}</div>
+      `;
+      hero.addEventListener('click', () => openDrawer('home'));
+      roomLayerEl.appendChild(hero);
+
+      // 2 Bouquet Vase Display Slots (Windowsill & Right Side of Tea Table — leaving left side clear for Books & Candle!)
+      const vaseCoords = [
+        { left: '49.5%', bottom: '44.5%', width: '7.6%', label: 'Подоконник' },
+        { left: '63.6%', bottom: '28.5%', width: '7.8%', label: 'Столик' }
+      ];
+      vaseCoords.forEach((vc, idx) => {
+        const bId = state.home?.vases?.[idx] || null;
+        const b = bId ? BOUQUET_RECIPES[bId] : null;
+        const slot = document.createElement('div');
+        slot.className = 'home-vase-slot';
+        slot.style.left = vc.left;
+        slot.style.bottom = vc.bottom;
+        slot.style.width = b ? vc.width : 'auto';
+        slot.innerHTML = b
+          ? `<img src="${b.img}" alt="${b.name}" draggable="false" /><span class="room-display-tag">💐 +10% чаевых</span>`
+          : `<div class="home-vase-empty">+ Ваза (${vc.label})</div>`;
+        slot.addEventListener('click', () => openDrawer('home'));
+        roomLayerEl.appendChild(slot);
+      });
+
+      const homeBtn = document.createElement('button');
+      homeBtn.type = 'button';
+      homeBtn.className = 'room-action-pill';
+      homeBtn.style.left = '19%';
+      homeBtn.style.top = '30%';
+      homeBtn.textContent = '🎀 Имя и вазы Домика';
+      homeBtn.addEventListener('click', () => openDrawer('home'));
+      roomLayerEl.appendChild(homeBtn);
+    }
+  }
+
+  // ===== Render Planters on the Wooden Table =====
+  function renderPlanters() {
+    const now = Date.now();
+    const speed = getGrowthSpeedMultiplier(now);
+    const spots = getActivePotSpots();
+    plantersLayerEl.innerHTML = '';
+
+    state.pots.forEach((pot, idx) => {
+      const spot = spots[idx];
+      const slot = document.createElement('div');
+      slot.className = 'planter-slot';
+      slot.style.left = spot.left;
+      slot.style.bottom = spot.bottom;
+      if (spot.width) slot.style.width = spot.width;
+      if (spot.z) slot.style.zIndex = String(spot.z);
+      if (spot.pillTop) slot.classList.add('pill-top');
+      slot.dataset.potIdx = String(idx);
+
+      if (!pot.plantId) {
+        slot.innerHTML = `<div class="empty-coaster">+ Посадить</div>`;
+        slot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openPotPopover(idx, slot);
+        });
+      } else {
+        const plant = PLANTS[pot.plantId];
+        const ready = pot.progress >= 1;
+        const canWaterNow = !ready && (state.breakWatersLeft || 0) > 0;
+        const waterPct = 8 + getWateringCanBonus();
+        slot.classList.add(ready ? 'ready' : 'growing');
+        if (canWaterNow) slot.classList.add('can-water');
+        const spriteSrc = ready ? plant.img : './assets/plant-sprout.png';
+        const remainingSec = Math.ceil(((1 - pot.progress) * plant.growSec) / speed);
+        const pct = Math.min(100, Math.round(pot.progress * 100));
+
+        slot.innerHTML = `
+          ${canWaterNow ? `<div class="pot-water-badge" title="Нажми на горшок, чтобы полить (+${waterPct}%)">💧 +${waterPct}%</div>` : ''}
+          <div class="plant-sprite-wrap">
+            <img class="plant-sprite" src="${spriteSrc}" alt="${plant.name}" draggable="false" />
+          </div>
+          <div class="plant-status-pill">
+            <span class="plant-status-label">${ready ? `✨ Собрать: ${plant.name}` : `${plant.name} · ${formatGrowTime(remainingSec)}`}</span>
+            ${ready ? '' : `<div class="plant-progress-bar"><div class="plant-progress-fill" style="width:${pct}%"></div></div>`}
+          </div>
+        `;
+
+        slot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closePotPopover();
+          if (pot.progress >= 1) {
+            harvestPot(idx);
+          } else {
+            inspectGrowingPot(idx, slot);
+          }
+        });
+      }
+
+      plantersLayerEl.appendChild(slot);
+    });
+  }
+
+  function updatePlanterTimersOnly() {
+    const now = Date.now();
+    const speed = getGrowthSpeedMultiplier(now);
+    let needFullRerender = false;
+
+    state.pots.forEach((pot, idx) => {
+      if (!pot.plantId) return;
+      const slot = plantersLayerEl.querySelector(`[data-pot-idx="${idx}"]`);
+      if (!slot) return;
+      const isReadyNow = pot.progress >= 1;
+      const wasReady = slot.classList.contains('ready');
+      const canWaterNow = !isReadyNow && (state.breakWatersLeft || 0) > 0;
+      const hadWaterBadge = slot.classList.contains('can-water');
+      if (isReadyNow !== wasReady || canWaterNow !== hadWaterBadge) {
+        needFullRerender = true;
+        return;
+      }
+      if (!isReadyNow) {
+        const plant = PLANTS[pot.plantId];
+        const remainingSec = Math.ceil(((1 - pot.progress) * plant.growSec) / speed);
+        const pct = Math.min(100, Math.round(pot.progress * 100));
+        const label = slot.querySelector('.plant-status-label');
+        const fill = slot.querySelector('.plant-progress-fill');
+        if (label) label.textContent = `${plant.name} · ${formatGrowTime(remainingSec)}`;
+        if (fill) fill.style.width = `${pct}%`;
+      }
+    });
+
+    if (needFullRerender) renderPlanters();
+  }
+
+  function plantInPot(potIdx, plantId) {
+    if (!requireActiveSession('посадить растение')) return;
+    const plant = PLANTS[plantId];
+    if (!plant) return;
+    if (state.sunlight < plant.seedCost) {
+      showToast(`Нужно ${plant.seedCost} ☀️ — сдай решённую задачу, чтобы получить свет.`);
+      return;
+    }
+    if (state.pots[potIdx].plantId) {
+      showToast('Этот горшок уже занят!');
+      return;
+    }
+    state.sunlight -= plant.seedCost;
+    state.pots[potIdx] = { plantId, progress: 0.01 };
+    SFX.plant();
+    const spot = getActivePotSpots()[potIdx];
+    spawnFx(parseFloat(spot.left), 72, `🌱 ${plant.name}`);
+    closePotPopover();
+    renderHud();
+    renderPlanters();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+    checkAutoSleepSession();
+  }
+
+  // Persistent watering charges earned from studying — never expire!
+  function inspectGrowingPot(potIdx, slotEl) {
+    if (isShopPreviewActive()) return;
+    const pot = state.pots[potIdx];
+    if (!pot || !pot.plantId || pot.progress >= 1) return;
+    const plant = PLANTS[pot.plantId];
+    const spot = getActivePotSpots()[potIdx];
+
+    slotEl.classList.remove('watered');
+    void slotEl.offsetWidth;
+    slotEl.classList.add('watered');
+
+    if ((state.breakWatersLeft || 0) > 0) {
+      if (!requireActiveSession('полить росток')) return;
+      state.breakWatersLeft -= 1;
+      const waterPct = 8 + getWateringCanBonus();
+      pot.progress = Math.min(1, pot.progress + waterPct / 100);
+      addXp(2);
+      SFX.water();
+      spawnFx(parseFloat(spot.left), 68, `💧 Полив +${waterPct}% (в лейке: ${state.breakWatersLeft})`);
+      if (pot.progress >= 1 || state.breakWatersLeft === 0) {
+        renderPlanters();
+      } else {
+        updatePlanterTimersOnly();
+      }
+      renderHud();
+      checkAchievementToast();
+      saveState();
+      checkAutoSleepSession();
+      return;
+    }
+
+    const remainingSec = Math.ceil(((1 - pot.progress) * plant.growSec) / getGrowthSpeedMultiplier());
+    spawnFx(
+      parseFloat(spot.left),
+      68,
+      isSunboostActive()
+        ? `☀️ Растёт ×2 · ещё ${formatGrowTime(remainingSec)}`
+        : `🌱 Растёт спокойно · ещё ${formatGrowTime(remainingSec)}`
+    );
+  }
+
+  function harvestPot(potIdx) {
+    if (!requireActiveSession('собрать урожай')) return;
+    const pot = state.pots[potIdx];
+    if (!pot || !pot.plantId || pot.progress < 1) return;
+    const plant = PLANTS[pot.plantId];
+    const doubleChance = state.upgrades.richSoil * 0.12;
+    const isDouble = Math.random() < doubleChance;
+    const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
+    const perks = getLevelPerks(state.level);
+    const coinGain = Math.round(plant.harvestCoins * (1 + state.upgrades.richSoil * 0.12 + perks.coinBonus));
+
+    state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
+    state.totalHarvests = (state.totalHarvests || 0) + 1;
+    state.coins += coinGain;
+    state.pots[potIdx] = { plantId: null, progress: 0 };
+    addXp(plant.xp);
+    SFX.harvest();
+
+    const spot = getActivePotSpots()[potIdx];
+    spawnFx(
+      parseFloat(spot.left),
+      68,
+      `${isDouble ? '✨ ×2! ' : ''}+${yieldCount} ${plant.name} · +${coinGain} 🪙`
+    );
+
+    syncRoomVisitors();
+    renderHud();
+    renderPlanters();
+    checkAchievementToast();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+  }
+
+  // ===== Render Cats inside Active Room =====
+  function getCatActiveSpot(catId, roomIndex = 0, zoneOverride = null) {
+    const zone = zoneOverride || getPreviewRoom();
+    if (zone === 'greenhouse') return CATS[catId].spot;
+    const list = ROOM_CAT_SPOTS[zone] || ROOM_CAT_SPOTS.home;
+    return list[roomIndex % list.length];
+  }
+
+  function renderCats(zoneOverride = null) {
+    const now = Date.now();
+    catsLayerEl.innerHTML = '';
+    const zone = zoneOverride || getPreviewRoom();
+    let roomIdx = 0;
+
+    Object.values(CATS).forEach((cat) => {
+      if (!isCatUnlocked(cat.id) || !isCatPresent(cat.id, now)) return;
+      if (getCatRoom(cat.id) !== zone) return;
+      const cState = state.cats[cat.id];
+      const spot = getCatActiveSpot(cat.id, roomIdx, zone);
+      roomIdx += 1;
+
+      const spotEl = document.createElement('div');
+      spotEl.className = 'cat-spot';
+      spotEl.style.left = spot.left;
+      spotEl.style.bottom = spot.bottom;
+      spotEl.style.width = spot.width;
+      spotEl.dataset.catId = cat.id;
+
+      const canPetGift = now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
+      if (canPetGift) spotEl.classList.add('has-gift');
+
+      spotEl.innerHTML = `
+        <img class="cat-sprite" src="${cat.img}" alt="${cat.name}" draggable="false" />
+        <div class="cat-tag">${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}</div>
+      `;
+
+      spotEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        petCat(cat.id, spotEl);
+      });
+
+      catsLayerEl.appendChild(spotEl);
+    });
+  }
+
+  function petCat(catId, spotEl) {
+    if (isShopPreviewActive()) return;
+    const cat = CATS[catId];
+    const cState = state.cats[catId];
+    const now = Date.now();
+    SFX.pet();
+    if (window.ConservatoryMusic && state.musicOn) {
+      window.ConservatoryMusic.playCozyPurr(true);
+    }
+
+    spotEl.classList.remove('petted');
+    void spotEl.offsetWidth;
+    spotEl.classList.add('petted');
+
+    // Speech bubble
+    const existingBubble = spotEl.querySelector('.cat-bubble');
+    if (existingBubble) existingBubble.remove();
+    const bubble = document.createElement('div');
+    bubble.className = 'cat-bubble';
+    bubble.textContent = cat.quotes[Math.floor(Math.random() * cat.quotes.length)];
+    spotEl.appendChild(bubble);
+    setTimeout(() => bubble.remove(), 3600);
+
+    if (now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS) {
+      cState.lastPetAt = now;
+      const perks = getLevelPerks(state.level);
+      const trustGain = 4 + state.upgrades.cozyCushions;
+      const bonusCoins = Math.round((4 + state.upgrades.cozyCushions * 2) * (1 + perks.coinBonus));
+      state.coins += bonusCoins;
+      if (cState.trust < CAT_MAX_TRUST) {
+        cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + trustGain);
+        if (cState.trust >= CAT_MAX_TRUST && !cState.permanent) {
+          cState.permanent = true;
+          showToast(`💖 ${cat.name} полностью доверяет тебе и остал${cat.female ? 'ась' : 'ся'} жить в оранжерее навсегда!`);
+        }
+      }
+      addXp(8);
+      spotEl.classList.remove('has-gift');
+      spawnFx(
+        parseFloat(spotEl.style.left) || parseFloat(cat.spot.left),
+        100 - (parseFloat(spotEl.style.bottom) || parseFloat(cat.spot.bottom)) - 14,
+        `♥ +${trustGain} доверия · +${bonusCoins} 🪙`
+      );
+      renderHud();
+      renderZoneTabs();
+      checkAchievementToast();
+      if (activeDrawer === 'cats') renderDrawerContent();
+      saveState();
+    } else {
+      const waitMin = Math.ceil((CAT_PET_COOLDOWN_MS - (now - (cState.lastPetAt || 0))) / 60000);
+      spawnFx(
+        parseFloat(spotEl.style.left) || parseFloat(cat.spot.left),
+        100 - (parseFloat(spotEl.style.bottom) || parseFloat(cat.spot.bottom)) - 14,
+        `♥ мрр… (доверие через ${waitMin}м)`
+      );
+    }
+  }
+
+  function feedCatWithGourmetTreat(catId) {
+    const cat = CATS[catId];
+    const cState = state.cats[catId];
+    if (!cat || !cState) return;
+    const now = Date.now();
+    if (now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
+      const waitMin = Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - cState.lastTreatAt)) / 60000);
+      showToast(`${cat.name} пока сыт${cat.female ? 'а' : ''} — угости через ${waitMin} мин.`);
+      return;
+    }
+    if ((state.dishes?.catTreat || 0) <= 0) {
+      showToast('Испеки «Сливочное печенье для котов» на 🍲 Кухне!');
+      return;
+    }
+    state.dishes.catTreat -= 1;
+    cState.lastTreatAt = now;
+    const wasPresent = isCatPresent(catId, now);
+    const wasPermanent = cState.permanent;
+    if (cState.trust < CAT_MAX_TRUST) {
+      cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + 18);
+      if (cState.trust >= CAT_MAX_TRUST) cState.permanent = true;
+    }
+    const stayMinutes = 60 + state.upgrades.cozyCushions * 10;
+    cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
+    openTreatCatId = null;
+    addXp(18);
+    SFX.sunburst();
+    if (window.ConservatoryMusic && state.musicOn) {
+      if (!wasPresent && typeof window.ConservatoryMusic.playCatArrival === 'function') {
+        window.ConservatoryMusic.playCatArrival();
+      } else {
+        window.ConservatoryMusic.playCozyPurr(true);
+      }
+    }
+    if (cState.permanent && !wasPermanent) {
+      showToast(`💖 ${cat.name} в восторге от печенья с кухни и теперь живёт во всех твоих комнатах навсегда!`);
+    } else {
+      showToast(`🐱 ${cat.name} в полном восторге от печенья с кухни! (+18 ♥ доверия, ${cState.trust}/${CAT_MAX_TRUST})`);
+    }
+    renderHud();
+    renderCats();
+    renderZoneTabs();
+    checkAchievementToast();
+    renderDrawerContent();
+    saveState();
+  }
+
+  function getTreatEffect(catId, plantId) {
+    const cat = CATS[catId];
+    const isFav = cat && cat.favPlant === plantId;
+    const baseByPlant = {
+      lavender:    { trust: 2,  stayMin: 20, xp: 4 },
+      chamomile:   { trust: 3,  stayMin: 22, xp: 5 },
+      tulip:       { trust: 3,  stayMin: 24, xp: 5 },
+      strawberry:  { trust: 3,  stayMin: 25, xp: 5 },
+      blueberry:   { trust: 4,  stayMin: 27, xp: 6 },
+      lemon:       { trust: 4,  stayMin: 28, xp: 6 },
+      peony:       { trust: 4,  stayMin: 30, xp: 6 },
+      hydrangea:   { trust: 6,  stayMin: 34, xp: 8 },
+      tomato:      { trust: 5,  stayMin: 35, xp: 7 },
+      peachTree:   { trust: 7,  stayMin: 38, xp: 9 },
+      sakura:      { trust: 8,  stayMin: 40, xp: 10 },
+      starflower:  { trust: 9,  stayMin: 42, xp: 11 },
+      lotus:       { trust: 10, stayMin: 45, xp: 12 },
+      rainbowRose: { trust: 11, stayMin: 48, xp: 14 }
+    };
+    const favBonus = {
+      lavender:    { trust: 11, stayMin: 45, xp: 12 },
+      strawberry:  { trust: 12, stayMin: 45, xp: 12 },
+      tulip:       { trust: 12, stayMin: 45, xp: 12 },
+      blueberry:   { trust: 13, stayMin: 48, xp: 13 },
+      peony:       { trust: 13, stayMin: 45, xp: 12 },
+      hydrangea:   { trust: 14, stayMin: 50, xp: 14 },
+      tomato:      { trust: 14, stayMin: 45, xp: 12 },
+      peachTree:   { trust: 15, stayMin: 52, xp: 15 },
+      starflower:  { trust: 16, stayMin: 55, xp: 18 },
+      rainbowRose: { trust: 18, stayMin: 60, xp: 20 }
+    };
+    const cfg = isFav ? (favBonus[plantId] || { trust: 12, stayMin: 45, xp: 12 }) : (baseByPlant[plantId] || { trust: 2, stayMin: 20, xp: 4 });
+    return { ...cfg, isFav };
+  }
+
+  function feedCat(catId, plantId) {
+    const cat = CATS[catId];
+    const plant = PLANTS[plantId];
+    const cState = state.cats[catId];
+    if (!cat || !plant || !cState) return;
+    const now = Date.now();
+
+    if (now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
+      const waitMin = Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - cState.lastTreatAt)) / 60000);
+      showToast(`${cat.name} пока сыт${cat.female ? 'а' : ''} — угости через ${waitMin} мин.`);
+      return;
+    }
+    if ((state.basket[plantId] || 0) < CAT_TREAT_COST_QTY) {
+      showToast(`Нужно ${CAT_TREAT_COST_QTY} шт. «${plant.name}» в корзинке.`);
+      return;
+    }
+
+    const eff = getTreatEffect(catId, plantId);
+    state.basket[plantId] -= CAT_TREAT_COST_QTY;
+    cState.lastTreatAt = now;
+
+    const wasPresent = isCatPresent(catId, now);
+    const wasPermanent = cState.permanent;
+    if (cState.trust < CAT_MAX_TRUST) {
+      cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + eff.trust);
+      if (cState.trust >= CAT_MAX_TRUST) cState.permanent = true;
+    }
+
+    const stayMinutes = eff.stayMin + state.upgrades.cozyCushions * 10;
+    cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
+    openTreatCatId = null;
+
+    addXp(eff.xp);
+    SFX.pet();
+    if (window.ConservatoryMusic && state.musicOn) {
+      if (!wasPresent && typeof window.ConservatoryMusic.playCatArrival === 'function') {
+        window.ConservatoryMusic.playCatArrival();
+      } else {
+        window.ConservatoryMusic.playCozyPurr(true);
+      }
+    }
+
+    if (cState.permanent && !wasPermanent) {
+      showToast(`💖 ${cat.name} в восторге и теперь живёт в твоей оранжерее навсегда!`);
+    } else if (eff.isFav) {
+      showToast(`💖 ${cat.name} обожает «${plant.name}»! (+${eff.trust} доверия, ${cState.trust}/${CAT_MAX_TRUST} · +${eff.xp} XP)`);
+    } else {
+      showToast(`🐱 ${cat.name} вежливо похрустел${cat.female ? 'а' : ''} «${plant.name}» (+${eff.trust} доверия, ${cState.trust}/${CAT_MAX_TRUST} · любимое: ${PLANTS[cat.favPlant].name})`);
+    }
+
+    renderHud();
+    renderCats();
+    checkAchievementToast();
+    renderDrawerContent();
+    saveState();
+  }
+
+  function lureCatWithSun(catId) {
+    const cat = CATS[catId];
+    const cState = state.cats[catId];
+    const now = Date.now();
+
+    if (state.sunlight < cat.lureSunCost) {
+      showToast(`Нужно ${cat.lureSunCost} ☀️ — сдай задачу, чтобы получить свет.`);
+      return;
+    }
+    state.sunlight -= cat.lureSunCost;
+    if (cState.trust < CAT_MAX_TRUST) {
+      cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + 3);
+      if (cState.trust >= CAT_MAX_TRUST) cState.permanent = true;
+    }
+
+    const stayMinutes = 35 + state.upgrades.cozyCushions * 10;
+    cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
+    SFX.pet();
+    if (window.ConservatoryMusic && state.musicOn) {
+      if (typeof window.ConservatoryMusic.playCatArrival === 'function') {
+        window.ConservatoryMusic.playCatArrival();
+      } else {
+        window.ConservatoryMusic.playCozyPurr(true);
+      }
+    }
+    showToast(`🐱 ${cat.name} приш${cat.female ? 'ла' : 'ёл'} в оранжерею на ${stayMinutes} мин!`);
+    renderHud();
+    renderCats();
+    checkAchievementToast();
+    renderDrawerContent();
+    saveState();
+  }
+
+  // ===== Quick Pot Popover =====
+  function openPotPopover(potIdx, slotEl) {
+    activePotIndex = potIdx;
+    popoverListEl.innerHTML = '';
+
+    Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id)).forEach((plant) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'popover-seed-btn';
+      btn.disabled = state.sunlight < plant.seedCost;
+      btn.innerHTML = `
+        <img src="${plant.img}" alt="${plant.name}" />
+        <strong>${plant.name}</strong>
+        <span>${plant.seedCost} ☀️ · ${Math.round(plant.growSec / 60)} мин</span>
+      `;
+      btn.addEventListener('click', () => plantInPot(potIdx, plant.id));
+      popoverListEl.appendChild(btn);
+    });
+
+    potPopoverEl.hidden = false;
+    const rect = slotEl.getBoundingClientRect();
+    const popW = 310;
+    const popH = potPopoverEl.offsetHeight || 260;
+    const left = Math.max(16, Math.min(window.innerWidth - popW - 16, rect.left + rect.width / 2 - popW / 2));
+    const top = Math.max(82, rect.top - popH - 12);
+    potPopoverEl.style.left = `${left}px`;
+    potPopoverEl.style.top = `${top}px`;
+  }
+
+  function closePotPopover() {
+    potPopoverEl.hidden = true;
+    activePotIndex = null;
+  }
+
+  // ===== Side Drawer =====
+  function openDrawer(type) {
+    if (isShopPreviewActive() && type !== 'shop') return;
+    if (activeDrawer === type) {
+      closeDrawer();
+      return;
+    }
+    if (type === 'shop') {
+      activeShopRoom = state.currentZone || 'greenhouse';
+    }
+    activeDrawer = type;
+    closePotPopover();
+    sideDrawerEl.classList.add('open');
+    sideDrawerEl.setAttribute('aria-hidden', 'false');
+    document.querySelectorAll('.tool-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.drawer === type);
+    });
+    renderDrawerContent();
+  }
+
+  function closeDrawer() {
+    if (isShopPreviewActive()) {
+      clearShopPreview(true);
+    }
+    activeDrawer = null;
+    openTreatCatId = null;
+    sideDrawerEl.classList.remove('open');
+    sideDrawerEl.setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('.tool-btn').forEach((b) => b.classList.remove('active'));
+  }
+
+  function renderDrawerContent() {
+    if (!activeDrawer) return;
+    const now = Date.now();
+    drawerBodyEl.innerHTML = '';
+
+    if (activeDrawer === 'seeds') {
+      drawerTitleEl.textContent = '🌱 Семена и рассада';
+      const freeIdx = state.pots.findIndex((p) => !p.plantId);
+      const intro = document.createElement('p');
+      intro.className = 'drawer-intro';
+      intro.textContent = freeIdx >= 0
+        ? 'Солнечный свет выдаётся за сданные задачи. Посади растение и спокойно иди решать — оно вырастет, пока ты учишься.'
+        : 'Все 4 горшка на столе заняты. Дождись урожая или сдай задачу, чтобы ускорить рост Солнечным потоком ×2.';
+      drawerBodyEl.appendChild(intro);
+
+      Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id)).forEach((plant) => {
+        const card = document.createElement('div');
+        card.className = `item-card${plant.unlockType === 'rare' ? ' rare-card' : ''}`;
+        const canAfford = state.sunlight >= plant.seedCost && freeIdx >= 0;
+        card.innerHTML = `
+          <div class="item-thumb"><img src="${plant.img}" alt="${plant.name}" /></div>
+          <div class="item-meta">
+            <div class="item-title">
+              ${plant.name}
+              <span class="tag-chip ${plant.isVeg ? 'veg' : ''}">${plant.category}</span>
+            </div>
+            <div class="item-desc">${plant.desc}</div>
+            <div class="item-actions">
+              <button type="button" class="btn-soft small" ${canAfford ? '' : 'disabled'}>
+                Посадить · ${plant.seedCost} ☀️
+              </button>
+              <span class="item-desc">${Math.round(plant.growSec / 60)} мин · ×${plant.harvestYield}, +${plant.harvestCoins} 🪙</span>
+            </div>
+          </div>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          const idx = state.pots.findIndex((p) => !p.plantId);
+          if (idx >= 0) plantInPot(idx, plant.id);
+        });
+        drawerBodyEl.appendChild(card);
+      });
+
+      const mysterySeedNote = document.createElement('div');
+      mysterySeedNote.className = 'mystery-note-card';
+      mysterySeedNote.innerHTML = '<strong>🎁 Новые семена</strong><br/>Попадаются случайно в сундуках за учёбу, уровни и достижения — какие именно, всегда сюрприз!';
+      drawerBodyEl.appendChild(mysterySeedNote);
+      return;
+    }
+
+    if (activeDrawer === 'basket') {
+      drawerTitleEl.textContent = '🧺 Корзинка урожая';
+      const intro = document.createElement('p');
+      intro.className = 'drawer-intro';
+      intro.textContent = 'Урожай можно продавать за монеты или копить на угощения для приручения котов (а дальше — на букеты и кафешку!).';
+      drawerBodyEl.appendChild(intro);
+
+      let any = false;
+      Object.values(PLANTS).forEach((plant) => {
+        const count = state.basket[plant.id] || 0;
+        if (count <= 0) return;
+        any = true;
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-thumb"><img src="${plant.img}" alt="${plant.name}" /></div>
+          <div class="item-meta">
+            <div class="item-title">${plant.name} <span class="mini-badge">×${count}</span></div>
+            <div class="item-desc">Цена за 1 шт.: +${plant.sellCoins} 🪙</div>
+            <div class="item-actions">
+              <button type="button" class="btn-soft small" data-sell="1">Продать 1</button>
+              ${count > 1 ? `<button type="button" class="btn-soft small" data-sell="all">Продать все (${count})</button>` : ''}
+            </div>
+          </div>
+        `;
+        card.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qty = btn.dataset.sell === 'all' ? count : 1;
+            state.basket[plant.id] -= qty;
+            state.coins += qty * plant.sellCoins;
+            SFX.coin();
+            showToast(`Продано: ${plant.name} ×${qty} (+${qty * plant.sellCoins} 🪙)`);
+            renderHud();
+            renderDrawerContent();
+            saveState();
+          });
+        });
+        drawerBodyEl.appendChild(card);
+      });
+
+      if (!any) {
+        const empty = document.createElement('p');
+        empty.className = 'drawer-intro';
+        empty.textContent = 'Пока пусто — собери готовый урожай со стола оранжереи!';
+        drawerBodyEl.appendChild(empty);
+      }
+      return;
+    }
+
+    if (activeDrawer === 'cats') {
+      drawerTitleEl.textContent = '🐱 Коты-гости';
+      const intro = document.createElement('p');
+      intro.className = 'drawer-intro';
+      intro.textContent = 'Угостить кота можно любым урожаем (3 шт.): за любимое он даёт максимум доверия, а за обычное — поменьше (чем дольше растёт растение, тем приятнее коту).';
+      drawerBodyEl.appendChild(intro);
+
+      Object.values(CATS).filter((cat) => isCatUnlocked(cat.id)).forEach((cat) => {
+        const cState = state.cats[cat.id];
+        const present = isCatPresent(cat.id, now);
+        const fav = PLANTS[cat.favPlant];
+        const favLabel = fav && isPlantUnlocked(fav.id) ? fav.name : 'редкое лакомство (сюрприз)';
+        const treatReady = now - (cState.lastTreatAt || 0) >= CAT_TREAT_COOLDOWN_MS;
+        const treatWaitMin = treatReady ? 0 : Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - (cState.lastTreatAt || 0))) / 60000);
+        const filledHearts = Math.floor((cState.trust || 0) / 10);
+        const hearts = '♥'.repeat(filledHearts) + '♡'.repeat(10 - filledHearts);
+        const isPickerOpen = openTreatCatId === cat.id && treatReady && !cState.permanent;
+
+        const card = document.createElement('div');
+        card.className = 'item-card cat-card';
+        card.innerHTML = `
+          <div class="cat-card-top">
+            <div class="item-thumb"><img src="${cat.img}" alt="${cat.name}" /></div>
+            <div class="item-meta">
+              <div class="item-title">
+                ${cat.name}
+                <span class="mini-badge">${cState.trust || 0}/${CAT_MAX_TRUST}</span>
+              </div>
+              <div class="hearts-row" title="Доверие (${cState.trust || 0}/100)">${hearts}</div>
+              <div class="item-desc">
+                ${cat.title} · +${cat.passiveCoinsPerMin} 🪙/мин${cat.growthBonus ? ` · +${Math.round(cat.growthBonus * 100)}% рост` : ''}
+              </div>
+              <div class="item-desc">
+                ${cState.permanent
+                  ? `<span class="cat-room-chip">📍 Сейчас в: ${ZONES[getCatRoom(cat.id)].icon} ${ZONES[getCatRoom(cat.id)].name}</span> · 🏡 живёт навсегда`
+                  : present ? `✨ В гостях ещё ${formatDuration(cState.presentUntil - now)} · ❤️ любит: ${favLabel}` : `❤️ Любимое: ${favLabel}`}
+              </div>
+              ${cState.permanent ? `
+                <div class="item-actions">
+                  <button type="button" class="btn-soft small" data-action="visit-cat-room">
+                    Пойти к коту (${ZONES[getCatRoom(cat.id)].icon} ${ZONES[getCatRoom(cat.id)].name}) →
+                  </button>
+                </div>
+              ` : `
+                <div class="item-actions">
+                  <button type="button" class="btn-soft small" data-action="toggle-treat" ${treatReady ? '' : 'disabled'}>
+                    ${treatReady ? (isPickerOpen ? '✕ Закрыть выбор' : '🍽 Угостить') : `Сыт${cat.female ? 'а' : ''} · ${treatWaitMin}м`}
+                  </button>
+                  <button type="button" class="btn-soft small" data-action="lure-sun" ${state.sunlight >= cat.lureSunCost ? '' : 'disabled'}>
+                    Позвать · ${cat.lureSunCost} ☀️
+                  </button>
+                </div>
+              `}
+            </div>
+          </div>
+          ${isPickerOpen ? '<div class="treat-picker" data-treat-picker></div>' : ''}
+        `;
+
+        const toggleBtn = card.querySelector('[data-action="toggle-treat"]');
+        const sunBtn = card.querySelector('[data-action="lure-sun"]');
+        const visitRoomBtn = card.querySelector('[data-action="visit-cat-room"]');
+        if (visitRoomBtn) {
+          visitRoomBtn.addEventListener('click', () => {
+            switchZone(getCatRoom(cat.id));
+            closeDrawer();
+          });
+        }
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            openTreatCatId = openTreatCatId === cat.id ? null : cat.id;
+            renderDrawerContent();
+          });
+        }
+        if (sunBtn) {
+          sunBtn.addEventListener('click', () => lureCatWithSun(cat.id));
+        }
+
+        const pickerEl = card.querySelector('[data-treat-picker]');
+        if (pickerEl) {
+          const head = document.createElement('div');
+          head.className = 'treat-picker-head';
+          head.textContent = `Выбери угощение (печенье с кухни или ${CAT_TREAT_COST_QTY} шт. из корзинки):`;
+          pickerEl.appendChild(head);
+
+          // Special Gourmet Cat Treat from Kitchen!
+          const catTreatCount = state.dishes?.catTreat || 0;
+          const treatOpt = document.createElement('button');
+          treatOpt.type = 'button';
+          treatOpt.className = 'treat-option is-fav';
+          treatOpt.disabled = catTreatCount <= 0;
+          treatOpt.innerHTML = `
+            <img src="./assets/dish-cattreat.png" alt="Печенье для котов" />
+            <div class="treat-option-info">
+              <strong>Печенье с кухни <span class="treat-fav-badge">🍲 Супер-лакомство</span></strong>
+              <span>На кухне: ${catTreatCount} шт. · гостит 60м</span>
+            </div>
+            <span class="treat-trust-pill">+18 ♥</span>
+          `;
+          treatOpt.addEventListener('click', () => feedCatWithGourmetTreat(cat.id));
+          pickerEl.appendChild(treatOpt);
+
+          // Favorite first, then unlocked or owned-in-basket plants sorted by grow time ascending
+          const orderedPlants = Object.values(PLANTS)
+            .filter((p) => isPlantUnlocked(p.id) || (state.basket[p.id] || 0) > 0)
+            .sort((a, b) => {
+              if (a.id === cat.favPlant) return -1;
+              if (b.id === cat.favPlant) return 1;
+              return a.growSec - b.growSec;
+            });
+
+          orderedPlants.forEach((plant) => {
+            const count = state.basket[plant.id] || 0;
+            const eff = getTreatEffect(cat.id, plant.id);
+            const canGive = count >= CAT_TREAT_COST_QTY;
+            const opt = document.createElement('button');
+            opt.type = 'button';
+            opt.className = `treat-option ${eff.isFav ? 'is-fav' : ''}`;
+            opt.disabled = !canGive;
+            opt.innerHTML = `
+              <img src="${plant.img}" alt="${plant.name}" />
+              <div class="treat-option-info">
+                <strong>${plant.name}${eff.isFav ? ' <span class="treat-fav-badge">❤️ Любимое</span>' : ''}</strong>
+                <span>В корзинке: ${count}/${CAT_TREAT_COST_QTY} · рост ${Math.round(plant.growSec / 60)}м</span>
+              </div>
+              <span class="treat-trust-pill">+${eff.trust} ♥</span>
+            `;
+            opt.addEventListener('click', () => feedCat(cat.id, plant.id));
+            pickerEl.appendChild(opt);
+          });
+        }
+
+        drawerBodyEl.appendChild(card);
+      });
+
+      const mysteryCatNote = document.createElement('div');
+      mysteryCatNote.className = 'mystery-note-card';
+      mysteryCatNote.innerHTML = '<strong>🐾 Тайные пушистые гости</strong><br/>Вокруг оранжереи гуляют и другие незнакомые коты — кто и когда заглянет к тебе в следующий раз, всегда сюрприз за учёбу и сундуки!';
+      drawerBodyEl.appendChild(mysteryCatNote);
+      return;
+    }
+
+    if (activeDrawer === 'chests') {
+      drawerTitleEl.textContent = '🎁 Сундуки и достижения';
+      const intro = document.createElement('div');
+      intro.className = 'chest-next-hint';
+      intro.innerHTML = 'В сундуках разной редкости прячутся случайные сюрпризы — незнакомые коты и редкие семена.<br/>Кто и что попадётся внутри, заранее узнать нельзя ✨';
+      drawerBodyEl.appendChild(intro);
+
+      const hChests = document.createElement('div');
+      hChests.className = 'shop-section-title';
+      hChests.textContent = 'Твои сундуки';
+      drawerBodyEl.appendChild(hChests);
+
+      ['wood', 'floral', 'sun'].forEach((tier) => {
+        const chest = CHESTS[tier];
+        const qty = state.chests[tier] || 0;
+        const card = document.createElement('div');
+        card.className = `item-card chest-box-card rarity-${tier}`;
+        card.innerHTML = `
+          <div class="item-thumb"><img src="${chest.img}" alt="${chest.name}" /></div>
+          <div class="item-meta">
+            <div class="item-title">
+              ${chest.name}
+              <span class="chest-rarity-tag rarity-${tier}">${chest.rarityLabel}</span>
+              ${qty > 0 ? `<span class="mini-badge">×${qty}</span>` : ''}
+            </div>
+            <div class="item-desc">${chest.desc}</div>
+            <div class="item-actions">
+              <button type="button" class="btn-soft small ${qty > 0 ? 'chest-open-btn' : ''}" ${qty > 0 ? '' : 'disabled'}>
+                ${qty > 0 ? `✨ Открыть сундук (${qty})` : 'Заработай в достижениях ниже'}
+              </button>
+            </div>
+          </div>
+        `;
+        const openBtn = card.querySelector('button');
+        if (openBtn && qty > 0) {
+          openBtn.addEventListener('click', () => openChest(tier));
+        }
+        drawerBodyEl.appendChild(card);
+      });
+
+      const hAch = document.createElement('div');
+      hAch.className = 'shop-section-title';
+      hAch.textContent = '🏆 Достижения (награда — сундуки)';
+      drawerBodyEl.appendChild(hAch);
+
+      const claimedSet = new Set(state.claimedAchievements || []);
+      const sortedAch = [...ACHIEVEMENTS].sort((a, b) => {
+        const aClaimed = claimedSet.has(a.id);
+        const bClaimed = claimedSet.has(b.id);
+        const aReady = !aClaimed && a.getVal(state) >= a.target;
+        const bReady = !bClaimed && b.getVal(state) >= b.target;
+        if (aReady !== bReady) return aReady ? -1 : 1;
+        if (aClaimed !== bClaimed) return aClaimed ? 1 : -1;
+        return 0;
+      });
+
+      sortedAch.forEach((ach) => {
+        const curVal = Math.min(ach.target, ach.getVal(state));
+        const pct = Math.min(100, Math.round((curVal / ach.target) * 100));
+        const isClaimed = claimedSet.has(ach.id);
+        const isReady = !isClaimed && curVal >= ach.target;
+        const chest = CHESTS[ach.chest];
+
+        const row = document.createElement('div');
+        row.className = `ach-card${isReady ? ' ready' : ''}${isClaimed ? ' claimed' : ''}`;
+        row.innerHTML = `
+          <div class="ach-chest-icon"><img src="${chest.img}" alt="${chest.name}" /></div>
+          <div class="ach-meta">
+            <div class="ach-title-row">
+              <span>${ach.title}</span>
+              <span class="chest-rarity-tag rarity-${ach.chest}">${chest.rarityLabel}</span>
+            </div>
+            <div class="ach-desc">${ach.desc}</div>
+            <div class="ach-progress-track"><div class="ach-progress-fill" style="width:${pct}%"></div></div>
+            <div class="ach-footer">
+              <span class="ach-progress-text">${curVal} / ${ach.target}</span>
+              ${isClaimed
+                ? '<span class="tag-chip veg">Получено ✓</span>'
+                : isReady
+                  ? '<button type="button" class="btn-soft small chest-open-btn">🎁 Забрать сундук</button>'
+                  : `<span class="ach-progress-text">Награда: ${chest.name}</span>`
+              }
+            </div>
+          </div>
+        `;
+        const claimBtn = row.querySelector('button');
+        if (claimBtn && isReady) {
+          claimBtn.addEventListener('click', () => claimAchievement(ach.id));
+        }
+        drawerBodyEl.appendChild(row);
+      });
+      return;
+    }
+
+    if (activeDrawer === 'shop') {
+      const room = ZONE_IDS.includes(activeShopRoom) ? activeShopRoom : 'greenhouse';
+      drawerTitleEl.textContent = room === 'greenhouse' ? '🛍 Магазин оранжереи' : (ROOM_SHOP_CATALOG[room]?.title || '🛍 Магазин');
+
+      // 5-room individual boutique switcher
+      const roomBar = document.createElement('div');
+      roomBar.className = 'shop-room-bar';
+      ZONE_IDS.forEach((zid) => {
+        const z = ZONES[zid];
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `shop-room-pill ${room === zid ? 'active' : ''}`;
+        b.textContent = `${z.icon} ${z.name}`;
+        b.addEventListener('click', () => {
+          if (isShopPreviewActive() && shopPreview.room !== zid) {
+            clearShopPreview(true);
+          }
+          activeShopRoom = zid;
+          if (!isShopPreviewActive() && state.currentZone !== zid) {
+            switchZone(zid);
+          }
+          renderDrawerContent();
+        });
+        roomBar.appendChild(b);
+      });
+      drawerBodyEl.appendChild(roomBar);
+
+      const intro = document.createElement('p');
+      intro.className = 'drawer-intro';
+      intro.textContent = isShopPreviewActive()
+        ? '👁 Режим примерки активен: смотри, как вещи выглядят прямо в комнате. Закрой Магазин или нажми «Снять примерку», чтобы вернуться к игре.'
+        : (room === 'greenhouse'
+            ? 'Украшай оранжерею за монетки 🪙! Нажми «👁 Примерить» на любой вещи, чтобы увидеть её перед покупкой.'
+            : (ROOM_SHOP_CATALOG[room]?.intro || 'Украшай эту комнату за монетки 🪙!'));
+      drawerBodyEl.appendChild(intro);
+
+      if (isShopPreviewActive()) {
+        const exitInlineBtn = document.createElement('button');
+        exitInlineBtn.type = 'button';
+        exitInlineBtn.className = 'btn-soft small preview-exit-btn';
+        exitInlineBtn.style.marginBottom = '8px';
+        exitInlineBtn.textContent = '✕ Снять примерку и вернуть мой декор';
+        exitInlineBtn.addEventListener('click', () => clearShopPreview());
+        drawerBodyEl.appendChild(exitInlineBtn);
+      }
+
+      if (room === 'greenhouse') {
+        if (!['walls', 'table', 'pots', 'decor'].includes(activeShopTab)) activeShopTab = 'walls';
+        const tabs = [
+          { id: 'walls', label: '🏠 Стены и окна' },
+          { id: 'table', label: '🪑 Стол и место' },
+          { id: 'pots', label: '🪴 Горшки и лейка' },
+          { id: 'decor', label: '🌷 Цветы и декор' }
+        ];
+        const tabBar = document.createElement('div');
+        tabBar.className = 'shop-tabs';
+        tabs.forEach((t) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `shop-tab-btn ${activeShopTab === t.id ? 'active' : ''}`;
+          b.textContent = t.label;
+          b.addEventListener('click', () => { activeShopTab = t.id; renderDrawerContent(); });
+          tabBar.appendChild(b);
+        });
+        drawerBodyEl.appendChild(tabBar);
+
+        const ownedSet = new Set(state.decor.owned || []);
+        const renderSingleSelectSection = (title, items, prefix, decorField, currentId, onEquip) => {
+          const h = document.createElement('div');
+          h.className = 'shop-section-title';
+          h.textContent = title;
+          drawerBodyEl.appendChild(h);
+
+          items.forEach((item) => {
+            const key = `${prefix}:${item.id}`;
+            const unlockKey = `greenhouse:${prefix}:${item.id}`;
+            const isOwned = item.price === 0 || ownedSet.has(key);
+            if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, unlockKey)) return;
+            const isEquipped = currentId === item.id;
+            const isPreviewing = isShopPreviewActive() && shopPreview.room === 'greenhouse' && shopPreview[decorField] === item.id;
+            const canBuy = !isOwned && state.coins >= item.price;
+
+            const card = document.createElement('div');
+            card.className = `item-card${isPreviewing ? ' previewing-card' : isEquipped ? ' equipped-card' : ''}`;
+            const thumbHtml = item.img
+              ? `<div class="item-thumb"><img src="${item.img}" alt="${item.name}" /></div>`
+              : `<div class="swatch-thumb" style="background:${item.swatch}">${item.icon}</div>`;
+            card.innerHTML = `
+              ${thumbHtml}
+              <div class="item-meta">
+                <div class="item-title">
+                  ${item.name}
+                  ${item.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''}
+                  ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isEquipped ? '<span class="tag-chip veg">Выбрано</span>' : ''}
+                </div>
+                <div class="item-desc">${item.desc}</div>
+                <div class="item-actions">
+                  ${isEquipped && !isPreviewing
+                    ? '<span class="item-desc">✨ Уже стоит в оранжерее</span>'
+                    : `
+                      <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">
+                        ${isPreviewing ? '✕ Снять' : '👁 Примерить'}
+                      </button>
+                      ${isOwned
+                        ? '<button type="button" class="btn-soft small" data-act="buy">Применить</button>'
+                        : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${item.price} 🪙</button>`
+                      }
+                    `
+                  }
+                </div>
+              </div>
+            `;
+            const prevBtn = card.querySelector('[data-act="preview"]');
+            if (prevBtn) prevBtn.addEventListener('click', () => toggleShopPreviewSingle(decorField, item.id, 'greenhouse'));
+            const buyBtn = card.querySelector('[data-act="buy"]');
+            if (buyBtn) {
+              buyBtn.addEventListener('click', () => {
+                if (!isOwned) {
+                  if (state.coins < item.price) return;
+                  state.coins -= item.price;
+                  if (!state.decor.owned.includes(key)) state.decor.owned.push(key);
+                  addXp(12);
+                  SFX.sunburst();
+                  showToast(decorField === 'wallTheme'
+                    ? `🛍 Куплено: ${item.name}! Перенесено в меню света сверху ☀️ (+12 XP)`
+                    : `🛍 Куплено и установлено: ${item.name}! (+12 XP)`);
+                } else {
+                  SFX.plant();
+                  showToast(`✨ Применено: ${item.name}`);
+                }
+                onEquip(item.id);
+                if (decorField === 'wallTheme') syncRoomVisitors();
+                if (shopPreview && shopPreview.room === 'greenhouse' && shopPreview[decorField] !== undefined) {
+                  delete shopPreview[decorField];
+                  if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true);
+                  else syncPreviewModeUI();
+                }
+                renderDecor('greenhouse');
+                renderPlanters();
+                renderHud();
+                if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
+                renderDrawerContent();
+                saveState();
+              });
+            }
+            drawerBodyEl.appendChild(card);
+          });
+        };
+
+        if (activeShopTab === 'walls') {
+          const activeGl = getGlobalLightKey();
+          const curWallKey = activeGl.startsWith('wall:') ? activeGl.slice(5) : '';
+          renderSingleSelectSection(
+            'Свет для всех комнат (купленное → в меню ☀️ сверху)',
+            SHOP_CATALOG.walls.filter((w) => w.price > 0),
+            'wall',
+            'wallTheme',
+            curWallKey,
+            (id) => {
+              state.decor.wallTheme = id;
+              state.globalLight = `wall:${id}`;
+            }
+          );
+          renderSingleSelectSection('Декор у окон и снаружи', SHOP_CATALOG.outdoor, 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
+        } else if (activeShopTab === 'table') {
+          renderSingleSelectSection('Поменять стол / скатерть', SHOP_CATALOG.table, 'table', 'tableStyle', state.decor.tableStyle, (id) => { state.decor.tableStyle = id; });
+          renderSingleSelectSection('Переставить горшки на столе', SHOP_CATALOG.layout, 'layout', 'potLayout', state.decor.potLayout, (id) => { state.decor.potLayout = id; });
+        } else if (activeShopTab === 'pots') {
+          renderSingleSelectSection('Стиль горшков и блюдец', SHOP_CATALOG.pots, 'pots', 'potStyle', state.decor.potStyle, (id) => { state.decor.potStyle = id; });
+          renderSingleSelectSection('Поменять лейку на тумбе', SHOP_CATALOG.wateringCan, 'can', 'wateringCanSkin', state.decor.wateringCanSkin, (id) => { state.decor.wateringCanSkin = id; });
+        } else if (activeShopTab === 'decor') {
+          const h = document.createElement('div');
+          h.className = 'shop-section-title';
+          h.textContent = 'Цветы и уютные вещи (можно примерять вместе)';
+          drawerBodyEl.appendChild(h);
+          SHOP_CATALOG.props.forEach((item) => {
+            const key = `prop:${item.id}`;
+            const isOwned = ownedSet.has(key);
+            const isActive = (state.decor.activeProps || []).includes(item.id);
+            const isPreviewing = isShopPreviewActive() && shopPreview.room === 'greenhouse' && (
+              (shopPreview.propsAdd || []).includes(item.id) || (shopPreview.propsRemove || []).includes(item.id)
+            );
+            const canBuy = !isOwned && state.coins >= item.price;
+            const card = document.createElement('div');
+            card.className = `item-card${isPreviewing ? ' previewing-card' : isActive ? ' equipped-card' : ''}`;
+            card.innerHTML = `
+              <div class="item-thumb"><img src="${item.img}" alt="${item.name}" /></div>
+              <div class="item-meta">
+                <div class="item-title">${item.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isActive ? '<span class="tag-chip veg">Стоит</span>' : ''}</div>
+                <div class="item-desc">${item.desc}</div>
+                <div class="item-actions">
+                  <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                  ${isOwned
+                    ? `<button type="button" class="btn-soft small" data-act="buy">${isActive ? 'Убрать' : 'Поставить'}</button>`
+                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${item.price} 🪙</button>`}
+                </div>
+              </div>
+            `;
+            card.querySelector('[data-act="preview"]').addEventListener('click', () => toggleShopPreviewProp(item.id, 'greenhouse'));
+            card.querySelector('[data-act="buy"]').addEventListener('click', () => {
+              if (!isOwned) {
+                if (state.coins < item.price) return;
+                state.coins -= item.price;
+                if (!state.decor.owned.includes(key)) state.decor.owned.push(key);
+                if (!state.decor.activeProps.includes(item.id)) state.decor.activeProps.push(item.id);
+                addXp(12); SFX.sunburst(); showToast(`🌷 Поставлено: ${item.name}! (+12 XP)`);
+              } else if (isActive) {
+                state.decor.activeProps = state.decor.activeProps.filter((x) => x !== item.id);
+                SFX.plant();
+              } else {
+                state.decor.activeProps.push(item.id);
+                SFX.plant();
+              }
+              if (shopPreview && shopPreview.room === 'greenhouse') {
+                shopPreview.propsAdd = (shopPreview.propsAdd || []).filter((x) => x !== item.id);
+                shopPreview.propsRemove = (shopPreview.propsRemove || []).filter((x) => x !== item.id);
+                if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+              }
+              renderDecor('greenhouse'); renderHud(); renderDrawerContent(); saveState();
+            });
+            drawerBodyEl.appendChild(card);
+          });
+        }
+        return;
+      }
+
+      // ===== Individual Boutique for Bouquets / Kitchen / Cafe / Home =====
+      const rCat = ROOM_SHOP_CATALOG[room];
+      const rOwned = new Set(state.roomDecor?.owned || []);
+      const rState = room === 'home' ? null : (state.roomDecor?.[room] || { theme: 'default', style: '', activeProps: [] });
+
+      // 1. Purchasable Global Lighting Themes (Free Morning/Sunset/Night already live in top HUD!)
+      const hTheme = document.createElement('div');
+      hTheme.className = 'shop-section-title';
+      hTheme.textContent = '🎨 Свет для всех 5 комнат (купленное → в меню ☀️ сверху)';
+      drawerBodyEl.appendChild(hTheme);
+
+      const activeGlKey = getGlobalLightKey();
+      (rCat.themes || []).filter((item) => item.price > 0).forEach((item) => {
+        const key = `${room}:theme:${item.id}`;
+        const glKey = `room:${item.id}`;
+        const isOwned = rOwned.has(key);
+        if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, key)) return;
+        const isEquipped = activeGlKey === glKey;
+        const isPreviewing = isShopPreviewActive() && shopPreview.room === room && shopPreview.roomTheme === item.id;
+        const canBuy = !isOwned && state.coins >= item.price;
+
+        const card = document.createElement('div');
+        card.className = `item-card${isPreviewing ? ' previewing-card' : isEquipped ? ' equipped-card' : ''}`;
+        card.innerHTML = `
+          <div class="swatch-thumb" style="background:${item.swatch}">${item.icon}</div>
+          <div class="item-meta">
+            <div class="item-title">${item.name} ${item.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isEquipped ? '<span class="tag-chip veg">Включено</span>' : isOwned ? '<span class="tag-chip">В меню ☀️</span>' : ''}</div>
+            <div class="item-desc">${item.desc}</div>
+            <div class="item-actions">
+              ${isEquipped && !isPreviewing
+                ? '<span class="item-desc">✨ Включено во всех комнатах</span>'
+                : `
+                  <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                  ${isOwned
+                    ? '<button type="button" class="btn-soft small" data-act="buy">Включить</button>'
+                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${item.price} 🪙</button>`}
+                `}
+            </div>
+          </div>
+        `;
+        const pBtn = card.querySelector('[data-act="preview"]');
+        if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('roomTheme', item.id, room));
+        const bBtn = card.querySelector('[data-act="buy"]');
+        if (bBtn) {
+          bBtn.addEventListener('click', () => {
+            if (!isOwned) {
+              if (state.coins < item.price) return;
+              state.coins -= item.price;
+              state.roomDecor.owned.push(key);
+              addXp(12); SFX.sunburst(); showToast(`🛍 Куплено: ${item.name}! Перенесено в меню света сверху ☀️`);
+            } else {
+              SFX.plant(); showToast(`${item.icon} Свет во всех комнатах: ${item.name}`);
+            }
+            state.globalLight = glKey;
+            if (room === 'home') state.home.mood = item.id;
+            else state.roomDecor[room].theme = item.id;
+            syncRoomVisitors();
+            if (shopPreview && shopPreview.room === room && shopPreview.roomTheme !== undefined) {
+              delete shopPreview.roomTheme;
+              if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+            }
+            renderDecor(room); renderRoomScene(room); renderHud();
+            if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
+            renderDrawerContent(); saveState();
+          });
+        }
+        drawerBodyEl.appendChild(card);
+      });
+
+      // 2. Specialty Upgrades (Wrap for Bouquets / Cookware for Kitchen / Service for Cafe) OR Hero Wardrobe (Outfits + Hairstyles) for Home
+      if (room === 'home') {
+        const curHair = (isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeHairstyle) || state.home.hairstyle || 'waves';
+        const curOutfit = (isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeOutfit) || state.home.outfit || 'cozy';
+
+        const hOut = document.createElement('div');
+        hOut.className = 'shop-section-title';
+        hOut.textContent = '👗 Наряды персонажа (можно примерить!)';
+        drawerBodyEl.appendChild(hOut);
+
+        HERO_OUTFITS.forEach((o) => {
+          const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
+          const equipped = (state.home.outfit || 'cozy') === o.id;
+          const isPreviewing = isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeOutfit === o.id;
+          const canBuy = !owned && state.coins >= o.price;
+          const card = document.createElement('div');
+          card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
+          card.innerHTML = `
+            <div class="item-thumb avatar-thumb-box">${renderAvatarCompositeHtml(o.id, curHair, 'thumb-avatar')}</div>
+            <div class="item-meta">
+              <div class="item-title">${o.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Надето</span>' : ''}</div>
+              <div class="item-desc">${o.desc}</div>
+              <div class="item-actions">
+                ${equipped && !isPreviewing
+                  ? '<span class="item-desc">✨ Твой текущий наряд</span>'
+                  : `
+                    <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                    ${owned
+                      ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${o.price} 🪙</button>`}
+                  `}
+              </div>
+            </div>
+          `;
+          const pBtn = card.querySelector('[data-act="preview"]');
+          if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeOutfit', o.id, 'home'));
+          const bBtn = card.querySelector('[data-act="buy"]');
+          if (bBtn) {
+            bBtn.addEventListener('click', () => {
+              if (!owned) {
+                if (state.coins < o.price) return;
+                state.coins -= o.price;
+                state.home.ownedOutfits.push(o.id);
+                addXp(12); SFX.sunburst(); showToast(`👗 Куплен наряд «${o.name}»!`);
+              } else { SFX.plant(); showToast(`👗 Надет наряд «${o.name}»`); }
+              state.home.outfit = o.id;
+              if (shopPreview && shopPreview.room === 'home' && shopPreview.homeOutfit !== undefined) {
+                delete shopPreview.homeOutfit;
+                if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+              }
+              renderRoomScene('home'); renderHud(); renderDrawerContent(); saveState();
+            });
+          }
+          drawerBodyEl.appendChild(card);
+        });
+
+        const hHair = document.createElement('div');
+        hHair.className = 'shop-section-title';
+        hHair.textContent = '💇‍♀️ Причёски и головные уборы (можно примерить!)';
+        drawerBodyEl.appendChild(hHair);
+
+        HERO_HAIRSTYLES.forEach((hr) => {
+          const owned = hr.price === 0 || (state.home.ownedHairstyles || []).includes(hr.id);
+          const equipped = (state.home.hairstyle || 'waves') === hr.id;
+          const isPreviewing = isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeHairstyle === hr.id;
+          const canBuy = !owned && state.coins >= hr.price;
+          const card = document.createElement('div');
+          card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
+          card.innerHTML = `
+            <div class="item-thumb avatar-thumb-box avatar-thumb-head">${renderAvatarCompositeHtml(curOutfit, hr.id, 'thumb-avatar')}</div>
+            <div class="item-meta">
+              <div class="item-title">${hr.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Выбрано</span>' : ''}</div>
+              <div class="item-desc">${hr.desc}</div>
+              <div class="item-actions">
+                ${equipped && !isPreviewing
+                  ? '<span class="item-desc">✨ Твоя текущая причёска</span>'
+                  : `
+                    <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                    ${owned
+                      ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${hr.price} 🪙</button>`}
+                  `}
+              </div>
+            </div>
+          `;
+          const pBtn = card.querySelector('[data-act="preview"]');
+          if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeHairstyle', hr.id, 'home'));
+          const bBtn = card.querySelector('[data-act="buy"]');
+          if (bBtn) {
+            bBtn.addEventListener('click', () => {
+              if (!owned) {
+                if (state.coins < hr.price) return;
+                state.coins -= hr.price;
+                if (!Array.isArray(state.home.ownedHairstyles)) state.home.ownedHairstyles = ['waves', 'high_bun', 'buns'];
+                state.home.ownedHairstyles.push(hr.id);
+                addXp(12); SFX.sunburst(); showToast(`💇‍♀️ Куплена причёска «${hr.name}»!`);
+              } else { SFX.plant(); showToast(`💇‍♀️ Выбрана причёска «${hr.name}»`); }
+              state.home.hairstyle = hr.id;
+              if (shopPreview && shopPreview.room === 'home' && shopPreview.homeHairstyle !== undefined) {
+                delete shopPreview.homeHairstyle;
+                if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+              }
+              renderRoomScene('home'); renderHud(); renderDrawerContent(); saveState();
+            });
+          }
+          drawerBodyEl.appendChild(card);
+        });
+      } else if (rCat.styles) {
+        const hSt = document.createElement('div');
+        hSt.className = 'shop-section-title';
+        hSt.textContent = `✨ ${rCat.styleLabel} (можно примерять!)`;
+        drawerBodyEl.appendChild(hSt);
+
+        rCat.styles.forEach((item) => {
+          const key = `${room}:style:${item.id}`;
+          const isOwned = item.price === 0 || rOwned.has(key);
+          const isEquipped = (rState.style || rCat.styles[0].id) === item.id;
+          const isPreviewing = isShopPreviewActive() && shopPreview.room === room && shopPreview.roomStyle === item.id;
+          const canBuy = !isOwned && state.coins >= item.price;
+          const card = document.createElement('div');
+          card.className = `item-card${isPreviewing ? ' previewing-card' : isEquipped ? ' equipped-card' : ''}`;
+          const thumbHtml = item.img
+            ? `<div class="item-thumb"><img src="${item.img}" alt="${item.name}" /></div>`
+            : `<div class="swatch-thumb" style="background:${item.swatch}">${item.icon}</div>`;
+          card.innerHTML = `
+            ${thumbHtml}
+            <div class="item-meta">
+              <div class="item-title">${item.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isEquipped ? '<span class="tag-chip veg">Активно</span>' : ''}</div>
+              <div class="item-desc">${item.desc}</div>
+              <div class="item-actions">
+                ${isEquipped && !isPreviewing
+                  ? '<span class="item-desc">✨ Уже используется</span>'
+                  : `
+                    <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                    ${isOwned
+                      ? '<button type="button" class="btn-soft small" data-act="buy">Выбрать</button>'
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${item.price} 🪙</button>`}
+                  `}
+              </div>
+            </div>
+          `;
+          const pBtn = card.querySelector('[data-act="preview"]');
+          if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('roomStyle', item.id, room));
+          const bBtn = card.querySelector('[data-act="buy"]');
+          if (bBtn) {
+            bBtn.addEventListener('click', () => {
+              if (!isOwned) {
+                if (state.coins < item.price) return;
+                state.coins -= item.price;
+                state.roomDecor.owned.push(key);
+                addXp(14); SFX.sunburst(); showToast(`🛍 Куплено: ${item.name}!`);
+              } else { SFX.plant(); }
+              state.roomDecor[room].style = item.id;
+              if (shopPreview && shopPreview.room === room && shopPreview.roomStyle !== undefined) {
+                delete shopPreview.roomStyle;
+                if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+              }
+              renderDecor(room); renderRoomScene(room); renderHud(); renderDrawerContent(); saveState();
+            });
+          }
+          drawerBodyEl.appendChild(card);
+        });
+      }
+
+      // 3. Room Props (all previewable live!)
+      if (rCat.props && rCat.props.length > 0) {
+        const hPr = document.createElement('div');
+        hPr.className = 'shop-section-title';
+        hPr.textContent = '🌷 Украшения этой комнаты (можно примерять!)';
+        drawerBodyEl.appendChild(hPr);
+
+        rCat.props.forEach((item) => {
+          const key = `${room}:prop:${item.id}`;
+          const isOwned = rOwned.has(key);
+          if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, key)) return;
+          const list = state.roomDecor?.[room]?.activeProps || [];
+          const isActive = list.includes(item.id);
+          const isPreviewing = isShopPreviewActive() && shopPreview.room === room && (
+            (shopPreview.propsAdd || []).includes(item.id) || (shopPreview.propsRemove || []).includes(item.id)
+          );
+          const canBuy = !isOwned && state.coins >= item.price;
+          const thumbHtml = item.img
+            ? `<div class="item-thumb"><img src="${item.img}" alt="${item.name}" /></div>`
+            : `<div class="swatch-thumb" style="background:${item.swatch}">${item.icon}</div>`;
+          const card = document.createElement('div');
+          card.className = `item-card${isPreviewing ? ' previewing-card' : isActive ? ' equipped-card' : ''}`;
+          card.innerHTML = `
+            ${thumbHtml}
+            <div class="item-meta">
+              <div class="item-title">${item.name} ${item.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isActive ? '<span class="tag-chip veg">Стоит</span>' : ''}</div>
+              <div class="item-desc">${item.desc}</div>
+              <div class="item-actions">
+                <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                ${isOwned
+                  ? `<button type="button" class="btn-soft small" data-act="buy">${isActive ? 'Убрать' : 'Поставить'}</button>`
+                  : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${item.price} 🪙</button>`}
+              </div>
+            </div>
+          `;
+          card.querySelector('[data-act="preview"]').addEventListener('click', () => toggleShopPreviewProp(item.id, room));
+          card.querySelector('[data-act="buy"]').addEventListener('click', () => {
+            if (!isOwned) {
+              if (state.coins < item.price) return;
+              state.coins -= item.price;
+              state.roomDecor.owned.push(key);
+              if (!state.roomDecor[room].activeProps.includes(item.id)) state.roomDecor[room].activeProps.push(item.id);
+              addXp(12); SFX.sunburst(); showToast(`🌷 Поставлено: ${item.name}!`);
+            } else if (isActive) {
+              state.roomDecor[room].activeProps = state.roomDecor[room].activeProps.filter((x) => x !== item.id);
+              SFX.plant();
+            } else {
+              state.roomDecor[room].activeProps.push(item.id);
+              SFX.plant();
+            }
+            if (shopPreview && shopPreview.room === room) {
+              shopPreview.propsAdd = (shopPreview.propsAdd || []).filter((x) => x !== item.id);
+              shopPreview.propsRemove = (shopPreview.propsRemove || []).filter((x) => x !== item.id);
+              if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+            }
+            renderDecor(room); renderHud(); renderDrawerContent(); saveState();
+          });
+          drawerBodyEl.appendChild(card);
+        });
+      }
+      return;
+    }
+
+    if (activeDrawer === 'bouquets') {
+      drawerTitleEl.textContent = '💐 Стойка букетов';
+      const speed = getGrowthSpeedMultiplier();
+      const intro = document.createElement('p');
+      intro.className = 'drawer-intro';
+      intro.textContent = isNightShiftMode()
+        ? '🌙 Сейчас Звёздная ночь — букетная закрыта для покупателей до рассвета, можно спокойно собирать букеты и ставить их в вазы Домика (+10% к чаевым). Вернуть утро можно кнопкой 🌙 сверху.'
+        : 'Букеты собираются ~25–40 мин (синхронно с оранжереей!). Покупатели приходят прямо сюда к стойке, а ещё букеты можно ставить в вазы Домика (+10% к чаевым).';
+      drawerBodyEl.appendChild(intro);
+
+      // Show active bouquet crafting queue slots
+      const activeSlots = (state.bouquetQueue || []).map((s, idx) => ({ ...s, idx })).filter((s) => s.recipeId);
+      if (activeSlots.length > 0) {
+        const hQ = document.createElement('div');
+        hQ.className = 'shop-section-title';
+        hQ.textContent = '🎀 Сейчас на стойке';
+        drawerBodyEl.appendChild(hQ);
+        activeSlots.forEach((s) => {
+          const r = BOUQUET_RECIPES[s.recipeId];
+          if (!r) return;
+          const done = s.progress >= 1;
+          const rem = Math.ceil(((1 - s.progress) * (r.craftSec || 1800)) / speed);
+          const card = document.createElement('div');
+          card.className = `item-card${done ? ' equipped-card' : ''}`;
+          card.innerHTML = `
+            <div class="item-thumb"><img src="${r.img}" alt="${r.name}" /></div>
+            <div class="item-meta">
+              <div class="item-title">${r.name} <span class="tag-chip ${done ? 'veg' : ''}">${done ? 'Готов ✨' : formatGrowTime(rem)}</span></div>
+              <div class="item-actions">
+                ${done ? '<button type="button" class="btn-soft small chest-open-btn">💐 Забрать букет</button>' : '<span class="item-desc">Аккуратно собирается и перевязывается лентой…</span>'}
+              </div>
+            </div>
+          `;
+          const btn = card.querySelector('button');
+          if (btn) btn.addEventListener('click', () => collectBouquetSlot(s.idx));
+          drawerBodyEl.appendChild(card);
+        });
+      }
+
+      const hRec = document.createElement('div');
+      hRec.className = 'shop-section-title';
+      hRec.textContent = '📖 Рецепты букетов';
+      drawerBodyEl.appendChild(hRec);
+
+      const hasFreeSlot = (state.bouquetQueue || []).some((s) => !s.recipeId);
+      const allBouquets = Object.values(BOUQUET_RECIPES);
+      const visibleBouquets = allBouquets.filter((r) => isBouquetUnlocked(r.id) || (state.bouquets[r.id] || 0) > 0);
+      visibleBouquets.forEach((r) => {
+        const have = state.bouquets[r.id] || 0;
+        const canCraft = hasFreeSlot && isBouquetUnlocked(r.id) && Boolean(getMatchingIngredients(r));
+        const mainUnlocked = Object.keys(r.ingredients || {}).every((pid) => isPlantUnlocked(pid));
+        const altUnlocked = r.altIngredients && Object.keys(r.altIngredients).every((pid) => isPlantUnlocked(pid));
+        const ingText = mainUnlocked && altUnlocked
+          ? `${formatIngredientList(r.ingredients)}  ИЛИ  ${formatIngredientList(r.altIngredients)}`
+          : mainUnlocked
+            ? formatIngredientList(r.ingredients)
+            : formatIngredientList(r.altIngredients || r.ingredients);
+        const priceWithWrap = Math.round(r.sellCoins * (1 + getRoomStyleBonus('bouquets')));
+
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-thumb"><img src="${r.img}" alt="${r.name}" /></div>
+          <div class="item-meta">
+            <div class="item-title">${r.name} ${have > 0 ? `<span class="mini-badge">×${have}</span>` : ''}</div>
+            <div class="item-desc">${r.desc}</div>
+            <div class="item-desc"><strong>Нужно:</strong> ${ingText} · ⏱ ${Math.round((r.craftSec || 1800) / 60)} мин</div>
+            <div class="item-actions">
+              <button type="button" class="btn-soft small ${canCraft ? 'chest-open-btn' : ''}" data-act="craft" ${canCraft ? '' : 'disabled'}>
+                ${hasFreeSlot ? `🎀 Поставить собирать (+${r.xp} XP)` : 'Стойка занята (2/2)'}
+              </button>
+              ${have > 0 ? `<button type="button" class="btn-soft small" data-act="sell">Продать · +${priceWithWrap} 🪙</button>` : `<span class="item-desc">~${priceWithWrap} 🪙</span>`}
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-act="craft"]').addEventListener('click', () => startCraftingBouquet(r.id));
+        const sellBtn = card.querySelector('[data-act="sell"]');
+        if (sellBtn) {
+          sellBtn.addEventListener('click', () => {
+            if (!requireActiveSession('продать букет')) return;
+            state.bouquets[r.id] -= 1;
+            state.coins += priceWithWrap;
+            SFX.coin();
+            showToast(`💐 Продан букет «${r.name}» (+${priceWithWrap} 🪙)`);
+            syncRoomVisitors();
+            renderHud(); renderRoomScene(); renderDrawerContent(); saveState();
+          });
+        }
+        drawerBodyEl.appendChild(card);
+      });
+
+      if (visibleBouquets.length < allBouquets.length) {
+        const note = document.createElement('div');
+        note.className = 'mystery-note-card';
+        note.innerHTML = '<strong>✨ Новые букеты</strong><br/>Выпадают из сундуков (как только открыты нужные цветы)!';
+        drawerBodyEl.appendChild(note);
+      }
+      return;
+    }
+
+    if (activeDrawer === 'kitchen') {
+      drawerTitleEl.textContent = '🍲 Уютная кухня';
+      const speed = getGrowthSpeedMultiplier();
+      const intro = document.createElement('p');
+      intro.className = 'drawer-intro';
+      intro.textContent = 'Кликай прямо на 🫖 Чайничек, 🍲 Кастрюльку или 🧁 Духовку на плите (или выбирай рецепт ниже) — откроется интерактивное «Поле готовки»! Во время готовки блюдо можно помешать каждые 3 мин (+10%).';
+      drawerBodyEl.appendChild(intro);
+
+      // Show active cooking stove stations
+      const activeStove = (state.kitchenQueue || []).filter((s) => s.recipeId);
+      if (activeStove.length > 0) {
+        const hS = document.createElement('div');
+        hS.className = 'shop-section-title';
+        hS.textContent = '🔥 Сейчас на плите';
+        drawerBodyEl.appendChild(hS);
+        activeStove.forEach((s) => {
+          const r = KITCHEN_RECIPES[s.recipeId];
+          if (!r) return;
+          const st = STOVE_STATIONS[s.station || r.station || 'oven'];
+          const done = s.progress >= 1;
+          const stirReady = isSlotStirReady(s);
+          const rem = Math.ceil(((1 - s.progress) * (r.cookSec || 1800)) / speed);
+          const card = document.createElement('div');
+          card.className = `item-card${done ? ' equipped-card' : ''}`;
+          card.innerHTML = `
+            <div class="item-thumb"><img src="${r.img}" alt="${r.name}" /></div>
+            <div class="item-meta">
+              <div class="item-title">${r.name} <span class="tag-chip ${done ? 'veg' : ''}">${st.emoji} ${done ? 'Готово ✨' : formatGrowTime(rem)}</span></div>
+              <div class="item-actions">
+                ${done ? '<button type="button" class="btn-soft small chest-open-btn" data-act="collect">🍽 Забрать с плиты</button>' : (stirReady ? '<button type="button" class="btn-soft small chest-open-btn" data-act="stir">🥄 Помешать (+10%)</button>' : '<span class="item-desc">Ароматно томится на плите…</span>')}
+              </div>
+            </div>
+          `;
+          const colBtn = card.querySelector('[data-act="collect"]');
+          if (colBtn) colBtn.addEventListener('click', () => collectKitchenSlot(s.station));
+          const stirBtn = card.querySelector('[data-act="stir"]');
+          if (stirBtn) {
+            stirBtn.addEventListener('click', () => {
+              if (!requireActiveSession('помешать блюдо')) return;
+              closeDrawer();
+              openCookingField({ station: s.station, recipeId: r.id, mode: 'stir' });
+            });
+          }
+          drawerBodyEl.appendChild(card);
+        });
+      }
+
+      const hRec = document.createElement('div');
+      hRec.className = 'shop-section-title';
+      hRec.textContent = '📖 Открытые рецепты';
+      drawerBodyEl.appendChild(hRec);
+
+      const allDishes = Object.values(KITCHEN_RECIPES);
+      const visibleDishes = allDishes.filter((r) => isDishUnlocked(r.id) || (state.dishes[r.id] || 0) > 0);
+      visibleDishes.forEach((r) => {
+        const have = state.dishes[r.id] || 0;
+        const st = STOVE_STATIONS[r.station || 'oven'];
+        const stSlot = getKitchenStationSlot(st.id);
+        const stationFree = !stSlot?.recipeId;
+        const canCraft = stationFree && isDishUnlocked(r.id) && Boolean(getMatchingIngredients(r));
+        const mainUnlocked = Object.keys(r.ingredients || {}).every((pid) => isPlantUnlocked(pid));
+        const altUnlocked = r.altIngredients && Object.keys(r.altIngredients).every((pid) => isPlantUnlocked(pid));
+        const ingText = mainUnlocked && altUnlocked
+          ? `${formatIngredientList(r.ingredients)}  ИЛИ  ${formatIngredientList(r.altIngredients)}`
+          : mainUnlocked
+            ? formatIngredientList(r.ingredients)
+            : formatIngredientList(r.altIngredients || r.ingredients);
+        const priceWithCookware = Math.round(r.sellCoins * (1 + getRoomStyleBonus('kitchen')));
+
+        const card = document.createElement('div');
+        card.className = `item-card${r.forCats ? ' rare-card' : ''}`;
+        card.innerHTML = `
+          <div class="item-thumb"><img src="${r.img}" alt="${r.name}" /></div>
+          <div class="item-meta">
+            <div class="item-title">
+              ${r.name}
+              <span class="tag-chip ${r.forCats ? '' : 'veg'}">${st.emoji} ${r.forCats ? 'Котам 🐱' : st.name}</span>
+              ${have > 0 ? `<span class="mini-badge">×${have}</span>` : ''}
+            </div>
+            <div class="item-desc">${r.desc}</div>
+            <div class="item-desc"><strong>Нужно:</strong> ${ingText} · ⏱ ${Math.round((r.cookSec || 1800) / 60)} мин</div>
+            <div class="item-actions">
+              <button type="button" class="btn-soft small ${canCraft ? 'chest-open-btn' : ''}" data-act="cook" ${canCraft ? '' : 'disabled'}>
+                ${stationFree ? `👩‍🍳 Готовить (${st.name.toLowerCase()})` : `${st.name} занята`}
+              </button>
+              ${!r.forCats && have > 0 ? `<button type="button" class="btn-soft small" data-act="sell">Продать · +${priceWithCookware} 🪙</button>` : ''}
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-act="cook"]').addEventListener('click', () => startCookingDish(r.id));
+        const sellBtn = card.querySelector('[data-act="sell"]');
+        if (sellBtn) {
+          sellBtn.addEventListener('click', () => {
+            if (!requireActiveSession('продать блюдо')) return;
+            state.dishes[r.id] -= 1;
+            state.coins += priceWithCookware;
+            SFX.coin();
+            showToast(`🍲 Продано: «${r.name}» (+${priceWithCookware} 🪙)`);
+            syncRoomVisitors();
+            renderHud(); renderRoomScene(); renderDrawerContent(); saveState();
+          });
+        }
+        drawerBodyEl.appendChild(card);
+      });
+
+      if (visibleDishes.length < allDishes.length) {
+        const note = document.createElement('div');
+        note.className = 'mystery-note-card';
+        note.innerHTML = '<strong>🎁 Новые рецепты блюд</strong><br/>Выпадают из сундуков — и открываются только после того, как ты найдёшь нужные для них растения!';
+        drawerBodyEl.appendChild(note);
+      }
+      return;
+    }
+
+    if (activeDrawer === 'cafe') {
+      drawerTitleEl.textContent = '☕ Кафешка и гости';
+      const vasesCount = (state.home?.vases || []).filter(Boolean).length;
+      const intro = document.createElement('p');
+      intro.className = 'drawer-intro';
+      intro.textContent = isNightShiftMode()
+        ? `🌙 Сейчас Звёздная ночь — кафешка закрыта для новых гостей до рассвета (если кто-то уже сидит, спокойно доест). Вернуть день можно кнопкой 🌙 сверху. Обслужено: ${state.cafe.totalServed || 0} · Вазы Домика: +${vasesCount * 10}%.`
+        : `В Кафешке гости заказывают только блюда и чай с Кухни (а букеты покупают в 💐 Букетах!). Гости заходят, когда есть урожай/еда или когда в доме есть котики 🐾. Обслужено: ${state.cafe.totalServed || 0} · Вазы Домика: +${vasesCount * 10}%.`;
+      drawerBodyEl.appendChild(intro);
+
+      const h1 = document.createElement('div');
+      h1.className = 'shop-section-title';
+      h1.textContent = '📖 Альбом гостей (новые VIP открываются с уровнями!)';
+      drawerBodyEl.appendChild(h1);
+
+      Object.values(CAFE_GUESTS).forEach((g) => {
+        const unlocked = (state.level || 1) >= (g.minLevel || 1);
+        const fl = state.cafe.friendship[g.id] || 0;
+        const hearts = '♥'.repeat(fl) + '♡'.repeat(5 - fl);
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-thumb"><img src="${g.img}" alt="${g.name}" style="${unlocked ? '' : 'filter:brightness(0.35) contrast(0.7);opacity:0.65'}" /></div>
+          <div class="item-meta">
+            <div class="item-title">
+              ${unlocked ? g.name : `🔒 VIP-гость (Ур. ${g.minLevel})`}
+              ${unlocked ? `<span class="mini-badge">Дружба ${fl}/5</span>` : '<span class="tag-chip">За уровень</span>'}
+            </div>
+            ${unlocked ? `<div class="hearts-row">${hearts}</div>` : ''}
+            <div class="item-desc">${unlocked ? `${g.role} · Чаевые: +${Math.round((fl * 0.12 + (g.tipBonus || 0)) * 100)}%` : `Откроется на Уровне ${g.minLevel} — оставляет огромные чаевые (+${Math.round((g.tipBonus || 0) * 100)}%)!`}</div>
+            ${unlocked ? `<div class="item-desc">«${g.quotes[0]}»</div>` : ''}
+          </div>
+        `;
+        drawerBodyEl.appendChild(card);
+      });
+      return;
+    }
+
+    if (activeDrawer === 'home') {
+      drawerTitleEl.textContent = '🏡 Твой домик и образ';
+      const intro = document.createElement('p');
+      intro.className = 'drawer-intro';
+      intro.textContent = 'Настрой своего персонажа, расставь собранные букеты по вазам (+10% чаевых в Кафешке за каждую!) и выбери освещение комнаты.';
+      drawerBodyEl.appendChild(intro);
+
+      const hName = document.createElement('div');
+      hName.className = 'shop-section-title';
+      hName.textContent = '🎀 Имя персонажа';
+      drawerBodyEl.appendChild(hName);
+
+      const nameRow = document.createElement('div');
+      nameRow.className = 'home-name-row';
+      nameRow.innerHTML = `
+        <input type="text" id="heroNameInput" maxlength="20" value="${(state.home.avatarName || 'Хозяйка').replace(/"/g, '&quot;')}" placeholder="Твоё имя" />
+        <button type="button" class="btn-soft small" id="saveHeroNameBtn">Сохранить</button>
+      `;
+      drawerBodyEl.appendChild(nameRow);
+      nameRow.querySelector('#saveHeroNameBtn').addEventListener('click', () => {
+        const val = nameRow.querySelector('#heroNameInput').value.trim() || 'Хозяйка';
+        state.home.avatarName = val;
+        renderRoomScene();
+        saveState();
+        showToast(`🎀 Приятно познакомиться, ${val}!`);
+      });
+
+      const hVases = document.createElement('div');
+      hVases.className = 'shop-section-title';
+      hVases.textContent = '💐 Вазы с твоими букетами (+10% к чаевым за каждую)';
+      drawerBodyEl.appendChild(hVases);
+
+      const slotNames = ['Подоконник у окна', 'Чайный столик'];
+      const availBouquets = Object.entries(state.bouquets || {}).filter(([, q]) => q > 0);
+      slotNames.forEach((sName, idx) => {
+        const curId = state.home.vases?.[idx] || null;
+        const curB = curId ? BOUQUET_RECIPES[curId] : null;
+        const card = document.createElement('div');
+        card.className = `item-card${curB ? ' equipped-card' : ''}`;
+        card.innerHTML = `
+          <div class="item-thumb">${curB ? `<img src="${curB.img}" alt="${curB.name}" />` : '<span style="font-size:26px">🏺</span>'}</div>
+          <div class="item-meta">
+            <div class="item-title">${sName}</div>
+            <div class="item-desc">${curB ? `Стоит: ${curB.name} (+10% чаевых)` : 'Пусто — поставь любой собранный букет!'}</div>
+            <div class="item-actions" data-vase-acts></div>
+          </div>
+        `;
+        const acts = card.querySelector('[data-vase-acts]');
+        if (curB) {
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'btn-soft small';
+          rm.textContent = 'Убрать в запас';
+          rm.addEventListener('click', () => setHomeVase(idx, null));
+          acts.appendChild(rm);
+        }
+        availBouquets.forEach(([bId, qty]) => {
+          const b = BOUQUET_RECIPES[bId];
+          if (!b) return;
+          const putBtn = document.createElement('button');
+          putBtn.type = 'button';
+          putBtn.className = 'btn-soft small';
+          putBtn.textContent = `Поставить: ${b.name} (${qty})`;
+          putBtn.addEventListener('click', () => setHomeVase(idx, bId));
+          acts.appendChild(putBtn);
+        });
+        if (!curB && availBouquets.length === 0) {
+          const goB = document.createElement('button');
+          goB.type = 'button';
+          goB.className = 'btn-soft small';
+          goB.textContent = '→ Собрать букет в Мастерской';
+          goB.addEventListener('click', () => { switchZone('bouquets'); openDrawer('bouquets'); });
+          acts.appendChild(goB);
+        }
+        drawerBodyEl.appendChild(card);
+      });
+
+      const curHair = (isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeHairstyle) || state.home.hairstyle || 'waves';
+      const curOutfit = (isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeOutfit) || state.home.outfit || 'cozy';
+
+      const hOutfits = document.createElement('div');
+      hOutfits.className = 'shop-section-title';
+      hOutfits.textContent = '👗 Гардероб — наряды';
+      drawerBodyEl.appendChild(hOutfits);
+
+      HERO_OUTFITS.forEach((o) => {
+        const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
+        const equipped = (state.home.outfit || 'cozy') === o.id;
+        const isPreviewing = isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeOutfit === o.id;
+        const canBuy = !owned && state.coins >= o.price;
+        const card = document.createElement('div');
+        card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
+        card.innerHTML = `
+          <div class="item-thumb avatar-thumb-box">${renderAvatarCompositeHtml(o.id, curHair, 'thumb-avatar')}</div>
+          <div class="item-meta">
+            <div class="item-title">${o.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Надето</span>' : ''}</div>
+            <div class="item-desc">${o.desc}</div>
+            <div class="item-actions">
+              ${equipped && !isPreviewing
+                ? '<span class="item-desc">✨ Текущий наряд</span>'
+                : `
+                  <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                  ${owned
+                    ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
+                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${o.price} 🪙</button>`}
+                `
+              }
+            </div>
+          </div>
+        `;
+        const pBtn = card.querySelector('[data-act="preview"]');
+        if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeOutfit', o.id, 'home'));
+        const b = card.querySelector('[data-act="buy"]');
+        if (b) {
+          b.addEventListener('click', () => {
+            if (!owned) {
+              if (state.coins < o.price) return;
+              state.coins -= o.price;
+              state.home.ownedOutfits.push(o.id);
+              addXp(12);
+              SFX.sunburst();
+              showToast(`👗 Куплен наряд «${o.name}»!`);
+            } else {
+              SFX.plant();
+              showToast(`👗 Надет наряд «${o.name}»`);
+            }
+            state.home.outfit = o.id;
+            if (shopPreview && shopPreview.room === 'home' && shopPreview.homeOutfit !== undefined) {
+              delete shopPreview.homeOutfit;
+              if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+            }
+            renderHud();
+            renderRoomScene('home');
+            renderDrawerContent();
+            saveState();
+          });
+        }
+        drawerBodyEl.appendChild(card);
+      });
+
+      const hHairs = document.createElement('div');
+      hHairs.className = 'shop-section-title';
+      hHairs.textContent = '💇‍♀️ Причёски и головные уборы';
+      drawerBodyEl.appendChild(hHairs);
+
+      HERO_HAIRSTYLES.forEach((hr) => {
+        const owned = hr.price === 0 || (state.home.ownedHairstyles || []).includes(hr.id);
+        const equipped = (state.home.hairstyle || 'waves') === hr.id;
+        const isPreviewing = isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeHairstyle === hr.id;
+        const canBuy = !owned && state.coins >= hr.price;
+        const card = document.createElement('div');
+        card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
+        card.innerHTML = `
+          <div class="item-thumb avatar-thumb-box avatar-thumb-head">${renderAvatarCompositeHtml(curOutfit, hr.id, 'thumb-avatar')}</div>
+          <div class="item-meta">
+            <div class="item-title">${hr.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Выбрано</span>' : ''}</div>
+            <div class="item-desc">${hr.desc}</div>
+            <div class="item-actions">
+              ${equipped && !isPreviewing
+                ? '<span class="item-desc">✨ Текущая причёска</span>'
+                : `
+                  <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                  ${owned
+                    ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
+                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${hr.price} 🪙</button>`}
+                `
+              }
+            </div>
+          </div>
+        `;
+        const pBtn = card.querySelector('[data-act="preview"]');
+        if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeHairstyle', hr.id, 'home'));
+        const b = card.querySelector('[data-act="buy"]');
+        if (b) {
+          b.addEventListener('click', () => {
+            if (!owned) {
+              if (state.coins < hr.price) return;
+              state.coins -= hr.price;
+              if (!Array.isArray(state.home.ownedHairstyles)) state.home.ownedHairstyles = ['waves', 'high_bun', 'buns'];
+              state.home.ownedHairstyles.push(hr.id);
+              addXp(12);
+              SFX.sunburst();
+              showToast(`💇‍♀️ Куплена причёска «${hr.name}»!`);
+            } else {
+              SFX.plant();
+              showToast(`💇‍♀️ Выбрана причёска «${hr.name}»`);
+            }
+            state.home.hairstyle = hr.id;
+            if (shopPreview && shopPreview.room === 'home' && shopPreview.homeHairstyle !== undefined) {
+              delete shopPreview.homeHairstyle;
+              if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+            }
+            renderHud();
+            renderRoomScene('home');
+            renderDrawerContent();
+            saveState();
+          });
+        }
+        drawerBodyEl.appendChild(card);
+      });
+
+      const hMood = document.createElement('div');
+      hMood.className = 'shop-section-title';
+      hMood.textContent = '☀️ Свет и время суток';
+      drawerBodyEl.appendChild(hMood);
+
+      const activeGl = resolveGlobalLight(getGlobalLightKey());
+      const lightCard = document.createElement('div');
+      lightCard.className = 'item-card';
+      lightCard.innerHTML = `
+        <div class="swatch-thumb" style="background:${activeGl.swatch}">${activeGl.icon}</div>
+        <div class="item-meta">
+          <div class="item-title">Сейчас: ${activeGl.name}</div>
+          <div class="item-desc">Свет и время суток перенесены наверх в кнопку «${activeGl.icon}» — действуют сразу во всех 5 комнатах.</div>
+          <div class="item-actions">
+            <button type="button" class="btn-soft small" id="openTopLightMenuBtn">☀️ Открыть меню света сверху</button>
+          </div>
+        </div>
+      `;
+      lightCard.querySelector('#openTopLightMenuBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeDrawer();
+        if (musicPopoverEl) musicPopoverEl.hidden = true;
+        if (levelPopoverEl) levelPopoverEl.hidden = true;
+        renderLightPopover();
+        if (lightPopoverEl) lightPopoverEl.hidden = false;
+      });
+      drawerBodyEl.appendChild(lightCard);
+      return;
+    }
+
+    if (activeDrawer === 'upgrades') {
+      drawerTitleEl.textContent = '✨ Улучшения оранжереи';
+      const intro = document.createElement('p');
+      intro.className = 'drawer-intro';
+      intro.textContent = 'Тихий кликер-прогресс: каждое улучшение ускоряет рост и усиливает пассивный поток света.';
+      drawerBodyEl.appendChild(intro);
+
+      UPGRADES.forEach((u) => {
+        const lvl = state.upgrades[u.id] || 0;
+        const maxed = lvl >= u.maxLevel;
+        const cost = upgradeCost(u);
+        const canBuy = !maxed && state.sunlight >= cost.sun && state.coins >= cost.coins;
+
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-thumb" style="font-size:28px">${u.icon}</div>
+          <div class="item-meta">
+            <div class="item-title">${u.name} <span class="mini-badge">Ур. ${lvl}/${u.maxLevel}</span></div>
+            <div class="item-desc">${u.desc}</div>
+            <div class="item-actions">
+              ${maxed
+                ? '<span class="tag-chip veg">Максимум</span>'
+                : `<button type="button" class="btn-soft small" ${canBuy ? '' : 'disabled'}>Улучшить · ${cost.sun} ☀️ + ${cost.coins} 🪙</button>`
+              }
+            </div>
+          </div>
+        `;
+        const btn = card.querySelector('button');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            state.sunlight -= cost.sun;
+            state.coins -= cost.coins;
+            state.upgrades[u.id] = lvl + 1;
+            addXp(20);
+            SFX.sunburst();
+            showToast(`✨ ${u.name} улучшено до Ур. ${lvl + 1}!`);
+            renderHud();
+            renderDrawerContent();
+            saveState();
+          });
+        }
+        drawerBodyEl.appendChild(card);
+      });
+    }
+  }
+
+  // ===== Study Submission (Photo + Study Chat/Lab + Antigravity Direct Verification) =====
+  let activeStudyTab = 'photo';
+  let activeChatKind = 'Подготовка к лабе в Gemini';
+  let pendingAgentClaimsCount = 0;
+
+  function updateAgentClaimBadges(count) {
+    pendingAgentClaimsCount = Math.max(0, Number(count) || 0);
+    if (agentClaimBadgeEl) {
+      agentClaimBadgeEl.hidden = pendingAgentClaimsCount <= 0;
+      agentClaimBadgeEl.textContent = String(pendingAgentClaimsCount);
+    }
+    if (agentTabBadgeEl) {
+      agentTabBadgeEl.hidden = pendingAgentClaimsCount <= 0;
+      agentTabBadgeEl.textContent = String(pendingAgentClaimsCount);
+    }
+  }
+
+  function updateStudySubmitButton() {
+    if (activeStudyTab === 'photo') {
+      submitStudyBtn.hidden = false;
+      submitStudyBtn.textContent = 'Проверить фото и забрать свет';
+      submitStudyBtn.disabled = !pendingImageDataUrl;
+    } else if (activeStudyTab === 'chat') {
+      submitStudyBtn.hidden = false;
+      submitStudyBtn.textContent = 'Проверить чат и забрать свет';
+      const txt = (studyChatInputEl?.value || '').trim();
+      const isShareUrl = /^https?:\/\/(g\.co\/gemini\/share|gemini\.google\.com\/share)\/\S+$/i.test(txt);
+      submitStudyBtn.disabled = !(isShareUrl || txt.length >= 60);
+    } else {
+      submitStudyBtn.hidden = true;
+    }
+  }
+
+  function setStudyTab(tab) {
+    activeStudyTab = ['photo', 'chat', 'agent'].includes(tab) ? tab : 'photo';
+    document.querySelectorAll('.study-tab-btn').forEach((btn) => {
+      const isAct = btn.dataset.studyTab === activeStudyTab;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+    if (studyPhotoPanelEl) studyPhotoPanelEl.hidden = activeStudyTab !== 'photo';
+    if (studyChatPanelEl) studyChatPanelEl.hidden = activeStudyTab !== 'chat';
+    if (studyAgentPanelEl) studyAgentPanelEl.hidden = activeStudyTab !== 'agent';
+    if (studyOptionsRowEl) studyOptionsRowEl.hidden = activeStudyTab === 'agent';
+    studyStatusEl.hidden = true;
+    updateStudySubmitButton();
+    if (activeStudyTab === 'agent') {
+      refreshAgentClaims();
+    }
+  }
+
+  function openStudyModal() {
+    closePotPopover();
+    verifyModeTagEl.textContent = '🤖 ИИ-проверка + 5 вопросов + анти-дубль';
+    clearPendingPhoto();
+    if (studyChatInputEl) {
+      studyChatInputEl.value = '';
+      if (studyChatCharCountEl) studyChatCharCountEl.textContent = '0 символов (нужно от 60)';
+    }
+    studyStatusEl.hidden = true;
+    bugHunterCheck.checked = false;
+    studyModalEl.hidden = false;
+    // If Antigravity already prepared a verified reward, open directly on the Agent tab!
+    setStudyTab(pendingAgentClaimsCount > 0 ? 'agent' : 'photo');
+    pollPendingAgentClaims();
+  }
+
+  function closeStudyModal() {
+    studyModalEl.hidden = true;
+  }
+
+  function clearPendingPhoto() {
+    pendingImageDataUrl = null;
+    pendingImageFile = null;
+    studyFileInput.value = '';
+    dropzoneEmptyEl.hidden = false;
+    dropzonePreviewEl.hidden = true;
+    updateStudySubmitButton();
+  }
+
+  function handleSelectedFile(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      showStudyStatus('warn', 'Нужен файл картинки (JPG, PNG или скриншот).');
+      return;
+    }
+    if (activeStudyTab !== 'photo') setStudyTab('photo');
+    pendingImageFile = file;
+    const reader = new FileReader();
+    reader.onload = () => {
+      pendingImageDataUrl = reader.result;
+      studyPreviewImg.src = pendingImageDataUrl;
+      dropzoneEmptyEl.hidden = true;
+      dropzonePreviewEl.hidden = false;
+      updateStudySubmitButton();
+      studyStatusEl.hidden = true;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function pollPendingAgentClaims() {
+    try {
+      const res = await fetch(VERIFY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'ping' })
+      });
+      if (!res.ok) return;
+      const json = await res.json().catch(() => null);
+      if (json && typeof json.pending_agent_claims === 'number') {
+        updateAgentClaimBadges(json.pending_agent_claims);
+      }
+    } catch {
+      // Offline — ignore quietly
+    }
+  }
+
+  async function refreshAgentClaims() {
+    if (!agentClaimsListEl) return;
+    agentClaimsListEl.innerHTML = '<div class="agent-claims-empty">Проверяю ожидающие награды от Antigravity…</div>';
+    try {
+      const res = await fetch(VERIFY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'list_agent_claims' })
+      });
+      if (!res.ok) throw new Error('HTTP error');
+      const json = await res.json().catch(() => null);
+      const claims = Array.isArray(json?.claims) ? json.claims : [];
+      updateAgentClaimBadges(claims.length);
+
+      if (claims.length === 0) {
+        agentClaimsListEl.innerHTML = '<div class="agent-claims-empty">Пока нет новых наград от Antigravity. Напиши мне в любой чат: «Проверь мой чат в Gemini / проверь мою учёбу и начисли награду в оранжерею»!</div>';
+        return;
+      }
+
+      const tierNames = {
+        standard: '✨ Хороший старт',
+        medium: '☀️ Солидная работа',
+        rich: '🌟 Большая работа',
+        epic: '🏆 Мега-труд!'
+      };
+      agentClaimsListEl.innerHTML = '';
+      claims.forEach((c) => {
+        const card = document.createElement('div');
+        card.className = 'agent-claim-card';
+        const tLabel = tierNames[c.tier] || '☀️ Учебная работа';
+        const qBadge = c.quiz_count >= 3 ? ` · 🧠 ${c.quiz_count} вопр.` : '';
+        card.innerHTML = `
+          <div class="agent-claim-info">
+            <div class="agent-claim-title">🤖 ${escapeQuizHtml(c.topic || 'Проверенная учёба')}</div>
+            <div class="agent-claim-meta">${tLabel} (${c.effort_score || 6}/10)${qBadge} · ${escapeQuizHtml(c.note || '')}</div>
+          </div>
+          <button type="button" class="btn-primary small" data-claim-id="${escapeQuizHtml(c.id)}">🎁 Забрать</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => claimAgentRewardByTarget({ claimId: c.id }));
+        agentClaimsListEl.appendChild(card);
+      });
+    } catch {
+      agentClaimsListEl.innerHTML = '<div class="agent-claims-empty">Не удалось связаться с облаком проверки — попробуй нажать «🔄 Проверить» чуть позже.</div>';
+    }
+  }
+
+  async function claimAgentRewardByTarget({ claimId = null, claimCode = null } = {}) {
+    showStudyStatus('ok', 'Забираю проверенную награду от Antigravity…');
+    try {
+      const payload = { action: 'claim_agent_reward' };
+      if (claimId) payload.claim_id = claimId;
+      if (claimCode) payload.claim_code = claimCode.trim().toUpperCase();
+      const res = await fetch(VERIFY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => null);
+      if (!json || !json.ok) {
+        showStudyStatus('warn', json?.reason || 'Награда не найдена или уже активирована.');
+        refreshAgentClaims();
+        return;
+      }
+
+      if (agentCodeInputEl) agentCodeInputEl.value = '';
+      updateAgentClaimBadges(Math.max(0, pendingAgentClaimsCount - 1));
+      grantStudyReward({
+        tier: json.tier || 'medium',
+        effortScore: json.effort_score ?? 6,
+        note: json.note || 'Antigravity проверил(а) твою учёбу!',
+        isBugHunter: false,
+        isDemo: false
+      });
+      closeStudyModal();
+      pollPendingAgentClaims();
+
+      const cleanQuiz = sanitizeClientQuiz(json.quiz);
+      if (cleanQuiz.length >= 3) {
+        openStudyQuizModal({
+          topic: json.topic || 'Разбор с Antigravity',
+          questions: cleanQuiz,
+          isDemo: false
+        });
+      }
+    } catch {
+      showStudyStatus('warn', 'Ошибка соединения с облаком — попробуй ещё раз.');
+    }
+  }
+
+  async function verifyChatViaCloudAI(chatText, sourceHint) {
+    const resp = await fetch(VERIFY_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'verify_chat',
+        chat_text: chatText,
+        source_hint: sourceHint || 'Учебный чат (Gemini)'
+      })
+    });
+    if (!resp.ok) return null;
+    const json = await resp.json().catch(() => null);
+    if (!json || json.code === 'NO_API_KEY' || json.code === 'AI_ERROR' || json.code === 'SERVER_ERROR') {
+      return null;
+    }
+    return json;
+  }
+
+  function showStudyStatus(kind, htmlText) {
+    studyStatusEl.className = `study-status ${kind}`;
+    studyStatusEl.innerHTML = htmlText;
+    studyStatusEl.hidden = false;
+  }
+
+  async function hashDataUrl(dataUrl) {
+    if (window.crypto && window.crypto.subtle) {
+      const enc = new TextEncoder().encode(dataUrl);
+      const buf = await window.crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    // Safe fallback for file:// origin where crypto.subtle may be unavailable
+    let h = 2166136261;
+    for (let i = 0; i < dataUrl.length; i += 7) {
+      h ^= dataUrl.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return `fallback-${(h >>> 0).toString(16)}-${dataUrl.length}`;
+  }
+
+  function analyzeImageLocally(dataUrl) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        if (w < 140 || h < 140) {
+          resolve({ ok: false, reason: 'Картинка слишком крошечная — похоже на иконку, а не на решённую задачу.' });
+          return;
+        }
+        const cw = 240;
+        const ch = Math.max(80, Math.round((h / w) * cw));
+        const canvas = document.createElement('canvas');
+        canvas.width = cw;
+        canvas.height = ch;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, cw, ch);
+        const { data } = ctx.getImageData(0, 0, cw, ch);
+
+        let edgePixels = 0;
+        let darkInk = 0;
+        let totalLuma = 0;
+        const count = cw * ch;
+        const luma = new Float32Array(count);
+
+        for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+          const y = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          luma[p] = y;
+          totalLuma += y;
+        }
+        const meanLuma = totalLuma / count;
+
+        for (let y = 1; y < ch - 1; y++) {
+          for (let x = 1; x < cw - 1; x++) {
+            const idx = y * cw + x;
+            const gx = Math.abs(luma[idx + 1] - luma[idx - 1]);
+            const gy = Math.abs(luma[idx + cw] - luma[idx - cw]);
+            if (gx + gy > 28) edgePixels++;
+            if (Math.abs(luma[idx] - meanLuma) > 36) darkInk++;
+          }
+        }
+
+        const edgeRatio = edgePixels / count;
+        const inkRatio = darkInk / count;
+
+        if (edgeRatio < 0.015 || inkRatio < 0.012) {
+          resolve({ ok: false, reason: 'Лист выглядит почти пустым или однотонным — загрузи фото с реальным решением!' });
+          return;
+        }
+
+        let tier = 'standard';
+        let effortScore = 3;
+        if (edgeRatio >= 0.11 || inkRatio >= 0.18) {
+          tier = 'epic';
+          effortScore = 9;
+        } else if (edgeRatio >= 0.065 || inkRatio >= 0.10) {
+          tier = 'rich';
+          effortScore = 7;
+        } else if (edgeRatio >= 0.032 || inkRatio >= 0.045) {
+          tier = 'medium';
+          effortScore = 5;
+        }
+
+        resolve({
+          ok: true,
+          tier,
+          effort_score: effortScore,
+          note: tier === 'epic'
+            ? 'Огромный плотный лист выкладок — легендарный солнечный сундук!'
+            : tier === 'rich'
+              ? 'Плотный лист с кучей выкладок — щедрый солнечный поток!'
+              : tier === 'medium'
+                ? 'Хорошая проработанная задача — солидный поток света!'
+                : 'Аккуратное решение засчитано — оранжерея заряжена!'
+        });
+      };
+      img.onerror = () => resolve({ ok: false, reason: 'Не удалось прочитать картинку.' });
+      img.src = dataUrl;
+    });
+  }
+
+  function compressDataUrl(dataUrl, maxDim = 1280) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.max(1, Math.round(img.naturalWidth * scale));
+        const h = Math.max(1, Math.round(img.naturalHeight * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
+  }
+
+  async function verifyViaCloudAI(dataUrl) {
+    const compact = await compressDataUrl(dataUrl, 1280);
+    const match = compact.match(/^data:(image\/[^;]+);base64,(.+)$/);
+    if (!match) return null;
+    const resp = await fetch(VERIFY_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'verify_study',
+        mime_type: match[1],
+        image_base64: match[2]
+      })
+    });
+    if (!resp.ok) return null;
+    const json = await resp.json().catch(() => null);
+    if (!json || json.code === 'NO_API_KEY' || json.code === 'AI_ERROR' || json.code === 'SERVER_ERROR') {
+      return null;
+    }
+    return json;
+  }
+
+  async function verifyWithGemini(dataUrl, apiKey) {
+    const compact = await compressDataUrl(dataUrl, 1280);
+    const match = compact.match(/^data:(image\/[^;]+);base64,(.+)$/);
+    if (!match) return null;
+    const mimeType = match[1];
+    const base64 = match[2];
+    const prompt = [
+      'Ты честный, внимательный и умный проверяющий в уютной учебной игре для студентки электротехники.',
+      'Посмотри на фото: это реально выполненная учебная работа (решение задачи, формулы, код, конспект, упражнение, разбор), а не пустой лист/мем/селфи?',
+      'НЕ снижай оценку за почерк или мелкие ошибки. Оцени объём честно: standard (1-3), medium (4-6), rich (7-8), epic (9-10 для плотной страницы/нескольких задач).',
+      'Если ok: true, составь РОВНО 5 коротких, логичных, разнообразных вопросов на русском СТРОГО ПО СОДЕРЖАНИЮ ФОТО (метод, условие применимости, смысл величины, «что изменится, если…», проверка/ловушка). Без глупых вопросов про цвет ручки или оформление. У каждого вопроса ровно 4 кратких варианта ответа (options), 1 правильный (correct_index 0..3) и 1 предложение пояснения (explain). Формулы пиши в обычном Unicode без LaTeX-команд.',
+      'Ответь строго JSON без markdown:',
+      '{"ok": true, "tier": "medium", "effort_score": 6, "note": "короткая фраза до 12 слов", "topic": "тема 2-5 слов", "quiz": [{"q": "...", "options": ["...","...","...","..."], "correct_index": 0, "explain": "..."}]}'
+    ].join('\n');
+
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: mimeType, data: base64 } }
+            ]
+          }],
+          generationConfig: {
+            temperature: 0.25,
+            maxOutputTokens: 2048,
+            responseMimeType: 'application/json'
+          }
+        })
+      }
+    );
+    if (!resp.ok) return null;
+    const json = await resp.json();
+    const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) return null;
+    return JSON.parse(jsonMatch[0]);
+  }
+
+  function grantStudyReward({ tier = 'medium', effortScore = null, note = 'Солнечный поток открыт!', isBugHunter = false, isDemo = false }) {
+    const now = Date.now();
+    const tierTable = {
+      standard: { sun: 55, coins: 20, xp: 30, boost: 25, brk: 5, drops: 10, label: '✨ Хороший старт' },
+      medium:   { sun: 95, coins: 35, xp: 50, boost: 35, brk: 6, drops: 12, label: '☀️ Солидная работа' },
+      rich:     { sun: 150, coins: 55, xp: 80, boost: 50, brk: 7, drops: 15, label: '🌟 Большая работа' },
+      epic:     { sun: 220, coins: 85, xp: 120, boost: 65, brk: 8, drops: 18, label: '🏆 Мега-труд!' }
+    };
+    const cfg = tierTable[tier] || tierTable.medium;
+    const perks = getLevelPerks(state.level);
+    const scoreBonus = Number.isFinite(Number(effortScore))
+      ? Math.max(0, Math.min(10, Math.round(Number(effortScore))) - 3) * 4
+      : 0;
+    const glassBonus = 1 + state.upgrades.sunGlass * 0.08 + perks.studySunBonus;
+    const crit = !isDemo && Math.random() < (0.2 + perks.critBonus);
+    let sunGain = Math.round((cfg.sun + scoreBonus + (isBugHunter ? 20 : 0)) * glassBonus * (crit ? 1.5 : 1));
+    let coinGain = Math.round((cfg.coins + Math.round(scoreBonus * 0.5)) * (crit ? 1.35 : 1));
+    let xpGain = cfg.xp + (isBugHunter ? 10 : 0);
+    let boostMinutes = cfg.boost + state.upgrades.sunGlass * 6;
+
+    if (isDemo) {
+      sunGain = 45;
+      coinGain = 10;
+      xpGain = 8;
+      boostMinutes = 15;
+    } else {
+      state.totalSubmissions += 1;
+    }
+
+    state.sunlight += sunGain;
+    state.coins += coinGain;
+    state.boostUntil = Math.max(now, state.boostUntil || 0) + boostMinutes * 60 * 1000;
+
+    // Open 1-hour Smart Study Action Window (NO rigid 5-min Pomodoro break!)
+    // + persistent watering charges (cap 15) + Chest drop for HUGE epic/rich homework!
+    const baseWaters = isDemo ? 3 : (tier === 'epic' ? 6 : tier === 'rich' ? 5 : 4);
+    const totalWaters = baseWaters + perks.extraBreakWaters;
+    const waterPct = 8 + getWateringCanBonus();
+    state.sessionUntil = now + 60 * 60 * 1000;
+    state.sessionAutoPaused = false;
+    state.breakUntil = 0;
+    state.breakDropsLeft = 0;
+    state.breakChores = [];
+    state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + totalWaters);
+    state.breakWatersMax = WATER_MAX_CHARGES;
+
+    // Big epic homework rewards a real Chest!
+    let droppedChestTier = null;
+    if (!isDemo) {
+      if (tier === 'epic') {
+        droppedChestTier = (Number(effortScore) >= 10 || crit) ? 'sun' : 'floral';
+      } else if (tier === 'rich' && Math.random() < 0.35) {
+        droppedChestTier = 'wood';
+      }
+      if (droppedChestTier) {
+        state.chests[droppedChestTier] = (state.chests[droppedChestTier] || 0) + 1;
+      }
+    }
+
+    addXp(xpGain);
+    SFX.sunburst();
+
+    syncRoomVisitors();
+    renderHud();
+    renderPlanters();
+    renderRoomScene();
+    checkAchievementToast();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+
+    spawnFx(50, 29, `${crit ? '🌟 КРИТ! ' : `${cfg.label} · `}+${sunGain} ☀️  +${coinGain} 🪙`);
+    spawnFx(50, 41, `☀️ Смена открыта на 1 час · +${totalWaters} 💧 (+${waterPct}%)`);
+    if (droppedChestTier) {
+      const cDef = CHESTS[droppedChestTier];
+      showToast(`🎁 За огромную домашку выпал ${cDef.name} (${cDef.rarityLabel})! Открой «Сундуки» внизу!`);
+    } else {
+      showToast(`${note} (+${sunGain} ☀️, +${coinGain} 🪙, +${xpGain} XP · 1 час действий открыт!)`);
+    }
+  }
+
+  async function handleSubmitStudy() {
+    if (activeStudyTab === 'chat') {
+      const chatText = (studyChatInputEl?.value || '').trim();
+      if (!chatText) return;
+      submitStudyBtn.disabled = true;
+      showStudyStatus('ok', 'Читаю твой учебный чат, оцениваю объём работы и готовлю 5 вопросов…');
+
+      const normText = chatText.replace(/\s+/g, ' ').trim();
+      const chatHash = await hashDataUrl('chat:' + normText);
+      if (state.submittedHashes.includes(chatHash)) {
+        showStudyStatus('warn', 'Этот фрагмент чата уже сдавался раньше! Добавь продолжение разбора или сдай новую тему.');
+        updateStudySubmitButton();
+        return;
+      }
+
+      let result = null;
+      try {
+        result = await verifyChatViaCloudAI(chatText, activeChatKind);
+      } catch {
+        result = null;
+      }
+      if (!result) {
+        showStudyStatus('warn', 'ИИ-проверка временно недоступна (проверь интернет) — либо попроси Antigravity проверить чат во вкладке «🤖 От Antigravity».');
+        updateStudySubmitButton();
+        return;
+      }
+      if (!result.ok) {
+        showStudyStatus('warn', result.reason || result.note || 'В этом тексте не видно реального учебного разбора — вставь переписку по учёбе или лабе.');
+        updateStudySubmitButton();
+        return;
+      }
+
+      state.submittedHashes.push(chatHash);
+      if (state.submittedHashes.length > 250) {
+        state.submittedHashes = state.submittedHashes.slice(-250);
+      }
+
+      grantStudyReward({
+        tier: result.tier || 'medium',
+        effortScore: result.effort_score ?? null,
+        note: result.note || 'Отличный учебный разбор!',
+        isBugHunter: bugHunterCheck.checked,
+        isDemo: false
+      });
+      closeStudyModal();
+
+      const cleanQuiz = sanitizeClientQuiz(result.quiz);
+      if (cleanQuiz.length >= 3) {
+        openStudyQuizModal({
+          topic: result.topic || activeChatKind,
+          questions: cleanQuiz,
+          isDemo: false
+        });
+      }
+      return;
+    }
+
+    if (!pendingImageDataUrl) return;
+    submitStudyBtn.disabled = true;
+    showStudyStatus('ok', 'Проверяю фото и собираю солнечный свет…');
+
+    const imgHash = await hashDataUrl(pendingImageDataUrl);
+    if (state.submittedHashes.includes(imgHash)) {
+      showStudyStatus('warn', 'Это фото уже сдавалось раньше! Закинь новое решение — за него сразу насыплю свежий свет.');
+      submitStudyBtn.disabled = false;
+      return;
+    }
+
+    let result = null;
+    const apiKey = (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+    if (apiKey) {
+      try {
+        result = await verifyWithGemini(pendingImageDataUrl, apiKey);
+      } catch {
+        result = null;
+      }
+    }
+    if (!result) {
+      try {
+        result = await verifyViaCloudAI(pendingImageDataUrl);
+      } catch {
+        result = null;
+      }
+    }
+    if (!result) {
+      result = await analyzeImageLocally(pendingImageDataUrl);
+    }
+
+    if (!result.ok) {
+      showStudyStatus('warn', result.reason || result.note || 'Похоже, это не учебное решение — попробуй другое фото.');
+      submitStudyBtn.disabled = false;
+      return;
+    }
+
+    state.submittedHashes.push(imgHash);
+    if (state.submittedHashes.length > 250) {
+      state.submittedHashes = state.submittedHashes.slice(-250);
+    }
+
+    grantStudyReward({
+      tier: result.tier || 'medium',
+      effortScore: result.effort_score ?? null,
+      note: result.note || 'Отличная работа!',
+      isBugHunter: bugHunterCheck.checked,
+      isDemo: false
+    });
+    closeStudyModal();
+
+    const cleanQuiz = sanitizeClientQuiz(result.quiz);
+    if (cleanQuiz.length >= 3) {
+      openStudyQuizModal({
+        topic: result.topic || 'Твоё решение',
+        questions: cleanQuiz,
+        isDemo: false
+      });
+    }
+  }
+
+  // ===== Interactive 5-Question Bonus Study Quiz (Real AI Notebook Questions + Extra Buffs!) =====
+  let activeQuizSession = null;
+
+  const DEMO_STUDY_QUIZ = {
+    topic: 'Демо-пример · Резонанс в RLC-цепи',
+    questions: [
+      {
+        q: 'При каком условии в последовательной RLC-цепи наступает резонанс напряжений?',
+        options: [
+          'Когда мнимая часть импеданса равна нулю: ωL = 1/(ωC)',
+          'Когда активное сопротивление R равно нулю',
+          'Когда частота источника стремится к бесконечности',
+          'Когда напряжение на резисторе равно нулю'
+        ],
+        correct_index: 0,
+        explain: 'В резонансе индуктивное и ёмкостное сопротивления полностью компенсируют друг друга, и Im(Z) = 0.'
+      },
+      {
+        q: 'Каким становится полный импеданс Z(jω₀) последовательной RLC-цепи в точке резонанса?',
+        options: [
+          'Бесконечно большим',
+          'Чисто активным и минимальным: Z(jω₀) = R',
+          'Чисто индуктивным: Z = jω₀L',
+          'Равным нулю при любом R > 0'
+        ],
+        correct_index: 1,
+        explain: 'Реактивная часть исчезает, остаётся только активное сопротивление R — это минимум |Z|.'
+      },
+      {
+        q: 'Что произойдёт с резонансной частотой f₀ = 1/(2π√(LC)), если увеличить ёмкость C в 4 раза?',
+        options: [
+          'Увеличится в 2 раза',
+          'Останется прежней',
+          'Уменьшится в 2 раза',
+          'Уменьшится в 4 раза'
+        ],
+        correct_index: 2,
+        explain: 'Поскольку C стоит под квадратным корнем в знаменателе, рост C в 4 раза делит f₀ на √4 = 2.'
+      },
+      {
+        q: 'Каков сдвиг фаз между током и входным напряжением в последовательной RLC-цепи точно при резонансе?',
+        options: [
+          '0° — ток и напряжение совпадают по фазе',
+          '+90° — ток опережает напряжение',
+          '−90° — ток отстаёт от напряжения',
+          '180° — ток и напряжение в противофазе'
+        ],
+        correct_index: 0,
+        explain: 'Раз импеданс чисто действительный (Z = R), аргумент Z равен 0°, и фазы тока и напряжения совпадают.'
+      },
+      {
+        q: 'Как изменится добротность Q = (ω₀L)/R = (1/R)√(L/C), если увеличить индуктивность L в 2 раза при прежних R и C?',
+        options: [
+          'Уменьшится в 2 раза',
+          'Не изменится, потому что ω₀ уменьшится',
+          'Вырастет ровно в 2 раза',
+          'Вырастет в √2 ≈ 1.41 раза'
+        ],
+        correct_index: 3,
+        explain: 'Хотя ω₀ ~ 1/√L падает, произведение ω₀·L ~ √L всё равно растёт пропорционально √2.'
+      }
+    ]
+  };
+
+  function escapeQuizHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function sanitizeClientQuiz(rawQuiz) {
+    if (!Array.isArray(rawQuiz)) return [];
+    const out = [];
+    for (const item of rawQuiz) {
+      if (!item || typeof item !== 'object') continue;
+      const q = String(item.q || '').trim();
+      const opts = Array.isArray(item.options) ? item.options.map((o) => String(o || '').trim()).filter(Boolean) : [];
+      const idx = Number(item.correct_index);
+      if (!q || opts.length < 4 || !Number.isInteger(idx) || idx < 0 || idx >= opts.length) continue;
+      out.push({
+        q,
+        options: opts.slice(0, 4),
+        correct_index: idx,
+        explain: String(item.explain || 'Отличный шаг — именно так работает это правило!').trim()
+      });
+      if (out.length === 5) break;
+    }
+    return out;
+  }
+
+  function getStudyQuizRewardPlan(score, total, isDemo) {
+    if (isDemo) {
+      if (score <= 0) {
+        return { title: '🌱 Пробный квиз пройден', sun: 0, coins: 0, water: 0, xp: 5, boostMin: 0, coinBuffPct: 0, coinBuffMin: 0, catTrust: 0, chest: null };
+      }
+      return {
+        title: score === total ? '✨ Отлично! (демо-пример)' : '🌿 Неплохая разминка! (демо)',
+        sun: score * 3,
+        coins: score * 3,
+        water: score >= 4 ? 1 : 0,
+        xp: score * 3,
+        boostMin: 0,
+        coinBuffPct: 0,
+        coinBuffMin: 0,
+        catTrust: 0,
+        chest: null
+      };
+    }
+    if (score >= 5) {
+      return {
+        title: '🏆 Идеально! 5 из 5 — мозг в огне!',
+        sun: 95,
+        coins: 95,
+        water: 4,
+        xp: 80,
+        boostMin: 45,
+        coinBuffPct: 0.35,
+        coinBuffMin: 60,
+        catTrust: 5,
+        chest: 'floral'
+      };
+    }
+    if (score === 4) {
+      return {
+        title: '🌟 Сильный результат! 4 из 5',
+        sun: 60,
+        coins: 60,
+        water: 3,
+        xp: 50,
+        boostMin: 30,
+        coinBuffPct: 0.25,
+        coinBuffMin: 45,
+        catTrust: 0,
+        chest: 'wood'
+      };
+    }
+    if (score === 3) {
+      return {
+        title: '✨ Ясная голова! 3 из 5',
+        sun: 35,
+        coins: 35,
+        water: 2,
+        xp: 30,
+        boostMin: 15,
+        coinBuffPct: 0,
+        coinBuffMin: 0,
+        catTrust: 0,
+        chest: null
+      };
+    }
+    if (score >= 1) {
+      return {
+        title: '🌱 Хорошая разминка!',
+        sun: 15,
+        coins: 15,
+        water: 1,
+        xp: 15,
+        boostMin: 0,
+        coinBuffPct: 0,
+        coinBuffMin: 0,
+        catTrust: 0,
+        chest: null
+      };
+    }
+    return {
+      title: '💭 Ничего страшного — главное, что разобралась!',
+      sun: 5,
+      coins: 5,
+      water: 0,
+      xp: 8,
+      boostMin: 0,
+      coinBuffPct: 0,
+      coinBuffMin: 0,
+      catTrust: 0,
+      chest: null
+    };
+  }
+
+  function openStudyQuizModal({ topic, questions, isDemo = false }) {
+    if (!quizModalEl || !quizModalInnerEl || !Array.isArray(questions) || questions.length === 0) return;
+    activeQuizSession = {
+      topic: topic || 'Твоя учебная работа',
+      questions,
+      index: 0,
+      score: 0,
+      answeredIdx: null,
+      finished: false,
+      claimed: false,
+      isDemo: Boolean(isDemo)
+    };
+    renderStudyQuizModal();
+    quizModalEl.hidden = false;
+  }
+
+  function closeStudyQuizModal() {
+    if (activeQuizSession && activeQuizSession.finished && !activeQuizSession.claimed) {
+      claimStudyQuizReward(true);
+    }
+    activeQuizSession = null;
+    if (quizModalEl) quizModalEl.hidden = true;
+  }
+
+  function answerStudyQuiz(optIdx) {
+    const s = activeQuizSession;
+    if (!s || s.finished || s.answeredIdx !== null) return;
+    const item = s.questions[s.index];
+    if (!item) return;
+    s.answeredIdx = optIdx;
+    if (optIdx === item.correct_index) {
+      s.score += 1;
+      SFX.quizCorrect();
+    } else {
+      SFX.quizWrong();
+    }
+    renderStudyQuizModal();
+  }
+
+  function nextStudyQuizStep() {
+    const s = activeQuizSession;
+    if (!s || s.answeredIdx === null) return;
+    if (s.index + 1 < s.questions.length) {
+      s.index += 1;
+      s.answeredIdx = null;
+      renderStudyQuizModal();
+    } else {
+      s.finished = true;
+      SFX.quizComplete();
+      renderStudyQuizModal();
+    }
+  }
+
+  function claimStudyQuizReward(silentClose = false) {
+    const s = activeQuizSession;
+    if (!s || s.claimed) return;
+    s.claimed = true;
+    const plan = getStudyQuizRewardPlan(s.score, s.questions.length, s.isDemo);
+    const now = Date.now();
+
+    if (plan.sun > 0) state.sunlight += plan.sun;
+    if (plan.coins > 0) state.coins += plan.coins;
+    if (plan.water > 0) {
+      state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + plan.water);
+    }
+    if (plan.boostMin > 0) {
+      state.boostUntil = Math.max(now, state.boostUntil || 0) + plan.boostMin * 60 * 1000;
+    }
+    if (plan.coinBuffPct > 0 && plan.coinBuffMin > 0) {
+      const remainingMs = Math.max(0, (state.quizCoinBuffUntil || 0) - now);
+      state.quizCoinBuffUntil = now + Math.max(remainingMs, plan.coinBuffMin * 60 * 1000);
+      state.quizCoinBuffPct = Math.max(state.quizCoinBuffPct || 0, plan.coinBuffPct);
+    }
+    if (plan.catTrust > 0) {
+      Object.keys(CATS).forEach((id) => {
+        if (state.cats[id] && isCatUnlocked(id)) {
+          state.cats[id].trust = Math.min(100, (state.cats[id].trust || 0) + plan.catTrust);
+        }
+      });
+    }
+    if (plan.chest) {
+      state.chests[plan.chest] = (state.chests[plan.chest] || 0) + 1;
+    }
+    if (!s.isDemo) {
+      state.totalQuizzesCompleted = (state.totalQuizzesCompleted || 0) + 1;
+      if (s.score >= s.questions.length) state.perfectQuizzes = (state.perfectQuizzes || 0) + 1;
+    }
+    if (plan.xp > 0) addXp(plan.xp);
+
+    SFX.sunburst();
+    renderHud();
+    renderRoomScene();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+
+    const buffNotes = [];
+    if (plan.sun > 0) buffNotes.push(`+${plan.sun} ☀️`);
+    if (plan.coins > 0) buffNotes.push(`+${plan.coins} 🪙`);
+    if (plan.water > 0) buffNotes.push(`+${plan.water} 💧`);
+    if (plan.boostMin > 0) buffNotes.push(`+${plan.boostMin}м рост ×2`);
+    if (plan.coinBuffPct > 0) buffNotes.push(`+${Math.round(plan.coinBuffPct * 100)}% к монетам (${plan.coinBuffMin}м)`);
+    if (plan.catTrust > 0) buffNotes.push(`+${plan.catTrust} ♥ котам`);
+    if (plan.chest) buffNotes.push(`🎁 ${CHESTS[plan.chest].name}`);
+
+    spawnFx(50, 32, `🧠 Квиз ${s.score}/${s.questions.length} · ${buffNotes.slice(0, 3).join(' ')}`);
+    showToast(`🧠 Бонус-квиз (${s.score}/${s.questions.length}): ${buffNotes.join(' · ')}`);
+
+    if (!silentClose) {
+      activeQuizSession = null;
+      if (quizModalEl) quizModalEl.hidden = true;
+    }
+  }
+
+  function renderStudyQuizModal() {
+    if (!quizModalInnerEl || !activeQuizSession) return;
+    const s = activeQuizSession;
+    const total = s.questions.length;
+
+    if (s.finished) {
+      const plan = getStudyQuizRewardPlan(s.score, total, s.isDemo);
+      const buffs = [];
+      if (plan.sun > 0) buffs.push({ icon: '☀️', text: `+${plan.sun} солнечного света` });
+      if (plan.coins > 0) buffs.push({ icon: '🪙', text: `+${plan.coins} монет` });
+      if (plan.water > 0) buffs.push({ icon: '💧', text: `+${plan.water} полив${plan.water === 1 ? '' : plan.water < 5 ? 'а' : 'ов'} в лейку` });
+      if (plan.boostMin > 0) buffs.push({ icon: '🌱', text: `+${plan.boostMin} мин к ускорению роста ×2` });
+      if (plan.coinBuffPct > 0) buffs.push({ icon: '✨', text: `Баф +${Math.round(plan.coinBuffPct * 100)}% к монетам и чаевым на ${plan.coinBuffMin} мин` });
+      if (plan.catTrust > 0) buffs.push({ icon: '🐱', text: `+${plan.catTrust} ♥ доверия всем твоим котам` });
+      if (plan.chest) buffs.push({ icon: '🎁', text: `${CHESTS[plan.chest].name} (${CHESTS[plan.chest].rarityLabel})` });
+      if (plan.xp > 0) buffs.push({ icon: '⭐', text: `+${plan.xp} XP` });
+
+      quizModalInnerEl.innerHTML = `
+        <div class="quiz-result-wrap">
+          <div class="quiz-result-badge">${s.score} / ${total}</div>
+          <h2 id="quizModalTitle">${escapeQuizHtml(plan.title)}</h2>
+          <p class="quiz-topic-line">📌 ${escapeQuizHtml(s.topic)}</p>
+          <p class="quiz-result-sub">
+            ${s.isDemo
+              ? 'Это был пробный пример. После фото настоящей тетрадки ИИ составит 5 вопросов именно по твоей задаче и даст полные бафы и сундуки!'
+              : 'Базовая награда за тетрадку уже у тебя — вот дополнительные бафы за понимание темы:'}
+          </p>
+          <div class="quiz-buff-grid">
+            ${buffs.map((b) => `<div class="quiz-buff-chip"><span>${b.icon}</span><strong>${escapeQuizHtml(b.text)}</strong></div>`).join('')}
+          </div>
+          <button type="button" class="btn-primary quiz-claim-btn" id="claimQuizRewardBtn">✨ Забрать бафы в оранжерею</button>
+        </div>
+      `;
+      document.getElementById('claimQuizRewardBtn')?.addEventListener('click', () => claimStudyQuizReward(false));
+      return;
+    }
+
+    const item = s.questions[s.index];
+    const letters = ['A', 'B', 'C', 'D'];
+    const answered = s.answeredIdx !== null;
+    const isRight = answered && s.answeredIdx === item.correct_index;
+
+    const dotsHtml = s.questions.map((_, i) => {
+      let cls = 'quiz-dot';
+      if (i < s.index) cls += ' done';
+      else if (i === s.index) cls += ' active';
+      return `<span class="${cls}"></span>`;
+    }).join('');
+
+    quizModalInnerEl.innerHTML = `
+      <div class="quiz-head">
+        <div class="quiz-head-left">
+          <span class="quiz-topic-pill">🧠 ${escapeQuizHtml(s.topic)}</span>
+          <div class="quiz-progress-row">
+            <div class="quiz-dots">${dotsHtml}</div>
+            <span class="quiz-step-text">Вопрос ${s.index + 1} из ${total} · верно: ${s.score}</span>
+          </div>
+        </div>
+        <button type="button" class="btn-ghost quiz-skip-btn" id="skipQuizBtn" title="Базовая награда за тетрадку уже начислена">Пропустить ✕</button>
+      </div>
+
+      <h3 class="quiz-question-text" id="quizModalTitle">${escapeQuizHtml(item.q)}</h3>
+
+      <div class="quiz-options">
+        ${item.options.map((opt, idx) => {
+          let cls = 'quiz-opt-btn';
+          if (answered) {
+            if (idx === item.correct_index) cls += ' is-correct';
+            else if (idx === s.answeredIdx) cls += ' is-wrong';
+            else cls += ' is-dim';
+          }
+          return `
+            <button type="button" class="${cls}" data-quiz-opt="${idx}" ${answered ? 'disabled' : ''}>
+              <span class="quiz-opt-letter">${letters[idx] || idx + 1}</span>
+              <span class="quiz-opt-label">${escapeQuizHtml(opt)}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      ${answered ? `
+        <div class="quiz-feedback ${isRight ? 'correct' : 'wrong'}">
+          <div class="quiz-feedback-title">${isRight ? '✨ Верно! +1 к бафам' : '🌿 Почти! Запоминаем логику:'}</div>
+          <p class="quiz-feedback-explain">${escapeQuizHtml(item.explain)}</p>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="btn-primary quiz-next-btn" id="nextQuizBtn">
+            ${s.index + 1 < total ? 'Следующий вопрос →' : '🎁 Показать мои бафы!'}
+          </button>
+        </div>
+      ` : `
+        <p class="quiz-hint-bar">🎁 3/5 → +рост ×2 · 4/5 → +25% 🪙 и Уютный сундук · 5/5 → +35% 🪙, +5 ♥ котам и Редкий сундук</p>
+      `}
+    `;
+
+    document.getElementById('skipQuizBtn')?.addEventListener('click', closeStudyQuizModal);
+    quizModalInnerEl.querySelectorAll('[data-quiz-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => answerStudyQuiz(Number(btn.dataset.quizOpt)));
+    });
+    document.getElementById('nextQuizBtn')?.addEventListener('click', nextStudyQuizStep);
+  }
+
+  let lastRoomTimerTick = 0;
+
+  function hasActiveRoomTimers(zone) {
+    if (zone === 'kitchen') {
+      return (state.kitchenQueue || []).some((s) => s && s.recipeId && s.progress < 1);
+    }
+    if (zone === 'bouquets') {
+      return (state.bouquetQueue || []).some((s) => s && s.recipeId && s.progress < 1);
+    }
+    if (zone === 'cafe') {
+      return (state.cafe?.seats || []).some((s) => s && s.phase === 'eating');
+    }
+    return false;
+  }
+
+  // ===== Main Tick Loop (Synchronized Plants + Kitchen + Bouquets + Café Dining + Wandering Cats) =====
+  function tickGame() {
+    const now = Date.now();
+    const dtSec = Math.min(3600, Math.max(0, (now - (state.lastTickAt || now)) / 1000));
+    state.lastTickAt = now;
+    let anyRoomProgressFinished = false;
+
+    if (dtSec > 0) {
+      const coinsPerSec = getPassiveCoinsPerMin(now) / 60;
+      state.coins += coinsPerSec * dtSec;
+
+      const speed = getGrowthSpeedMultiplier(now);
+      // 1. Plants in Conservatory
+      state.pots.forEach((pot) => {
+        if (pot.plantId && pot.progress < 1) {
+          const plant = PLANTS[pot.plantId];
+          pot.progress = Math.min(1, pot.progress + (dtSec * speed) / plant.growSec);
+        }
+      });
+      // 2. Kitchen Cooking Slots (synced!)
+      (state.kitchenQueue || []).forEach((slot) => {
+        if (slot.recipeId && slot.progress < 1) {
+          const r = KITCHEN_RECIPES[slot.recipeId];
+          if (r) {
+            slot.progress = Math.min(1, slot.progress + (dtSec * speed) / (r.cookSec || 1800));
+            if (slot.progress >= 1 && state.currentZone === 'kitchen') anyRoomProgressFinished = true;
+          }
+        }
+      });
+      // 3. Bouquet Crafting Slots (synced!)
+      (state.bouquetQueue || []).forEach((slot) => {
+        if (slot.recipeId && slot.progress < 1) {
+          const r = BOUQUET_RECIPES[slot.recipeId];
+          if (r) {
+            slot.progress = Math.min(1, slot.progress + (dtSec * speed) / (r.craftSec || 1800));
+            if (slot.progress >= 1 && state.currentZone === 'bouquets') anyRoomProgressFinished = true;
+          }
+        }
+      });
+      // 4. Café Guests Eating (synced!)
+      (state.cafe?.seats || []).forEach((seat) => {
+        if (seat && seat.phase === 'eating') {
+          seat.progress = Math.min(1, (seat.progress || 0) + (dtSec * speed) / (seat.eatSec || 1500));
+          if (seat.progress >= 1) {
+            seat.phase = 'done';
+            if (state.currentZone === 'cafe') anyRoomProgressFinished = true;
+          }
+        }
+      });
+    }
+
+    renderHud();
+    if (!isShopPreviewActive()) {
+      if (state.currentZone === 'greenhouse') {
+        updatePlanterTimersOnly();
+      } else if (anyRoomProgressFinished || (hasActiveRoomTimers(state.currentZone) && now - lastRoomTimerTick >= 2000)) {
+        lastRoomTimerTick = now;
+        renderRoomScene();
+      }
+    }
+    tickCatWandering(now);
+
+    // Refresh cat timers subtly every tick for cats in the current room
+    const displayZone = getPreviewRoom();
+    let needCatRerender = false;
+    Object.keys(CATS).forEach((id) => {
+      const el = catsLayerEl.querySelector(`[data-cat-id="${id}"]`);
+      const shouldShow = isCatUnlocked(id) && isCatPresent(id, now) && getCatRoom(id) === displayZone;
+      if (shouldShow && !el) {
+        needCatRerender = true;
+      } else if (!shouldShow && el) {
+        needCatRerender = true;
+      } else if (shouldShow && el) {
+        const cState = state.cats[id];
+        const tag = el.querySelector('.cat-tag');
+        if (tag && !cState.permanent) {
+          tag.textContent = `${CATS[id].name} · ${formatDuration(cState.presentUntil - now)}`;
+        }
+      }
+    });
+    if (needCatRerender) {
+      renderCats(displayZone);
+      renderZoneTabs();
+    }
+  }
+
+  // ===== Settings & Save Management =====
+  function openSettings() {
+    if (isShopPreviewActive()) return;
+    geminiKeyInput.value = localStorage.getItem(API_KEY_STORAGE) || '';
+    settingsModalEl.hidden = false;
+  }
+
+  function closeSettings() {
+    settingsModalEl.hidden = true;
+  }
+
+  // ===== Wire Up Events =====
+  window.addEventListener('resize', () => {
+    syncStageRect();
+    closePotPopover();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!potPopoverEl.hidden && !potPopoverEl.contains(e.target)) {
+      closePotPopover();
+    }
+    if (lightPopoverEl && !lightPopoverEl.hidden && !lightPopoverEl.contains(e.target) && !lightPopoverBtn.contains(e.target)) {
+      lightPopoverEl.hidden = true;
+    }
+    if (!musicPopoverEl.hidden && !musicPopoverEl.contains(e.target) && !musicPopoverBtn.contains(e.target)) {
+      musicPopoverEl.hidden = true;
+    }
+    if (levelPopoverEl && !levelPopoverEl.hidden && !levelPopoverEl.contains(e.target) && !levelPopoverBtn.contains(e.target)) {
+      levelPopoverEl.hidden = true;
+    }
+  });
+
+  if (lightPopoverBtn) {
+    lightPopoverBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePotPopover();
+      musicPopoverEl.hidden = true;
+      if (levelPopoverEl) levelPopoverEl.hidden = true;
+      renderLightPopover();
+      lightPopoverEl.hidden = !lightPopoverEl.hidden;
+    });
+  }
+
+  const closeLightPopoverBtn = document.getElementById('closeLightPopoverBtn');
+  if (closeLightPopoverBtn) {
+    closeLightPopoverBtn.addEventListener('click', () => {
+      if (lightPopoverEl) lightPopoverEl.hidden = true;
+    });
+  }
+
+  if (levelPopoverBtn) {
+    levelPopoverBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePotPopover();
+      if (lightPopoverEl) lightPopoverEl.hidden = true;
+      musicPopoverEl.hidden = true;
+      renderLevelPopover();
+      levelPopoverEl.hidden = !levelPopoverEl.hidden;
+    });
+  }
+
+  const closeLevelPopoverBtn = document.getElementById('closeLevelPopoverBtn');
+  if (closeLevelPopoverBtn) {
+    closeLevelPopoverBtn.addEventListener('click', () => {
+      levelPopoverEl.hidden = true;
+    });
+  }
+
+  // Gentle auto-start background study soundscape on first user interaction
+  let musicUnlocked = false;
+  function getRoomAudioMix(zoneId = null) {
+    const z = ZONE_IDS.includes(zoneId || state.currentZone) ? (zoneId || state.currentZone) : 'greenhouse';
+    if (!state.roomAudioMix || typeof state.roomAudioMix !== 'object') {
+      state.roomAudioMix = {};
+    }
+    if (!state.roomAudioMix[z]) {
+      state.roomAudioMix[z] = {
+        ambient: Number.isFinite(state.gardenVolume) ? state.gardenVolume : 0.78,
+        melody: Number.isFinite(state.pianoVolume) ? state.pianoVolume : 0.36
+      };
+    }
+    return state.roomAudioMix[z];
+  }
+
+  function syncAudioEngine() {
+    if (!window.ConservatoryMusic) return;
+    const z = state.currentZone || 'greenhouse';
+    const mix = getRoomAudioMix(z);
+    const now = Date.now();
+    const unlockedCatIds = Object.keys(CATS).filter((id) => isCatUnlocked(id));
+    const activeCats = unlockedCatIds.filter((id) => isCatPresent(id, now)).length;
+    const roomCatsCount = unlockedCatIds.filter((id) => isCatPresent(id, now) && getCatRoom(id) === z).length;
+    if (typeof window.ConservatoryMusic.setCatsState === 'function') {
+      window.ConservatoryMusic.setCatsState(roomCatsCount, activeCats);
+    } else {
+      window.ConservatoryMusic.setActiveCatsCount(activeCats);
+    }
+    window.ConservatoryMusic.setGardenVolume(mix.ambient);
+    window.ConservatoryMusic.setPianoVolume(mix.melody);
+    window.ConservatoryMusic.setRoom(z);
+    window.ConservatoryMusic.setEnabled(Boolean(state.musicOn));
+    renderMusicPopover();
+  }
+
+  function unlockMusicOnce() {
+    if (musicUnlocked) return;
+    musicUnlocked = true;
+    if (state.musicOn) syncAudioEngine();
+  }
+  window.addEventListener('pointerdown', unlockMusicOnce, { once: true });
+  window.addEventListener('keydown', unlockMusicOnce, { once: true });
+
+  function renderMusicPopover() {
+    const z = state.currentZone || 'greenhouse';
+    const mix = getRoomAudioMix(z);
+    const gVol = Math.round((mix.ambient ?? 0.78) * 100);
+    const pVol = Math.round((mix.melody ?? 0.36) * 100);
+    toggleMusicBtn.textContent = state.musicOn ? 'Включён' : 'Выключен';
+    toggleSfxBtn.textContent = state.soundOn ? 'Вкл' : 'Выкл';
+    gardenVolSlider.value = String(gVol);
+    gardenVolPctEl.textContent = `${gVol}%`;
+    pianoVolSlider.value = String(pVol);
+    pianoVolPctEl.textContent = `${pVol}%`;
+
+    const meta = (window.ConservatoryMusic && typeof window.ConservatoryMusic.getRoomMeta === 'function')
+      ? window.ConservatoryMusic.getRoomMeta(z)
+      : {
+          popoverTitle: '🌿 Атмосфера оранжереи',
+          masterLabel: 'Звук оранжереи',
+          ambientLabel: '🌿 Сад, птички и коты',
+          melodyLabel: '🎹 Тихое пианино',
+          label: '🌿 Оранжерея · Тёплое пианино',
+          desc: 'В фоне звук места и коты. Мелодию можно сделать тише во второй строке.'
+        };
+    if (musicPopoverTitleEl) musicPopoverTitleEl.textContent = meta.popoverTitle;
+    if (musicMasterLabelEl) musicMasterLabelEl.textContent = meta.masterLabel;
+    if (ambientVolLabelEl) ambientVolLabelEl.textContent = meta.ambientLabel;
+    if (melodyVolLabelEl) melodyVolLabelEl.textContent = meta.melodyLabel;
+    if (musicRoomDescEl) musicRoomDescEl.textContent = meta.desc;
+    const trackEl = document.getElementById('musicTrackLabel');
+    if (trackEl) {
+      trackEl.textContent = `🎵 Сейчас играет: ${meta.label}`;
+    }
+  }
+
+  musicPopoverBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    unlockMusicOnce();
+    closePotPopover();
+    if (lightPopoverEl) lightPopoverEl.hidden = true;
+    if (levelPopoverEl) levelPopoverEl.hidden = true;
+    renderMusicPopover();
+    musicPopoverEl.hidden = !musicPopoverEl.hidden;
+  });
+
+  document.getElementById('closeMusicPopoverBtn').addEventListener('click', () => {
+    musicPopoverEl.hidden = true;
+  });
+
+  toggleMusicBtn.addEventListener('click', () => {
+    musicUnlocked = true;
+    state.musicOn = !state.musicOn;
+    syncAudioEngine();
+    renderMusicPopover();
+    renderHud();
+    saveState();
+  });
+
+  toggleSfxBtn.addEventListener('click', () => {
+    state.soundOn = !state.soundOn;
+    if (state.soundOn) SFX.water();
+    renderMusicPopover();
+    renderHud();
+    saveState();
+  });
+
+  gardenVolSlider.addEventListener('input', (e) => {
+    musicUnlocked = true;
+    const v = Number(e.target.value) / 100;
+    const mix = getRoomAudioMix();
+    mix.ambient = v;
+    state.gardenVolume = v;
+    gardenVolPctEl.textContent = `${Math.round(v * 100)}%`;
+    if (!state.musicOn && v > 0) state.musicOn = true;
+    syncAudioEngine();
+    renderMusicPopover();
+    renderHud();
+    saveState();
+  });
+
+  pianoVolSlider.addEventListener('input', (e) => {
+    musicUnlocked = true;
+    const v = Number(e.target.value) / 100;
+    const mix = getRoomAudioMix();
+    mix.melody = v;
+    state.pianoVolume = v;
+    pianoVolPctEl.textContent = `${Math.round(v * 100)}%`;
+    if (!state.musicOn && v > 0) state.musicOn = true;
+    syncAudioEngine();
+    renderMusicPopover();
+    renderHud();
+    saveState();
+  });
+
+  document.getElementById('closePopoverBtn').addEventListener('click', closePotPopover);
+  document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+  if (exitPreviewBtn) {
+    exitPreviewBtn.addEventListener('click', () => clearShopPreview());
+  }
+
+  document.querySelectorAll('.tool-btn').forEach((btn) => {
+    btn.addEventListener('click', () => openDrawer(btn.dataset.drawer));
+  });
+
+  document.querySelectorAll('.zone-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const z = tab.dataset.zone;
+      if (z && ZONES[z]) {
+        SFX.plant();
+        switchZone(z);
+      }
+    });
+  });
+
+  soundToggleBtn.addEventListener('click', () => {
+    musicUnlocked = true;
+    const turnOn = !(state.musicOn || state.soundOn);
+    state.musicOn = turnOn;
+    state.soundOn = turnOn;
+    syncAudioEngine();
+    renderMusicPopover();
+    renderHud();
+    saveState();
+    if (turnOn) SFX.water();
+  });
+
+  // Study Modal Events
+  document.getElementById('openStudyBtn').addEventListener('click', () => {
+    if (isShopPreviewActive()) return;
+    openStudyModal();
+  });
+  document.getElementById('closeStudyModalBtn').addEventListener('click', closeStudyModal);
+  studyModalEl.addEventListener('click', (e) => {
+    if (e.target === studyModalEl) closeStudyModal();
+  });
+
+  studyDropzoneEl.addEventListener('click', (e) => {
+    if (e.target.id === 'clearPreviewBtn') return;
+    studyFileInput.click();
+  });
+
+  studyFileInput.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files[0]) {
+      handleSelectedFile(e.target.files[0]);
+    }
+  });
+
+  document.getElementById('clearPreviewBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    clearPendingPhoto();
+  });
+
+  studyDropzoneEl.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    studyDropzoneEl.classList.add('dragover');
+  });
+  studyDropzoneEl.addEventListener('dragleave', () => studyDropzoneEl.classList.remove('dragover'));
+  studyDropzoneEl.addEventListener('drop', (e) => {
+    e.preventDefault();
+    studyDropzoneEl.classList.remove('dragover');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) handleSelectedFile(file);
+  });
+
+  // Paste screenshot with Ctrl+V when Study modal is open!
+  window.addEventListener('paste', (e) => {
+    if (studyModalEl.hidden) return;
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) handleSelectedFile(file);
+        break;
+      }
+    }
+  });
+
+  // Study Modal Tabs, Chat Input & Antigravity Claim Events
+  document.querySelectorAll('.study-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => setStudyTab(btn.dataset.studyTab));
+  });
+  document.querySelectorAll('.chat-kind-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeChatKind = btn.dataset.chatKind || 'Учебный чат в Gemini';
+      document.querySelectorAll('.chat-kind-pill').forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+  if (studyChatInputEl) {
+    studyChatInputEl.addEventListener('input', () => {
+      const len = studyChatInputEl.value.trim().length;
+      if (studyChatCharCountEl) {
+        studyChatCharCountEl.textContent = len >= 60 ? `${len} символов · готово к проверке ✨` : `${len} символов (нужно от 60)`;
+      }
+      updateStudySubmitButton();
+    });
+  }
+  if (clearChatInputBtn) {
+    clearChatInputBtn.addEventListener('click', () => {
+      if (studyChatInputEl) studyChatInputEl.value = '';
+      if (studyChatCharCountEl) studyChatCharCountEl.textContent = '0 символов (нужно от 60)';
+      studyStatusEl.hidden = true;
+      updateStudySubmitButton();
+    });
+  }
+  if (refreshAgentClaimsBtn) {
+    refreshAgentClaimsBtn.addEventListener('click', refreshAgentClaims);
+  }
+  if (claimAgentCodeBtn) {
+    claimAgentCodeBtn.addEventListener('click', () => {
+      const code = (agentCodeInputEl?.value || '').trim();
+      if (!code) {
+        showStudyStatus('warn', 'Введи код от Antigravity (например, SUN-4829) или нажми «🔄 Проверить».');
+        return;
+      }
+      claimAgentRewardByTarget({ claimCode: code });
+    });
+  }
+
+  // Initial & periodic check for waiting Antigravity verified rewards
+  pollPendingAgentClaims();
+  setInterval(pollPendingAgentClaims, 90000);
+
+  submitStudyBtn.addEventListener('click', handleSubmitStudy);
+
+  demoSunlightBtn.addEventListener('click', () => {
+    grantStudyReward({
+      tier: 'standard',
+      note: 'Пробный солнечный луч запущен!',
+      isBugHunter: false,
+      isDemo: true
+    });
+    closeStudyModal();
+    openStudyQuizModal({
+      topic: DEMO_STUDY_QUIZ.topic,
+      questions: DEMO_STUDY_QUIZ.questions,
+      isDemo: true
+    });
+  });
+
+  // Settings Modal Events
+  document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+  document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+  settingsModalEl.addEventListener('click', (e) => {
+    if (e.target === settingsModalEl) closeSettings();
+  });
+
+  document.getElementById('saveKeyBtn').addEventListener('click', () => {
+    const val = geminiKeyInput.value.trim();
+    if (val) {
+      localStorage.setItem(API_KEY_STORAGE, val);
+      showToast('🔑 Ключ Gemini Vision сохранён локально.');
+    } else {
+      localStorage.removeItem(API_KEY_STORAGE);
+      showToast('Включена локальная проверка фото.');
+    }
+  });
+
+  document.getElementById('exportSaveBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sun-greenhouse-save-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  const importSaveInput = document.getElementById('importSaveInput');
+  document.getElementById('importSaveBtn').addEventListener('click', () => importSaveInput.click());
+  importSaveInput.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const parsed = JSON.parse(r.result);
+        localStorage.setItem(SAVE_KEY, JSON.stringify(parsed));
+        state = loadState();
+        switchZone(state.currentZone || 'greenhouse');
+        renderHud();
+        if (activeDrawer) renderDrawerContent();
+        showToast('Сохранение загружено!');
+        closeSettings();
+      } catch {
+        showToast('Не удалось прочитать файл сохранения.');
+      }
+    };
+    r.readAsText(file);
+  });
+
+  document.getElementById('resetSaveBtn').addEventListener('click', () => {
+    if (!confirm('Точно сбросить оранжерею и начать сначала?')) return;
+    state = createInitialState();
+    saveState();
+    switchZone('greenhouse');
+    renderHud();
+    if (activeDrawer) renderDrawerContent();
+    closeSettings();
+    showToast('Оранжерея обновлена — начинаем с чистого утра!');
+  });
+
+  if (chestModalEl) {
+    chestModalEl.addEventListener('click', (e) => {
+      if (e.target === chestModalEl) closeChestModal();
+    });
+  }
+
+  if (closeCookingModalBtn) {
+    closeCookingModalBtn.addEventListener('click', closeCookingField);
+  }
+  if (cookingModalEl) {
+    cookingModalEl.addEventListener('click', (e) => {
+      if (e.target === cookingModalEl) closeCookingField();
+    });
+  }
+
+  // Keyboard Escape, Spacebar tap for chest, & 1-4/Enter for Study Bonus Quiz
+  window.addEventListener('keydown', (e) => {
+    if (quizModalEl && !quizModalEl.hidden && activeQuizSession) {
+      if (e.key === 'Escape') {
+        closeStudyQuizModal();
+        return;
+      }
+      if (!activeQuizSession.finished && activeQuizSession.answeredIdx === null && ['1', '2', '3', '4'].includes(e.key)) {
+        e.preventDefault();
+        answerStudyQuiz(Number(e.key) - 1);
+        return;
+      }
+      if (e.key === 'Enter' || e.code === 'Space') {
+        if (activeQuizSession.finished) {
+          e.preventDefault();
+          claimStudyQuizReward(false);
+          return;
+        }
+        if (activeQuizSession.answeredIdx !== null) {
+          e.preventDefault();
+          nextStudyQuizStep();
+          return;
+        }
+      }
+    }
+    if (e.code === 'Space' && chestModalEl && !chestModalEl.hidden && activeChestSession?.phase === 'tap') {
+      e.preventDefault();
+      handleChestInteractiveTap();
+      return;
+    }
+    if (e.key === 'Escape') {
+      closeStudyModal();
+      closeStudyQuizModal();
+      closeSettings();
+      closeChestModal();
+      closeCookingField();
+      closePotPopover();
+      if (lightPopoverEl) lightPopoverEl.hidden = true;
+      musicPopoverEl.hidden = true;
+      if (levelPopoverEl) levelPopoverEl.hidden = true;
+      closeDrawer();
+    }
+  });
+
+  // PWA Install Prompt
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installPwaBtn.hidden = false;
+  });
+
+  installPwaBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installPwaBtn.hidden = true;
+  });
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // ===== Boot =====
+  lastNotifiedReadyAch = getReadyAchievements().length;
+  syncStageRect();
+  initMotes();
+  tickCatWandering();
+  switchZone(state.currentZone || 'greenhouse');
+  tickGame();
+  saveState();
+
+  if (notifyV18HashReset) {
+    showToast('☀️ Прошлое фото разблокировано! Закинь его ещё раз — ИИ честно пересчитает награду, а прогресс сохраняется.');
+  }
+
+  window.addEventListener('beforeunload', saveState);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) saveState();
+  });
+
+  setInterval(tickGame, 1000);
+  setInterval(saveState, 8000);
+  // Lively drop spawner ONLY during earned Pomodoro break (every ~4.5s)
+  setInterval(() => {
+    if (document.hidden || !isBreakActive()) return;
+    if ((state.breakDropsLeft || 0) <= 0) return;
+    if (Math.random() < 0.88) spawnBreakDrop();
+  }, 4500);
+})();

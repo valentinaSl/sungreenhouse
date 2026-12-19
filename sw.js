@@ -1,0 +1,133 @@
+const CACHE_NAME = 'sun-greenhouse-v47';
+const ASSETS = [
+  './',
+  './index.html',
+  './style.css',
+  './music.js',
+  './app.js',
+  './manifest.json',
+  './assets/greenhouse-bg.jpg',
+  './assets/bg-bouquets.jpg',
+  './assets/bg-kitchen.jpg',
+  './assets/bg-cafe.jpg',
+  './assets/bg-home.jpg',
+  './assets/sunlight-icon.png',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/cat-peach.png',
+  './assets/cat-zefir.png',
+  './assets/cat-baron.png',
+  './assets/cat-muffin.png',
+  './assets/cat-minty.png',
+  './assets/cat-mochi.png',
+  './assets/cat-noir.png',
+  './assets/cat-yuzu.png',
+  './assets/cat-stella.png',
+  './assets/cat-secret1.png',
+  './assets/cat-secret2.png',
+  './assets/cat-secret3.png',
+  './assets/guest-student.png',
+  './assets/guest-artist.png',
+  './assets/guest-granny.png',
+  './assets/guest-musician.png',
+  './assets/guest-astrologer.png',
+  './assets/guest-student-full.png',
+  './assets/guest-artist-full.png',
+  './assets/guest-granny-full.png',
+  './assets/guest-musician-full.png',
+  './assets/guest-astrologer-full.png',
+  './assets/avatar-hero.png',
+  './assets/avatar-outfit-cozy.png',
+  './assets/avatar-outfit-florist.png',
+  './assets/avatar-outfit-barista.png',
+  './assets/avatar-outfit-bonnet.png',
+  './assets/avatar-outfit-wreath.png',
+  './assets/avatar-outfit-star.png',
+  './assets/avatar-hair-waves.png',
+  './assets/avatar-hair-high_bun.png',
+  './assets/avatar-hair-buns.png',
+  './assets/avatar-hair-bob.png',
+  './assets/avatar-hair-braids.png',
+  './assets/avatar-hair-bonnet_hair.png',
+  './assets/avatar-hair-beret_hair.png',
+  './assets/decor-gh-lantern.png',
+  './assets/decor-bq-easel.png',
+  './assets/decor-bq-wreath.png',
+  './assets/decor-kt-cakestand.png',
+  './assets/decor-kt-herbs.png',
+  './assets/decor-cf-menu.png',
+  './assets/decor-cf-lamp.png',
+  './assets/decor-butterfly-pink.png',
+  './assets/decor-butterfly-blue.png',
+  './assets/style-kt-porcelain.png',
+  './assets/style-kt-copper.png',
+  './assets/style-bq-silk.png',
+  './assets/style-bq-royal.png',
+  './assets/style-cf-lace.png',
+  './assets/style-cf-porcelain.png',
+  './assets/decor-hm-plush.png',
+  './assets/decor-hm-books.png',
+  './assets/decor-hm-mobile.png',
+  './assets/bouquet-pastel.png',
+  './assets/bouquet-summer.png',
+  './assets/bouquet-royal.png',
+  './assets/dish-tart.png',
+  './assets/dish-tea.png',
+  './assets/dish-soup.png',
+  './assets/dish-lemoncake.png',
+  './assets/dish-peachpie.png',
+  './assets/dish-cattreat.png',
+  './assets/plant-sprout.png',
+  './assets/plant-peony.png',
+  './assets/plant-lavender.png',
+  './assets/plant-strawberry.png',
+  './assets/plant-tomato.png',
+  './assets/plant-chamomile.png',
+  './assets/plant-lemon.png',
+  './assets/plant-sakura.png',
+  './assets/plant-lotus.png',
+  './assets/plant-blueberry.png',
+  './assets/plant-tulip.png',
+  './assets/plant-hydrangea.png',
+  './assets/plant-peach.png',
+  './assets/plant-starflower.png',
+  './assets/plant-rainbowrose.png',
+  './assets/chest-wood.png',
+  './assets/chest-floral.png',
+  './assets/chest-sun.png',
+  './assets/decor-vase.png',
+  './assets/decor-can-pink.png',
+  './assets/decor-can-gold.png',
+  './assets/decor-rug.png',
+  './assets/decor-garland.png',
+  './assets/decor-tablecloth.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  event.respondWith(
+    fetch(new Request(event.request, { cache: 'no-cache' }))
+      .then((resp) => {
+        const copy = resp.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return resp;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});
