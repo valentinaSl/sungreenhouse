@@ -557,6 +557,8 @@
 
   const MAX_GROWTH_BUFF_MS = 60 * 60 * 1000; // Макс. 60 минут временного бафа «Рост ×2»
   const MAX_COIN_BUFF_MS = 45 * 60 * 1000;   // Макс. 45 минут временного бафа на монеты
+  const CAFE_GUEST_MIN_COOLDOWN_MS = 12 * 60 * 1000; // Минимум 12 мин паузы после ухода гостя
+  const CAFE_GUEST_MAX_COOLDOWN_MS = 22 * 60 * 1000; // Максимум 22 мин паузы до нового гостя
   const BASE_POT_COUNT = 6;
   const MAX_POT_COUNT = 9;
 
@@ -1263,6 +1265,7 @@
       },
       cafe: {
         seats: [null, null],
+        seatCooldowns: [0, 0],
         friendship: { student: 0, artist: 0, granny: 0, musician: 0, astrologer: 0 },
         totalServed: 0,
         lastCatTipAt: 0
@@ -1618,6 +1621,9 @@
             if (seat.orderKind === 'bouquet') return null; // Legacy pre-bouquet-shop seat
             return { phase: 'ordering', progress: 0, payout: 0, ...seat };
           }),
+          seatCooldowns: Array.isArray(parsed.cafe?.seatCooldowns) && parsed.cafe.seatCooldowns.length === 2
+            ? parsed.cafe.seatCooldowns.map((t) => Math.max(0, Number(t) || 0))
+            : [0, 0],
           friendship: { ...base.cafe.friendship, ...(parsed.cafe?.friendship || {}) }
         },
         roomDecor: {
@@ -5403,8 +5409,11 @@
       .map((r) => r.id);
   }
 
-  function syncRoomVisitors() {
+  function syncRoomVisitors(now = Date.now()) {
     const nightClosed = isNightShiftMode();
+    if (!Array.isArray(state.cafe.seatCooldowns) || state.cafe.seatCooldowns.length !== 2) {
+      state.cafe.seatCooldowns = [0, 0];
+    }
     // 1. Sync Café Guests (ONLY food/drinks from Kitchen, OR cat-visit if basket/food is empty & cats exist!)
     const unlockedGuests = getUnlockedGuests();
     const availDishes = getAvailableDishIdsForGuests();
@@ -5436,6 +5445,9 @@
       const wantCount = (hasAnyReadyDishes() || presentCats.length > 0 || availDishes.length >= 2) ? 2 : 1;
       for (let i = 0; i < wantCount; i++) {
         if (state.cafe.seats[i]) continue;
+        // Respect cozy pause between guests so tables aren't packed 24/7!
+        if ((state.cafe.seatCooldowns[i] || 0) > now) continue;
+        state.cafe.seatCooldowns[i] = 0;
         const otherId = state.cafe.seats[i === 0 ? 1 : 0]?.guestId;
         const gPool = unlockedGuests.filter((g) => g.id !== otherId);
         const chosen = (gPool.length > 0 ? gPool : unlockedGuests)[Math.floor(Math.random() * (gPool.length > 0 ? gPool : unlockedGuests).length)];
@@ -5446,7 +5458,8 @@
       }
     } else if (!nightClosed && presentCats.length > 0) {
       // Pantry empty, but cats are here! 1 guest visits specifically to pet the cats!
-      if (!state.cafe.seats[0]) {
+      if (!state.cafe.seats[0] && (state.cafe.seatCooldowns[0] || 0) <= now) {
+        state.cafe.seatCooldowns[0] = 0;
         const chosen = unlockedGuests[Math.floor(Math.random() * unlockedGuests.length)];
         const targetCat = (cafeCats.length > 0 ? cafeCats : presentCats)[0];
         state.cafe.seats[0] = { guestId: chosen.id, orderKind: 'catVisit', orderId: targetCat.id, phase: 'ordering', progress: 0, payout: 16 };
@@ -5537,8 +5550,15 @@
     addXp(24);
     SFX.sunburst();
 
+    const waitMs = CAFE_GUEST_MIN_COOLDOWN_MS + Math.floor(Math.random() * (CAFE_GUEST_MAX_COOLDOWN_MS - CAFE_GUEST_MIN_COOLDOWN_MS));
+    const waitMin = Math.round(waitMs / 60000);
+    if (!Array.isArray(state.cafe.seatCooldowns) || state.cafe.seatCooldowns.length !== 2) {
+      state.cafe.seatCooldowns = [0, 0];
+    }
+    state.cafe.seatCooldowns[seatIdx] = Date.now() + waitMs;
+
     const quote = guest ? guest.quotes[Math.floor(Math.random() * guest.quotes.length)] : 'Было невероятно вкусно!';
-    showToast(`☕ ${guest?.name || 'Гость'}: «${quote}» (+${payout} 🪙, дружба ♥ ${state.cafe.friendship[guest?.id] || 1}/5)`);
+    showToast(`☕ ${guest?.name || 'Гость'}: «${quote}» (+${payout} 🪙, дружба ♥ ${state.cafe.friendship[guest?.id] || 1}/5) · столик свободен ~${waitMin} мин`);
     spawnFx(seatIdx === 0 ? 66 : 84, 40, `+${payout} 🪙 · ♥`);
 
     state.cafe.seats[seatIdx] = null;
@@ -5962,6 +5982,9 @@
       });
 
       if (!anyGuest) {
+        const nowCafe = Date.now();
+        const activeCooldowns = (state.cafe?.seatCooldowns || []).filter((t) => t > nowCafe);
+        const nextArrivalMs = activeCooldowns.length > 0 ? Math.min(...activeCooldowns) - nowCafe : 0;
         const sign = document.createElement('div');
         if (isNightShiftMode()) {
           sign.className = 'cafe-empty-sign night-closed-sign';
@@ -5971,6 +5994,9 @@
             <button type="button" class="btn-soft small night-reopen-btn">☀️ Открыть с рассветом</button>
           `;
           sign.querySelector('.night-reopen-btn').addEventListener('click', () => selectGlobalLight('home:morning'));
+        } else if (nextArrivalMs > 0) {
+          sign.className = 'cafe-empty-sign';
+          sign.innerHTML = `<strong>☕ Столики отдыхают</strong>Предыдущие гости ушли довольные! Следующий гость заглянет через ~${formatGrowTime(nextArrivalMs / 1000)}.`;
         } else {
           sign.className = 'cafe-empty-sign';
           sign.innerHTML = '<strong>☕ Кафешка пока тихая</strong>Вырасти урожай в корзинку или позови котиков — гости сразу заглянут на угощения и погладить пушистиков 🐾';
@@ -7871,6 +7897,50 @@
         : `В Кафешке гости заказывают блюда и чай с 🍲 Кухни. Гости заходят, когда есть урожай/еда или когда в оранжерее есть котики 🐾. Обслужено гостей: ${state.cafe.totalServed || 0}.`;
       drawerBodyEl.appendChild(intro);
 
+      // Show live table status (guest or cooldown pause between visits)
+      const hTables = document.createElement('div');
+      hTables.className = 'shop-section-title';
+      hTables.textContent = '🪑 Столики сейчас';
+      drawerBodyEl.appendChild(hTables);
+      for (let si = 0; si < 2; si += 1) {
+        const s = state.cafe?.seats?.[si];
+        const cdUntil = state.cafe?.seatCooldowns?.[si] || 0;
+        const row = document.createElement('div');
+        row.className = 'item-card';
+        if (s && CAFE_GUESTS[s.guestId]) {
+          const g = CAFE_GUESTS[s.guestId];
+          const phaseTxt = s.phase === 'done'
+            ? `Оставил +${s.payout} 🪙 — забери чаевые!`
+            : s.phase === 'eating'
+              ? `Кушает · осталось ~${formatGrowTime(((1 - (s.progress || 0)) * (s.eatSec || 1500)) / getGrowthSpeedMultiplier())}`
+              : (s.orderKind === 'catVisit' ? 'Зашёл погладить котиков 🐾' : `Заказал: ${KITCHEN_RECIPES[s.orderId]?.name || 'блюдо'}`);
+          row.innerHTML = `
+            <div class="item-thumb"><img src="${g.img}" alt="${g.name}" /></div>
+            <div class="item-meta">
+              <div class="item-title">Столик ${si + 1} · ${g.name}</div>
+              <div class="item-desc">${phaseTxt}</div>
+            </div>
+          `;
+        } else if (cdUntil > now) {
+          row.innerHTML = `
+            <div class="item-thumb" style="font-size:26px">🪑</div>
+            <div class="item-meta">
+              <div class="item-title">Столик ${si + 1} · Свободен <span class="mini-badge">пауза</span></div>
+              <div class="item-desc">Следующий гость заглянет через ~${formatGrowTime((cdUntil - now) / 1000)}.</div>
+            </div>
+          `;
+        } else {
+          row.innerHTML = `
+            <div class="item-thumb" style="font-size:26px">🪑</div>
+            <div class="item-meta">
+              <div class="item-title">Столик ${si + 1} · Свободен</div>
+              <div class="item-desc">${isNightShiftMode() ? 'Закрыто до рассвета 🌙' : 'Ждёт новых гостей (придут, когда есть еда или котики).'}</div>
+            </div>
+          `;
+        }
+        drawerBodyEl.appendChild(row);
+      }
+
       const h1 = document.createElement('div');
       h1.className = 'shop-section-title';
       h1.textContent = '📖 Альбом гостей (новые VIP открываются с уровнями!)';
@@ -9170,7 +9240,9 @@
       return (state.bouquetQueue || []).some((s) => s && s.recipeId && s.progress < 1);
     }
     if (zone === 'cafe') {
-      return (state.cafe?.seats || []).some((s) => s && s.phase === 'eating');
+      const nowC = Date.now();
+      return (state.cafe?.seats || []).some((s) => s && s.phase === 'eating') ||
+        (state.cafe?.seatCooldowns || []).some((t) => t > nowC);
     }
     return false;
   }
@@ -9227,7 +9299,7 @@
         }
       });
       // 3. Bouquet Crafting disabled in v60 (no background bouquet timers)
-      // 4. Café Guests Eating (synced!)
+      // 4. Café Guests Eating + Arrival Cooldowns (synced!)
       (state.cafe?.seats || []).forEach((seat) => {
         if (seat && seat.phase === 'eating') {
           seat.progress = Math.min(1, (seat.progress || 0) + (dtSec * speed) / (seat.eatSec || 1500));
@@ -9237,6 +9309,19 @@
           }
         }
       });
+      if (Array.isArray(state.cafe?.seatCooldowns)) {
+        let seatReadyToSpawn = false;
+        for (let i = 0; i < 2; i += 1) {
+          if (!state.cafe.seats?.[i] && state.cafe.seatCooldowns[i] > 0 && now >= state.cafe.seatCooldowns[i]) {
+            state.cafe.seatCooldowns[i] = 0;
+            seatReadyToSpawn = true;
+          }
+        }
+        if (seatReadyToSpawn) {
+          syncRoomVisitors(now);
+          if (state.currentZone === 'cafe') anyRoomProgressFinished = true;
+        }
+      }
       // 5. Urgent Order & 48h Window Dust Penalty (-15 coins/h down to 0, -1 guest heart/24h; paused under Freeze/Vacation!)
       if (protectedNow) {
         state.lastCleanedAt = (state.lastCleanedAt || now) + dtMs;
