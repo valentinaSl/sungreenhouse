@@ -575,25 +575,31 @@
   ];
 
   // Perspective wooden potting table layouts (player can rearrange pots via Shop!)
-  // Verified against greenhouse-bg.jpg 5%-grid tabletop polygon (all pot bases strictly inside wooden surface!)
+  // Verified against greenhouse-bg.jpg 5%-grid tabletop polygon (all 6 smaller pot bases strictly inside wooden surface!)
   const POT_LAYOUTS = {
     diamond: [
-      { left: '49.2%', bottom: '25.8%', width: '8.4%', z: 14, pillTop: true },
-      { left: '61.2%', bottom: '24.8%', width: '8.4%', z: 14, pillTop: true },
-      { left: '59.8%', bottom: '13.8%', width: '8.8%', z: 16 },
-      { left: '72.2%', bottom: '12.8%', width: '8.8%', z: 17 }
+      { left: '48.2%', bottom: '27.2%', width: '6.1%', z: 14, pillTop: true },
+      { left: '59.8%', bottom: '27.6%', width: '6.1%', z: 14, pillTop: true },
+      { left: '55.2%', bottom: '19.0%', width: '6.4%', z: 15, pillTop: true },
+      { left: '67.6%', bottom: '20.4%', width: '6.4%', z: 15, pillTop: true },
+      { left: '62.0%', bottom: '10.6%', width: '6.7%', z: 16 },
+      { left: '75.2%', bottom: '13.8%', width: '6.7%', z: 17 }
     ],
     line: [
-      { left: '49.0%', bottom: '25.8%', width: '8.2%', z: 14, pillTop: true },
-      { left: '56.5%', bottom: '22.5%', width: '8.4%', z: 15, pillTop: true },
-      { left: '63.8%', bottom: '15.2%', width: '8.6%', z: 16 },
-      { left: '72.2%', bottom: '12.8%', width: '8.8%', z: 17 }
+      { left: '47.8%', bottom: '27.0%', width: '6.2%', z: 14, pillTop: true },
+      { left: '53.6%', bottom: '22.4%', width: '6.4%', z: 15, pillTop: true },
+      { left: '59.8%', bottom: '17.2%', width: '6.6%', z: 16, pillTop: true },
+      { left: '66.0%', bottom: '11.8%', width: '6.9%', z: 17 },
+      { left: '62.2%', bottom: '24.6%', width: '6.4%', z: 14, pillTop: true },
+      { left: '73.2%', bottom: '17.4%', width: '6.7%', z: 16 }
     ],
     corners: [
-      { left: '48.8%', bottom: '26.2%', width: '8.3%', z: 14, pillTop: true },
-      { left: '61.5%', bottom: '25.2%', width: '8.3%', z: 14, pillTop: true },
-      { left: '58.8%', bottom: '13.6%', width: '8.8%', z: 16 },
-      { left: '73.5%', bottom: '13.2%', width: '8.8%', z: 17 }
+      { left: '47.5%', bottom: '27.4%', width: '6.2%', z: 14, pillTop: true },
+      { left: '60.4%', bottom: '28.0%', width: '6.2%', z: 14, pillTop: true },
+      { left: '53.8%', bottom: '19.8%', width: '6.5%', z: 15, pillTop: true },
+      { left: '69.2%', bottom: '21.6%', width: '6.5%', z: 15, pillTop: true },
+      { left: '60.8%', bottom: '10.6%', width: '6.9%', z: 17 },
+      { left: '76.2%', bottom: '14.2%', width: '6.9%', z: 17 }
     ]
   };
 
@@ -619,9 +625,9 @@
       { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/decor-tablecloth.png', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
     ],
     layout: [
-      { id: 'diamond', name: 'Классический ромб', price: 0, icon: '💠', swatch: 'linear-gradient(135deg,#faf3e6,#efe0c6)', desc: '4 горшочка в шахматном порядке.' },
-      { id: 'line', name: 'Уютный ряд вдоль стола', price: 80, icon: '📐', swatch: 'linear-gradient(135deg,#f6f1e8,#e2ebd8)', desc: 'Переставить горшочки ровной витринной линией.' },
-      { id: 'corners', name: 'По углам стола', price: 95, icon: '🌿', swatch: 'linear-gradient(135deg,#f9efe8,#f4dce0)', desc: 'Широкая расстановка горшков по четырём углам.' }
+      { id: 'diamond', name: 'Классический ромб', price: 0, icon: '💠', swatch: 'linear-gradient(135deg,#faf3e6,#efe0c6)', desc: '6 горшочков аккуратной сеткой 2×3 на столе.' },
+      { id: 'line', name: 'Уютный ряд вдоль стола', price: 80, icon: '📐', swatch: 'linear-gradient(135deg,#f6f1e8,#e2ebd8)', desc: 'Переставить 6 горшочков витринными линиями.' },
+      { id: 'corners', name: 'По краям стола', price: 95, icon: '🌿', swatch: 'linear-gradient(135deg,#f9efe8,#f4dce0)', desc: 'Широкая расстановка 6 горшочков по периметру стола.' }
     ],
     pots: [
       { id: 'classic', name: 'Классическая керамика', price: 0, icon: '🪴', swatch: 'linear-gradient(135deg,#e8c6a6,#b8cdb5)', desc: 'Природные терракотовые и шалфейные горшочки.' },
@@ -1138,6 +1144,8 @@
         { plantId: null, progress: 0, readyAt: 0, wilted: false },
         { plantId: null, progress: 0, readyAt: 0, wilted: false },
         { plantId: null, progress: 0, readyAt: 0, wilted: false },
+        { plantId: null, progress: 0, readyAt: 0, wilted: false },
+        { plantId: null, progress: 0, readyAt: 0, wilted: false },
         { plantId: null, progress: 0, readyAt: 0, wilted: false }
       ],
       basket: {
@@ -1406,14 +1414,13 @@
       merged.cloudRestoreId = Math.max(0, Number(parsed.cloudRestoreId) || 0);
       const basketTotal = Object.values(merged.basket).reduce((a, b) => a + (Number(b) || 0), 0);
       merged.totalHarvests = Math.max(Number(parsed.totalHarvests || 0), Math.floor(basketTotal / 2));
-      if (!Array.isArray(merged.pots) || merged.pots.length !== 4) {
-        merged.pots = base.pots;
-      } else {
-        merged.pots = merged.pots.map((p) => {
-          const readyAt = p.plantId && p.progress >= 1 ? (Number(p.readyAt) || nowInit) : 0;
-          return { plantId: p.plantId || null, progress: Number(p.progress) || 0, readyAt, wilted: Boolean(p.wilted) };
-        });
-      }
+      const rawPots = Array.isArray(parsed.pots) ? parsed.pots : [];
+      merged.pots = Array.from({ length: 6 }, (_, i) => {
+        const p = rawPots[i];
+        if (!p || typeof p !== 'object') return { plantId: null, progress: 0, readyAt: 0, wilted: false };
+        const readyAt = p.plantId && p.progress >= 1 ? (Number(p.readyAt) || nowInit) : 0;
+        return { plantId: p.plantId || null, progress: Number(p.progress) || 0, readyAt, wilted: Boolean(p.wilted) };
+      });
       merged.kitchenQueue = (merged.kitchenQueue || []).map((s) => ({
         ...s,
         readyAt: s.recipeId && s.progress >= 1 ? (Number(s.readyAt) || nowInit) : 0,
@@ -2095,6 +2102,7 @@
     syncRoomVisitors();
     renderHud();
     renderRoomScene();
+    if (urgentPopoverEl) urgentPopoverEl.hidden = true;
     if (streakPopoverEl && !streakPopoverEl.hidden) renderStreakPopover();
     if (activeDrawer) renderDrawerContent();
     checkAchievementToast();
@@ -2374,6 +2382,12 @@
   const levelPopoverBtn = document.getElementById('levelPopoverBtn');
   const levelPopoverEl = document.getElementById('levelPopover');
   const levelPopoverBodyEl = document.getElementById('levelPopoverBody');
+  const urgentHudBtn = document.getElementById('urgentHudBtn');
+  const urgentHudImgEl = document.getElementById('urgentHudImg');
+  const urgentHudTimeEl = document.getElementById('urgentHudTime');
+  const urgentHudDotEl = document.getElementById('urgentHudDot');
+  const urgentPopoverEl = document.getElementById('urgentPopover');
+  const urgentPopoverBodyEl = document.getElementById('urgentPopoverBody');
   const levelBadgeEl = document.getElementById('levelBadge');
   const xpFillEl = document.getElementById('xpFill');
   const xpTextEl = document.getElementById('xpText');
@@ -2745,6 +2759,7 @@
           : `🔥 Серия учёбы: ${stDays} дн. · Нажми, чтобы увидеть заказ дня, заморозку и каникулы`;
       if (streakPopoverEl && !streakPopoverEl.hidden) renderStreakPopover();
     }
+    renderUrgentHud(now);
     if (sceneStageEl) {
       sceneStageEl.classList.toggle('windows-dusty', Boolean(state.windowsDusty));
     }
@@ -2847,6 +2862,76 @@
     return { outfit, hairstyle };
   }
 
+  function renderUrgentHud(now = Date.now()) {
+    if (!urgentHudBtn) return;
+    const uo = ensureUrgentOrder(now);
+    const active = Boolean(uo && uo.kind === 'dish' && !uo.completed && !uo.expired && !isNightShiftMode());
+    if (!active) {
+      urgentHudBtn.hidden = true;
+      if (urgentPopoverEl && !urgentPopoverEl.hidden) urgentPopoverEl.hidden = true;
+      return;
+    }
+    const uInfo = getOrderItemInfo('dish', uo.itemId);
+    const uGuest = CAFE_GUESTS[uo.guestId] || CAFE_GUESTS.student;
+    if (!uInfo) {
+      urgentHudBtn.hidden = true;
+      return;
+    }
+    const uRem = Math.max(0, (uo.expiresAt || now) - now);
+    const ready = uInfo.have > 0;
+    urgentHudBtn.hidden = false;
+    urgentHudBtn.classList.toggle('ready-urgent', ready);
+    if (urgentHudImgEl) {
+      urgentHudImgEl.src = uInfo.img;
+      urgentHudImgEl.alt = uInfo.name;
+    }
+    if (urgentHudTimeEl) {
+      urgentHudTimeEl.textContent = ready ? 'Отдать!' : (isTimeProtected(now) ? '🧊' : formatCountdownShort(uRem));
+    }
+    if (urgentHudDotEl) urgentHudDotEl.hidden = !ready;
+    urgentHudBtn.title = `⚡ Заказ дня: ${uGuest.name} ждёт «${uInfo.name}» (×2 🪙 + 🎁) · ${isTimeProtected(now) ? 'на паузе' : `осталось ${formatCountdownShort(uRem)}`}`;
+    if (urgentPopoverEl && !urgentPopoverEl.hidden) renderUrgentPopover(now);
+  }
+
+  function renderUrgentPopover(now = Date.now()) {
+    if (!urgentPopoverBodyEl) return;
+    const uo = ensureUrgentOrder(now);
+    if (!uo || uo.kind !== 'dish' || uo.completed || uo.expired) {
+      urgentPopoverBodyEl.innerHTML = '<div class="streak-card streak-card-done"><div class="streak-card-title">⚡ Заказ дня завершён</div><div class="streak-card-sub">Новый срочный заказ появится завтра!</div></div>';
+      return;
+    }
+    const uInfo = getOrderItemInfo('dish', uo.itemId);
+    const uGuest = CAFE_GUESTS[uo.guestId] || CAFE_GUESTS.student;
+    if (!uInfo) return;
+    const uRem = Math.max(0, (uo.expiresAt || now) - now);
+    const ready = uInfo.have > 0;
+    urgentPopoverBodyEl.innerHTML = `
+      <div class="urgent-pop-card${ready ? ' ready-urgent' : ''}">
+        <img class="urgent-pop-img" src="${uInfo.img}" alt="${uInfo.name}" />
+        <div class="urgent-pop-info">
+          <div class="urgent-pop-name">${uInfo.name}</div>
+          <div class="urgent-pop-sub">Заказал(а): <strong>${uGuest.name}</strong> · готово: ${uInfo.have}</div>
+          <div class="urgent-pop-reward">Награда: <strong>×2 🪙 + 🎁 Уютный сундук</strong></div>
+          <div class="urgent-pop-timer">${isTimeProtected(now) ? '🧊 На паузе (заморозка / каникулы)' : `⏳ Осталось: ${formatCountdownShort(uRem)}`}</div>
+        </div>
+      </div>
+      <div class="urgent-pop-actions">
+        <button type="button" class="btn-soft small ${ready ? 'chest-open-btn' : ''}" id="urgentPopActionBtn">
+          ${ready ? '⚡ Отдать заказ сейчас!' : '🍲 Приготовить на Кухне'}
+        </button>
+      </div>
+    `;
+    const actBtn = document.getElementById('urgentPopActionBtn');
+    if (actBtn) {
+      actBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (urgentPopoverEl) urgentPopoverEl.hidden = true;
+        if (ready) fulfillUrgentOrder();
+        else { switchZone('kitchen'); openDrawer('kitchen'); }
+      });
+    }
+  }
+
   function renderHeroAvatar(zoneOverride = null) {
     if (!heroLayerEl) return;
     const zone = zoneOverride || getPreviewRoom();
@@ -2860,14 +2945,13 @@
     hero.style.left = spot.left;
     hero.style.bottom = spot.bottom;
     hero.style.width = spot.width;
-    hero.title = 'Нажми, чтобы открыть 👗 Гардероб хозяйки';
+    hero.title = 'Нажми, чтобы открыть 👗 Гардероб';
     hero.innerHTML = `
-      <div class="home-avatar-accessory">${outfit.badge}</div>
+      <div class="home-avatar-hover-tip">👗 Гардероб</div>
       <div class="standing-guest-figure home-avatar-figure">
         <div class="standing-guest-shadow" aria-hidden="true"></div>
         ${renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite')}
       </div>
-      <div class="cafe-guest-name">${state.home?.avatarName || 'Хозяйка'}</div>
     `;
     hero.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -5413,7 +5497,7 @@
 
         const spot = document.createElement('button');
         spot.type = 'button';
-        spot.className = `stove-hotspot station-${stId}${activeRecipe ? (done ? ' ready' : ' cooking') : ''}`;
+        spot.className = `stove-hotspot station-${stId}${activeRecipe ? (done ? ' ready' : ' cooking') : ''}${stirReady ? ' stir-ready' : ''}`;
         spot.style.left = st.left;
         spot.style.top = st.top;
         spot.style.width = st.width;
@@ -5423,20 +5507,19 @@
           : `Нажми на ${st.name.toLowerCase()}, чтобы открыть поле готовки`;
 
         let pillHtml = '';
-        let hoverTipHtml = '';
         const spoiled = Boolean(activeRecipe && done && slot.spoiled);
         const remExpireMs = activeRecipe && done && !spoiled && slot.readyAt ? Math.max(0, EXPIRY_24H_MS - (nowMs - slot.readyAt)) : EXPIRY_24H_MS;
         const warnExpire = Boolean(activeRecipe && done && !spoiled && !isTimeProtected(nowMs) && remExpireMs <= WARN_6H_MS);
         if (spoiled) {
-          pillHtml = `<span class="stove-pill spoiled-pill">💨 Подгорело — убрать</span>`;
+          pillHtml = `<span class="stove-pill spoiled-pill">💨 Подгорело (${activeRecipe.name}) — убрать</span>`;
         } else if (activeRecipe && done) {
-          pillHtml = `<span class="stove-pill done-pill${warnExpire ? ' warn-pill' : ''}"><img src="${activeRecipe.img}" alt="" />${warnExpire ? '⚠️ Забрать скорей!' : '✨ Забрать!'}</span>`;
-          hoverTipHtml = `<span class="expire-hover-tip">${isTimeProtected(nowMs) ? '🧊 Заморозка — не подгорит' : `⏳ До подгорания: ${formatCountdownShort(remExpireMs)}`}</span>`;
+          const expText = isTimeProtected(nowMs) ? '🧊 Заморозка — не подгорит' : `⏳ До подгорания: ${formatCountdownShort(remExpireMs)}`;
+          pillHtml = `<span class="stove-pill done-pill${warnExpire ? ' warn-pill' : ''}"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />${warnExpire ? `⚠️ Скорей: ${activeRecipe.name}` : `✨ Забрать: ${activeRecipe.name}`}</span><span class="stove-expire-sub">${expText}</span></span>`;
         } else if (activeRecipe) {
           const remSec = Math.ceil(((1 - slot.progress) * (activeRecipe.cookSec || 1800)) / speed);
           pillHtml = stirReady
-            ? `<span class="stove-pill stir-ready"><img src="${activeRecipe.img}" alt="" />🥄 Помешать · ${formatGrowTime(remSec)}</span>`
-            : `<span class="stove-pill"><img src="${activeRecipe.img}" alt="" />🔥 ${formatGrowTime(remSec)}</span>`;
+            ? `<span class="stove-pill stir-ready"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />🥄 Помешать: ${activeRecipe.name} · ${formatGrowTime(remSec)}</span></span>`
+            : `<span class="stove-pill"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />${activeRecipe.name} · 🔥 ${formatGrowTime(remSec)}</span></span>`;
         } else {
           pillHtml = `<span class="stove-pill">${st.emoji} ${st.name}</span>`;
         }
@@ -5444,7 +5527,7 @@
         const steamHtml = spoiled
           ? '<span class="burnt-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>'
           : (activeRecipe && st.steam ? '<span class="stove-steam" aria-hidden="true"><i></i><i></i><i></i></span>' : '');
-        spot.innerHTML = `${hoverTipHtml}${steamHtml}${pillHtml}`;
+        spot.innerHTML = `${steamHtml}${pillHtml}`;
 
         spot.addEventListener('click', () => {
           if (isShopPreviewActive()) return;
@@ -5485,15 +5568,6 @@
         el.addEventListener('click', () => openDrawer('kitchen'));
         roomLayerEl.appendChild(el);
       });
-
-      const cta = document.createElement('button');
-      cta.type = 'button';
-      cta.className = 'room-action-pill';
-      cta.style.left = '65%';
-      cta.style.top = '77%';
-      cta.textContent = '📖 Книга рецептов кухни';
-      cta.addEventListener('click', () => openDrawer('kitchen'));
-      roomLayerEl.appendChild(cta);
       return;
     }
 
@@ -5519,6 +5593,7 @@
 
         if (seat.orderKind === 'catVisit') {
           const catObj = CATS[seat.orderId];
+          wrap.classList.add('guest-action-ready');
           wrap.innerHTML = `
             <div class="cafe-order-bubble ready-order">
               <div class="cafe-order-top"><span>🐾 Зашёл к котикам!</span></div>
@@ -5532,6 +5607,7 @@
             e.stopPropagation();
             serveCafeGuest(idx);
           });
+          wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => serveCafeGuest(idx));
         } else {
           const info = getOrderItemInfo('dish', seat.orderId);
           if (!info) return;
@@ -5545,7 +5621,12 @@
               <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
               <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
             `;
+            wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
+              const q = guest.quotes[Math.floor(Math.random() * guest.quotes.length)];
+              showToast(`💬 ${guest.name} (${guest.role}): «${q}»`);
+            });
           } else if (seat.phase === 'done') {
+            wrap.classList.add('guest-action-ready');
             wrap.innerHTML = `
               <div class="cafe-order-bubble ready-order">
                 <div class="cafe-order-top"><img src="${info.img}" alt="${info.name}" /><span>Было вкусно!</span></div>
@@ -5559,9 +5640,11 @@
               e.stopPropagation();
               collectCafeSeat(idx);
             });
+            wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => collectCafeSeat(idx));
           } else {
             const estPayout = Math.round(info.baseCoins * 1.25 * (1 + Math.min(5, friendLvl) * 0.12 + (guest.tipBonus || 0)) * getCafeTipMultiplier() * (1 + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier());
             const hasItem = info.have > 0;
+            if (hasItem) wrap.classList.add('guest-action-ready');
             wrap.innerHTML = `
               <div class="cafe-order-bubble ${hasItem ? 'ready-order' : ''}">
                 <div class="cafe-order-top"><img src="${info.img}" alt="${info.name}" /><span>${info.name}</span></div>
@@ -5578,12 +5661,16 @@
               if (hasItem) serveCafeGuest(idx);
               else { switchZone('kitchen'); openDrawer('kitchen'); }
             });
+            wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
+              if (hasItem) {
+                serveCafeGuest(idx);
+              } else {
+                const q = guest.quotes[Math.floor(Math.random() * guest.quotes.length)];
+                showToast(`💬 ${guest.name} (${guest.role}): «${q}»`);
+              }
+            });
           }
         }
-        wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
-          const q = guest.quotes[Math.floor(Math.random() * guest.quotes.length)];
-          showToast(`💬 ${guest.name} (${guest.role}): «${q}»`);
-        });
         roomLayerEl.appendChild(wrap);
       });
 
@@ -5607,41 +5694,6 @@
         badge.className = 'night-last-guest-pill';
         badge.textContent = '🌙 Закрыто на ночь · последний гость спокойно доедает';
         roomLayerEl.appendChild(badge);
-      }
-
-      const counterBtn = document.createElement('button');
-      counterBtn.type = 'button';
-      counterBtn.className = 'room-action-pill';
-      counterBtn.style.left = '27%';
-      counterBtn.style.top = '54%';
-      counterBtn.textContent = '☕ Прилавок и альбом гостей';
-      counterBtn.addEventListener('click', () => openDrawer('cafe'));
-      roomLayerEl.appendChild(counterBtn);
-
-      // Urgent Order of the Day Banner (if today's urgent order is a Dish!)
-      const uoCf = ensureUrgentOrder(Date.now());
-      if (uoCf && uoCf.kind === 'dish' && !uoCf.completed && !uoCf.expired && !isNightShiftMode()) {
-        const uInfo = getOrderItemInfo('dish', uoCf.itemId);
-        const uGuest = CAFE_GUESTS[uoCf.guestId] || CAFE_GUESTS.student;
-        if (uInfo) {
-          const uRem = Math.max(0, (uoCf.expiresAt || Date.now()) - Date.now());
-          const banner = document.createElement('div');
-          banner.className = `urgent-order-banner${uInfo.have > 0 ? ' ready-urgent' : ''}`;
-          banner.innerHTML = `
-            <img src="${uInfo.img}" alt="${uInfo.name}" />
-            <div class="urgent-order-meta">
-              <div class="urgent-order-head">⚡ Заказ дня · ⏳ ${isTimeProtected() ? '🧊 пауза' : formatCountdownShort(uRem)}</div>
-              <div class="urgent-order-desc">${uGuest.name}: <strong>${uInfo.name}</strong> → <strong>×2 🪙 + 🎁</strong></div>
-            </div>
-            <button type="button" class="btn-soft small ${uInfo.have > 0 ? 'chest-open-btn' : ''}">${uInfo.have > 0 ? '⚡ Отдать!' : 'На Кухню'}</button>
-          `;
-          banner.querySelector('button').addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (uInfo.have > 0) fulfillUrgentOrder();
-            else { switchZone('kitchen'); openDrawer('kitchen'); }
-          });
-          roomLayerEl.appendChild(banner);
-        }
       }
       return;
     }
@@ -5690,18 +5742,18 @@
           : ready
             ? (warnExpire ? `⚠️ Вянет: ${plant.name}` : `✨ Собрать: ${plant.name}`)
             : `${plant.name} · ${formatGrowTime(remainingSec)}`;
-        const hoverTipHtml = ready && !wilted
-          ? `<div class="expire-hover-tip">${isTimeProtected(now) ? '🧊 Заморозка — не завянет' : `⏳ Осталось жить: ${formatCountdownShort(remExpireMs)}`}</div>`
+        const expireSubHtml = ready && !wilted
+          ? `<span class="plant-expire-sub">${isTimeProtected(now) ? '🧊 Заморозка — не завянет' : `⏳ Осталось жить: ${formatCountdownShort(remExpireMs)}`}</span>`
           : '';
 
         slot.innerHTML = `
-          ${hoverTipHtml}
           ${canWaterNow ? `<div class="pot-water-badge" title="Нажми на горшок, чтобы полить (+${waterPct}%)">💧 +${waterPct}%</div>` : ''}
           <div class="plant-sprite-wrap">
             <img class="plant-sprite" src="${spriteSrc}" alt="${plant.name}" draggable="false" />
           </div>
           <div class="plant-status-pill">
             <span class="plant-status-label">${statusText}</span>
+            ${expireSubHtml}
             ${ready ? '' : `<div class="plant-progress-bar"><div class="plant-progress-fill" style="width:${pct}%"></div></div>`}
           </div>
         `;
@@ -5757,7 +5809,7 @@
         if (label) {
           label.textContent = warnExpire ? `⚠️ Вянет: ${plant.name}` : `✨ Собрать: ${plant.name}`;
         }
-        const tip = slot.querySelector('.expire-hover-tip');
+        const tip = slot.querySelector('.plant-expire-sub');
         if (tip) {
           tip.textContent = isTimeProtected(now)
             ? '🧊 Заморозка — не завянет'
@@ -6255,7 +6307,7 @@
       intro.className = 'drawer-intro';
       intro.textContent = freeIdx >= 0
         ? 'Солнечный свет выдаётся за сданные задачи. Посади растение и спокойно иди решать — оно вырастет, пока ты учишься.'
-        : 'Все 4 горшка на столе заняты. Дождись урожая или сдай задачу, чтобы ускорить рост Солнечным потоком ×2.';
+        : `Все ${state.pots.length} горшков на столе заняты. Дождись урожая или сдай задачу, чтобы ускорить рост Солнечным потоком ×2.`;
       drawerBodyEl.appendChild(intro);
 
       Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id)).forEach((plant) => {
@@ -8940,6 +8992,9 @@
     if (levelPopoverEl && !levelPopoverEl.hidden && !levelPopoverEl.contains(e.target) && !levelPopoverBtn.contains(e.target)) {
       levelPopoverEl.hidden = true;
     }
+    if (urgentPopoverEl && !urgentPopoverEl.hidden && !urgentPopoverEl.contains(e.target) && !urgentHudBtn.contains(e.target)) {
+      urgentPopoverEl.hidden = true;
+    }
   });
 
   if (lightPopoverBtn) {
@@ -8948,6 +9003,7 @@
       closePotPopover();
       musicPopoverEl.hidden = true;
       if (levelPopoverEl) levelPopoverEl.hidden = true;
+      if (urgentPopoverEl) urgentPopoverEl.hidden = true;
       if (streakPopoverEl) streakPopoverEl.hidden = true;
       renderLightPopover();
       lightPopoverEl.hidden = !lightPopoverEl.hidden;
@@ -8961,6 +9017,7 @@
       musicPopoverEl.hidden = true;
       if (lightPopoverEl) lightPopoverEl.hidden = true;
       if (levelPopoverEl) levelPopoverEl.hidden = true;
+      if (urgentPopoverEl) urgentPopoverEl.hidden = true;
       renderStreakPopover();
       streakPopoverEl.hidden = !streakPopoverEl.hidden;
     });
@@ -8985,6 +9042,8 @@
       e.stopPropagation();
       closePotPopover();
       if (lightPopoverEl) lightPopoverEl.hidden = true;
+      if (urgentPopoverEl) urgentPopoverEl.hidden = true;
+      if (streakPopoverEl) streakPopoverEl.hidden = true;
       musicPopoverEl.hidden = true;
       renderLevelPopover();
       levelPopoverEl.hidden = !levelPopoverEl.hidden;
@@ -8995,6 +9054,26 @@
   if (closeLevelPopoverBtn) {
     closeLevelPopoverBtn.addEventListener('click', () => {
       levelPopoverEl.hidden = true;
+    });
+  }
+
+  if (urgentHudBtn) {
+    urgentHudBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePotPopover();
+      if (lightPopoverEl) lightPopoverEl.hidden = true;
+      if (levelPopoverEl) levelPopoverEl.hidden = true;
+      if (streakPopoverEl) streakPopoverEl.hidden = true;
+      musicPopoverEl.hidden = true;
+      renderUrgentPopover();
+      urgentPopoverEl.hidden = !urgentPopoverEl.hidden;
+    });
+  }
+
+  const closeUrgentPopoverBtn = document.getElementById('closeUrgentPopoverBtn');
+  if (closeUrgentPopoverBtn) {
+    closeUrgentPopoverBtn.addEventListener('click', () => {
+      if (urgentPopoverEl) urgentPopoverEl.hidden = true;
     });
   }
 
@@ -9081,6 +9160,8 @@
     closePotPopover();
     if (lightPopoverEl) lightPopoverEl.hidden = true;
     if (levelPopoverEl) levelPopoverEl.hidden = true;
+    if (urgentPopoverEl) urgentPopoverEl.hidden = true;
+    if (streakPopoverEl) streakPopoverEl.hidden = true;
     renderMusicPopover();
     musicPopoverEl.hidden = !musicPopoverEl.hidden;
   });
