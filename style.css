@@ -287,6 +287,55 @@ html, body {
 .decor-prop.style-prop-bq-royal { left: 66.5%; bottom: 27.4%; width: 9.0%; transform: translateX(-50%); z-index: 13; filter: drop-shadow(0 5px 8px rgba(74, 52, 36, 0.20)); }
 
 /* Cafe Round-Table Foreground Settings (sits ON the tabletops IN FRONT of seated guests!) */
+.cafe-extra-furniture {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.cafe-extra-furniture img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: sepia(0.05) brightness(0.99) drop-shadow(0 3px 5px rgba(74, 48, 28, 0.16));
+}
+
+.cafe-furniture-shadow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse at center, rgba(76, 48, 24, 0.32) 0%, rgba(76, 48, 24, 0.14) 52%, rgba(76, 48, 24, 0) 78%);
+}
+
+.cafe-furniture-shadow.table-sh {
+  bottom: -2px;
+  width: 82%;
+  height: 15%;
+}
+
+.cafe-furniture-shadow.chair-sh {
+  bottom: -2px;
+  width: 86%;
+  height: 13%;
+}
+
+.scene-stage.home-mood-starry .cafe-extra-furniture img,
+.scene-stage.theme-moonlight_glass .cafe-extra-furniture img,
+.scene-stage.room-theme-evening .cafe-extra-furniture img {
+  filter: brightness(0.84) saturate(0.92) hue-rotate(-12deg) drop-shadow(0 3px 6px rgba(34, 30, 58, 0.28));
+}
+
+.scene-stage.home-mood-sunset .cafe-extra-furniture img,
+.scene-stage.room-theme-golden .cafe-extra-furniture img {
+  filter: sepia(0.12) saturate(1.1) brightness(0.96) drop-shadow(0 3px 5px rgba(96, 52, 28, 0.22));
+}
+
 .cafe-table-decor-prop {
   position: absolute;
   transform: translateX(-50%);

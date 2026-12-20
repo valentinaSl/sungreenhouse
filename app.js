@@ -575,6 +575,8 @@
   }
   const BASE_POT_COUNT = 4;
   const MAX_POT_COUNT = 9;
+  const BASE_CAFE_TABLES = 2;
+  const MAX_CAFE_TABLES = 4;
 
   // Expandable slots for big coins (starting at 5,000 🪙, escalating steeply each buy)
   const SLOT_UPGRADES = {
@@ -585,6 +587,15 @@
       baseCount: BASE_POT_COUNT,
       prices: [5000, 9000, 14000, 21000, 30000],
       desc: 'Открывает дополнительное постоянное место для семян на столе оранжереи (с 4 базовых до 9 горшков сеткой 3×3).'
+    },
+    cafeTables: {
+      id: 'cafeTables',
+      name: 'Новый столик в кафешке',
+      icon: '🪑',
+      img: './assets/cafe-extra-table.png',
+      baseCount: BASE_CAFE_TABLES,
+      prices: [5000, 12000],
+      desc: 'Ставит уютный деревянный столик со стулом в зале кафешки (до 4 столиков) — больше гостей и чаевых одновременно!'
     },
     kettle: {
       id: 'kettle',
@@ -611,7 +622,7 @@
       desc: 'Позволяет печь сразу несколько тортов, пирогов и печений одновременно.'
     }
   };
-  const SLOT_UPGRADE_ORDER = ['pots', 'kettle', 'pot', 'oven'];
+  const SLOT_UPGRADE_ORDER = ['pots', 'cafeTables', 'kettle', 'pot', 'oven'];
 
   const UPGRADES = [
     {
@@ -835,7 +846,7 @@
   const HERO_ROOM_SPOTS = {
     greenhouse: { left: '39.5%', bottom: '19.0%', width: '11.2%' },
     kitchen:    { left: '84.5%', bottom: '9.5%',  width: '12.4%' },
-    cafe:       { left: '45.8%', bottom: '19.5%', width: '11.2%' }
+    cafe:       { left: '47.6%', bottom: '22.0%', width: '11.2%' }
   };
 
   // Distinct cozy floor/furniture spots in each room so wandering cats sit naturally & never overlap
@@ -850,11 +861,11 @@
     ],
     cafe: [
       { left: '56.5%', bottom: '8.8%',  width: '9.8%' }, // Right on the cozy plaid floor cushion!
-      { left: '31.5%', bottom: '10.5%', width: '9.4%' }, // Warm floorboards by the counter
-      { left: '38.5%', bottom: '15.5%', width: '8.6%' }, // Sunlit floorboards clear of Hero & chairs
-      { left: '18.5%', bottom: '13.5%', width: '9.0%' }, // Left wooden floor
-      { left: '25.5%', bottom: '16.5%', width: '8.6%' }, // Cozy floor beside the counter
-      { left: '48.5%', bottom: '32.0%', width: '7.8%' }  // Back sunlit nook
+      { left: '47.5%', bottom: '8.8%',  width: '9.0%' }, // Warm sunlit floor between Table 3 & cushion
+      { left: '50.2%', bottom: '31.0%', width: '8.0%' }, // Back sunlit floor by middle window
+      { left: '62.5%', bottom: '10.2%', width: '8.8%' }, // Cozy floorboards right of cushion
+      { left: '93.5%', bottom: '15.0%', width: '8.4%' }, // Warm right nook by window
+      { left: '43.5%', bottom: '10.5%', width: '8.4%' }  // Sunlit spot beside Table 3
     ]
   };
 
@@ -1341,6 +1352,7 @@
       },
       slotUpgrades: {
         pots: 0,
+        cafeTables: 0,
         kettle: 0,
         pot: 0,
         oven: 0
@@ -1366,6 +1378,23 @@
   function getUnlockedPotCount(slotUpgrades = state?.slotUpgrades) {
     const extra = Math.max(0, Math.min(SLOT_UPGRADES.pots.prices.length, Math.floor(Number(slotUpgrades?.pots) || 0)));
     return Math.min(MAX_POT_COUNT, BASE_POT_COUNT + extra);
+  }
+
+  function getUnlockedCafeTableCount(slotUpgrades = state?.slotUpgrades) {
+    const extra = Math.max(0, Math.min(SLOT_UPGRADES.cafeTables.prices.length, Math.floor(Number(slotUpgrades?.cafeTables) || 0)));
+    return Math.min(MAX_CAFE_TABLES, BASE_CAFE_TABLES + extra);
+  }
+
+  function ensureCafeSeatsSynced() {
+    const target = getUnlockedCafeTableCount(state?.slotUpgrades);
+    if (!state.cafe) state.cafe = { seats: [], seatCooldowns: [], unseenArrival: false, friendship: {}, totalServed: 0 };
+    if (!Array.isArray(state.cafe.seats)) state.cafe.seats = [];
+    if (!Array.isArray(state.cafe.seatCooldowns)) state.cafe.seatCooldowns = [];
+    while (state.cafe.seats.length < target) state.cafe.seats.push(null);
+    if (state.cafe.seats.length > target) state.cafe.seats.length = target;
+    while (state.cafe.seatCooldowns.length < target) state.cafe.seatCooldowns.push(0);
+    if (state.cafe.seatCooldowns.length > target) state.cafe.seatCooldowns.length = target;
+    return target;
   }
 
   function getStationCapacity(station, slotUpgrades = state?.slotUpgrades) {
@@ -1458,7 +1487,7 @@
   function buySlotUpgrade(slotKey) {
     const cfg = SLOT_UPGRADES[slotKey];
     if (!cfg) return;
-    if (!state.slotUpgrades) state.slotUpgrades = { pots: 0, kettle: 0, pot: 0, oven: 0 };
+    if (!state.slotUpgrades) state.slotUpgrades = { pots: 0, cafeTables: 0, kettle: 0, pot: 0, oven: 0 };
     const price = getSlotUpgradeNextPrice(slotKey);
     if (price === null) {
       showToast(`${cfg.icon} «${cfg.name}» уже открыто на максимум!`);
@@ -1475,18 +1504,25 @@
       while (state.pots.length < targetPots) {
         state.pots.push({ plantId: null, progress: 0, readyAt: 0, wilted: false });
       }
+    } else if (slotKey === 'cafeTables') {
+      ensureCafeSeatsSynced();
+      syncRoomVisitors();
     } else {
       state.kitchenQueue = normalizeKitchenQueue(state.kitchenQueue, state.slotUpgrades);
     }
     addXp(45);
     SFX.sunburst();
-    const newTotal = slotKey === 'pots' ? getUnlockedPotCount() : getStationCapacity(slotKey);
+    const newTotal = slotKey === 'pots'
+      ? getUnlockedPotCount()
+      : slotKey === 'cafeTables'
+        ? getUnlockedCafeTableCount()
+        : getStationCapacity(slotKey);
     const nextPrice = getSlotUpgradeNextPrice(slotKey);
-    spawnFx(50, 32, `${cfg.icon} +1 слот! Теперь: ${newTotal}`);
+    spawnFx(50, 32, slotKey === 'cafeTables' ? `🪑 +1 столик! Теперь: ${newTotal}` : `${cfg.icon} +1 слот! Теперь: ${newTotal}`);
     showToast(
       nextPrice !== null
-        ? `${cfg.icon} Куплен новый слот! Теперь доступно: ${newTotal}. Следующий стоит ${nextPrice.toLocaleString('ru-RU')} 🪙.`
-        : `${cfg.icon} Куплен последний слот! Теперь у тебя максимум (${newTotal})!`
+        ? `${cfg.icon} ${slotKey === 'cafeTables' ? `Поставлен ${newTotal}-й столик в кафешке!` : `Куплен новый слот! Теперь доступно: ${newTotal}.`} Следующий стоит ${nextPrice.toLocaleString('ru-RU')} 🪙.`
+        : `${cfg.icon} ${slotKey === 'cafeTables' ? `Поставлен последний ${newTotal}-й столик — зал кафешки полностью обставлен!` : `Куплен последний слот! Теперь у тебя максимум (${newTotal})!`}`
     );
     renderHud();
     renderPlanters();
@@ -1505,22 +1541,36 @@
     const maxed = price === null;
     const canBuy = !maxed && Math.floor(state.coins) >= price;
     const nextAfter = !maxed && bought + 1 < maxExtra ? cfg.prices[bought + 1] : null;
+    const unitBadge = slotKey === 'cafeTables' ? `${currentCount}/${maxCount} стол.` : `${currentCount}/${maxCount} слот.`;
+    const nextHintLabel = slotKey === 'pots'
+      ? `Дальше (${currentCount + 2}-й горшок):`
+      : slotKey === 'cafeTables'
+        ? `Дальше (${currentCount + 2}-й столик):`
+        : 'После этого следующий слот:';
+    const buyBtnLabel = slotKey === 'pots'
+      ? `Открыть ${currentCount + 1}-й горшок`
+      : slotKey === 'cafeTables'
+        ? `Поставить ${currentCount + 1}-й столик`
+        : '+1 слот';
+    const thumbHtml = cfg.img
+      ? `<div class="item-thumb"><img src="${cfg.img}" alt="${cfg.name}" /></div>`
+      : `<div class="item-thumb" style="font-size:28px">${cfg.icon}</div>`;
 
     const card = document.createElement('div');
     card.className = `item-card slot-upgrade-card${maxed ? ' equipped-card' : ''}`;
     card.innerHTML = `
-      <div class="item-thumb" style="font-size:28px">${cfg.icon}</div>
+      ${thumbHtml}
       <div class="item-meta">
         <div class="item-title">
           ${cfg.name}
-          <span class="mini-badge">${currentCount}/${maxCount} слот.</span>
+          <span class="mini-badge">${unitBadge}</span>
         </div>
         <div class="item-desc">${cfg.desc}</div>
-        ${!maxed && nextAfter ? `<div class="item-desc" style="opacity:0.78">${slotKey === 'pots' ? `Дальше (${currentCount + 2}-й горшок):` : 'После этого следующий слот:'} ${nextAfter.toLocaleString('ru-RU')} 🪙</div>` : ''}
+        ${!maxed && nextAfter ? `<div class="item-desc" style="opacity:0.78">${nextHintLabel} ${nextAfter.toLocaleString('ru-RU')} 🪙</div>` : ''}
         <div class="item-actions">
           ${maxed
             ? '<span class="tag-chip veg">Максимум открыто ✨</span>'
-            : `<button type="button" class="btn-soft small ${canBuy ? 'chest-open-btn' : ''}" data-slot-buy="${slotKey}" ${canBuy ? '' : 'disabled'}>${slotKey === 'pots' ? `Открыть ${currentCount + 1}-й горшок` : '+1 слот'} · ${price.toLocaleString('ru-RU')} 🪙</button>`
+            : `<button type="button" class="btn-soft small ${canBuy ? 'chest-open-btn' : ''}" data-slot-buy="${slotKey}" ${canBuy ? '' : 'disabled'}>${buyBtnLabel} · ${price.toLocaleString('ru-RU')} 🪙</button>`
           }
         </div>
       </div>
@@ -1551,6 +1601,7 @@
         upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
         slotUpgrades: {
           pots: Math.max(0, Math.min(SLOT_UPGRADES.pots.prices.length, Math.floor(Number(parsed.slotUpgrades?.pots) || 0))),
+          cafeTables: Math.max(0, Math.min(SLOT_UPGRADES.cafeTables.prices.length, Math.floor(Number(parsed.slotUpgrades?.cafeTables) || 0))),
           kettle: Math.max(0, Math.min(SLOT_UPGRADES.kettle.prices.length, Math.floor(Number(parsed.slotUpgrades?.kettle) || 0))),
           pot: Math.max(0, Math.min(SLOT_UPGRADES.pot.prices.length, Math.floor(Number(parsed.slotUpgrades?.pot) || 0))),
           oven: Math.max(0, Math.min(SLOT_UPGRADES.oven.prices.length, Math.floor(Number(parsed.slotUpgrades?.oven) || 0)))
@@ -1635,20 +1686,31 @@
           }
           return bs;
         })(),
-        cafe: {
-          ...base.cafe,
-          ...(parsed.cafe || {}),
-          seats: (Array.isArray(parsed.cafe?.seats) && parsed.cafe.seats.length === 2 ? parsed.cafe.seats : base.cafe.seats).map((seat) => {
-            if (!seat || typeof seat !== 'object') return null;
-            if (seat.orderKind === 'bouquet') return null; // Legacy pre-bouquet-shop seat
-            return { phase: 'ordering', progress: 0, payout: 0, ...seat };
-          }),
-          seatCooldowns: Array.isArray(parsed.cafe?.seatCooldowns) && parsed.cafe.seatCooldowns.length === 2
-            ? parsed.cafe.seatCooldowns.map((t) => Math.max(0, Number(t) || 0))
-            : [0, 0],
-          unseenArrival: Boolean(parsed.cafe?.unseenArrival),
-          friendship: { ...base.cafe.friendship, ...(parsed.cafe?.friendship || {}) }
-        },
+        cafe: (() => {
+          const tableTarget = getUnlockedCafeTableCount({
+            cafeTables: Math.max(0, Math.min(SLOT_UPGRADES.cafeTables.prices.length, Math.floor(Number(parsed.slotUpgrades?.cafeTables) || 0)))
+          });
+          const rawSeats = Array.isArray(parsed.cafe?.seats) ? parsed.cafe.seats : base.cafe.seats;
+          const seats = [];
+          for (let i = 0; i < tableTarget; i += 1) {
+            const seat = rawSeats[i];
+            if (!seat || typeof seat !== 'object' || seat.orderKind === 'bouquet') seats.push(null);
+            else seats.push({ phase: 'ordering', progress: 0, payout: 0, ...seat });
+          }
+          const rawCd = Array.isArray(parsed.cafe?.seatCooldowns) ? parsed.cafe.seatCooldowns : [];
+          const seatCooldowns = [];
+          for (let i = 0; i < tableTarget; i += 1) {
+            seatCooldowns.push(Math.max(0, Number(rawCd[i]) || 0));
+          }
+          return {
+            ...base.cafe,
+            ...(parsed.cafe || {}),
+            seats,
+            seatCooldowns,
+            unseenArrival: Boolean(parsed.cafe?.unseenArrival),
+            friendship: { ...base.cafe.friendship, ...(parsed.cafe?.friendship || {}) }
+          };
+        })(),
         roomDecor: {
           owned: Array.isArray(parsed.roomDecor?.owned) ? parsed.roomDecor.owned : [],
           bouquets: { ...base.roomDecor.bouquets, ...(parsed.roomDecor?.bouquets || {}), activeProps: Array.isArray(parsed.roomDecor?.bouquets?.activeProps) ? parsed.roomDecor.bouquets.activeProps : [] },
@@ -5703,9 +5765,7 @@
   function syncRoomVisitors(now = Date.now(), opts = {}) {
     const notifyLive = Boolean(opts && opts.notifyLive);
     const nightClosed = isNightShiftMode();
-    if (!Array.isArray(state.cafe.seatCooldowns) || state.cafe.seatCooldowns.length !== 2) {
-      state.cafe.seatCooldowns = [0, 0];
-    }
+    const tableCount = ensureCafeSeatsSynced();
     // 1. Sync Café Guests (ONLY food/drinks from Kitchen, OR cat-visit if no dish orders possible & cats exist!)
     const unlockedGuests = getUnlockedGuests();
     const availDishes = getAvailableDishIdsForGuests();
@@ -5714,7 +5774,7 @@
     const presentCats = getPresentCatsList();
     const cafeCats = getPresentCatsList('cafe');
 
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < tableCount; i++) {
       const seat = state.cafe.seats[i];
       // Keep guests who are actively eating/petting or waiting to pay (even after night falls!)
       if (seat && (seat.phase === 'eating' || seat.phase === 'done')) continue;
@@ -5737,19 +5797,21 @@
     let spawnedCount = 0;
 
     if (!nightClosed && canServeFood) {
-      const wantCount = (hasAnyReadyDishes() || presentCats.length > 0 || availDishes.length >= 2) ? 2 : 1;
+      const wantCount = (hasAnyReadyDishes() || presentCats.length > 0 || availDishes.length >= 2) ? tableCount : Math.min(tableCount, 1);
       for (let i = 0; i < wantCount; i++) {
         if (state.cafe.seats[i]) continue;
         // Respect hidden random pause between guests so visits feel spontaneous!
         if ((state.cafe.seatCooldowns[i] || 0) > now) continue;
-        // Stagger second seat so two guests don't always pop in simultaneously
-        if (i === 1 && spawnedCount > 0 && (state.cafe.seatCooldowns[1] || 0) === 0) {
-          state.cafe.seatCooldowns[1] = now + rollRandomCafeArrivalMs();
+        // Stagger additional seats so multiple guests don't all pop in simultaneously
+        if (i > 0 && spawnedCount > 0 && (state.cafe.seatCooldowns[i] || 0) === 0) {
+          state.cafe.seatCooldowns[i] = now + rollRandomCafeArrivalMs();
           continue;
         }
         state.cafe.seatCooldowns[i] = 0;
-        const otherId = state.cafe.seats[i === 0 ? 1 : 0]?.guestId;
-        const gPool = unlockedGuests.filter((g) => g.id !== otherId);
+        const seatedIds = new Set(
+          state.cafe.seats.filter((s, sIdx) => sIdx !== i && s && s.guestId).map((s) => s.guestId)
+        );
+        const gPool = unlockedGuests.filter((g) => !seatedIds.has(g.id));
         const chosen = (gPool.length > 0 ? gPool : unlockedGuests)[Math.floor(Math.random() * (gPool.length > 0 ? gPool : unlockedGuests).length)];
         const favAvail = (chosen.favDishes || []).filter((id) => availDishes.includes(id));
         const dPool = favAvail.length > 0 ? favAvail : availDishes;
@@ -5766,12 +5828,14 @@
         state.cafe.seats[0] = { guestId: chosen.id, orderKind: 'catVisit', orderId: targetCat.id, phase: 'ordering', progress: 0, payout: 16 };
         spawnedCount += 1;
       }
-      if (state.cafe.seats[1] && state.cafe.seats[1].phase === 'ordering') {
-        state.cafe.seats[1] = null;
+      for (let i = 1; i < tableCount; i++) {
+        if (state.cafe.seats[i] && state.cafe.seats[i].phase === 'ordering') {
+          state.cafe.seats[i] = null;
+        }
       }
     } else {
       // Night shift OR (pantry empty AND no cats) → no new ordering guests
-      for (let i = 0; i < 2; i++) {
+      for (let i = 0; i < tableCount; i++) {
         if (state.cafe.seats[i] && state.cafe.seats[i].phase === 'ordering') state.cafe.seats[i] = null;
       }
     }
@@ -5884,9 +5948,7 @@
     SFX.sunburst();
 
     const waitMs = rollRandomCafeArrivalMs();
-    if (!Array.isArray(state.cafe.seatCooldowns) || state.cafe.seatCooldowns.length !== 2) {
-      state.cafe.seatCooldowns = [0, 0];
-    }
+    ensureCafeSeatsSynced();
     state.cafe.seatCooldowns[seatIdx] = Date.now() + waitMs;
 
     const quote = guest ? guest.quotes[Math.floor(Math.random() * guest.quotes.length)] : 'Было невероятно вкусно!';
@@ -6212,14 +6274,53 @@
     }
 
     if (zone === 'cafe') {
-      // Full-body seated guests sitting squarely on the wooden cafe chairs with visible knees, socks & shoes!
+      const tableCount = ensureCafeSeatsSynced();
+
+      // Render newly purchased wooden café tables + matching chairs (Table 3 & Table 4) in grounded perspective!
+      const extraCafeFurniture = [
+        {
+          // Table 3 (Seat 2 — center-left sunlit floor)
+          table: { left: '38.0%', bottom: '11.6%', width: '12.6%', zIndex: 11 },
+          chair: { left: '29.2%', bottom: '9.5%',  width: '10.2%', zIndex: 11 }
+        },
+        {
+          // Table 4 (Seat 3 — left foreground floor)
+          table: { left: '16.5%', bottom: '8.8%',  width: '13.2%', zIndex: 13 },
+          chair: { left: '7.8%',  bottom: '7.2%',  width: '10.8%', zIndex: 13 }
+        }
+      ];
+      for (let ex = 0; ex < tableCount - BASE_CAFE_TABLES; ex += 1) {
+        const cfg = extraCafeFurniture[ex];
+        if (!cfg) continue;
+        const tblEl = document.createElement('div');
+        tblEl.className = 'cafe-extra-furniture cafe-extra-table';
+        tblEl.style.left = cfg.table.left;
+        tblEl.style.bottom = cfg.table.bottom;
+        tblEl.style.width = cfg.table.width;
+        tblEl.style.zIndex = String(cfg.table.zIndex);
+        tblEl.innerHTML = '<div class="cafe-furniture-shadow table-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-table.png" alt="" draggable="false" />';
+        roomLayerEl.appendChild(tblEl);
+
+        const chrEl = document.createElement('div');
+        chrEl.className = 'cafe-extra-furniture cafe-extra-chair';
+        chrEl.style.left = cfg.chair.left;
+        chrEl.style.bottom = cfg.chair.bottom;
+        chrEl.style.width = cfg.chair.width;
+        chrEl.style.zIndex = String(cfg.chair.zIndex);
+        chrEl.innerHTML = '<div class="cafe-furniture-shadow chair-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-chair.png" alt="" draggable="false" />';
+        roomLayerEl.appendChild(chrEl);
+      }
+
+      // Full-body seated guests sitting squarely on the wooden cafe chairs (base 1-2 + bought 3-4) with visible knees, socks & shoes!
       const seatCoords = [
         { left: '57.6%', bottom: '21.5%', width: '8.4%',  zIndex: 10 },
-        { left: '73.0%', bottom: '6.6%',  width: '10.6%', zIndex: 13 }
+        { left: '73.0%', bottom: '6.6%',  width: '10.6%', zIndex: 13 },
+        { left: '30.0%', bottom: '11.4%', width: '9.5%',  zIndex: 12 },
+        { left: '8.6%',  bottom: '9.2%',  width: '10.0%', zIndex: 14 }
       ];
       let anyGuest = false;
       (state.cafe?.seats || []).forEach((seat, idx) => {
-        if (!seat) return;
+        if (!seat || idx >= seatCoords.length) return;
         const guest = CAFE_GUESTS[seat.guestId];
         if (!guest) return;
         anyGuest = true;
@@ -6352,32 +6453,37 @@
         if (gSprite) gSprite.style.animationDelay = `-${(idx * 1.45).toFixed(2)}s`;
       });
 
-      // Foreground Table Settings on BOTH round wooden cafe tables (in front of seated guests, behind hover order bubbles!)
+      // Foreground Table Settings on ALL active wooden cafe tables (2 base + any newly bought tables!)
       const cafeRd = getEffectiveRoomDecor('cafe');
       const cafeTablePresets = {
         lace: {
           img: './assets/style-cf-lace.png',
           spots: [
-            { left: '65.2%', bottom: '38.0%', width: '4.8%' },
-            { left: '79.4%', bottom: '28.4%', width: '6.4%' }
+            { left: '65.2%', bottom: '38.0%', width: '4.8%', zIndex: 12 },
+            { left: '79.4%', bottom: '28.4%', width: '6.4%', zIndex: 12 },
+            { left: '38.0%', bottom: '26.2%', width: '5.2%', zIndex: 12 },
+            { left: '16.5%', bottom: '24.0%', width: '5.5%', zIndex: 14 }
           ]
         },
         porcelain: {
           img: './assets/style-cf-porcelain.png',
           spots: [
-            { left: '65.2%', bottom: '38.2%', width: '5.8%' },
-            { left: '79.6%', bottom: '28.6%', width: '8.0%' }
+            { left: '65.2%', bottom: '38.2%', width: '5.8%', zIndex: 12 },
+            { left: '79.6%', bottom: '28.6%', width: '8.0%', zIndex: 12 },
+            { left: '38.0%', bottom: '26.2%', width: '6.2%', zIndex: 12 },
+            { left: '16.5%', bottom: '24.0%', width: '6.5%', zIndex: 14 }
           ]
         }
       };
       const tableStylePreset = cafeTablePresets[cafeRd?.style];
       if (tableStylePreset) {
-        tableStylePreset.spots.forEach((sp) => {
+        tableStylePreset.spots.slice(0, tableCount).forEach((sp) => {
           const holder = document.createElement('div');
           holder.className = `cafe-table-decor-prop style-${cafeRd.style}`;
           holder.style.left = sp.left;
           holder.style.bottom = sp.bottom;
           holder.style.width = sp.width;
+          holder.style.zIndex = String(sp.zIndex || 12);
           holder.innerHTML = `<img src="${tableStylePreset.img}" alt="" draggable="false" />`;
           roomLayerEl.appendChild(holder);
         });
@@ -8138,6 +8244,13 @@
           drawerBodyEl.appendChild(card);
         });
       }
+      if (room === 'cafe') {
+        const hExpand = document.createElement('div');
+        hExpand.className = 'shop-section-title';
+        hExpand.textContent = '🪑 Расширение зала — новые столики';
+        drawerBodyEl.appendChild(hExpand);
+        drawerBodyEl.appendChild(createSlotUpgradeCard('cafeTables'));
+      }
       return;
     }
 
@@ -8360,11 +8473,12 @@
       drawerBodyEl.appendChild(intro);
 
       // Show live table status (guest or cooldown pause between visits)
+      const cafeTableCount = ensureCafeSeatsSynced();
       const hTables = document.createElement('div');
       hTables.className = 'shop-section-title';
-      hTables.textContent = '🪑 Столики сейчас';
+      hTables.textContent = `🪑 Столики сейчас (${cafeTableCount}/${MAX_CAFE_TABLES})`;
       drawerBodyEl.appendChild(hTables);
-      for (let si = 0; si < 2; si += 1) {
+      for (let si = 0; si < cafeTableCount; si += 1) {
         const s = state.cafe?.seats?.[si];
         const cdUntil = state.cafe?.seatCooldowns?.[si] || 0;
         const row = document.createElement('div');
@@ -8402,6 +8516,12 @@
         }
         drawerBodyEl.appendChild(row);
       }
+
+      const hMoreTables = document.createElement('div');
+      hMoreTables.className = 'shop-section-title';
+      hMoreTables.textContent = '🔓 Новые столики в кафешке';
+      drawerBodyEl.appendChild(hMoreTables);
+      drawerBodyEl.appendChild(createSlotUpgradeCard('cafeTables'));
 
       const h1 = document.createElement('div');
       h1.className = 'shop-section-title';
@@ -9777,7 +9897,8 @@
       });
       if (Array.isArray(state.cafe?.seatCooldowns)) {
         let seatReadyToSpawn = false;
-        for (let i = 0; i < 2; i += 1) {
+        const cafeCap = ensureCafeSeatsSynced();
+        for (let i = 0; i < cafeCap; i += 1) {
           if (!state.cafe.seats?.[i] && state.cafe.seatCooldowns[i] > 0 && now >= state.cafe.seatCooldowns[i]) {
             state.cafe.seatCooldowns[i] = 0;
             seatReadyToSpawn = true;
