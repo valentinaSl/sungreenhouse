@@ -6214,8 +6214,8 @@
     if (zone === 'cafe') {
       // Full-body seated guests sitting squarely on the wooden cafe chairs with visible knees, socks & shoes!
       const seatCoords = [
-        { left: '57.6%', bottom: '20.8%', width: '10.2%', zIndex: 10 },
-        { left: '72.4%', bottom: '6.8%',  width: '12.6%', zIndex: 13 }
+        { left: '57.6%', bottom: '21.5%', width: '8.4%',  zIndex: 10 },
+        { left: '73.0%', bottom: '6.6%',  width: '10.6%', zIndex: 13 }
       ];
       let anyGuest = false;
       (state.cafe?.seats || []).forEach((seat, idx) => {
