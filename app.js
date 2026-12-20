@@ -4567,7 +4567,10 @@
   function getCatRoom(catId) {
     const cState = state.cats[catId];
     if (!cState) return 'greenhouse';
-    if (!cState.permanent) return 'greenhouse';
+    if (!cState.permanent) {
+      if ((cState.cafeVisitUntil || 0) > Date.now()) return 'cafe';
+      return 'greenhouse';
+    }
     if (!ZONE_IDS.includes(cState.room)) cState.room = 'greenhouse';
     return cState.room;
   }
@@ -5414,16 +5417,17 @@
     if (!Array.isArray(state.cafe.seatCooldowns) || state.cafe.seatCooldowns.length !== 2) {
       state.cafe.seatCooldowns = [0, 0];
     }
-    // 1. Sync Café Guests (ONLY food/drinks from Kitchen, OR cat-visit if basket/food is empty & cats exist!)
+    // 1. Sync Café Guests (ONLY food/drinks from Kitchen, OR cat-visit if no dish orders possible & cats exist!)
     const unlockedGuests = getUnlockedGuests();
     const availDishes = getAvailableDishIdsForGuests();
     const hasFoodStuff = hasAnyReadyDishes() || availDishes.length > 0 || hasAnyBasketItems();
+    const canServeFood = hasFoodStuff && availDishes.length > 0;
     const presentCats = getPresentCatsList();
     const cafeCats = getPresentCatsList('cafe');
 
     for (let i = 0; i < 2; i++) {
       const seat = state.cafe.seats[i];
-      // Keep guests who are actively eating or waiting to pay (even after night falls!)
+      // Keep guests who are actively eating/petting or waiting to pay (even after night falls!)
       if (seat && (seat.phase === 'eating' || seat.phase === 'done')) continue;
       if (nightClosed) {
         if (seat && seat.phase === 'ordering') state.cafe.seats[i] = null;
@@ -5431,17 +5435,17 @@
       }
       // Validate existing ordering seat
       if (seat && seat.orderKind === 'dish') {
-        if (!isDishUnlocked(seat.orderId) || (!hasFoodStuff && !hasAnyReadyDishes())) {
+        if (!isDishUnlocked(seat.orderId) || !canServeFood) {
           state.cafe.seats[i] = null;
         }
       } else if (seat && seat.orderKind === 'catVisit') {
-        if (presentCats.length === 0 || hasFoodStuff) {
+        if (presentCats.length === 0 || canServeFood) {
           state.cafe.seats[i] = null;
         }
       }
     }
 
-    if (!nightClosed && hasFoodStuff && availDishes.length > 0) {
+    if (!nightClosed && canServeFood) {
       const wantCount = (hasAnyReadyDishes() || presentCats.length > 0 || availDishes.length >= 2) ? 2 : 1;
       for (let i = 0; i < wantCount; i++) {
         if (state.cafe.seats[i]) continue;
@@ -5489,21 +5493,43 @@
 
     if (seat.orderKind === 'catVisit') {
       const now = Date.now();
-      if (now - (state.cafe.lastCatTipAt || 0) < 5 * 60 * 1000) {
-        const waitMin = Math.ceil((5 * 60 * 1000 - (now - state.cafe.lastCatTipAt)) / 60000);
-        showToast(`🐾 ${guest.name} уже гладит котика — новые чаевые через ${waitMin} мин!`);
+      const catId = seat.orderId;
+      const catObj = CATS[catId];
+      const cState = state.cats?.[catId];
+      if (!catObj || !cState || !isCatPresent(catId, now)) {
+        showToast('Котик уже убежал — позови пушистика в Оранжерею!');
+        state.cafe.seats[seatIdx] = null;
+        syncRoomVisitors(now);
+        renderRoomScene();
+        saveState();
         return;
       }
-      state.cafe.lastCatTipAt = now;
-      const tip = Math.round(16 * (1 + (guest.tipBonus || 0)) * getCafeTipMultiplier());
-      state.coins += tip;
-      addXp(8);
+
+      // Physically bring the cat right into the Café so the guest pets them here!
+      cState.room = 'cafe';
+      cState.cafeVisitUntil = now + 7 * 60 * 1000;
+      cState.nextMoveAt = Math.max(cState.nextMoveAt || 0, now + 7 * 60 * 1000);
+
+      const friendLvl = state.cafe.friendship[guest.id] || 0;
+      const tip = Math.round(16 * (1 + Math.min(5, friendLvl) * 0.1 + (guest.tipBonus || 0)) * getCafeTipMultiplier() * getQuizCoinMultiplier());
+      seat.phase = 'eating';
+      seat.progress = 0.01;
+      seat.payout = tip;
+      seat.eatSec = 5 * 60; // 5 minutes of cozy cat petting, then tips + table cooldown!
+
       SFX.pet();
-      showToast(`🐾 ${guest.name} в восторге от твоего котокафе и оставил чаевые (+${tip} 🪙)!`);
-      spawnFx(65, 42, `🐾 +${tip} 🪙`);
+      if (window.ConservatoryMusic && state.musicOn && typeof window.ConservatoryMusic.playCatArrival === 'function') {
+        window.ConservatoryMusic.playCatArrival();
+      }
+      showToast(`🐾 ${catObj.name} прибежал${catObj.female ? 'а' : ''} в Кафешку! ${guest.name} с радостью гладит пушистика (~5 мин, +${tip} 🪙).`);
+      spawnFx(65, 42, `🐾 ${catObj.name} здесь!`);
+      renderCats();
+      renderZoneTabs();
       renderHud();
       renderRoomScene();
+      if (activeDrawer) renderDrawerContent();
       saveState();
+      checkAutoSleepSession();
       return;
     }
 
@@ -5900,21 +5926,54 @@
 
         if (seat.orderKind === 'catVisit') {
           const catObj = CATS[seat.orderId];
-          wrap.classList.add('guest-action-ready');
-          wrap.innerHTML = `
-            <div class="cafe-order-bubble ready-order">
-              <div class="cafe-order-top"><span>🐾 Зашёл к котикам!</span></div>
-              <div class="cafe-order-reward">Хочет погладить ${catObj ? catObj.name : 'котика'}</div>
-              <button type="button" class="btn-soft small chest-open-btn" data-guest-act="cat">🐾 Познакомить (+16 🪙)</button>
-            </div>
-            <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
-            <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
-          `;
-          wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
-            e.stopPropagation();
-            serveCafeGuest(idx);
-          });
-          wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => serveCafeGuest(idx));
+          const catName = catObj ? catObj.name : 'котика';
+          if (seat.phase === 'eating') {
+            const remSec = Math.ceil(((1 - (seat.progress || 0)) * (seat.eatSec || 300)) / speed);
+            wrap.innerHTML = `
+              <div class="cafe-order-bubble">
+                <div class="cafe-order-top">${catObj ? `<img src="${catObj.img}" alt="${catName}" />` : ''}<span>🐾 Гладит ${catName}…</span></div>
+                <div class="cafe-order-reward">Осталось ${formatGrowTime(remSec)} · +${seat.payout} 🪙</div>
+              </div>
+              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+            `;
+            wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
+              showToast(`🐾 ${guest.name} умиляется и гладит ${catName} — скоро оставит чаевые (+${seat.payout} 🪙)!`);
+            });
+          } else if (seat.phase === 'done') {
+            wrap.classList.add('guest-action-ready');
+            wrap.innerHTML = `
+              <div class="cafe-order-bubble ready-order">
+                <div class="cafe-order-top">${catObj ? `<img src="${catObj.img}" alt="${catName}" />` : ''}<span>В восторге от ${catName}!</span></div>
+                <div class="cafe-order-reward">Оставил +${seat.payout} 🪙</div>
+                <button type="button" class="btn-soft small chest-open-btn" data-guest-act="collect">🪙 Забрать чаевые</button>
+              </div>
+              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+            `;
+            wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
+              e.stopPropagation();
+              collectCafeSeat(idx);
+            });
+            wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => collectCafeSeat(idx));
+          } else {
+            const estTip = Math.round(16 * (1 + Math.min(5, friendLvl) * 0.1 + (guest.tipBonus || 0)) * getCafeTipMultiplier() * getQuizCoinMultiplier());
+            wrap.classList.add('guest-action-ready');
+            wrap.innerHTML = `
+              <div class="cafe-order-bubble ready-order">
+                <div class="cafe-order-top">${catObj ? `<img src="${catObj.img}" alt="${catName}" />` : ''}<span>🐾 Зашёл к котикам!</span></div>
+                <div class="cafe-order-reward">Хочет погладить ${catName}</div>
+                <button type="button" class="btn-soft small chest-open-btn" data-guest-act="cat">🐾 Позвать ${catName} (+${estTip} 🪙)</button>
+              </div>
+              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+            `;
+            wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
+              e.stopPropagation();
+              serveCafeGuest(idx);
+            });
+            wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => serveCafeGuest(idx));
+          }
         } else {
           const info = getOrderItemInfo('dish', seat.orderId);
           if (!info) return;
@@ -7912,8 +7971,8 @@
           const phaseTxt = s.phase === 'done'
             ? `Оставил +${s.payout} 🪙 — забери чаевые!`
             : s.phase === 'eating'
-              ? `Кушает · осталось ~${formatGrowTime(((1 - (s.progress || 0)) * (s.eatSec || 1500)) / getGrowthSpeedMultiplier())}`
-              : (s.orderKind === 'catVisit' ? 'Зашёл погладить котиков 🐾' : `Заказал: ${KITCHEN_RECIPES[s.orderId]?.name || 'блюдо'}`);
+              ? `${s.orderKind === 'catVisit' ? `Гладит ${CATS[s.orderId]?.name || 'котика'} 🐾` : 'Кушает'} · осталось ~${formatGrowTime(((1 - (s.progress || 0)) * (s.eatSec || 1500)) / getGrowthSpeedMultiplier())}`
+              : (s.orderKind === 'catVisit' ? `Хочет погладить ${CATS[s.orderId]?.name || 'котика'} 🐾` : `Заказал: ${KITCHEN_RECIPES[s.orderId]?.name || 'блюдо'}`);
           row.innerHTML = `
             <div class="item-thumb"><img src="${g.img}" alt="${g.name}" /></div>
             <div class="item-meta">
