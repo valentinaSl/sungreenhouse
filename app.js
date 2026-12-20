@@ -835,7 +835,7 @@
   const HERO_ROOM_SPOTS = {
     greenhouse: { left: '39.5%', bottom: '19.0%', width: '11.2%' },
     kitchen:    { left: '84.5%', bottom: '9.5%',  width: '12.4%' },
-    cafe:       { left: '49.2%', bottom: '20.0%', width: '11.2%' }
+    cafe:       { left: '45.8%', bottom: '19.5%', width: '11.2%' }
   };
 
   // Distinct cozy floor/furniture spots in each room so wandering cats sit naturally & never overlap
@@ -851,9 +851,9 @@
     cafe: [
       { left: '56.5%', bottom: '8.8%',  width: '9.8%' }, // Right on the cozy plaid floor cushion!
       { left: '31.5%', bottom: '10.5%', width: '9.4%' }, // Warm floorboards by the counter
-      { left: '44.0%', bottom: '19.5%', width: '8.6%' }, // Near the sunlit middle window
+      { left: '38.5%', bottom: '15.5%', width: '8.6%' }, // Sunlit floorboards clear of Hero & chairs
       { left: '18.5%', bottom: '13.5%', width: '9.0%' }, // Left wooden floor
-      { left: '71.0%', bottom: '11.5%', width: '9.0%' }, // Near foreground table
+      { left: '25.5%', bottom: '16.5%', width: '8.6%' }, // Cozy floor beside the counter
       { left: '48.5%', bottom: '32.0%', width: '7.8%' }  // Back sunlit nook
     ]
   };
@@ -1071,6 +1071,7 @@
       tipBonus: 0,
       img: './assets/guest-student.png',
       fullImg: './assets/guest-student-full.png',
+      seatedImg: './assets/guest-student-seated.png',
       favDishes: ['lavTea', 'berryTart', 'tomatoSoup'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
@@ -1088,6 +1089,7 @@
       tipBonus: 0,
       img: './assets/guest-artist.png',
       fullImg: './assets/guest-artist-full.png',
+      seatedImg: './assets/guest-artist-seated.png',
       favDishes: ['berryTart', 'lavTea', 'lemonCake'],
       favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
       quotes: [
@@ -1105,6 +1107,7 @@
       tipBonus: 0.15,
       img: './assets/guest-granny.png',
       fullImg: './assets/guest-granny-full.png',
+      seatedImg: './assets/guest-granny-seated.png',
       favDishes: ['lavTea', 'tomatoSoup', 'peachPie'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
@@ -1121,6 +1124,7 @@
       tipBonus: 0.30,
       img: './assets/guest-musician.png',
       fullImg: './assets/guest-musician-full.png',
+      seatedImg: './assets/guest-musician-seated.png',
       favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie'],
       favBouquets: ['summerMeadow', 'sakuraSpark', 'peonyMorning'],
       quotes: [
@@ -1138,6 +1142,7 @@
       tipBonus: 0.50,
       img: './assets/guest-astrologer.png',
       fullImg: './assets/guest-astrologer-full.png',
+      seatedImg: './assets/guest-astrologer-seated.png',
       favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
@@ -6207,10 +6212,10 @@
     }
 
     if (zone === 'cafe') {
-      // Guests seated cleanly BEHIND the round tables / in their chairs!
+      // Full-body seated guests sitting squarely on the wooden cafe chairs with visible knees, socks & shoes!
       const seatCoords = [
-        { left: '66.0%', bottom: '40.5%', width: '9.6%' },
-        { left: '84.5%', bottom: '32.0%', width: '10.4%' }
+        { left: '57.6%', bottom: '20.8%', width: '10.2%', zIndex: 10 },
+        { left: '72.4%', bottom: '6.8%',  width: '12.6%', zIndex: 13 }
       ];
       let anyGuest = false;
       (state.cafe?.seats || []).forEach((seat, idx) => {
@@ -6219,13 +6224,15 @@
         if (!guest) return;
         anyGuest = true;
         const sc = seatCoords[idx];
+        const seatedSrc = guest.seatedImg || guest.fullImg || guest.img;
         const friendLvl = state.cafe.friendship[guest.id] || 0;
         const wrap = document.createElement('div');
-        wrap.className = 'cafe-guest-spot seated-behind-chair';
+        wrap.className = 'cafe-guest-spot seated-on-chair';
         wrap.dataset.seatIdx = String(idx);
         wrap.style.left = sc.left;
         wrap.style.bottom = sc.bottom;
         wrap.style.width = sc.width;
+        wrap.style.zIndex = String(sc.zIndex || 10);
 
         if (seat.orderKind === 'catVisit') {
           const catObj = CATS[seat.orderId];
@@ -6237,7 +6244,7 @@
                 <div class="cafe-order-top">${catObj ? `<img src="${catObj.img}" alt="${catName}" />` : ''}<span>🐾 Гладит ${catName}…</span></div>
                 <div class="cafe-order-reward">Осталось ${formatGrowTime(remSec)} · +${seat.payout} 🪙</div>
               </div>
-              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
               <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
             `;
             wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
@@ -6251,7 +6258,7 @@
                 <div class="cafe-order-reward">Оставил +${seat.payout} 🪙</div>
                 <button type="button" class="btn-soft small chest-open-btn" data-guest-act="collect">🪙 Забрать чаевые</button>
               </div>
-              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
               <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
             `;
             wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
@@ -6268,7 +6275,7 @@
                 <div class="cafe-order-reward">Хочет погладить ${catName}</div>
                 <button type="button" class="btn-soft small chest-open-btn" data-guest-act="cat">🐾 Позвать ${catName} (+${estTip} 🪙)</button>
               </div>
-              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
               <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
             `;
             wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
@@ -6287,7 +6294,7 @@
                 <div class="cafe-order-top"><img src="${info.img}" alt="${info.name}" /><span>🍽 Кушает…</span></div>
                 <div class="cafe-order-reward">Осталось ${formatGrowTime(remSec)} · +${seat.payout} 🪙</div>
               </div>
-              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
               <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
             `;
             wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
@@ -6302,7 +6309,7 @@
                 <div class="cafe-order-reward">Оставил +${seat.payout} 🪙</div>
                 <button type="button" class="btn-soft small chest-open-btn" data-guest-act="collect">🪙 Забрать чаевые</button>
               </div>
-              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
               <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
             `;
             wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
@@ -6322,7 +6329,7 @@
                   ${hasItem ? '🍽 Подать блюдо' : '→ На Кухню'}
                 </button>
               </div>
-              <img class="cafe-guest-sprite" src="${guest.img}" alt="${guest.name}" draggable="false" />
+              <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
               <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
             `;
             wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {

@@ -4002,9 +4002,19 @@ html, body {
   box-shadow: 0 6px 18px rgba(102, 92, 134, 0.14);
 }
 
-.seated-behind-chair .cafe-guest-sprite {
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+.seated-on-chair .cafe-guest-sprite {
+  filter: drop-shadow(0 5px 8px rgba(74, 48, 28, 0.24));
+}
+
+.scene-stage.home-mood-starry .seated-on-chair .cafe-guest-sprite,
+.scene-stage.theme-moonlight_glass .seated-on-chair .cafe-guest-sprite,
+.scene-stage.room-theme-evening .seated-on-chair .cafe-guest-sprite {
+  filter: brightness(0.86) saturate(0.92) hue-rotate(-10deg) drop-shadow(0 5px 9px rgba(34, 30, 58, 0.3));
+}
+
+.scene-stage.home-mood-sunset .seated-on-chair .cafe-guest-sprite,
+.scene-stage.room-theme-golden .seated-on-chair .cafe-guest-sprite {
+  filter: sepia(0.1) saturate(1.08) brightness(0.97) drop-shadow(0 5px 8px rgba(96, 52, 28, 0.25));
 }
 
 /* ===== Full-Body Standing Guest in Bouquets Shop ===== */
