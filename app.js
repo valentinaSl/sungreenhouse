@@ -3271,62 +3271,95 @@
   }
 
   function getChestPools(tier) {
-    const lockedCats = Object.values(CATS).filter((c) => c.chestTier === tier && !isCatUnlocked(c.id));
-    const lockedPlants = Object.values(PLANTS).filter((p) => p.chestTier === tier && !isPlantUnlocked(p.id));
-    // Kitchen & Bouquet recipes ONLY drop once their required plants are ALREADY unlocked!
-    const lockedDishes = Object.values(KITCHEN_RECIPES).filter((d) =>
-      d.chestTier === tier &&
-      !(state.unlockedDishes || []).includes(d.id) &&
-      !d.starter &&
-      isRecipeUnlocked(d)
+    const tiersOrder = tier === 'sun'
+      ? ['sun', 'floral', 'wood']
+      : tier === 'floral'
+        ? ['floral', 'wood']
+        : ['wood'];
+
+    const pickByTierOrder = (allItems, filterFn) => {
+      for (const t of tiersOrder) {
+        const matched = allItems.filter((x) => (x.chestTier || 'floral') === t && filterFn(x));
+        if (matched.length > 0) return matched;
+      }
+      return [];
+    };
+
+    const lockedCats = pickByTierOrder(Object.values(CATS), (c) => !isCatUnlocked(c.id));
+    const lockedPlants = pickByTierOrder(Object.values(PLANTS), (p) => p.unlockType !== 'starter' && !isPlantUnlocked(p.id));
+    // Kitchen recipes ONLY drop once their required plants are ALREADY unlocked!
+    // Per-category tier fallback ensures Legendary (sun) and Rare (floral) chests can always drop missing recipes.
+    const lockedDishes = pickByTierOrder(
+      Object.values(KITCHEN_RECIPES),
+      (d) => !(state.unlockedDishes || []).includes(d.id) && !d.starter && isRecipeUnlocked(d)
     );
     const lockedBouquets = []; // Bouquets disabled in v60 — chests only drop cats, seeds, kitchen recipes & active-room decor!
     // Exclusive shop decor blueprints (unlocks item in room's shop for try-on & optional purchase!)
-    const lockedDecor = getAllChestDecorEntries().filter((d) =>
-      d.chestTier === tier && !(state.unlockedDecor || []).includes(d.unlockKey)
+    const lockedDecor = pickByTierOrder(
+      getAllChestDecorEntries(),
+      (d) => !(state.unlockedDecor || []).includes(d.unlockKey)
     );
     return { lockedCats, lockedPlants, lockedDishes, lockedBouquets, lockedDecor };
   }
 
-  // Tuned Chest Rarity Table (richer pool -> rewarding drop odds across all 3 tiers!):
-  // - wood (Уютный): 55% cozy-tier unlock (cozy decor blueprint / basic bouquet / basic recipe / wood surprise), 45% cozy boost pack (NO rare/legendary imba!)
-  // - floral (Редкий): 65% rare prize (cat / seed / recipe / bouquet / rare decor blueprint), 35% generous floral pack
-  // - sun (Легендарный): 100% GUARANTEED top-tier legendary prize (+ royal jackpot)!
+  // Tuned Chest Rarity Table with Anti-Starvation Balancing (v63):
+  // - wood (Уютный): 65% cozy unlock (recipes / decor / cats / seeds), 35% cozy boost pack
+  // - floral (Редкий): 75% rare unlock (with fallback to wood recipes/decor if floral is empty), 25% generous floral pack
+  // - sun (Легендарный): 100% GUARANTEED unlock across all categories (including recipes & decor via per-category fallback!)
+  // - Strict no-repeat + extra weight for lagging categories (recipes & room decor never get starved by cats/seeds!)
   function pickChestReward(tier = 'wood') {
     const chestDef = CHESTS[tier] || CHESTS.wood;
-    const pickFromTier = (t) => {
+    const pickBalancedFromTier = (t) => {
       const { lockedCats, lockedPlants, lockedDishes, lockedBouquets, lockedDecor } = getChestPools(t);
-      const kinds = [];
-      if (lockedCats.length > 0) kinds.push('cat');
-      if (lockedPlants.length > 0) kinds.push('seed');
-      if (lockedDishes.length > 0) kinds.push('dish');
-      if (lockedBouquets.length > 0) kinds.push('bouquet');
-      if (lockedDecor.length > 0) kinds.push('decor');
+      const pools = {
+        cat: lockedCats,
+        seed: lockedPlants,
+        dish: lockedDishes,
+        bouquet: lockedBouquets,
+        decor: lockedDecor
+      };
+      let kinds = Object.keys(pools).filter((k) => pools[k].length > 0);
       if (kinds.length === 0) return null;
-      let chosenKind;
-      if (kinds.length === 1) {
-        chosenKind = kinds[0];
-      } else {
-        const nonRepeat = kinds.filter((k) => k !== state.lastChestKind);
-        chosenKind = ((state.chestStreakCount || 0) >= 2 && nonRepeat.length > 0)
-          ? nonRepeat[Math.floor(Math.random() * nonRepeat.length)]
-          : kinds[Math.floor(Math.random() * kinds.length)];
+
+      // Strict anti-repeat whenever another category is available
+      if (kinds.length > 1 && state.lastChestKind && kinds.includes(state.lastChestKind)) {
+        kinds = kinds.filter((k) => k !== state.lastChestKind);
       }
-      const pool = chosenKind === 'cat'
-        ? lockedCats
-        : chosenKind === 'seed'
-          ? lockedPlants
-          : chosenKind === 'dish'
-            ? lockedDishes
-            : chosenKind === 'bouquet'
-              ? lockedBouquets
-              : lockedDecor;
+
+      // Anti-starvation weights: boost recipes & room decor when they lag behind cats/seeds
+      const unlockedDishCount = (state.unlockedDishes || []).filter((id) => KITCHEN_RECIPES[id] && !KITCHEN_RECIPES[id].starter).length;
+      const unlockedActiveDecorCount = (state.unlockedDecor || []).filter((k) =>
+        k.startsWith('greenhouse:') || k.startsWith('kitchen:') || k.startsWith('cafe:')
+      ).length;
+      const unlockedCatCount = Math.max(0, (state.unlockedCats || []).length - 3);
+      const unlockedPlantCount = Math.max(0, (state.unlockedPlants || []).length - 4);
+
+      const getWeight = (k) => {
+        if (k === 'dish') return unlockedDishCount < 3 ? 2.8 : 1.5;
+        if (k === 'decor') return unlockedActiveDecorCount < 4 ? 2.3 : 1.4;
+        if (k === 'cat') return unlockedCatCount > unlockedDishCount + 2 ? 0.85 : 1.1;
+        if (k === 'seed') return unlockedPlantCount > unlockedDishCount + 2 ? 0.85 : 1.1;
+        return 1.0;
+      };
+
+      const totalW = kinds.reduce((sum, k) => sum + getWeight(k), 0);
+      let roll = Math.random() * totalW;
+      let chosenKind = kinds[kinds.length - 1];
+      for (const k of kinds) {
+        roll -= getWeight(k);
+        if (roll <= 0) {
+          chosenKind = k;
+          break;
+        }
+      }
+
+      const pool = pools[chosenKind];
       return { kind: chosenKind, item: pool[Math.floor(Math.random() * pool.length)] };
     };
 
     if (tier === 'wood') {
-      if (Math.random() < 0.55) {
-        const basic = pickFromTier('wood');
+      if (Math.random() < 0.65) {
+        const basic = pickBalancedFromTier('wood');
         if (basic) return basic;
       }
       const cozyPacks = [
@@ -3339,8 +3372,8 @@
     }
 
     if (tier === 'floral') {
-      if (Math.random() < 0.65) {
-        const rare = pickFromTier('floral') || pickFromTier('wood');
+      if (Math.random() < 0.75) {
+        const rare = pickBalancedFromTier('floral');
         if (rare) return rare;
       }
       const floralPacks = [
@@ -3350,8 +3383,8 @@
       return { kind: 'treasure', loot: floralPacks[Math.floor(Math.random() * floralPacks.length)] };
     }
 
-    // Legendary (sun): 100% GUARANTEED IMBA!
-    const leg = pickFromTier('sun') || pickFromTier('floral') || pickFromTier('wood');
+    // Legendary (sun): 100% GUARANTEED unlock across all categories (including recipes & decor)!
+    const leg = pickBalancedFromTier('sun');
     if (leg) return leg;
     return { kind: 'treasure', loot: chestDef.fallbackLoot };
   }
