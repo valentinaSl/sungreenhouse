@@ -248,8 +248,8 @@
       name: 'Персик',
       title: 'Рыжий соня в шапочке-акуле',
       img: './assets/cat-peach.png',
+      sadImg: './assets/cat-peach-sad.png',
       spot: { left: '75.5%', bottom: '30.2%', width: '9.4%' },
-      sadFace: { x: 27.5, y: 48.5, w: 36 },
       favPlant: 'strawberry',
       lureSunCost: 45,
       passiveCoinsPerMin: 1.2,
@@ -267,8 +267,8 @@
       female: true,
       title: 'Белоснежка в розовом чепчике',
       img: './assets/cat-zefir.png',
+      sadImg: './assets/cat-zefir-sad.png',
       spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
-      sadFace: { x: 42.5, y: 28.5, w: 36 },
       favPlant: 'peony',
       lureSunCost: 65,
       passiveCoinsPerMin: 1.8,
@@ -285,8 +285,8 @@
       name: 'Барон',
       title: 'Шоколадный интеллигент в очках',
       img: './assets/cat-baron.png',
+      sadImg: './assets/cat-baron-sad.png',
       spot: { left: '31.0%', bottom: '15.5%', width: '8.2%' },
-      sadFace: { x: 46.5, y: 25.5, w: 40 },
       favPlant: 'lavender',
       lureSunCost: 90,
       passiveCoinsPerMin: 2.5,
@@ -304,8 +304,8 @@
       chestTier: 'wood',
       title: 'Трёхцветный гурман в берете',
       img: './assets/cat-muffin.png',
+      sadImg: './assets/cat-muffin-sad.png',
       spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
-      sadFace: { x: 59.5, y: 33.5, w: 34 },
       favPlant: 'tulip',
       lureSunCost: 50,
       passiveCoinsPerMin: 1.5,
@@ -324,8 +324,8 @@
       chestTier: 'wood',
       title: 'Полосатая садовница в панамке',
       img: './assets/cat-minty.png',
+      sadImg: './assets/cat-minty-sad.png',
       spot: { left: '25.5%', bottom: '13.5%', width: '8.6%' },
-      sadFace: { x: 41.0, y: 34.0, w: 40 },
       favPlant: 'blueberry',
       lureSunCost: 55,
       passiveCoinsPerMin: 1.6,
@@ -343,8 +343,8 @@
       chestTier: 'floral',
       title: 'Сиамский принц в клубничном чепчике',
       img: './assets/cat-mochi.png',
+      sadImg: './assets/cat-mochi-sad.png',
       spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
-      sadFace: { x: 41.0, y: 37.5, w: 38 },
       favPlant: 'hydrangea',
       lureSunCost: 70,
       passiveCoinsPerMin: 2.2,
@@ -362,8 +362,8 @@
       chestTier: 'floral',
       title: 'Пушистый сыщик в косынке',
       img: './assets/cat-noir.png',
+      sadImg: './assets/cat-noir-sad.png',
       spot: { left: '23.0%', bottom: '18.5%', width: '7.6%' },
-      sadFace: { x: 37.5, y: 32.5, w: 36 },
       favPlant: 'peachTree',
       lureSunCost: 75,
       passiveCoinsPerMin: 2.4,
@@ -381,8 +381,8 @@
       chestTier: 'sun',
       title: 'Солнечный король с мандаринкой',
       img: './assets/cat-yuzu.png',
+      sadImg: './assets/cat-yuzu-sad.png',
       spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
-      sadFace: { x: 38.0, y: 34.5, w: 38 },
       favPlant: 'starflower',
       lureSunCost: 95,
       passiveCoinsPerMin: 3.4,
@@ -401,8 +401,8 @@
       chestTier: 'sun',
       title: 'Звёздная чародейка в шляпке',
       img: './assets/cat-stella.png',
+      sadImg: './assets/cat-stella-sad.png',
       spot: { left: '69.5%', bottom: '31.8%', width: '8.4%' },
-      sadFace: { x: 39.5, y: 45.5, w: 38 },
       favPlant: 'rainbowRose',
       lureSunCost: 100,
       passiveCoinsPerMin: 3.8,
@@ -420,8 +420,8 @@
       chestTier: 'wood',
       title: 'Чайный мечтатель в лягушачьем капюшоне',
       img: './assets/cat-secret1.png',
+      sadImg: './assets/cat-secret1-sad.png',
       spot: { left: '28.0%', bottom: '6.5%', width: '8.8%' },
-      sadFace: { x: 45.0, y: 36.5, w: 38 },
       favPlant: 'chamomile',
       lureSunCost: 52,
       passiveCoinsPerMin: 1.7,
@@ -439,8 +439,8 @@
       chestTier: 'floral',
       title: 'Пушистая соня в овечьем чепчике',
       img: './assets/cat-secret2.png',
+      sadImg: './assets/cat-secret2-sad.png',
       spot: { left: '79.5%', bottom: '27.5%', width: '8.2%' },
-      sadFace: { x: 52.0, y: 34.5, w: 36 },
       favPlant: 'sakura',
       lureSunCost: 78,
       passiveCoinsPerMin: 2.6,
@@ -457,8 +457,8 @@
       chestTier: 'sun',
       title: 'Полосатый добряк в пчелином свитере',
       img: './assets/cat-secret3.png',
+      sadImg: './assets/cat-secret3-sad.png',
       spot: { left: '38.5%', bottom: '11.5%', width: '8.8%' },
-      sadFace: { x: 41.5, y: 30.0, w: 38 },
       favPlant: 'lemon',
       lureSunCost: 88,
       passiveCoinsPerMin: 3.1,
@@ -1354,11 +1354,21 @@
         dishes: { ...(parsed.dishes || {}) },
         kitchenQueue: normalizeKitchenQueue(parsed.kitchenQueue),
         bouquetQueue: Array.isArray(parsed.bouquetQueue) && parsed.bouquetQueue.length === 2 ? parsed.bouquetQueue : base.bouquetQueue,
-        bouquetShop: { ...base.bouquetShop, ...(parsed.bouquetShop || {}) },
+        bouquetShop: (() => {
+          const bs = { ...base.bouquetShop, ...(parsed.bouquetShop || {}) };
+          if (bs.customer && typeof bs.customer === 'object') {
+            bs.customer = { phase: 'ordering', progress: 0, payout: 0, ...bs.customer };
+          }
+          return bs;
+        })(),
         cafe: {
           ...base.cafe,
           ...(parsed.cafe || {}),
-          seats: Array.isArray(parsed.cafe?.seats) && parsed.cafe.seats.length === 2 ? parsed.cafe.seats : base.cafe.seats,
+          seats: (Array.isArray(parsed.cafe?.seats) && parsed.cafe.seats.length === 2 ? parsed.cafe.seats : base.cafe.seats).map((seat) => {
+            if (!seat || typeof seat !== 'object') return null;
+            if (seat.orderKind === 'bouquet') return null; // Legacy pre-bouquet-shop seat
+            return { phase: 'ordering', progress: 0, payout: 0, ...seat };
+          }),
           friendship: { ...base.cafe.friendship, ...(parsed.cafe?.friendship || {}) }
         },
         roomDecor: {
@@ -1891,68 +1901,18 @@
     return state.boostUntil > now;
   }
 
-  // 1-Hour Smart Action Window after submitting homework (replaces rigid Pomodoro break!)
-  function isSessionOpen(now = Date.now()) {
-    return Boolean((state.sessionUntil || 0) > now && !state.sessionAutoPaused);
+  // Quiet mode removed (v58): actions are always open freely whenever you have resources!
+  function isSessionOpen() {
+    return true;
   }
 
-  function requireActiveSession(actionHint = 'это действие') {
+  function requireActiveSession() {
     if (isShopPreviewActive()) return false;
-    if (isSessionOpen()) return true;
-    showToast(`🌙 Оранжерея в тихом режиме — сдай решённую задачу, чтобы открыть 1 час действий (${actionHint})!`);
-    return false;
-  }
-
-  function hasMeaningfulActionsLeft() {
-    const now = Date.now();
-    // 1. Any pot ready to harvest OR empty pot with enough sunlight for cheapest unlocked seed
-    const minSeedCost = Math.min(...Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id)).map((p) => p.seedCost));
-    if (state.pots.some((p) => p.plantId && p.progress >= 1)) return true;
-    if (state.pots.some((p) => !p.plantId) && state.sunlight >= minSeedCost) return true;
-    // 2. Any watering charges left while something is growing
-    if ((state.breakWatersLeft || 0) > 0 && state.pots.some((p) => p.plantId && p.progress < 1)) return true;
-    // 3. Kitchen: slot ready to collect, ready to stir, OR free matching stove station with cookable unlocked recipe
-    if ((state.kitchenQueue || []).some((s) => s.recipeId && (s.progress >= 1 || now - (s.lastStirAt || 0) >= STIR_COOLDOWN_MS))) return true;
-    if (Object.values(KITCHEN_RECIPES).some((r) => {
-      if (!isDishUnlocked(r.id) || !getMatchingIngredients(r)) return false;
-      const stSlot = getKitchenStationSlot(r.station || 'oven');
-      return stSlot && !stSlot.recipeId;
-    })) return true;
-    // 4. Bouquets: slot ready to collect OR free slot with craftable unlocked bouquet OR customer ready to serve/collect
-    if ((state.bouquetQueue || []).some((s) => s.recipeId && s.progress >= 1)) return true;
-    const hasFreeBouquet = (state.bouquetQueue || []).some((s) => !s.recipeId);
-    if (hasFreeBouquet && Object.values(BOUQUET_RECIPES).some((r) => isBouquetUnlocked(r.id) && getMatchingIngredients(r))) return true;
-    const bCust = state.bouquetShop?.customer;
-    if (bCust && (bCust.phase === 'done' || (bCust.phase === 'ordering' && (state.bouquets[bCust.bouquetId] || 0) > 0))) return true;
-    // 5. Café: any guest ready to pay OR ordering a dish we already cooked
-    if ((state.cafe?.seats || []).some((s) => s && (s.phase === 'done' || (s.phase === 'ordering' && s.orderKind === 'dish' && (state.dishes[s.orderId] || 0) > 0)))) return true;
-    // 6. Unopened chests or ready achievements
-    if (getTotalChestNotifications() > 0) return true;
-    // 7. Treatable non-permanent cat if player has treats/harvest
-    const anyCatTreatable = Object.values(CATS).some((c) => {
-      if (!isCatUnlocked(c.id)) return false;
-      const cs = state.cats[c.id];
-      if (!cs || cs.permanent) return false;
-      if (now - (cs.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) return false;
-      if ((state.dishes?.catTreat || 0) > 0) return true;
-      return Object.values(state.basket).some((q) => q >= CAT_TREAT_COST_QTY);
-    });
-    if (anyCatTreatable) return true;
-    return false;
+    return true;
   }
 
   function checkAutoSleepSession() {
-    if (!isSessionOpen()) return;
-    // Only auto-sleep once the player actually placed plants/work (all 4 pots occupied & growing) and ran out of actions
-    const allPotsGrowing = state.pots.every((p) => p.plantId && p.progress < 1);
-    if (allPotsGrowing && !hasMeaningfulActionsLeft()) {
-      state.sessionAutoPaused = true;
-      showToast('🌙 Всё поставлено расти и готовиться! Дел на этот круг больше нет — оранжерея тихо работает, пока ты учишься 🌿');
-      renderHud();
-      renderPlanters();
-      renderRoomScene();
-      saveState();
-    }
+    return;
   }
 
   function isBreakActive() {
@@ -2750,19 +2710,8 @@
       boostTimerEl.textContent = 'задача → ×2';
     }
 
-    const sessionOpen = isSessionOpen(now);
     if (breakPillEl) {
-      breakPillEl.hidden = false;
-      breakPillEl.classList.toggle('session-sleeping', !sessionOpen);
-      const iconEl = breakPillEl.querySelector('.break-icon');
-      if (iconEl) iconEl.textContent = sessionOpen ? '☀️' : '🌙';
-      if (sessionOpen) {
-        breakLabelEl.textContent = `Смена · ${formatDuration(state.sessionUntil - now)}`;
-        breakSubEl.textContent = 'можно действовать';
-      } else {
-        breakLabelEl.textContent = 'Тихий режим';
-        breakSubEl.textContent = 'задача → 1ч дел';
-      }
+      breakPillEl.hidden = true;
     }
 
     const totalBasket = Object.values(state.basket).reduce((a, b) => a + b, 0);
@@ -5148,7 +5097,9 @@
   function serveCafeGuest(seatIdx) {
     if (!requireActiveSession('обслужить гостя в кафе')) return;
     const seat = state.cafe.seats[seatIdx];
-    if (!seat || seat.phase !== 'ordering') return;
+    if (!seat) return;
+    if (!seat.phase) seat.phase = 'ordering';
+    if (seat.phase !== 'ordering') return;
     const guest = CAFE_GUESTS[seat.guestId];
     if (!guest) return;
 
@@ -5978,23 +5929,6 @@
     return list[roomIndex % list.length];
   }
 
-  function buildSadCatFaceSvg(cat) {
-    const f = cat?.sadFace || { x: 45, y: 32, w: 38 };
-    // Preserves every cat's real cute dark eyes 100% uncovered — adds ONLY sad tilted eyebrows above,
-    // a tiny glistening teardrop neatly below one eye, and a gentle sad pouty mouth!
-    return `
-      <svg class="cat-sad-face-svg" viewBox="0 0 100 68" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;" aria-hidden="true">
-        <path d="M10 13 Q23 4 36 8" stroke="#fff7ef" stroke-width="5.2" stroke-linecap="round" fill="none" opacity="0.5"/>
-        <path d="M64 8 Q77 4 90 13" stroke="#fff7ef" stroke-width="5.2" stroke-linecap="round" fill="none" opacity="0.5"/>
-        <path d="M12 13 Q24 5 35 8" stroke="#3e261d" stroke-width="3.3" stroke-linecap="round" fill="none"/>
-        <path d="M65 8 Q76 5 88 13" stroke="#3e261d" stroke-width="3.3" stroke-linecap="round" fill="none"/>
-        <path class="sad-tear-drop" d="M23 35 C19.5 42 19.5 47 23 47 C26.5 47 26.5 42 23 35 Z" fill="#8ad0ff" stroke="#ffffff" stroke-width="1.2"/>
-        <path d="M40 53 Q50 43 60 53" stroke="#fff7ef" stroke-width="4.8" stroke-linecap="round" fill="none" opacity="0.55"/>
-        <path d="M41 53 Q50 44 59 53" stroke="#3e261d" stroke-width="3.0" stroke-linecap="round" fill="none"/>
-      </svg>
-    `;
-  }
-
   function renderCats(zoneOverride = null) {
     const now = Date.now();
     catsLayerEl.innerHTML = '';
@@ -6023,8 +5957,7 @@
         ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
         <div class="cat-sprite-wrap">
           <div class="cat-ground-shadow" aria-hidden="true"></div>
-          <img class="cat-sprite" src="${cat.img}" alt="${cat.name}" draggable="false" />
-          ${cState.sulking ? buildSadCatFaceSvg(cat) : ''}
+          <img class="cat-sprite" src="${cState.sulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" draggable="false" />
         </div>
         <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`}</div>
       `;
@@ -6403,7 +6336,7 @@
       drawerTitleEl.textContent = '🧺 Корзинка урожая';
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
-      intro.textContent = 'Урожай можно продавать за монеты или копить на угощения для приручения котов (а дальше — на букеты и кафешку!).';
+      intro.textContent = 'Собранный урожай хранится здесь: готовь из него блюда на 🍲 Кухне, собирай 💐 Букеты или угощай 🐱 котиков. Продавать просто так нельзя — только готовые заказы гостям!';
       drawerBodyEl.appendChild(intro);
 
       let any = false;
@@ -6417,25 +6350,9 @@
           <div class="item-thumb"><img src="${plant.img}" alt="${plant.name}" /></div>
           <div class="item-meta">
             <div class="item-title">${plant.name} <span class="mini-badge">×${count}</span></div>
-            <div class="item-desc">Цена за 1 шт.: +${plant.sellCoins} 🪙</div>
-            <div class="item-actions">
-              <button type="button" class="btn-soft small" data-sell="1">Продать 1</button>
-              ${count > 1 ? `<button type="button" class="btn-soft small" data-sell="all">Продать все (${count})</button>` : ''}
-            </div>
+            <div class="item-desc">🌿 Ингредиент для 🍲 Кухни, 💐 Букетов и угощений 🐱 котам</div>
           </div>
         `;
-        card.querySelectorAll('button').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const qty = btn.dataset.sell === 'all' ? count : 1;
-            state.basket[plant.id] -= qty;
-            state.coins += qty * plant.sellCoins;
-            SFX.coin();
-            showToast(`Продано: ${plant.name} ×${qty} (+${qty * plant.sellCoins} 🪙)`);
-            renderHud();
-            renderDrawerContent();
-            saveState();
-          });
-        });
         drawerBodyEl.appendChild(card);
       });
 
@@ -6513,8 +6430,7 @@
         card.innerHTML = `
           <div class="cat-card-top">
             <div class="item-thumb cat-thumb-wrap">
-              <img src="${cat.img}" alt="${cat.name}" />
-              ${isSulking ? buildSadCatFaceSvg(cat) : ''}
+              <img src="${isSulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" />
             </div>
             <div class="item-meta">
               <div class="item-title">
@@ -7354,23 +7270,11 @@
               <button type="button" class="btn-soft small ${canCraft ? 'chest-open-btn' : ''}" data-act="craft" ${canCraft ? '' : 'disabled'}>
                 ${hasFreeSlot ? `🎀 Поставить собирать (+${r.xp} XP)` : 'Стойка занята (2/2)'}
               </button>
-              ${have > 0 ? `<button type="button" class="btn-soft small" data-act="sell">Продать · +${priceWithWrap} 🪙</button>` : `<span class="item-desc">~${priceWithWrap} 🪙</span>`}
+              <span class="item-desc">${have > 0 ? `Готово ×${have} · для гостей у стойки` : `~${priceWithWrap} 🪙 у гостей`}</span>
             </div>
           </div>
         `;
         card.querySelector('[data-act="craft"]').addEventListener('click', () => startCraftingBouquet(r.id));
-        const sellBtn = card.querySelector('[data-act="sell"]');
-        if (sellBtn) {
-          sellBtn.addEventListener('click', () => {
-            if (!requireActiveSession('продать букет')) return;
-            state.bouquets[r.id] -= 1;
-            state.coins += priceWithWrap;
-            SFX.coin();
-            showToast(`💐 Продан букет «${r.name}» (+${priceWithWrap} 🪙)`);
-            syncRoomVisitors();
-            renderHud(); renderRoomScene(); renderDrawerContent(); saveState();
-          });
-        }
         drawerBodyEl.appendChild(card);
       });
 
@@ -7468,23 +7372,11 @@
               <button type="button" class="btn-soft small ${canCraft ? 'chest-open-btn' : ''}" data-act="cook" ${canCraft ? '' : 'disabled'}>
                 ${stationFree ? `👩‍🍳 Готовить (${st.name.toLowerCase()})` : `${st.name} занята`}
               </button>
-              ${!r.forCats && have > 0 ? `<button type="button" class="btn-soft small" data-act="sell">Продать · +${priceWithCookware} 🪙</button>` : ''}
+              ${!r.forCats ? `<span class="item-desc">${have > 0 ? `Готово ×${have} · подай в ☕ Кафе` : `~${priceWithCookware} 🪙 в ☕ Кафе`}</span>` : ''}
             </div>
           </div>
         `;
         card.querySelector('[data-act="cook"]').addEventListener('click', () => startCookingDish(r.id));
-        const sellBtn = card.querySelector('[data-act="sell"]');
-        if (sellBtn) {
-          sellBtn.addEventListener('click', () => {
-            if (!requireActiveSession('продать блюдо')) return;
-            state.dishes[r.id] -= 1;
-            state.coins += priceWithCookware;
-            SFX.coin();
-            showToast(`🍲 Продано: «${r.name}» (+${priceWithCookware} 🪙)`);
-            syncRoomVisitors();
-            renderHud(); renderRoomScene(); renderDrawerContent(); saveState();
-          });
-        }
         drawerBodyEl.appendChild(card);
       });
 
@@ -8298,7 +8190,7 @@
     saveState();
 
     spawnFx(50, 29, `${crit ? '🌟 КРИТ! ' : `${cfg.label} · `}+${sunGain} ☀️  +${coinGain} 🪙`);
-    spawnFx(50, 41, `☀️ Смена открыта на 1 час · +${totalWaters} 💧 (+${waterPct}%)`);
+    spawnFx(50, 41, `💧 +${totalWaters} поливов (+${waterPct}%) · Рост ×2!`);
     if (streakRes.cleanedWindows) {
       spawnFx(50, 52, '✨ Окна оранжереи снова сияют!');
     }
@@ -8310,7 +8202,7 @@
       const cDef = CHESTS[droppedChestTier];
       showToast(`🎁 За огромную домашку выпал ${cDef.name} (${cDef.rarityLabel})! Открой «Сундуки» внизу!`);
     } else {
-      showToast(`${note} (+${sunGain} ☀️, +${coinGain} 🪙, +${xpGain} XP · 1 час действий открыт!)`);
+      showToast(`${note} (+${sunGain} ☀️, +${coinGain} 🪙, +${xpGain} XP)`);
     }
   }
 
