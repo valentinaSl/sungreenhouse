@@ -811,7 +811,7 @@
         { id: 'starry', name: 'Звёздная ночь', price: 0, icon: '🌙', swatch: 'linear-gradient(135deg,#dcd4f6,#b6aae0)', desc: 'Спокойный вечер и тёплая лампа на полке.' },
         { id: 'berry', name: 'Ягодный рассвет', price: 160, icon: '🌸', swatch: 'linear-gradient(135deg,#ffe0ec,#f2b4ce)', desc: 'Нежный цветочно-розовый свет в комнате.' },
         { id: 'mint', name: 'Сканди-мята', price: 190, icon: '🌿', swatch: 'linear-gradient(135deg,#e2f4e8,#b6dcc4)', desc: 'Свежий мятный уют утреннего домика.' },
-        { id: 'aurora_dream', name: 'Пастельное сияние', price: 340, icon: '🌌', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#ffd6ec,#c6c4ff,#c4f4e4)', desc: 'Сказочное переливающееся освещение для всех 5 комнат сразу!' }
+        { id: 'aurora_dream', name: 'Пастельное сияние', price: 340, icon: '🌌', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#ffd6ec,#c6c4ff,#c4f4e4)', desc: 'Сказочное переливающееся освещение — можно включать отдельно в любой комнате!' }
       ],
       props: [
         { id: 'home_plush', name: 'Плюшевый мишка на диванчике', price: 145, img: './assets/decor-hm-plush.png', css: 'room-home-plush', desc: 'Вязаный карамельный мишка в розовом шарфике со звёздочкой на диване.' },
@@ -1303,6 +1303,7 @@
         vases: [null, null]
       },
       globalLight: 'home:morning',
+      roomLights: { greenhouse: null, kitchen: null, cafe: null },
       decor: {
         owned: ['wall:honey', 'outdoor:none', 'table:oak', 'layout:diamond', 'pots:classic', 'can:default'],
         wallTheme: 'honey',
@@ -1761,21 +1762,44 @@
       if (!Array.isArray(merged.breakChores)) {
         merged.breakChores = [];
       }
-      // Migrate globalLight cleanly for existing saves (preserve chosen mood / wall theme!)
-      if (typeof parsed.globalLight === 'string' && parsed.globalLight.includes(':')) {
+      // Migrate globalLight (base time-of-day for all rooms) + roomLights (per-room custom bought/chest lights)
+      const isBaseLight = (k) => k === 'home:morning' || k === 'home:sunset' || k === 'home:starry';
+      const defaultRoomLights = { greenhouse: null, kitchen: null, cafe: null };
+      if (parsed.roomLights && typeof parsed.roomLights === 'object') {
+        ZONE_IDS.forEach((zId) => {
+          const v = parsed.roomLights[zId];
+          defaultRoomLights[zId] = (typeof v === 'string' && v.includes(':') && !isBaseLight(v)) ? v : null;
+        });
+      }
+      if (typeof parsed.globalLight === 'string' && isBaseLight(parsed.globalLight)) {
         merged.globalLight = parsed.globalLight;
+      } else if (typeof parsed.globalLight === 'string' && parsed.globalLight.includes(':')) {
+        merged.globalLight = 'home:morning';
+        if (!parsed.roomLights) {
+          const legacyKey = parsed.globalLight;
+          if (legacyKey.startsWith('wall:')) {
+            defaultRoomLights.greenhouse = legacyKey;
+          } else if (legacyKey.startsWith('room:')) {
+            const tid = legacyKey.slice(5);
+            const rOwnedSet = new Set(merged.roomDecor?.owned || []);
+            if (rOwnedSet.has(`kitchen:theme:${tid}`)) defaultRoomLights.kitchen = `kitchen:${tid}`;
+            if (rOwnedSet.has(`cafe:theme:${tid}`)) defaultRoomLights.cafe = `cafe:${tid}`;
+            if (rOwnedSet.has(`home:theme:${tid}`) || rOwnedSet.has(`bouquets:theme:${tid}`)) {
+              ZONE_IDS.forEach((zId) => {
+                if (!defaultRoomLights[zId]) defaultRoomLights[zId] = legacyKey;
+              });
+            }
+          }
+        }
       } else {
         const m = merged.home?.mood || 'morning';
         if (m === 'sunset' || m === 'starry') {
           merged.globalLight = `home:${m}`;
-        } else if (m && m !== 'morning') {
-          merged.globalLight = `room:${m}`;
-        } else if (merged.decor?.wallTheme && merged.decor.wallTheme !== 'honey') {
-          merged.globalLight = `wall:${merged.decor.wallTheme}`;
         } else {
           merged.globalLight = 'home:morning';
         }
       }
+      merged.roomLights = defaultRoomLights;
       // One-time v18 unlock: clear hashes from pre-fix v16 HTTP-500 fallback while keeping all progress
       if (!parsed.v18HashResetDone) {
         if (merged.submittedHashes.length > 0) {
@@ -3069,10 +3093,15 @@
     const anyAudioOn = Boolean(state.musicOn || state.soundOn);
     soundToggleBtn.textContent = anyAudioOn ? '🔊' : '🔇';
     if (lightPopoverBtn) {
-      const gl = resolveGlobalLight(getGlobalLightKey());
-      lightPopoverBtn.textContent = gl.icon || '☀️';
-      lightPopoverBtn.title = `Свет во всех комнатах: ${gl.name} (нажми, чтобы переключить)`;
-      lightPopoverBtn.classList.toggle('custom-light', gl.key !== 'home:morning');
+      const curZone = getPreviewRoom();
+      const eff = resolveGlobalLight(getEffectiveLightKey(curZone));
+      const baseGl = resolveGlobalLight(getGlobalLightKey());
+      const zName = ZONES[curZone]?.name || 'Оранжерея';
+      lightPopoverBtn.textContent = eff.icon || '☀️';
+      lightPopoverBtn.title = eff.isBase
+        ? `Время суток во всех комнатах: ${eff.name} (нажми, чтобы переключить)`
+        : `Свет в комнате «${zName}»: ${eff.name} · общее время суток: ${baseGl.name}`;
+      lightPopoverBtn.classList.toggle('custom-light', eff.key !== 'home:morning');
     }
     if (streakPopoverBtn && streakHudIconEl && streakHudCountEl) {
       const vac = getActiveVacation(now);
@@ -4123,21 +4152,45 @@
     if (btn) btn.addEventListener('click', closeChestModal);
   }
 
-  // ===== Unified Top-HUD Global Lighting & Time-of-Day Switcher (Applies to ALL 5 Rooms) =====
+  // ===== Global Base Time-of-Day + Per-Room Custom Purchased/Chest Lighting (v74) =====
   const BASE_GLOBAL_LIGHTS = [
-    { key: 'home:morning', cssClass: 'home-mood-morning', icon: '☀️', name: 'Тёплое утро',   swatch: 'linear-gradient(135deg,#fff6de,#f2dcb2)' },
-    { key: 'home:sunset',  cssClass: 'home-mood-sunset',  icon: '🌅', name: 'Розовый закат', swatch: 'linear-gradient(135deg,#ffe2d4,#f6bca8)' },
-    { key: 'home:starry',  cssClass: 'home-mood-starry',  icon: '🌙', name: 'Звёздная ночь', swatch: 'linear-gradient(135deg,#dcd4f6,#b6aae0)' }
+    { key: 'home:morning', cssClass: 'home-mood-morning', icon: '☀️', name: 'Тёплое утро',   swatch: 'linear-gradient(135deg,#fff6de,#f2dcb2)', isBase: true },
+    { key: 'home:sunset',  cssClass: 'home-mood-sunset',  icon: '🌅', name: 'Розовый закат', swatch: 'linear-gradient(135deg,#ffe2d4,#f6bca8)', isBase: true },
+    { key: 'home:starry',  cssClass: 'home-mood-starry',  icon: '🌙', name: 'Звёздная ночь', swatch: 'linear-gradient(135deg,#dcd4f6,#b6aae0)', isBase: true }
   ];
 
+  function isBaseGlobalLightKey(key) {
+    return key === 'home:morning' || key === 'home:sunset' || key === 'home:starry';
+  }
+
   function getGlobalLightKey() {
-    return (typeof state.globalLight === 'string' && state.globalLight.includes(':'))
-      ? state.globalLight
-      : 'home:morning';
+    return isBaseGlobalLightKey(state.globalLight) ? state.globalLight : 'home:morning';
+  }
+
+  function ensureRoomLightsMap() {
+    if (!state.roomLights || typeof state.roomLights !== 'object') {
+      state.roomLights = { greenhouse: null, kitchen: null, cafe: null };
+    }
+    ZONE_IDS.forEach((zId) => {
+      if (state.roomLights[zId] === undefined) state.roomLights[zId] = null;
+    });
+    return state.roomLights;
+  }
+
+  function getRoomCustomLightKey(zoneId = null) {
+    const z = zoneId || getPreviewRoom();
+    const map = ensureRoomLightsMap();
+    const val = map[z];
+    return (typeof val === 'string' && val.includes(':') && !isBaseGlobalLightKey(val)) ? val : null;
+  }
+
+  function getEffectiveLightKey(zoneId = null) {
+    const z = zoneId || getPreviewRoom();
+    return getRoomCustomLightKey(z) || getGlobalLightKey();
   }
 
   function isNightShiftMode() {
-    return getGlobalLightKey() === 'home:starry';
+    return getEffectiveLightKey('cafe') === 'home:starry';
   }
 
   function resolveGlobalLight(lightKey) {
@@ -4148,7 +4201,14 @@
       const id = key.slice(5);
       const w = (SHOP_CATALOG.walls || []).find((x) => x.id === id);
       if (w && w.id !== 'honey') {
-        return { key, cssClass: `theme-${w.id}`, icon: w.icon || '✨', name: w.name, swatch: w.swatch };
+        return { key, cssClass: `theme-${w.id}`, icon: w.icon || '✨', name: w.name, swatch: w.swatch, isBase: false };
+      }
+    }
+    if (key.startsWith('kitchen:') || key.startsWith('cafe:')) {
+      const [rId, id] = key.split(':');
+      const t = (ROOM_SHOP_CATALOG[rId]?.themes || []).find((x) => x.id === id && x.price > 0);
+      if (t) {
+        return { key, cssClass: `room-theme-${t.id}`, icon: t.icon || '✨', name: t.name, swatch: t.swatch, isBase: false };
       }
     }
     if (key.startsWith('room:')) {
@@ -4156,35 +4216,50 @@
       for (const rId of ['home', 'bouquets', 'kitchen', 'cafe']) {
         const t = (ROOM_SHOP_CATALOG[rId]?.themes || []).find((x) => x.id === id && x.price > 0);
         if (t) {
-          return { key, cssClass: `room-theme-${t.id}`, icon: t.icon || '✨', name: t.name, swatch: t.swatch };
+          return { key, cssClass: `room-theme-${t.id}`, icon: t.icon || '✨', name: t.name, swatch: t.swatch, isBase: false };
         }
       }
     }
     return BASE_GLOBAL_LIGHTS[0];
   }
 
-  function getOwnedGlobalLightOptions() {
+  function getOwnedRoomLightOptions(zoneId = null) {
+    const z = zoneId || getPreviewRoom();
     const purchased = [];
     const seenKeys = new Set();
-    const ghOwned = new Set(state.decor?.owned || []);
-    (SHOP_CATALOG.walls || []).forEach((w) => {
-      if (w.price <= 0) return;
-      if (!ghOwned.has(`wall:${w.id}`)) return;
-      const key = `wall:${w.id}`;
-      if (seenKeys.has(key)) return;
-      seenKeys.add(key);
-      purchased.push({ key, cssClass: `theme-${w.id}`, icon: w.icon || '✨', name: w.name, swatch: w.swatch });
-    });
 
+    if (z === 'greenhouse') {
+      const ghOwned = new Set(state.decor?.owned || []);
+      (SHOP_CATALOG.walls || []).forEach((w) => {
+        if (w.price <= 0) return;
+        if (!ghOwned.has(`wall:${w.id}`)) return;
+        const key = `wall:${w.id}`;
+        if (seenKeys.has(key)) return;
+        seenKeys.add(key);
+        purchased.push({ key, cssClass: `theme-${w.id}`, icon: w.icon || '✨', name: w.name, swatch: w.swatch, chestOnly: Boolean(w.chestOnly) });
+      });
+    } else if (ROOM_SHOP_CATALOG[z]) {
+      const roomOwned = new Set(state.roomDecor?.owned || []);
+      (ROOM_SHOP_CATALOG[z].themes || []).forEach((t) => {
+        if (t.price <= 0) return;
+        if (!roomOwned.has(`${z}:theme:${t.id}`)) return;
+        const key = `${z}:${t.id}`;
+        if (seenKeys.has(key)) return;
+        seenKeys.add(key);
+        purchased.push({ key, cssClass: `room-theme-${t.id}`, icon: t.icon || '✨', name: t.name, swatch: t.swatch, chestOnly: Boolean(t.chestOnly) });
+      });
+    }
+
+    // Universal chest / legacy themes (e.g. aurora_dream) stay available independently in every active room
     const roomOwned = new Set(state.roomDecor?.owned || []);
-    ['home', 'bouquets', 'kitchen', 'cafe'].forEach((rId) => {
+    ['home', 'bouquets'].forEach((rId) => {
       (ROOM_SHOP_CATALOG[rId]?.themes || []).forEach((t) => {
         if (t.price <= 0) return;
         if (!roomOwned.has(`${rId}:theme:${t.id}`)) return;
         const key = `room:${t.id}`;
         if (seenKeys.has(key)) return;
         seenKeys.add(key);
-        purchased.push({ key, cssClass: `room-theme-${t.id}`, icon: t.icon || '✨', name: t.name, swatch: t.swatch });
+        purchased.push({ key, cssClass: `room-theme-${t.id}`, icon: t.icon || '✨', name: t.name, swatch: t.swatch, chestOnly: true });
       });
     });
 
@@ -4193,13 +4268,13 @@
 
   function selectGlobalLight(lightKey, silentToast = false) {
     const wasNight = isNightShiftMode();
-    const meta = resolveGlobalLight(lightKey);
+    const baseKey = isBaseGlobalLightKey(lightKey) ? lightKey : 'home:morning';
+    const meta = resolveGlobalLight(baseKey);
     state.globalLight = meta.key;
-    if (meta.key.startsWith('home:')) {
-      state.home.mood = meta.key.slice(5);
-    } else if (meta.key.startsWith('room:')) {
-      state.home.mood = meta.key.slice(5);
-    }
+    state.home.mood = meta.key.slice(5);
+    // Reset all rooms to the newly chosen global time-of-day!
+    const map = ensureRoomLightsMap();
+    ZONE_IDS.forEach((zId) => { map[zId] = null; });
     if (shopPreview && (shopPreview.wallTheme !== undefined || shopPreview.roomTheme !== undefined)) {
       delete shopPreview.wallTheme;
       delete shopPreview.roomTheme;
@@ -4219,43 +4294,137 @@
     saveState();
     if (!silentToast) {
       if (!wasNight && isNowNight) {
-        showToast('🌙 Звёздная ночь: кафешка закрыта на ночь — только тишина, ты, растения и котики');
+        showToast('🌙 Звёздная ночь для всех комнат: кафешка закрыта до рассвета — тишина, растения и котики');
       } else if (wasNight && !isNowNight) {
-        showToast(`${meta.icon} Свет во всех комнатах: ${meta.name} · кафешка снова открыта!`);
+        showToast(`${meta.icon} Время суток для всех комнат: ${meta.name} · кафешка снова открыта!`);
       } else {
-        showToast(`${meta.icon} Свет во всех комнатах: ${meta.name}`);
+        showToast(`${meta.icon} Время суток для всех комнат: ${meta.name}`);
+      }
+    }
+  }
+
+  function selectRoomLight(zoneId, lightKey, silentToast = false) {
+    const z = ZONES[zoneId] ? zoneId : getPreviewRoom();
+    const wasNight = isNightShiftMode();
+    const map = ensureRoomLightsMap();
+    const nextKey = (typeof lightKey === 'string' && lightKey.includes(':') && !isBaseGlobalLightKey(lightKey))
+      ? lightKey
+      : null;
+    map[z] = nextKey;
+    if (nextKey) {
+      if (z === 'greenhouse' && nextKey.startsWith('wall:')) {
+        state.decor.wallTheme = nextKey.slice(5);
+      } else if (state.roomDecor?.[z]) {
+        state.roomDecor[z].theme = nextKey.split(':')[1] || 'default';
+      }
+    }
+    if (shopPreview && shopPreview.room === z && (shopPreview.wallTheme !== undefined || shopPreview.roomTheme !== undefined)) {
+      delete shopPreview.wallTheme;
+      delete shopPreview.roomTheme;
+      if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true);
+      else syncPreviewModeUI();
+    }
+    const isNowNight = isNightShiftMode();
+    syncRoomVisitors();
+    SFX.plant();
+    renderDecor(getPreviewRoom());
+    renderRoomScene();
+    renderHud();
+    if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
+    if (activeDrawer === 'shop' || activeDrawer === 'wardrobe' || activeDrawer === 'cafe') {
+      renderDrawerContent();
+    }
+    saveState();
+    if (!silentToast) {
+      const zName = ZONES[z]?.name || 'Оранжерея';
+      if (nextKey) {
+        const meta = resolveGlobalLight(nextKey);
+        showToast(`${meta.icon} Свет в комнате «${zName}»: ${meta.name}`);
+      } else {
+        const baseMeta = resolveGlobalLight(getGlobalLightKey());
+        if (wasNight && !isNowNight) {
+          showToast(`${baseMeta.icon} В «${zName}» снова общее время суток: ${baseMeta.name} · кафешка открыта!`);
+        } else {
+          showToast(`${baseMeta.icon} В «${zName}» снова общее время суток: ${baseMeta.name}`);
+        }
       }
     }
   }
 
   function renderLightPopover() {
     if (!lightPopoverBodyEl) return;
-    const activeKey = getGlobalLightKey();
-    const { base, purchased } = getOwnedGlobalLightOptions();
-    const makeChip = (opt) => `
-      <button type="button" class="light-chip${activeKey === opt.key ? ' active' : ''}" data-light-key="${opt.key}">
-        <span class="light-chip-swatch" style="background:${opt.swatch}">${opt.icon}</span>
-        <span class="light-chip-name">${opt.name}</span>
-        ${opt.key === 'home:starry' ? '<span class="light-chip-sub">Тишина · гости спят</span>' : ''}
-        ${activeKey === opt.key ? '<span class="light-chip-tag">✓ Включено</span>' : ''}
-      </button>
-    `;
+    const curZone = getPreviewRoom();
+    const zoneMeta = ZONES[curZone] || ZONES.greenhouse;
+    const globalKey = getGlobalLightKey();
+    const customKey = getRoomCustomLightKey(curZone);
+    const { base, purchased } = getOwnedRoomLightOptions(curZone);
+
+    const makeBaseChip = (opt) => {
+      const isActiveHere = !customKey && globalKey === opt.key;
+      const isGlobalUnderCustom = Boolean(customKey) && globalKey === opt.key;
+      return `
+        <button type="button" class="light-chip${isActiveHere ? ' active' : ''}" data-base-light-key="${opt.key}">
+          <span class="light-chip-swatch" style="background:${opt.swatch}">${opt.icon}</span>
+          <span class="light-chip-name">${opt.name}</span>
+          ${opt.key === 'home:starry' ? '<span class="light-chip-sub">Тишина · гости спят</span>' : ''}
+          ${isActiveHere ? '<span class="light-chip-tag">✓ Включено</span>' : isGlobalUnderCustom ? '<span class="light-chip-tag muted">Общее</span>' : ''}
+        </button>
+      `;
+    };
+
+    const makeRoomChip = (opt) => {
+      const isActive = customKey === opt.key;
+      return `
+        <button type="button" class="light-chip${isActive ? ' active' : ''}" data-room-light-key="${opt.key}">
+          <span class="light-chip-swatch" style="background:${opt.swatch}">${opt.icon}</span>
+          <span class="light-chip-name">${opt.name}</span>
+          ${isActive ? '<span class="light-chip-tag">✓ Только здесь</span>' : opt.chestOnly ? '<span class="light-chip-sub">Из сундука ✨</span>' : ''}
+        </button>
+      `;
+    };
+
+    const roomSummaryHtml = ZONE_IDS.map((zId) => {
+      const zm = ZONES[zId];
+      const eff = resolveGlobalLight(getEffectiveLightKey(zId));
+      const isOwn = Boolean(getRoomCustomLightKey(zId));
+      return `<span class="light-room-pill${zId === curZone ? ' current' : ''}${isOwn ? ' custom' : ''}" title="${zm.name}: ${eff.name}">${zm.icon} ${eff.icon}</span>`;
+    }).join('');
+
     let html = `
-      <div class="light-section-label">Время суток (всегда под рукой)</div>
-      <div class="light-grid">${base.map(makeChip).join('')}</div>
-      <div class="light-section-label">Купленный свет из магазинов${purchased.length ? ` (${purchased.length})` : ''}</div>
+      <div class="light-section-label">Время суток — общее для всех</div>
+      <div class="light-grid">${base.map(makeBaseChip).join('')}</div>
+      <div class="light-section-label">Свой свет для «${zoneMeta.icon} ${zoneMeta.name}»${purchased.length ? ` (${purchased.length})` : ''}</div>
     `;
     if (purchased.length > 0) {
-      html += `<div class="light-grid owned-grid">${purchased.map(makeChip).join('')}</div>`;
+      html += `<div class="light-grid owned-grid">${purchased.map(makeRoomChip).join('')}</div>`;
+      if (customKey) {
+        html += `<button type="button" class="light-reset-room-btn" data-reset-room-light="1">↩ Вернуть этой комнате общее время суток</button>`;
+      }
     } else {
-      html += `<p class="light-empty-hint">Пока здесь пусто — любой свет, который ты купишь в магазинах комнат, сразу перенесётся сюда ✨</p>`;
+      html += `<p class="light-empty-hint">Купленный или сундучный свет для «${zoneMeta.name}» появится здесь и будет работать только в этой комнате ✨</p>`;
     }
+    html += `<div class="light-rooms-summary"><span class="light-rooms-summary-lbl">По комнатам:</span>${roomSummaryHtml}</div>`;
+
     lightPopoverBodyEl.innerHTML = html;
-    lightPopoverBodyEl.querySelectorAll('[data-light-key]').forEach((btn) => {
+    lightPopoverBodyEl.querySelectorAll('[data-base-light-key]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        selectGlobalLight(btn.dataset.lightKey);
+        selectGlobalLight(btn.dataset.baseLightKey);
       });
     });
+    lightPopoverBodyEl.querySelectorAll('[data-room-light-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.roomLightKey;
+        if (getRoomCustomLightKey(curZone) === key) {
+          selectRoomLight(curZone, null);
+        } else {
+          selectRoomLight(curZone, key);
+        }
+      });
+    });
+    const resetBtn = lightPopoverBodyEl.querySelector('[data-reset-room-light]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => selectRoomLight(curZone, null));
+    }
   }
 
   function renderStreakPopover() {
@@ -4387,10 +4556,10 @@
       (zone !== 'greenhouse' && shopPreview.roomTheme !== undefined)
     );
 
-    const applyGlobalLightClass = () => {
-      const gl = resolveGlobalLight(getGlobalLightKey());
-      if (gl && gl.cssClass && gl.cssClass !== 'home-mood-morning') {
-        sceneStageEl.classList.add(gl.cssClass);
+    const applyRoomEffectiveLightClass = () => {
+      const eff = resolveGlobalLight(getEffectiveLightKey(zone));
+      if (eff && eff.cssClass && eff.cssClass !== 'home-mood-morning') {
+        sceneStageEl.classList.add(eff.cssClass);
       } else {
         sceneStageEl.classList.add('home-mood-morning');
       }
@@ -4401,7 +4570,7 @@
       if (isPreviewingRoomOwnTheme) {
         if (d.wallTheme && d.wallTheme !== 'honey') sceneStageEl.classList.add(`theme-${d.wallTheme}`);
       } else {
-        applyGlobalLightClass();
+        applyRoomEffectiveLightClass();
       }
       sceneStageEl.classList.add(`pots-${d.potStyle || 'classic'}`);
 
@@ -4506,7 +4675,7 @@
         sceneStageEl.classList.add(`room-theme-${rd.theme}`);
       }
     } else {
-      applyGlobalLightClass();
+      applyRoomEffectiveLightClass();
     }
 
     // Real Hand-Painted Style Upgrade Objects for Kitchen (Cafe table settings render in foreground of #roomLayer!)
@@ -4780,6 +4949,7 @@
       window.ConservatoryMusic.setRoom(zoneId);
     }
     renderMusicPopover();
+    if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
     if (activeDrawer === 'shop') {
       activeShopRoom = zoneId;
       renderDrawerContent();
@@ -7589,17 +7759,18 @@
         };
 
         if (activeShopTab === 'walls') {
-          const activeGl = getGlobalLightKey();
-          const curWallKey = activeGl.startsWith('wall:') ? activeGl.slice(5) : '';
+          const customGhLight = getRoomCustomLightKey('greenhouse') || '';
+          const curWallKey = customGhLight.startsWith('wall:') ? customGhLight.slice(5) : '';
           renderSingleSelectSection(
-            'Свет для всех комнат (купленное → в меню ☀️ сверху)',
+            'Свет для оранжереи (свой в этой комнате · меню ☀️ сверху)',
             SHOP_CATALOG.walls.filter((w) => w.price > 0),
             'wall',
             'wallTheme',
             curWallKey,
             (id) => {
               state.decor.wallTheme = id;
-              state.globalLight = `wall:${id}`;
+              const map = ensureRoomLightsMap();
+              map.greenhouse = `wall:${id}`;
             }
           );
           renderSingleSelectSection('Декор у окон и снаружи', SHOP_CATALOG.outdoor, 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
@@ -7670,19 +7841,20 @@
       const rOwned = new Set(state.roomDecor?.owned || []);
       const rState = room === 'home' ? null : (state.roomDecor?.[room] || { theme: 'default', style: '', activeProps: [] });
 
-      // 1. Purchasable Global Lighting Themes (Free Morning/Sunset/Night already live in top HUD!)
+      // 1. Purchasable Per-Room Lighting Themes (Global Morning/Sunset/Night live in top HUD!)
+      const zNameForShop = ZONES[room]?.name || 'комнаты';
       const hTheme = document.createElement('div');
       hTheme.className = 'shop-section-title';
-      hTheme.textContent = '🎨 Свет для всех 5 комнат (купленное → в меню ☀️ сверху)';
+      hTheme.textContent = `🎨 Свет для «${zNameForShop}» (свой в этой комнате · меню ☀️ сверху)`;
       drawerBodyEl.appendChild(hTheme);
 
-      const activeGlKey = getGlobalLightKey();
+      const activeRoomCustomKey = getRoomCustomLightKey(room);
       (rCat.themes || []).filter((item) => item.price > 0).forEach((item) => {
         const key = `${room}:theme:${item.id}`;
-        const glKey = `room:${item.id}`;
+        const roomLightKey = room === 'home' ? `room:${item.id}` : `${room}:${item.id}`;
         const isOwned = rOwned.has(key);
         if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, key)) return;
-        const isEquipped = activeGlKey === glKey;
+        const isEquipped = activeRoomCustomKey === roomLightKey;
         const isPreviewing = isShopPreviewActive() && shopPreview.room === room && shopPreview.roomTheme === item.id;
         const canBuy = !isOwned && state.coins >= item.price;
 
@@ -7695,7 +7867,7 @@
             <div class="item-desc">${item.desc}</div>
             <div class="item-actions">
               ${isEquipped && !isPreviewing
-                ? '<span class="item-desc">✨ Включено во всех комнатах</span>'
+                ? `<span class="item-desc">✨ Включено в «${zNameForShop}»</span>`
                 : `
                   <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                   ${isOwned
@@ -7714,11 +7886,12 @@
               if (state.coins < item.price) return;
               state.coins -= item.price;
               state.roomDecor.owned.push(key);
-              addXp(12); SFX.sunburst(); showToast(`🛍 Куплено: ${item.name}! Перенесено в меню света сверху ☀️`);
+              addXp(12); SFX.sunburst(); showToast(`🛍 Куплено для «${zNameForShop}»: ${item.name}! Перенесено в меню ☀️`);
             } else {
-              SFX.plant(); showToast(`${item.icon} Свет во всех комнатах: ${item.name}`);
+              SFX.plant(); showToast(`${item.icon} Свет в «${zNameForShop}»: ${item.name}`);
             }
-            state.globalLight = glKey;
+            const map = ensureRoomLightsMap();
+            map[room] = roomLightKey;
             if (room === 'home') state.home.mood = item.id;
             else state.roomDecor[room].theme = item.id;
             syncRoomVisitors();
@@ -8408,14 +8581,18 @@
       hMood.textContent = '☀️ Свет и время суток';
       drawerBodyEl.appendChild(hMood);
 
-      const activeGl = resolveGlobalLight(getGlobalLightKey());
+      const curZoneForWardrobe = getPreviewRoom();
+      const activeEff = resolveGlobalLight(getEffectiveLightKey(curZoneForWardrobe));
+      const baseGlForWardrobe = resolveGlobalLight(getGlobalLightKey());
       const lightCard = document.createElement('div');
       lightCard.className = 'item-card';
       lightCard.innerHTML = `
-        <div class="swatch-thumb" style="background:${activeGl.swatch}">${activeGl.icon}</div>
+        <div class="swatch-thumb" style="background:${activeEff.swatch}">${activeEff.icon}</div>
         <div class="item-meta">
-          <div class="item-title">Сейчас: ${activeGl.name}</div>
-          <div class="item-desc">Свет и время суток всегда под рукой сверху в кнопке «${activeGl.icon}» — действуют сразу во всех комнатах.</div>
+          <div class="item-title">Сейчас: ${activeEff.name}</div>
+          <div class="item-desc">${activeEff.isBase
+            ? 'Основное время суток действует сразу во всех комнатах, а купленный свет можно включать в каждой комнате отдельно.'
+            : `Особый свет этой комнаты (общее время суток: ${baseGlForWardrobe.name}). Переключить можно в меню «${activeEff.icon}» сверху.`}</div>
           <div class="item-actions">
             <button type="button" class="btn-soft small" id="openTopLightMenuBtn">☀️ Открыть меню света сверху</button>
           </div>

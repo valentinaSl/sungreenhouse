@@ -1628,6 +1628,69 @@ html, body {
   color: var(--rose-deep);
 }
 
+.light-chip-tag.muted {
+  color: var(--wood-soft);
+  opacity: 0.8;
+}
+
+.light-reset-room-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px dashed rgba(196, 152, 134, 0.65);
+  background: rgba(255, 249, 241, 0.85);
+  font-family: inherit;
+  font-size: 11.4px;
+  font-weight: 700;
+  color: var(--wood);
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.light-reset-room-btn:hover {
+  background: #fff3e4;
+  border-color: rgba(214, 134, 152, 0.78);
+}
+
+.light-rooms-summary {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(196, 164, 136, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.light-rooms-summary-lbl {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: var(--wood-soft);
+  margin-right: auto;
+}
+
+.light-room-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(248, 240, 229, 0.85);
+  border: 1px solid rgba(196, 164, 136, 0.45);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.light-room-pill.current {
+  border-color: rgba(214, 134, 152, 0.85);
+  background: #fff4f6;
+}
+
+.light-room-pill.custom {
+  box-shadow: 0 2px 6px rgba(176, 132, 204, 0.2);
+}
+
 .light-empty-hint {
   margin: 4px 0 0;
   padding: 9px 11px;
