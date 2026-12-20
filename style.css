@@ -901,12 +901,12 @@ html, body {
 .top-hud {
   position: fixed;
   top: 14px;
-  left: 16px;
-  right: 16px;
+  left: 14px;
+  right: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   z-index: 40;
   pointer-events: none;
 }
@@ -914,7 +914,7 @@ html, body {
 .hud-group {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   pointer-events: auto;
 }
 
@@ -923,15 +923,15 @@ html, body {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 38px;
-  padding: 0 10px;
+  gap: 4px;
+  height: 36px;
+  padding: 0 8px;
   border-radius: var(--radius-pill);
   border: 1.5px solid rgba(228, 168, 68, 0.72);
   background: linear-gradient(135deg, rgba(255, 250, 232, 0.96), rgba(253, 236, 198, 0.94));
   color: #7c4714;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(132, 92, 38, 0.18);
@@ -1048,8 +1048,8 @@ html, body {
 .brand-badge {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 14px 7px 9px;
+  gap: 8px;
+  padding: 6px 11px 6px 8px;
   border-radius: var(--radius-lg);
   background: var(--cream-glass);
   backdrop-filter: blur(14px);
@@ -1220,26 +1220,28 @@ html, body {
 }
 
 .brand-icon {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
 }
 
 .brand-text h1 {
   margin: 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 21px;
+  font-size: 18.5px;
   font-weight: 700;
   line-height: 1.05;
   color: var(--wood);
   letter-spacing: 0.2px;
+  white-space: nowrap;
 }
 
 .level-row {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   margin-top: 3px;
+  white-space: nowrap;
 }
 
 .level-pill {
@@ -1249,14 +1251,16 @@ html, body {
   border-radius: var(--radius-pill);
   background: var(--sage-soft);
   color: var(--sage-deep);
+  white-space: nowrap;
 }
 
 .xp-track {
-  width: 82px;
+  width: 62px;
   height: 6px;
   border-radius: 99px;
   background: rgba(141, 165, 131, 0.24);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .xp-fill {
@@ -1270,8 +1274,8 @@ html, body {
 .currency-pill, .boost-pill, .break-pill {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
+  gap: 5px;
+  padding: 4px 8px;
   border-radius: var(--radius-lg);
   background: var(--cream-glass);
   backdrop-filter: blur(14px);
@@ -1303,14 +1307,14 @@ html, body {
 }
 
 .currency-img {
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
   filter: drop-shadow(0 2px 6px rgba(227, 167, 72, 0.35));
 }
 
 .coin-emblem {
-  font-size: 22px;
+  font-size: 19px;
   line-height: 1;
 }
 
@@ -1321,13 +1325,13 @@ html, body {
 }
 
 .currency-value {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--wood);
 }
 
 .currency-sub {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--wood-soft);
 }
@@ -1377,17 +1381,17 @@ html, body {
 .btn-primary {
   border: none;
   border-radius: var(--radius-pill);
-  padding: 9px 15px;
+  padding: 8px 13px;
   background: linear-gradient(135deg, #f3be5a, #e29647);
   color: #fffdf8;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 12.8px;
   font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   box-shadow: 0 8px 22px rgba(226, 150, 71, 0.36);
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
@@ -1411,14 +1415,14 @@ html, body {
 }
 
 .icon-btn {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid var(--border-soft);
   background: var(--cream-glass);
   backdrop-filter: blur(14px);
   color: var(--wood);
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
   box-shadow: var(--shadow-pill);
   display: grid;
@@ -5007,9 +5011,9 @@ html, body {
 .streak-hud-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 38px;
-  padding: 0 11px;
+  gap: 4px;
+  height: 36px;
+  padding: 0 9px;
   border-radius: 999px;
   border: 1.5px solid rgba(224, 178, 128, 0.58);
   background: rgba(255, 250, 241, 0.92);

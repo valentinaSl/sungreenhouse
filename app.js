@@ -2886,7 +2886,7 @@
       urgentHudImgEl.alt = uInfo.name;
     }
     if (urgentHudTimeEl) {
-      urgentHudTimeEl.textContent = ready ? 'Отдать!' : (isTimeProtected(now) ? '🧊' : formatCountdownShort(uRem));
+      urgentHudTimeEl.textContent = ready ? 'Готов!' : (isTimeProtected(now) ? '🧊' : formatCountdownShort(uRem));
     }
     if (urgentHudDotEl) urgentHudDotEl.hidden = !ready;
     urgentHudBtn.title = `⚡ Заказ дня: ${uGuest.name} ждёт «${uInfo.name}» (×2 🪙 + 🎁) · ${isTimeProtected(now) ? 'на паузе' : `осталось ${formatCountdownShort(uRem)}`}`;
