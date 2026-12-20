@@ -557,8 +557,22 @@
 
   const MAX_GROWTH_BUFF_MS = 60 * 60 * 1000; // Макс. 60 минут временного бафа «Рост ×2»
   const MAX_COIN_BUFF_MS = 45 * 60 * 1000;   // Макс. 45 минут временного бафа на монеты
-  const CAFE_GUEST_MIN_COOLDOWN_MS = 12 * 60 * 1000; // Минимум 12 мин паузы после ухода гостя
-  const CAFE_GUEST_MAX_COOLDOWN_MS = 22 * 60 * 1000; // Максимум 22 мин паузы до нового гостя
+  // Truly unpredictable café visitor pauses (3m–72m, hidden from the player!)
+  function rollRandomCafeArrivalMs() {
+    const r = Math.random();
+    let minMin;
+    let maxMin;
+    if (r < 0.25) {
+      minMin = 3; maxMin = 8;    // Быстро кто-то заглянул (3–8 мин)
+    } else if (r < 0.55) {
+      minMin = 10; maxMin = 22;  // Обычная спокойная пауза (10–22 мин)
+    } else if (r < 0.80) {
+      minMin = 25; maxMin = 45;  // Затишье в кафешке (25–45 мин)
+    } else {
+      minMin = 48; maxMin = 72;  // Долгий тихий перерыв (~час)
+    }
+    return Math.round((minMin + Math.random() * (maxMin - minMin)) * 60 * 1000);
+  }
   const BASE_POT_COUNT = 4;
   const MAX_POT_COUNT = 9;
 
@@ -1068,6 +1082,7 @@
     artist: {
       id: 'artist',
       name: 'Лина',
+      female: true,
       role: 'Художница в розовом берете',
       minLevel: 1,
       tipBonus: 0,
@@ -1084,6 +1099,7 @@
     granny: {
       id: 'granny',
       name: 'Марта',
+      female: true,
       role: 'Бабушка-ботаник (+15% чаевых)',
       minLevel: 2,
       tipBonus: 0.15,
@@ -1116,6 +1132,7 @@
     astrologer: {
       id: 'astrologer',
       name: 'Селеста',
+      female: true,
       role: 'VIP-гость · звёздный астролог (+50% чаевых)',
       minLevel: 6,
       tipBonus: 0.50,
@@ -1264,6 +1281,7 @@
       cafe: {
         seats: [null, null],
         seatCooldowns: [0, 0],
+        unseenArrival: false,
         friendship: { student: 0, artist: 0, granny: 0, musician: 0, astrologer: 0 },
         totalServed: 0,
         lastCatTipAt: 0
@@ -1622,6 +1640,7 @@
           seatCooldowns: Array.isArray(parsed.cafe?.seatCooldowns) && parsed.cafe.seatCooldowns.length === 2
             ? parsed.cafe.seatCooldowns.map((t) => Math.max(0, Number(t) || 0))
             : [0, 0],
+          unseenArrival: Boolean(parsed.cafe?.unseenArrival),
           friendship: { ...base.cafe.friendship, ...(parsed.cafe?.friendship || {}) }
         },
         roomDecor: {
@@ -2036,6 +2055,7 @@
     pet: () => playTone([440, 554.37, 659.25], 0.2, 0.04, 'sine'),
     sunburst: () => playTone([392, 493.88, 587.33, 783.99, 987.77], 0.34, 0.065, 'triangle'),
     coin: () => playTone([880, 1174.66], 0.14, 0.04, 'sine'),
+    cafeBell: () => playTone([659.25, 987.77], 0.18, 0.035, 'sine'),
     chestTap: (p = 0) => {
       const ratio = Math.max(0, Math.min(1, Number(p) || 0));
       const base = 310 + ratio * 340;
@@ -2754,6 +2774,10 @@
   const previewBannerEl = document.getElementById('previewBanner');
   const previewBannerTextEl = document.getElementById('previewBannerText');
   const exitPreviewBtn = document.getElementById('exitPreviewBtn');
+  const cafeVisitorBannerEl = document.getElementById('cafeVisitorBanner');
+  const cafeBannerAvatarEl = document.getElementById('cafeBannerAvatar');
+  const cafeBannerTextEl = document.getElementById('cafeBannerText');
+  const cafeVisitorDotEl = document.getElementById('cafeVisitorDot');
   const potPopoverEl = document.getElementById('potPopover');
   const popoverListEl = document.getElementById('popoverList');
 
@@ -3073,6 +3097,7 @@
     }
     if (dustOverlayEl) dustOverlayEl.hidden = !state.windowsDusty;
     if (dustStatusPillEl) dustStatusPillEl.hidden = !state.windowsDusty;
+    renderCafeVisitorBanner();
     if (musicPopoverBtn) {
       musicPopoverBtn.classList.toggle('playing', Boolean(state.musicOn));
     }
@@ -4652,10 +4677,48 @@
     });
   }
 
+  function renderCafeVisitorBanner() {
+    const waitingSeats = (state.cafe?.seats || []).filter((s) => s && s.phase === 'ordering' && CAFE_GUESTS[s.guestId]);
+    if (waitingSeats.length === 0 && state.cafe?.unseenArrival) {
+      state.cafe.unseenArrival = false;
+    }
+    const show = Boolean(
+      state.cafe?.unseenArrival &&
+      state.currentZone !== 'cafe' &&
+      !isShopPreviewActive() &&
+      waitingSeats.length > 0
+    );
+    if (cafeVisitorDotEl) cafeVisitorDotEl.hidden = !show;
+    if (!cafeVisitorBannerEl) return;
+    cafeVisitorBannerEl.hidden = !show;
+    if (!show) return;
+
+    cafeVisitorBannerEl.classList.toggle('with-dust-offset', Boolean(state.windowsDusty));
+    if (waitingSeats.length === 1) {
+      const g = CAFE_GUESTS[waitingSeats[0].guestId];
+      if (cafeBannerAvatarEl) {
+        cafeBannerAvatarEl.innerHTML = `<img src="${g.img}" alt="${g.name}" />`;
+      }
+      if (cafeBannerTextEl) {
+        cafeBannerTextEl.textContent = g.female
+          ? `В кафешку зашла посетительница — ${g.name}!`
+          : `В кафешку зашёл посетитель — ${g.name}!`;
+      }
+    } else {
+      if (cafeBannerAvatarEl) cafeBannerAvatarEl.textContent = '🔔';
+      if (cafeBannerTextEl) {
+        cafeBannerTextEl.textContent = `В кафешку зашли посетители (${waitingSeats.length})!`;
+      }
+    }
+  }
+
   function switchZone(zoneId) {
     if (isShopPreviewActive()) return;
     if (!ZONES[zoneId]) zoneId = 'greenhouse';
     state.currentZone = zoneId;
+    if (zoneId === 'cafe' && state.cafe) {
+      state.cafe.unseenArrival = false;
+    }
     closePotPopover();
 
     const zone = ZONES[zoneId];
@@ -5433,7 +5496,8 @@
       .map((r) => r.id);
   }
 
-  function syncRoomVisitors(now = Date.now()) {
+  function syncRoomVisitors(now = Date.now(), opts = {}) {
+    const notifyLive = Boolean(opts && opts.notifyLive);
     const nightClosed = isNightShiftMode();
     if (!Array.isArray(state.cafe.seatCooldowns) || state.cafe.seatCooldowns.length !== 2) {
       state.cafe.seatCooldowns = [0, 0];
@@ -5466,12 +5530,19 @@
       }
     }
 
+    let spawnedCount = 0;
+
     if (!nightClosed && canServeFood) {
       const wantCount = (hasAnyReadyDishes() || presentCats.length > 0 || availDishes.length >= 2) ? 2 : 1;
       for (let i = 0; i < wantCount; i++) {
         if (state.cafe.seats[i]) continue;
-        // Respect cozy pause between guests so tables aren't packed 24/7!
+        // Respect hidden random pause between guests so visits feel spontaneous!
         if ((state.cafe.seatCooldowns[i] || 0) > now) continue;
+        // Stagger second seat so two guests don't always pop in simultaneously
+        if (i === 1 && spawnedCount > 0 && (state.cafe.seatCooldowns[1] || 0) === 0) {
+          state.cafe.seatCooldowns[1] = now + rollRandomCafeArrivalMs();
+          continue;
+        }
         state.cafe.seatCooldowns[i] = 0;
         const otherId = state.cafe.seats[i === 0 ? 1 : 0]?.guestId;
         const gPool = unlockedGuests.filter((g) => g.id !== otherId);
@@ -5480,6 +5551,7 @@
         const dPool = favAvail.length > 0 ? favAvail : availDishes;
         const dishId = dPool[Math.floor(Math.random() * dPool.length)];
         state.cafe.seats[i] = { guestId: chosen.id, orderKind: 'dish', orderId: dishId, phase: 'ordering', progress: 0, payout: 0 };
+        spawnedCount += 1;
       }
     } else if (!nightClosed && presentCats.length > 0) {
       // Pantry empty, but cats are here! 1 guest visits specifically to pet the cats!
@@ -5488,6 +5560,7 @@
         const chosen = unlockedGuests[Math.floor(Math.random() * unlockedGuests.length)];
         const targetCat = (cafeCats.length > 0 ? cafeCats : presentCats)[0];
         state.cafe.seats[0] = { guestId: chosen.id, orderKind: 'catVisit', orderId: targetCat.id, phase: 'ordering', progress: 0, payout: 16 };
+        spawnedCount += 1;
       }
       if (state.cafe.seats[1] && state.cafe.seats[1].phase === 'ordering') {
         state.cafe.seats[1] = null;
@@ -5499,8 +5572,17 @@
       }
     }
 
+    if (spawnedCount > 0 && state.currentZone !== 'cafe') {
+      state.cafe.unseenArrival = true;
+      if (notifyLive) SFX.cafeBell();
+    } else if (state.currentZone === 'cafe') {
+      state.cafe.unseenArrival = false;
+    }
+
     // Bouquet Shop disabled in v60 (no background bouquet customers)
     if (state.bouquetShop) state.bouquetShop.customer = null;
+    renderCafeVisitorBanner();
+    return spawnedCount;
   }
 
   function serveCafeGuest(seatIdx) {
@@ -5597,15 +5679,14 @@
     addXp(24);
     SFX.sunburst();
 
-    const waitMs = CAFE_GUEST_MIN_COOLDOWN_MS + Math.floor(Math.random() * (CAFE_GUEST_MAX_COOLDOWN_MS - CAFE_GUEST_MIN_COOLDOWN_MS));
-    const waitMin = Math.round(waitMs / 60000);
+    const waitMs = rollRandomCafeArrivalMs();
     if (!Array.isArray(state.cafe.seatCooldowns) || state.cafe.seatCooldowns.length !== 2) {
       state.cafe.seatCooldowns = [0, 0];
     }
     state.cafe.seatCooldowns[seatIdx] = Date.now() + waitMs;
 
     const quote = guest ? guest.quotes[Math.floor(Math.random() * guest.quotes.length)] : 'Было невероятно вкусно!';
-    showToast(`☕ ${guest?.name || 'Гость'}: «${quote}» (+${payout} 🪙, дружба ♥ ${state.cafe.friendship[guest?.id] || 1}/5) · столик свободен ~${waitMin} мин`);
+    showToast(`☕ ${guest?.name || 'Гость'}: «${quote}» (+${payout} 🪙, дружба ♥ ${state.cafe.friendship[guest?.id] || 1}/5)`);
     spawnFx(seatIdx === 0 ? 66 : 84, 40, `+${payout} 🪙 · ♥`);
 
     state.cafe.seats[seatIdx] = null;
@@ -6080,7 +6161,7 @@
           sign.querySelector('.night-reopen-btn').addEventListener('click', () => selectGlobalLight('home:morning'));
         } else if (nextArrivalMs > 0) {
           sign.className = 'cafe-empty-sign';
-          sign.innerHTML = `<strong>☕ Столики отдыхают</strong>Предыдущие гости ушли довольные! Следующий гость заглянет через ~${formatGrowTime(nextArrivalMs / 1000)}.`;
+          sign.innerHTML = '<strong>☕ В кафешке сейчас тихо</strong>Столики свободны — новые гости заглянут в любой момент.';
         } else {
           sign.className = 'cafe-empty-sign';
           sign.innerHTML = '<strong>☕ Кафешка пока тихая</strong>Вырасти урожай в корзинку или позови котиков — гости сразу заглянут на угощения и погладить пушистиков 🐾';
@@ -6113,14 +6194,6 @@
         const remSec = Math.ceil(((1 - (seat.progress || 0)) * totalSec) / speed);
         remEl.textContent = `Осталось ${formatGrowTime(remSec)} · +${seat.payout} 🪙`;
       });
-      const emptySign = roomLayerEl.querySelector('.cafe-empty-sign:not(.night-closed-sign)');
-      if (emptySign) {
-        const activeCooldowns = (state.cafe?.seatCooldowns || []).filter((t) => t > now);
-        if (activeCooldowns.length > 0) {
-          const nextArrivalMs = Math.min(...activeCooldowns) - now;
-          emptySign.innerHTML = `<strong>☕ Столики отдыхают</strong>Предыдущие гости ушли довольные! Следующий гость заглянет через ~${formatGrowTime(nextArrivalMs / 1000)}.`;
-        }
-      }
       return;
     }
 
@@ -8074,8 +8147,8 @@
           row.innerHTML = `
             <div class="item-thumb" style="font-size:26px">🪑</div>
             <div class="item-meta">
-              <div class="item-title">Столик ${si + 1} · Свободен <span class="mini-badge">пауза</span></div>
-              <div class="item-desc">Следующий гость заглянет через ~${formatGrowTime((cdUntil - now) / 1000)}.</div>
+              <div class="item-title">Столик ${si + 1} · Свободен</div>
+              <div class="item-desc">Сейчас свободно — новый гость заглянет в любой момент.</div>
             </div>
           `;
         } else {
@@ -9467,8 +9540,12 @@
           }
         }
         if (seatReadyToSpawn) {
-          syncRoomVisitors(now);
-          if (state.currentZone === 'cafe') anyRoomProgressFinished = true;
+          const spawnedNow = syncRoomVisitors(now, { notifyLive: true });
+          if (state.currentZone === 'cafe') {
+            anyRoomProgressFinished = true;
+          } else if (spawnedNow > 0) {
+            saveState();
+          }
         }
       }
       // 5. Urgent Order & 48h Window Dust Penalty (-15 coins/h down to 0, -1 guest heart/24h; paused under Freeze/Vacation!)
@@ -9744,6 +9821,12 @@
     if (trackEl) {
       trackEl.textContent = `🎵 Сейчас играет: ${meta.label}`;
     }
+  }
+
+  if (cafeVisitorBannerEl) {
+    cafeVisitorBannerEl.addEventListener('click', () => {
+      switchZone('cafe');
+    });
   }
 
   musicPopoverBtn.addEventListener('click', (e) => {

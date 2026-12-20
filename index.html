@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=71" />
+  <link rel="stylesheet" href="./style.css?v=72" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -185,6 +185,13 @@
       <button type="button" class="btn-soft small preview-exit-btn" id="exitPreviewBtn">✕ Снять примерку</button>
     </div>
 
+    <!-- Unseen Café Visitor Arrival Banner (disappears once player opens Café) -->
+    <button type="button" class="cafe-visitor-banner" id="cafeVisitorBanner" hidden aria-live="polite" title="Перейти в Кафешку к новому посетителю">
+      <span class="cafe-banner-avatar" id="cafeBannerAvatar">☕</span>
+      <span class="cafe-banner-text" id="cafeBannerText">К вам в кафешку зашёл посетитель!</span>
+      <span class="cafe-banner-cta">Зайти →</span>
+    </button>
+
     <!-- Slide-In Side Drawer (Seeds / Basket / Cats / Upgrades) -->
     <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
       <div class="drawer-header">
@@ -204,7 +211,7 @@
           <span>🍲</span> Кухня <span class="zone-paws" data-zone-paws="kitchen" hidden></span>
         </button>
         <button class="zone-tab" type="button" data-zone="cafe">
-          <span>☕</span> Кафешка <span class="zone-paws" data-zone-paws="cafe" hidden></span>
+          <span>☕</span> Кафешка <span class="zone-visitor-dot" id="cafeVisitorDot" hidden aria-hidden="true"></span><span class="zone-paws" data-zone-paws="cafe" hidden></span>
         </button>
       </div>
 
@@ -490,7 +497,7 @@
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   </div>
 
-  <script src="./music.js?v=71"></script>
-  <script src="./app.js?v=71"></script>
+  <script src="./music.js?v=72"></script>
+  <script src="./app.js?v=72"></script>
 </body>
 </html>

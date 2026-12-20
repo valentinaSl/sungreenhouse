@@ -5713,3 +5713,105 @@ html, body {
   position: relative;
   z-index: 1;
 }
+
+/* Unseen Café Visitor Arrival Top Banner */
+.cafe-visitor-banner {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 39;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 9px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(214, 152, 118, 0.72);
+  background: linear-gradient(135deg, rgba(255, 251, 244, 0.97), rgba(255, 239, 226, 0.96));
+  box-shadow: 0 10px 26px rgba(96, 60, 38, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: #5a3928;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: cafeBannerSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cafe-visitor-banner[hidden] {
+  display: none !important;
+}
+
+.cafe-visitor-banner.with-dust-offset {
+  top: 112px;
+}
+
+.cafe-visitor-banner:hover {
+  transform: translateX(-50%) translateY(-1px);
+  box-shadow: 0 13px 30px rgba(96, 60, 38, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.cafe-banner-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(248, 220, 200, 0.75);
+  border: 1.5px solid rgba(208, 144, 110, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.cafe-banner-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.cafe-banner-cta {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e79973, #d87a59);
+  color: #fffaf5;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+@keyframes cafeBannerSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.zone-visitor-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e57953;
+  box-shadow: 0 0 0 2px rgba(255, 248, 240, 0.9), 0 0 8px rgba(229, 121, 83, 0.65);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: visitorDotPulse 1.8s ease-in-out infinite;
+}
+
+.zone-visitor-dot[hidden] {
+  display: none !important;
+}
+
+@keyframes visitorDotPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
