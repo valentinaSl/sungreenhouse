@@ -2588,19 +2588,27 @@ html, body {
   font-weight: 800;
 }
 
-.chest-rarity-tag.rarity-wood {
-  background: #f5e5cf;
-  color: #7c5434;
+.chest-rarity-tag.rarity-wood,
+.chest-rarity-tag.rarity-dish {
+  background: #fdebd8;
+  color: #8f4e22;
 }
 
-.chest-rarity-tag.rarity-floral {
+.chest-rarity-tag.rarity-floral,
+.chest-rarity-tag.rarity-decor {
+  background: #f3e6fb;
+  color: #74448c;
+}
+
+.chest-rarity-tag.rarity-seed {
+  background: #e4f3e2;
+  color: #3f6a3d;
+}
+
+.chest-rarity-tag.rarity-sun,
+.chest-rarity-tag.rarity-cat {
   background: #fde5ec;
-  color: #a64d68;
-}
-
-.chest-rarity-tag.rarity-sun {
-  background: linear-gradient(135deg, #fff1c2, #ffe0b5);
-  color: #935b14;
+  color: #9e4260;
 }
 
 .chest-box-card {
@@ -2608,20 +2616,70 @@ html, body {
   border-width: 1.5px;
 }
 
-.chest-box-card.rarity-wood {
-  background: linear-gradient(135deg, #fffcf6, #fbf0df);
-  border-color: rgba(186, 138, 86, 0.45);
+.chest-box-card.rarity-wood,
+.chest-box-card.rarity-dish {
+  background: linear-gradient(135deg, #fffdf7, #fdf0de);
+  border-color: rgba(216, 152, 92, 0.5);
 }
 
-.chest-box-card.rarity-floral {
-  background: linear-gradient(135deg, #fffafc, #fcebf0);
-  border-color: rgba(224, 146, 168, 0.55);
+.chest-box-card.rarity-floral,
+.chest-box-card.rarity-decor {
+  background: linear-gradient(135deg, #fdfaff, #f6eafb);
+  border-color: rgba(186, 138, 212, 0.52);
 }
 
-.chest-box-card.rarity-sun {
-  background: linear-gradient(135deg, #fffdf4, #fff2cb);
-  border-color: rgba(232, 174, 68, 0.68);
-  box-shadow: 0 6px 16px rgba(232, 174, 68, 0.16);
+.chest-box-card.rarity-seed {
+  background: linear-gradient(135deg, #f9fdf7, #e8f5e4);
+  border-color: rgba(132, 178, 128, 0.52);
+}
+
+.chest-box-card.rarity-sun,
+.chest-box-card.rarity-cat {
+  background: linear-gradient(135deg, #fffafc, #fce8ef);
+  border-color: rgba(224, 146, 168, 0.58);
+  box-shadow: 0 6px 16px rgba(214, 134, 156, 0.14);
+}
+
+.chest-rot-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 7px 0 5px;
+}
+
+.rot-pill {
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 10.8px;
+  font-weight: 800;
+  opacity: 0.72;
+  border: 1px solid transparent;
+}
+
+.rot-pill.rarity-dish  { background: #fdebd8; color: #8f4e22; }
+.rot-pill.rarity-decor { background: #f3e6fb; color: #74448c; }
+.rot-pill.rarity-seed  { background: #e4f3e2; color: #3f6a3d; }
+.rot-pill.rarity-cat   { background: #fde5ec; color: #9e4260; }
+
+.rot-pill.is-next {
+  opacity: 1;
+  border-color: rgba(214, 144, 72, 0.85);
+  box-shadow: 0 2px 8px rgba(196, 132, 68, 0.25);
+  transform: scale(1.05);
+}
+
+.rot-arrow {
+  font-size: 11px;
+  color: var(--wood-soft);
+  opacity: 0.65;
+}
+
+.chest-rot-sub {
+  font-size: 11.4px;
+  font-weight: 700;
+  color: var(--wood-soft);
 }
 
 .chest-open-btn {
@@ -3060,13 +3118,19 @@ html, body {
   box-shadow: 0 0 10px rgba(242, 168, 84, 0.55);
 }
 
-.chest-charge-fill.rarity-floral {
-  background: linear-gradient(90deg, #ec96b0, #f5b96d);
+.chest-charge-fill.rarity-floral,
+.chest-charge-fill.rarity-decor {
+  background: linear-gradient(90deg, #c696ec, #ec96b8);
 }
 
-.chest-charge-fill.rarity-sun {
-  background: linear-gradient(90deg, #f3b83f, #ffe27a, #f59462);
-  box-shadow: 0 0 14px rgba(248, 192, 64, 0.75);
+.chest-charge-fill.rarity-seed {
+  background: linear-gradient(90deg, #86c27e, #d4c468);
+}
+
+.chest-charge-fill.rarity-sun,
+.chest-charge-fill.rarity-cat {
+  background: linear-gradient(90deg, #ec96b0, #f5b96d);
+  box-shadow: 0 0 12px rgba(236, 146, 172, 0.65);
 }
 
 .chest-tap-cta {

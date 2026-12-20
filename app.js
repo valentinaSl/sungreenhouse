@@ -474,65 +474,85 @@
   // ===== Collectible Chests & Achievements (Surprise Cats & Seeds — Zero Spoilers!) =====
   const WATER_MAX_CHARGES = 15;
 
+  const CHEST_ROTATION = ['dish', 'decor', 'seed', 'cat'];
+
   const CHESTS = {
-    wood: {
-      id: 'wood',
-      name: 'Деревянный сундук',
-      rarityLabel: 'Уютный 🪵',
-      img: './assets/chest-wood.png',
-      desc: 'Уютный базовый сундук: шанс на базовый декор в магазин, рецепт или приятные бонусы (без имбы).',
-      bonusCoins: 15,
-      bonusSun: 0,
-      bonusXp: 10,
-      bonusWaters: 0,
-      bonusBoostMin: 0,
-      revealMs: 900,
-      fallbackLoot: { sun: 0, coins: 45, xp: 15, waters: 0 }
-    },
-    floral: {
-      id: 'floral',
-      name: 'Цветочный сундук',
-      rarityLabel: 'Редкий 🌸',
-      img: './assets/chest-floral.png',
-      desc: 'Редкий сундук: высокий шанс на редкого кота, семена, рецепт или декор в магазин + щедрый бонус!',
+    dish: {
+      id: 'dish',
+      name: 'Кулинарный сундук',
+      shortLabel: '🍰 Рецепты',
+      rarityLabel: 'Рецепты 🍰',
+      img: './assets/chest-dish.png',
+      desc: 'Внутри — новый секретный рецепт для кухни + приятные бонусы!',
       bonusCoins: 65,
       bonusSun: 20,
-      bonusXp: 30,
+      bonusXp: 25,
       bonusWaters: 1,
       bonusBoostMin: 0,
-      revealMs: 1100,
-      fallbackLoot: { sun: 55, coins: 120, xp: 40, waters: 2 }
+      revealMs: 950,
+      fallbackLoot: { sun: 35, coins: 110, xp: 35, waters: 2, label: 'Щедрый набор пекаря (все текущие рецепты уже открыты!)' }
     },
-    sun: {
-      id: 'sun',
-      name: 'Солнечный сундук',
-      rarityLabel: 'Легендарный ✨',
-      img: './assets/chest-sun.png',
-      desc: 'Максимальный легендарный джекпот: самые редкие сказочные награды, гора монет, свет, поливы и Солнечный поток ×2!',
-      bonusCoins: 180,
-      bonusSun: 65,
-      bonusXp: 75,
-      bonusWaters: 4,
-      bonusBoostMin: 25,
-      revealMs: 1350,
-      fallbackLoot: { sun: 150, coins: 290, xp: 100, waters: 5 }
+    decor: {
+      id: 'decor',
+      name: 'Сундук уюта и декора',
+      shortLabel: '🎀 Декор',
+      rarityLabel: 'Декор 🎀',
+      img: './assets/chest-decor.png',
+      desc: 'Внутри — новое редкое украшение, мебель или свет для твоих комнат + бонусы!',
+      bonusCoins: 75,
+      bonusSun: 20,
+      bonusXp: 25,
+      bonusWaters: 1,
+      bonusBoostMin: 0,
+      revealMs: 950,
+      fallbackLoot: { sun: 35, coins: 130, xp: 35, waters: 1, label: 'Копилка декоратора (весь текущий декор уже открыт!)' }
+    },
+    seed: {
+      id: 'seed',
+      name: 'Ботанический сундук',
+      shortLabel: '🌱 Семена',
+      rarityLabel: 'Семена 🌱',
+      img: './assets/chest-seed.png',
+      desc: 'Внутри — новое редкое семя для оранжереи + свет и поливы!',
+      bonusCoins: 65,
+      bonusSun: 25,
+      bonusXp: 25,
+      bonusWaters: 2,
+      bonusBoostMin: 0,
+      revealMs: 950,
+      fallbackLoot: { sun: 45, coins: 110, xp: 35, waters: 3, label: 'Ботанический набор (все текущие семена уже открыты!)' }
+    },
+    cat: {
+      id: 'cat',
+      name: 'Кошачий сундук',
+      shortLabel: '🐾 Котики',
+      rarityLabel: 'Котики 🐾',
+      img: './assets/chest-cat.png',
+      desc: 'Внутри — новый тайный пушистый котик, который сразу прибежит в гости + бонусы!',
+      bonusCoins: 80,
+      bonusSun: 25,
+      bonusXp: 30,
+      bonusWaters: 1,
+      bonusBoostMin: 10,
+      revealMs: 1050,
+      fallbackLoot: { sun: 40, coins: 130, xp: 40, waters: 2, boostMin: 15, label: 'Кошачий ларец сокровищ (все текущие котики уже открыты!)' }
     }
   };
 
-  // Meaningful, longer-to-earn milestones (plus big epic homework directly drops chests!)
+  // Meaningful milestones alternating cleanly across all 4 themed chests (dish -> decor -> seed -> cat)
   const ACHIEVEMENTS = [
-    { id: 'sub_2', title: 'Первые шаги в учёбе', desc: 'Сдай 2 учебные задачи', chest: 'wood', target: 2, getVal: (s) => s.totalSubmissions || 0 },
-    { id: 'harv_12', title: 'Уютный огород', desc: 'Собери 12 урожаев со стола', chest: 'wood', target: 12, getVal: (s) => s.totalHarvests || 0 },
-    { id: 'sub_5', title: 'Уверенный ритм', desc: 'Сдай 5 учебных задач', chest: 'wood', target: 5, getVal: (s) => s.totalSubmissions || 0 },
-    { id: 'cafe_8', title: 'Любимое местечко', desc: 'Обслужи 8 гостей в Кафешке', chest: 'wood', target: 8, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
-    { id: 'sub_10', title: 'Сияние знаний', desc: 'Сдай 10 учебных задач', chest: 'floral', target: 10, getVal: (s) => s.totalSubmissions || 0 },
-    { id: 'cat_2', title: 'Два пушистых друга', desc: 'Приручи 2 котов навсегда (100/100 ♥)', chest: 'floral', target: 2, getVal: (s) => Object.values(s.cats).filter((c) => c.permanent).length },
-    { id: 'harv_28', title: 'Пышный урожай', desc: 'Собери 28 урожаев', chest: 'floral', target: 28, getVal: (s) => s.totalHarvests || 0 },
-    { id: 'cafe_20', title: 'Душа оранжереи', desc: 'Обслужи 20 гостей в Кафешке', chest: 'floral', target: 20, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
-    { id: 'sub_18', title: 'Железная воля', desc: 'Сдай 18 учебных задач', chest: 'sun', target: 18, getVal: (s) => s.totalSubmissions || 0 },
-    { id: 'cat_4', title: 'Кошачья королева', desc: 'Приручи 4 котов навсегда', chest: 'sun', target: 4, getVal: (s) => Object.values(s.cats).filter((c) => c.permanent).length },
-    { id: 'harv_60', title: 'Мастер теплицы', desc: 'Собери 60 урожаев', chest: 'sun', target: 60, getVal: (s) => s.totalHarvests || 0 },
-    { id: 'sub_30', title: 'Легенда сессии', desc: 'Сдай 30 учебных задач', chest: 'sun', target: 30, getVal: (s) => s.totalSubmissions || 0 }
+    { id: 'sub_2', title: 'Первые шаги в учёбе', desc: 'Сдай 2 учебные задачи', chest: 'dish', target: 2, getVal: (s) => s.totalSubmissions || 0 },
+    { id: 'harv_12', title: 'Уютный огород', desc: 'Собери 12 урожаев со стола', chest: 'decor', target: 12, getVal: (s) => s.totalHarvests || 0 },
+    { id: 'sub_5', title: 'Уверенный ритм', desc: 'Сдай 5 учебных задач', chest: 'seed', target: 5, getVal: (s) => s.totalSubmissions || 0 },
+    { id: 'cafe_8', title: 'Любимое местечко', desc: 'Обслужи 8 гостей в Кафешке', chest: 'cat', target: 8, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
+    { id: 'sub_10', title: 'Сияние знаний', desc: 'Сдай 10 учебных задач', chest: 'dish', target: 10, getVal: (s) => s.totalSubmissions || 0 },
+    { id: 'cat_2', title: 'Два пушистых друга', desc: 'Приручи 2 котов навсегда (100/100 ♥)', chest: 'decor', target: 2, getVal: (s) => Object.values(s.cats).filter((c) => c.permanent).length },
+    { id: 'harv_28', title: 'Пышный урожай', desc: 'Собери 28 урожаев', chest: 'seed', target: 28, getVal: (s) => s.totalHarvests || 0 },
+    { id: 'cafe_20', title: 'Душа оранжереи', desc: 'Обслужи 20 гостей в Кафешке', chest: 'cat', target: 20, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
+    { id: 'sub_18', title: 'Железная воля', desc: 'Сдай 18 учебных задач', chest: 'dish', target: 18, getVal: (s) => s.totalSubmissions || 0 },
+    { id: 'cat_4', title: 'Кошачья королева', desc: 'Приручи 4 котов навсегда', chest: 'decor', target: 4, getVal: (s) => Object.values(s.cats).filter((c) => c.permanent).length },
+    { id: 'harv_60', title: 'Мастер теплицы', desc: 'Собери 60 урожаев', chest: 'seed', target: 60, getVal: (s) => s.totalHarvests || 0 },
+    { id: 'sub_30', title: 'Легенда сессии', desc: 'Сдай 30 учебных задач', chest: 'cat', target: 30, getVal: (s) => s.totalSubmissions || 0 }
   ];
 
   const UPGRADES = [
@@ -1169,7 +1189,8 @@
       unlockedDishes: ['lavTea', 'catTreat'],
       unlockedBouquets: ['lavMini'],
       unlockedDecor: [],
-      chests: { wood: 0, floral: 0, sun: 0 },
+      chests: { dish: 0, decor: 0, seed: 0, cat: 0 },
+      chestRotationIdx: 0,
       claimedAchievements: [],
       lastChestKind: 'seed',
       chestStreakCount: 0,
@@ -1333,7 +1354,36 @@
         unlockedDecor: Array.isArray(parsed.unlockedDecor)
           ? Array.from(new Set(parsed.unlockedDecor))
           : [],
-        chests: { ...base.chests, ...(parsed.chests || {}) },
+        chests: (() => {
+          const rawC = parsed.chests || {};
+          const next = {
+            dish: Math.max(0, Math.floor(Number(rawC.dish) || 0)),
+            decor: Math.max(0, Math.floor(Number(rawC.decor) || 0)),
+            seed: Math.max(0, Math.floor(Number(rawC.seed) || 0)),
+            cat: Math.max(0, Math.floor(Number(rawC.cat) || 0))
+          };
+          // Seamless 1-to-1 migration of any leftover legacy wood/floral/sun chests into the 4-chest rotation!
+          const legacyTotal =
+            Math.max(0, Math.floor(Number(rawC.wood) || 0)) +
+            Math.max(0, Math.floor(Number(rawC.floral) || 0)) +
+            Math.max(0, Math.floor(Number(rawC.sun) || 0));
+          let rot = Number.isInteger(parsed.chestRotationIdx) ? ((parsed.chestRotationIdx % 4) + 4) % 4 : 0;
+          for (let i = 0; i < legacyTotal; i++) {
+            const t = CHEST_ROTATION[rot % CHEST_ROTATION.length];
+            next[t] += 1;
+            rot = (rot + 1) % CHEST_ROTATION.length;
+          }
+          return next;
+        })(),
+        chestRotationIdx: (() => {
+          const rawC = parsed.chests || {};
+          const legacyTotal =
+            Math.max(0, Math.floor(Number(rawC.wood) || 0)) +
+            Math.max(0, Math.floor(Number(rawC.floral) || 0)) +
+            Math.max(0, Math.floor(Number(rawC.sun) || 0));
+          const baseRot = Number.isInteger(parsed.chestRotationIdx) ? ((parsed.chestRotationIdx % 4) + 4) % 4 : 0;
+          return (baseRot + legacyTotal) % CHEST_ROTATION.length;
+        })(),
         claimedAchievements: Array.isArray(parsed.claimedAchievements) ? parsed.claimedAchievements : [],
         lastChestKind: parsed.lastChestKind || 'seed',
         currentZone: ZONE_IDS.includes(parsed.currentZone) ? parsed.currentZone : 'greenhouse',
@@ -1824,32 +1874,56 @@
     return titles[lvl] || 'Хранительница солнца';
   }
 
+  function peekNextRotatingChest(offset = 0) {
+    const idx = Number.isInteger(state?.chestRotationIdx) ? state.chestRotationIdx : 0;
+    const pos = ((idx + offset) % CHEST_ROTATION.length + CHEST_ROTATION.length) % CHEST_ROTATION.length;
+    return CHEST_ROTATION[pos];
+  }
+
+  function awardNextRotatingChest(count = 1) {
+    if (!state.chests) state.chests = { dish: 0, decor: 0, seed: 0, cat: 0 };
+    const granted = [];
+    for (let i = 0; i < count; i++) {
+      const t = peekNextRotatingChest(0);
+      state.chests[t] = (state.chests[t] || 0) + 1;
+      state.chestRotationIdx = ((Number(state.chestRotationIdx) || 0) + 1) % CHEST_ROTATION.length;
+      granted.push(t);
+    }
+    return granted;
+  }
+
+  function formatGrantedChests(types) {
+    return (types || []).map((t) => CHESTS[t]?.name || 'Сундук').join(' + ');
+  }
+
   function getLevelReward(targetLvl) {
+    const offset = Math.max(0, targetLvl - (state?.level || 1) - 1);
+    const nextChest = peekNextRotatingChest(offset);
     const table = {
       2: {
-        chest: 'wood',
+        chest: nextChest,
         guestUnlock: 'granny',
         title: 'Пробуждение ростка',
         perk: '🌱 +5% к росту · ☕ Новый гость: Марта (+15% чаевых!)'
       },
       3: {
-        chest: 'wood',
+        chest: nextChest,
         title: 'Тёплое стекло',
         perk: '🪙 +10% монет с урожая и поглаживания котов'
       },
       4: {
-        chest: 'floral',
+        chest: nextChest,
         guestUnlock: 'musician',
         title: 'Любимица котов',
         perk: '💧 +1 полив и +5% света · ☕ VIP-гость: Акира (+30% чаевых!)'
       },
       5: {
-        chest: 'floral',
+        chest: nextChest,
         title: 'Хозяйка оранжереи',
         perk: '🍲 +10% к скорости роста и готовки'
       },
       6: {
-        chest: 'floral',
+        chest: nextChest,
         guestUnlock: 'astrologer',
         title: 'Золотые руки',
         perk: '🌟 +5% крит света · ☕ VIP-гость: Селеста (+50% чаевых!)'
@@ -1857,7 +1931,7 @@
     };
     if (table[targetLvl]) return table[targetLvl];
     return {
-      chest: 'sun',
+      chest: nextChest,
       title: 'Хранительница солнца',
       perk: '✨ +3% к скорости роста и монетам за каждый новый уровень'
     };
@@ -1880,19 +1954,17 @@
     while (state.xp >= xpForLevel(state.level)) {
       state.xp -= xpForLevel(state.level);
       state.level += 1;
-      const reward = getLevelReward(state.level);
-      if (reward.chest && state.chests) {
-        state.chests[reward.chest] = (state.chests[reward.chest] || 0) + 1;
-      }
+      const [grantedChest] = awardNextRotatingChest(1);
+      const reward = { ...getLevelReward(state.level), chest: grantedChest };
       gainedLevels.push({ lvl: state.level, reward });
     }
     if (gainedLevels.length > 0) {
       const last = gainedLevels[gainedLevels.length - 1];
-      const chestDef = CHESTS[last.reward.chest] || CHESTS.wood;
+      const chestDef = CHESTS[last.reward.chest] || CHESTS.dish;
       SFX.sunburst();
       spawnFx(50, 22, `🎉 Уровень ${last.lvl}! +1 ${chestDef.name}`);
       const guestMsg = last.reward.guestUnlock ? ` · Кайфовый гость «${CAFE_GUESTS[last.reward.guestUnlock]?.name}» теперь заглядывает к тебе!` : '';
-      showToast(`✨ Уровень ${last.lvl} («${last.reward.title}»)! Награда: 🎁 ${chestDef.name} (${chestDef.rarityLabel})${guestMsg}`);
+      showToast(`✨ Уровень ${last.lvl} («${last.reward.title}»)! Награда: 🎁 ${chestDef.name}${guestMsg}`);
       if (levelPopoverEl && !levelPopoverEl.hidden) renderLevelPopover();
     }
   }
@@ -2092,15 +2164,16 @@
     const payout = Math.round(info.baseCoins * 2.0 * friendMult * bonusMult);
 
     state.coins += payout;
-    state.chests.wood = (state.chests.wood || 0) + 1;
+    const [urgentChest] = awardNextRotatingChest(1);
+    const urgentChestName = CHESTS[urgentChest]?.name || 'Сундук';
     state.cafe.friendship[guest.id] = Math.min(5, friendLvl + 1);
     if (uo.kind === 'dish') state.cafe.totalServed = (state.cafe.totalServed || 0) + 1;
     else state.bouquetShop.totalSold = (state.bouquetShop.totalSold || 0) + 1;
     uo.completed = true;
     addXp(36);
     SFX.sunburst();
-    spawnFx(50, 36, `⚡ Заказ дня! +${payout} 🪙 · +1 🎁 Сундук`);
-    showToast(`⚡ Срочный заказ дня выполнен! ${guest.name} в восторге: +${payout} 🪙 (×2!) и бонусный Уютный сундук 🎁`);
+    spawnFx(50, 36, `⚡ Заказ дня! +${payout} 🪙 · +1 ${urgentChestName}`);
+    showToast(`⚡ Срочный заказ дня выполнен! ${guest.name} в восторге: +${payout} 🪙 (×2!) и 🎁 ${urgentChestName}`);
     syncRoomVisitors();
     renderHud();
     renderRoomScene();
@@ -2304,11 +2377,11 @@
       state.streak.best = Math.max(state.streak.best || 0, state.streak.days);
       state.streak.lastStudyDay = todayKey;
 
-      // Exact daily chest schedule: every 14d → Legendary, every 7d → Rare, every other day → Wood (Cozy)!
+      // Daily rotating chest schedule: 1 chest daily, 2 every 7d, 3 every 14d (strictly alternating!)
       if (state.streak.lastRewardDay !== todayKey) {
         const d = state.streak.days;
-        streakChest = d % 14 === 0 ? 'sun' : (d % 7 === 0 ? 'floral' : 'wood');
-        state.chests[streakChest] = (state.chests[streakChest] || 0) + 1;
+        const count = d % 14 === 0 ? 3 : (d % 7 === 0 ? 2 : 1);
+        streakChest = awardNextRotatingChest(count);
         state.streak.lastRewardDay = todayKey;
       }
     }
@@ -2636,7 +2709,7 @@
 
     for (let lvl = curLvl + 1; lvl <= curLvl + 4; lvl++) {
       const r = getLevelReward(lvl);
-      const chestDef = CHESTS[r.chest] || CHESTS.wood;
+      const chestDef = CHESTS[r.chest] || CHESTS.dish;
       const isNext = lvl === curLvl + 1;
       html += `
         <div class="level-reward-card ${isNext ? 'next-up' : ''}">
@@ -2913,7 +2986,7 @@
         <div class="urgent-pop-info">
           <div class="urgent-pop-name">${uInfo.name}</div>
           <div class="urgent-pop-sub">Заказал(а): <strong>${uGuest.name}</strong> · готово: ${uInfo.have}</div>
-          <div class="urgent-pop-reward">Награда: <strong>×2 🪙 + 🎁 Уютный сундук</strong></div>
+          <div class="urgent-pop-reward">Награда: <strong>×2 🪙 + 🎁 ${CHESTS[peekNextRotatingChest(0)]?.name || 'Сундук'}</strong></div>
           <div class="urgent-pop-timer">${isTimeProtected(now) ? '🧊 На паузе (заморозка / каникулы)' : `⏳ Осталось: ${formatCountdownShort(uRem)}`}</div>
         </div>
       </div>
@@ -3222,7 +3295,7 @@
 
   function getTotalChestNotifications() {
     const c = state.chests || {};
-    const unopened = (c.wood || 0) + (c.floral || 0) + (c.sun || 0);
+    const unopened = CHEST_ROTATION.reduce((sum, t) => sum + (c[t] || 0), 0);
     return unopened + getReadyAchievements().length;
   }
 
@@ -3272,122 +3345,50 @@
     if (chestModalEl) chestModalEl.hidden = true;
   }
 
-  function getChestPools(tier) {
-    const tiersOrder = tier === 'sun'
-      ? ['sun', 'floral', 'wood']
-      : tier === 'floral'
-        ? ['floral', 'wood']
-        : ['wood'];
+  // Dedicated 4-Chest Reward Picker (v66):
+  // - dish  (Кулинарный):   ONLY locked Kitchen Recipes (prefers wood -> floral -> sun)
+  // - decor (Декор):        ONLY locked active-room Decor/Lighting/Furniture (prefers wood -> floral -> sun)
+  // - seed  (Ботанический): ONLY locked Seeds/Plants (prefers wood -> floral -> sun)
+  // - cat   (Кошачий):      ONLY locked Cats (prefers wood -> floral -> sun)
+  function pickChestReward(chestType = 'dish') {
+    const chestDef = CHESTS[chestType] || CHESTS.dish;
+    const tierOrder = ['wood', 'floral', 'sun'];
 
-    const pickByTierOrder = (allItems, filterFn) => {
-      for (const t of tiersOrder) {
+    const pickByProgression = (allItems, filterFn) => {
+      for (const t of tierOrder) {
         const matched = allItems.filter((x) => (x.chestTier || 'floral') === t && filterFn(x));
-        if (matched.length > 0) return matched;
+        if (matched.length > 0) return matched[Math.floor(Math.random() * matched.length)];
       }
-      return [];
+      const any = allItems.filter(filterFn);
+      return any.length > 0 ? any[Math.floor(Math.random() * any.length)] : null;
     };
 
-    const lockedCats = pickByTierOrder(Object.values(CATS), (c) => !isCatUnlocked(c.id));
-    const lockedPlants = pickByTierOrder(Object.values(PLANTS), (p) => p.unlockType !== 'starter' && !isPlantUnlocked(p.id));
-    // Kitchen recipes ONLY drop once their required plants are ALREADY unlocked!
-    // Per-category tier fallback ensures Legendary (sun) and Rare (floral) chests can always drop missing recipes.
-    const lockedDishes = pickByTierOrder(
-      Object.values(KITCHEN_RECIPES),
-      (d) => !(state.unlockedDishes || []).includes(d.id) && !d.starter && isRecipeUnlocked(d)
-    );
-    const lockedBouquets = []; // Bouquets disabled in v60 — chests only drop cats, seeds, kitchen recipes & active-room decor!
-    // Exclusive shop decor blueprints (unlocks item in room's shop for try-on & optional purchase!)
-    const lockedDecor = pickByTierOrder(
-      getAllChestDecorEntries(),
-      (d) => !(state.unlockedDecor || []).includes(d.unlockKey)
-    );
-    return { lockedCats, lockedPlants, lockedDishes, lockedBouquets, lockedDecor };
-  }
-
-  // Tuned Chest Rarity Table with Anti-Starvation Balancing (v63):
-  // - wood (Уютный): 65% cozy unlock (recipes / decor / cats / seeds), 35% cozy boost pack
-  // - floral (Редкий): 75% rare unlock (with fallback to wood recipes/decor if floral is empty), 25% generous floral pack
-  // - sun (Легендарный): 100% GUARANTEED unlock across all categories (including recipes & decor via per-category fallback!)
-  // - Strict no-repeat + extra weight for lagging categories (recipes & room decor never get starved by cats/seeds!)
-  function pickChestReward(tier = 'wood') {
-    const chestDef = CHESTS[tier] || CHESTS.wood;
-    const pickBalancedFromTier = (t) => {
-      const { lockedCats, lockedPlants, lockedDishes, lockedBouquets, lockedDecor } = getChestPools(t);
-      const pools = {
-        cat: lockedCats,
-        seed: lockedPlants,
-        dish: lockedDishes,
-        bouquet: lockedBouquets,
-        decor: lockedDecor
-      };
-      let kinds = Object.keys(pools).filter((k) => pools[k].length > 0);
-      if (kinds.length === 0) return null;
-
-      // Strict anti-repeat whenever another category is available
-      if (kinds.length > 1 && state.lastChestKind && kinds.includes(state.lastChestKind)) {
-        kinds = kinds.filter((k) => k !== state.lastChestKind);
-      }
-
-      // Anti-starvation weights: boost recipes & room decor when they lag behind cats/seeds
-      const unlockedDishCount = (state.unlockedDishes || []).filter((id) => KITCHEN_RECIPES[id] && !KITCHEN_RECIPES[id].starter).length;
-      const unlockedActiveDecorCount = (state.unlockedDecor || []).filter((k) =>
-        k.startsWith('greenhouse:') || k.startsWith('kitchen:') || k.startsWith('cafe:')
-      ).length;
-      const unlockedCatCount = Math.max(0, (state.unlockedCats || []).length - 3);
-      const unlockedPlantCount = Math.max(0, (state.unlockedPlants || []).length - 4);
-
-      const getWeight = (k) => {
-        if (k === 'dish') return unlockedDishCount < 3 ? 2.8 : 1.5;
-        if (k === 'decor') return unlockedActiveDecorCount < 4 ? 2.3 : 1.4;
-        if (k === 'cat') return unlockedCatCount > unlockedDishCount + 2 ? 0.85 : 1.1;
-        if (k === 'seed') return unlockedPlantCount > unlockedDishCount + 2 ? 0.85 : 1.1;
-        return 1.0;
-      };
-
-      const totalW = kinds.reduce((sum, k) => sum + getWeight(k), 0);
-      let roll = Math.random() * totalW;
-      let chosenKind = kinds[kinds.length - 1];
-      for (const k of kinds) {
-        roll -= getWeight(k);
-        if (roll <= 0) {
-          chosenKind = k;
-          break;
-        }
-      }
-
-      const pool = pools[chosenKind];
-      return { kind: chosenKind, item: pool[Math.floor(Math.random() * pool.length)] };
-    };
-
-    if (tier === 'wood') {
-      if (Math.random() < 0.65) {
-        const basic = pickBalancedFromTier('wood');
-        if (basic) return basic;
-      }
-      const cozyPacks = [
-        { sun: 25, coins: 35, xp: 12, waters: 0, boostMin: 0, label: 'Тёплый солнечный мешочек' },
-        { sun: 0, coins: 40, xp: 12, waters: 2, boostMin: 0, label: 'Запас свежей воды в лейку' },
-        { sun: 0, coins: 30, xp: 15, waters: 0, boostMin: 15, label: 'Короткий луч ускорения ×2' },
-        { sun: 0, coins: 65, xp: 15, waters: 0, boostMin: 0, label: 'Копилка монеток на декор' }
-      ];
-      return { kind: 'treasure', loot: cozyPacks[Math.floor(Math.random() * cozyPacks.length)] };
+    if (chestType === 'dish') {
+      const item = pickByProgression(
+        Object.values(KITCHEN_RECIPES),
+        (d) => !(state.unlockedDishes || []).includes(d.id) && !d.starter && isRecipeUnlocked(d)
+      );
+      if (item) return { kind: 'dish', item };
+    } else if (chestType === 'decor') {
+      const item = pickByProgression(
+        getAllChestDecorEntries(),
+        (d) => !(state.unlockedDecor || []).includes(d.unlockKey)
+      );
+      if (item) return { kind: 'decor', item };
+    } else if (chestType === 'seed') {
+      const item = pickByProgression(
+        Object.values(PLANTS),
+        (p) => p.unlockType !== 'starter' && !isPlantUnlocked(p.id)
+      );
+      if (item) return { kind: 'seed', item };
+    } else if (chestType === 'cat') {
+      const item = pickByProgression(
+        Object.values(CATS),
+        (c) => !isCatUnlocked(c.id)
+      );
+      if (item) return { kind: 'cat', item };
     }
 
-    if (tier === 'floral') {
-      if (Math.random() < 0.75) {
-        const rare = pickBalancedFromTier('floral');
-        if (rare) return rare;
-      }
-      const floralPacks = [
-        { sun: 55, coins: 110, xp: 35, waters: 2, boostMin: 0, label: 'Цветочный ларец со светом и монетами' },
-        { sun: 30, coins: 95, xp: 35, waters: 3, boostMin: 20, label: 'Ускоритель оранжереи ×2 и полная лейка' }
-      ];
-      return { kind: 'treasure', loot: floralPacks[Math.floor(Math.random() * floralPacks.length)] };
-    }
-
-    // Legendary (sun): 100% GUARANTEED unlock across all categories (including recipes & decor)!
-    const leg = pickBalancedFromTier('sun');
-    if (leg) return leg;
     return { kind: 'treasure', loot: chestDef.fallbackLoot };
   }
 
@@ -3401,8 +3402,10 @@
   }
 
   const CHEST_CIPHER_POOLS = {
-    floral: ['🌸', '🌿', '☀️', '🐱'],
-    sun:    ['☀️', '🌸', '🐱', '⭐']
+    dish:  ['🍰', '🫖', '🍓', '🥄'],
+    decor: ['✨', '🎀', '🕯️', '🌸'],
+    seed:  ['🌱', '☀️', '💧', '🌷'],
+    cat:   ['🐾', '🐟', '🧶', '🐱']
   };
 
   function shuffleArray(list) {
@@ -3417,7 +3420,7 @@
   function buildChestCipher(tier) {
     const pool = CHEST_CIPHER_POOLS[tier];
     if (!pool) return null;
-    const len = tier === 'sun' ? 4 : 3;
+    const len = 3;
     const code = shuffleArray(pool).slice(0, len);
     const buttons = shuffleArray(pool);
     return { code, buttons, progressIdx: 0 };
@@ -3425,7 +3428,13 @@
 
   function spawnChestTapSparkle(stageEl, tier) {
     if (!stageEl) return;
-    const glyphs = tier === 'sun' ? ['✨', '⭐', '☀️', '🌟'] : tier === 'floral' ? ['🌸', '✨', '🌷', '💫'] : ['✨', '🌿', '💫', '🍃'];
+    const glyphs = tier === 'cat'
+      ? ['🐾', '🐱', '✨', '💖']
+      : tier === 'dish'
+        ? ['🍰', '🍓', '✨', '🫖']
+        : tier === 'decor'
+          ? ['✨', '🎀', '🌸', '💫']
+          : ['🌱', '🌷', '☀️', '✨'];
     for (let i = 0; i < 3; i++) {
       const sp = document.createElement('span');
       sp.className = 'chest-tap-sparkle';
@@ -3446,7 +3455,7 @@
 
     clearChestSession();
     const cipher = buildChestCipher(tier);
-    const tapStep = tier === 'sun' ? 13.5 : tier === 'floral' ? 22 : 18;
+    const tapStep = 20;
     activeChestSession = {
       tier,
       chestDef,
@@ -3460,7 +3469,7 @@
     };
 
     const cardEl = chestModalEl.querySelector('.chest-modal-card');
-    if (cardEl) cardEl.classList.toggle('legendary-burst', tier === 'sun');
+    if (cardEl) cardEl.classList.toggle('legendary-burst', tier === 'cat' || tier === 'decor');
 
     SFX.plant();
     renderInteractiveChestModal();
@@ -3486,7 +3495,7 @@
     }
     if (titleEl && sess.phase === 'tap') {
       if (pct === 0) {
-        titleEl.textContent = sess.tier === 'sun' ? 'Легендарный сундук ждёт!' : sess.tier === 'floral' ? 'Замок открыт! Стучи!' : 'Уютный сундук закрыт';
+        titleEl.textContent = `Замок открыт! Стучи по сундуку!`;
       } else if (pct < 55) {
         titleEl.textContent = 'Ещё чуть-чуть, крышка дрожит…';
       } else if (pct < 90) {
@@ -3601,10 +3610,8 @@
     let descText = '';
 
     if (phase === 'cipher' && cipher) {
-      titleText = tier === 'sun' ? 'Солнечная печать' : 'Цветочный замочек';
-      descText = tier === 'sun'
-        ? 'Рассмотри легендарный сундук и сними 4 печати по порядку, чтобы открыть крышку ✨'
-        : 'Сундук закрыт на цветочный шифр — нажми 3 символа по порядку ✨';
+      titleText = `${chestDef.name}`;
+      descText = 'Рассмотри сундук и сними замочек — нажми 3 символа по порядку ✨';
 
       const slotsHtml = cipher.code.map((sym, idx) => {
         const done = idx < cipher.progressIdx;
@@ -3625,14 +3632,8 @@
       `;
     } else {
       const pct = Math.round(sess.charge);
-      titleText = tier === 'sun'
-        ? 'Замок снят! Стучи по сундуку!'
-        : tier === 'floral'
-          ? 'Замок щёлкнул! Постучи по ларцу!'
-          : 'Уютный сундук закрыт';
-      descText = tier === 'sun'
-        ? 'Быстро кликай по легендарному сундуку (или жми Пробел), чтобы зарядить солнечную вспышку!'
-        : 'Рассмотри сундук, а когда будешь готова — быстро покликай по нему, чтобы заполнить шкалу открывания ✨';
+      titleText = 'Замок щёлкнул! Постучи по сундуку!';
+      descText = 'Быстро кликай по сундуку (или жми Пробел), чтобы заполнить шкалу и открыть крышку ✨';
 
       interactiveHtml = `
         <div class="chest-charge-wrap">
@@ -4019,7 +4020,7 @@
         urgentHtml = `
           <div class="streak-card streak-card-done">
             <div class="streak-card-title">⚡ Заказ дня выполнен!</div>
-            <div class="streak-card-sub">Ты успела порадовать ${guest.name} и забрала ×2 🪙 + Уютный сундук 🎁. Новый срочный заказ придёт завтра!</div>
+            <div class="streak-card-sub">Ты успела порадовать ${guest.name} и забрала ×2 🪙 + бонусный сундук 🎁. Новый срочный заказ придёт завтра!</div>
           </div>
         `;
       } else if (uo.expired) {
@@ -4034,7 +4035,7 @@
         urgentHtml = `
           <div class="streak-card streak-card-urgent">
             <div class="streak-card-title">⚡ Заказ дня · ⏳ ${formatCountdownShort(remMs)}</div>
-            <div class="streak-card-sub">${guest.name} ждёт «<strong>${info.name}</strong>» (готово: ${info.have}) → награда <strong>×2 🪙 + 🎁 Уютный сундук</strong>!</div>
+            <div class="streak-card-sub">${guest.name} ждёт «<strong>${info.name}</strong>» (готово: ${info.have}) → награда <strong>×2 🪙 + 🎁 ${CHESTS[peekNextRotatingChest(0)]?.name || 'Сундук'}</strong>!</div>
             <button type="button" class="btn-soft small" data-streak-act="go-urgent">Перейти в ${roomLabel} →</button>
           </div>
         `;
@@ -4082,9 +4083,9 @@
       <div class="streak-hero-box${doneToday ? ' lit' : ''}">
         <div class="streak-flame">${doneToday ? '🔥' : '🕯️'} <strong>${st.days}</strong> <span>дн. подряд</span></div>
         <div class="streak-status-tag">${doneToday ? '✅ Зачтено сегодня!' : '⏳ Сдай учёбу сегодня, чтобы не погас!'}</div>
-        <div class="streak-best">Рекорд: ${st.best || 0} дн. · До ${mile.isLegendary ? '☀️ Легендарки' : '🌸 Редкого сундука'}: ещё <strong>${mile.left} дн.</strong></div>
+        <div class="streak-best">Рекорд: ${st.best || 0} дн. · До ${mile.isLegendary ? '🎁 ×3 сундуков' : '🎁 ×2 сундуков'}: ещё <strong>${mile.left} дн.</strong></div>
         <div class="streak-bar"><div class="streak-bar-fill" style="width:${pct}%"></div></div>
-        <div class="streak-ladder">Каждый день: 🎁 Уютный · 7 дн.: 🌸 Редкий · 14 дн.: ☀️ Легендарка</div>
+        <div class="streak-ladder">Каждый день: +1 сундук по очереди · 7 дн.: ×2 сундука · 14 дн.: ×3 сундука</div>
       </div>
       ${urgentHtml}
       ${dustHtml}
@@ -6620,17 +6621,28 @@
 
     if (activeDrawer === 'chests') {
       drawerTitleEl.textContent = '🎁 Сундуки и достижения';
+      const nextRotType = peekNextRotatingChest(0);
+      const rotStripHtml = CHEST_ROTATION.map((t) => {
+        const c = CHESTS[t];
+        const isNext = t === nextRotType;
+        return `<span class="rot-pill rarity-${t}${isNext ? ' is-next' : ''}">${c.shortLabel}${isNext ? ' ★' : ''}</span>`;
+      }).join('<span class="rot-arrow">→</span>');
+
       const intro = document.createElement('div');
       intro.className = 'chest-next-hint';
-      intro.innerHTML = 'В сундуках разной редкости прячутся случайные сюрпризы — незнакомые коты и редкие семена.<br/>Кто и что попадётся внутри, заранее узнать нельзя ✨';
+      intro.innerHTML = `
+        <div>Для каждой награды — свой сундук, и они выдаются строго по очереди!</div>
+        <div class="chest-rot-strip">${rotStripHtml}</div>
+        <div class="chest-rot-sub">Следующий за уровень, серию, заказ дня или учёбу: <strong>${CHESTS[nextRotType].name}</strong></div>
+      `;
       drawerBodyEl.appendChild(intro);
 
       const hChests = document.createElement('div');
       hChests.className = 'shop-section-title';
-      hChests.textContent = 'Твои сундуки';
+      hChests.textContent = 'Твои 4 сундука';
       drawerBodyEl.appendChild(hChests);
 
-      ['wood', 'floral', 'sun'].forEach((tier) => {
+      CHEST_ROTATION.forEach((tier) => {
         const chest = CHESTS[tier];
         const qty = state.chests[tier] || 0;
         const card = document.createElement('div');
@@ -6646,7 +6658,7 @@
             <div class="item-desc">${chest.desc}</div>
             <div class="item-actions">
               <button type="button" class="btn-soft small ${qty > 0 ? 'chest-open-btn' : ''}" ${qty > 0 ? '' : 'disabled'}>
-                ${qty > 0 ? `✨ Открыть сундук (${qty})` : 'Заработай в достижениях ниже'}
+                ${qty > 0 ? `✨ Открыть сундук (${qty})` : 'Выпадает по очереди за учёбу и уровни'}
               </button>
             </div>
           </div>
@@ -8296,18 +8308,16 @@
     state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + totalWaters);
     state.breakWatersMax = WATER_MAX_CHARGES;
 
-    // Big epic homework rewards a real Chest + Daily Study Streak (Wood every day, Rare every 7d, Legendary every 14d) + Clean Dusty Windows!
-    let droppedChestTier = null;
+    // Big epic homework rewards rotating chests + Daily Study Streak + Clean Dusty Windows!
+    let droppedChests = [];
     let streakRes = { streakDays: state.streak?.days || 0, streakChest: null, cleanedWindows: false };
     if (!isDemo) {
       streakRes = recordDailyStudyStreak(now);
       if (tier === 'epic') {
-        droppedChestTier = (Number(effortScore) >= 10 || crit) ? 'sun' : 'floral';
-      } else if (tier === 'rich' && Math.random() < 0.35) {
-        droppedChestTier = 'wood';
-      }
-      if (droppedChestTier) {
-        state.chests[droppedChestTier] = (state.chests[droppedChestTier] || 0) + 1;
+        const cnt = (Number(effortScore) >= 10 || crit) ? 2 : 1;
+        droppedChests = awardNextRotatingChest(cnt);
+      } else if (tier === 'rich' && Math.random() < 0.45) {
+        droppedChests = awardNextRotatingChest(1);
       }
     } else if (state.windowsDusty) {
       state.windowsDusty = false;
@@ -8331,13 +8341,12 @@
     if (streakRes.cleanedWindows) {
       spawnFx(50, 52, '✨ Окна оранжереи снова сияют!');
     }
-    if (streakRes.streakChest) {
-      const sDef = CHESTS[streakRes.streakChest];
-      const extraEpic = droppedChestTier ? ` + ${CHESTS[droppedChestTier].name} за мега-труд!` : '';
-      showToast(`🔥 Серия ${streakRes.streakDays} дн.! Награда дня: ${sDef.name} (${sDef.rarityLabel})${extraEpic} (+${sunGain} ☀️, +${coinGain} 🪙)`);
-    } else if (droppedChestTier) {
-      const cDef = CHESTS[droppedChestTier];
-      showToast(`🎁 За огромную домашку выпал ${cDef.name} (${cDef.rarityLabel})! Открой «Сундуки» внизу!`);
+    if (Array.isArray(streakRes.streakChest) && streakRes.streakChest.length > 0) {
+      const sLabel = formatGrantedChests(streakRes.streakChest);
+      const extraEpic = droppedChests.length > 0 ? ` + ${formatGrantedChests(droppedChests)} за мега-труд!` : '';
+      showToast(`🔥 Серия ${streakRes.streakDays} дн.! Награда дня: ${sLabel}${extraEpic} (+${sunGain} ☀️, +${coinGain} 🪙)`);
+    } else if (droppedChests.length > 0) {
+      showToast(`🎁 За большую работу: ${formatGrantedChests(droppedChests)}! Открой «Сундуки» внизу!`);
     } else {
       showToast(`${note} (+${sunGain} ☀️, +${coinGain} 🪙, +${xpGain} XP)`);
     }
@@ -8582,7 +8591,7 @@
         coinBuffPct: 0.35,
         coinBuffMin: 60,
         catTrust: 5,
-        chest: 'floral'
+        chest: 'next'
       };
     }
     if (score === 4) {
@@ -8596,7 +8605,7 @@
         coinBuffPct: 0.25,
         coinBuffMin: 45,
         catTrust: 0,
-        chest: 'wood'
+        chest: 'next'
       };
     }
     if (score === 3) {
@@ -8721,8 +8730,10 @@
         }
       });
     }
+    let quizChestGranted = null;
     if (plan.chest) {
-      state.chests[plan.chest] = (state.chests[plan.chest] || 0) + 1;
+      const [g] = awardNextRotatingChest(1);
+      quizChestGranted = g;
     }
     if (!s.isDemo) {
       state.totalQuizzesCompleted = (state.totalQuizzesCompleted || 0) + 1;
@@ -8743,7 +8754,7 @@
     if (plan.boostMin > 0) buffNotes.push(`+${plan.boostMin}м рост ×2`);
     if (plan.coinBuffPct > 0) buffNotes.push(`+${Math.round(plan.coinBuffPct * 100)}% к монетам (${plan.coinBuffMin}м)`);
     if (plan.catTrust > 0) buffNotes.push(`+${plan.catTrust} ♥ котам`);
-    if (plan.chest) buffNotes.push(`🎁 ${CHESTS[plan.chest].name}`);
+    if (quizChestGranted) buffNotes.push(`🎁 ${CHESTS[quizChestGranted].name}`);
 
     spawnFx(50, 32, `🧠 Квиз ${s.score}/${s.questions.length} · ${buffNotes.slice(0, 3).join(' ')}`);
     showToast(`🧠 Бонус-квиз (${s.score}/${s.questions.length}): ${buffNotes.join(' · ')}`);
@@ -8768,7 +8779,10 @@
       if (plan.boostMin > 0) buffs.push({ icon: '🌱', text: `+${plan.boostMin} мин к ускорению роста ×2` });
       if (plan.coinBuffPct > 0) buffs.push({ icon: '✨', text: `Баф +${Math.round(plan.coinBuffPct * 100)}% к монетам и чаевым на ${plan.coinBuffMin} мин` });
       if (plan.catTrust > 0) buffs.push({ icon: '🐱', text: `+${plan.catTrust} ♥ доверия всем твоим котам` });
-      if (plan.chest) buffs.push({ icon: '🎁', text: `${CHESTS[plan.chest].name} (${CHESTS[plan.chest].rarityLabel})` });
+      if (plan.chest) {
+        const previewChest = CHESTS[peekNextRotatingChest(0)] || CHESTS.dish;
+        buffs.push({ icon: '🎁', text: `${previewChest.name} (${previewChest.rarityLabel})` });
+      }
       if (plan.xp > 0) buffs.push({ icon: '⭐', text: `+${plan.xp} XP` });
 
       quizModalInnerEl.innerHTML = `
