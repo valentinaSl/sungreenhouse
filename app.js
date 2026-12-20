@@ -559,7 +559,7 @@
   const MAX_COIN_BUFF_MS = 45 * 60 * 1000;   // Макс. 45 минут временного бафа на монеты
   const CAFE_GUEST_MIN_COOLDOWN_MS = 12 * 60 * 1000; // Минимум 12 мин паузы после ухода гостя
   const CAFE_GUEST_MAX_COOLDOWN_MS = 22 * 60 * 1000; // Максимум 22 мин паузы до нового гостя
-  const BASE_POT_COUNT = 6;
+  const BASE_POT_COUNT = 4;
   const MAX_POT_COUNT = 9;
 
   // Expandable slots for big coins (starting at 5,000 🪙, escalating steeply each buy)
@@ -569,8 +569,8 @@
       name: 'Новый горшок на столе',
       icon: '🪴',
       baseCount: BASE_POT_COUNT,
-      prices: [5000, 9500, 16000],
-      desc: 'Открывает дополнительное постоянное место для семян на столе оранжереи (до 9 горшков сеткой 3×3).'
+      prices: [5000, 9000, 14000, 21000, 30000],
+      desc: 'Открывает дополнительное постоянное место для семян на столе оранжереи (с 4 базовых до 9 горшков сеткой 3×3).'
     },
     kettle: {
       id: 'kettle',
@@ -638,16 +638,16 @@
     }
   ];
 
-  // Perspective wooden potting table layouts (supports 6 base pots + up to 3 expandable paid slots = 3×3 grid!)
+  // Perspective wooden potting table layouts (4 base pots spanning table + 5 expandable paid slots = full 3×3 grid!)
   // Verified against greenhouse-bg.jpg 5%-grid & pots_10_check.png (all 9 bases strictly inside wooden tabletop!)
   const POT_LAYOUTS = {
     diamond: [
       { left: '48.2%', bottom: '27.2%', width: '5.9%', z: 14, pillTop: true },
       { left: '60.8%', bottom: '27.8%', width: '5.9%', z: 14, pillTop: true },
-      { left: '54.4%', bottom: '19.4%', width: '6.2%', z: 15, pillTop: true },
-      { left: '68.0%', bottom: '21.0%', width: '6.2%', z: 15, pillTop: true },
       { left: '61.2%', bottom: '10.6%', width: '6.5%', z: 16 },
       { left: '75.4%', bottom: '13.6%', width: '6.5%', z: 17 },
+      { left: '54.4%', bottom: '19.4%', width: '6.2%', z: 15, pillTop: true },
+      { left: '68.0%', bottom: '21.0%', width: '6.2%', z: 15, pillTop: true },
       { left: '54.5%', bottom: '27.5%', width: '5.9%', z: 14, pillTop: true },
       { left: '61.2%', bottom: '20.2%', width: '6.2%', z: 15, pillTop: true },
       { left: '68.3%', bottom: '12.1%', width: '6.5%', z: 17 }
@@ -666,10 +666,10 @@
     corners: [
       { left: '47.6%', bottom: '27.4%', width: '5.9%', z: 14, pillTop: true },
       { left: '60.8%', bottom: '28.0%', width: '5.9%', z: 14, pillTop: true },
+      { left: '60.6%', bottom: '10.6%', width: '6.5%', z: 16 },
+      { left: '75.8%', bottom: '14.0%', width: '6.5%', z: 17 },
       { left: '53.8%', bottom: '19.6%', width: '6.2%', z: 15, pillTop: true },
       { left: '68.8%', bottom: '21.4%', width: '6.2%', z: 15, pillTop: true },
-      { left: '60.6%', bottom: '10.6%', width: '6.5%', z: 17 },
-      { left: '75.8%', bottom: '14.0%', width: '6.5%', z: 17 },
       { left: '54.2%', bottom: '27.7%', width: '5.9%', z: 14, pillTop: true },
       { left: '61.3%', bottom: '20.4%', width: '6.2%', z: 15, pillTop: true },
       { left: '68.2%', bottom: '12.3%', width: '6.5%', z: 17 }
@@ -698,9 +698,9 @@
       { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/decor-tablecloth.png', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
     ],
     layout: [
-      { id: 'diamond', name: 'Классический ромб', price: 0, icon: '💠', swatch: 'linear-gradient(135deg,#faf3e6,#efe0c6)', desc: '6 горшочков аккуратной сеткой 2×3 на столе.' },
-      { id: 'line', name: 'Уютный ряд вдоль стола', price: 80, icon: '📐', swatch: 'linear-gradient(135deg,#f6f1e8,#e2ebd8)', desc: 'Переставить 6 горшочков витринными линиями.' },
-      { id: 'corners', name: 'По краям стола', price: 95, icon: '🌿', swatch: 'linear-gradient(135deg,#f9efe8,#f4dce0)', desc: 'Широкая расстановка 6 горшочков по периметру стола.' }
+      { id: 'diamond', name: 'Классический ромб', price: 0, icon: '💠', swatch: 'linear-gradient(135deg,#faf3e6,#efe0c6)', desc: 'Горшочки аккуратным ромбом на столе (расширяется до сетки 3×3).' },
+      { id: 'line', name: 'Уютный ряд вдоль стола', price: 80, icon: '📐', swatch: 'linear-gradient(135deg,#f6f1e8,#e2ebd8)', desc: 'Переставить горшочки витринными линиями вдоль стола.' },
+      { id: 'corners', name: 'По краям стола', price: 95, icon: '🌿', swatch: 'linear-gradient(135deg,#f9efe8,#f4dce0)', desc: 'Широкая расстановка горшочков по периметру стола.' }
     ],
     pots: [
       { id: 'classic', name: 'Классическая керамика', price: 0, icon: '🪴', swatch: 'linear-gradient(135deg,#e8c6a6,#b8cdb5)', desc: 'Природные терракотовые и шалфейные горшочки.' },
@@ -1217,8 +1217,6 @@
         { plantId: null, progress: 0, readyAt: 0, wilted: false },
         { plantId: null, progress: 0, readyAt: 0, wilted: false },
         { plantId: null, progress: 0, readyAt: 0, wilted: false },
-        { plantId: null, progress: 0, readyAt: 0, wilted: false },
-        { plantId: null, progress: 0, readyAt: 0, wilted: false },
         { plantId: null, progress: 0, readyAt: 0, wilted: false }
       ],
       basket: {
@@ -1494,11 +1492,11 @@
           <span class="mini-badge">${currentCount}/${maxCount} слот.</span>
         </div>
         <div class="item-desc">${cfg.desc}</div>
-        ${!maxed && nextAfter ? `<div class="item-desc" style="opacity:0.78">После этого следующий слот: ${nextAfter.toLocaleString('ru-RU')} 🪙</div>` : ''}
+        ${!maxed && nextAfter ? `<div class="item-desc" style="opacity:0.78">${slotKey === 'pots' ? `Дальше (${currentCount + 2}-й горшок):` : 'После этого следующий слот:'} ${nextAfter.toLocaleString('ru-RU')} 🪙</div>` : ''}
         <div class="item-actions">
           ${maxed
             ? '<span class="tag-chip veg">Максимум открыто ✨</span>'
-            : `<button type="button" class="btn-soft small ${canBuy ? 'chest-open-btn' : ''}" data-slot-buy="${slotKey}" ${canBuy ? '' : 'disabled'}>+1 слот · ${price.toLocaleString('ru-RU')} 🪙</button>`
+            : `<button type="button" class="btn-soft small ${canBuy ? 'chest-open-btn' : ''}" data-slot-buy="${slotKey}" ${canBuy ? '' : 'disabled'}>${slotKey === 'pots' ? `Открыть ${currentCount + 1}-й горшок` : '+1 слот'} · ${price.toLocaleString('ru-RU')} 🪙</button>`
           }
         </div>
       </div>
@@ -1687,6 +1685,23 @@
         const readyAt = p.plantId && p.progress >= 1 ? (Number(p.readyAt) || nowInit) : 0;
         return { plantId: p.plantId || null, progress: Number(p.progress) || 0, readyAt, wilted: Boolean(p.wilted) };
       });
+      // Safely preserve any live plant from legacy extra pots if base pot count was lowered
+      for (let i = unlockedPots; i < rawPots.length; i += 1) {
+        const extraPot = rawPots[i];
+        if (!extraPot || !extraPot.plantId || extraPot.wilted) continue;
+        const emptyIdx = merged.pots.findIndex((slot) => !slot.plantId);
+        if (emptyIdx !== -1) {
+          const readyAt = extraPot.progress >= 1 ? (Number(extraPot.readyAt) || nowInit) : 0;
+          merged.pots[emptyIdx] = {
+            plantId: extraPot.plantId,
+            progress: Number(extraPot.progress) || 0,
+            readyAt,
+            wilted: false
+          };
+        } else if (merged.basket && Object.prototype.hasOwnProperty.call(merged.basket, extraPot.plantId)) {
+          merged.basket[extraPot.plantId] = (Number(merged.basket[extraPot.plantId]) || 0) + 1;
+        }
+      }
       merged.kitchenQueue = (merged.kitchenQueue || []).map((s) => ({
         ...s,
         readyAt: s.recipeId && s.progress >= 1 ? (Number(s.readyAt) || nowInit) : 0,
