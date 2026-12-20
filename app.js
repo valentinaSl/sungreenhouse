@@ -4577,29 +4577,35 @@
 
   function tickCatWandering(now = Date.now()) {
     let moved = false;
+    let curRoomChanged = false;
     let enteredCurrentRoom = false;
     const curRoom = state.currentZone || 'greenhouse';
     Object.keys(CATS).forEach((id) => {
       const cState = state.cats[id];
       if (!cState || !cState.permanent || !isCatUnlocked(id)) return;
       if (!ZONE_IDS.includes(cState.room)) {
+        const prevRoom = cState.room;
         cState.room = ZONE_IDS[Math.floor(Math.random() * ZONE_IDS.length)];
         moved = true;
+        if (prevRoom === curRoom || cState.room === curRoom) curRoomChanged = true;
       }
       if (!cState.nextMoveAt) {
         cState.nextMoveAt = now + (90 + Math.random() * 150) * 1000;
         return;
       }
       if (now >= cState.nextMoveAt) {
+        const prevRoom = cState.room;
         const others = ZONE_IDS.filter((z) => z !== cState.room);
         cState.room = others[Math.floor(Math.random() * others.length)];
         cState.nextMoveAt = now + (150 + Math.random() * 150) * 1000; // 2.5 - 5 min
         moved = true;
+        if (prevRoom === curRoom || cState.room === curRoom) curRoomChanged = true;
         if (cState.room === curRoom) enteredCurrentRoom = true;
       }
     });
     if (moved) {
-      renderCats();
+      // Only re-render cats DOM if a cat actually entered or left the visible room (prevents animation snap!)
+      if (curRoomChanged) renderCats();
       renderZoneTabs();
       renderHud();
       if (enteredCurrentRoom && window.ConservatoryMusic && state.musicOn && typeof window.ConservatoryMusic.playCatArrival === 'function') {
@@ -5829,6 +5835,7 @@
         const spot = document.createElement('button');
         spot.type = 'button';
         spot.className = `stove-hotspot station-${stId}${busyList.length > 0 ? (done ? ' ready' : ' cooking') : ''}${stirReady ? ' stir-ready' : ''}`;
+        spot.dataset.stationId = stId;
         spot.style.left = st.left;
         spot.style.top = st.top;
         spot.style.width = st.width;
@@ -5920,6 +5927,7 @@
         const friendLvl = state.cafe.friendship[guest.id] || 0;
         const wrap = document.createElement('div');
         wrap.className = 'cafe-guest-spot seated-behind-chair';
+        wrap.dataset.seatIdx = String(idx);
         wrap.style.left = sc.left;
         wrap.style.bottom = sc.bottom;
         wrap.style.width = sc.width;
@@ -6038,6 +6046,8 @@
           }
         }
         roomLayerEl.appendChild(wrap);
+        const gSprite = wrap.querySelector('.cafe-guest-sprite');
+        if (gSprite) gSprite.style.animationDelay = `-${(idx * 1.45).toFixed(2)}s`;
       });
 
       if (!anyGuest) {
@@ -6068,6 +6078,67 @@
         roomLayerEl.appendChild(badge);
       }
       return;
+    }
+  }
+
+  // In-place timer updates for Café & Kitchen so sprites NEVER re-mount and snap their breathing animations!
+  function updateRoomTimersOnly(zone) {
+    if (!roomLayerEl) return;
+    const now = Date.now();
+    const speed = getGrowthSpeedMultiplier(now);
+
+    if (zone === 'cafe') {
+      (state.cafe?.seats || []).forEach((seat, idx) => {
+        if (!seat || seat.phase !== 'eating') return;
+        const wrap = roomLayerEl.querySelector(`.cafe-guest-spot[data-seat-idx="${idx}"]`);
+        if (!wrap) return;
+        const remEl = wrap.querySelector('.cafe-order-reward');
+        if (!remEl) return;
+        const totalSec = seat.eatSec || (seat.orderKind === 'catVisit' ? 300 : 1500);
+        const remSec = Math.ceil(((1 - (seat.progress || 0)) * totalSec) / speed);
+        remEl.textContent = `Осталось ${formatGrowTime(remSec)} · +${seat.payout} 🪙`;
+      });
+      const emptySign = roomLayerEl.querySelector('.cafe-empty-sign:not(.night-closed-sign)');
+      if (emptySign) {
+        const activeCooldowns = (state.cafe?.seatCooldowns || []).filter((t) => t > now);
+        if (activeCooldowns.length > 0) {
+          const nextArrivalMs = Math.min(...activeCooldowns) - now;
+          emptySign.innerHTML = `<strong>☕ Столики отдыхают</strong>Предыдущие гости ушли довольные! Следующий гость заглянет через ~${formatGrowTime(nextArrivalMs / 1000)}.`;
+        }
+      }
+      return;
+    }
+
+    if (zone === 'kitchen') {
+      STOVE_ORDER.forEach((stId) => {
+        const spot = roomLayerEl.querySelector(`.stove-hotspot[data-station-id="${stId}"]`);
+        if (!spot) return;
+        const stationSlots = getKitchenStationSlots(stId);
+        const cap = stationSlots.length;
+        const busyList = stationSlots.filter((x) => x.slot.recipeId);
+        if (busyList.length === 0) return;
+        const readyList = busyList.filter((x) => x.slot.progress >= 1);
+        if (readyList.length > 0) return; // ready/spoiled state triggers full render on completion
+        const stirList = busyList.filter((x) => isSlotStirReady(x.slot, now));
+        const primary = stirList[0] || busyList[0];
+        const slot = primary?.slot;
+        const activeRecipe = slot?.recipeId ? KITCHEN_RECIPES[slot.recipeId] : null;
+        if (!activeRecipe) return;
+        const stirReady = stirList.length > 0;
+        const hadStir = spot.classList.contains('stir-ready');
+        if (stirReady !== hadStir) {
+          renderRoomScene('kitchen');
+          return;
+        }
+        const remSec = Math.ceil(((1 - slot.progress) * (activeRecipe.cookSec || 1800)) / speed);
+        const extraNote = busyList.length > 1 ? ` (+${busyList.length - 1})` : (cap > 1 ? ` · ${busyList.length}/${cap}` : '');
+        const mainEl = spot.querySelector('.stove-pill-main');
+        if (mainEl) {
+          mainEl.innerHTML = stirReady
+            ? `<img src="${activeRecipe.img}" alt="" />🥄 Помешать: ${activeRecipe.name}${extraNote} · ${formatGrowTime(remSec)}`
+            : `<img src="${activeRecipe.img}" alt="" />${activeRecipe.name}${extraNote} · 🔥 ${formatGrowTime(remSec)}`;
+        }
+      });
     }
   }
 
@@ -6340,7 +6411,7 @@
         ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
         <div class="cat-sprite-wrap">
           <div class="cat-ground-shadow" aria-hidden="true"></div>
-          <img class="cat-sprite" src="${cState.sulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" draggable="false" />
+          <img class="cat-sprite" style="animation-delay:-${(roomIdx * 0.85).toFixed(2)}s" src="${cState.sulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" draggable="false" />
         </div>
         <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`}</div>
       `;
@@ -6367,6 +6438,10 @@
     spotEl.classList.remove('petted');
     void spotEl.offsetWidth;
     spotEl.classList.add('petted');
+    if (spotEl._petTimer) clearTimeout(spotEl._petTimer);
+    spotEl._petTimer = setTimeout(() => {
+      spotEl.classList.remove('petted');
+    }, 580);
 
     // Speech bubble
     const existingBubble = spotEl.querySelector('.cat-bubble');
@@ -9426,9 +9501,12 @@
     if (!isShopPreviewActive()) {
       if (state.currentZone === 'greenhouse') {
         updatePlanterTimersOnly();
-      } else if (anyRoomProgressFinished || (hasActiveRoomTimers(state.currentZone) && now - lastRoomTimerTick >= 2000)) {
+      } else if (anyRoomProgressFinished) {
         lastRoomTimerTick = now;
         renderRoomScene();
+      } else if (hasActiveRoomTimers(state.currentZone) && now - lastRoomTimerTick >= 1000) {
+        lastRoomTimerTick = now;
+        updateRoomTimersOnly(state.currentZone);
       }
     }
     tickCatWandering(now);

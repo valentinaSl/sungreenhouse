@@ -613,17 +613,19 @@ html, body {
   height: auto;
   display: block;
   filter: drop-shadow(0 2px 3px rgba(64, 44, 30, 0.22));
-  animation: catBreathe 4.6s ease-in-out infinite;
+  animation: catBreathe 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
   transform-origin: bottom center;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .cat-spot.petted .cat-sprite {
-  animation: catBounce 0.55s ease;
+  animation: catBounce 0.55s cubic-bezier(0.25, 0.8, 0.35, 1);
 }
 
 @keyframes catBreathe {
-  0%, 100% { transform: scaleY(1) scaleX(1); }
-  50% { transform: scaleY(1.022) scaleX(0.992); }
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(0, -1.6px, 0) scale(1.008); }
 }
 
 @keyframes catBounce {
@@ -772,11 +774,13 @@ html, body {
 
 .planter-slot.growing .plant-sprite {
   width: 74%;
-  animation: plantSway 4.2s ease-in-out infinite;
+  animation: plantSway 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  will-change: transform;
 }
 
 .planter-slot.ready .plant-sprite {
-  animation: readyGlow 2.4s ease-in-out infinite;
+  animation: readyGlow 1.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  will-change: transform;
 }
 
 .planter-slot.watered .plant-sprite {
@@ -784,18 +788,18 @@ html, body {
 }
 
 @keyframes plantSway {
-  0%, 100% { transform: rotate(-1.2deg); }
-  50% { transform: rotate(1.4deg); }
+  from { transform: rotate(-1.1deg); }
+  to   { transform: rotate(1.1deg); }
 }
 
 @keyframes readyGlow {
-  0%, 100% {
-    transform: translateY(0) scale(1);
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
     filter: drop-shadow(0 10px 14px rgba(74, 52, 36, 0.26)) drop-shadow(0 0 12px rgba(247, 201, 103, 0.55));
   }
-  50% {
-    transform: translateY(-4px) scale(1.03);
-    filter: drop-shadow(0 14px 16px rgba(74, 52, 36, 0.22)) drop-shadow(0 0 22px rgba(247, 201, 103, 0.95));
+  to {
+    transform: translate3d(0, -2.5px, 0) scale(1.018);
+    filter: drop-shadow(0 12px 15px rgba(74, 52, 36, 0.23)) drop-shadow(0 0 20px rgba(247, 201, 103, 0.9));
   }
 }
 
@@ -3425,8 +3429,10 @@ html, body {
   display: block;
   cursor: pointer;
   filter: drop-shadow(0 8px 14px rgba(74, 52, 36, 0.22));
-  animation: catBreathe 5.2s ease-in-out infinite;
+  animation: catBreathe 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
   transform-origin: bottom center;
+  will-change: transform;
+  backface-visibility: hidden;
   transition: filter 0.22s ease;
 }
 
@@ -3470,8 +3476,8 @@ html, body {
 }
 
 @keyframes heroIdleBreathe {
-  0%, 100% { transform: translateY(0) scale(1, 1); }
-  50%      { transform: translateY(-2px) scale(0.997, 1.008); }
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(0, -1.8px, 0) scale(1.007); }
 }
 
 .home-avatar-sprite {
@@ -3479,9 +3485,10 @@ html, body {
   height: auto;
   display: block;
   filter: drop-shadow(0 3px 5px rgba(74, 52, 36, 0.22));
-  animation: heroIdleBreathe 6.4s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  animation: heroIdleBreathe 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
   transform-origin: bottom center;
   will-change: transform;
+  backface-visibility: hidden;
   transition: filter 0.35s ease;
 }
 
@@ -3898,8 +3905,10 @@ html, body {
   position: relative;
   z-index: 1;
   filter: drop-shadow(0 8px 14px rgba(74, 52, 36, 0.2));
-  animation: catBreathe 5.4s ease-in-out infinite;
+  animation: catBreathe 2.9s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
   transform-origin: bottom center;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .bouquet-standing-guest .cafe-guest-name {
