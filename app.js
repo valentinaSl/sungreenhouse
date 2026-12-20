@@ -729,9 +729,9 @@
     ],
     pots: [
       { id: 'classic', name: 'Классическая керамика', price: 0, icon: '🪴', swatch: 'linear-gradient(135deg,#e8c6a6,#b8cdb5)', desc: 'Природные терракотовые и шалфейные горшочки.' },
-      { id: 'porcelain', name: 'Розовый фарфор', price: 130, icon: '🎀', swatch: 'linear-gradient(135deg,#ffe4ea,#f7c6d2)', desc: 'Розовые фарфоровые блюдца и нежные таблички у всех горшков.' },
-      { id: 'gold_mint', name: 'Мята с золотом', price: 180, icon: '✨', swatch: 'linear-gradient(135deg,#e2f4e6,#f8e3a8)', desc: 'Мятная керамика с золотой каёмкой на блюдцах и табличках.' },
-      { id: 'celestial_gold', name: 'Звёздное золото', price: 290, icon: '🌟', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#fff3c4,#e7d4ff)', desc: 'Редчайшая коллекция: горшки в мягком золотистом сиянии.' }
+      { id: 'porcelain', name: 'Розовый фарфор', price: 130, img: './assets/pot-skin-porcelain.png', desc: 'Нежные пудрово-розовые фарфоровые горшки с розочкой и блюдцем на каждом месте.' },
+      { id: 'gold_mint', name: 'Мята с золотом', price: 180, img: './assets/pot-skin-gold_mint.png', desc: 'Шалфейно-мятные керамические горшки с золотой каёмкой и блюдцем.' },
+      { id: 'celestial_gold', name: 'Звёздное золото', price: 290, img: './assets/pot-skin-celestial_gold.png', chestOnly: true, chestTier: 'sun', desc: 'Редчайшая коллекция: крем-лавандовые горшки с золотым полумесяцем и звёздочками.' }
     ],
     wateringCan: [
       { id: 'default', name: 'Жёлтая лейка', price: 0, icon: '🚿', swatch: 'linear-gradient(135deg,#ffebb3,#f2c86b)', bonusPct: 0, desc: 'Классическая жёлтая лейка на тумбе.' },
@@ -4694,9 +4694,6 @@
         const glow = document.createElement('div');
         glow.className = 'decor-lantern-glow';
         decorLayerEl.appendChild(glow);
-        const sh = document.createElement('div');
-        sh.className = 'decor-ground-shadow shadow-gh-lantern';
-        decorLayerEl.appendChild(sh);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-gh-lantern';
         img.src = './assets/decor-gh-lantern.png';
@@ -4711,9 +4708,6 @@
         decorLayerEl.appendChild(img);
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('vase_roses')) {
-        const sh = document.createElement('div');
-        sh.className = 'decor-ground-shadow shadow-gh-vase';
-        decorLayerEl.appendChild(sh);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-vase';
         img.src = './assets/decor-vase.png';
@@ -4721,11 +4715,8 @@
         decorLayerEl.appendChild(img);
       }
       if (d.wateringCanSkin === 'pink_porcelain' || d.wateringCanSkin === 'vintage_gold') {
-        const sh = document.createElement('div');
-        sh.className = 'decor-ground-shadow shadow-gh-can';
-        decorLayerEl.appendChild(sh);
         const img = document.createElement('img');
-        img.className = 'decor-prop decor-can';
+        img.className = `decor-prop decor-can${d.wateringCanSkin === 'vintage_gold' ? ' gold' : ''}`;
         img.src = d.wateringCanSkin === 'vintage_gold' ? './assets/decor-can-gold.png' : './assets/decor-can-pink.png';
         img.alt = '';
         decorLayerEl.appendChild(img);
@@ -4745,11 +4736,11 @@
       applyRoomEffectiveLightClass();
     }
 
-    // Real Hand-Painted Style Upgrade Objects for Kitchen (Cafe table settings render in foreground of #roomLayer!)
+    // Real Hand-Painted In-Scene Style Upgrade Objects for Kitchen (baked soft chalk shadows!)
     const stylePropsMap = {
       kitchen: {
-        porcelain: { img: './assets/style-kt-porcelain.png', cls: 'style-prop-kt-porcelain', shadow: 'shadow-kt-style' },
-        copper:    { img: './assets/style-kt-copper.png',    cls: 'style-prop-kt-copper',    shadow: 'shadow-kt-style' }
+        porcelain: { img: './assets/style-kt-porcelain.png', cls: 'style-prop-kt-porcelain' },
+        copper:    { img: './assets/style-kt-copper.png',    cls: 'style-prop-kt-copper' }
       },
       bouquets: {
         silk:  { img: './assets/style-bq-silk.png',  cls: 'style-prop-bq-silk' },
@@ -4826,37 +4817,33 @@
           ];
           const bulbMarkup = bulbs.map((b) => `
             <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
-              <circle cx="${b.x}" cy="${b.y}" r="18" fill="url(#cafeFairyHalo)" opacity="0.65" />
-              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.4" ry="4.8" fill="#fff7d6" stroke="rgba(164,122,64,0.45)" stroke-width="0.9" />
-              <circle cx="${b.x}" cy="${b.y + 2}" r="1.8" fill="#ffffff" />
+              <circle cx="${b.x}" cy="${b.y + 2}" r="22" fill="url(#cafeFairyHalo)" opacity="0.58" />
+              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.2" ry="4.2" fill="#fff6d6" opacity="0.88" filter="url(#cafeFairySoft)" />
+              <circle cx="${b.x}" cy="${b.y + 2}" r="1.6" fill="#fffdf2" opacity="0.92" />
             </g>
           `).join('');
           wrap.innerHTML = `
             <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
               <defs>
+                <filter id="cafeFairySoft" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="0.9" />
+                </filter>
                 <radialGradient id="cafeFairyHalo" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fff4bf" stop-opacity="0.92" />
-                  <stop offset="48%" stop-color="#ffd878" stop-opacity="0.34" />
-                  <stop offset="100%" stop-color="#ffd878" stop-opacity="0" />
+                  <stop offset="0%" stop-color="#fff3c6" stop-opacity="0.78" />
+                  <stop offset="50%" stop-color="#f7cf7e" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="#f7cf7e" stop-opacity="0" />
                 </radialGradient>
               </defs>
-              <path d="M 88 94 Q 252 178 408 112 Q 558 182 698 110 Q 842 164 1020 56" stroke="rgba(116, 86, 62, 0.52)" stroke-width="2.2" stroke-linecap="round" fill="none" />
+              <path d="M 88 94 Q 252 178 408 112 Q 558 182 698 110 Q 842 164 1020 56" stroke="rgba(126, 94, 66, 0.36)" stroke-width="1.6" stroke-linecap="round" fill="none" filter="url(#cafeFairySoft)" />
               ${bulbMarkup}
             </svg>
           `;
           decorLayerEl.appendChild(wrap);
         } else if (propDef.img) {
-          if (pid === 'bakery_stand') {
-            const sh = document.createElement('div');
-            sh.className = 'decor-ground-shadow shadow-kt-cakestand';
-            decorLayerEl.appendChild(sh);
-          } else if (pid === 'cafe_gramophone') {
+          if (pid === 'cafe_gramophone') {
             const glow = document.createElement('div');
             glow.className = 'decor-lamp-glow';
             decorLayerEl.appendChild(glow);
-            const sh = document.createElement('div');
-            sh.className = 'decor-ground-shadow shadow-cf-lamp';
-            decorLayerEl.appendChild(sh);
           }
           const img = document.createElement('img');
           img.className = `decor-prop ${propDef.css || ''}`;
@@ -6245,12 +6232,12 @@
         roomLayerEl.appendChild(spot);
       });
 
-      // 2. Finished dishes neatly plated in the sunlit middle of the wooden kitchen island (100% clear of cakestand & tableware!)
+      // 2. Finished dishes neatly plated on the open front surface of the wooden kitchen island (clear of cakestand & tea set!)
       const islandTableSpots = [
-        { left: '57.5%', bottom: '36.8%', width: '5.4%', zIndex: 16 },
-        { left: '65.5%', bottom: '39.2%', width: '5.2%', zIndex: 15 },
-        { left: '59.5%', bottom: '42.8%', width: '4.9%', zIndex: 14 },
-        { left: '66.2%', bottom: '44.2%', width: '4.7%', zIndex: 13 }
+        { left: '49.2%', bottom: '34.6%', width: '5.3%', zIndex: 16 },
+        { left: '56.4%', bottom: '33.6%', width: '5.1%', zIndex: 15 },
+        { left: '64.2%', bottom: '35.8%', width: '4.9%', zIndex: 14 },
+        { left: '72.4%', bottom: '38.8%', width: '4.7%', zIndex: 13 }
       ];
       const cooked = Object.entries(state.dishes || {}).filter(([, qty]) => qty > 0);
       cooked.slice(0, islandTableSpots.length).forEach(([id, qty], idx) => {
@@ -6453,25 +6440,25 @@
         if (gSprite) gSprite.style.animationDelay = `-${(idx * 1.45).toFixed(2)}s`;
       });
 
-      // Foreground Table Settings on ALL active wooden cafe tables (2 base + any newly bought tables!)
+      // Foreground Table Settings on ALL active wooden cafe tables (soft chalk-watercolor style centered flat on each table!)
       const cafeRd = getEffectiveRoomDecor('cafe');
       const cafeTablePresets = {
         lace: {
           img: './assets/style-cf-lace.png',
           spots: [
-            { left: '65.2%', bottom: '38.0%', width: '4.8%', zIndex: 12 },
-            { left: '79.4%', bottom: '28.4%', width: '6.4%', zIndex: 12 },
-            { left: '38.0%', bottom: '26.2%', width: '5.2%', zIndex: 12 },
-            { left: '16.5%', bottom: '24.0%', width: '5.5%', zIndex: 14 }
+            { left: '65.5%',  bottom: '38.6%',  width: '7.6%',  zIndex: 12 },
+            { left: '81.75%', bottom: '29.22%', width: '10.5%', zIndex: 12 },
+            { left: '38.0%',  bottom: '26.8%',  width: '7.4%',  zIndex: 12 },
+            { left: '16.5%',  bottom: '24.4%',  width: '7.8%',  zIndex: 14 }
           ]
         },
         porcelain: {
           img: './assets/style-cf-porcelain.png',
           spots: [
-            { left: '65.2%', bottom: '38.2%', width: '5.8%', zIndex: 12 },
-            { left: '79.6%', bottom: '28.6%', width: '8.0%', zIndex: 12 },
-            { left: '38.0%', bottom: '26.2%', width: '6.2%', zIndex: 12 },
-            { left: '16.5%', bottom: '24.0%', width: '6.5%', zIndex: 14 }
+            { left: '65.5%',  bottom: '38.6%',  width: '7.8%',  zIndex: 12 },
+            { left: '81.63%', bottom: '29.33%', width: '11.0%', zIndex: 12 },
+            { left: '38.0%',  bottom: '26.8%',  width: '7.6%',  zIndex: 12 },
+            { left: '16.5%',  bottom: '24.4%',  width: '8.0%',  zIndex: 14 }
           ]
         }
       };
@@ -6578,6 +6565,13 @@
     const now = Date.now();
     const speed = getGrowthSpeedMultiplier(now);
     const spots = getActivePotSpots();
+    const effPotStyle = getEffectiveDecor().potStyle || 'classic';
+    const potSkinMap = {
+      porcelain: './assets/pot-skin-porcelain.png',
+      gold_mint: './assets/pot-skin-gold_mint.png',
+      celestial_gold: './assets/pot-skin-celestial_gold.png'
+    };
+    const potSkinImg = potSkinMap[effPotStyle] || '';
     plantersLayerEl.innerHTML = '';
 
     state.pots.forEach((pot, idx) => {
@@ -6592,7 +6586,16 @@
       slot.dataset.potIdx = String(idx);
 
       if (!pot.plantId) {
-        slot.innerHTML = `<div class="empty-coaster">+ Посадить</div>`;
+        if (potSkinImg) {
+          slot.innerHTML = `
+            <div class="empty-pot-skin">
+              <img src="${potSkinImg}" alt="" draggable="false" />
+              <span class="empty-pot-plus">+ Посадить</span>
+            </div>
+          `;
+        } else {
+          slot.innerHTML = `<div class="empty-coaster">+ Посадить</div>`;
+        }
         slot.addEventListener('click', (e) => {
           e.stopPropagation();
           openPotPopover(idx, slot);
@@ -6619,11 +6622,15 @@
         const expireSubHtml = ready && !wilted
           ? `<span class="plant-expire-sub">${isTimeProtected(now) ? '🧊 Заморозка — не завянет' : `⏳ Осталось жить: ${formatCountdownShort(remExpireMs)}`}</span>`
           : '';
+        const potCoverHtml = potSkinImg
+          ? `<img class="pot-skin-cover" src="${potSkinImg}" alt="" draggable="false" />`
+          : '';
 
         slot.innerHTML = `
           ${canWaterNow ? `<div class="pot-water-badge" title="Нажми на горшок, чтобы полить (+${waterPct}%)">💧 +${waterPct}%</div>` : ''}
           <div class="plant-sprite-wrap">
             <img class="plant-sprite" src="${spriteSrc}" alt="${plant.name}" draggable="false" />
+            ${potCoverHtml}
           </div>
           <div class="plant-status-pill">
             <span class="plant-status-label">${statusText}</span>
