@@ -1807,7 +1807,9 @@
   };
 
   function xpForLevel(lvl) {
-    return 45 + (lvl - 1) * 35;
+    const n = Math.max(1, Math.floor(lvl || 1));
+    const raw = 60 + (n - 1) * 65 + Math.pow(n - 1, 2) * 18;
+    return Math.round(raw / 10) * 10;
   }
 
   function getLevelTitle(lvl) {
