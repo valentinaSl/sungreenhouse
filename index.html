@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=59" />
+  <link rel="stylesheet" href="./style.css?v=60" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -30,8 +30,11 @@
         <!-- Customizable Conservatory Decor Layer -->
         <div class="decor-layer" id="decorLayer" aria-hidden="true"></div>
 
-        <!-- Active Non-Greenhouse Room Interactive Layer (Bouquets / Kitchen / Cafe / Home) -->
+        <!-- Active Non-Greenhouse Room Interactive Layer (Kitchen / Cafe) -->
         <div class="room-layer" id="roomLayer"></div>
+
+        <!-- Player Avatar Layer (follows the player across Greenhouse / Kitchen / Cafe) -->
+        <div class="hero-layer" id="heroLayer"></div>
 
         <!-- Floating Dust Motes, Break Mini-Chores & Collectible Drops -->
         <div class="motes-layer" id="motesLayer" aria-hidden="true"></div>
@@ -191,17 +194,11 @@
         <button class="zone-tab active" type="button" data-zone="greenhouse">
           <span>🌿</span> Оранжерея <span class="zone-paws" data-zone-paws="greenhouse" hidden></span>
         </button>
-        <button class="zone-tab" type="button" data-zone="bouquets">
-          <span>💐</span> Букеты <span class="zone-paws" data-zone-paws="bouquets" hidden></span>
-        </button>
         <button class="zone-tab" type="button" data-zone="kitchen">
           <span>🍲</span> Кухня <span class="zone-paws" data-zone-paws="kitchen" hidden></span>
         </button>
         <button class="zone-tab" type="button" data-zone="cafe">
           <span>☕</span> Кафешка <span class="zone-paws" data-zone-paws="cafe" hidden></span>
-        </button>
-        <button class="zone-tab" type="button" data-zone="home">
-          <span>🏡</span> Домик <span class="zone-paws" data-zone-paws="home" hidden></span>
         </button>
       </div>
 
@@ -472,7 +469,7 @@
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   </div>
 
-  <script src="./music.js?v=59"></script>
-  <script src="./app.js?v=59"></script>
+  <script src="./music.js?v=60"></script>
+  <script src="./app.js?v=60"></script>
 </body>
 </html>

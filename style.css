@@ -3045,6 +3045,13 @@ html, body {
   pointer-events: none;
 }
 
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
 .room-action-pill {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -3257,15 +3264,15 @@ html, body {
 }
 
 .home-avatar-spot.outfit-florist .home-avatar-sprite {
-  filter: drop-shadow(0 12px 18px rgba(74, 52, 36, 0.24)) drop-shadow(0 0 8px rgba(255, 206, 222, 0.45));
+  filter: drop-shadow(0 3px 5px rgba(74, 52, 36, 0.22)) drop-shadow(0 0 8px rgba(255, 206, 222, 0.45));
 }
 
 .home-avatar-spot.outfit-barista .home-avatar-sprite {
-  filter: drop-shadow(0 12px 18px rgba(74, 52, 36, 0.24)) drop-shadow(0 0 8px rgba(235, 194, 134, 0.45));
+  filter: drop-shadow(0 3px 5px rgba(74, 52, 36, 0.22)) drop-shadow(0 0 8px rgba(235, 194, 134, 0.45));
 }
 
 .home-avatar-spot.outfit-star .home-avatar-sprite {
-  filter: drop-shadow(0 12px 18px rgba(74, 52, 36, 0.24)) drop-shadow(0 0 10px rgba(214, 190, 248, 0.55));
+  filter: drop-shadow(0 3px 5px rgba(74, 52, 36, 0.22)) drop-shadow(0 0 10px rgba(214, 190, 248, 0.55));
 }
 
 .home-avatar-accessory {
@@ -3387,6 +3394,8 @@ html, body {
 .app-shell.preview-mode-active .chores-layer,
 .app-shell.preview-mode-active .drops-layer,
 .app-shell.preview-mode-active .room-layer,
+.app-shell.preview-mode-active .hero-layer,
+.app-shell.preview-mode-active .hero-layer .home-avatar-spot,
 .app-shell.preview-mode-active .top-hud,
 .app-shell.preview-mode-active .bottom-dock {
   pointer-events: none !important;

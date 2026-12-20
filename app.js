@@ -58,7 +58,7 @@
       sellCoins: 14,
       xp: 30,
       img: './assets/plant-peony.png',
-      desc: 'Пышный розовый пион — основа для букетиков. Растёт 50 мин. Любимец Зефирки.'
+      desc: 'Пышный розовый пион — нежный цветок сада. Растёт 50 мин. Любимец Зефирки.'
     },
     tomato: {
       id: 'tomato',
@@ -153,7 +153,7 @@
       sellCoins: 13,
       xp: 25,
       img: './assets/plant-tulip.png',
-      desc: 'Персиково-розовые пушистые тюльпаны для весенних букетов. Растут 35 мин.'
+      desc: 'Персиково-розовые пушистые весенние тюльпаны. Растут 35 мин.'
     },
     blueberry: {
       id: 'blueberry',
@@ -480,7 +480,7 @@
       name: 'Деревянный сундук',
       rarityLabel: 'Уютный 🪵',
       img: './assets/chest-wood.png',
-      desc: 'Уютный базовый сундук: шанс на базовый декор в магазин, букетик, рецепт или приятные бонусы (без имбы).',
+      desc: 'Уютный базовый сундук: шанс на базовый декор в магазин, рецепт или приятные бонусы (без имбы).',
       bonusCoins: 15,
       bonusSun: 0,
       bonusXp: 10,
@@ -494,7 +494,7 @@
       name: 'Цветочный сундук',
       rarityLabel: 'Редкий 🌸',
       img: './assets/chest-floral.png',
-      desc: 'Редкий сундук: высокий шанс на редкого кота, семена, рецепт, букет или декор в магазин + щедрый бонус!',
+      desc: 'Редкий сундук: высокий шанс на редкого кота, семена, рецепт или декор в магазин + щедрый бонус!',
       bonusCoins: 65,
       bonusSun: 20,
       bonusXp: 30,
@@ -524,11 +524,11 @@
     { id: 'sub_2', title: 'Первые шаги в учёбе', desc: 'Сдай 2 учебные задачи', chest: 'wood', target: 2, getVal: (s) => s.totalSubmissions || 0 },
     { id: 'harv_12', title: 'Уютный огород', desc: 'Собери 12 урожаев со стола', chest: 'wood', target: 12, getVal: (s) => s.totalHarvests || 0 },
     { id: 'sub_5', title: 'Уверенный ритм', desc: 'Сдай 5 учебных задач', chest: 'wood', target: 5, getVal: (s) => s.totalSubmissions || 0 },
-    { id: 'cafe_8', title: 'Любимое местечко', desc: 'Обслужи 8 гостей (Кафешка + Букеты)', chest: 'wood', target: 8, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
+    { id: 'cafe_8', title: 'Любимое местечко', desc: 'Обслужи 8 гостей в Кафешке', chest: 'wood', target: 8, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
     { id: 'sub_10', title: 'Сияние знаний', desc: 'Сдай 10 учебных задач', chest: 'floral', target: 10, getVal: (s) => s.totalSubmissions || 0 },
     { id: 'cat_2', title: 'Два пушистых друга', desc: 'Приручи 2 котов навсегда (100/100 ♥)', chest: 'floral', target: 2, getVal: (s) => Object.values(s.cats).filter((c) => c.permanent).length },
     { id: 'harv_28', title: 'Пышный урожай', desc: 'Собери 28 урожаев', chest: 'floral', target: 28, getVal: (s) => s.totalHarvests || 0 },
-    { id: 'cafe_20', title: 'Душа оранжереи', desc: 'Обслужи 20 гостей (Кафешка + Букеты)', chest: 'floral', target: 20, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
+    { id: 'cafe_20', title: 'Душа оранжереи', desc: 'Обслужи 20 гостей в Кафешке', chest: 'floral', target: 20, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
     { id: 'sub_18', title: 'Железная воля', desc: 'Сдай 18 учебных задач', chest: 'sun', target: 18, getVal: (s) => s.totalSubmissions || 0 },
     { id: 'cat_4', title: 'Кошачья королева', desc: 'Приручи 4 котов навсегда', chest: 'sun', target: 4, getVal: (s) => Object.values(s.cats).filter((c) => c.permanent).length },
     { id: 'harv_60', title: 'Мастер теплицы', desc: 'Собери 60 урожаев', chest: 'sun', target: 60, getVal: (s) => s.totalHarvests || 0 },
@@ -729,32 +729,29 @@
     }
   };
 
-  // ===== Multi-Room World Catalogs (Bouquets, Kitchen, Cafe, Home) =====
-  const ZONE_IDS = ['greenhouse', 'bouquets', 'kitchen', 'cafe', 'home'];
+  // ===== Multi-Room World Catalogs (Greenhouse, Kitchen, Cafe — v60 streamlined) =====
+  const ZONE_IDS = ['greenhouse', 'kitchen', 'cafe'];
 
   const ZONES = {
     greenhouse: { id: 'greenhouse', name: 'Оранжерея', icon: '🌿', bg: './assets/greenhouse-bg.jpg' },
-    bouquets:   { id: 'bouquets',   name: 'Букеты',    icon: '💐', bg: './assets/bg-bouquets.jpg' },
     kitchen:    { id: 'kitchen',    name: 'Кухня',     icon: '🍲', bg: './assets/bg-kitchen.jpg' },
-    cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/bg-cafe.jpg' },
-    home:       { id: 'home',       name: 'Домик',     icon: '🏡', bg: './assets/bg-home.jpg' }
+    cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/bg-cafe.jpg' }
+  };
+
+  // Verified grounded spots for the player's avatar in each of the 3 active rooms
+  const HERO_ROOM_SPOTS = {
+    greenhouse: { left: '39.5%', bottom: '19.0%', width: '11.2%' },
+    kitchen:    { left: '84.5%', bottom: '9.5%',  width: '12.4%' },
+    cafe:       { left: '47.5%', bottom: '20.0%', width: '11.2%' }
   };
 
   // Distinct cozy floor/furniture spots in each room so wandering cats sit naturally & never overlap
   const ROOM_CAT_SPOTS = {
-    bouquets: [
-      { left: '22.5%', bottom: '9.2%',  width: '9.6%' },
-      { left: '35.8%', bottom: '15.8%', width: '8.8%' },
-      { left: '47.5%', bottom: '32.0%', width: '8.0%' },
-      { left: '15.0%', bottom: '15.0%', width: '8.6%' },
-      { left: '84.5%', bottom: '28.5%', width: '8.8%' },
-      { left: '72.0%', bottom: '8.5%',  width: '9.2%' }
-    ],
     kitchen: [
       { left: '23.0%', bottom: '9.5%',  width: '9.8%' },
       { left: '36.2%', bottom: '17.0%', width: '8.8%' },
-      { left: '79.5%', bottom: '16.5%', width: '9.0%' },
-      { left: '88.5%', bottom: '24.5%', width: '8.4%' },
+      { left: '63.5%', bottom: '11.0%', width: '9.0%' },
+      { left: '72.5%', bottom: '14.5%', width: '8.4%' },
       { left: '45.0%', bottom: '10.0%', width: '9.2%' },
       { left: '66.0%', bottom: '39.0%', width: '8.0%' }
     ],
@@ -765,14 +762,6 @@
       { left: '18.5%', bottom: '13.5%', width: '9.0%' }, // Left wooden floor
       { left: '71.0%', bottom: '11.5%', width: '9.0%' }, // Near foreground table
       { left: '48.5%', bottom: '32.0%', width: '7.8%' }  // Back sunlit nook
-    ],
-    home: [
-      { left: '81.5%', bottom: '24.2%', width: '9.4%' }, // Right on the pink checkered daybed!
-      { left: '89.2%', bottom: '21.5%', width: '8.8%' }, // Pillows side of daybed
-      { left: '48.5%', bottom: '9.2%',  width: '9.8%' }, // Braided rug center
-      { left: '68.0%', bottom: '10.0%', width: '9.4%' }, // Floor right of tea table
-      { left: '25.5%', bottom: '11.5%', width: '9.2%' }, // Left floorboards near wardrobe
-      { left: '55.5%', bottom: '44.5%', width: '7.8%' }  // Sunny windowsill spot
     ]
   };
 
@@ -1411,7 +1400,9 @@
         lastStudyDay: typeof parsed.streak?.lastStudyDay === 'string' ? parsed.streak.lastStudyDay : null,
         lastRewardDay: typeof parsed.streak?.lastRewardDay === 'string' ? parsed.streak.lastRewardDay : null
       };
-      merged.urgentOrder = parsed.urgentOrder && typeof parsed.urgentOrder === 'object' ? { ...parsed.urgentOrder } : null;
+      merged.urgentOrder = parsed.urgentOrder && typeof parsed.urgentOrder === 'object' && parsed.urgentOrder.kind !== 'bouquet'
+        ? { ...parsed.urgentOrder }
+        : null;
       merged.cloudRestoreId = Math.max(0, Number(parsed.cloudRestoreId) || 0);
       const basketTotal = Object.values(merged.basket).reduce((a, b) => a + (Number(b) || 0), 0);
       merged.totalHarvests = Math.max(Number(parsed.totalHarvests || 0), Math.floor(basketTotal / 2));
@@ -1846,7 +1837,7 @@
       5: {
         chest: 'floral',
         title: 'Хозяйка оранжереи',
-        perk: '💐 +10% к скорости роста, готовки и сборки букетов'
+        perk: '🍲 +10% к скорости роста и готовки'
       },
       6: {
         chest: 'floral',
@@ -2025,7 +2016,7 @@
     state.freezeTokens -= 1;
     state.freezeUntil = Math.max(now, state.freezeUntil || 0) + EXPIRY_24H_MS;
     SFX.plant();
-    showToast(`🧊 Заморозка активирована на 24 часа! Все цветы, плита, букеты, коты и серия под защитой.`);
+    showToast(`🧊 Заморозка активирована на 24 часа! Все цветы, плита, коты и серия под защитой.`);
     renderHud();
     renderPlanters();
     renderRoomScene();
@@ -2037,21 +2028,17 @@
   function ensureUrgentOrder(now = Date.now()) {
     const todayKey = getLocalDayKey(now);
     const cur = state.urgentOrder;
-    if (cur && cur.dayKey === todayKey) {
+    if (cur && cur.dayKey === todayKey && cur.kind === 'dish') {
       if (!cur.completed && !cur.expired && !isTimeProtected(now) && now >= (cur.expiresAt || 0)) {
         cur.expired = true;
       }
       return cur;
     }
-    // New calendar day → generate 1 fresh Urgent Order from UNLOCKED dishes or bouquets (zero spoilers!)
+    // New calendar day → generate 1 fresh Urgent Order from UNLOCKED kitchen dishes (zero spoilers, no bouquets!)
     const unlockedGuests = getUnlockedGuests();
     const guest = unlockedGuests[Math.floor(Math.random() * unlockedGuests.length)] || CAFE_GUESTS.student;
     const unlockedDishes = Object.values(KITCHEN_RECIPES).filter((r) => !r.forCats && isDishUnlocked(r.id));
-    const unlockedBouquets = Object.values(BOUQUET_RECIPES).filter((r) => isBouquetUnlocked(r.id));
-    const candidates = [
-      ...unlockedDishes.map((r) => ({ kind: 'dish', itemId: r.id })),
-      ...unlockedBouquets.map((r) => ({ kind: 'bouquet', itemId: r.id }))
-    ];
+    const candidates = unlockedDishes.map((r) => ({ kind: 'dish', itemId: r.id }));
     if (!candidates.length) {
       state.urgentOrder = null;
       return null;
@@ -2376,6 +2363,7 @@
   const sceneBgEl = document.getElementById('sceneBg');
   const decorLayerEl = document.getElementById('decorLayer');
   const roomLayerEl = document.getElementById('roomLayer');
+  const heroLayerEl = document.getElementById('heroLayer');
   const motesLayerEl = document.getElementById('motesLayer');
   const choresLayerEl = document.getElementById('choresLayer');
   const dropsLayerEl = document.getElementById('dropsLayer');
@@ -2849,6 +2837,46 @@
     );
   }
 
+  function getEffectiveHeroLook() {
+    let outfit = state.home?.outfit || 'cozy';
+    let hairstyle = state.home?.hairstyle || 'waves';
+    if (isShopPreviewActive()) {
+      if (shopPreview.homeOutfit !== undefined) outfit = shopPreview.homeOutfit;
+      if (shopPreview.homeHairstyle !== undefined) hairstyle = shopPreview.homeHairstyle;
+    }
+    return { outfit, hairstyle };
+  }
+
+  function renderHeroAvatar(zoneOverride = null) {
+    if (!heroLayerEl) return;
+    const zone = zoneOverride || getPreviewRoom();
+    const spot = HERO_ROOM_SPOTS[zone] || HERO_ROOM_SPOTS.greenhouse;
+    const look = getEffectiveHeroLook();
+    const outfit = HERO_OUTFITS.find((o) => o.id === look.outfit) || HERO_OUTFITS[0];
+    const hairstyle = HERO_HAIRSTYLES.find((h) => h.id === look.hairstyle) || HERO_HAIRSTYLES[0];
+    heroLayerEl.innerHTML = '';
+    const hero = document.createElement('div');
+    hero.className = `home-avatar-spot ${outfit.css}`;
+    hero.style.left = spot.left;
+    hero.style.bottom = spot.bottom;
+    hero.style.width = spot.width;
+    hero.title = 'Нажми, чтобы открыть 👗 Гардероб хозяйки';
+    hero.innerHTML = `
+      <div class="home-avatar-accessory">${outfit.badge}</div>
+      <div class="standing-guest-figure home-avatar-figure">
+        <div class="standing-guest-shadow" aria-hidden="true"></div>
+        ${renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite')}
+      </div>
+      <div class="cafe-guest-name">${state.home?.avatarName || 'Хозяйка'}</div>
+    `;
+    hero.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isShopPreviewActive()) return;
+      openDrawer('wardrobe');
+    });
+    heroLayerEl.appendChild(hero);
+  }
+
   function getPreviewSummaryNames() {
     if (!isShopPreviewActive()) return [];
     const p = shopPreview;
@@ -2857,6 +2885,8 @@
       const found = (list || []).find((x) => x.id === id);
       if (found) names.push(found.name);
     };
+    if (p.homeOutfit !== undefined) addName(HERO_OUTFITS, p.homeOutfit);
+    if (p.homeHairstyle !== undefined) addName(HERO_HAIRSTYLES, p.homeHairstyle);
     if (p.room === 'greenhouse') {
       if (p.wallTheme !== undefined) addName(SHOP_CATALOG.walls, p.wallTheme);
       if (p.outdoorDecor !== undefined) addName(SHOP_CATALOG.outdoor, p.outdoorDecor);
@@ -2871,8 +2901,6 @@
       if (cat) {
         if (p.roomTheme !== undefined) addName(cat.themes, p.roomTheme);
         if (p.roomStyle !== undefined) addName(cat.styles, p.roomStyle);
-        if (p.homeOutfit !== undefined) addName(HERO_OUTFITS, p.homeOutfit);
-        if (p.homeHairstyle !== undefined) addName(HERO_HAIRSTYLES, p.homeHairstyle);
         (p.propsAdd || []).forEach((id) => addName(cat.props, id));
         (p.propsRemove || []).forEach((id) => addName(cat.props, id));
       }
@@ -2910,6 +2938,7 @@
       } else {
         renderRoomScene(pr);
       }
+      renderHeroAvatar(pr);
       renderCats(pr);
     }
   }
@@ -2947,7 +2976,7 @@
     if (musicPopoverEl) musicPopoverEl.hidden = true;
     if (levelPopoverEl) levelPopoverEl.hidden = true;
     syncPreviewModeUI();
-    if (activeDrawer === 'shop') renderDrawerContent();
+    if (activeDrawer === 'shop' || activeDrawer === 'wardrobe') renderDrawerContent();
   }
 
   function toggleShopPreviewProp(propId, roomId = 'greenhouse') {
@@ -3003,8 +3032,9 @@
     } else {
       renderRoomScene(returnZone);
     }
+    renderHeroAvatar(returnZone);
     renderCats(returnZone);
-    if (activeDrawer === 'shop') renderDrawerContent();
+    if (activeDrawer === 'shop' || activeDrawer === 'wardrobe') renderDrawerContent();
     if (!silent) SFX.water();
   }
 
@@ -3064,6 +3094,7 @@
       });
     });
     Object.entries(ROOM_SHOP_CATALOG).forEach(([roomId, cat]) => {
+      if (!ZONE_IDS.includes(roomId)) return; // Only active rooms (kitchen, cafe) drop shop decor from chests!
       [
         { list: cat.themes, kind: 'theme' },
         { list: cat.styles, kind: 'style' },
@@ -3165,12 +3196,7 @@
       !d.starter &&
       isRecipeUnlocked(d)
     );
-    const lockedBouquets = Object.values(BOUQUET_RECIPES).filter((b) =>
-      b.chestTier === tier &&
-      !(state.unlockedBouquets || []).includes(b.id) &&
-      !b.starter &&
-      isRecipeUnlocked(b)
-    );
+    const lockedBouquets = []; // Bouquets disabled in v60 — chests only drop cats, seeds, kitchen recipes & active-room decor!
     // Exclusive shop decor blueprints (unlocks item in room's shop for try-on & optional purchase!)
     const lockedDecor = getAllChestDecorEntries().filter((d) =>
       d.chestTier === tier && !(state.unlockedDecor || []).includes(d.unlockKey)
@@ -3807,15 +3833,15 @@
     renderRoomScene();
     renderHud();
     if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
-    if (activeDrawer === 'shop' || activeDrawer === 'home' || activeDrawer === 'cafe' || activeDrawer === 'bouquets') {
+    if (activeDrawer === 'shop' || activeDrawer === 'wardrobe' || activeDrawer === 'cafe') {
       renderDrawerContent();
     }
     saveState();
     if (!silentToast) {
       if (!wasNight && isNowNight) {
-        showToast('🌙 Звёздная ночь: кафешка и букетная закрыты на ночь — только тишина, ты, растения и котики');
+        showToast('🌙 Звёздная ночь: кафешка закрыта на ночь — только тишина, ты, растения и котики');
       } else if (wasNight && !isNowNight) {
-        showToast(`${meta.icon} Свет во всех комнатах: ${meta.name} · кафешка и букетная снова открыты!`);
+        showToast(`${meta.icon} Свет во всех комнатах: ${meta.name} · кафешка снова открыта!`);
       } else {
         showToast(`${meta.icon} Свет во всех комнатах: ${meta.name}`);
       }
@@ -3951,7 +3977,7 @@
     if (goBtn && uo) {
       goBtn.addEventListener('click', () => {
         streakPopoverEl.hidden = true;
-        switchZone(uo.kind === 'dish' ? 'cafe' : 'bouquets');
+        switchZone('cafe');
       });
     }
     const buyFrzBtn = streakPopoverBodyEl.querySelector('[data-streak-act="buy-freeze"]');
@@ -4243,7 +4269,7 @@
 
   function renderZoneTabs() {
     const now = Date.now();
-    const countsByZone = { greenhouse: 0, bouquets: 0, kitchen: 0, cafe: 0, home: 0 };
+    const countsByZone = { greenhouse: 0, kitchen: 0, cafe: 0 };
     Object.keys(CATS).forEach((id) => {
       if (isCatUnlocked(id) && isCatPresent(id, now)) {
         const z = getCatRoom(id);
@@ -4264,7 +4290,7 @@
 
   function switchZone(zoneId) {
     if (isShopPreviewActive()) return;
-    if (!ZONES[zoneId]) return;
+    if (!ZONES[zoneId]) zoneId = 'greenhouse';
     state.currentZone = zoneId;
     closePotPopover();
 
@@ -4287,6 +4313,7 @@
       syncRoomVisitors();
       renderRoomScene(zoneId);
     }
+    renderHeroAvatar(zoneId);
     renderCats(zoneId);
     renderZoneTabs();
     renderHud();
@@ -4969,8 +4996,7 @@
   }
 
   function getCafeTipMultiplier() {
-    const vasesCount = (state.home?.vases || []).filter(Boolean).length;
-    return 1 + vasesCount * 0.1 + getRoomStyleBonus('cafe');
+    return 1 + getRoomStyleBonus('cafe');
   }
 
   function getOrderItemInfo(kind, id) {
@@ -5074,24 +5100,8 @@
       }
     }
 
-    // 2. Sync Bouquet Shop Customer (buys bouquets directly in 💐 Букеты!)
-    const availBouquets = getAvailableBouquetIdsForGuests();
-    const curCust = state.bouquetShop?.customer;
-    if (curCust && (curCust.phase === 'wrapping' || curCust.phase === 'done')) {
-      // Keep active buyer
-    } else if (nightClosed) {
-      if (curCust && curCust.phase === 'ordering') state.bouquetShop.customer = null;
-    } else if (availBouquets.length > 0) {
-      if (!curCust || !isBouquetUnlocked(curCust.bouquetId) || !availBouquets.includes(curCust.bouquetId)) {
-        const chosen = unlockedGuests[Math.floor(Math.random() * unlockedGuests.length)];
-        const favB = (chosen.favBouquets || []).filter((id) => availBouquets.includes(id));
-        const bPool = favB.length > 0 ? favB : availBouquets;
-        const bId = bPool[Math.floor(Math.random() * bPool.length)];
-        state.bouquetShop.customer = { guestId: chosen.id, bouquetId: bId, phase: 'ordering', progress: 0, payout: 0 };
-      }
-    } else {
-      if (curCust && curCust.phase === 'ordering') state.bouquetShop.customer = null;
-    }
+    // Bouquet Shop disabled in v60 (no background bouquet customers)
+    if (state.bouquetShop) state.bouquetShop.customer = null;
   }
 
   function serveCafeGuest(seatIdx) {
@@ -5634,56 +5644,6 @@
         }
       }
       return;
-    }
-
-    if (zone === 'home') {
-      const effHome = getEffectiveRoomDecor('home');
-      const outfit = HERO_OUTFITS.find((o) => o.id === (effHome.outfit || 'cozy')) || HERO_OUTFITS[0];
-      const hairstyle = HERO_HAIRSTYLES.find((h) => h.id === (effHome.hairstyle || 'waves')) || HERO_HAIRSTYLES[0];
-      const hero = document.createElement('div');
-      hero.className = `home-avatar-spot ${outfit.css}`;
-      hero.style.left = '35.5%';
-      hero.style.bottom = '13.0%';
-      hero.style.width = '14.2%';
-      hero.innerHTML = `
-        <div class="home-avatar-accessory">${outfit.badge}</div>
-        <div class="standing-guest-figure home-avatar-figure">
-          <div class="standing-guest-shadow" aria-hidden="true"></div>
-          ${renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite')}
-        </div>
-        <div class="cafe-guest-name">${state.home?.avatarName || 'Хозяйка'}</div>
-      `;
-      hero.addEventListener('click', () => openDrawer('home'));
-      roomLayerEl.appendChild(hero);
-
-      // 2 Bouquet Vase Display Slots (Windowsill & Right Side of Tea Table — leaving left side clear for Books & Candle!)
-      const vaseCoords = [
-        { left: '49.5%', bottom: '44.5%', width: '7.6%', label: 'Подоконник' },
-        { left: '63.6%', bottom: '28.5%', width: '7.8%', label: 'Столик' }
-      ];
-      vaseCoords.forEach((vc, idx) => {
-        const bId = state.home?.vases?.[idx] || null;
-        const b = bId ? BOUQUET_RECIPES[bId] : null;
-        const slot = document.createElement('div');
-        slot.className = 'home-vase-slot';
-        slot.style.left = vc.left;
-        slot.style.bottom = vc.bottom;
-        slot.style.width = b ? vc.width : 'auto';
-        slot.innerHTML = b
-          ? `<img src="${b.img}" alt="${b.name}" draggable="false" /><span class="room-display-tag">💐 +10% чаевых</span>`
-          : `<div class="home-vase-empty">+ Ваза (${vc.label})</div>`;
-        slot.addEventListener('click', () => openDrawer('home'));
-        roomLayerEl.appendChild(slot);
-      });
-
-      const homeBtn = document.createElement('button');
-      homeBtn.type = 'button';
-      homeBtn.className = 'room-action-pill';
-      homeBtn.style.left = '19%';
-      homeBtn.style.top = '30%';
-      homeBtn.textContent = '🎀 Имя и вазы Домика';
-      homeBtn.addEventListener('click', () => openDrawer('home'));
-      roomLayerEl.appendChild(homeBtn);
     }
   }
 
@@ -6336,7 +6296,7 @@
       drawerTitleEl.textContent = '🧺 Корзинка урожая';
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
-      intro.textContent = 'Собранный урожай хранится здесь: готовь из него блюда на 🍲 Кухне, собирай 💐 Букеты или угощай 🐱 котиков. Продавать просто так нельзя — только готовые заказы гостям!';
+      intro.textContent = 'Собранный урожай хранится здесь: готовь из него блюда на 🍲 Кухне или угощай 🐱 котиков. Продавать просто так нельзя — только готовые блюда гостям в ☕ Кафешке!';
       drawerBodyEl.appendChild(intro);
 
       let any = false;
@@ -6350,7 +6310,7 @@
           <div class="item-thumb"><img src="${plant.img}" alt="${plant.name}" /></div>
           <div class="item-meta">
             <div class="item-title">${plant.name} <span class="mini-badge">×${count}</span></div>
-            <div class="item-desc">🌿 Ингредиент для 🍲 Кухни, 💐 Букетов и угощений 🐱 котам</div>
+            <div class="item-desc">🌿 Ингредиент для 🍲 Кухни и угощений 🐱 котам</div>
           </div>
         `;
         drawerBodyEl.appendChild(card);
@@ -6650,19 +6610,31 @@
     }
 
     if (activeDrawer === 'shop') {
-      const room = ZONE_IDS.includes(activeShopRoom) ? activeShopRoom : 'greenhouse';
-      drawerTitleEl.textContent = room === 'greenhouse' ? '🛍 Магазин оранжереи' : (ROOM_SHOP_CATALOG[room]?.title || '🛍 Магазин');
+      const validShopTabs = [...ZONE_IDS, 'wardrobe'];
+      const room = validShopTabs.includes(activeShopRoom) ? activeShopRoom : 'greenhouse';
+      drawerTitleEl.textContent = room === 'greenhouse'
+        ? '🛍 Магазин оранжереи'
+        : room === 'wardrobe'
+          ? '👗 Гардероб хозяйки'
+          : (ROOM_SHOP_CATALOG[room]?.title || '🛍 Магазин');
 
-      // 5-room individual boutique switcher
+      // 3-room boutique switcher + Hero Wardrobe tab
       const roomBar = document.createElement('div');
       roomBar.className = 'shop-room-bar';
-      ZONE_IDS.forEach((zid) => {
-        const z = ZONES[zid];
+      [
+        ...ZONE_IDS.map((zid) => ({ id: zid, label: `${ZONES[zid].icon} ${ZONES[zid].name}` })),
+        { id: 'wardrobe', label: '👗 Гардероб' }
+      ].forEach(({ id: zid, label }) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `shop-room-pill ${room === zid ? 'active' : ''}`;
-        b.textContent = `${z.icon} ${z.name}`;
+        b.textContent = label;
         b.addEventListener('click', () => {
+          if (zid === 'wardrobe') {
+            activeShopRoom = 'wardrobe';
+            renderDrawerContent();
+            return;
+          }
           if (isShopPreviewActive() && shopPreview.room !== zid) {
             clearShopPreview(true);
           }
@@ -6682,7 +6654,9 @@
         ? '👁 Режим примерки активен: смотри, как вещи выглядят прямо в комнате. Закрой Магазин или нажми «Снять примерку», чтобы вернуться к игре.'
         : (room === 'greenhouse'
             ? 'Украшай оранжерею за монетки 🪙! Нажми «👁 Примерить» на любой вещи, чтобы увидеть её перед покупкой.'
-            : (ROOM_SHOP_CATALOG[room]?.intro || 'Украшай эту комнату за монетки 🪙!'));
+            : room === 'wardrobe'
+              ? 'Выбирай наряды и причёски для своего персонажа — примерка сразу видна на тебе в текущей комнате!'
+              : (ROOM_SHOP_CATALOG[room]?.intro || 'Украшай эту комнату за монетки 🪙!'));
       drawerBodyEl.appendChild(intro);
 
       if (isShopPreviewActive()) {
@@ -6709,7 +6683,7 @@
           </div>
           <div class="item-desc">${frzActive
             ? `✨ Активна ещё ${formatCountdownShort(state.freezeUntil - now)} — все 24ч/48ч таймеры, коты и серия на паузе!`
-            : 'Если заболела или выходной: ставит на паузу цветы, плиту, букеты, котов, пыль и 🔥 серию на 24 часа.'}</div>
+            : 'Если заболела или выходной: ставит на паузу цветы, плиту, котов, пыль и 🔥 серию на 24 часа.'}</div>
           <div class="item-actions">
             <button type="button" class="btn-soft small" data-frz="buy" ${frzTokens >= FREEZE_MAX_STOCK || state.coins < FREEZE_PRICE ? 'disabled' : ''}>
               Купить · ${FREEZE_PRICE} 🪙
@@ -6722,6 +6696,116 @@
       const useFrzShopBtn = freezeShopCard.querySelector('[data-frz="use"]');
       if (useFrzShopBtn) useFrzShopBtn.addEventListener('click', activateFreeze24h);
       drawerBodyEl.appendChild(freezeShopCard);
+
+      if (room === 'wardrobe') {
+        const previewRoom = state.currentZone || 'greenhouse';
+        const curHair = (isShopPreviewActive() && shopPreview.homeHairstyle) || state.home.hairstyle || 'waves';
+        const curOutfit = (isShopPreviewActive() && shopPreview.homeOutfit) || state.home.outfit || 'cozy';
+
+        const hOut = document.createElement('div');
+        hOut.className = 'shop-section-title';
+        hOut.textContent = '👗 Наряды персонажа (примерка прямо здесь!)';
+        drawerBodyEl.appendChild(hOut);
+
+        HERO_OUTFITS.forEach((o) => {
+          const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
+          const equipped = (state.home.outfit || 'cozy') === o.id;
+          const isPreviewing = isShopPreviewActive() && shopPreview.homeOutfit === o.id;
+          const canBuy = !owned && state.coins >= o.price;
+          const card = document.createElement('div');
+          card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
+          card.innerHTML = `
+            <div class="item-thumb avatar-thumb-box">${renderAvatarCompositeHtml(o.id, curHair, 'thumb-avatar')}</div>
+            <div class="item-meta">
+              <div class="item-title">${o.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Надето</span>' : ''}</div>
+              <div class="item-desc">${o.desc}</div>
+              <div class="item-actions">
+                ${equipped && !isPreviewing
+                  ? '<span class="item-desc">✨ Твой текущий наряд</span>'
+                  : `
+                    <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                    ${owned
+                      ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${o.price} 🪙</button>`}
+                  `}
+              </div>
+            </div>
+          `;
+          const pBtn = card.querySelector('[data-act="preview"]');
+          if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeOutfit', o.id, previewRoom));
+          const bBtn = card.querySelector('[data-act="buy"]');
+          if (bBtn) {
+            bBtn.addEventListener('click', () => {
+              if (!owned) {
+                if (state.coins < o.price) return;
+                state.coins -= o.price;
+                state.home.ownedOutfits.push(o.id);
+                addXp(12); SFX.sunburst(); showToast(`👗 Куплен наряд «${o.name}»!`);
+              } else { SFX.plant(); showToast(`👗 Надет наряд «${o.name}»`); }
+              state.home.outfit = o.id;
+              if (shopPreview && shopPreview.homeOutfit !== undefined) {
+                delete shopPreview.homeOutfit;
+                if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+              }
+              renderHeroAvatar(); renderHud(); renderDrawerContent(); saveState();
+            });
+          }
+          drawerBodyEl.appendChild(card);
+        });
+
+        const hHair = document.createElement('div');
+        hHair.className = 'shop-section-title';
+        hHair.textContent = '💇‍♀️ Причёски и головные уборы';
+        drawerBodyEl.appendChild(hHair);
+
+        HERO_HAIRSTYLES.forEach((hr) => {
+          const owned = hr.price === 0 || (state.home.ownedHairstyles || []).includes(hr.id);
+          const equipped = (state.home.hairstyle || 'waves') === hr.id;
+          const isPreviewing = isShopPreviewActive() && shopPreview.homeHairstyle === hr.id;
+          const canBuy = !owned && state.coins >= hr.price;
+          const card = document.createElement('div');
+          card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
+          card.innerHTML = `
+            <div class="item-thumb avatar-thumb-box avatar-thumb-head">${renderAvatarCompositeHtml(curOutfit, hr.id, 'thumb-avatar')}</div>
+            <div class="item-meta">
+              <div class="item-title">${hr.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Выбрано</span>' : ''}</div>
+              <div class="item-desc">${hr.desc}</div>
+              <div class="item-actions">
+                ${equipped && !isPreviewing
+                  ? '<span class="item-desc">✨ Твоя текущая причёска</span>'
+                  : `
+                    <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                    ${owned
+                      ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${hr.price} 🪙</button>`}
+                  `}
+              </div>
+            </div>
+          `;
+          const pBtn = card.querySelector('[data-act="preview"]');
+          if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeHairstyle', hr.id, previewRoom));
+          const bBtn = card.querySelector('[data-act="buy"]');
+          if (bBtn) {
+            bBtn.addEventListener('click', () => {
+              if (!owned) {
+                if (state.coins < hr.price) return;
+                state.coins -= hr.price;
+                if (!Array.isArray(state.home.ownedHairstyles)) state.home.ownedHairstyles = ['waves', 'high_bun', 'buns'];
+                state.home.ownedHairstyles.push(hr.id);
+                addXp(12); SFX.sunburst(); showToast(`💇‍♀️ Куплена причёска «${hr.name}»!`);
+              } else { SFX.plant(); showToast(`💇‍♀️ Выбрана причёска «${hr.name}»`); }
+              state.home.hairstyle = hr.id;
+              if (shopPreview && shopPreview.homeHairstyle !== undefined) {
+                delete shopPreview.homeHairstyle;
+                if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+              }
+              renderHeroAvatar(); renderHud(); renderDrawerContent(); saveState();
+            });
+          }
+          drawerBodyEl.appendChild(card);
+        });
+        return;
+      }
 
       if (room === 'greenhouse') {
         if (!['walls', 'table', 'pots', 'decor'].includes(activeShopTab)) activeShopTab = 'walls';
@@ -7391,12 +7475,11 @@
 
     if (activeDrawer === 'cafe') {
       drawerTitleEl.textContent = '☕ Кафешка и гости';
-      const vasesCount = (state.home?.vases || []).filter(Boolean).length;
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
       intro.textContent = isNightShiftMode()
-        ? `🌙 Сейчас Звёздная ночь — кафешка закрыта для новых гостей до рассвета (если кто-то уже сидит, спокойно доест). Вернуть день можно кнопкой 🌙 сверху. Обслужено: ${state.cafe.totalServed || 0} · Вазы Домика: +${vasesCount * 10}%.`
-        : `В Кафешке гости заказывают только блюда и чай с Кухни (а букеты покупают в 💐 Букетах!). Гости заходят, когда есть урожай/еда или когда в доме есть котики 🐾. Обслужено: ${state.cafe.totalServed || 0} · Вазы Домика: +${vasesCount * 10}%.`;
+        ? `🌙 Сейчас Звёздная ночь — кафешка закрыта для новых гостей до рассвета (если кто-то уже сидит, спокойно доест). Вернуть день можно кнопкой 🌙 сверху. Обслужено гостей: ${state.cafe.totalServed || 0}.`
+        : `В Кафешке гости заказывают блюда и чай с 🍲 Кухни. Гости заходят, когда есть урожай/еда или когда в оранжерее есть котики 🐾. Обслужено гостей: ${state.cafe.totalServed || 0}.`;
       drawerBodyEl.appendChild(intro);
 
       const h1 = document.createElement('div');
@@ -7427,11 +7510,12 @@
       return;
     }
 
-    if (activeDrawer === 'home') {
-      drawerTitleEl.textContent = '🏡 Твой домик и образ';
+    if (activeDrawer === 'wardrobe' || activeDrawer === 'home') {
+      const previewRoom = state.currentZone || 'greenhouse';
+      drawerTitleEl.textContent = '👗 Гардероб хозяйки';
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
-      intro.textContent = 'Настрой своего персонажа, расставь собранные букеты по вазам (+10% чаевых в Кафешке за каждую!) и выбери освещение комнаты.';
+      intro.textContent = 'Меняй имя, наряд и причёску — твой персонаж всегда путешествует с тобой по Оранжерее, Кухне и Кафешке!';
       drawerBodyEl.appendChild(intro);
 
       const hName = document.createElement('div');
@@ -7449,63 +7533,13 @@
       nameRow.querySelector('#saveHeroNameBtn').addEventListener('click', () => {
         const val = nameRow.querySelector('#heroNameInput').value.trim() || 'Хозяйка';
         state.home.avatarName = val;
-        renderRoomScene();
+        renderHeroAvatar();
         saveState();
         showToast(`🎀 Приятно познакомиться, ${val}!`);
       });
 
-      const hVases = document.createElement('div');
-      hVases.className = 'shop-section-title';
-      hVases.textContent = '💐 Вазы с твоими букетами (+10% к чаевым за каждую)';
-      drawerBodyEl.appendChild(hVases);
-
-      const slotNames = ['Подоконник у окна', 'Чайный столик'];
-      const availBouquets = Object.entries(state.bouquets || {}).filter(([, q]) => q > 0);
-      slotNames.forEach((sName, idx) => {
-        const curId = state.home.vases?.[idx] || null;
-        const curB = curId ? BOUQUET_RECIPES[curId] : null;
-        const card = document.createElement('div');
-        card.className = `item-card${curB ? ' equipped-card' : ''}`;
-        card.innerHTML = `
-          <div class="item-thumb">${curB ? `<img src="${curB.img}" alt="${curB.name}" />` : '<span style="font-size:26px">🏺</span>'}</div>
-          <div class="item-meta">
-            <div class="item-title">${sName}</div>
-            <div class="item-desc">${curB ? `Стоит: ${curB.name} (+10% чаевых)` : 'Пусто — поставь любой собранный букет!'}</div>
-            <div class="item-actions" data-vase-acts></div>
-          </div>
-        `;
-        const acts = card.querySelector('[data-vase-acts]');
-        if (curB) {
-          const rm = document.createElement('button');
-          rm.type = 'button';
-          rm.className = 'btn-soft small';
-          rm.textContent = 'Убрать в запас';
-          rm.addEventListener('click', () => setHomeVase(idx, null));
-          acts.appendChild(rm);
-        }
-        availBouquets.forEach(([bId, qty]) => {
-          const b = BOUQUET_RECIPES[bId];
-          if (!b) return;
-          const putBtn = document.createElement('button');
-          putBtn.type = 'button';
-          putBtn.className = 'btn-soft small';
-          putBtn.textContent = `Поставить: ${b.name} (${qty})`;
-          putBtn.addEventListener('click', () => setHomeVase(idx, bId));
-          acts.appendChild(putBtn);
-        });
-        if (!curB && availBouquets.length === 0) {
-          const goB = document.createElement('button');
-          goB.type = 'button';
-          goB.className = 'btn-soft small';
-          goB.textContent = '→ Собрать букет в Мастерской';
-          goB.addEventListener('click', () => { switchZone('bouquets'); openDrawer('bouquets'); });
-          acts.appendChild(goB);
-        }
-        drawerBodyEl.appendChild(card);
-      });
-
-      const curHair = (isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeHairstyle) || state.home.hairstyle || 'waves';
-      const curOutfit = (isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeOutfit) || state.home.outfit || 'cozy';
+      const curHair = (isShopPreviewActive() && shopPreview.homeHairstyle) || state.home.hairstyle || 'waves';
+      const curOutfit = (isShopPreviewActive() && shopPreview.homeOutfit) || state.home.outfit || 'cozy';
 
       const hOutfits = document.createElement('div');
       hOutfits.className = 'shop-section-title';
@@ -7515,7 +7549,7 @@
       HERO_OUTFITS.forEach((o) => {
         const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
         const equipped = (state.home.outfit || 'cozy') === o.id;
-        const isPreviewing = isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeOutfit === o.id;
+        const isPreviewing = isShopPreviewActive() && shopPreview.homeOutfit === o.id;
         const canBuy = !owned && state.coins >= o.price;
         const card = document.createElement('div');
         card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
@@ -7538,7 +7572,7 @@
           </div>
         `;
         const pBtn = card.querySelector('[data-act="preview"]');
-        if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeOutfit', o.id, 'home'));
+        if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeOutfit', o.id, previewRoom));
         const b = card.querySelector('[data-act="buy"]');
         if (b) {
           b.addEventListener('click', () => {
@@ -7554,12 +7588,12 @@
               showToast(`👗 Надет наряд «${o.name}»`);
             }
             state.home.outfit = o.id;
-            if (shopPreview && shopPreview.room === 'home' && shopPreview.homeOutfit !== undefined) {
+            if (shopPreview && shopPreview.homeOutfit !== undefined) {
               delete shopPreview.homeOutfit;
               if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
             }
             renderHud();
-            renderRoomScene('home');
+            renderHeroAvatar();
             renderDrawerContent();
             saveState();
           });
@@ -7575,7 +7609,7 @@
       HERO_HAIRSTYLES.forEach((hr) => {
         const owned = hr.price === 0 || (state.home.ownedHairstyles || []).includes(hr.id);
         const equipped = (state.home.hairstyle || 'waves') === hr.id;
-        const isPreviewing = isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeHairstyle === hr.id;
+        const isPreviewing = isShopPreviewActive() && shopPreview.homeHairstyle === hr.id;
         const canBuy = !owned && state.coins >= hr.price;
         const card = document.createElement('div');
         card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
@@ -7598,7 +7632,7 @@
           </div>
         `;
         const pBtn = card.querySelector('[data-act="preview"]');
-        if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeHairstyle', hr.id, 'home'));
+        if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeHairstyle', hr.id, previewRoom));
         const b = card.querySelector('[data-act="buy"]');
         if (b) {
           b.addEventListener('click', () => {
@@ -7615,12 +7649,12 @@
               showToast(`💇‍♀️ Выбрана причёска «${hr.name}»`);
             }
             state.home.hairstyle = hr.id;
-            if (shopPreview && shopPreview.room === 'home' && shopPreview.homeHairstyle !== undefined) {
+            if (shopPreview && shopPreview.homeHairstyle !== undefined) {
               delete shopPreview.homeHairstyle;
               if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
             }
             renderHud();
-            renderRoomScene('home');
+            renderHeroAvatar();
             renderDrawerContent();
             saveState();
           });
@@ -7640,7 +7674,7 @@
         <div class="swatch-thumb" style="background:${activeGl.swatch}">${activeGl.icon}</div>
         <div class="item-meta">
           <div class="item-title">Сейчас: ${activeGl.name}</div>
-          <div class="item-desc">Свет и время суток перенесены наверх в кнопку «${activeGl.icon}» — действуют сразу во всех 5 комнатах.</div>
+          <div class="item-desc">Свет и время суток всегда под рукой сверху в кнопке «${activeGl.icon}» — действуют сразу во всех комнатах.</div>
           <div class="item-actions">
             <button type="button" class="btn-soft small" id="openTopLightMenuBtn">☀️ Открыть меню света сверху</button>
           </div>
@@ -8785,27 +8819,7 @@
           }
         }
       });
-      // 3. Bouquet Crafting Slots (synced + 24h wither timer once crafted!)
-      (state.bouquetQueue || []).forEach((slot) => {
-        if (slot.recipeId && slot.progress < 1) {
-          const r = BOUQUET_RECIPES[slot.recipeId];
-          if (r) {
-            slot.progress = Math.min(1, slot.progress + (dtSec * speed) / (r.craftSec || 1800));
-            if (slot.progress >= 1) {
-              if (!slot.readyAt) slot.readyAt = now;
-              if (state.currentZone === 'bouquets') anyRoomProgressFinished = true;
-            }
-          }
-        } else if (slot.recipeId && slot.progress >= 1 && !slot.wilted) {
-          if (!slot.readyAt) slot.readyAt = now;
-          if (protectedNow) {
-            slot.readyAt += dtMs;
-          } else if (now - slot.readyAt >= EXPIRY_24H_MS) {
-            slot.wilted = true;
-            if (state.currentZone === 'bouquets') anyRoomProgressFinished = true;
-          }
-        }
-      });
+      // 3. Bouquet Crafting disabled in v60 (no background bouquet timers)
       // 4. Café Guests Eating (synced!)
       (state.cafe?.seats || []).forEach((seat) => {
         if (seat && seat.phase === 'eating') {
