@@ -24,13 +24,13 @@
       category: 'Цветок',
       isVeg: false,
       seedCost: 30,
-      growSec: 25 * 60, // 25 минут
+      growSec: 35 * 60, // 35 минут
       harvestYield: 2,
       harvestCoins: 16,
       sellCoins: 8,
       xp: 16,
       img: './assets/plant-lavender.png',
-      desc: 'Ароматные сиреневые веточки. Растут 25 мин. Любимый цветок Барона.'
+      desc: 'Ароматные сиреневые веточки. Растут 35 мин. Любимый цветок Барона.'
     },
     strawberry: {
       id: 'strawberry',
@@ -38,13 +38,13 @@
       category: 'Ягода',
       isVeg: true,
       seedCost: 40,
-      growSec: 35 * 60, // 35 минут
+      growSec: 45 * 60, // 45 минут
       harvestYield: 2,
       harvestCoins: 22,
       sellCoins: 10,
       xp: 22,
       img: './assets/plant-strawberry.png',
-      desc: 'Сладкие ягоды для будущих тартов в кафешке. Растут 35 мин. Персик их обожает.'
+      desc: 'Сладкие ягоды для будущих тартов в кафешке. Растут 45 мин. Персик их обожает.'
     },
     peony: {
       id: 'peony',
@@ -52,13 +52,13 @@
       category: 'Цветок',
       isVeg: false,
       seedCost: 55,
-      growSec: 50 * 60, // 50 минут
+      growSec: 65 * 60, // 65 минут
       harvestYield: 2,
       harvestCoins: 30,
       sellCoins: 14,
       xp: 30,
       img: './assets/plant-peony.png',
-      desc: 'Пышный розовый пион — нежный цветок сада. Растёт 50 мин. Любимец Зефирки.'
+      desc: 'Пышный розовый пион — нежный цветок сада. Растёт 65 мин. Любимец Зефирки.'
     },
     tomato: {
       id: 'tomato',
@@ -67,13 +67,13 @@
       isVeg: true,
       unlockType: 'starter',
       seedCost: 75,
-      growSec: 65 * 60, // 65 минут
+      growSec: 80 * 60, // 80 минут
       harvestYield: 3,
       harvestCoins: 42,
       sellCoins: 16,
       xp: 40,
       img: './assets/plant-tomato.png',
-      desc: 'Солнечные томаты для уютного супа. Растут 65 мин — самый щедрый урожай.'
+      desc: 'Солнечные томаты для уютного супа. Растут 80 мин — самый щедрый урожай.'
     },
     chamomile: {
       id: 'chamomile',
@@ -83,13 +83,13 @@
       unlockType: 'mystery',
       chestTier: 'wood',
       seedCost: 35,
-      growSec: 30 * 60, // 30 минут
+      growSec: 40 * 60, // 40 минут
       harvestYield: 2,
       harvestCoins: 24,
       sellCoins: 11,
       xp: 20,
       img: './assets/plant-chamomile.png',
-      desc: 'Нежные пушистые ромашки для вечернего чая. Растут 30 мин.'
+      desc: 'Нежные пушистые ромашки для вечернего чая. Растут 40 мин.'
     },
     lemon: {
       id: 'lemon',
@@ -99,13 +99,13 @@
       unlockType: 'mystery',
       chestTier: 'wood',
       seedCost: 60,
-      growSec: 45 * 60, // 45 минут
+      growSec: 55 * 60, // 55 минут
       harvestYield: 2,
       harvestCoins: 38,
       sellCoins: 16,
       xp: 34,
       img: './assets/plant-lemon.png',
-      desc: 'Карликовое лимонное деревце в полосатом горшке. Растёт 45 мин.'
+      desc: 'Карликовое лимонное деревце в полосатом горшке. Растёт 55 мин.'
     },
     sakura: {
       id: 'sakura',
@@ -115,13 +115,13 @@
       unlockType: 'mystery',
       chestTier: 'floral',
       seedCost: 85,
-      growSec: 75 * 60, // 75 минут
+      growSec: 95 * 60, // 95 минут
       harvestYield: 2,
       harvestCoins: 60,
       sellCoins: 26,
       xp: 55,
       img: './assets/plant-sakura.png',
-      desc: 'Нежный цветущий бонсай. Растёт 75 мин и даёт +8 ♥ доверия любому коту!'
+      desc: 'Нежный цветущий бонсай. Растёт 95 мин и даёт +8 ♥ доверия любому коту!'
     },
     lotus: {
       id: 'lotus',
@@ -131,13 +131,13 @@
       unlockType: 'mystery',
       chestTier: 'sun',
       seedCost: 100,
-      growSec: 90 * 60, // 90 минут
+      growSec: 115 * 60, // 115 минут
       harvestYield: 2,
       harvestCoins: 80,
       sellCoins: 34,
       xp: 70,
       img: './assets/plant-lotus.png',
-      desc: 'Пушистый лунный цветок из сказки. Растёт 90 мин и даёт +10 ♥ доверия любому коту!'
+      desc: 'Пушистый лунный цветок из сказки. Растёт 115 мин и даёт +10 ♥ доверия любому коту!'
     },
     tulip: {
       id: 'tulip',
@@ -147,13 +147,13 @@
       unlockType: 'mystery',
       chestTier: 'wood',
       seedCost: 42,
-      growSec: 35 * 60, // 35 минут
+      growSec: 45 * 60, // 45 минут
       harvestYield: 2,
       harvestCoins: 28,
       sellCoins: 13,
       xp: 25,
       img: './assets/plant-tulip.png',
-      desc: 'Персиково-розовые пушистые весенние тюльпаны. Растут 35 мин.'
+      desc: 'Персиково-розовые пушистые весенние тюльпаны. Растут 45 мин.'
     },
     blueberry: {
       id: 'blueberry',
@@ -163,13 +163,13 @@
       unlockType: 'mystery',
       chestTier: 'wood',
       seedCost: 45,
-      growSec: 40 * 60, // 40 минут
+      growSec: 50 * 60, // 50 минут
       harvestYield: 2,
       harvestCoins: 32,
       sellCoins: 14,
       xp: 28,
       img: './assets/plant-blueberry.png',
-      desc: 'Пастельная голубика в кремовом горшке для домашней выпечки. Растёт 40 мин.'
+      desc: 'Пастельная голубика в кремовом горшке для домашней выпечки. Растёт 50 мин.'
     },
     hydrangea: {
       id: 'hydrangea',
@@ -179,13 +179,13 @@
       unlockType: 'mystery',
       chestTier: 'floral',
       seedCost: 65,
-      growSec: 55 * 60, // 55 минут
+      growSec: 70 * 60, // 70 минут
       harvestYield: 2,
       harvestCoins: 48,
       sellCoins: 20,
       xp: 42,
       img: './assets/plant-hydrangea.png',
-      desc: 'Воздушная небесно-сиреневая гортензия. Растёт 55 мин.'
+      desc: 'Воздушная небесно-сиреневая гортензия. Растёт 70 мин.'
     },
     peachTree: {
       id: 'peachTree',
@@ -195,13 +195,13 @@
       unlockType: 'mystery',
       chestTier: 'floral',
       seedCost: 80,
-      growSec: 70 * 60, // 70 минут
+      growSec: 85 * 60, // 85 минут
       harvestYield: 3,
       harvestCoins: 62,
       sellCoins: 22,
       xp: 52,
       img: './assets/plant-peach.png',
-      desc: 'Карликовое персиковое деревце с румяными плодами. Растёт 70 мин.'
+      desc: 'Карликовое персиковое деревце с румяными плодами. Растёт 85 мин.'
     },
     starflower: {
       id: 'starflower',
@@ -211,13 +211,13 @@
       unlockType: 'mystery',
       chestTier: 'sun',
       seedCost: 95,
-      growSec: 85 * 60, // 85 минут
+      growSec: 105 * 60, // 105 минут
       harvestYield: 2,
       harvestCoins: 88,
       sellCoins: 36,
       xp: 72,
       img: './assets/plant-starflower.png',
-      desc: 'Сияющие звёздные цветы. Растут 85 мин и дают +9 ♥ доверия любому коту!'
+      desc: 'Сияющие звёздные цветы. Растут 105 мин и дают +9 ♥ доверия любому коту!'
     },
     rainbowRose: {
       id: 'rainbowRose',
@@ -227,13 +227,13 @@
       unlockType: 'mystery',
       chestTier: 'sun',
       seedCost: 110,
-      growSec: 95 * 60, // 95 минут
+      growSec: 120 * 60, // 120 минут
       harvestYield: 2,
       harvestCoins: 105,
       sellCoins: 44,
       xp: 85,
       img: './assets/plant-rainbowrose.png',
-      desc: 'Сказочная пастельно-радужная роза. Растёт 95 мин и даёт +11 ♥ любому коту!'
+      desc: 'Сказочная пастельно-радужная роза. Растёт 120 мин и даёт +11 ♥ любому коту!'
     }
   };
 
@@ -555,6 +555,48 @@
     { id: 'sub_30', title: 'Легенда сессии', desc: 'Сдай 30 учебных задач', chest: 'cat', target: 30, getVal: (s) => s.totalSubmissions || 0 }
   ];
 
+  const MAX_GROWTH_BUFF_MS = 60 * 60 * 1000; // Макс. 60 минут временного бафа «Рост ×2»
+  const MAX_COIN_BUFF_MS = 45 * 60 * 1000;   // Макс. 45 минут временного бафа на монеты
+  const BASE_POT_COUNT = 6;
+  const MAX_POT_COUNT = 9;
+
+  // Expandable slots for big coins (starting at 5,000 🪙, escalating steeply each buy)
+  const SLOT_UPGRADES = {
+    pots: {
+      id: 'pots',
+      name: 'Новый горшок на столе',
+      icon: '🪴',
+      baseCount: BASE_POT_COUNT,
+      prices: [5000, 9500, 16000],
+      desc: 'Открывает дополнительное постоянное место для семян на столе оранжереи (до 9 горшков сеткой 3×3).'
+    },
+    kettle: {
+      id: 'kettle',
+      name: 'Дополнительный чайничек',
+      icon: '🫖',
+      baseCount: 1,
+      prices: [5000, 11000, 20000],
+      desc: 'Позволяет заваривать сразу несколько напитков параллельно на чайной конфорке.'
+    },
+    pot: {
+      id: 'pot',
+      name: 'Дополнительная кастрюлька',
+      icon: '🍲',
+      baseCount: 1,
+      prices: [5000, 11000, 20000],
+      desc: 'Позволяет варить несколько супов и горячих блюд одновременно.'
+    },
+    oven: {
+      id: 'oven',
+      name: 'Дополнительный противень в духовке',
+      icon: '🧁',
+      baseCount: 1,
+      prices: [5000, 11000, 20000],
+      desc: 'Позволяет печь сразу несколько тортов, пирогов и печений одновременно.'
+    }
+  };
+  const SLOT_UPGRADE_ORDER = ['pots', 'kettle', 'pot', 'oven'];
+
   const UPGRADES = [
     {
       id: 'wateringCan',
@@ -563,7 +605,7 @@
       maxLevel: 5,
       baseSun: 55,
       baseCoins: 35,
-      desc: 'Тихо ускоряет естественный рост всех растений на +8% за уровень.'
+      desc: 'Усиливает каждый ручной полив из лейки на +2% (только когда тратишь заряды полива за учёбу).'
     },
     {
       id: 'sunGlass',
@@ -572,7 +614,7 @@
       maxLevel: 5,
       baseSun: 70,
       baseCoins: 45,
-      desc: 'Продлевает «Солнечный поток» после сданной задачи (+6 мин) и даёт +8% ☀️ за учёбу.'
+      desc: 'Продлевает временный «Солнечный поток ×2» после задачи (+4 мин, до 60м) и даёт +6% ☀️ за учёбу.'
     },
     {
       id: 'richSoil',
@@ -581,7 +623,7 @@
       maxLevel: 5,
       baseSun: 60,
       baseCoins: 40,
-      desc: 'Повышает шанс дополнительного урожая (+12%) и доход в монетах.'
+      desc: 'Повышает шанс двойного урожая растений в корзинку (+8% за уровень, для готовки и котов).'
     },
     {
       id: 'cozyCushions',
@@ -594,32 +636,41 @@
     }
   ];
 
-  // Perspective wooden potting table layouts (player can rearrange pots via Shop!)
-  // Verified against greenhouse-bg.jpg 5%-grid tabletop polygon (all 6 smaller pot bases strictly inside wooden surface!)
+  // Perspective wooden potting table layouts (supports 6 base pots + up to 3 expandable paid slots = 3×3 grid!)
+  // Verified against greenhouse-bg.jpg 5%-grid & pots_10_check.png (all 9 bases strictly inside wooden tabletop!)
   const POT_LAYOUTS = {
     diamond: [
-      { left: '48.2%', bottom: '27.2%', width: '6.1%', z: 14, pillTop: true },
-      { left: '59.8%', bottom: '27.6%', width: '6.1%', z: 14, pillTop: true },
-      { left: '55.2%', bottom: '19.0%', width: '6.4%', z: 15, pillTop: true },
-      { left: '67.6%', bottom: '20.4%', width: '6.4%', z: 15, pillTop: true },
-      { left: '62.0%', bottom: '10.6%', width: '6.7%', z: 16 },
-      { left: '75.2%', bottom: '13.8%', width: '6.7%', z: 17 }
+      { left: '48.2%', bottom: '27.2%', width: '5.9%', z: 14, pillTop: true },
+      { left: '60.8%', bottom: '27.8%', width: '5.9%', z: 14, pillTop: true },
+      { left: '54.4%', bottom: '19.4%', width: '6.2%', z: 15, pillTop: true },
+      { left: '68.0%', bottom: '21.0%', width: '6.2%', z: 15, pillTop: true },
+      { left: '61.2%', bottom: '10.6%', width: '6.5%', z: 16 },
+      { left: '75.4%', bottom: '13.6%', width: '6.5%', z: 17 },
+      { left: '54.5%', bottom: '27.5%', width: '5.9%', z: 14, pillTop: true },
+      { left: '61.2%', bottom: '20.2%', width: '6.2%', z: 15, pillTop: true },
+      { left: '68.3%', bottom: '12.1%', width: '6.5%', z: 17 }
     ],
     line: [
-      { left: '47.8%', bottom: '27.0%', width: '6.2%', z: 14, pillTop: true },
-      { left: '53.6%', bottom: '22.4%', width: '6.4%', z: 15, pillTop: true },
-      { left: '59.8%', bottom: '17.2%', width: '6.6%', z: 16, pillTop: true },
-      { left: '66.0%', bottom: '11.8%', width: '6.9%', z: 17 },
-      { left: '62.2%', bottom: '24.6%', width: '6.4%', z: 14, pillTop: true },
-      { left: '73.2%', bottom: '17.4%', width: '6.7%', z: 16 }
+      { left: '47.6%', bottom: '27.0%', width: '5.9%', z: 14, pillTop: true },
+      { left: '53.4%', bottom: '22.4%', width: '6.1%', z: 15, pillTop: true },
+      { left: '59.4%', bottom: '17.4%', width: '6.3%', z: 16, pillTop: true },
+      { left: '65.6%', bottom: '11.6%', width: '6.5%', z: 17 },
+      { left: '61.4%', bottom: '25.8%', width: '6.0%', z: 14, pillTop: true },
+      { left: '72.6%', bottom: '17.6%', width: '6.4%', z: 16 },
+      { left: '54.6%', bottom: '27.4%', width: '5.9%', z: 14, pillTop: true },
+      { left: '66.8%', bottom: '22.0%', width: '6.2%', z: 15, pillTop: true },
+      { left: '75.4%', bottom: '13.0%', width: '6.5%', z: 17 }
     ],
     corners: [
-      { left: '47.5%', bottom: '27.4%', width: '6.2%', z: 14, pillTop: true },
-      { left: '60.4%', bottom: '28.0%', width: '6.2%', z: 14, pillTop: true },
-      { left: '53.8%', bottom: '19.8%', width: '6.5%', z: 15, pillTop: true },
-      { left: '69.2%', bottom: '21.6%', width: '6.5%', z: 15, pillTop: true },
-      { left: '60.8%', bottom: '10.6%', width: '6.9%', z: 17 },
-      { left: '76.2%', bottom: '14.2%', width: '6.9%', z: 17 }
+      { left: '47.6%', bottom: '27.4%', width: '5.9%', z: 14, pillTop: true },
+      { left: '60.8%', bottom: '28.0%', width: '5.9%', z: 14, pillTop: true },
+      { left: '53.8%', bottom: '19.6%', width: '6.2%', z: 15, pillTop: true },
+      { left: '68.8%', bottom: '21.4%', width: '6.2%', z: 15, pillTop: true },
+      { left: '60.6%', bottom: '10.6%', width: '6.5%', z: 17 },
+      { left: '75.8%', bottom: '14.0%', width: '6.5%', z: 17 },
+      { left: '54.2%', bottom: '27.7%', width: '5.9%', z: 14, pillTop: true },
+      { left: '61.3%', bottom: '20.4%', width: '6.2%', z: 15, pillTop: true },
+      { left: '68.2%', bottom: '12.3%', width: '6.5%', z: 17 }
     ]
   };
 
@@ -1262,6 +1313,12 @@
         sunGlass: 0,
         richSoil: 0,
         cozyCushions: 0
+      },
+      slotUpgrades: {
+        pots: 0,
+        kettle: 0,
+        pot: 0,
+        oven: 0
       }
     };
   }
@@ -1281,22 +1338,48 @@
   let audioCtx = null;
 
   // ===== Persistence (Active — localStorage + unload backup) =====
-  function normalizeKitchenQueue(raw) {
-    const slots = STOVE_ORDER.map((station) => ({
-      station,
-      recipeId: null,
-      progress: 0,
-      lastStirAt: 0,
-      perfect: false,
-      readyAt: 0,
-      spoiled: false
-    }));
+  function getUnlockedPotCount(slotUpgrades = state?.slotUpgrades) {
+    const extra = Math.max(0, Math.min(SLOT_UPGRADES.pots.prices.length, Math.floor(Number(slotUpgrades?.pots) || 0)));
+    return Math.min(MAX_POT_COUNT, BASE_POT_COUNT + extra);
+  }
+
+  function getStationCapacity(station, slotUpgrades = state?.slotUpgrades) {
+    const cfg = SLOT_UPGRADES[station];
+    if (!cfg) return 1;
+    const extra = Math.max(0, Math.min(cfg.prices.length, Math.floor(Number(slotUpgrades?.[station]) || 0)));
+    return cfg.baseCount + extra;
+  }
+
+  function getSlotUpgradeNextPrice(slotKey) {
+    const cfg = SLOT_UPGRADES[slotKey];
+    if (!cfg) return null;
+    const lvl = Math.max(0, Math.floor(Number(state.slotUpgrades?.[slotKey]) || 0));
+    if (lvl >= cfg.prices.length) return null;
+    return cfg.prices[lvl];
+  }
+
+  function normalizeKitchenQueue(raw, slotUpgrades = state?.slotUpgrades) {
+    const slots = [];
+    STOVE_ORDER.forEach((station) => {
+      const cap = getStationCapacity(station, slotUpgrades);
+      for (let i = 0; i < cap; i += 1) {
+        slots.push({
+          station,
+          recipeId: null,
+          progress: 0,
+          lastStirAt: 0,
+          perfect: false,
+          readyAt: 0,
+          spoiled: false
+        });
+      }
+    });
     if (!Array.isArray(raw)) return slots;
     raw.forEach((entry) => {
       if (!entry || !entry.recipeId) return;
       const rec = KITCHEN_RECIPES[entry.recipeId];
       const st = entry.station || rec?.station || 'oven';
-      const target = slots.find((s) => s.station === st) || slots.find((s) => !s.recipeId);
+      const target = slots.find((s) => s.station === st && !s.recipeId) || slots.find((s) => !s.recipeId);
       if (target && !target.recipeId) {
         target.recipeId = entry.recipeId;
         target.progress = Number(entry.progress) || 0;
@@ -1309,11 +1392,119 @@
     return slots;
   }
 
-  function getKitchenStationSlot(station) {
-    if (!Array.isArray(state.kitchenQueue) || state.kitchenQueue.length !== 3) {
-      state.kitchenQueue = normalizeKitchenQueue(state.kitchenQueue);
+  function ensureKitchenQueueSynced() {
+    const expectedTotal = STOVE_ORDER.reduce((sum, st) => sum + getStationCapacity(st), 0);
+    const valid = Array.isArray(state.kitchenQueue) &&
+      state.kitchenQueue.length === expectedTotal &&
+      STOVE_ORDER.every((st) => state.kitchenQueue.filter((s) => s && s.station === st).length === getStationCapacity(st));
+    if (!valid) {
+      state.kitchenQueue = normalizeKitchenQueue(state.kitchenQueue, state.slotUpgrades);
     }
-    return state.kitchenQueue.find((s) => s.station === station) || null;
+  }
+
+  function getKitchenStationSlots(station) {
+    ensureKitchenQueueSynced();
+    const result = [];
+    let slotNum = 0;
+    state.kitchenQueue.forEach((slot, queueIdx) => {
+      if (slot.station === station) {
+        slotNum += 1;
+        result.push({ slot, queueIdx, slotNum });
+      }
+    });
+    return result;
+  }
+
+  function getFreeKitchenStationSlot(station) {
+    const list = getKitchenStationSlots(station);
+    return list.find((item) => !item.slot.recipeId) || null;
+  }
+
+  function getKitchenStationSlot(station, queueIdx = null) {
+    ensureKitchenQueueSynced();
+    if (Number.isInteger(queueIdx) && queueIdx >= 0 && queueIdx < state.kitchenQueue.length) {
+      return state.kitchenQueue[queueIdx];
+    }
+    const list = getKitchenStationSlots(station);
+    const busy = list.find((item) => item.slot.recipeId);
+    return (busy || list[0])?.slot || null;
+  }
+
+  function buySlotUpgrade(slotKey) {
+    const cfg = SLOT_UPGRADES[slotKey];
+    if (!cfg) return;
+    if (!state.slotUpgrades) state.slotUpgrades = { pots: 0, kettle: 0, pot: 0, oven: 0 };
+    const price = getSlotUpgradeNextPrice(slotKey);
+    if (price === null) {
+      showToast(`${cfg.icon} «${cfg.name}» уже открыто на максимум!`);
+      return;
+    }
+    if (Math.floor(state.coins) < price) {
+      showToast(`Нужно ${price.toLocaleString('ru-RU')} 🪙 — копи монетки в Кафешке и за урожай!`);
+      return;
+    }
+    state.coins -= price;
+    state.slotUpgrades[slotKey] = (state.slotUpgrades[slotKey] || 0) + 1;
+    if (slotKey === 'pots') {
+      const targetPots = getUnlockedPotCount(state.slotUpgrades);
+      while (state.pots.length < targetPots) {
+        state.pots.push({ plantId: null, progress: 0, readyAt: 0, wilted: false });
+      }
+    } else {
+      state.kitchenQueue = normalizeKitchenQueue(state.kitchenQueue, state.slotUpgrades);
+    }
+    addXp(45);
+    SFX.sunburst();
+    const newTotal = slotKey === 'pots' ? getUnlockedPotCount() : getStationCapacity(slotKey);
+    const nextPrice = getSlotUpgradeNextPrice(slotKey);
+    spawnFx(50, 32, `${cfg.icon} +1 слот! Теперь: ${newTotal}`);
+    showToast(
+      nextPrice !== null
+        ? `${cfg.icon} Куплен новый слот! Теперь доступно: ${newTotal}. Следующий стоит ${nextPrice.toLocaleString('ru-RU')} 🪙.`
+        : `${cfg.icon} Куплен последний слот! Теперь у тебя максимум (${newTotal})!`
+    );
+    renderHud();
+    renderPlanters();
+    renderRoomScene();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+  }
+
+  function createSlotUpgradeCard(slotKey) {
+    const cfg = SLOT_UPGRADES[slotKey];
+    const bought = Math.max(0, Math.floor(Number(state.slotUpgrades?.[slotKey]) || 0));
+    const maxExtra = cfg.prices.length;
+    const currentCount = cfg.baseCount + bought;
+    const maxCount = cfg.baseCount + maxExtra;
+    const price = getSlotUpgradeNextPrice(slotKey);
+    const maxed = price === null;
+    const canBuy = !maxed && Math.floor(state.coins) >= price;
+    const nextAfter = !maxed && bought + 1 < maxExtra ? cfg.prices[bought + 1] : null;
+
+    const card = document.createElement('div');
+    card.className = `item-card slot-upgrade-card${maxed ? ' equipped-card' : ''}`;
+    card.innerHTML = `
+      <div class="item-thumb" style="font-size:28px">${cfg.icon}</div>
+      <div class="item-meta">
+        <div class="item-title">
+          ${cfg.name}
+          <span class="mini-badge">${currentCount}/${maxCount} слот.</span>
+        </div>
+        <div class="item-desc">${cfg.desc}</div>
+        ${!maxed && nextAfter ? `<div class="item-desc" style="opacity:0.78">После этого следующий слот: ${nextAfter.toLocaleString('ru-RU')} 🪙</div>` : ''}
+        <div class="item-actions">
+          ${maxed
+            ? '<span class="tag-chip veg">Максимум открыто ✨</span>'
+            : `<button type="button" class="btn-soft small ${canBuy ? 'chest-open-btn' : ''}" data-slot-buy="${slotKey}" ${canBuy ? '' : 'disabled'}>+1 слот · ${price.toLocaleString('ru-RU')} 🪙</button>`
+          }
+        </div>
+      </div>
+    `;
+    const btn = card.querySelector('[data-slot-buy]');
+    if (btn) {
+      btn.addEventListener('click', () => buySlotUpgrade(slotKey));
+    }
+    return card;
   }
 
   function loadState() {
@@ -1333,6 +1524,12 @@
         ...parsed,
         basket: { ...base.basket, ...(parsed.basket || {}) },
         upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
+        slotUpgrades: {
+          pots: Math.max(0, Math.min(SLOT_UPGRADES.pots.prices.length, Math.floor(Number(parsed.slotUpgrades?.pots) || 0))),
+          kettle: Math.max(0, Math.min(SLOT_UPGRADES.kettle.prices.length, Math.floor(Number(parsed.slotUpgrades?.kettle) || 0))),
+          pot: Math.max(0, Math.min(SLOT_UPGRADES.pot.prices.length, Math.floor(Number(parsed.slotUpgrades?.pot) || 0))),
+          oven: Math.max(0, Math.min(SLOT_UPGRADES.oven.prices.length, Math.floor(Number(parsed.slotUpgrades?.oven) || 0)))
+        },
         decor: {
           ...base.decor,
           ...(parsed.decor || {}),
@@ -1399,7 +1596,12 @@
         }, {}),
         bouquets: { ...(parsed.bouquets || {}) },
         dishes: { ...(parsed.dishes || {}) },
-        kitchenQueue: normalizeKitchenQueue(parsed.kitchenQueue),
+        kitchenQueue: normalizeKitchenQueue(parsed.kitchenQueue, {
+          pots: Math.max(0, Math.min(SLOT_UPGRADES.pots.prices.length, Math.floor(Number(parsed.slotUpgrades?.pots) || 0))),
+          kettle: Math.max(0, Math.min(SLOT_UPGRADES.kettle.prices.length, Math.floor(Number(parsed.slotUpgrades?.kettle) || 0))),
+          pot: Math.max(0, Math.min(SLOT_UPGRADES.pot.prices.length, Math.floor(Number(parsed.slotUpgrades?.pot) || 0))),
+          oven: Math.max(0, Math.min(SLOT_UPGRADES.oven.prices.length, Math.floor(Number(parsed.slotUpgrades?.oven) || 0)))
+        }),
         bouquetQueue: Array.isArray(parsed.bouquetQueue) && parsed.bouquetQueue.length === 2 ? parsed.bouquetQueue : base.bouquetQueue,
         bouquetShop: (() => {
           const bs = { ...base.bouquetShop, ...(parsed.bouquetShop || {}) };
@@ -1444,6 +1646,13 @@
         }, {})
       };
       const nowInit = Date.now();
+      // Clamp any legacy stacked temporary buffs so growth/coin buffs stay strictly temporary!
+      if ((merged.boostUntil || 0) > nowInit + MAX_GROWTH_BUFF_MS) {
+        merged.boostUntil = nowInit + MAX_GROWTH_BUFF_MS;
+      }
+      if ((merged.quizCoinBuffUntil || 0) > nowInit + MAX_COIN_BUFF_MS) {
+        merged.quizCoinBuffUntil = nowInit + MAX_COIN_BUFF_MS;
+      }
       merged.lastVisitAt = Number(parsed.lastVisitAt) || Number(parsed.lastTickAt) || nowInit;
       merged.lastCatCareAt = Number(parsed.lastCatCareAt) || merged.lastVisitAt;
       merged.lastCleanedAt = Number(parsed.lastCleanedAt) || Number(parsed.lastVisitAt) || nowInit;
@@ -1465,7 +1674,8 @@
       const basketTotal = Object.values(merged.basket).reduce((a, b) => a + (Number(b) || 0), 0);
       merged.totalHarvests = Math.max(Number(parsed.totalHarvests || 0), Math.floor(basketTotal / 2));
       const rawPots = Array.isArray(parsed.pots) ? parsed.pots : [];
-      merged.pots = Array.from({ length: 6 }, (_, i) => {
+      const unlockedPots = getUnlockedPotCount(merged.slotUpgrades);
+      merged.pots = Array.from({ length: unlockedPots }, (_, i) => {
         const p = rawPots[i];
         if (!p || typeof p !== 'object') return { plantId: null, progress: 0, readyAt: 0, wilted: false };
         const readyAt = p.plantId && p.progress >= 1 ? (Number(p.readyAt) || nowInit) : 0;
@@ -1904,46 +2114,45 @@
         chest: nextChest,
         guestUnlock: 'granny',
         title: 'Пробуждение ростка',
-        perk: '🌱 +5% к росту · ☕ Новый гость: Марта (+15% чаевых!)'
+        perk: '☕ Новый гость: Марта (+15% чаевых!) · +25 ☀️ премия'
       },
       3: {
         chest: nextChest,
         title: 'Тёплое стекло',
-        perk: '🪙 +10% монет с урожая и поглаживания котов'
+        perk: '💧 +1 полив в лейку после каждой задачи · +30 ☀️ премия'
       },
       4: {
         chest: nextChest,
         guestUnlock: 'musician',
         title: 'Любимица котов',
-        perk: '💧 +1 полив и +5% света · ☕ VIP-гость: Акира (+30% чаевых!)'
+        perk: '☀️ +5% света за учёбу · ☕ VIP-гость: Акира (+30% чаевых!)'
       },
       5: {
         chest: nextChest,
         title: 'Хозяйка оранжереи',
-        perk: '🍲 +10% к скорости роста и готовки'
+        perk: '💧 +1 полив в лейку после каждой задачи · +35 ☀️ премия'
       },
       6: {
         chest: nextChest,
         guestUnlock: 'astrologer',
         title: 'Золотые руки',
-        perk: '🌟 +5% крит света · ☕ VIP-гость: Селеста (+50% чаевых!)'
+        perk: '🌟 +5% крит света за учёбу · ☕ VIP-гость: Селеста (+50% чаевых!)'
       }
     };
     if (table[targetLvl]) return table[targetLvl];
     return {
       chest: nextChest,
       title: 'Хранительница солнца',
-      perk: '✨ +3% к скорости роста и монетам за каждый новый уровень'
+      perk: '🎁 Сундук по очереди · +35 ☀️ разовая премия при повышении уровня'
     };
   }
 
   function getLevelPerks(lvl = state.level) {
-    const extra = Math.max(0, lvl - 6);
     return {
-      growthBonus: (lvl >= 2 ? 0.05 : 0) + (lvl >= 5 ? 0.10 : 0) + extra * 0.03,
-      coinBonus: (lvl >= 3 ? 0.10 : 0) + extra * 0.03,
+      growthBonus: 0,
+      coinBonus: 0,
       studySunBonus: lvl >= 4 ? 0.05 : 0,
-      extraBreakWaters: lvl >= 4 ? 1 : 0,
+      extraBreakWaters: (lvl >= 3 ? 1 : 0) + (lvl >= 5 ? 1 : 0),
       critBonus: lvl >= 6 ? 0.05 : 0
     };
   }
@@ -1955,7 +2164,9 @@
       state.xp -= xpForLevel(state.level);
       state.level += 1;
       const [grantedChest] = awardNextRotatingChest(1);
-      const reward = { ...getLevelReward(state.level), chest: grantedChest };
+      const sunBonus = state.level === 2 ? 25 : (state.level === 3 ? 30 : 35);
+      state.sunlight += sunBonus;
+      const reward = { ...getLevelReward(state.level), chest: grantedChest, sunBonus };
       gainedLevels.push({ lvl: state.level, reward });
     }
     if (gainedLevels.length > 0) {
@@ -1964,13 +2175,27 @@
       SFX.sunburst();
       spawnFx(50, 22, `🎉 Уровень ${last.lvl}! +1 ${chestDef.name}`);
       const guestMsg = last.reward.guestUnlock ? ` · Кайфовый гость «${CAFE_GUESTS[last.reward.guestUnlock]?.name}» теперь заглядывает к тебе!` : '';
-      showToast(`✨ Уровень ${last.lvl} («${last.reward.title}»)! Награда: 🎁 ${chestDef.name}${guestMsg}`);
+      showToast(`✨ Уровень ${last.lvl} («${last.reward.title}»)! Награда: 🎁 ${chestDef.name} + ${last.reward.sunBonus} ☀️${guestMsg}`);
       if (levelPopoverEl && !levelPopoverEl.hidden) renderLevelPopover();
     }
   }
 
   function isSunboostActive(now = Date.now()) {
-    return state.boostUntil > now;
+    return (state.boostUntil || 0) > now;
+  }
+
+  function grantTemporaryGrowthBuff(minutes, now = Date.now()) {
+    if (!minutes || minutes <= 0) return;
+    const base = Math.max(now, state.boostUntil || 0);
+    state.boostUntil = Math.min(now + MAX_GROWTH_BUFF_MS, base + minutes * 60 * 1000);
+  }
+
+  function grantTemporaryCoinBuff(pct, minutes, now = Date.now()) {
+    if (!pct || pct <= 0 || !minutes || minutes <= 0) return;
+    const active = (state.quizCoinBuffUntil || 0) > now && (state.quizCoinBuffPct || 0) > 0;
+    const base = active ? state.quizCoinBuffUntil : now;
+    state.quizCoinBuffUntil = Math.min(now + MAX_COIN_BUFF_MS, base + minutes * 60 * 1000);
+    state.quizCoinBuffPct = active ? Math.max(state.quizCoinBuffPct || 0, pct) : pct;
   }
 
   // Quiet mode removed (v58): actions are always open freely whenever you have resources!
@@ -2389,28 +2614,14 @@
     return { streakDays: state.streak.days, streakChest, cleanedWindows };
   }
 
-  function getPassiveCoinsPerMin(now = Date.now()) {
-    let rate = 0;
-    for (const id of Object.keys(CATS)) {
-      if (isCatPresent(id, now) && !state.cats[id]?.sulking) {
-        rate += CATS[id].passiveCoinsPerMin;
-      }
-    }
-    return rate * getQuizCoinMultiplier(now);
+  function getPassiveCoinsPerMin() {
+    // No permanent passive coin generation from cats or levels — coin bonuses are strictly temporary!
+    return 0;
   }
 
   function getGrowthSpeedMultiplier(now = Date.now()) {
-    const perks = getLevelPerks(state.level);
-    let mult = 1 + state.upgrades.wateringCan * 0.08 + perks.growthBonus;
-    for (const id of Object.keys(CATS)) {
-      if (isCatPresent(id, now) && !state.cats[id]?.sulking) {
-        mult += CATS[id].growthBonus;
-      }
-    }
-    if (isSunboostActive(now)) {
-      mult *= 2.0;
-    }
-    return mult;
+    // Strictly 1.0x normally, and temporary 2.0x ONLY while study Sunboost timer is active!
+    return isSunboostActive(now) ? 2.0 : 1.0;
   }
 
   function formatGrowTime(totalSec) {
@@ -2774,17 +2985,18 @@
 
     const quizBuffOn = (state.quizCoinBuffUntil || 0) > now && (state.quizCoinBuffPct || 0) > 0;
     const quizPctLabel = Math.round((state.quizCoinBuffPct || 0) * 100);
+    const coinBuffShort = quizPctLabel >= 100 ? '🪙 ×2' : `🪙 +${quizPctLabel}%`;
     if (boostOn) {
-      boostLabelEl.textContent = quizBuffOn ? `🌱 ×2 · 🧠 +${quizPctLabel}% 🪙` : '🌱 Рост ×2';
+      boostLabelEl.textContent = quizBuffOn ? `🌱 ×2 · ${coinBuffShort}` : '🌱 Рост ×2';
       boostTimerEl.textContent = quizBuffOn
-        ? `${formatDuration(state.boostUntil - now)} · баф ${formatDuration(state.quizCoinBuffUntil - now)}`
+        ? `${formatDuration(state.boostUntil - now)} · ${formatDuration(state.quizCoinBuffUntil - now)}`
         : `ещё ${formatDuration(state.boostUntil - now)}`;
     } else if (quizBuffOn) {
-      boostLabelEl.textContent = `🧠 Квиз-баф +${quizPctLabel}% 🪙`;
+      boostLabelEl.textContent = `Временный ${coinBuffShort}`;
       boostTimerEl.textContent = `ещё ${formatDuration(state.quizCoinBuffUntil - now)}`;
     } else {
-      boostLabelEl.textContent = 'Рост ×1';
-      boostTimerEl.textContent = 'задача → ×2';
+      boostLabelEl.textContent = 'Рост ×1 · 🪙 ×1';
+      boostTimerEl.textContent = 'учёба → временно ×2';
     }
 
     if (breakPillEl) {
@@ -3205,7 +3417,9 @@
   function getWateringCanBonus() {
     const skinId = state.decor?.wateringCanSkin || 'default';
     const found = SHOP_CATALOG.wateringCan.find((c) => c.id === skinId);
-    return found ? (found.bonusPct || 0) : 0;
+    const skinBonus = found ? (found.bonusPct || 0) : 0;
+    const upgradeBonus = (state.upgrades?.wateringCan || 0) * 2;
+    return skinBonus + upgradeBonus;
   }
 
   function isPlantUnlocked(plantId) {
@@ -3727,7 +3941,7 @@
         bonusParts.push(`+${chestDef.bonusWaters} 💧`);
       }
       if (chestDef.bonusBoostMin > 0) {
-        state.boostUntil = Math.max(now, state.boostUntil || 0) + chestDef.bonusBoostMin * 60 * 1000;
+        grantTemporaryGrowthBuff(chestDef.bonusBoostMin, now);
         bonusParts.push(`+${chestDef.bonusBoostMin}м поток ×2`);
       }
       if (chestDef.bonusXp > 0) { addXp(chestDef.bonusXp); bonusParts.push(`+${chestDef.bonusXp} XP`); }
@@ -3737,7 +3951,7 @@
       if (l.sun) { state.sunlight += l.sun; bonusParts.push(`+${l.sun} ☀️`); }
       if (l.waters) { state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + l.waters); bonusParts.push(`+${l.waters} 💧`); }
       if (l.boostMin) {
-        state.boostUntil = Math.max(now, state.boostUntil || 0) + l.boostMin * 60 * 1000;
+        grantTemporaryGrowthBuff(l.boostMin, now);
         bonusParts.push(`+${l.boostMin}м поток ×2`);
       }
       if (l.xp) { addXp(l.xp); bonusParts.push(`+${l.xp} XP`); }
@@ -3767,7 +3981,7 @@
         <p class="chest-reveal-sub">${cat.title}</p>
         <p class="chest-reveal-desc">
           Уже прибежал${cat.female ? 'а' : ''} в оранжерею на 45 минут!
-          +${cat.passiveCoinsPerMin} 🪙/мин · +${Math.round(cat.growthBonus * 100)}% рост${favKnown ? ` · ❤️ любит: ${fav.name}` : ' · ❤️ любит редкое лакомство'}
+          🐾 Привлекает гостей в кафешку · +🪙 за поглаживание${favKnown ? ` · ❤️ любит: ${fav.name}` : ' · ❤️ любит редкое лакомство'}
         </p>
         ${bonusLine}
         <button type="button" class="btn-primary" id="closeChestRevealBtn">Познакомиться ✨</button>
@@ -4559,9 +4773,11 @@
     const r = KITCHEN_RECIPES[recipeId];
     if (!r || !isDishUnlocked(recipeId)) return false;
     const stId = r.station || 'oven';
-    const slot = getKitchenStationSlot(stId);
-    if (!slot || slot.recipeId) {
-      showToast(`${STOVE_STATIONS[stId]?.emoji || '🍲'} ${STOVE_STATIONS[stId]?.name || 'Эта зона плиты'} сейчас занята!`);
+    const freeEntry = getFreeKitchenStationSlot(stId);
+    const slot = freeEntry?.slot;
+    if (!slot) {
+      const cap = getStationCapacity(stId);
+      showToast(`${STOVE_STATIONS[stId]?.emoji || '🍲'} ${STOVE_STATIONS[stId]?.name || 'Эта зона плиты'} занята (${cap}/${cap})! Можно докупить ещё слот в «✨ Улучшения».`);
       return false;
     }
     const matched = getMatchingIngredients(r);
@@ -4574,6 +4790,8 @@
     slot.progress = Math.min(0.95, Math.max(0.05, startProgress));
     slot.lastStirAt = Date.now();
     slot.perfect = Boolean(perfect);
+    slot.readyAt = 0;
+    slot.spoiled = false;
     SFX.plant();
     const speed = getGrowthSpeedMultiplier();
     const remMin = Math.max(1, Math.round(((1 - slot.progress) * (r.cookSec || 1800)) / (60 * speed)));
@@ -4592,14 +4810,19 @@
     return true;
   }
 
-  function applyQuickStir(station) {
+  function applyQuickStir(station, queueIdx = null) {
     if (!requireActiveSession('помешать блюдо')) return;
-    const slot = getKitchenStationSlot(station);
+    let slot = Number.isInteger(queueIdx) ? state.kitchenQueue?.[queueIdx] : null;
+    if (!slot || !slot.recipeId || slot.progress >= 1) {
+      const found = getKitchenStationSlots(station).find((x) => x.slot.recipeId && x.slot.progress < 1 && isSlotStirReady(x.slot));
+      slot = found?.slot || getKitchenStationSlot(station);
+    }
     if (!slot || !slot.recipeId || slot.progress >= 1) return;
     const r = KITCHEN_RECIPES[slot.recipeId];
-    const st = STOVE_STATIONS[station];
+    const st = STOVE_STATIONS[slot.station || station];
     slot.progress = Math.min(1, slot.progress + 0.1);
     slot.lastStirAt = Date.now();
+    if (slot.progress >= 1 && !slot.readyAt) slot.readyAt = Date.now();
     SFX.water();
     spawnFx(parseFloat(st.left), parseFloat(st.top) - 4, slot.progress >= 1 ? '✨ Готово!' : '🥄 +10% готовности!');
     showToast(
@@ -4617,9 +4840,10 @@
     const r = KITCHEN_RECIPES[recipeId];
     if (!r || !isDishUnlocked(recipeId)) return;
     const stId = r.station || 'oven';
-    const slot = getKitchenStationSlot(stId);
-    if (slot && slot.recipeId) {
-      showToast(`${STOVE_STATIONS[stId].emoji} ${STOVE_STATIONS[stId].name} сейчас занята — дождись готовности!`);
+    const freeEntry = getFreeKitchenStationSlot(stId);
+    if (!freeEntry) {
+      const cap = getStationCapacity(stId);
+      showToast(`${STOVE_STATIONS[stId].emoji} ${STOVE_STATIONS[stId].name} занята (${cap}/${cap}) — дождись готовности или докупи ещё слот!`);
       return;
     }
     if (!getMatchingIngredients(r)) {
@@ -4642,7 +4866,7 @@
     setTimeout(() => el.remove(), 880);
   }
 
-  function openCookingField({ station = 'kettle', recipeId = null, mode = 'pick' } = {}) {
+  function openCookingField({ station = 'kettle', recipeId = null, mode = 'pick', slotIdx = null } = {}) {
     if (!cookingModalEl || !cookingModalBodyEl) return;
     if (cookingCtx?.rafId) cancelAnimationFrame(cookingCtx.rafId);
 
@@ -4650,6 +4874,7 @@
     cookingCtx = {
       station: st.id,
       recipeId,
+      slotIdx: Number.isInteger(slotIdx) ? slotIdx : null,
       mode,
       step: 1,
       itemsToDrop: [],
@@ -4690,45 +4915,58 @@
       cookingCtx.rafId = null;
     }
     const st = STOVE_STATIONS[cookingCtx.station] || STOVE_STATIONS.kettle;
-    const slot = getKitchenStationSlot(st.id);
+    const stationSlots = getKitchenStationSlots(st.id);
+    const cap = stationSlots.length;
+    const busySlots = stationSlots.filter((x) => x.slot.recipeId);
+    const freeCount = cap - busySlots.length;
     const speed = getGrowthSpeedMultiplier();
-    cookingStationBadgeEl.textContent = `${st.emoji} ${st.name}`;
+    cookingStationBadgeEl.textContent = cap > 1 ? `${st.emoji} ${st.name} (${busySlots.length}/${cap})` : `${st.emoji} ${st.name}`;
     cookingModalBodyEl.innerHTML = '';
 
     // MODE 1: Station Picker ("Выбери блюдо на этой конфорке")
     if (cookingCtx.mode === 'pick') {
-      cookingModalTitleEl.textContent = `Плита · ${st.name}`;
+      cookingModalTitleEl.textContent = cap > 1 ? `Плита · ${st.name} (${freeCount} своб. из ${cap})` : `Плита · ${st.name}`;
       const tabs = document.createElement('div');
       tabs.className = 'cook-station-tabs';
       STOVE_ORDER.forEach((sid) => {
         const info = STOVE_STATIONS[sid];
-        const sSlot = getKitchenStationSlot(sid);
+        const sList = getKitchenStationSlots(sid);
+        const sBusy = sList.filter((x) => x.slot.recipeId);
+        const sReady = sBusy.filter((x) => x.slot.progress >= 1).length;
         const tab = document.createElement('button');
         tab.type = 'button';
         tab.className = `cook-station-tab${sid === st.id ? ' active' : ''}`;
-        const statusTxt = !sSlot?.recipeId ? 'свободно' : (sSlot.progress >= 1 ? 'готово ✨' : 'готовится 🔥');
+        let statusTxt = 'свободно';
+        if (sList.length > 1) {
+          statusTxt = sReady > 0 ? `готово ${sReady} ✨ (${sBusy.length}/${sList.length})` : `${sBusy.length}/${sList.length} занято`;
+        } else if (sBusy.length > 0) {
+          statusTxt = sReady > 0 ? 'готово ✨' : 'готовится 🔥';
+        }
         tab.textContent = `${info.emoji} ${info.name} · ${statusTxt}`;
         tab.addEventListener('click', () => openCookingField({ station: sid, mode: 'pick' }));
         tabs.appendChild(tab);
       });
       cookingModalBodyEl.appendChild(tabs);
 
-      // If this station is currently busy, show live card with Stir or Collect right here
-      if (slot && slot.recipeId) {
+      // Show live card for EVERY currently busy slot on this station
+      busySlots.forEach(({ slot, queueIdx, slotNum }) => {
         const activeR = KITCHEN_RECIPES[slot.recipeId];
+        if (!activeR) return;
         const done = slot.progress >= 1;
+        const spoiled = Boolean(done && slot.spoiled);
         const canStir = isSlotStirReady(slot);
         const rem = Math.ceil(((1 - slot.progress) * (activeR?.cookSec || 1800)) / speed);
         const pct = Math.round(slot.progress * 100);
+        const slotTag = cap > 1 ? ` #${slotNum}` : '';
         const busyCard = document.createElement('div');
         busyCard.className = `item-card${done ? ' equipped-card' : ''}`;
         busyCard.innerHTML = `
           <div class="item-thumb"><img src="${activeR.img}" alt="${activeR.name}" /></div>
           <div class="item-meta">
-            <div class="item-title">${activeR.name} <span class="tag-chip ${done ? 'veg' : ''}">${done ? 'Готово ✨' : `${pct}% · ${formatGrowTime(rem)}`}</span></div>
-            <div class="item-desc">${done ? 'Аромат стоит на всю кухню — можно снимать с плиты!' : (canStir ? 'Можно помешать и проверить жар (+10% к готовности)!' : 'Спокойно томится на плите — следующее помешивание скоро откроется.')}</div>
+            <div class="item-title">${activeR.name}${slotTag} <span class="tag-chip ${done ? 'veg' : ''}">${spoiled ? '💨 Подгорело' : (done ? 'Готово ✨' : `${pct}% · ${formatGrowTime(rem)}`)}</span></div>
+            <div class="item-desc">${spoiled ? 'Блюдо подгорело за 24ч — убери, чтобы освободить слот.' : (done ? 'Аромат стоит на всю кухню — можно снимать с плиты!' : (canStir ? 'Можно помешать и проверить жар (+10% к готовности)!' : 'Спокойно томится на плите — следующее помешивание скоро откроется.'))}</div>
             <div class="item-actions">
-              ${done ? '<button type="button" class="btn-soft small chest-open-btn" data-act="collect">🍽 Забрать блюдо</button>' : ''}
+              ${done ? `<button type="button" class="btn-soft small chest-open-btn" data-act="collect">${spoiled ? '💨 Убрать' : '🍽 Забрать блюдо'}</button>` : ''}
               ${!done && canStir ? '<button type="button" class="btn-soft small chest-open-btn" data-act="stir">🥄 Помешать сейчас (+10%)</button>' : ''}
             </div>
           </div>
@@ -4736,19 +4974,20 @@
         const colBtn = busyCard.querySelector('[data-act="collect"]');
         if (colBtn) {
           colBtn.addEventListener('click', () => {
-            collectKitchenSlot(st.id);
-            closeCookingField();
+            collectKitchenSlot(queueIdx);
+            if (cap > 1) renderCookingField();
+            else closeCookingField();
           });
         }
         const stirBtn = busyCard.querySelector('[data-act="stir"]');
         if (stirBtn) {
           stirBtn.addEventListener('click', () => {
             if (!requireActiveSession('помешать блюдо')) return;
-            openCookingField({ station: st.id, recipeId: slot.recipeId, mode: 'stir' });
+            openCookingField({ station: st.id, recipeId: slot.recipeId, mode: 'stir', slotIdx: queueIdx });
           });
         }
         cookingModalBodyEl.appendChild(busyCard);
-      }
+      });
 
       const recipesForStation = Object.values(KITCHEN_RECIPES).filter((r) => (r.station || 'oven') === st.id);
       const visible = recipesForStation.filter((r) => isDishUnlocked(r.id));
@@ -4762,7 +5001,7 @@
         grid.appendChild(emptyNote);
       } else {
         visible.forEach((r) => {
-          const canCook = (!slot || !slot.recipeId) && Boolean(getMatchingIngredients(r));
+          const canCook = freeCount > 0 && Boolean(getMatchingIngredients(r));
           const ingText = formatIngredientList(r.ingredients) + (r.altIngredients && Object.keys(r.altIngredients).every((pid) => isPlantUnlocked(pid)) ? ` ИЛИ ${formatIngredientList(r.altIngredients)}` : '');
           const card = document.createElement('div');
           card.className = `item-card${r.forCats ? ' rare-card' : ''}`;
@@ -4773,7 +5012,7 @@
               <div class="item-desc"><strong>Нужно:</strong> ${ingText}</div>
               <div class="item-actions">
                 <button type="button" class="btn-soft small ${canCook ? 'chest-open-btn' : ''}" data-act="start" ${canCook ? '' : 'disabled'}>
-                  ${slot?.recipeId ? `${st.name} занята` : (getMatchingIngredients(r) ? '👩‍🍳 Открыть поле готовки' : 'Не хватает урожая')}
+                  ${freeCount === 0 ? `${st.name} занята (${cap}/${cap})` : (getMatchingIngredients(r) ? '👩‍🍳 Открыть поле готовки' : 'Не хватает урожая')}
                 </button>
               </div>
             </div>
@@ -4816,8 +5055,9 @@
         <button type="button" class="btn-soft small chest-open-btn" id="cookTapStirBtn">${st.toolEmoji} Помешать (0%)</button>
       `;
       cookingModalBodyEl.appendChild(board);
+      const targetSlotIdx = cookingCtx.slotIdx;
       attachStirHandlers(board, ringCircumference, () => {
-        applyQuickStir(st.id);
+        applyQuickStir(st.id, targetSlotIdx);
         setTimeout(() => closeCookingField(), 420);
       }, 1.65);
       return;
@@ -5066,8 +5306,9 @@
   }
 
   function collectKitchenSlot(stationOrIdx) {
+    ensureKitchenQueueSynced();
     const slot = typeof stationOrIdx === 'string'
-      ? getKitchenStationSlot(stationOrIdx)
+      ? (getKitchenStationSlots(stationOrIdx).find((x) => x.slot.recipeId && x.slot.progress >= 1)?.slot || getKitchenStationSlot(stationOrIdx))
       : state.kitchenQueue?.[stationOrIdx];
     if (!slot || !slot.recipeId || slot.progress < 1) return;
     if (slot.spoiled) {
@@ -5522,56 +5763,66 @@
     }
 
     if (zone === 'kitchen') {
-      // 1. Directly clickable stove stations right on the painted kettle, pink pot & cream oven!
+      // 1. Directly clickable stove stations right on the painted kettle, pink pot & cream oven (supports 1..4 slots per station!)
       const nowMs = Date.now();
       STOVE_ORDER.forEach((stId) => {
         const st = STOVE_STATIONS[stId];
-        const slot = getKitchenStationSlot(stId);
+        const stationSlots = getKitchenStationSlots(stId);
+        const cap = stationSlots.length;
+        const busyList = stationSlots.filter((x) => x.slot.recipeId);
+        const readyList = busyList.filter((x) => x.slot.progress >= 1);
+        const spoiledList = readyList.filter((x) => x.slot.spoiled);
+        const stirList = busyList.filter((x) => isSlotStirReady(x.slot, nowMs));
+        const primaryEntry = spoiledList[0] || readyList[0] || stirList[0] || busyList[0] || stationSlots[0];
+        const slot = primaryEntry?.slot;
         const activeRecipe = slot?.recipeId ? KITCHEN_RECIPES[slot.recipeId] : null;
-        const done = Boolean(slot && slot.recipeId && slot.progress >= 1);
-        const stirReady = Boolean(slot && isSlotStirReady(slot, nowMs));
+        const done = readyList.length > 0;
+        const stirReady = stirList.length > 0;
+        const capSuffix = cap > 1 ? ` (${busyList.length}/${cap})` : '';
 
         const spot = document.createElement('button');
         spot.type = 'button';
-        spot.className = `stove-hotspot station-${stId}${activeRecipe ? (done ? ' ready' : ' cooking') : ''}${stirReady ? ' stir-ready' : ''}`;
+        spot.className = `stove-hotspot station-${stId}${busyList.length > 0 ? (done ? ' ready' : ' cooking') : ''}${stirReady ? ' stir-ready' : ''}`;
         spot.style.left = st.left;
         spot.style.top = st.top;
         spot.style.width = st.width;
         spot.style.height = st.height;
         spot.title = activeRecipe
-          ? (done ? `Забрать: ${activeRecipe.name}` : (stirReady ? `Помешать: ${activeRecipe.name} (+10%)` : `${activeRecipe.name} готовится`))
-          : `Нажми на ${st.name.toLowerCase()}, чтобы открыть поле готовки`;
+          ? (done ? `Забрать: ${activeRecipe.name}${capSuffix}` : (stirReady ? `Помешать: ${activeRecipe.name}${capSuffix}` : `${activeRecipe.name} готовится${capSuffix}`))
+          : `Нажми на ${st.name.toLowerCase()}${capSuffix}, чтобы открыть поле готовки`;
 
         let pillHtml = '';
-        const spoiled = Boolean(activeRecipe && done && slot.spoiled);
+        const spoiled = spoiledList.length > 0;
         const remExpireMs = activeRecipe && done && !spoiled && slot.readyAt ? Math.max(0, EXPIRY_24H_MS - (nowMs - slot.readyAt)) : EXPIRY_24H_MS;
         const warnExpire = Boolean(activeRecipe && done && !spoiled && !isTimeProtected(nowMs) && remExpireMs <= WARN_6H_MS);
         if (spoiled) {
-          pillHtml = `<span class="stove-pill spoiled-pill">💨 Подгорело (${activeRecipe.name}) — убрать</span>`;
+          pillHtml = `<span class="stove-pill spoiled-pill">💨 Подгорело (${activeRecipe.name})${capSuffix} — убрать</span>`;
         } else if (activeRecipe && done) {
           const expText = isTimeProtected(nowMs) ? '🧊 Заморозка — не подгорит' : `⏳ До подгорания: ${formatCountdownShort(remExpireMs)}`;
-          pillHtml = `<span class="stove-pill done-pill${warnExpire ? ' warn-pill' : ''}"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />${warnExpire ? `⚠️ Скорей: ${activeRecipe.name}` : `✨ Забрать: ${activeRecipe.name}`}</span><span class="stove-expire-sub">${expText}</span></span>`;
+          const extraNote = busyList.length > 1 ? ` · всего ${busyList.length}/${cap}` : capSuffix;
+          pillHtml = `<span class="stove-pill done-pill${warnExpire ? ' warn-pill' : ''}"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />${warnExpire ? `⚠️ Скорей: ${activeRecipe.name}` : `✨ Забрать: ${activeRecipe.name}`}${extraNote}</span><span class="stove-expire-sub">${expText}</span></span>`;
         } else if (activeRecipe) {
           const remSec = Math.ceil(((1 - slot.progress) * (activeRecipe.cookSec || 1800)) / speed);
+          const extraNote = busyList.length > 1 ? ` (+${busyList.length - 1})` : (cap > 1 ? ` · ${busyList.length}/${cap}` : '');
           pillHtml = stirReady
-            ? `<span class="stove-pill stir-ready"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />🥄 Помешать: ${activeRecipe.name} · ${formatGrowTime(remSec)}</span></span>`
-            : `<span class="stove-pill"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />${activeRecipe.name} · 🔥 ${formatGrowTime(remSec)}</span></span>`;
+            ? `<span class="stove-pill stir-ready"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />🥄 Помешать: ${activeRecipe.name}${extraNote} · ${formatGrowTime(remSec)}</span></span>`
+            : `<span class="stove-pill"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />${activeRecipe.name}${extraNote} · 🔥 ${formatGrowTime(remSec)}</span></span>`;
         } else {
-          pillHtml = `<span class="stove-pill">${st.emoji} ${st.name}</span>`;
+          pillHtml = `<span class="stove-pill">${st.emoji} ${st.name}${cap > 1 ? ` · 0/${cap}` : ''}</span>`;
         }
 
         const steamHtml = spoiled
           ? '<span class="burnt-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>'
-          : (activeRecipe && st.steam ? '<span class="stove-steam" aria-hidden="true"><i></i><i></i><i></i></span>' : '');
+          : (busyList.length > 0 && st.steam ? '<span class="stove-steam" aria-hidden="true"><i></i><i></i><i></i></span>' : '');
         spot.innerHTML = `${steamHtml}${pillHtml}`;
 
         spot.addEventListener('click', () => {
           if (isShopPreviewActive()) return;
-          if (activeRecipe && done) {
-            collectKitchenSlot(stId);
-          } else if (activeRecipe && stirReady) {
+          if (cap === 1 && activeRecipe && done) {
+            collectKitchenSlot(primaryEntry.queueIdx);
+          } else if (cap === 1 && activeRecipe && stirReady) {
             if (!requireActiveSession('помешать блюдо')) return;
-            openCookingField({ station: stId, recipeId: activeRecipe.id, mode: 'stir' });
+            openCookingField({ station: stId, recipeId: activeRecipe.id, mode: 'stir', slotIdx: primaryEntry.queueIdx });
           } else {
             openCookingField({ station: stId, mode: 'pick' });
           }
@@ -5941,11 +6192,10 @@
       return;
     }
     if (!requireActiveSession('собрать урожай')) return;
-    const doubleChance = state.upgrades.richSoil * 0.12;
+    const doubleChance = (state.upgrades.richSoil || 0) * 0.08;
     const isDouble = Math.random() < doubleChance;
     const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
-    const perks = getLevelPerks(state.level);
-    const coinGain = Math.round(plant.harvestCoins * (1 + state.upgrades.richSoil * 0.12 + perks.coinBonus));
+    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier());
 
     state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
     state.totalHarvests = (state.totalHarvests || 0) + 1;
@@ -6051,9 +6301,8 @@
     if (now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS) {
       cState.lastPetAt = now;
       state.lastCatCareAt = now;
-      const perks = getLevelPerks(state.level);
       const trustGain = 4 + state.upgrades.cozyCushions;
-      const bonusCoins = Math.round((4 + state.upgrades.cozyCushions * 2) * (1 + perks.coinBonus));
+      const bonusCoins = Math.round((4 + state.upgrades.cozyCushions * 2) * getQuizCoinMultiplier());
       state.coins += bonusCoins;
       if (cState.trust < CAT_MAX_TRUST) {
         cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + trustGain);
@@ -6373,9 +6622,15 @@
         drawerBodyEl.appendChild(card);
       });
 
+      const extraPotTitle = document.createElement('div');
+      extraPotTitle.className = 'shop-section-title';
+      extraPotTitle.textContent = '🔓 Больше горшков на столе';
+      drawerBodyEl.appendChild(extraPotTitle);
+      drawerBodyEl.appendChild(createSlotUpgradeCard('pots'));
+
       const mysterySeedNote = document.createElement('div');
       mysterySeedNote.className = 'mystery-note-card';
-      mysterySeedNote.innerHTML = '<strong>🎁 Новые семена</strong><br/>Попадаются случайно в сундуках за учёбу, уровни и достижения — какие именно, всегда сюрприз!';
+      mysterySeedNote.innerHTML = '<strong>🎁 Новые семена</strong><br/>Попадаются в Ботаническом сундуке за учёбу, уровни и достижения — какие именно, всегда сюрприз!';
       drawerBodyEl.appendChild(mysterySeedNote);
       return;
     }
@@ -6487,7 +6742,7 @@
               </div>
               <div class="hearts-row" title="Доверие (${cState.trust || 0}/100)">${hearts}</div>
               <div class="item-desc">
-                ${isSulking ? '😿 Не видел тебя 48ч и обиделся (бонус на паузе — дай любую вкусняшку!)' : `${cat.title} · +${cat.passiveCoinsPerMin} 🪙/мин${cat.growthBonus ? ` · +${Math.round(cat.growthBonus * 100)}% рост` : ''}`}
+                ${isSulking ? '😿 Не видел тебя 48ч и обиделся (грустит — дай любую вкусняшку!)' : `${cat.title} · 🐾 привлекает гостей в кафешку`}
               </div>
               <div class="item-desc">
                 ${cState.permanent
@@ -7494,39 +7749,48 @@
       intro.textContent = 'Кликай прямо на 🫖 Чайничек, 🍲 Кастрюльку или 🧁 Духовку на плите (или выбирай рецепт ниже) — откроется интерактивное «Поле готовки»! Во время готовки блюдо можно помешать каждые 3 мин (+10%).';
       drawerBodyEl.appendChild(intro);
 
-      // Show active cooking stove stations
-      const activeStove = (state.kitchenQueue || []).filter((s) => s.recipeId);
+      // Show active cooking stove stations (all busy slots across all stations!)
+      ensureKitchenQueueSynced();
+      const activeStove = [];
+      STOVE_ORDER.forEach((sid) => {
+        const list = getKitchenStationSlots(sid);
+        list.forEach(({ slot, queueIdx, slotNum }) => {
+          if (slot.recipeId) activeStove.push({ s: slot, queueIdx, slotNum, cap: list.length });
+        });
+      });
       if (activeStove.length > 0) {
         const hS = document.createElement('div');
         hS.className = 'shop-section-title';
         hS.textContent = '🔥 Сейчас на плите';
         drawerBodyEl.appendChild(hS);
-        activeStove.forEach((s) => {
+        activeStove.forEach(({ s, queueIdx, slotNum, cap }) => {
           const r = KITCHEN_RECIPES[s.recipeId];
           if (!r) return;
           const st = STOVE_STATIONS[s.station || r.station || 'oven'];
           const done = s.progress >= 1;
+          const spoiled = Boolean(done && s.spoiled);
           const stirReady = isSlotStirReady(s);
           const rem = Math.ceil(((1 - s.progress) * (r.cookSec || 1800)) / speed);
+          const slotLabel = cap > 1 ? ` #${slotNum}` : '';
           const card = document.createElement('div');
           card.className = `item-card${done ? ' equipped-card' : ''}`;
           card.innerHTML = `
             <div class="item-thumb"><img src="${r.img}" alt="${r.name}" /></div>
             <div class="item-meta">
-              <div class="item-title">${r.name} <span class="tag-chip ${done ? 'veg' : ''}">${st.emoji} ${done ? 'Готово ✨' : formatGrowTime(rem)}</span></div>
+              <div class="item-title">${r.name}${slotLabel} <span class="tag-chip ${done ? 'veg' : ''}">${st.emoji} ${spoiled ? '💨 Подгорело' : (done ? 'Готово ✨' : formatGrowTime(rem))}</span></div>
               <div class="item-actions">
-                ${done ? '<button type="button" class="btn-soft small chest-open-btn" data-act="collect">🍽 Забрать с плиты</button>' : (stirReady ? '<button type="button" class="btn-soft small chest-open-btn" data-act="stir">🥄 Помешать (+10%)</button>' : '<span class="item-desc">Ароматно томится на плите…</span>')}
+                ${done ? `<button type="button" class="btn-soft small chest-open-btn" data-act="collect">${spoiled ? '💨 Убрать' : '🍽 Забрать с плиты'}</button>` : (stirReady ? '<button type="button" class="btn-soft small chest-open-btn" data-act="stir">🥄 Помешать (+10%)</button>' : '<span class="item-desc">Ароматно томится на плите…</span>')}
               </div>
             </div>
           `;
           const colBtn = card.querySelector('[data-act="collect"]');
-          if (colBtn) colBtn.addEventListener('click', () => collectKitchenSlot(s.station));
+          if (colBtn) colBtn.addEventListener('click', () => collectKitchenSlot(queueIdx));
           const stirBtn = card.querySelector('[data-act="stir"]');
           if (stirBtn) {
             stirBtn.addEventListener('click', () => {
               if (!requireActiveSession('помешать блюдо')) return;
               closeDrawer();
-              openCookingField({ station: s.station, recipeId: r.id, mode: 'stir' });
+              openCookingField({ station: s.station, recipeId: r.id, mode: 'stir', slotIdx: queueIdx });
             });
           }
           drawerBodyEl.appendChild(card);
@@ -7543,8 +7807,10 @@
       visibleDishes.forEach((r) => {
         const have = state.dishes[r.id] || 0;
         const st = STOVE_STATIONS[r.station || 'oven'];
-        const stSlot = getKitchenStationSlot(st.id);
-        const stationFree = !stSlot?.recipeId;
+        const stList = getKitchenStationSlots(st.id);
+        const cap = stList.length;
+        const freeCount = stList.filter((x) => !x.slot.recipeId).length;
+        const stationFree = freeCount > 0;
         const canCraft = stationFree && isDishUnlocked(r.id) && Boolean(getMatchingIngredients(r));
         const mainUnlocked = Object.keys(r.ingredients || {}).every((pid) => isPlantUnlocked(pid));
         const altUnlocked = r.altIngredients && Object.keys(r.altIngredients).every((pid) => isPlantUnlocked(pid));
@@ -7569,7 +7835,7 @@
             <div class="item-desc"><strong>Нужно:</strong> ${ingText} · ⏱ ${Math.round((r.cookSec || 1800) / 60)} мин</div>
             <div class="item-actions">
               <button type="button" class="btn-soft small ${canCraft ? 'chest-open-btn' : ''}" data-act="cook" ${canCraft ? '' : 'disabled'}>
-                ${stationFree ? `👩‍🍳 Готовить (${st.name.toLowerCase()})` : `${st.name} занята`}
+                ${stationFree ? `👩‍🍳 Готовить (${st.name.toLowerCase()}${cap > 1 ? ` · своб. ${freeCount}/${cap}` : ''})` : `${st.name} занята (${cap}/${cap})`}
               </button>
               ${!r.forCats ? `<span class="item-desc">${have > 0 ? `Готово ×${have} · подай в ☕ Кафе` : `~${priceWithCookware} 🪙 в ☕ Кафе`}</span>` : ''}
             </div>
@@ -7579,10 +7845,18 @@
         drawerBodyEl.appendChild(card);
       });
 
+      const hSlots = document.createElement('div');
+      hSlots.className = 'shop-section-title';
+      hSlots.textContent = '🔓 Дополнительные слоты кухни';
+      drawerBodyEl.appendChild(hSlots);
+      ['kettle', 'pot', 'oven'].forEach((k) => {
+        drawerBodyEl.appendChild(createSlotUpgradeCard(k));
+      });
+
       if (visibleDishes.length < allDishes.length) {
         const note = document.createElement('div');
         note.className = 'mystery-note-card';
-        note.innerHTML = '<strong>🎁 Новые рецепты блюд</strong><br/>Выпадают из сундуков — и открываются только после того, как ты найдёшь нужные для них растения!';
+        note.innerHTML = '<strong>🎁 Новые рецепты блюд</strong><br/>Выпадают из Кулинарного сундука — и открываются только после того, как ты найдёшь нужные для них растения!';
         drawerBodyEl.appendChild(note);
       }
       return;
@@ -7808,11 +8082,24 @@
     }
 
     if (activeDrawer === 'upgrades') {
-      drawerTitleEl.textContent = '✨ Улучшения оранжереи';
+      drawerTitleEl.textContent = '✨ Улучшения и слоты';
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
-      intro.textContent = 'Тихий кликер-прогресс: каждое улучшение ускоряет рост и усиливает пассивный поток света.';
+      intro.textContent = 'Покупай дополнительные горшки и кухонные слоты за монеты (каждый следующий дороже!) и прокачивай инструменты оранжереи.';
       drawerBodyEl.appendChild(intro);
+
+      const hSlots = document.createElement('div');
+      hSlots.className = 'shop-section-title';
+      hSlots.textContent = '🔓 Расширение слотов (за монеты)';
+      drawerBodyEl.appendChild(hSlots);
+      SLOT_UPGRADE_ORDER.forEach((slotKey) => {
+        drawerBodyEl.appendChild(createSlotUpgradeCard(slotKey));
+      });
+
+      const hTools = document.createElement('div');
+      hTools.className = 'shop-section-title';
+      hTools.textContent = '🛠 Инструменты и уют';
+      drawerBodyEl.appendChild(hTools);
 
       UPGRADES.forEach((u) => {
         const lvl = state.upgrades[u.id] || 0;
@@ -8265,35 +8552,40 @@
   function grantStudyReward({ tier = 'medium', effortScore = null, note = 'Солнечный поток открыт!', isBugHunter = false, isDemo = false }) {
     const now = Date.now();
     const tierTable = {
-      standard: { sun: 55, coins: 20, xp: 30, boost: 25, brk: 5, drops: 10, label: '✨ Хороший старт' },
-      medium:   { sun: 95, coins: 35, xp: 50, boost: 35, brk: 6, drops: 12, label: '☀️ Солидная работа' },
-      rich:     { sun: 150, coins: 55, xp: 80, boost: 50, brk: 7, drops: 15, label: '🌟 Большая работа' },
-      epic:     { sun: 220, coins: 85, xp: 120, boost: 65, brk: 8, drops: 18, label: '🏆 Мега-труд!' }
+      standard: { sun: 55, coins: 20, xp: 30, boost: 15, coinBuffPct: 0.5, coinBuffMin: 15, brk: 5, drops: 10, label: '✨ Хороший старт' },
+      medium:   { sun: 95, coins: 35, xp: 50, boost: 25, coinBuffPct: 1.0, coinBuffMin: 20, brk: 6, drops: 12, label: '☀️ Солидная работа' },
+      rich:     { sun: 150, coins: 55, xp: 80, boost: 35, coinBuffPct: 1.0, coinBuffMin: 30, brk: 7, drops: 15, label: '🌟 Большая работа' },
+      epic:     { sun: 220, coins: 85, xp: 120, boost: 45, coinBuffPct: 1.0, coinBuffMin: 40, brk: 8, drops: 18, label: '🏆 Мега-труд!' }
     };
     const cfg = tierTable[tier] || tierTable.medium;
     const perks = getLevelPerks(state.level);
     const scoreBonus = Number.isFinite(Number(effortScore))
       ? Math.max(0, Math.min(10, Math.round(Number(effortScore))) - 3) * 4
       : 0;
-    const glassBonus = 1 + state.upgrades.sunGlass * 0.08 + perks.studySunBonus;
+    const glassBonus = 1 + state.upgrades.sunGlass * 0.06 + perks.studySunBonus;
     const crit = !isDemo && Math.random() < (0.2 + perks.critBonus);
     let sunGain = Math.round((cfg.sun + scoreBonus + (isBugHunter ? 20 : 0)) * glassBonus * (crit ? 1.5 : 1));
     let coinGain = Math.round((cfg.coins + Math.round(scoreBonus * 0.5)) * (crit ? 1.35 : 1));
     let xpGain = cfg.xp + (isBugHunter ? 10 : 0);
-    let boostMinutes = cfg.boost + state.upgrades.sunGlass * 6;
+    let boostMinutes = cfg.boost + state.upgrades.sunGlass * 4;
+    let coinBuffPct = cfg.coinBuffPct;
+    let coinBuffMin = cfg.coinBuffMin;
 
     if (isDemo) {
       sunGain = 45;
       coinGain = 10;
       xpGain = 8;
-      boostMinutes = 15;
+      boostMinutes = 10;
+      coinBuffPct = 0.5;
+      coinBuffMin = 10;
     } else {
       state.totalSubmissions += 1;
     }
 
     state.sunlight += sunGain;
     state.coins += coinGain;
-    state.boostUntil = Math.max(now, state.boostUntil || 0) + boostMinutes * 60 * 1000;
+    grantTemporaryGrowthBuff(boostMinutes, now);
+    grantTemporaryCoinBuff(coinBuffPct, coinBuffMin, now);
 
     // Open 1-hour Smart Study Action Window (NO rigid 5-min Pomodoro break!)
     // + persistent watering charges (cap 15) + Chest drop for HUGE epic/rich homework!
@@ -8337,7 +8629,7 @@
     saveState();
 
     spawnFx(50, 29, `${crit ? '🌟 КРИТ! ' : `${cfg.label} · `}+${sunGain} ☀️  +${coinGain} 🪙`);
-    spawnFx(50, 41, `💧 +${totalWaters} поливов (+${waterPct}%) · Рост ×2!`);
+    spawnFx(50, 41, `💧 +${totalWaters} поливов · 🌱 ×2 (${boostMinutes}м) · ${coinBuffPct >= 1 ? '🪙 ×2' : `🪙 +${Math.round(coinBuffPct * 100)}%`} (${coinBuffMin}м)`);
     if (streakRes.cleanedWindows) {
       spawnFx(50, 52, '✨ Окна оранжереи снова сияют!');
     }
@@ -8587,9 +8879,9 @@
         coins: 95,
         water: 4,
         xp: 80,
-        boostMin: 45,
-        coinBuffPct: 0.35,
-        coinBuffMin: 60,
+        boostMin: 25,
+        coinBuffPct: 1.0,
+        coinBuffMin: 30,
         catTrust: 5,
         chest: 'next'
       };
@@ -8601,9 +8893,9 @@
         coins: 60,
         water: 3,
         xp: 50,
-        boostMin: 30,
-        coinBuffPct: 0.25,
-        coinBuffMin: 45,
+        boostMin: 15,
+        coinBuffPct: 0.5,
+        coinBuffMin: 20,
         catTrust: 0,
         chest: 'next'
       };
@@ -8615,7 +8907,7 @@
         coins: 35,
         water: 2,
         xp: 30,
-        boostMin: 15,
+        boostMin: 10,
         coinBuffPct: 0,
         coinBuffMin: 0,
         catTrust: 0,
@@ -8716,12 +9008,10 @@
       state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + plan.water);
     }
     if (plan.boostMin > 0) {
-      state.boostUntil = Math.max(now, state.boostUntil || 0) + plan.boostMin * 60 * 1000;
+      grantTemporaryGrowthBuff(plan.boostMin, now);
     }
     if (plan.coinBuffPct > 0 && plan.coinBuffMin > 0) {
-      const remainingMs = Math.max(0, (state.quizCoinBuffUntil || 0) - now);
-      state.quizCoinBuffUntil = now + Math.max(remainingMs, plan.coinBuffMin * 60 * 1000);
-      state.quizCoinBuffPct = Math.max(state.quizCoinBuffPct || 0, plan.coinBuffPct);
+      grantTemporaryCoinBuff(plan.coinBuffPct, plan.coinBuffMin, now);
     }
     if (plan.catTrust > 0) {
       Object.keys(CATS).forEach((id) => {
@@ -8859,7 +9149,7 @@
           </button>
         </div>
       ` : `
-        <p class="quiz-hint-bar">🎁 3/5 → +рост ×2 · 4/5 → +25% 🪙 и Уютный сундук · 5/5 → +35% 🪙, +5 ♥ котам и Редкий сундук</p>
+        <p class="quiz-hint-bar">🎁 3/5 → +10м рост ×2 · 4/5 → +15м рост ×2, 🪙 +50% (20м) и Сундук · 5/5 → +25м рост ×2, 🪙 ×2 (30м), +5 ♥ котам и Сундук</p>
       `}
     `;
 
