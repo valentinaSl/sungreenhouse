@@ -6545,33 +6545,42 @@
           head.textContent = `Выбери угощение (печенье с кухни или ${CAT_TREAT_COST_QTY} шт. из корзинки):`;
           pickerEl.appendChild(head);
 
-          // Special Gourmet Cat Treat from Kitchen!
+          // Special Gourmet Cat Treat from Kitchen (only if owned!)
           const catTreatCount = state.dishes?.catTreat || 0;
-          const treatOpt = document.createElement('button');
-          treatOpt.type = 'button';
-          treatOpt.className = 'treat-option is-fav';
-          treatOpt.disabled = catTreatCount <= 0;
-          treatOpt.innerHTML = `
-            <img src="./assets/dish-cattreat.png" alt="Печенье для котов" />
-            <div class="treat-option-info">
-              <strong>Печенье с кухни <span class="treat-fav-badge">🍲 Супер-лакомство</span></strong>
-              <span>На кухне: ${catTreatCount} шт. · гостит 60м</span>
-            </div>
-            <span class="treat-trust-pill">+18 ♥</span>
-          `;
-          treatOpt.addEventListener('click', () => feedCatWithGourmetTreat(cat.id));
-          pickerEl.appendChild(treatOpt);
+          let shownAny = false;
+          if (catTreatCount > 0) {
+            shownAny = true;
+            const treatOpt = document.createElement('button');
+            treatOpt.type = 'button';
+            treatOpt.className = 'treat-option is-fav';
+            treatOpt.innerHTML = `
+              <img src="./assets/dish-cattreat.png" alt="Печенье для котов" />
+              <div class="treat-option-info">
+                <strong>Печенье с кухни <span class="treat-fav-badge">🍲 Супер-лакомство</span></strong>
+                <span>На кухне: ${catTreatCount} шт. · гостит 60м</span>
+              </div>
+              <span class="treat-trust-pill">+18 ♥</span>
+            `;
+            treatOpt.addEventListener('click', () => feedCatWithGourmetTreat(cat.id));
+            pickerEl.appendChild(treatOpt);
+          }
 
-          // Favorite first, then unlocked or owned-in-basket plants sorted by grow time ascending
-          const orderedPlants = Object.values(PLANTS)
-            .filter((p) => isPlantUnlocked(p.id) || (state.basket[p.id] || 0) > 0)
+          // Only plants currently in basket (> 0): favorite first, then enough-to-feed (>= 3) first, then grow time
+          const ownedPlants = Object.values(PLANTS)
+            .filter((p) => (state.basket[p.id] || 0) > 0)
             .sort((a, b) => {
+              const aReady = (state.basket[a.id] || 0) >= CAT_TREAT_COST_QTY ? 1 : 0;
+              const bReady = (state.basket[b.id] || 0) >= CAT_TREAT_COST_QTY ? 1 : 0;
+              if (a.id === cat.favPlant && aReady) return -1;
+              if (b.id === cat.favPlant && bReady) return 1;
+              if (aReady !== bReady) return bReady - aReady;
               if (a.id === cat.favPlant) return -1;
               if (b.id === cat.favPlant) return 1;
               return a.growSec - b.growSec;
             });
 
-          orderedPlants.forEach((plant) => {
+          ownedPlants.forEach((plant) => {
+            shownAny = true;
             const count = state.basket[plant.id] || 0;
             const eff = getTreatEffect(cat.id, plant.id);
             const canGive = count >= CAT_TREAT_COST_QTY;
@@ -6590,6 +6599,13 @@
             opt.addEventListener('click', () => feedCat(cat.id, plant.id));
             pickerEl.appendChild(opt);
           });
+
+          if (!shownAny) {
+            const emptyHint = document.createElement('div');
+            emptyHint.className = 'treat-picker-head';
+            emptyHint.textContent = `В корзинке пока пусто — вырасти урожай в оранжерее (нужно ${CAT_TREAT_COST_QTY} шт.) или испеки печенье на кухне.`;
+            pickerEl.appendChild(emptyHint);
+          }
         }
 
         drawerBodyEl.appendChild(card);
