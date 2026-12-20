@@ -420,7 +420,7 @@
       chestTier: 'wood',
       title: 'Чайный мечтатель в лягушачьем капюшоне',
       img: './assets/cat-secret1.png',
-      spot: { left: '14.5%', bottom: '13.5%', width: '8.8%' },
+      spot: { left: '28.0%', bottom: '6.5%', width: '8.8%' },
       sadFace: { x: 45.0, y: 36.5, w: 38 },
       favPlant: 'chamomile',
       lureSunCost: 52,
