@@ -421,7 +421,7 @@
       title: 'Чайный мечтатель в лягушачьем капюшоне',
       img: './assets/cat-secret1.png',
       sadImg: './assets/cat-secret1-sad.png',
-      spot: { left: '28.0%', bottom: '6.5%', width: '8.8%' },
+      spot: { left: '22.0%', bottom: '6.5%', width: '8.4%' },
       favPlant: 'chamomile',
       lureSunCost: 52,
       passiveCoinsPerMin: 1.7,
