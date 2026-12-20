@@ -709,7 +709,7 @@
     table: [
       { id: 'oak', name: 'Тёплый дуб', price: 0, icon: '🪵', swatch: 'linear-gradient(135deg,#e3bd90,#c49464)', desc: 'Натуральный деревянный садовый стол.' },
       { id: 'gingham', name: 'Розовая скатерть-клетка', price: 160, img: './assets/decor-tablecloth.png', desc: 'Уютная розово-кремовая клетчатая скатерть с кружевом.' },
-      { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/decor-tablecloth.png', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
+      { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/decor-tablecloth-mint.png', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
     ],
     layout: [
       { id: 'diamond', name: 'Классический ромб', price: 0, icon: '💠', swatch: 'linear-gradient(135deg,#faf3e6,#efe0c6)', desc: 'Горшочки аккуратным ромбом на столе (расширяется до сетки 3×3).' },
@@ -728,7 +728,7 @@
       { id: 'vintage_gold', name: 'Золотая лейка с бантом', price: 250, img: './assets/decor-can-gold.png', bonusPct: 2, desc: 'Винтажная медово-золотая лейка (+2% к каждому поливу в перерыве).' }
     ],
     props: [
-      { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/decor-vase.png', desc: 'Поставить фарфоровую вазу с букетом роз на деревянную тумбу.' },
+      { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/decor-vase.png', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
       { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/decor-gh-lantern.png', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' }
     ]
   };
@@ -792,8 +792,8 @@
       styleLabel: 'Сервировка столиков (повышает чаевые)',
       styles: [
         { id: 'bistro', name: 'Уютное бистро', price: 0, icon: '☕', bonus: 0, swatch: 'linear-gradient(135deg,#f7ead9,#e3ccb0)', desc: 'Классическая сервировка кафе.' },
-        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png', bonus: 0.12, desc: 'Вязаная салфетка, розовый бантик и вазочка с розой на стойке (+12% к чаевым!).' },
-        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png', bonus: 0.22, desc: 'Деревянный поднос с цветочным фарфоровым сервизом на стойке (+22% к чаевым!).' }
+        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
+        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
         { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
@@ -835,7 +835,7 @@
   const HERO_ROOM_SPOTS = {
     greenhouse: { left: '39.5%', bottom: '19.0%', width: '11.2%' },
     kitchen:    { left: '84.5%', bottom: '9.5%',  width: '12.4%' },
-    cafe:       { left: '47.5%', bottom: '20.0%', width: '11.2%' }
+    cafe:       { left: '49.2%', bottom: '20.0%', width: '11.2%' }
   };
 
   // Distinct cozy floor/furniture spots in each room so wandering cats sit naturally & never overlap
@@ -4413,10 +4413,10 @@
         decorLayerEl.appendChild(img);
       } else if (d.outdoorDecor === 'butterflies') {
         [
-          { left: '22%', top: '26%', delay: '0s',    img: './assets/decor-butterfly-pink.png', size: '42px', flip: false },
-          { left: '43%', top: '20%', delay: '-2.4s', img: './assets/decor-butterfly-blue.png', size: '38px', flip: true },
-          { left: '61%', top: '24%', delay: '-4.2s', img: './assets/decor-butterfly-pink.png', size: '36px', flip: true },
-          { left: '80%', top: '29%', delay: '-1.3s', img: './assets/decor-butterfly-blue.png', size: '44px', flip: false }
+          { left: '23.5%', top: '32%', delay: '0s',    img: './assets/decor-butterfly-pink.png', size: '33px', flip: false },
+          { left: '44.5%', top: '29%', delay: '-2.4s', img: './assets/decor-butterfly-blue.png', size: '31px', flip: true },
+          { left: '56.5%', top: '33%', delay: '-4.2s', img: './assets/decor-butterfly-pink.png', size: '29px', flip: true },
+          { left: '80.5%', top: '29%', delay: '-1.3s', img: './assets/decor-butterfly-blue.png', size: '34px', flip: false }
         ].forEach((s) => {
           const el = document.createElement('img');
           el.className = `painted-butterfly${s.flip ? ' flipped' : ''}`;
@@ -4430,22 +4430,37 @@
         });
       } else if (d.outdoorDecor === 'fireflies') {
         [
-          { left: '18%', top: '24%', delay: '0s', glyph: '✨' },
-          { left: '34%', top: '18%', delay: '-1.8s', glyph: '🌟' },
-          { left: '52%', top: '22%', delay: '-3.4s', glyph: '✨' },
-          { left: '70%', top: '17%', delay: '-0.9s', glyph: '🌟' },
-          { left: '84%', top: '27%', delay: '-2.6s', glyph: '✨' }
+          { left: '19%', top: '25%', size: 8,  delay: '0s',    dur: '5.4s' },
+          { left: '26%', top: '36%', size: 6,  delay: '-1.9s', dur: '6.2s' },
+          { left: '35%', top: '22%', size: 9,  delay: '-3.1s', dur: '5.8s' },
+          { left: '44%', top: '28%', size: 7,  delay: '-0.8s', dur: '6.6s' },
+          { left: '52%', top: '19%', size: 8,  delay: '-2.4s', dur: '5.2s' },
+          { left: '58%', top: '34%', size: 6,  delay: '-4.1s', dur: '6.0s' },
+          { left: '66%', top: '23%', size: 9,  delay: '-1.4s', dur: '5.6s' },
+          { left: '74%', top: '31%', size: 7,  delay: '-3.7s', dur: '6.4s' },
+          { left: '81%', top: '21%', size: 8,  delay: '-0.5s', dur: '5.9s' },
+          { left: '87%', top: '35%', size: 6,  delay: '-2.8s', dur: '6.1s' },
+          { left: '39%', top: '14%', size: 7,  delay: '-4.5s', dur: '5.5s' },
+          { left: '71%', top: '15%', size: 7,  delay: '-1.1s', dur: '6.3s' }
         ].forEach((s) => {
           const el = document.createElement('span');
-          el.className = 'decor-ambient-particle';
+          el.className = 'decor-firefly-orb';
           el.style.left = s.left;
           el.style.top = s.top;
+          el.style.width = `${s.size}px`;
+          el.style.height = `${s.size}px`;
           el.style.animationDelay = s.delay;
-          el.textContent = s.glyph;
+          el.style.animationDuration = s.dur;
           decorLayerEl.appendChild(el);
         });
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('woven_rug')) {
+        const glow = document.createElement('div');
+        glow.className = 'decor-lantern-glow';
+        decorLayerEl.appendChild(glow);
+        const sh = document.createElement('div');
+        sh.className = 'decor-ground-shadow shadow-gh-lantern';
+        decorLayerEl.appendChild(sh);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-gh-lantern';
         img.src = './assets/decor-gh-lantern.png';
@@ -4455,11 +4470,14 @@
       if (d.tableStyle === 'gingham' || d.tableStyle === 'mint_lace') {
         const img = document.createElement('img');
         img.className = `decor-prop decor-tablecloth${d.tableStyle === 'mint_lace' ? ' mint' : ''}`;
-        img.src = './assets/decor-tablecloth.png';
+        img.src = d.tableStyle === 'mint_lace' ? './assets/decor-tablecloth-mint.png' : './assets/decor-tablecloth.png';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('vase_roses')) {
+        const sh = document.createElement('div');
+        sh.className = 'decor-ground-shadow shadow-gh-vase';
+        decorLayerEl.appendChild(sh);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-vase';
         img.src = './assets/decor-vase.png';
@@ -4467,6 +4485,9 @@
         decorLayerEl.appendChild(img);
       }
       if (d.wateringCanSkin === 'pink_porcelain' || d.wateringCanSkin === 'vintage_gold') {
+        const sh = document.createElement('div');
+        sh.className = 'decor-ground-shadow shadow-gh-can';
+        decorLayerEl.appendChild(sh);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-can';
         img.src = d.wateringCanSkin === 'vintage_gold' ? './assets/decor-can-gold.png' : './assets/decor-can-pink.png';
@@ -4488,23 +4509,24 @@
       applyGlobalLightClass();
     }
 
-    // Real Hand-Painted Style Upgrade Objects for Bouquets / Kitchen / Cafe (ZERO floating emojis!)
+    // Real Hand-Painted Style Upgrade Objects for Kitchen (Cafe table settings render in foreground of #roomLayer!)
     const stylePropsMap = {
       kitchen: {
-        porcelain: { img: './assets/style-kt-porcelain.png', cls: 'style-prop-kt-porcelain' },
-        copper:    { img: './assets/style-kt-copper.png',    cls: 'style-prop-kt-copper' }
+        porcelain: { img: './assets/style-kt-porcelain.png', cls: 'style-prop-kt-porcelain', shadow: 'shadow-kt-style' },
+        copper:    { img: './assets/style-kt-copper.png',    cls: 'style-prop-kt-copper',    shadow: 'shadow-kt-style' }
       },
       bouquets: {
         silk:  { img: './assets/style-bq-silk.png',  cls: 'style-prop-bq-silk' },
         royal: { img: './assets/style-bq-royal.png', cls: 'style-prop-bq-royal' }
-      },
-      cafe: {
-        lace:      { img: './assets/style-cf-lace.png',      cls: 'style-prop-cf-lace' },
-        porcelain: { img: './assets/style-cf-porcelain.png', cls: 'style-prop-cf-porcelain' }
       }
     };
     const stProp = stylePropsMap[zone]?.[rd.style];
     if (stProp) {
+      if (stProp.shadow) {
+        const sh = document.createElement('div');
+        sh.className = `decor-ground-shadow ${stProp.shadow}`;
+        decorLayerEl.appendChild(sh);
+      }
       const img = document.createElement('img');
       img.className = `decor-prop ${stProp.cls}`;
       img.src = stProp.img;
@@ -4519,10 +4541,10 @@
         if (!propDef) return;
         if (pid === 'butterflies_cafe') {
           [
-            { left: '28%', top: '27%', delay: '0s',    img: './assets/decor-butterfly-blue.png', size: '38px', flip: false },
-            { left: '53%', top: '24%', delay: '-2.2s', img: './assets/decor-butterfly-pink.png', size: '36px', flip: true },
-            { left: '77%', top: '22%', delay: '-4.0s', img: './assets/decor-butterfly-blue.png', size: '40px', flip: true },
-            { left: '91%', top: '31%', delay: '-1.2s', img: './assets/decor-butterfly-pink.png', size: '38px', flip: false }
+            { left: '29.2%', top: '28.5%', delay: '0s',    img: './assets/decor-butterfly-blue.png', size: '30px', flip: false },
+            { left: '53.2%', top: '27.5%', delay: '-2.2s', img: './assets/decor-butterfly-pink.png', size: '29px', flip: true },
+            { left: '76.5%', top: '25.0%', delay: '-4.0s', img: './assets/decor-butterfly-blue.png', size: '32px', flip: true },
+            { left: '92.2%', top: '30.0%', delay: '-1.2s', img: './assets/decor-butterfly-pink.png', size: '30px', flip: false }
           ].forEach((s) => {
             const el = document.createElement('img');
             el.className = `painted-butterfly${s.flip ? ' flipped' : ''}`;
@@ -4534,65 +4556,72 @@
             el.style.animationDelay = s.delay;
             decorLayerEl.appendChild(el);
           });
-        } else if (pid === 'petals_shower') {
-          [
-            { left: '24%', top: '22%', delay: '0s', glyph: '🌸' },
-            { left: '42%', top: '30%', delay: '-1.7s', glyph: '🌷' },
-            { left: '61%', top: '19%', delay: '-3.1s', glyph: '🌸' },
-            { left: '77%', top: '28%', delay: '-0.8s', glyph: '✨' },
-            { left: '86%', top: '38%', delay: '-2.4s', glyph: '🌸' }
-          ].forEach((s) => {
-            const el = document.createElement('span');
-            el.className = 'decor-ambient-particle';
-            el.style.left = s.left;
-            el.style.top = s.top;
-            el.style.animationDelay = s.delay;
-            el.textContent = s.glyph;
-            decorLayerEl.appendChild(el);
-          });
         } else if (pid === 'herb_sparkles') {
           [
-            { left: '22%', top: '34%', delay: '0s', glyph: '✨' },
-            { left: '38%', top: '26%', delay: '-1.5s', glyph: '🌿' },
-            { left: '56%', top: '32%', delay: '-2.9s', glyph: '✨' },
-            { left: '74%', top: '24%', delay: '-0.7s', glyph: '🌟' },
-            { left: '82%', top: '42%', delay: '-3.6s', glyph: '🌿' }
+            { left: '22%', top: '36%', size: 7, delay: '0s',    dur: '5.6s', kind: 'gold' },
+            { left: '34%', top: '24%', size: 6, delay: '-1.5s', dur: '6.2s', kind: 'herb' },
+            { left: '44%', top: '30%', size: 8, delay: '-2.9s', dur: '5.4s', kind: 'gold' },
+            { left: '53%', top: '46%', size: 6, delay: '-0.7s', dur: '6.0s', kind: 'cinnamon' },
+            { left: '61%', top: '42%', size: 8, delay: '-3.6s', dur: '5.8s', kind: 'gold' },
+            { left: '70%', top: '47%', size: 7, delay: '-2.1s', dur: '6.4s', kind: 'cinnamon' },
+            { left: '76%', top: '33%', size: 6, delay: '-4.3s', dur: '5.5s', kind: 'herb' },
+            { left: '83%', top: '26%', size: 7, delay: '-1.2s', dur: '6.1s', kind: 'gold' },
+            { left: '48%', top: '52%', size: 5, delay: '-3.1s', dur: '5.9s', kind: 'gold' },
+            { left: '67%', top: '29%', size: 6, delay: '-0.4s', dur: '6.3s', kind: 'herb' }
           ].forEach((s) => {
             const el = document.createElement('span');
-            el.className = 'decor-ambient-particle';
+            el.className = `decor-spice-mote spice-${s.kind}`;
             el.style.left = s.left;
             el.style.top = s.top;
+            el.style.width = `${s.size}px`;
+            el.style.height = `${s.size}px`;
             el.style.animationDelay = s.delay;
-            el.textContent = s.glyph;
+            el.style.animationDuration = s.dur;
             decorLayerEl.appendChild(el);
           });
         } else if (pid === 'fairy_lights_cafe') {
-          const strand = document.createElement('div');
-          strand.className = 'decor-fairy-strand';
-          for (let i = 0; i < 11; i += 1) {
-            const bulb = document.createElement('span');
-            bulb.className = 'decor-fairy-bulb';
-            bulb.style.marginTop = `${Math.round(Math.sin((i / 10) * Math.PI) * 24)}px`;
-            bulb.style.animationDelay = `${(-i * 0.35).toFixed(2)}s`;
-            strand.appendChild(bulb);
-          }
-          decorLayerEl.appendChild(strand);
-        } else if (pid === 'fireflies_home') {
-          [
-            { left: '36%', top: '28%', delay: '0s', glyph: '✨' },
-            { left: '49%', top: '22%', delay: '-1.6s', glyph: '🌟' },
-            { left: '61%', top: '31%', delay: '-3.2s', glyph: '✨' },
-            { left: '54%', top: '40%', delay: '-0.9s', glyph: '✨' }
-          ].forEach((s) => {
-            const el = document.createElement('span');
-            el.className = 'decor-ambient-particle';
-            el.style.left = s.left;
-            el.style.top = s.top;
-            el.style.animationDelay = s.delay;
-            el.textContent = s.glyph;
-            decorLayerEl.appendChild(el);
-          });
+          const wrap = document.createElement('div');
+          wrap.className = 'decor-fairy-svg-wrap';
+          const bulbs = [
+            { x: 140, y: 122, d: 0 },   { x: 205, y: 146, d: 0.4 }, { x: 275, y: 156, d: 0.9 }, { x: 345, y: 144, d: 1.4 },
+            { x: 420, y: 124, d: 1.8 }, { x: 492, y: 148, d: 2.2 }, { x: 565, y: 158, d: 0.6 }, { x: 635, y: 145, d: 1.1 },
+            { x: 705, y: 120, d: 1.6 }, { x: 775, y: 138, d: 2.0 }, { x: 845, y: 142, d: 0.3 }, { x: 912, y: 118, d: 0.8 },
+            { x: 978, y: 84,  d: 1.3 }
+          ];
+          const bulbMarkup = bulbs.map((b) => `
+            <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
+              <circle cx="${b.x}" cy="${b.y}" r="18" fill="url(#cafeFairyHalo)" opacity="0.65" />
+              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.4" ry="4.8" fill="#fff7d6" stroke="rgba(164,122,64,0.45)" stroke-width="0.9" />
+              <circle cx="${b.x}" cy="${b.y + 2}" r="1.8" fill="#ffffff" />
+            </g>
+          `).join('');
+          wrap.innerHTML = `
+            <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
+              <defs>
+                <radialGradient id="cafeFairyHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff4bf" stop-opacity="0.92" />
+                  <stop offset="48%" stop-color="#ffd878" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#ffd878" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <path d="M 88 94 Q 252 178 408 112 Q 558 182 698 110 Q 842 164 1020 56" stroke="rgba(116, 86, 62, 0.52)" stroke-width="2.2" stroke-linecap="round" fill="none" />
+              ${bulbMarkup}
+            </svg>
+          `;
+          decorLayerEl.appendChild(wrap);
         } else if (propDef.img) {
+          if (pid === 'bakery_stand') {
+            const sh = document.createElement('div');
+            sh.className = 'decor-ground-shadow shadow-kt-cakestand';
+            decorLayerEl.appendChild(sh);
+          } else if (pid === 'cafe_gramophone') {
+            const glow = document.createElement('div');
+            glow.className = 'decor-lamp-glow';
+            decorLayerEl.appendChild(glow);
+            const sh = document.createElement('div');
+            sh.className = 'decor-ground-shadow shadow-cf-lamp';
+            decorLayerEl.appendChild(sh);
+          }
           const img = document.createElement('img');
           img.className = `decor-prop ${propDef.css || ''}`;
           img.src = propDef.img;
@@ -5979,12 +6008,12 @@
         roomLayerEl.appendChild(spot);
       });
 
-      // 2. Finished dishes neatly plated ON the wooden kitchen island tabletop in matched 3/4 perspective!
+      // 2. Finished dishes neatly plated in the sunlit middle of the wooden kitchen island (100% clear of cakestand & tableware!)
       const islandTableSpots = [
-        { left: '55.4%', bottom: '36.8%', width: '6.3%', zIndex: 16 },
-        { left: '66.0%', bottom: '39.4%', width: '5.8%', zIndex: 15 },
-        { left: '75.2%', bottom: '41.6%', width: '5.3%', zIndex: 14 },
-        { left: '61.2%', bottom: '43.4%', width: '5.1%', zIndex: 13 }
+        { left: '57.5%', bottom: '36.8%', width: '5.4%', zIndex: 16 },
+        { left: '65.5%', bottom: '39.2%', width: '5.2%', zIndex: 15 },
+        { left: '59.5%', bottom: '42.8%', width: '4.9%', zIndex: 14 },
+        { left: '66.2%', bottom: '44.2%', width: '4.7%', zIndex: 13 }
       ];
       const cooked = Object.entries(state.dishes || {}).filter(([, qty]) => qty > 0);
       cooked.slice(0, islandTableSpots.length).forEach(([id, qty], idx) => {
@@ -6145,6 +6174,37 @@
         const gSprite = wrap.querySelector('.cafe-guest-sprite');
         if (gSprite) gSprite.style.animationDelay = `-${(idx * 1.45).toFixed(2)}s`;
       });
+
+      // Foreground Table Settings on BOTH round wooden cafe tables (in front of seated guests, behind hover order bubbles!)
+      const cafeRd = getEffectiveRoomDecor('cafe');
+      const cafeTablePresets = {
+        lace: {
+          img: './assets/style-cf-lace.png',
+          spots: [
+            { left: '65.2%', bottom: '38.0%', width: '4.8%' },
+            { left: '79.4%', bottom: '28.4%', width: '6.4%' }
+          ]
+        },
+        porcelain: {
+          img: './assets/style-cf-porcelain.png',
+          spots: [
+            { left: '65.2%', bottom: '38.2%', width: '5.8%' },
+            { left: '79.6%', bottom: '28.6%', width: '8.0%' }
+          ]
+        }
+      };
+      const tableStylePreset = cafeTablePresets[cafeRd?.style];
+      if (tableStylePreset) {
+        tableStylePreset.spots.forEach((sp) => {
+          const holder = document.createElement('div');
+          holder.className = `cafe-table-decor-prop style-${cafeRd.style}`;
+          holder.style.left = sp.left;
+          holder.style.bottom = sp.bottom;
+          holder.style.width = sp.width;
+          holder.innerHTML = `<img src="${tableStylePreset.img}" alt="" draggable="false" />`;
+          roomLayerEl.appendChild(holder);
+        });
+      }
 
       if (!anyGuest) {
         const nowCafe = Date.now();
