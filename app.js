@@ -1,7 +1,16 @@
 (() => {
   'use strict';
 
-  const SAVE_KEY = 'sun_greenhouse_save_v2';
+  const CLOUD_SLOT_KEY = (() => {
+    try {
+      const p = new URLSearchParams(location.search).get('slot');
+      if (p && /^[a-zA-Z0-9_-]{3,40}$/.test(p)) return p;
+    } catch {}
+    return 'valya_main';
+  })();
+  const SAVE_KEY = CLOUD_SLOT_KEY === 'valya_main'
+    ? 'sun_greenhouse_save_v2'
+    : `sun_greenhouse_save_v2__${CLOUD_SLOT_KEY}`;
   const API_KEY_STORAGE = 'sun_greenhouse_gemini_key';
   const VERIFY_ENDPOINT = 'https://ejvtqymqxwasdcsgnpwq.supabase.co/functions/v1/greenhouse-verify';
   // Сохранение прогресса включено — вся учёба и прогресс оранжереи сохраняются локально
@@ -1393,6 +1402,7 @@
         lastRewardDay: typeof parsed.streak?.lastRewardDay === 'string' ? parsed.streak.lastRewardDay : null
       };
       merged.urgentOrder = parsed.urgentOrder && typeof parsed.urgentOrder === 'object' ? { ...parsed.urgentOrder } : null;
+      merged.cloudRestoreId = Math.max(0, Number(parsed.cloudRestoreId) || 0);
       const basketTotal = Object.values(merged.basket).reduce((a, b) => a + (Number(b) || 0), 0);
       merged.totalHarvests = Math.max(Number(parsed.totalHarvests || 0), Math.floor(basketTotal / 2));
       if (!Array.isArray(merged.pots) || merged.pots.length !== 4) {
@@ -1472,13 +1482,6 @@
     }
   }
 
-  const CLOUD_SLOT_KEY = (() => {
-    try {
-      const p = new URLSearchParams(location.search).get('slot');
-      if (p && /^[a-zA-Z0-9_-]{3,40}$/.test(p)) return p;
-    } catch {}
-    return 'valya_main';
-  })();
   let cloudSyncTimer = null;
   let cloudSyncInFlight = false;
   let cloudInitialSynced = false;
@@ -1663,7 +1666,10 @@
         const localUpdated = Number(state.lastTickAt) || 0;
         const cloudUpdated = Number(data.client_updated_at) || 0;
 
+        const localRestoreId = Math.max(0, Number(state.cloudRestoreId) || 0);
+        const cloudRestoreId = Math.max(0, Number(data.state?.cloudRestoreId) || 0);
         const shouldRestoreCloud =
+          cloudRestoreId > localRestoreId ||
           (isFreshEmptyState(state) && !isFreshEmptyState(data.state)) ||
           cloudScore > localScore ||
           (cloudScore === localScore && cloudUpdated > localUpdated + 10000);
