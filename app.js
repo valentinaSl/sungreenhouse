@@ -1316,7 +1316,7 @@
 
   const HERO_OUTFITS = [
     { id: 'cozy',    name: 'Уютный свитер',        badge: '☕ Уютный свитер',  price: 0,   css: 'outfit-cozy',    img: './assets/avatar-outfit-cozy.png?v=101',    desc: 'Тёплый кремовый вязаный свитер, розовая юбка, пушистые тапочки и кружка чая.' },
-    { id: 'florist', name: 'Фартук флориста',      badge: '🌸 Флорист',       price: 0,   css: 'outfit-florist', img: './assets/avatar-outfit-florist.png?v=101', desc: 'Шалфейный льняной фартук с ножницами, букетик цветов и ботиночки.' },
+    { id: 'florist', name: 'Фартук флориста',      badge: '🌸 Флорист',       price: 0,   css: 'outfit-florist', img: './assets/avatar-outfit-florist.png?v=117', desc: 'Шалфейный льняной фартук с ножницами, букетик цветов и ботиночки.' },
     { id: 'barista', name: 'Фартук бариста',       badge: '🥐 Бариста',       price: 0,   css: 'outfit-barista', img: './assets/avatar-outfit-barista.png?v=101', desc: 'Полосатый кофейный фартук, шоколадная юбка, туфельки и чашечка латте.' },
     { id: 'bonnet',  name: 'Розовый кардиган и платье', badge: '🎀 Нежное платье', price: 95,  css: 'outfit-florist', img: './assets/avatar-outfit-bonnet.png?v=101',  desc: 'Розовый вязаный кардиган поверх кружевного платья, сердечко и тапочки-зайки.' },
     { id: 'wreath',  name: 'Сарафан с ромашками',  badge: '🌼 Летний сарафан',price: 130, css: 'outfit-cozy',    img: './assets/avatar-outfit-wreath.png?v=101',  desc: 'Солнечный пастельный сарафан с вышитыми ромашками и плетёная корзинка.' },
