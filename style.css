@@ -112,9 +112,9 @@ html, body {
 }
 .scene-stage.theme-winter_frost,
 .scene-stage.room-theme-winter_frost {
-  --scene-light-filter: saturate(0.94) brightness(1.04) hue-rotate(16deg) contrast(1.02);
-  --scene-sprite-filter: saturate(0.96) brightness(1.02);
-  --scene-wash-bg: radial-gradient(circle at 50% 18%, rgba(226, 245, 255, 0.30) 0%, rgba(176, 218, 246, 0.20) 64%, rgba(236, 246, 255, 0.14) 100%);
+  --scene-light-filter: saturate(0.95) brightness(1.01) contrast(1.02);
+  --scene-sprite-filter: saturate(0.97) brightness(1.00);
+  --scene-wash-bg: radial-gradient(circle at 50% 18%, rgba(232, 244, 255, 0.20) 0%, rgba(196, 222, 244, 0.14) 64%, rgba(255, 242, 224, 0.10) 100%);
 }
 .scene-stage.theme-peach_blossom {
   --scene-light-filter: sepia(0.18) hue-rotate(-18deg) saturate(1.2) brightness(1.02);
@@ -134,9 +134,9 @@ html, body {
   --scene-wash-bg: radial-gradient(circle at 56% 24%, rgba(255, 206, 146, 0.28), rgba(238, 152, 128, 0.16) 72%);
 }
 .scene-stage.home-mood-starry {
-  --scene-light-filter: saturate(0.92) hue-rotate(-36deg) brightness(0.83) contrast(1.05);
-  --scene-sprite-filter: saturate(0.88) hue-rotate(-18deg) brightness(0.84) contrast(1.04);
-  --scene-wash-bg: radial-gradient(circle at 50% 22%, rgba(164, 158, 232, 0.26), rgba(88, 92, 164, 0.22) 74%);
+  --scene-light-filter: saturate(0.88) brightness(0.74) hue-rotate(-24deg) contrast(1.08);
+  --scene-sprite-filter: saturate(0.92) brightness(0.82) contrast(1.04);
+  --scene-wash-bg: radial-gradient(circle at 50% 42%, rgba(248, 206, 128, 0.12) 0%, rgba(56, 66, 126, 0.34) 55%, rgba(34, 40, 86, 0.44) 100%);
 }
 .scene-stage.room-theme-blush {
   --scene-light-filter: hue-rotate(-14deg) saturate(1.16) brightness(1.03);
@@ -341,42 +341,167 @@ html, body {
 .decor-prop.room-cafe-cushions { left: 50.3%; bottom: 31.2%; width: 6.4%; height: auto; transform: translateX(-50%); z-index: 9; filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(74, 48, 28, 0.22)); }
 .decor-prop.room-kitchen-catjar { left: 49.4%; top: 38.4%; width: 4.55%; height: auto; transform: none; z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(74, 48, 28, 0.14)); }
 
-/* Weather / Magic Ambient Lighting Overlays (v107 — strictly inside decor-layer below light-wash) */
-.weather-rain-drop {
+/* Outdoor Window-Only Weather Animation (v112 — snow, rain & sakura strictly clipped inside window panes!) */
+.window-weather-pane {
   position: absolute;
-  top: -12%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.window-weather-pane.arch-pane {
+  border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px;
+}
+
+.window-rain-drop {
+  position: absolute;
+  top: -16%;
   width: 1.5px;
-  height: 26px;
+  height: 22px;
   border-radius: 99px;
-  background: linear-gradient(180deg, rgba(220, 240, 255, 0) 0%, rgba(215, 236, 252, 0.56) 65%, rgba(235, 248, 255, 0.8) 100%);
-  transform: rotate(11deg);
+  background: linear-gradient(180deg, rgba(226, 244, 255, 0) 0%, rgba(214, 236, 252, 0.62) 60%, rgba(244, 252, 255, 0.88) 100%);
+  transform: rotate(12deg);
   pointer-events: none;
-  animation: weatherRainFall 1.5s linear infinite;
+  animation: windowRainFall 0.95s linear infinite;
 }
 
-@keyframes weatherRainFall {
-  0%   { transform: translate3d(0, -8vh, 0) rotate(11deg); opacity: 0; }
-  12%  { opacity: 0.72; }
-  88%  { opacity: 0.62; }
-  100% { transform: translate3d(-44px, 108vh, 0) rotate(11deg); opacity: 0; }
+@keyframes windowRainFall {
+  0%   { top: -18%; transform: translateX(6px) rotate(12deg); opacity: 0; }
+  14%  { opacity: 0.78; }
+  86%  { opacity: 0.68; }
+  100% { top: 112%; transform: translateX(-16px) rotate(12deg); opacity: 0; }
 }
 
-.weather-snow-flake {
+.window-snow-flake {
   position: absolute;
-  top: -8%;
+  top: -10%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(226, 244, 255, 0.72) 60%, rgba(226, 244, 255, 0) 100%);
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(232, 246, 255, 0.8) 58%, rgba(232, 246, 255, 0) 100%);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.85);
   pointer-events: none;
-  animation: weatherSnowDrift 7.2s ease-in-out infinite;
+  animation: windowSnowFall 5.2s ease-in-out infinite;
 }
 
-@keyframes weatherSnowDrift {
-  0%   { transform: translate3d(0, -6vh, 0); opacity: 0; }
+@keyframes windowSnowFall {
+  0%   { top: -10%; transform: translateX(0px); opacity: 0; }
+  14%  { opacity: 0.92; }
+  50%  { transform: translateX(10px); opacity: 0.88; }
+  86%  { opacity: 0.82; }
+  100% { top: 108%; transform: translateX(-8px); opacity: 0; }
+}
+
+.window-sakura-petal {
+  position: absolute;
+  top: -10%;
+  width: 7px;
+  height: 5px;
+  border-radius: 80% 20% 80% 20%;
+  background: radial-gradient(circle at 35% 35%, #fff0f5, #f8b4cb 65%, #e58ca9 100%);
+  box-shadow: 0 0 4px rgba(255, 214, 228, 0.65);
+  pointer-events: none;
+  animation: windowSakuraDrift 6.2s ease-in-out infinite;
+}
+
+@keyframes windowSakuraDrift {
+  0%   { top: -10%; transform: translateX(0px) rotate(0deg); opacity: 0; }
   15%  { opacity: 0.88; }
-  50%  { transform: translate3d(18px, 50vh, 0); opacity: 0.85; }
-  85%  { opacity: 0.75; }
-  100% { transform: translate3d(-12px, 106vh, 0); opacity: 0; }
+  50%  { transform: translateX(14px) rotate(110deg); opacity: 0.85; }
+  85%  { opacity: 0.72; }
+  100% { top: 108%; transform: translateX(-10px) rotate(220deg); opacity: 0; }
+}
+
+/* Cozy Warm Lamp, Lantern, Garland & Café Table Candle Lighting (v112 — lit in rain/winter/sunset, off in midnight fireflies!) */
+.wisteria-lantern-glow {
+  position: absolute;
+  width: 11.5%;
+  height: 22%;
+  transform: translate(-50%, -25%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 240, 178, 0.72) 0%, rgba(255, 212, 128, 0.34) 44%, rgba(255, 200, 114, 0) 74%);
+  transition: opacity 0.65s ease;
+  animation: fairyTwinkle 3.4s ease-in-out infinite alternate;
+}
+
+.scene-stage.cozy-lamps-lit .wisteria-lantern-glow {
+  opacity: 0.96;
+}
+
+.scene-stage.cozy-lamps-lit .decor-lantern-glow {
+  width: 15%;
+  height: 23%;
+  background: radial-gradient(circle, rgba(255, 236, 158, 0.66) 0%, rgba(255, 204, 110, 0.30) 48%, rgba(255, 198, 98, 0) 78%);
+}
+
+.scene-stage.cozy-lamps-lit .decor-lamp-glow {
+  width: 16%;
+  height: 25%;
+  background: radial-gradient(circle, rgba(255, 236, 162, 0.68) 0%, rgba(255, 204, 116, 0.30) 48%, rgba(255, 198, 110, 0) 78%);
+}
+
+.scene-stage.cozy-lamps-lit .decor-fairy-svg-wrap {
+  filter: drop-shadow(0 0 12px rgba(255, 218, 128, 0.72)) drop-shadow(0 12px 26px rgba(255, 204, 108, 0.42));
+}
+
+.scene-stage.home-mood-starry .decor-lantern-glow,
+.scene-stage.home-mood-starry .decor-lamp-glow,
+.scene-stage.home-mood-starry .wisteria-lantern-glow {
+  opacity: 0 !important;
+}
+
+/* Café Tabletop Candles (base tables + extra purchased tables!) */
+.cafe-table-candle {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.cafe-table-candle img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(74, 48, 28, 0.2));
+}
+
+.cafe-table-candle.on-extra-table {
+  left: 50%;
+  top: 7.5%;
+  bottom: auto;
+  width: 24%;
+  z-index: 4;
+}
+
+.cafe-candle-glow {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 220%;
+  height: 220%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.46;
+  background: radial-gradient(circle, rgba(255, 236, 162, 0.74) 0%, rgba(255, 204, 118, 0.32) 45%, rgba(255, 196, 104, 0) 75%);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  animation: candleFlickerGlow 2.4s ease-in-out infinite alternate;
+}
+
+.scene-stage.cozy-lamps-lit .cafe-candle-glow {
+  width: 340%;
+  height: 340%;
+  opacity: 0.95;
+  background: radial-gradient(circle, rgba(255, 240, 174, 0.85) 0%, rgba(255, 208, 120, 0.42) 45%, rgba(255, 196, 104, 0) 76%);
+}
+
+@keyframes candleFlickerGlow {
+  0%   { transform: translate(-50%, -50%) scale(0.94); opacity: 0.78; }
+  100% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
 }
 
 /* Cat Head Accessories Overlay (v107 — synced with cat breathing!) */

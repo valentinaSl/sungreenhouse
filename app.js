@@ -706,11 +706,8 @@
     walls: [
       { id: 'honey', name: 'Медовое утро', price: 0, icon: '☀️', swatch: 'linear-gradient(135deg,#fff5d6,#f5d8a8)', desc: 'Тёплый золотистый свет оранжереи по умолчанию.' },
       { id: 'sakura', name: 'Розовый зефир', price: 120, icon: '🌸', swatch: 'linear-gradient(135deg,#ffe2ea,#f8c2d0)', desc: 'Нежный розово-пудровый оттенок стен и стёкол.' },
-      { id: 'sage', name: 'Шалфейный сад', price: 150, icon: '🌿', swatch: 'linear-gradient(135deg,#e2f2e4,#bdd8c2)', desc: 'Свежие ботанические мятно-шалфейные стены.' },
-      { id: 'lavender', name: 'Лавандовый вечер', price: 180, icon: '🪻', swatch: 'linear-gradient(135deg,#ebe2fb,#d2c0f0)', desc: 'Мечтательный сиренево-персиковый свет заката.' },
-      { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Глубокий дождливый сине-бирюзовый свет и мягкие капли дождя в воздухе.' },
-      { id: 'midnight_fireflies', name: 'Полночь со светлячками', price: 230, icon: '✨', swatch: 'linear-gradient(135deg,#4f5b8f,#2a3158)', desc: 'Бархатный сумеречный свет и тёплые золотые светлячки в комнате.' },
-      { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#dff2ff,#a8d4f0)', desc: 'Чистый зимний хрустально-голубой свет и нежные медленные снежинки.' },
+      { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Глубокий дождливый уютный свет, дождик за стёклами и тёплое свечение фонариков.' },
+      { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#e6f3fc,#bfdcf0)', desc: 'Мягкий зимний свет, падающий снег за стёклами и тёплое сияние ламп.' },
       { id: 'peach_blossom', name: 'Персиковый рассвет', price: 220, icon: '🍑', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#ffe2cb,#f8b8b8)', desc: 'Редкий тёплый абрикосово-розовый рассвет в оранжерее.' },
       { id: 'moonlight_glass', name: 'Лунная оранжерея', price: 320, icon: '🌙', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#c9d8ff,#7f8ed6)', desc: 'Сказочное лунное стекло и серебристое сияние ночи.' }
     ],
@@ -779,12 +776,8 @@
       themes: [
         { id: 'default', name: 'Сливочный прованс', price: 0, icon: '☀️', swatch: 'linear-gradient(135deg,#fff6e0,#ebd8ba)', desc: 'Уютный утренний свет домашней кухни.' },
         { id: 'blush', name: 'Клубничный крем', price: 140, icon: '🍓', swatch: 'linear-gradient(135deg,#ffe4ea,#f6c6d0)', desc: 'Нежный пастельно-розовый свет выпечки.' },
-        { id: 'mint', name: 'Мятная свежесть', price: 170, icon: '🍃', swatch: 'linear-gradient(135deg,#e2f4e6,#b9dcc4)', desc: 'Лёгкий шалфейный уют для чаепитий.' },
-        { id: 'evening', name: 'Вечерняя лампа', price: 210, icon: '🕯️', swatch: 'linear-gradient(135deg,#ece0f8,#d0bde8)', desc: 'Мягкий тёплый вечерний полумрак на кухне.' },
-        { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Прохладный дождливый свет и мягкие капли за окном кухни.' },
-        { id: 'midnight_fireflies', name: 'Полночь со светлячками', price: 230, icon: '✨', swatch: 'linear-gradient(135deg,#4f5b8f,#2a3158)', desc: 'Глубокий вечерний уют и золотые светлячки на кухне.' },
-        { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#dff2ff,#a8d4f0)', desc: 'Хрустальный зимний свет и мягкие снежинки.' },
-        { id: 'cinnamon', name: 'Коричный очаг', price: 155, icon: '🥨', chestOnly: true, chestTier: 'wood', swatch: 'linear-gradient(135deg,#f8dfc0,#dca272)', desc: 'Ароматный медово-коричный свет домашней пекарни.' }
+        { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Уютный дождливый свет, капли строго за окнами и тёплое сияние фонариков.' },
+        { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#e6f3fc,#bfdcf0)', desc: 'Свежий зимний свет и мягкий падающий снег строго за окнами кухни.' }
       ],
       styleLabel: 'Посуда и подача (повышают цену блюд)',
       styles: [
@@ -793,10 +786,10 @@
         { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=88', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
       ],
       props: [
+        { id: 'kitchen_fairy_lights', name: 'Тёплая гирлянда-фонарики', price: 175, icon: '✨', swatch: 'linear-gradient(135deg,#fff5d6,#f7cf86)', desc: 'Уютная нить тёплых золотых фонариков под балками кухни — мягко освещает комнату в дождь, снег и на закате.' },
         { id: 'kitchen_cat_jar', name: 'Баночка с печеньем для котиков', price: 160, img: './assets/decor-kt-catjar.png?v=107', css: 'room-kitchen-catjar', desc: 'Стеклянная баночка с розовой крышкой-ушками и печеньками-рыбками на столешнице.' },
         { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=88', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
-        { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=88', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
-        { id: 'herb_sparkles', name: 'Искры трав и корицы', price: 195, icon: '🌿', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#e8f6df,#fff2c6)', desc: 'Тёплые золотые искры и веточки трав в воздухе кухни.' }
+        { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=88', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' }
       ]
     },
     cafe: {
@@ -805,11 +798,8 @@
       themes: [
         { id: 'default', name: 'Солнечная терраса', price: 0, icon: '☀️', swatch: 'linear-gradient(135deg,#fff5db,#eed7b0)', desc: 'Классическое дневное освещение кофейни.' },
         { id: 'golden', name: 'Медовый закат', price: 150, icon: '🌅', swatch: 'linear-gradient(135deg,#ffe6b8,#f0b672)', desc: 'Романтичный золотой свет на столиках.' },
-        { id: 'lavender', name: 'Сиреневый вечер', price: 190, icon: '🪻', swatch: 'linear-gradient(135deg,#ece2fb,#cfb8f0)', desc: 'Мечтательная вечерняя атмосфера.' },
-        { id: 'mint', name: 'Садовая прохлада', price: 165, icon: '🌿', swatch: 'linear-gradient(135deg,#e2f3e6,#badcc2)', desc: 'Свежий зелёный оттенок плюща.' },
-        { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Уютная дождливая прохлада и мягкие капельки в кафешке.' },
-        { id: 'midnight_fireflies', name: 'Полночь со светлячками', price: 230, icon: '✨', swatch: 'linear-gradient(135deg,#4f5b8f,#2a3158)', desc: 'Ночная кофейня в бархатных сумерках с золотыми светлячками.' },
-        { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#dff2ff,#a8d4f0)', desc: 'Свежий зимний хрустальный свет и нежные снежинки.' },
+        { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Уютная дождливая прохлада, дождик строго за окнами и мягкий свет ламп.' },
+        { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#e6f3fc,#bfdcf0)', desc: 'Мягкий зимний свет, падающий снег строго за окнами и тёплый свет свечек.' },
         { id: 'paris_rose', name: 'Парижская роза', price: 230, icon: '🌹', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#ffe0ec,#e6a8c4)', desc: 'Романтичное розово-кремовое освещение уютной кофейни.' }
       ],
       styleLabel: 'Сервировка столиков (повышает чаевые)',
@@ -819,6 +809,7 @@
         { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=88', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
+        { id: 'cafe_table_candles', name: 'Свечки на столиках гостей', price: 165, img: './assets/decor-cf-candle.png?v=112', desc: 'Уютные горящие свечки на пастельных блюдцах с лавандой на каждом столике кафешки — мягко освещают зал!' },
         { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=107', css: 'room-cafe-cathouse', fg: true, desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
         { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=107', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
         { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=91', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
@@ -866,12 +857,15 @@
     ],
     cafe: [
       { id: 'default', name: 'Летнее кафе',     icon: '☀️', price: 0, img: './assets/bg-cafe.jpg?v=83', desc: 'Классическая солнечная кофейня с зелёным садом.' },
-      { id: 'sakura',  name: 'Весенний Париж',  icon: '🌸', price: 390, img: './assets/bg-cafe-sakura.jpg?v=107', desc: 'За всеми арочными окнами цветёт сакура, а под потолком вьются розовые бутоны.' },
-      { id: 'rain',    name: 'Дождь за окном',  icon: '🌧️', price: 430, img: './assets/bg-cafe-rain.jpg?v=107', desc: 'Уютная дождливая европейская улочка с тёплыми фонарями и гирляндой под потолком.' }
+      { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 390, img: './assets/bg-cafe-sakura.jpg?v=107', desc: 'За всеми арочными окнами цветёт сакура, а под потолком вьются розовые бутоны.' },
+      { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 430, img: './assets/bg-cafe-rain.jpg?v=107', desc: 'Уютная дождливая европейская улочка с тёплыми фонарями и дождиком за окнами.' },
+      { id: 'winter',  name: 'Зимняя сказка',   icon: '❄️', price: 450, img: './assets/bg-cafe-winter.jpg?v=112', desc: 'Заснеженные ели и падающий снег за всеми 4 арочными окнами, тёплые огоньки под потолком.' }
     ],
     kitchen: [
       { id: 'default', name: 'Утренняя кухня',  icon: '☀️', price: 0, img: './assets/bg-kitchen.jpg', desc: 'Светлая солнечная кухня с видом на летнюю оранжерею.' },
-      { id: 'winter',  name: 'Зимняя пекарня',  icon: '❄️', price: 390, img: './assets/bg-kitchen-winter.jpg?v=107', desc: 'Снегопад и заснеженные ёлки за окном и аркой, хвойная гирлянда с огоньками и корицей.' }
+      { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 380, img: './assets/bg-kitchen-sakura.jpg?v=112', desc: 'Пышные розовые ветки сакуры и летящие лепестки за окном кухни и за стеклянной оранжереей.' },
+      { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 410, img: './assets/bg-kitchen-rain.jpg?v=112', desc: 'Тихий дождь за окном и крышей оранжереи, уютные огоньки на арке и тепло от печки.' },
+      { id: 'winter',  name: 'Зимняя пекарня',  icon: '❄️', price: 390, img: './assets/bg-kitchen-winter.jpg?v=107', desc: 'Живой снегопад и заснеженные ёлки за окном и аркой, хвойная гирлянда с огоньками.' }
     ]
   };
 
@@ -5757,9 +5751,9 @@
 
   // ===== Global Base Time-of-Day + Per-Room Custom Purchased/Chest Lighting (v74) =====
   const BASE_GLOBAL_LIGHTS = [
-    { key: 'home:morning', cssClass: 'home-mood-morning', icon: '☀️', name: 'Тёплое утро',   swatch: 'linear-gradient(135deg,#fff6de,#f2dcb2)', isBase: true },
-    { key: 'home:sunset',  cssClass: 'home-mood-sunset',  icon: '🌅', name: 'Розовый закат', swatch: 'linear-gradient(135deg,#ffe2d4,#f6bca8)', isBase: true },
-    { key: 'home:starry',  cssClass: 'home-mood-starry',  icon: '🌙', name: 'Звёздная ночь', swatch: 'linear-gradient(135deg,#dcd4f6,#b6aae0)', isBase: true }
+    { key: 'home:morning', cssClass: 'home-mood-morning', icon: '☀️', name: 'Тёплое утро',            swatch: 'linear-gradient(135deg,#fff6de,#f2dcb2)', isBase: true },
+    { key: 'home:sunset',  cssClass: 'home-mood-sunset',  icon: '🌅', name: 'Розовый закат',          swatch: 'linear-gradient(135deg,#ffe2d4,#f6bca8)', isBase: true },
+    { key: 'home:starry',  cssClass: 'home-mood-starry',  icon: '✨', name: 'Полночь со светлячками', swatch: 'linear-gradient(135deg,#4f5b8f,#2a3158)', isBase: true }
   ];
 
   function isBaseGlobalLightKey(key) {
@@ -5798,6 +5792,7 @@
 
   function resolveGlobalLight(lightKey) {
     const key = typeof lightKey === 'string' ? lightKey : 'home:morning';
+    if (key.endsWith(':midnight_fireflies')) return BASE_GLOBAL_LIGHTS[2];
     const baseHit = BASE_GLOBAL_LIGHTS.find((b) => b.key === key);
     if (baseHit) return baseHit;
     if (key.startsWith('wall:')) {
@@ -5897,7 +5892,7 @@
     saveState();
     if (!silentToast) {
       if (!wasNight && isNowNight) {
-        showToast('🌙 Звёздная ночь для всех комнат: кафешка закрыта до рассвета — тишина, растения и котики');
+        showToast('✨ Полночь со светлячками для всех комнат: кафешка закрыта до рассвета — тишина, светлячки и котики');
       } else if (wasNight && !isNowNight) {
         showToast(`${meta.icon} Время суток для всех комнат: ${meta.name} · кафешка снова открыта!`);
       } else {
@@ -6154,18 +6149,39 @@
     return found?.img || ZONES[z]?.bg || './assets/greenhouse-bg.jpg';
   }
 
-  function appendWeatherAtmosphereEffects(lightClassName) {
+  // Exact window pane cutouts per room so snow / rain / sakura petals animate STRICTLY OUTSIDE the glass (v112!)
+  const ROOM_WINDOW_PANES = {
+    greenhouse: [
+      { left: 17.0, top: 24.5, width: 12.6, height: 37.0, arch: true },
+      { left: 32.0, top: 25.0, width: 16.5, height: 46.5, arch: true },
+      { left: 50.8, top: 26.8, width: 10.6, height: 32.5, arch: true },
+      { left: 63.6, top: 23.8, width: 9.2,  height: 35.5, arch: true },
+      { left: 75.0, top: 16.5, width: 13.6, height: 46.5, arch: true },
+      { left: 91.2, top: 10.0, width: 8.6,  height: 55.0, arch: true },
+      { left: 13.0, top: 0.5,  width: 74.0, height: 18.0, arch: false }
+    ],
+    kitchen: [
+      { left: 30.8, top: 13.2, width: 15.8, height: 32.5, arch: false },
+      { left: 68.5, top: 11.8, width: 26.2, height: 48.0, arch: true }
+    ],
+    cafe: [
+      { left: 24.2, top: 22.0, width: 11.2, height: 22.5, arch: true },
+      { left: 48.3, top: 22.0, width: 10.8, height: 29.8, arch: true },
+      { left: 72.2, top: 18.0, width: 9.2,  height: 36.2, arch: true },
+      { left: 89.2, top: 9.8,  width: 10.6, height: 46.5, arch: true }
+    ]
+  };
+
+  function appendWindowWeatherEffects(zone, lightClassName, roomBgId) {
     if (!decorLayerEl) return;
-    if (lightClassName === 'theme-storm_cozy' || lightClassName === 'room-theme-storm_cozy') {
-      for (let i = 0; i < 24; i += 1) {
-        const drop = document.createElement('span');
-        drop.className = 'weather-rain-drop';
-        drop.style.left = `${(i * 4.3 + (i % 3) * 1.1).toFixed(1)}%`;
-        drop.style.animationDelay = `-${((i * 0.27) % 1.9).toFixed(2)}s`;
-        drop.style.animationDuration = `${(1.25 + (i % 4) * 0.22).toFixed(2)}s`;
-        decorLayerEl.appendChild(drop);
-      }
-    } else if (lightClassName === 'theme-midnight_fireflies' || lightClassName === 'room-theme-midnight_fireflies') {
+    const isMidnightFireflies = (
+      lightClassName === 'home-mood-starry' ||
+      lightClassName === 'theme-midnight_fireflies' ||
+      lightClassName === 'room-theme-midnight_fireflies'
+    );
+
+    // 1. Magical fireflies inside room ONLY for "Полночь со светлячками"
+    if (isMidnightFireflies) {
       const spots = [
         { l: 14, t: 28 }, { l: 22, t: 46 }, { l: 31, t: 22 }, { l: 39, t: 38 }, { l: 47, t: 19 },
         { l: 55, t: 33 }, { l: 64, t: 24 }, { l: 72, t: 42 }, { l: 80, t: 27 }, { l: 88, t: 38 },
@@ -6182,19 +6198,76 @@
         orb.style.animationDuration = `${(4.8 + (idx % 3) * 0.9).toFixed(2)}s`;
         decorLayerEl.appendChild(orb);
       });
-    } else if (lightClassName === 'theme-winter_frost' || lightClassName === 'room-theme-winter_frost') {
-      for (let i = 0; i < 20; i += 1) {
-        const fl = document.createElement('span');
-        fl.className = 'weather-snow-flake';
-        fl.style.left = `${(i * 5.1 + (i % 3) * 1.4).toFixed(1)}%`;
-        const sz = 4 + (i % 4) * 1.6;
-        fl.style.width = `${sz}px`;
-        fl.style.height = `${sz}px`;
-        fl.style.animationDelay = `-${((i * 0.63) % 7.5).toFixed(2)}s`;
-        fl.style.animationDuration = `${(6.2 + (i % 5) * 1.1).toFixed(2)}s`;
-        decorLayerEl.appendChild(fl);
-      }
     }
+
+    // 2. Outdoor weather (snow / rain / sakura petals) clipped STRICTLY inside window panes!
+    let outdoorWeather = null;
+    if (roomBgId === 'winter' || lightClassName === 'theme-winter_frost' || lightClassName === 'room-theme-winter_frost') {
+      outdoorWeather = 'snow';
+    } else if (roomBgId === 'rain' || lightClassName === 'theme-storm_cozy' || lightClassName === 'room-theme-storm_cozy') {
+      outdoorWeather = 'rain';
+    } else if (roomBgId === 'sakura') {
+      outdoorWeather = 'sakura';
+    }
+
+    const panes = ROOM_WINDOW_PANES[zone] || [];
+    if (outdoorWeather && panes.length > 0) {
+      panes.forEach((pane, pIdx) => {
+        const box = document.createElement('div');
+        box.className = `window-weather-pane${pane.arch ? ' arch-pane' : ''}`;
+        box.style.left = `${pane.left}%`;
+        box.style.top = `${pane.top}%`;
+        box.style.width = `${pane.width}%`;
+        box.style.height = `${pane.height}%`;
+
+        const count = outdoorWeather === 'rain'
+          ? Math.max(5, Math.round(pane.width * 0.55))
+          : outdoorWeather === 'snow'
+            ? Math.max(6, Math.round(pane.width * 0.65))
+            : Math.max(3, Math.round(pane.width * 0.3));
+
+        for (let i = 0; i < count; i += 1) {
+          const el = document.createElement('span');
+          const seed = pIdx * 17 + i * 7;
+          if (outdoorWeather === 'snow') {
+            el.className = 'window-snow-flake';
+            const sz = 3.2 + (seed % 4) * 1.15;
+            el.style.width = `${sz}px`;
+            el.style.height = `${sz}px`;
+            el.style.left = `${((i + 0.5) * (100 / count) + ((seed % 5) - 2) * 2.2).toFixed(1)}%`;
+            el.style.animationDelay = `-${((seed * 0.41) % 6.2).toFixed(2)}s`;
+            el.style.animationDuration = `${(4.4 + (seed % 4) * 0.85).toFixed(2)}s`;
+          } else if (outdoorWeather === 'rain') {
+            el.className = 'window-rain-drop';
+            el.style.left = `${((i + 0.4) * (100 / count) + ((seed % 3) - 1) * 2.5).toFixed(1)}%`;
+            el.style.animationDelay = `-${((seed * 0.19) % 1.35).toFixed(2)}s`;
+            el.style.animationDuration = `${(0.85 + (seed % 4) * 0.14).toFixed(2)}s`;
+          } else {
+            el.className = 'window-sakura-petal';
+            el.style.left = `${((i + 0.5) * (100 / count)).toFixed(1)}%`;
+            el.style.animationDelay = `-${((seed * 0.67) % 6.5).toFixed(2)}s`;
+            el.style.animationDuration = `${(5.5 + (seed % 4) * 0.9).toFixed(2)}s`;
+          }
+          box.appendChild(el);
+        }
+        decorLayerEl.appendChild(box);
+      });
+    }
+
+    // 3. Cozy warm lamp/garland/candle illumination class:
+    // Active in dimmed/cozy/rain/winter moods, NEVER in "Полночь со светлячками" (user explicitly loves midnight clean!)
+    const isCozyLampsLit = !isMidnightFireflies && (
+      roomBgId === 'rain' ||
+      roomBgId === 'winter' ||
+      lightClassName === 'home-mood-sunset' ||
+      lightClassName === 'theme-storm_cozy' ||
+      lightClassName === 'room-theme-storm_cozy' ||
+      lightClassName === 'theme-winter_frost' ||
+      lightClassName === 'room-theme-winter_frost' ||
+      lightClassName === 'theme-moonlight_glass' ||
+      lightClassName === 'room-theme-golden'
+    );
+    sceneStageEl.classList.toggle('cozy-lamps-lit', isCozyLampsLit);
   }
 
   function renderDecor(zoneOverride = null) {
@@ -6249,7 +6322,8 @@
       } else {
         applyRoomEffectiveLightClass();
       }
-      appendWeatherAtmosphereEffects(appliedLightClass);
+      const ghBgId = getEffectiveRoomBgId('greenhouse');
+      appendWindowWeatherEffects('greenhouse', appliedLightClass, ghBgId);
       sceneStageEl.classList.add(`pots-${d.potStyle || 'classic'}`);
 
       if (d.outdoorDecor === 'wisteria') {
@@ -6258,6 +6332,22 @@
         img.src = './assets/decor-garland.png?v=92';
         img.alt = '';
         decorLayerEl.appendChild(img);
+        // Warm top lantern light cones & halos when cozy lamps are lit (rain/winter/sunset — never in midnight fireflies!)
+        [
+          { l: '28.0%', t: '26.5%', d: '0s' },
+          { l: '42.0%', t: '19.8%', d: '-0.8s' },
+          { l: '53.0%', t: '29.5%', d: '-1.5s' },
+          { l: '57.6%', t: '23.0%', d: '-0.4s' },
+          { l: '62.5%', t: '28.0%', d: '-1.9s' },
+          { l: '73.8%', t: '12.5%', d: '-1.1s' }
+        ].forEach((ln) => {
+          const glow = document.createElement('div');
+          glow.className = 'wisteria-lantern-glow';
+          glow.style.left = ln.l;
+          glow.style.top = ln.t;
+          glow.style.animationDelay = ln.d;
+          decorLayerEl.appendChild(glow);
+        });
       } else if (d.outdoorDecor === 'butterflies') {
         [
           { left: '23.5%', top: '32%', delay: '0s',    img: './assets/decor-butterfly-pink.png?v=88', size: '33px', flip: false },
@@ -6362,7 +6452,8 @@
     } else {
       applyRoomEffectiveLightClass();
     }
-    appendWeatherAtmosphereEffects(appliedLightClass);
+    const curRoomBgId = getEffectiveRoomBgId(zone);
+    appendWindowWeatherEffects(zone, appliedLightClass, curRoomBgId);
 
     // Real Hand-Painted In-Scene Style Upgrade Objects for Kitchen (baked soft chalk shadows!)
     const stylePropsMap = {
@@ -6411,28 +6502,55 @@
             el.style.animationDelay = s.delay;
             decorLayerEl.appendChild(el);
           });
-        } else if (pid === 'herb_sparkles') {
+        } else if (pid === 'kitchen_fairy_lights') {
+          const wrap = document.createElement('div');
+          wrap.className = 'decor-fairy-svg-wrap kitchen-fairy-wrap';
+          const bulbs = [
+            { x: 110, y: 88,  d: 0.0 }, { x: 190, y: 112, d: 0.5 }, { x: 270, y: 120, d: 1.0 },
+            { x: 350, y: 108, d: 1.5 }, { x: 430, y: 88,  d: 0.3 }, { x: 515, y: 112, d: 0.8 },
+            { x: 600, y: 122, d: 1.3 }, { x: 685, y: 108, d: 1.8 }, { x: 770, y: 92,  d: 0.6 },
+            { x: 855, y: 114, d: 1.1 }, { x: 940, y: 120, d: 1.6 }, { x: 1020, y: 96, d: 2.0 }
+          ];
+          const bulbMarkup = bulbs.map((b) => `
+            <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
+              <circle class="fairy-bulb-halo" cx="${b.x}" cy="${b.y + 4}" r="30" fill="url(#kitchenFairyHalo)" opacity="0.62" />
+              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.4" ry="4.5" fill="#fff6d6" opacity="0.92" filter="url(#kitchenFairySoft)" />
+              <circle cx="${b.x}" cy="${b.y + 2}" r="1.8" fill="#fffef4" opacity="0.96" />
+            </g>
+          `).join('');
+          wrap.innerHTML = `
+            <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
+              <defs>
+                <filter id="kitchenFairySoft" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="0.9" />
+                </filter>
+                <radialGradient id="kitchenFairyHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffefc0" stop-opacity="0.88" />
+                  <stop offset="48%" stop-color="#f7c874" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#f7c874" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <path d="M 60 72 Q 250 156 430 88 Q 610 160 770 92 Q 920 154 1060 78" stroke="rgba(126, 94, 66, 0.36)" stroke-width="1.6" stroke-linecap="round" fill="none" filter="url(#kitchenFairySoft)" />
+              ${bulbMarkup}
+            </svg>
+          `;
+          decorLayerEl.appendChild(wrap);
+        } else if (pid === 'cafe_table_candles') {
+          // Put cozy watercolor candles with live flickering glow on the 2 base café tables (extra purchased tables render theirs directly on top in renderRoomScene!)
           [
-            { left: '22%', top: '36%', size: 7, delay: '0s',    dur: '5.6s', kind: 'gold' },
-            { left: '34%', top: '24%', size: 6, delay: '-1.5s', dur: '6.2s', kind: 'herb' },
-            { left: '44%', top: '30%', size: 8, delay: '-2.9s', dur: '5.4s', kind: 'gold' },
-            { left: '53%', top: '46%', size: 6, delay: '-0.7s', dur: '6.0s', kind: 'cinnamon' },
-            { left: '61%', top: '42%', size: 8, delay: '-3.6s', dur: '5.8s', kind: 'gold' },
-            { left: '70%', top: '47%', size: 7, delay: '-2.1s', dur: '6.4s', kind: 'cinnamon' },
-            { left: '76%', top: '33%', size: 6, delay: '-4.3s', dur: '5.5s', kind: 'herb' },
-            { left: '83%', top: '26%', size: 7, delay: '-1.2s', dur: '6.1s', kind: 'gold' },
-            { left: '48%', top: '52%', size: 5, delay: '-3.1s', dur: '5.9s', kind: 'gold' },
-            { left: '67%', top: '29%', size: 6, delay: '-0.4s', dur: '6.3s', kind: 'herb' }
-          ].forEach((s) => {
-            const el = document.createElement('span');
-            el.className = `decor-spice-mote spice-${s.kind}`;
-            el.style.left = s.left;
-            el.style.top = s.top;
-            el.style.width = `${s.size}px`;
-            el.style.height = `${s.size}px`;
-            el.style.animationDelay = s.delay;
-            el.style.animationDuration = s.dur;
-            decorLayerEl.appendChild(el);
+            { left: '65.4%', bottom: '39.4%', width: '3.2%', delay: '0s' },
+            { left: '81.6%', bottom: '29.8%', width: '3.7%', delay: '-1.3s' }
+          ].forEach((cSpot) => {
+            const cw = document.createElement('div');
+            cw.className = 'cafe-table-candle';
+            cw.style.left = cSpot.left;
+            cw.style.bottom = cSpot.bottom;
+            cw.style.width = cSpot.width;
+            cw.innerHTML = `
+              <span class="cafe-candle-glow" style="animation-delay:${cSpot.delay}" aria-hidden="true"></span>
+              <img src="./assets/decor-cf-candle.png?v=112" alt="" draggable="false" />
+            `;
+            decorLayerEl.appendChild(cw);
           });
         } else if (pid === 'fairy_lights_cafe') {
           const wrap = document.createElement('div');
@@ -8269,6 +8387,8 @@
           chairTurned: { left: '7.4%',  bottom: '5.5%',  width: '11.0%', zIndex: 13 }
         }
       ];
+      const cafePropsNow = getEffectiveRoomDecor('cafe')?.activeProps || [];
+      const hasCafeTableCandles = cafePropsNow.includes('cafe_table_candles');
       for (let ex = 0; ex < tableCount - BASE_CAFE_TABLES; ex += 1) {
         const cfg = extraCafeFurniture[ex];
         if (!cfg) continue;
@@ -8282,7 +8402,11 @@
         tblEl.style.bottom = cfg.table.bottom;
         tblEl.style.width = cfg.table.width;
         tblEl.style.zIndex = String(cfg.table.zIndex);
-        tblEl.innerHTML = '<div class="cafe-furniture-shadow table-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-table.png?v=102" alt="" draggable="false" />';
+        tblEl.innerHTML = `
+          <div class="cafe-furniture-shadow table-sh" aria-hidden="true"></div>
+          <img src="./assets/cafe-extra-table.png?v=102" alt="" draggable="false" />
+          ${hasCafeTableCandles ? `<div class="cafe-table-candle on-extra-table"><span class="cafe-candle-glow" style="animation-delay:-${(ex * 0.9 + 0.5).toFixed(1)}s" aria-hidden="true"></span><img src="./assets/decor-cf-candle.png?v=112" alt="" draggable="false" /></div>` : ''}
+        `;
         roomLayerEl.appendChild(tblEl);
 
         const chrEl = document.createElement('div');
@@ -10587,7 +10711,7 @@
               shopPreview.propsRemove = (shopPreview.propsRemove || []).filter((x) => x !== item.id);
               if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
             }
-            renderDecor(room); renderHud(); renderDrawerContent(); saveState();
+            renderDecor(room); renderRoomScene(room); renderHud(); renderDrawerContent(); saveState();
           });
           drawerBodyEl.appendChild(card);
         });
