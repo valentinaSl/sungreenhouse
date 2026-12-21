@@ -3540,11 +3540,11 @@
   // ===== Ambient Sunlit Dust Motes (abundant, dainty, luminous golden specks) =====
   function initMotes() {
     motesLayerEl.innerHTML = '';
-    for (let i = 0; i < 95; i++) {
+    for (let i = 0; i < 32; i++) {
       const m = document.createElement('div');
       const isSpark = i % 3 === 0;
       m.className = isSpark ? 'mote spark' : 'mote';
-      const size = isSpark ? (2.0 + Math.random() * 1.8) : (2.6 + Math.random() * 2.2);
+      const size = isSpark ? (4.0 + Math.random() * 2.4) : (5.0 + Math.random() * 3.0);
       m.style.width = `${size.toFixed(1)}px`;
       m.style.height = `${size.toFixed(1)}px`;
       m.style.left = `${3 + Math.random() * 94}%`;
@@ -6192,8 +6192,8 @@
         orb.className = 'decor-firefly-orb';
         orb.style.left = `${s.l}%`;
         orb.style.top = `${s.t}%`;
-        orb.style.width = `${6 + (idx % 4)}px`;
-        orb.style.height = `${6 + (idx % 4)}px`;
+        orb.style.width = `${16 + (idx % 4) * 2}px`;
+        orb.style.height = `${16 + (idx % 4) * 2}px`;
         orb.style.animationDelay = `-${(idx * 0.65).toFixed(2)}s`;
         orb.style.animationDuration = `${(4.8 + (idx % 3) * 0.9).toFixed(2)}s`;
         decorLayerEl.appendChild(orb);
@@ -6221,10 +6221,10 @@
         box.style.height = `${pane.height}%`;
 
         const count = outdoorWeather === 'rain'
-          ? Math.max(5, Math.round(pane.width * 0.55))
+          ? Math.min(8, Math.max(4, Math.round(pane.width * 0.28)))
           : outdoorWeather === 'snow'
-            ? Math.max(6, Math.round(pane.width * 0.65))
-            : Math.max(3, Math.round(pane.width * 0.3));
+            ? Math.min(9, Math.max(4, Math.round(pane.width * 0.30)))
+            : Math.min(5, Math.max(2, Math.round(pane.width * 0.16)));
 
         for (let i = 0; i < count; i += 1) {
           const el = document.createElement('span');
@@ -6384,8 +6384,8 @@
           el.className = 'decor-firefly-orb';
           el.style.left = s.left;
           el.style.top = s.top;
-          el.style.width = `${s.size}px`;
-          el.style.height = `${s.size}px`;
+          el.style.width = `${s.size * 2.2}px`;
+          el.style.height = `${s.size * 2.2}px`;
           el.style.animationDelay = s.delay;
           el.style.animationDuration = s.dur;
           decorLayerEl.appendChild(el);
@@ -6513,24 +6513,21 @@
           ];
           const bulbMarkup = bulbs.map((b) => `
             <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
-              <circle class="fairy-bulb-halo" cx="${b.x}" cy="${b.y + 4}" r="30" fill="url(#kitchenFairyHalo)" opacity="0.62" />
-              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.4" ry="4.5" fill="#fff6d6" opacity="0.92" filter="url(#kitchenFairySoft)" />
+              <circle class="fairy-bulb-halo" cx="${b.x}" cy="${b.y + 4}" r="36" fill="url(#kitchenFairyHalo)" opacity="0.62" />
+              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.4" ry="4.5" fill="#fff6d6" opacity="0.92" />
               <circle cx="${b.x}" cy="${b.y + 2}" r="1.8" fill="#fffef4" opacity="0.96" />
             </g>
           `).join('');
           wrap.innerHTML = `
             <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
               <defs>
-                <filter id="kitchenFairySoft" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="0.9" />
-                </filter>
                 <radialGradient id="kitchenFairyHalo" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#ffefc0" stop-opacity="0.88" />
-                  <stop offset="48%" stop-color="#f7c874" stop-opacity="0.34" />
+                  <stop offset="0%" stop-color="#ffefc0" stop-opacity="0.92" />
+                  <stop offset="48%" stop-color="#f7c874" stop-opacity="0.38" />
                   <stop offset="100%" stop-color="#f7c874" stop-opacity="0" />
                 </radialGradient>
               </defs>
-              <path d="M 60 72 Q 250 156 430 88 Q 610 160 770 92 Q 920 154 1060 78" stroke="rgba(126, 94, 66, 0.36)" stroke-width="1.6" stroke-linecap="round" fill="none" filter="url(#kitchenFairySoft)" />
+              <path d="M 60 72 Q 250 156 430 88 Q 610 160 770 92 Q 920 154 1060 78" stroke="rgba(126, 94, 66, 0.36)" stroke-width="1.6" stroke-linecap="round" fill="none" />
               ${bulbMarkup}
             </svg>
           `;
@@ -6563,24 +6560,21 @@
           ];
           const bulbMarkup = bulbs.map((b) => `
             <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
-              <circle cx="${b.x}" cy="${b.y + 2}" r="22" fill="url(#cafeFairyHalo)" opacity="0.58" />
-              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.2" ry="4.2" fill="#fff6d6" opacity="0.88" filter="url(#cafeFairySoft)" />
+              <circle class="fairy-bulb-halo" cx="${b.x}" cy="${b.y + 2}" r="30" fill="url(#cafeFairyHalo)" opacity="0.6" />
+              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.2" ry="4.2" fill="#fff6d6" opacity="0.88" />
               <circle cx="${b.x}" cy="${b.y + 2}" r="1.6" fill="#fffdf2" opacity="0.92" />
             </g>
           `).join('');
           wrap.innerHTML = `
             <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
               <defs>
-                <filter id="cafeFairySoft" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="0.9" />
-                </filter>
                 <radialGradient id="cafeFairyHalo" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fff3c6" stop-opacity="0.78" />
-                  <stop offset="50%" stop-color="#f7cf7e" stop-opacity="0.26" />
+                  <stop offset="0%" stop-color="#fff3c6" stop-opacity="0.86" />
+                  <stop offset="50%" stop-color="#f7cf7e" stop-opacity="0.34" />
                   <stop offset="100%" stop-color="#f7cf7e" stop-opacity="0" />
                 </radialGradient>
               </defs>
-              <path d="M 88 94 Q 252 178 408 112 Q 558 182 698 110 Q 842 164 1020 56" stroke="rgba(126, 94, 66, 0.36)" stroke-width="1.6" stroke-linecap="round" fill="none" filter="url(#cafeFairySoft)" />
+              <path d="M 88 94 Q 252 178 408 112 Q 558 182 698 110 Q 842 164 1020 56" stroke="rgba(126, 94, 66, 0.36)" stroke-width="1.6" stroke-linecap="round" fill="none" />
               ${bulbMarkup}
             </svg>
           `;
@@ -12461,6 +12455,7 @@
       }
     }
 
+    if (document.hidden) return;
     renderHud();
     if (!isShopPreviewActive()) {
       if (state.currentZone === 'greenhouse') {

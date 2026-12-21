@@ -1,7 +1,7 @@
 :root {
   --cream: #fffaf2;
-  --cream-glass: rgba(255, 250, 242, 0.84);
-  --cream-strong: rgba(255, 251, 245, 0.94);
+  --cream-glass: rgba(255, 250, 242, 0.92);
+  --cream-strong: rgba(255, 251, 245, 0.97);
   --blush: #f2c8cc;
   --blush-soft: #fae7e8;
   --rose-deep: #b86670;
@@ -231,16 +231,16 @@ html, body {
   border-radius: 50%;
   pointer-events: none;
   z-index: 10;
-  background: radial-gradient(circle, #fffef4 0%, #ffe694 46%, rgba(255, 214, 112, 0) 100%);
-  box-shadow: 0 0 12px 4px rgba(255, 224, 128, 0.72), 0 0 24px 8px rgba(255, 212, 118, 0.28);
+  background: radial-gradient(circle, #fffef4 0%, #ffe694 34%, rgba(255, 224, 128, 0.42) 58%, rgba(255, 214, 112, 0) 100%);
+  will-change: transform, opacity;
   animation: fireflyDrift 5.8s ease-in-out infinite alternate;
 }
 
 @keyframes fireflyDrift {
-  0%   { transform: translate(-50%, -50%) translate(0px, 0px) scale(0.84); opacity: 0.45; }
-  35%  { transform: translate(-50%, -50%) translate(9px, -10px) scale(1.16); opacity: 0.96; }
-  70%  { transform: translate(-50%, -50%) translate(-7px, -4px) scale(0.92); opacity: 0.62; }
-  100% { transform: translate(-50%, -50%) translate(6px, 7px) scale(1.1); opacity: 0.9; }
+  0%   { transform: translate3d(-50%, -50%, 0) translate3d(0px, 0px, 0) scale(0.92); opacity: 0.45; }
+  35%  { transform: translate3d(-50%, -50%, 0) translate3d(9px, -10px, 0) scale(1.25); opacity: 0.96; }
+  70%  { transform: translate3d(-50%, -50%, 0) translate3d(-7px, -4px, 0) scale(1.0); opacity: 0.62; }
+  100% { transform: translate3d(-50%, -50%, 0) translate3d(6px, 7px, 0) scale(1.18); opacity: 0.9; }
 }
 
 .decor-spice-mote {
@@ -341,12 +341,14 @@ html, body {
 .decor-prop.room-cafe-cushions { left: 50.3%; bottom: 31.2%; width: 6.4%; height: auto; transform: translateX(-50%); z-index: 9; filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(74, 48, 28, 0.22)); }
 .decor-prop.room-kitchen-catjar { left: 49.4%; top: 38.4%; width: 4.55%; height: auto; transform: none; z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(74, 48, 28, 0.14)); }
 
-/* Outdoor Window-Only Weather Animation (v112 — snow, rain & sakura strictly clipped inside window panes!) */
+/* Outdoor Window-Only Weather Animation (v115 — 100% GPU translate3d, zero CPU layout thrashing!) */
 .window-weather-pane {
   position: absolute;
   overflow: hidden;
   pointer-events: none;
   z-index: 2;
+  container-type: size;
+  contain: strict;
 }
 
 .window-weather-pane.arch-pane {
@@ -355,59 +357,59 @@ html, body {
 
 .window-rain-drop {
   position: absolute;
-  top: -16%;
+  top: 0;
   width: 1.5px;
   height: 22px;
   border-radius: 99px;
   background: linear-gradient(180deg, rgba(226, 244, 255, 0) 0%, rgba(214, 236, 252, 0.62) 60%, rgba(244, 252, 255, 0.88) 100%);
-  transform: rotate(12deg);
   pointer-events: none;
+  will-change: transform, opacity;
   animation: windowRainFall 0.95s linear infinite;
 }
 
 @keyframes windowRainFall {
-  0%   { top: -18%; transform: translateX(6px) rotate(12deg); opacity: 0; }
+  0%   { transform: translate3d(6px, -24px, 0) rotate(12deg); opacity: 0; }
   14%  { opacity: 0.78; }
   86%  { opacity: 0.68; }
-  100% { top: 112%; transform: translateX(-16px) rotate(12deg); opacity: 0; }
+  100% { transform: translate3d(-16px, 110cqh, 0) rotate(12deg); opacity: 0; }
 }
 
 .window-snow-flake {
   position: absolute;
-  top: -10%;
+  top: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(232, 246, 255, 0.8) 58%, rgba(232, 246, 255, 0) 100%);
-  box-shadow: 0 0 5px rgba(255, 255, 255, 0.85);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(232, 246, 255, 0.82) 58%, rgba(232, 246, 255, 0) 100%);
   pointer-events: none;
+  will-change: transform, opacity;
   animation: windowSnowFall 5.2s ease-in-out infinite;
 }
 
 @keyframes windowSnowFall {
-  0%   { top: -10%; transform: translateX(0px); opacity: 0; }
+  0%   { transform: translate3d(0px, -12px, 0); opacity: 0; }
   14%  { opacity: 0.92; }
-  50%  { transform: translateX(10px); opacity: 0.88; }
+  50%  { transform: translate3d(10px, 52cqh, 0); opacity: 0.88; }
   86%  { opacity: 0.82; }
-  100% { top: 108%; transform: translateX(-8px); opacity: 0; }
+  100% { transform: translate3d(-8px, 108cqh, 0); opacity: 0; }
 }
 
 .window-sakura-petal {
   position: absolute;
-  top: -10%;
-  width: 7px;
-  height: 5px;
+  top: 0;
+  width: 8px;
+  height: 5.5px;
   border-radius: 80% 20% 80% 20%;
   background: radial-gradient(circle at 35% 35%, #fff0f5, #f8b4cb 65%, #e58ca9 100%);
-  box-shadow: 0 0 4px rgba(255, 214, 228, 0.65);
   pointer-events: none;
+  will-change: transform, opacity;
   animation: windowSakuraDrift 6.2s ease-in-out infinite;
 }
 
 @keyframes windowSakuraDrift {
-  0%   { top: -10%; transform: translateX(0px) rotate(0deg); opacity: 0; }
+  0%   { transform: translate3d(0px, -12px, 0) rotate(0deg); opacity: 0; }
   15%  { opacity: 0.88; }
-  50%  { transform: translateX(14px) rotate(110deg); opacity: 0.85; }
+  50%  { transform: translate3d(14px, 52cqh, 0) rotate(110deg); opacity: 0.85; }
   85%  { opacity: 0.72; }
-  100% { top: 108%; transform: translateX(-10px) rotate(220deg); opacity: 0; }
+  100% { transform: translate3d(-10px, 108cqh, 0) rotate(220deg); opacity: 0; }
 }
 
 /* Cozy Warm Lamp, Lantern, Garland & Café Table Candle Lighting (v112 — lit in rain/winter/sunset, off in midnight fireflies!) */
@@ -441,8 +443,8 @@ html, body {
   background: radial-gradient(circle, rgba(255, 236, 162, 0.68) 0%, rgba(255, 204, 116, 0.30) 48%, rgba(255, 198, 110, 0) 78%);
 }
 
-.scene-stage.cozy-lamps-lit .decor-fairy-svg-wrap {
-  filter: drop-shadow(0 0 12px rgba(255, 218, 128, 0.72)) drop-shadow(0 12px 26px rgba(255, 204, 108, 0.42));
+.scene-stage.cozy-lamps-lit .decor-fairy-svg-wrap .fairy-bulb-halo {
+  opacity: 0.95;
 }
 
 .scene-stage.home-mood-starry .decor-lantern-glow,
@@ -888,21 +890,21 @@ html, body {
   height: 145%;
   transform-origin: top center;
   transform: rotate(24deg);
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 241, 186, 0.34) 0%,
-    rgba(255, 229, 148, 0.16) 48%,
-    rgba(255, 232, 165, 0) 100%
+  background: radial-gradient(
+    ellipse 52% 85% at 50% 18%,
+    rgba(255, 241, 186, 0.32) 0%,
+    rgba(255, 229, 148, 0.14) 48%,
+    rgba(255, 232, 165, 0) 82%
   );
-  filter: blur(10px);
   opacity: 0.45;
-  transition: opacity 0.9s ease, background 0.9s ease;
+  will-change: transform;
+  transition: opacity 0.9s ease;
   animation: beamBreathe 9s ease-in-out infinite;
 }
 
-.beam-1 { left: 16%; width: 14%; animation-delay: 0s; }
-.beam-2 { left: 48%; width: 18%; animation-delay: -3.2s; }
-.beam-3 { left: 74%; width: 16%; animation-delay: -6s; }
+.beam-1 { left: 16%; width: 16%; animation-delay: 0s; }
+.beam-2 { left: 48%; width: 20%; animation-delay: -3.2s; }
+.beam-3 { left: 74%; width: 18%; animation-delay: -6s; }
 
 .golden-wash {
   position: absolute;
@@ -914,11 +916,11 @@ html, body {
 
 .app-shell.sunboost-active .sunbeam {
   opacity: 0.92;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 234, 142, 0.56) 0%,
-    rgba(255, 214, 108, 0.28) 52%,
-    rgba(255, 220, 128, 0) 100%
+  background: radial-gradient(
+    ellipse 54% 88% at 50% 18%,
+    rgba(255, 234, 142, 0.54) 0%,
+    rgba(255, 214, 108, 0.25) 50%,
+    rgba(255, 220, 128, 0) 84%
   );
 }
 
@@ -984,26 +986,25 @@ html, body {
 .mote {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, #fff4c4 48%, rgba(246, 194, 72, 0.72) 78%, rgba(246, 194, 72, 0) 100%);
-  box-shadow: 0 0 6px 1.5px rgba(255, 220, 110, 0.85), 0 0 12px 2px rgba(240, 178, 58, 0.45);
+  background: radial-gradient(circle, #ffffff 0%, #fff4c4 38%, rgba(246, 194, 72, 0.58) 66%, rgba(246, 194, 72, 0) 100%);
+  will-change: transform, opacity;
   animation: moteFloat ease-in-out infinite;
 }
 
 .mote.spark {
-  background: radial-gradient(circle, #ffffff 0%, #ffe694 55%, rgba(235, 168, 48, 0) 100%);
-  box-shadow: 0 0 8px 2px rgba(255, 214, 96, 0.95);
+  background: radial-gradient(circle, #ffffff 0%, #ffe694 45%, rgba(235, 168, 48, 0) 100%);
 }
 
 .app-shell.sunboost-active .mote {
-  box-shadow: 0 0 9px 2px rgba(255, 212, 82, 0.98), 0 0 16px 3px rgba(240, 170, 44, 0.58);
+  background: radial-gradient(circle, #ffffff 0%, #ffe588 44%, rgba(246, 186, 62, 0.65) 72%, rgba(246, 186, 62, 0) 100%);
 }
 
 @keyframes moteFloat {
-  0% { transform: translate(0, 0) scale(0.55); opacity: 0; }
+  0% { transform: translate3d(0, 0, 0) scale(0.55); opacity: 0; }
   18% { opacity: var(--mote-alpha, 0.95); }
-  50% { transform: translate(20px, -46px) scale(1.15); opacity: calc(var(--mote-alpha, 0.95) * 0.65); }
+  50% { transform: translate3d(20px, -46px, 0) scale(1.15); opacity: calc(var(--mote-alpha, 0.95) * 0.65); }
   80% { opacity: var(--mote-alpha, 0.95); }
-  100% { transform: translate(38px, -98px) scale(0.5); opacity: 0; }
+  100% { transform: translate3d(38px, -98px, 0) scale(0.5); opacity: 0; }
 }
 
 .sun-drop {
@@ -1311,6 +1312,7 @@ html, body {
 }
 
 .planter-slot.ready .plant-sprite-wrap {
+  filter: drop-shadow(0 0 12px rgba(247, 201, 103, 0.68));
   animation: readyGlow 1.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 }
 
@@ -1324,14 +1326,8 @@ html, body {
 }
 
 @keyframes readyGlow {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: drop-shadow(0 0 10px rgba(247, 201, 103, 0.52));
-  }
-  to {
-    transform: translate3d(0, -2.5px, 0) scale(1.018);
-    filter: drop-shadow(0 0 18px rgba(247, 201, 103, 0.88));
-  }
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(0, -2.5px, 0) scale(1.022); }
 }
 
 @keyframes waterHop {
@@ -1587,7 +1583,6 @@ html, body {
   padding: 6px 11px 6px 8px;
   border-radius: var(--radius-lg);
   background: var(--cream-glass);
-  backdrop-filter: blur(14px);
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-pill);
 }
@@ -1813,7 +1808,6 @@ html, body {
   padding: 4px 8px;
   border-radius: var(--radius-lg);
   background: var(--cream-glass);
-  backdrop-filter: blur(14px);
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-pill);
   white-space: nowrap;
@@ -1991,7 +1985,6 @@ html, body {
   overflow-y: auto;
   border-radius: var(--radius-lg);
   background: var(--cream-strong);
-  backdrop-filter: blur(18px);
   border: 1px solid var(--border-soft);
   box-shadow: 0 18px 42px rgba(94, 68, 53, 0.22);
   padding: 14px 16px;
@@ -2166,7 +2159,6 @@ html, body {
   width: 318px;
   border-radius: var(--radius-lg);
   background: var(--cream-strong);
-  backdrop-filter: blur(18px);
   border: 1px solid var(--border-soft);
   box-shadow: 0 18px 42px rgba(94, 68, 53, 0.22);
   padding: 14px 16px;
@@ -2342,7 +2334,6 @@ html, body {
   padding: 5px;
   border-radius: var(--radius-pill);
   background: var(--cream-glass);
-  backdrop-filter: blur(16px);
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-soft);
   pointer-events: auto;
@@ -2408,7 +2399,6 @@ html, body {
   max-width: calc(100vw - 40px);
   border-radius: var(--radius-lg);
   background: var(--cream-strong);
-  backdrop-filter: blur(18px);
   border: 1px solid var(--border-soft);
   box-shadow: 0 18px 46px rgba(94, 68, 53, 0.22);
   display: flex;
@@ -3172,8 +3162,8 @@ html, body {
 }
 
 @keyframes chestBtnPulse {
-  0%, 100% { box-shadow: 0 6px 16px rgba(227, 167, 72, 0.28); }
-  50% { box-shadow: 0 6px 24px rgba(242, 184, 72, 0.62); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
 }
 
 .chest-rarity-tag {
@@ -4960,12 +4950,13 @@ html, body {
 .stove-hotspot.ready {
   border-color: transparent;
   background: radial-gradient(circle, rgba(255, 244, 186, 0.44) 0%, rgba(182, 234, 166, 0) 74%);
+  box-shadow: 0 0 22px rgba(246, 206, 98, 0.64);
   animation: stoveReadyGlow 2.4s ease-in-out infinite;
 }
 
 @keyframes stoveReadyGlow {
-  0%, 100% { box-shadow: 0 0 18px rgba(246, 206, 98, 0.52); }
-  50% { box-shadow: 0 0 30px rgba(246, 206, 98, 0.88); }
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.92; }
+  50% { transform: translate(-50%, -50%) scale(1.035); opacity: 1; }
 }
 
 .stove-steam {
