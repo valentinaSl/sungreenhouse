@@ -6915,8 +6915,8 @@
           if (lampGlowLayerEl) {
             const extraTableCount = Math.max(0, getUnlockedCafeTableCount() - BASE_CAFE_TABLES);
             const extraCandleBlooms = [
-              { left: '39.4%', bottom: '24.6%', delay: '-0.5s' },
-              { left: '61.2%', bottom: '24.2%', delay: '-1.4s' }
+              { left: '38.2%', bottom: '33.8%', delay: '-0.5s' },
+              { left: '15.1%', bottom: '30.8%', delay: '-1.4s' }
             ];
             for (let ex = 0; ex < extraTableCount && ex < extraCandleBlooms.length; ex += 1) {
               const eb = document.createElement('div');
