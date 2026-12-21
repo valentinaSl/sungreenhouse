@@ -839,7 +839,7 @@
   const ZONES = {
     greenhouse: { id: 'greenhouse', name: 'Оранжерея', icon: '🌿', bg: './assets/greenhouse-bg.jpg' },
     kitchen:    { id: 'kitchen',    name: 'Кухня',     icon: '🍲', bg: './assets/bg-kitchen.jpg' },
-    cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/bg-cafe.jpg' }
+    cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/bg-cafe.jpg?v=83' }
   };
 
   // Verified grounded spots for the player's avatar in each of the 3 active rooms
@@ -6288,36 +6288,63 @@
         roomLayerEl.appendChild(spot);
       });
 
-      // 2. Finished dishes neatly plated on the open front surface of the wooden kitchen island (clear of cakestand & tea set!)
-      const islandTableSpots = [
-        { left: '49.2%', bottom: '34.6%', width: '5.3%', zIndex: 16 },
-        { left: '56.4%', bottom: '33.6%', width: '5.1%', zIndex: 15 },
-        { left: '64.2%', bottom: '35.8%', width: '4.9%', zIndex: 14 },
-        { left: '72.4%', bottom: '38.8%', width: '4.7%', zIndex: 13 }
-      ];
-      const cooked = Object.entries(state.dishes || {}).filter(([, qty]) => qty > 0);
-      cooked.slice(0, islandTableSpots.length).forEach(([id, qty], idx) => {
-        const r = KITCHEN_RECIPES[id];
-        if (!r) return;
-        const sp = islandTableSpots[idx];
-        const el = document.createElement('div');
-        el.className = 'kitchen-table-dish';
-        el.style.left = sp.left;
-        el.style.bottom = sp.bottom;
-        el.style.width = sp.width;
-        el.style.zIndex = String(sp.zIndex);
-        el.innerHTML = `
-          <div class="dish-perspective-wrap"><img src="${r.img}" alt="${r.name}" draggable="false" /></div>
-          <span class="dish-table-tag">${r.name}${qty > 1 ? ` ×${qty}` : ''}</span>
-        `;
-        el.addEventListener('click', () => openDrawer('kitchen'));
-        roomLayerEl.appendChild(el);
-      });
+      // Finished dishes now live inside the glass bakery display showcase on the Café counter!
       return;
     }
 
     if (zone === 'cafe') {
       const tableCount = ensureCafeSeatsSynced();
+
+      // 0. Bakery Display Showcase on the Café counter — holds cooked dishes neatly behind glass!
+      const showcaseSpots = [
+        { left: '25.5%', bottom: '50.1%', width: '3.0%' },
+        { left: '28.8%', bottom: '50.9%', width: '3.0%' },
+        { left: '32.1%', bottom: '51.7%', width: '2.9%' },
+        { left: '26.7%', bottom: '43.8%', width: '3.2%' },
+        { left: '30.0%', bottom: '44.7%', width: '3.2%' },
+        { left: '33.2%', bottom: '45.6%', width: '3.1%' }
+      ];
+      const showcaseDishes = Object.entries(state.dishes || {})
+        .filter(([id, qty]) => qty > 0 && KITCHEN_RECIPES[id] && !KITCHEN_RECIPES[id].forCats);
+      const showcaseHit = document.createElement('button');
+      showcaseHit.type = 'button';
+      showcaseHit.className = 'cafe-showcase-hotspot';
+      showcaseHit.title = showcaseDishes.length > 0
+        ? 'Витрина кафе с готовыми блюдами — нажми, чтобы открыть Прилавок'
+        : 'Витрина кафе пока пуста — приготовь угощения на Кухне!';
+      showcaseHit.setAttribute('aria-label', 'Витрина кафе');
+      showcaseHit.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDrawer('cafe');
+      });
+      roomLayerEl.appendChild(showcaseHit);
+
+      showcaseDishes.slice(0, showcaseSpots.length).forEach(([id, qty], idx) => {
+        const r = KITCHEN_RECIPES[id];
+        if (!r) return;
+        const sp = showcaseSpots[idx];
+        const el = document.createElement('div');
+        el.className = 'cafe-showcase-dish';
+        el.style.left = sp.left;
+        el.style.bottom = sp.bottom;
+        el.style.width = sp.width;
+        el.innerHTML = `
+          <div class="showcase-dish-wrap"><img src="${r.img}" alt="${r.name}" draggable="false" /></div>
+          <span class="showcase-dish-tag">${r.name}${qty > 1 ? ` ×${qty}` : ''}</span>
+        `;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openDrawer('cafe');
+        });
+        roomLayerEl.appendChild(el);
+      });
+
+      if (showcaseDishes.length > 0) {
+        const glassEl = document.createElement('div');
+        glassEl.className = 'cafe-showcase-glass';
+        glassEl.setAttribute('aria-hidden', 'true');
+        roomLayerEl.appendChild(glassEl);
+      }
 
       // Render newly purchased wooden café tables + matching chairs (Table 3 & Table 4) in grounded perspective!
       const extraCafeFurniture = [
