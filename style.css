@@ -3306,7 +3306,49 @@ html, body {
   line-height: 1.4;
 }
 
-/* Achievements List */
+/* Achievements List (Infinite Tiered Tracks) */
+.ach-summary-bar {
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 250, 238, 0.96), rgba(255, 241, 244, 0.92));
+  border: 1px solid rgba(226, 185, 134, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ach-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.ach-sum-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--wood);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(210, 174, 136, 0.45);
+}
+
+.ach-sum-pill.is-ready {
+  background: linear-gradient(135deg, #fff2c6, #ffe3eb);
+  border-color: rgba(232, 166, 70, 0.72);
+  color: #7d4515;
+}
+
+.ach-summary-sub {
+  font-size: 11.5px;
+  color: var(--wood-soft);
+  line-height: 1.35;
+}
+
 .ach-card {
   display: flex;
   align-items: center;
@@ -3354,10 +3396,41 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 5px 6px;
   font-size: 13.5px;
   font-weight: 800;
   color: var(--wood);
+}
+
+.ach-title-main {
+  min-width: 0;
+}
+
+.ach-badges-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.ach-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #7c5638;
+  background: rgba(244, 229, 206, 0.75);
+  border: 1px solid rgba(204, 168, 128, 0.45);
+}
+
+.ach-card.ready .ach-stage-pill {
+  background: rgba(255, 231, 172, 0.88);
+  border-color: rgba(226, 164, 66, 0.6);
+  color: #7a4712;
 }
 
 .ach-desc {

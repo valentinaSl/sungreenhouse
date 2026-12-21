@@ -539,21 +539,276 @@
     }
   };
 
-  // Meaningful milestones alternating cleanly across all 4 themed chests (dish -> decor -> seed -> cat)
+  function buildInfiniteTarget(baseTargets, baseStep, stepGrowth, tier) {
+    const t = Math.max(0, Math.floor(Number(tier) || 0));
+    if (t < baseTargets.length) return baseTargets[t];
+    let val = baseTargets[baseTargets.length - 1];
+    const extraCount = t - baseTargets.length + 1;
+    for (let i = 0; i < extraCount; i += 1) {
+      val += baseStep + i * stepGrowth;
+    }
+    return val;
+  }
+
+  function countCollectedDecorItems(s) {
+    const ghOwned = Math.max(0, (Array.isArray(s?.decor?.owned) ? s.decor.owned.length : 0) - 6);
+    const roomOwned = Array.isArray(s?.roomDecor?.owned) ? s.roomDecor.owned.length : 0;
+    const bgOwned = Array.isArray(s?.ownedRoomBackgrounds) ? s.ownedRoomBackgrounds.length : 0;
+    const catAccOwned = Array.isArray(s?.ownedCatAccessories) ? s.ownedCatAccessories.length : 0;
+    const extraOutfits = Math.max(0, (Array.isArray(s?.home?.ownedOutfits) ? s.home.ownedOutfits.length : 0) - 3);
+    const extraHairs = Math.max(0, (Array.isArray(s?.home?.ownedHairstyles) ? s.home.ownedHairstyles.length : 0) - 3);
+    const slots = s?.slotUpgrades || {};
+    const slotBuys = (slots.pots || 0) + (slots.cafeTables || 0) + (slots.kettle || 0) + (slots.pot || 0) + (slots.oven || 0);
+    return ghOwned + roomOwned + bgOwned + catAccOwned + extraOutfits + extraHairs + slotBuys;
+  }
+
+  // Endless multi-tier achievements (14 tracks, infinite scaling, rotating across all 4 themed chests)
   const ACHIEVEMENTS = [
-    { id: 'sub_2', title: 'Первые шаги в учёбе', desc: 'Сдай 2 учебные задачи', chest: 'dish', target: 2, getVal: (s) => s.totalSubmissions || 0 },
-    { id: 'harv_12', title: 'Уютный огород', desc: 'Собери 12 урожаев со стола', chest: 'decor', target: 12, getVal: (s) => s.totalHarvests || 0 },
-    { id: 'sub_5', title: 'Уверенный ритм', desc: 'Сдай 5 учебных задач', chest: 'seed', target: 5, getVal: (s) => s.totalSubmissions || 0 },
-    { id: 'cafe_8', title: 'Любимое местечко', desc: 'Обслужи 8 гостей в Кафешке', chest: 'cat', target: 8, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
-    { id: 'sub_10', title: 'Сияние знаний', desc: 'Сдай 10 учебных задач', chest: 'dish', target: 10, getVal: (s) => s.totalSubmissions || 0 },
-    { id: 'cat_2', title: 'Два пушистых друга', desc: 'Приручи 2 котов навсегда (100/100 ♥)', chest: 'decor', target: 2, getVal: (s) => Object.values(s.cats).filter((c) => c.permanent).length },
-    { id: 'harv_28', title: 'Пышный урожай', desc: 'Собери 28 урожаев', chest: 'seed', target: 28, getVal: (s) => s.totalHarvests || 0 },
-    { id: 'cafe_20', title: 'Душа оранжереи', desc: 'Обслужи 20 гостей в Кафешке', chest: 'cat', target: 20, getVal: (s) => (s.cafe?.totalServed || 0) + (s.bouquetShop?.totalSold || 0) },
-    { id: 'sub_18', title: 'Железная воля', desc: 'Сдай 18 учебных задач', chest: 'dish', target: 18, getVal: (s) => s.totalSubmissions || 0 },
-    { id: 'cat_4', title: 'Кошачья королева', desc: 'Приручи 4 котов навсегда', chest: 'decor', target: 4, getVal: (s) => Object.values(s.cats).filter((c) => c.permanent).length },
-    { id: 'harv_60', title: 'Мастер теплицы', desc: 'Собери 60 урожаев', chest: 'seed', target: 60, getVal: (s) => s.totalHarvests || 0 },
-    { id: 'sub_30', title: 'Легенда сессии', desc: 'Сдай 30 учебных задач', chest: 'cat', target: 30, getVal: (s) => s.totalSubmissions || 0 }
+    {
+      id: 'study',
+      icon: '📚',
+      titles: ['Первые шаги в учёбе', 'Уверенный ритм', 'Сияние знаний', 'Железная воля', 'Легенда сессии', 'Магистр оранжереи', 'Архитектор знаний', 'Звезда университета'],
+      baseTargets: [2, 5, 10, 18, 30],
+      baseStep: 15,
+      stepGrowth: 5,
+      chestStartIdx: 0,
+      desc: (t) => `Сдай ${t.toLocaleString('ru-RU')} учебных задач`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.totalSubmissions) || 0))
+    },
+    {
+      id: 'harvest',
+      icon: '🌿',
+      titles: ['Уютный огород', 'Пышный урожай', 'Мастер теплицы', 'Цветочная фея', 'Золотые ручки', 'Хранительница сада', 'Ботаническая легенда'],
+      baseTargets: [12, 28, 60, 100, 150],
+      baseStep: 60,
+      stepGrowth: 20,
+      chestStartIdx: 1,
+      desc: (t) => `Собери ${t.toLocaleString('ru-RU')} урожаев со стола`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.totalHarvests) || 0))
+    },
+    {
+      id: 'cafe',
+      icon: '☕',
+      titles: ['Любимое местечко', 'Душа оранжереи', 'Уютное бистро', 'Хозяйка года', 'Звезда кофейни', 'Легендарное кафе'],
+      baseTargets: [8, 20, 40, 70, 110],
+      baseStep: 45,
+      stepGrowth: 15,
+      chestStartIdx: 3,
+      desc: (t) => `Обслужи ${t.toLocaleString('ru-RU')} гостей в Кафешке`,
+      getVal: (s) => Math.max(0, Math.floor((Number(s?.cafe?.totalServed) || 0) + (Number(s?.bouquetShop?.totalSold) || 0)))
+    },
+    {
+      id: 'cats_tamed',
+      icon: '🐱',
+      titles: ['Два пушистых друга', 'Кошачья королева', 'Магнит для мурлык', 'Приют счастья', 'Повелительница котиков', 'Императрица мурчания'],
+      baseTargets: [2, 4, 6, 8, 10],
+      baseStep: 2,
+      stepGrowth: 0,
+      chestStartIdx: 1,
+      desc: (t) => `Приручи ${t.toLocaleString('ru-RU')} котиков навсегда (100/100 ♥)`,
+      getVal: (s) => Object.values(s?.cats || {}).filter((c) => c && c.permanent).length
+    },
+    {
+      id: 'cooking',
+      icon: '🍲',
+      titles: ['Первая выпечка', 'Ароматная кухня', 'Шеф-кондитер', 'Мастер десертов', 'Звезда Мишлен', 'Легенда кухни'],
+      baseTargets: [5, 15, 30, 50, 80],
+      baseStep: 35,
+      stepGrowth: 15,
+      chestStartIdx: 0,
+      desc: (t) => `Приготовь ${t.toLocaleString('ru-RU')} блюд или напитков на кухне`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.stats?.totalCooked) || 0))
+    },
+    {
+      id: 'perfect_cook',
+      icon: '🔥',
+      titles: ['Тонкое чутьё', 'Идеальный жар', 'Золотая лопатка', 'Виртуоз плиты', 'Магия вкуса', 'Безупречный шеф'],
+      baseTargets: [3, 8, 16, 28, 45],
+      baseStep: 20,
+      stepGrowth: 10,
+      chestStartIdx: 2,
+      desc: (t) => `Приготовь ${t.toLocaleString('ru-RU')} блюд с «идеальным жаром»`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.stats?.perfectDishes) || 0))
+    },
+    {
+      id: 'cat_care',
+      icon: '💖',
+      titles: ['Нежные поглаживания', 'Мурлычный рай', 'Лучшая подруга котов', 'Хранительница лапок', 'Океан мурчания', 'Вечная любовь котиков'],
+      baseTargets: [8, 20, 40, 70, 110],
+      baseStep: 50,
+      stepGrowth: 20,
+      chestStartIdx: 3,
+      desc: (t) => `Погладь или угости котиков ${t.toLocaleString('ru-RU')} раз`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.stats?.catCareActions) || 0))
+    },
+    {
+      id: 'watering',
+      icon: '💧',
+      titles: ['Капля заботы', 'Весенний дождик', 'Живая вода', 'Садовая фея', 'Повелительница росы', 'Источник жизни'],
+      baseTargets: [10, 25, 50, 90, 140],
+      baseStep: 60,
+      stepGrowth: 25,
+      chestStartIdx: 2,
+      desc: (t) => `Полей ростки из лейки ${t.toLocaleString('ru-RU')} раз`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.stats?.totalWaters) || 0))
+    },
+    {
+      id: 'chests_opened',
+      icon: '🗝️',
+      titles: ['Первые сокровища', 'Ключница тайн', 'Искательница чудес', 'Коллекционерка ларцов', 'Хранительница кладов', 'Повелительница сундуков'],
+      baseTargets: [4, 10, 20, 35, 55],
+      baseStep: 25,
+      stepGrowth: 10,
+      chestStartIdx: 1,
+      desc: (t) => `Открой ${t.toLocaleString('ru-RU')} сундуков через карточки учёбы`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.stats?.chestsOpened) || 0))
+    },
+    {
+      id: 'urgent_orders',
+      icon: '⚡',
+      titles: ['Быстрая помощь', 'Молниеносная подача', 'Спасительница дня', 'Экспресс-хозяйка', 'Героиня кафешки', 'Легенда скорости'],
+      baseTargets: [2, 5, 10, 18, 30],
+      baseStep: 15,
+      stepGrowth: 5,
+      chestStartIdx: 0,
+      desc: (t) => `Выполни ${t.toLocaleString('ru-RU')} срочных заказов дня`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.stats?.urgentOrdersDone) || 0))
+    },
+    {
+      id: 'decor_collector',
+      icon: '🏡',
+      titles: ['Уютные детали', 'Стильная хозяйка', 'Дизайнер интерьеров', 'Декоратор от души', 'Муза эстетики', 'Архитектор мечты'],
+      baseTargets: [10, 18, 28, 40, 54],
+      baseStep: 16,
+      stepGrowth: 4,
+      chestStartIdx: 1,
+      desc: (t) => `Собери ${t.toLocaleString('ru-RU')} предметов декора, фонов, нарядов или слотов`,
+      getVal: (s) => countCollectedDecorItems(s)
+    },
+    {
+      id: 'wealth',
+      icon: '🪙',
+      titles: ['Первые накопления', 'Звонкая копилка', 'Цветущий бизнес', 'Золотая оранжерея', 'Казна процветания', 'Империя уюта'],
+      baseTargets: [500, 1500, 3500, 7000, 12000],
+      baseStep: 6000,
+      stepGrowth: 3000,
+      chestStartIdx: 3,
+      desc: (t) => `Заработай ${t.toLocaleString('ru-RU')} 🪙 за всё время`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.stats?.totalCoinsEarned) || 0))
+    },
+    {
+      id: 'level_master',
+      icon: '⭐',
+      titles: ['Начинающая садовница', 'Опытная хозяйка', 'Мастер оранжереи', 'Хранительница солнца', 'Звёздный уровень', 'Легенда оранжереи'],
+      baseTargets: [5, 10, 15, 20, 26],
+      baseStep: 7,
+      stepGrowth: 2,
+      chestStartIdx: 2,
+      desc: (t) => `Достигни ${t.toLocaleString('ru-RU')}-го уровня оранжереи`,
+      getVal: (s) => Math.max(1, Math.floor(Number(s?.level) || 1))
+    },
+    {
+      id: 'quizzes',
+      icon: '🧠',
+      titles: ['Разминка для ума', 'Острый ум', 'Мастер квизов', 'Эрудит HIT', 'Академик оранжереи', 'Непобедимый интеллект'],
+      baseTargets: [4, 10, 18, 30, 45],
+      baseStep: 20,
+      stepGrowth: 5,
+      chestStartIdx: 0,
+      desc: (t) => `Пройди ${t.toLocaleString('ru-RU')} учебных мини-квизов`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.totalQuizzesCompleted) || 0))
+    }
   ];
+
+  const LEGACY_ACHIEVEMENT_TIERS = {
+    sub_2: { track: 'study', tier: 1 },
+    sub_5: { track: 'study', tier: 2 },
+    sub_10: { track: 'study', tier: 3 },
+    sub_18: { track: 'study', tier: 4 },
+    sub_30: { track: 'study', tier: 5 },
+    harv_12: { track: 'harvest', tier: 1 },
+    harv_28: { track: 'harvest', tier: 2 },
+    harv_60: { track: 'harvest', tier: 3 },
+    cafe_8: { track: 'cafe', tier: 1 },
+    cafe_20: { track: 'cafe', tier: 2 },
+    cat_2: { track: 'cats_tamed', tier: 1 },
+    cat_4: { track: 'cats_tamed', tier: 2 },
+    lvl_5: { track: 'level_master', tier: 1 }
+  };
+
+  function migrateLegacyAchievementTiers(rawTiers, legacyClaimed) {
+    const out = {};
+    if (rawTiers && typeof rawTiers === 'object') {
+      Object.entries(rawTiers).forEach(([k, v]) => {
+        const n = Math.max(0, Math.floor(Number(v) || 0));
+        if (n > 0) out[k] = n;
+      });
+    }
+    if (Array.isArray(legacyClaimed)) {
+      legacyClaimed.forEach((legacyId) => {
+        const mapped = LEGACY_ACHIEVEMENT_TIERS[legacyId];
+        if (!mapped) return;
+        out[mapped.track] = Math.max(out[mapped.track] || 0, mapped.tier);
+      });
+    }
+    return out;
+  }
+
+  function getAchievementTarget(ach, tier) {
+    return buildInfiniteTarget(ach.baseTargets, ach.baseStep, ach.stepGrowth, tier);
+  }
+
+  function getAchievementTitle(ach, tier) {
+    const t = Math.max(0, Math.floor(Number(tier) || 0));
+    const list = ach.titles || ['Достижение'];
+    if (t < list.length) return list[t];
+    return `${list[list.length - 1]} · этап ${t + 1}`;
+  }
+
+  function getAchievementChest(ach, tier) {
+    const t = Math.max(0, Math.floor(Number(tier) || 0));
+    return CHEST_ROTATION[((ach.chestStartIdx || 0) + t) % CHEST_ROTATION.length];
+  }
+
+  function getAchievementClaimedTier(achId, st = state) {
+    return Math.max(0, Math.floor(Number(st?.achievementTiers?.[achId]) || 0));
+  }
+
+  function countReadyTiersForTrack(ach, st = state) {
+    const val = ach.getVal(st);
+    const startTier = getAchievementClaimedTier(ach.id, st);
+    let ready = 0;
+    while (ready < 100 && val >= getAchievementTarget(ach, startTier + ready)) {
+      ready += 1;
+    }
+    return ready;
+  }
+
+  function getTotalClaimedAchievementsCount(st = state) {
+    return ACHIEVEMENTS.reduce((sum, ach) => sum + getAchievementClaimedTier(ach.id, st), 0);
+  }
+
+  function ensureStateStats(st = state) {
+    if (!st.stats || typeof st.stats !== 'object') {
+      st.stats = {
+        totalCooked: 0,
+        perfectDishes: 0,
+        catCareActions: 0,
+        totalWaters: 0,
+        chestsOpened: 0,
+        urgentOrdersDone: 0,
+        totalCoinsEarned: 0
+      };
+    }
+    return st.stats;
+  }
+
+  function addEarnedCoinsStat(amount) {
+    const n = Math.max(0, Number(amount) || 0);
+    if (n <= 0) return;
+    const st = ensureStateStats();
+    st.totalCoinsEarned = Math.round((Number(st.totalCoinsEarned) || 0) + n);
+  }
 
   const MAX_GROWTH_BUFF_MS = 60 * 60 * 1000; // Макс. 60 минут временного бафа «Рост ×2»
   const MAX_COIN_BUFF_MS = 45 * 60 * 1000;   // Макс. 45 минут временного бафа на монеты
@@ -1441,6 +1696,16 @@
       forcedDishChestsLeft: 0,
       v108DishBoostApplied: false,
       claimedAchievements: [],
+      achievementTiers: {},
+      stats: {
+        totalCooked: 0,
+        perfectDishes: 0,
+        catCareActions: 0,
+        totalWaters: 0,
+        chestsOpened: 0,
+        urgentOrdersDone: 0,
+        totalCoinsEarned: 0
+      },
       recentStudyQuizzes: [],
       chestSubjectQueue: [],
       lastChestSubject: null,
@@ -1703,6 +1968,7 @@
     renderHud();
     renderPlanters();
     renderRoomScene();
+    checkAchievementToast();
     if (activeDrawer) renderDrawerContent();
     saveState();
   }
@@ -1851,6 +2117,16 @@
           return plantsCount >= 6 && dishesCount <= 6;
         })(),
         claimedAchievements: Array.isArray(parsed.claimedAchievements) ? parsed.claimedAchievements : [],
+        achievementTiers: migrateLegacyAchievementTiers(parsed.achievementTiers, parsed.claimedAchievements),
+        stats: {
+          totalCooked: Math.max(0, Math.floor(Number(parsed.stats?.totalCooked) || 0)),
+          perfectDishes: Math.max(0, Math.floor(Number(parsed.stats?.perfectDishes) || 0)),
+          catCareActions: Math.max(0, Math.floor(Number(parsed.stats?.catCareActions) || 0)),
+          totalWaters: Math.max(0, Math.floor(Number(parsed.stats?.totalWaters) || 0)),
+          chestsOpened: Math.max(0, Math.floor(Number(parsed.stats?.chestsOpened) || 0)),
+          urgentOrdersDone: Math.max(0, Math.floor(Number(parsed.stats?.urgentOrdersDone) || 0)),
+          totalCoinsEarned: Math.max(0, Math.floor(Number(parsed.stats?.totalCoinsEarned) || 0))
+        },
         recentStudyQuizzes: Array.isArray(parsed.recentStudyQuizzes)
           ? parsed.recentStudyQuizzes.filter((x) => x && typeof x.q === 'string' && Array.isArray(x.options) && x.options.length >= 2).slice(0, 40)
           : [],
@@ -2184,6 +2460,7 @@
       } catch {}
     }
     reconcileCatRooms(Date.now());
+    lastNotifiedReadyAch = getReadyAchievementRewardCount();
     cloudLastPayloadHash = JSON.stringify(state);
     if (updatedAt) cloudLastSavedAt = updatedAt;
     cloudSyncState = 'ok';
@@ -2653,7 +2930,7 @@
 
     const tamedCount = Object.values(state.cats || {}).filter((c) => c && c.permanent).length;
     const unlockedCount = Math.max(tamedCount, (state.unlockedCats || []).length);
-    const readyCatAch = getReadyAchievements().some((a) => a.id === 'cat_2' || a.id === 'cat_4');
+    const readyCatAch = getReadyAchievements().some((item) => item.ach.id === 'cats_tamed' || item.ach.id === 'cat_care');
 
     const ownWord = cat.female ? 'Навсегда твоя!' : 'Навсегда твой!';
     const stayedWord = cat.female ? 'осталась жить у тебя навсегда' : 'остался жить у тебя навсегда';
@@ -2907,6 +3184,7 @@
       if (levelPopoverEl && !levelPopoverEl.hidden) renderLevelPopover();
       showLevelUpCelebrationModal(gainedLevels);
     }
+    checkAchievementToast();
   }
 
   function isSunboostActive(now = Date.now()) {
@@ -3118,6 +3396,9 @@
     const payout = Math.round(info.baseCoins * 2.0 * friendMult * bonusMult);
 
     state.coins += payout;
+    addEarnedCoinsStat(payout);
+    const stStats = ensureStateStats();
+    stStats.urgentOrdersDone = (stStats.urgentOrdersDone || 0) + 1;
     const [urgentChest] = awardNextRotatingChest(1);
     const urgentChestName = CHESTS[urgentChest]?.name || 'Сундук';
     state.cafe.friendship[guest.id] = Math.min(5, friendLvl + 1);
@@ -3581,6 +3862,7 @@
       e.stopPropagation();
       if (isCoin) {
         state.coins += 4;
+        addEarnedCoinsStat(4);
         SFX.coin();
         spawnFx(leftPct, topPct + 8, '+4 🪙 · +2 XP');
       } else {
@@ -3620,6 +3902,7 @@
           spawnFx(parseFloat(chore.left), parseFloat(chore.top), `+${chore.amount} ☀️ · +${chore.xp} XP`);
         } else {
           state.coins += chore.amount;
+          addEarnedCoinsStat(chore.amount);
           SFX.coin();
           spawnFx(parseFloat(chore.left), parseFloat(chore.top), `+${chore.amount} 🪙 · +${chore.xp} XP`);
         }
@@ -4258,20 +4541,38 @@
     return found ? (found.bonus || 0) : 0;
   }
 
-  function getReadyAchievements() {
-    const claimed = new Set(state.claimedAchievements || []);
-    return ACHIEVEMENTS.filter((a) => !claimed.has(a.id) && a.getVal(state) >= a.target);
+  function getReadyAchievements(st = state) {
+    const ready = [];
+    ACHIEVEMENTS.forEach((ach) => {
+      const readyCount = countReadyTiersForTrack(ach, st);
+      if (readyCount > 0) {
+        const tier = getAchievementClaimedTier(ach.id, st);
+        ready.push({
+          ach,
+          tier,
+          target: getAchievementTarget(ach, tier),
+          val: ach.getVal(st),
+          readyCount,
+          chest: getAchievementChest(ach, tier)
+        });
+      }
+    });
+    return ready;
+  }
+
+  function getReadyAchievementRewardCount(st = state) {
+    return getReadyAchievements(st).reduce((sum, item) => sum + item.readyCount, 0);
   }
 
   function getTotalChestNotifications() {
     const c = state.chests || {};
     const unopened = CHEST_ROTATION.reduce((sum, t) => sum + (c[t] || 0), 0);
-    return unopened + getReadyAchievements().length;
+    return unopened + getReadyAchievementRewardCount();
   }
 
   let lastNotifiedReadyAch = 0;
   function checkAchievementToast() {
-    const readyNow = getReadyAchievements().length;
+    const readyNow = getReadyAchievementRewardCount();
     if (readyNow > lastNotifiedReadyAch) {
       showToast('🎁 Новое достижение выполнено! Открой «Сундуки» внизу и забери награду!');
     }
@@ -4281,22 +4582,32 @@
   function claimAchievement(achId) {
     const ach = ACHIEVEMENTS.find((a) => a.id === achId);
     if (!ach) return;
-    if ((state.claimedAchievements || []).includes(achId)) return;
-    if (ach.getVal(state) < ach.target) return;
+    if (!state.achievementTiers || typeof state.achievementTiers !== 'object') {
+      state.achievementTiers = {};
+    }
+    const tier = getAchievementClaimedTier(achId);
+    const target = getAchievementTarget(ach, tier);
+    if (ach.getVal(state) < target) return;
 
-    state.claimedAchievements.push(achId);
-    let grantedTier = ach.chest;
+    const prevScroll = drawerBodyEl ? drawerBodyEl.scrollTop : 0;
+    state.achievementTiers[achId] = tier + 1;
+    let grantedTier = getAchievementChest(ach, tier);
     if ((state.forcedDishChestsLeft || 0) > 0) {
       grantedTier = 'dish';
       state.forcedDishChestsLeft = Math.max(0, (state.forcedDishChestsLeft || 0) - 1);
     }
     state.chests[grantedTier] = (state.chests[grantedTier] || 0) + 1;
-    lastNotifiedReadyAch = getReadyAchievements().length;
+    lastNotifiedReadyAch = getReadyAchievementRewardCount();
     SFX.sunburst();
     const chestDef = CHESTS[grantedTier];
-    showToast(`🎁 Получен ${chestDef.name} (${chestDef.rarityLabel})! Открывай прямо здесь!`);
+    const nextTarget = getAchievementTarget(ach, tier + 1);
+    const nextTitle = getAchievementTitle(ach, tier + 1);
+    showToast(`🎁 Получен ${chestDef.name}! Новый этап ${ach.icon} «${nextTitle}» (цель: ${nextTarget.toLocaleString('ru-RU')})`);
     renderHud();
-    if (activeDrawer === 'chests') renderDrawerContent();
+    if (activeDrawer === 'chests') {
+      renderDrawerContent();
+      if (drawerBodyEl) drawerBodyEl.scrollTop = prevScroll;
+    }
     saveState();
   }
 
@@ -5573,6 +5884,8 @@
     }
 
     state.chests[tier] -= 1;
+    const chestStats = ensureStateStats();
+    chestStats.chestsOpened = (chestStats.chestsOpened || 0) + 1;
     const reward = pickChestReward(tier);
     const now = Date.now();
     const bonusParts = [];
@@ -5606,7 +5919,7 @@
         recordSurpriseKind('decor');
       }
 
-      if (chestDef.bonusCoins > 0) { state.coins += chestDef.bonusCoins; bonusParts.push(`+${chestDef.bonusCoins} 🪙`); }
+      if (chestDef.bonusCoins > 0) { state.coins += chestDef.bonusCoins; addEarnedCoinsStat(chestDef.bonusCoins); bonusParts.push(`+${chestDef.bonusCoins} 🪙`); }
       if (chestDef.bonusSun > 0) { state.sunlight += chestDef.bonusSun; bonusParts.push(`+${chestDef.bonusSun} ☀️`); }
       if (chestDef.bonusWaters > 0) {
         state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + chestDef.bonusWaters);
@@ -5619,7 +5932,7 @@
       if (chestDef.bonusXp > 0) { addXp(chestDef.bonusXp); bonusParts.push(`+${chestDef.bonusXp} XP`); }
     } else {
       const l = reward.loot;
-      if (l.coins) { state.coins += l.coins; bonusParts.push(`+${l.coins} 🪙`); }
+      if (l.coins) { state.coins += l.coins; addEarnedCoinsStat(l.coins); bonusParts.push(`+${l.coins} 🪙`); }
       if (l.sun) { state.sunlight += l.sun; bonusParts.push(`+${l.sun} ☀️`); }
       if (l.waters) { state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + l.waters); bonusParts.push(`+${l.waters} 💧`); }
       if (l.boostMin) {
@@ -5630,6 +5943,7 @@
     }
 
     if (activeChestSession) activeChestSession.phase = 'revealed';
+    checkAchievementToast();
     saveState();
     renderHud();
     renderCats();
@@ -7717,6 +8031,9 @@
     const wasPerfect = Boolean(slot.perfect);
     const st = STOVE_STATIONS[slot.station || r?.station || 'oven'];
     state.dishes[slot.recipeId] = (state.dishes[slot.recipeId] || 0) + 1;
+    const cookStats = ensureStateStats();
+    cookStats.totalCooked = (cookStats.totalCooked || 0) + 1;
+    if (wasPerfect) cookStats.perfectDishes = (cookStats.perfectDishes || 0) + 1;
     slot.recipeId = null;
     slot.progress = 0;
     slot.lastStirAt = 0;
@@ -7725,7 +8042,10 @@
     slot.spoiled = false;
     const bonusXp = wasPerfect ? Math.round(r.xp * 1.2) : r.xp;
     addXp(bonusXp);
-    if (wasPerfect) state.coins += 12;
+    if (wasPerfect) {
+      state.coins += 12;
+      addEarnedCoinsStat(12);
+    }
     SFX.harvest();
     spawnFx(parseFloat(st.left), parseFloat(st.top), `✨ Готово: ${r.name} (+${bonusXp} XP${wasPerfect ? ', +12 🪙' : ''})`);
     showToast(
@@ -7964,6 +8284,7 @@
     const guest = CAFE_GUESTS[seat.guestId];
     const payout = seat.payout || 50;
     state.coins += payout;
+    addEarnedCoinsStat(payout);
     if (guest) {
       state.cafe.friendship[guest.id] = Math.min(5, (state.cafe.friendship[guest.id] || 0) + 1);
     }
@@ -8866,6 +9187,8 @@
     if ((state.breakWatersLeft || 0) > 0) {
       if (!requireActiveSession('полить росток')) return;
       state.breakWatersLeft -= 1;
+      const waterStats = ensureStateStats();
+      waterStats.totalWaters = (waterStats.totalWaters || 0) + 1;
       const waterPct = 8 + getWateringCanBonus();
       pot.progress = Math.min(1, pot.progress + waterPct / 100);
       addXp(2);
@@ -8918,6 +9241,7 @@
     state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
     state.totalHarvests = (state.totalHarvests || 0) + 1;
     state.coins += coinGain;
+    addEarnedCoinsStat(coinGain);
     state.pots[potIdx] = { plantId: null, progress: 0, readyAt: 0, wilted: false };
     addXp(plant.xp);
     SFX.harvest();
@@ -9033,6 +9357,9 @@
       const trustGain = 4 + state.upgrades.cozyCushions;
       const bonusCoins = Math.round((4 + state.upgrades.cozyCushions * 2) * getQuizCoinMultiplier());
       state.coins += bonusCoins;
+      addEarnedCoinsStat(bonusCoins);
+      const petStats = ensureStateStats();
+      petStats.catCareActions = (petStats.catCareActions || 0) + 1;
       if (cState.trust < CAT_MAX_TRUST) {
         cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + trustGain);
         if (cState.trust >= CAT_MAX_TRUST && !cState.permanent) {
@@ -9080,6 +9407,8 @@
     state.dishes.catTreat -= 1;
     cState.lastTreatAt = now;
     state.lastCatCareAt = now;
+    const gourmetStats = ensureStateStats();
+    gourmetStats.catCareActions = (gourmetStats.catCareActions || 0) + 1;
     const wasSulking = Boolean(cState.sulking);
     cState.sulking = false;
     const wasPresent = isCatPresent(catId, now);
@@ -9173,6 +9502,8 @@
     state.basket[plantId] -= CAT_TREAT_COST_QTY;
     cState.lastTreatAt = now;
     state.lastCatCareAt = now;
+    const treatStats = ensureStateStats();
+    treatStats.catCareActions = (treatStats.catCareActions || 0) + 1;
     const wasSulking = Boolean(cState.sulking);
     cState.sulking = false;
 
@@ -9226,6 +9557,8 @@
       return;
     }
     state.sunlight -= cat.lureSunCost;
+    const lureStats = ensureStateStats();
+    lureStats.catCareActions = (lureStats.catCareActions || 0) + 1;
     const wasPermanentLure = Boolean(cState.permanent);
     if (cState.trust < CAT_MAX_TRUST) {
       cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + 3);
@@ -9831,46 +10164,67 @@
 
       const hAch = document.createElement('div');
       hAch.className = 'shop-section-title';
-      hAch.textContent = '🏆 Достижения (награда — сундуки)';
+      hAch.textContent = '🏆 Бесконечные достижения · ∞';
       drawerBodyEl.appendChild(hAch);
 
-      const claimedSet = new Set(state.claimedAchievements || []);
-      const sortedAch = [...ACHIEVEMENTS].sort((a, b) => {
-        const aClaimed = claimedSet.has(a.id);
-        const bClaimed = claimedSet.has(b.id);
-        const aReady = !aClaimed && a.getVal(state) >= a.target;
-        const bReady = !bClaimed && b.getVal(state) >= b.target;
-        if (aReady !== bReady) return aReady ? -1 : 1;
-        if (aClaimed !== bClaimed) return aClaimed ? 1 : -1;
+      const totalClaimedAll = getTotalClaimedAchievementsCount();
+      const totalReadyAll = getReadyAchievementRewardCount();
+      const achSummary = document.createElement('div');
+      achSummary.className = 'ach-summary-bar';
+      achSummary.innerHTML = `
+        <div class="ach-summary-pills">
+          <span class="ach-sum-pill">🏅 Выполнено этапов: <strong>${totalClaimedAll}</strong></span>
+          ${totalReadyAll > 0 ? `<span class="ach-sum-pill is-ready">🎁 Готово наград: <strong>${totalReadyAll}</strong></span>` : ''}
+        </div>
+        <div class="ach-summary-sub">Каждое достижение бесконечно: забирай сундук и сразу открывай следующий этап!</div>
+      `;
+      drawerBodyEl.appendChild(achSummary);
+
+      const trackRows = ACHIEVEMENTS.map((ach) => {
+        const tier = getAchievementClaimedTier(ach.id);
+        const target = getAchievementTarget(ach, tier);
+        const rawVal = ach.getVal(state);
+        const readyCount = countReadyTiersForTrack(ach);
+        const isReady = readyCount > 0;
+        const pct = Math.min(100, Math.round((Math.min(rawVal, target) / Math.max(1, target)) * 100));
+        return { ach, tier, target, rawVal, readyCount, isReady, pct };
+      });
+
+      trackRows.sort((a, b) => {
+        if (a.isReady !== b.isReady) return a.isReady ? -1 : 1;
+        if (a.isReady && b.isReady && a.readyCount !== b.readyCount) return b.readyCount - a.readyCount;
+        if (a.pct !== b.pct) return b.pct - a.pct;
         return 0;
       });
 
-      sortedAch.forEach((ach) => {
-        const curVal = Math.min(ach.target, ach.getVal(state));
-        const pct = Math.min(100, Math.round((curVal / ach.target) * 100));
-        const isClaimed = claimedSet.has(ach.id);
-        const isReady = !isClaimed && curVal >= ach.target;
-        const effectiveChestTier = (!isClaimed && (state.forcedDishChestsLeft || 0) > 0) ? 'dish' : ach.chest;
+      trackRows.forEach(({ ach, tier, target, rawVal, readyCount, isReady, pct }) => {
+        const baseChestTier = getAchievementChest(ach, tier);
+        const effectiveChestTier = ((state.forcedDishChestsLeft || 0) > 0) ? 'dish' : baseChestTier;
         const chest = CHESTS[effectiveChestTier];
+        const stageNum = tier + 1;
+        const titleText = getAchievementTitle(ach, tier);
+        const descText = ach.desc(target);
+        const extraReadyBadge = readyCount > 1 ? ` (+${readyCount - 1})` : '';
 
         const row = document.createElement('div');
-        row.className = `ach-card${isReady ? ' ready' : ''}${isClaimed ? ' claimed' : ''}`;
+        row.className = `ach-card${isReady ? ' ready' : ''}`;
         row.innerHTML = `
           <div class="ach-chest-icon"><img src="${chest.img}" alt="${chest.name}" /></div>
           <div class="ach-meta">
             <div class="ach-title-row">
-              <span>${ach.title}</span>
-              <span class="chest-rarity-tag rarity-${effectiveChestTier}">${chest.rarityLabel}</span>
+              <span class="ach-title-main">${ach.icon} ${escapeHtml(titleText)}</span>
+              <span class="ach-badges-wrap">
+                <span class="ach-stage-pill" title="Бесконечная ветка · этап ${stageNum}">Этап ${stageNum} · ∞</span>
+                <span class="chest-rarity-tag rarity-${effectiveChestTier}">${chest.rarityLabel}</span>
+              </span>
             </div>
-            <div class="ach-desc">${ach.desc}</div>
+            <div class="ach-desc">${escapeHtml(descText)}</div>
             <div class="ach-progress-track"><div class="ach-progress-fill" style="width:${pct}%"></div></div>
             <div class="ach-footer">
-              <span class="ach-progress-text">${curVal} / ${ach.target}</span>
-              ${isClaimed
-                ? '<span class="tag-chip veg">Получено ✓</span>'
-                : isReady
-                  ? '<button type="button" class="btn-soft small chest-open-btn">🎁 Забрать сундук</button>'
-                  : `<span class="ach-progress-text">Награда: ${chest.name}</span>`
+              <span class="ach-progress-text">${rawVal.toLocaleString('ru-RU')} / ${target.toLocaleString('ru-RU')}${tier > 0 ? ` · ✓${tier}` : ''}</span>
+              ${isReady
+                ? `<button type="button" class="btn-soft small chest-open-btn">🎁 Забрать сундук${extraReadyBadge}</button>`
+                : `<span class="ach-progress-text">Награда: ${chest.name}</span>`
               }
             </div>
           </div>
@@ -11759,6 +12113,7 @@
 
     state.sunlight += sunGain;
     state.coins += coinGain;
+    addEarnedCoinsStat(coinGain);
     grantTemporaryGrowthBuff(boostMinutes, now);
     grantTemporaryCoinBuff(coinBuffPct, coinBuffMin, now);
 
@@ -12181,7 +12536,10 @@
     const now = Date.now();
 
     if (plan.sun > 0) state.sunlight += plan.sun;
-    if (plan.coins > 0) state.coins += plan.coins;
+    if (plan.coins > 0) {
+      state.coins += plan.coins;
+      addEarnedCoinsStat(plan.coins);
+    }
     if (plan.water > 0) {
       state.breakWatersLeft = Math.min(WATER_MAX_CHARGES, (state.breakWatersLeft || 0) + plan.water);
     }
@@ -12217,6 +12575,7 @@
     SFX.sunburst();
     renderHud();
     renderRoomScene();
+    checkAchievementToast();
     if (activeDrawer) renderDrawerContent();
     saveState();
 
@@ -13084,7 +13443,7 @@
 
   // ===== Boot =====
   applyAwayConsequences();
-  lastNotifiedReadyAch = getReadyAchievements().length;
+  lastNotifiedReadyAch = getReadyAchievementRewardCount();
   syncStageRect();
   initMotes();
   tickCatWandering();
