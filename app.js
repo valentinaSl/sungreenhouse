@@ -9491,17 +9491,30 @@
       });
       drawerBodyEl.appendChild(modeCard);
 
-      unlockedCatsList
-        .sort((a, b) => {
-          const sa = state.cats[a.id]?.permanent && state.cats[a.id]?.sulking ? 1 : 0;
-          const sb = state.cats[b.id]?.permanent && state.cats[b.id]?.sulking ? 1 : 0;
-          if (sa !== sb) return sb - sa;
-          const fa = isCatFavorite(a.id) ? 1 : 0;
-          const fb = isCatFavorite(b.id) ? 1 : 0;
-          return fb - fa;
-        })
-        .forEach((cat) => {
+      const sortedCats = [...unlockedCatsList].sort((a, b) => {
+        const pa = state.cats[a.id]?.permanent ? 1 : 0;
+        const pb = state.cats[b.id]?.permanent ? 1 : 0;
+        if (pa !== pb) return pa - pb;
+        const sa = state.cats[a.id]?.permanent && state.cats[a.id]?.sulking ? 1 : 0;
+        const sb = state.cats[b.id]?.permanent && state.cats[b.id]?.sulking ? 1 : 0;
+        if (sa !== sb) return sb - sa;
+        const fa = isCatFavorite(a.id) ? 1 : 0;
+        const fb = isCatFavorite(b.id) ? 1 : 0;
+        return fb - fa;
+      });
+      const hasUntamedCats = sortedCats.some((c) => !state.cats[c.id]?.permanent);
+      const tamedCatsCount = sortedCats.filter((c) => state.cats[c.id]?.permanent).length;
+      let renderedTamedDivider = false;
+
+      sortedCats.forEach((cat) => {
         const cState = state.cats[cat.id];
+        if (cState.permanent && hasUntamedCats && !renderedTamedDivider) {
+          renderedTamedDivider = true;
+          const divHdr = document.createElement('div');
+          divHdr.className = 'shop-section-title';
+          divHdr.textContent = `🏡 Приручены навсегда (${tamedCatsCount})`;
+          drawerBodyEl.appendChild(divHdr);
+        }
         const present = isCatPresent(cat.id, now);
         const catRoom = getCatRoom(cat.id, now);
         const isInGarden = cState.permanent && catRoom === CAT_GARDEN_ROOM;
