@@ -240,7 +240,7 @@
   const CAT_MAX_TRUST = 100;
   const CAT_PET_COOLDOWN_MS = 15 * 60 * 1000;   // 15 минут между поглаживаниями
   const CAT_TREAT_COOLDOWN_MS = 30 * 60 * 1000; // 30 минут между угощениями
-  const CAT_TREAT_COST_QTY = 3;                 // Нужно 3 штуки любимого урожая
+  const CAT_TREAT_COST_QTY = 2;                 // Нужно 2 штуки урожая для угощения кота
 
   const CATS = {
     peach: {
@@ -7270,7 +7270,7 @@
       drawerTitleEl.textContent = '🐱 Коты-гости';
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
-      intro.textContent = 'Угостить кота можно любым урожаем (3 шт.): за любимое он даёт максимум доверия, а за обычное — поменьше (чем дольше растёт растение, тем приятнее коту).';
+      intro.textContent = 'Угостить кота можно любым урожаем (2 шт.): за любимое он даёт максимум доверия, а за обычное — поменьше (чем дольше растёт растение, тем приятнее коту).';
       drawerBodyEl.appendChild(intro);
 
       // Unified Cat Attention Timer Card inside Cat Catalog!
