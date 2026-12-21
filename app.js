@@ -7377,6 +7377,11 @@
         grid.appendChild(emptyNote);
       } else {
         visible.forEach((r) => {
+          const haveDish = state.dishes[r.id] || 0;
+          const cookingNow = (state.kitchenQueue || []).filter((s) => s && s.recipeId === r.id).length;
+          const stockLabel = cookingNow > 0
+            ? `🧺 В корзинке: ${haveDish} шт. (+${cookingNow} на плите)`
+            : `🧺 В корзинке: ${haveDish} шт.`;
           const canCook = freeCount > 0 && Boolean(getMatchingIngredients(r));
           const ingText = formatIngredientList(r.ingredients) + (r.altIngredients && Object.keys(r.altIngredients).every((pid) => isPlantUnlocked(pid)) ? ` ИЛИ ${formatIngredientList(r.altIngredients)}` : '');
           const card = document.createElement('div');
@@ -7384,7 +7389,11 @@
           card.innerHTML = `
             <div class="item-thumb"><img src="${r.img}" alt="${r.name}" /></div>
             <div class="item-meta">
-              <div class="item-title">${r.name} <span class="tag-chip ${r.forCats ? '' : 'veg'}">${r.forCats ? 'Для котов 🐱' : `⏱ ${Math.round((r.cookSec || 1800) / 60)}м`}</span></div>
+              <div class="item-title">
+                <span>${r.name}</span>
+                <span class="tag-chip ${r.forCats ? '' : 'veg'}">${r.forCats ? 'Для котов 🐱' : `⏱ ${Math.round((r.cookSec || 1800) / 60)}м`}</span>
+                <span class="tag-chip dish-stock-chip${haveDish > 0 ? ' has-stock' : ''}">${stockLabel}</span>
+              </div>
               <div class="item-desc"><strong>Нужно:</strong> ${ingText}</div>
               <div class="item-actions">
                 <button type="button" class="btn-soft small ${canCook ? 'chest-open-btn' : ''}" data-act="start" ${canCook ? '' : 'disabled'}>
@@ -10901,6 +10910,10 @@
       const visibleDishes = allDishes.filter((r) => isDishUnlocked(r.id) || (state.dishes[r.id] || 0) > 0);
       visibleDishes.forEach((r) => {
         const have = state.dishes[r.id] || 0;
+        const cookingNow = (state.kitchenQueue || []).filter((s) => s && s.recipeId === r.id).length;
+        const stockLabel = cookingNow > 0
+          ? `🧺 В корзинке: ${have} шт. (+${cookingNow} на плите)`
+          : `🧺 В корзинке: ${have} шт.`;
         const st = STOVE_STATIONS[r.station || 'oven'];
         const stList = getKitchenStationSlots(st.id);
         const cap = stList.length;
@@ -10922,9 +10935,9 @@
           <div class="item-thumb"><img src="${r.img}" alt="${r.name}" /></div>
           <div class="item-meta">
             <div class="item-title">
-              ${r.name}
+              <span>${r.name}</span>
               <span class="tag-chip ${r.forCats ? '' : 'veg'}">${st.emoji} ${r.forCats ? 'Котам 🐱' : st.name}</span>
-              ${have > 0 ? `<span class="mini-badge">×${have}</span>` : ''}
+              <span class="tag-chip dish-stock-chip${have > 0 ? ' has-stock' : ''}">${stockLabel}</span>
             </div>
             <div class="item-desc">${r.desc}</div>
             <div class="item-desc"><strong>Нужно:</strong> ${ingText} · ⏱ ${Math.round((r.cookSec || 1800) / 60)} мин</div>
@@ -10932,7 +10945,7 @@
               <button type="button" class="btn-soft small ${canCraft ? 'chest-open-btn' : ''}" data-act="cook" ${canCraft ? '' : 'disabled'}>
                 ${stationFree ? `👩‍🍳 Готовить (${st.name.toLowerCase()}${cap > 1 ? ` · своб. ${freeCount}/${cap}` : ''})` : `${st.name} занята (${cap}/${cap})`}
               </button>
-              ${!r.forCats ? `<span class="item-desc">${have > 0 ? `Готово ×${have} · подай в ☕ Кафе` : `~${priceWithCookware} 🪙 в ☕ Кафе`}</span>` : ''}
+              ${!r.forCats ? `<span class="item-desc">~${priceWithCookware} 🪙 в ☕ Кафе</span>` : ''}
             </div>
           </div>
         `;
