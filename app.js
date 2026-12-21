@@ -6690,12 +6690,12 @@
         roomLayerEl.appendChild(chrEl);
       }
 
-      // Full-body seated guests sitting squarely on the wooden cafe chairs (base 1-2 + bought 3-4) with visible knees, socks & shoes!
+      // Full-body seated guests sitting squarely on the wooden cafe chairs (base 1-2 + bought 3-4) — name tag is position:absolute so bottom% = exact shoe ground!
       const seatCoords = [
-        { left: '58.5%', bottom: '20.3%', width: '7.9%',  zIndex: 10 },
-        { left: '73.4%', bottom: '6.6%',  width: '10.5%', zIndex: 13 },
-        { left: '30.1%', bottom: '11.4%', width: '9.5%',  zIndex: 12 },
-        { left: '8.7%',  bottom: '9.2%',  width: '10.0%', zIndex: 14 }
+        { left: '59.5%', bottom: '18.2%', width: '8.3%',  zIndex: 10 },
+        { left: '74.4%', bottom: '3.6%',  width: '10.7%', zIndex: 13 },
+        { left: '30.5%', bottom: '8.4%',  width: '9.4%',  zIndex: 12 },
+        { left: '9.2%',  bottom: '6.0%',  width: '9.9%',  zIndex: 14 }
       ];
       let anyGuest = false;
       (state.cafe?.seats || []).forEach((seat, idx) => {
