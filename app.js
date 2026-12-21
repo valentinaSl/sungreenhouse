@@ -713,7 +713,7 @@
     ],
     outdoor: [
       { id: 'none', name: 'Чистые стёкла', price: 0, icon: '🪟', swatch: 'linear-gradient(135deg,#f8f3e8,#e9e2d2)', desc: 'Спокойный вид на летний сад без лишнего.' },
-      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png?v=89', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
+      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png?v=92', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
       { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png?v=88', desc: 'Нежные акварельные бабочки, плавно порхающие в солнечных лучах у окон.' },
       { id: 'fireflies', name: 'Золотые светлячки', price: 240, icon: '✨', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#fff3c4,#d6d8ff)', desc: 'Тёплые светлячки и звёздные огоньки за стеклянными арками.' }
     ],
@@ -861,7 +861,7 @@
     ],
     cafe: [
       { left: '56.5%', bottom: '8.8%',  width: '9.8%' }, // Right on the cozy plaid floor cushion!
-      { left: '47.5%', bottom: '8.8%',  width: '9.0%' }, // Warm sunlit floor between Table 3 & cushion
+      { left: '64.5%', bottom: '8.5%',  width: '8.8%' }, // Warm sunlit floorboards right of cushion (clear of avatar!)
       { left: '50.2%', bottom: '31.0%', width: '8.0%' }, // Back sunlit floor by middle window
       { left: '62.5%', bottom: '10.2%', width: '8.8%' }, // Cozy floorboards right of cushion
       { left: '93.5%', bottom: '15.0%', width: '8.4%' }, // Warm right nook by window
@@ -4700,7 +4700,7 @@
       if (d.outdoorDecor === 'wisteria') {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-garland';
-        img.src = './assets/decor-garland.png?v=89';
+        img.src = './assets/decor-garland.png?v=92';
         img.alt = '';
         decorLayerEl.appendChild(img);
       } else if (d.outdoorDecor === 'butterflies') {
