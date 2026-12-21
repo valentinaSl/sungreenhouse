@@ -1276,6 +1276,7 @@
       chests: { dish: 0, decor: 0, seed: 0, cat: 0 },
       chestRotationIdx: 0,
       claimedAchievements: [],
+      recentStudyQuizzes: [],
       lastChestKind: 'seed',
       chestStreakCount: 0,
       currentZone: 'greenhouse',
@@ -1658,6 +1659,9 @@
           return (baseRot + legacyTotal) % CHEST_ROTATION.length;
         })(),
         claimedAchievements: Array.isArray(parsed.claimedAchievements) ? parsed.claimedAchievements : [],
+        recentStudyQuizzes: Array.isArray(parsed.recentStudyQuizzes)
+          ? parsed.recentStudyQuizzes.filter((x) => x && typeof x.q === 'string' && Array.isArray(x.options) && x.options.length >= 2).slice(0, 25)
+          : [],
         lastChestKind: parsed.lastChestKind || 'seed',
         currentZone: ZONE_IDS.includes(parsed.currentZone) ? parsed.currentZone : 'greenhouse',
         roomAudioMix: ZONE_IDS.reduce((acc, z) => {
@@ -3757,12 +3761,122 @@
     }
   }
 
-  const CHEST_CIPHER_POOLS = {
-    dish:  ['🍰', '🫖', '🍓', '🥄'],
-    decor: ['✨', '🎀', '🕯️', '🌸'],
-    seed:  ['🌱', '☀️', '💧', '🌷'],
-    cat:   ['🐾', '🐟', '🧶', '🐱']
-  };
+  // ===== Homework Mini-Quiz Gate for Opening Chests (replaces old emoji cipher + fixes burst stretch bug!) =====
+  const FALLBACK_RECENT_HW_QUESTIONS = [
+    {
+      topic: 'Лаба 5 · Поляризация света (דו״ח 5)',
+      q: 'На графике закона Малюса I от cos²θ вышла прямая y = 146.66x + 4.39. Что физически означает наклон 146.66 мкА?',
+      options: [
+        'Ток фоновой засветки при θ = 90°',
+        'Максимальную интенсивность (ток I₀) при θ = 0°',
+        'Угол Брюстера для стекла',
+        'Показатель преломления поляризатора'
+      ],
+      correct_index: 1,
+      explain: 'По закону Малюса I = I₀·cos²θ, поэтому наклон графика I(cos²θ) равен максимальному току I₀.'
+    },
+    {
+      topic: 'Лаба 5 · Поляризация света (דו״ח 5)',
+      q: 'При отражении от стекла максимум поляризации P ≈ 97.7% вышел около 55°. Как найти показатель преломления стекла n из угла Брюстера θ_B?',
+      options: [
+        'n = sin(θ_B)',
+        'n = cos(θ_B)',
+        'n = tan(θ_B)',
+        'n = 1 / tan(θ_B)'
+      ],
+      correct_index: 2,
+      explain: 'Закон Брюстера: tan(θ_B) = n (для 55° получается n ≈ 1.43 — обычное стекло).'
+    },
+    {
+      topic: 'Лаба 5 · Поляризация света (דו״ח 5)',
+      q: 'В опыте с раствором сахара Δθ = [α]·l·d. Что станет с углом поворота Δθ, если концентрацию сахара d удвоить при той же кювете?',
+      options: [
+        'Уменьшится вдвое',
+        'Не изменится',
+        'Вырастет в 4 раза',
+        'Увеличится вдвое'
+      ],
+      correct_index: 3,
+      explain: 'Угол поворота плоскости поляризации прямо пропорционален и длине l, и концентрации d.'
+    },
+    {
+      topic: 'Python · NumPy',
+      q: 'Есть 2D-матрица a формы (3, 4). Чем результат a[:, 1:2] отличается от a[:, 1]?',
+      options: [
+        'a[:, 1:2] сохраняет 2D-форму столбца (3, 1), а a[:, 1] сплющивает его в 1D (3,)',
+        'Оба дают одинаковый 1D-массив формы (3,)',
+        'a[:, 1:2] берёт сразу два столбца',
+        'a[:, 1:2] автоматически делает независимую копию .copy()'
+      ],
+      correct_index: 0,
+      explain: 'Срез с двоеточием сохраняет размерность, а одиночный индекс «съедает» ось и сплющивает массив в 1D.'
+    },
+    {
+      topic: 'Python · NumPy',
+      q: 'Ты сделала срез b = a[:2, 1:3] (без .copy()) и записала b[0, 0] = 77. Что случится с исходной матрицей a?',
+      options: [
+        'Ничего — срез всегда создаёт независимую копию',
+        'Элемент a[0, 1] в исходной матрице тоже станет 77, потому что срез — это view на ту же память',
+        'Python выдаст TypeError',
+        'Обнулится вся первая строка матрицы a'
+      ],
+      correct_index: 1,
+      explain: 'Срез в NumPy ссылается на тот же участок памяти (view); для независимой копии нужен .copy().'
+    },
+    {
+      topic: 'Python · NumPy',
+      q: 'Зачем в команде np.where(a > 5)[0] для 1D-массива в конце дописывают [0]?',
+      options: [
+        'Чтобы взять только первый подходящий индекс',
+        'Чтобы перевести индексацию с 1 на 0',
+        'Чтобы достать массив индексов из кортежа-обёртки, который всегда возвращает np.where',
+        'Чтобы отсортировать индексы по убыванию'
+      ],
+      correct_index: 2,
+      explain: 'np.where всегда возвращает кортеж (по одному массиву на ось), и [0] снимает внешние скобки кортежа.'
+    },
+    {
+      topic: 'Python · NumPy',
+      q: 'Матрица x имеет форму (2, 3), а вектор bad = np.array([100, 200]) — форму (2,). Как прибавить bad к каждому столбцу без ValueError?',
+      options: [
+        'Написать x + bad.T',
+        'Написать x + bad.ravel()',
+        'Превратить bad в 2D-столбец: x + bad.reshape(2, 1)',
+        'Умножить x @ bad'
+      ],
+      correct_index: 2,
+      explain: 'Broadcasting выравнивает оси справа налево: (2, 1) растягивается до (2, 3), а .T на 1D-векторе ничего не делает.'
+    }
+  ];
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function rememberStudyQuizQuestions(topic, questions) {
+    if (!Array.isArray(questions) || questions.length === 0) return;
+    if (!Array.isArray(state.recentStudyQuizzes)) state.recentStudyQuizzes = [];
+    const now = Date.now();
+    const incoming = questions
+      .filter((item) => item && typeof item.q === 'string' && Array.isArray(item.options) && item.options.length >= 2)
+      .map((item) => ({
+        topic: String(topic || 'Последняя домашка').slice(0, 64),
+        q: String(item.q).trim(),
+        options: item.options.slice(0, 4).map((o) => String(o)),
+        correct_index: Math.max(0, Math.min(item.options.length - 1, Number(item.correct_index) || 0)),
+        explain: String(item.explain || '').trim(),
+        savedAt: now
+      }));
+    if (incoming.length === 0) return;
+    const seen = new Set(incoming.map((x) => x.q));
+    const rest = state.recentStudyQuizzes.filter((x) => x && !seen.has(x.q));
+    state.recentStudyQuizzes = [...incoming, ...rest].slice(0, 25);
+    saveState();
+  }
 
   function shuffleArray(list) {
     const arr = [...list];
@@ -3773,13 +3887,27 @@
     return arr;
   }
 
-  function buildChestCipher(tier) {
-    const pool = CHEST_CIPHER_POOLS[tier];
-    if (!pool) return null;
-    const len = 3;
-    const code = shuffleArray(pool).slice(0, len);
-    const buttons = shuffleArray(pool);
-    return { code, buttons, progressIdx: 0 };
+  function pickNextChestQuestion(usedQuestions = []) {
+    const usedSet = new Set(usedQuestions);
+    const saved = Array.isArray(state.recentStudyQuizzes) ? state.recentStudyQuizzes : [];
+    // Prioritize questions from the VERY LATEST submitted homework topic first!
+    const latestTopic = saved.length > 0 ? saved[0].topic : null;
+    const latestPool = latestTopic ? saved.filter((x) => x.topic === latestTopic) : [];
+    const olderSavedPool = latestTopic ? saved.filter((x) => x.topic !== latestTopic) : [];
+
+    const tryPick = (pool) => {
+      const fresh = pool.filter((x) => x && !usedSet.has(x.q));
+      if (fresh.length === 0) return null;
+      return fresh[Math.floor(Math.random() * fresh.length)];
+    };
+
+    const chosen =
+      tryPick(latestPool) ||
+      tryPick(olderSavedPool) ||
+      tryPick(FALLBACK_RECENT_HW_QUESTIONS) ||
+      (latestPool[0] || saved[0] || FALLBACK_RECENT_HW_QUESTIONS[0]);
+
+    return chosen;
   }
 
   function spawnChestTapSparkle(stageEl, tier) {
@@ -3791,14 +3919,14 @@
         : tier === 'decor'
           ? ['✨', '🎀', '🌸', '💫']
           : ['🌱', '🌷', '☀️', '✨'];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       const sp = document.createElement('span');
       sp.className = 'chest-tap-sparkle';
       sp.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
       const angle = (Math.random() * Math.PI * 2);
-      const dist = 46 + Math.random() * 44;
+      const dist = 42 + Math.random() * 44;
       sp.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
-      sp.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist - 14)}px`);
+      sp.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist - 12)}px`);
       stageEl.appendChild(sp);
       setTimeout(() => sp.remove(), 620);
     }
@@ -3810,18 +3938,16 @@
     if (!chestModalEl || !chestModalInnerEl) return;
 
     clearChestSession();
-    const cipher = buildChestCipher(tier);
-    const tapStep = 20;
+    const firstQ = pickNextChestQuestion([]);
     activeChestSession = {
       tier,
       chestDef,
-      phase: cipher ? 'cipher' : 'tap', // 'cipher' -> 'tap' -> 'bursting' -> 'revealed'
-      cipher,
-      charge: 0,
-      tapStep,
-      lastTapAt: 0,
-      tapsCount: 0,
-      decayTimer: null
+      phase: 'quiz', // 'quiz' -> 'bursting' -> 'revealed'
+      question: firstQ,
+      usedQs: firstQ ? [firstQ.q] : [],
+      answeredIdx: null,
+      wrongAnswered: false,
+      attempts: 0
     };
 
     const cardEl = chestModalEl.querySelector('.chest-modal-card');
@@ -3832,207 +3958,124 @@
     chestModalEl.hidden = false;
   }
 
-  function updateChestTapVisuals() {
+  function handleChestQuizAnswer(optIdx) {
     const sess = activeChestSession;
-    if (!sess) return;
-    const fillEl = document.getElementById('chestChargeFill');
-    const pctEl = document.getElementById('chestChargePct');
-    const auraEl = document.getElementById('chestInteractiveAura');
-    const titleEl = document.getElementById('chestModalTitle');
-    const pct = Math.max(0, Math.min(100, Math.round(sess.charge)));
+    if (!sess || sess.phase !== 'quiz' || !sess.question || sess.answeredIdx !== null) return;
+    sess.answeredIdx = optIdx;
+    sess.attempts += 1;
+    const isRight = optIdx === sess.question.correct_index;
 
-    if (fillEl) fillEl.style.width = `${pct}%`;
-    if (pctEl) pctEl.textContent = `${pct}%`;
-    if (auraEl) {
-      const scale = 0.88 + (pct / 100) * 0.42;
-      const opacity = 0.48 + (pct / 100) * 0.52;
-      auraEl.style.transform = `scale(${scale.toFixed(2)})`;
-      auraEl.style.opacity = opacity.toFixed(2);
-    }
-    if (titleEl && sess.phase === 'tap') {
-      if (pct === 0) {
-        titleEl.textContent = `Замок открыт! Стучи по сундуку!`;
-      } else if (pct < 55) {
-        titleEl.textContent = 'Ещё чуть-чуть, крышка дрожит…';
-      } else if (pct < 90) {
-        titleEl.textContent = 'Свет уже пробивается наружу ✨';
-      } else {
-        titleEl.textContent = 'ПОЧТИ ОТКРЫЛСЯ!!';
-      }
-    }
-  }
-
-  function startChestDecayLoop() {
-    const sess = activeChestSession;
-    if (!sess || sess.decayTimer) return;
-    sess.decayTimer = setInterval(() => {
-      if (!activeChestSession || activeChestSession !== sess || sess.phase !== 'tap') {
-        clearInterval(sess.decayTimer);
-        sess.decayTimer = null;
-        return;
-      }
-      if (sess.charge > 0 && Date.now() - sess.lastTapAt > 1250) {
-        sess.charge = Math.max(0, sess.charge - (sess.tier === 'sun' ? 4.5 : 3.5));
-        updateChestTapVisuals();
-      }
-    }, 260);
-  }
-
-  function handleChestInteractiveTap() {
-    const sess = activeChestSession;
-    if (!sess) return;
-    const stageEl = document.getElementById('chestInteractiveStage');
-    const imgEl = document.getElementById('chestClosedImg');
-
-    if (sess.phase === 'cipher') {
-      SFX.cipherWrong();
-      if (imgEl) {
-        imgEl.classList.remove('chest-locked-wiggle');
-        void imgEl.offsetWidth;
-        imgEl.classList.add('chest-locked-wiggle');
-      }
-      const hintEl = document.getElementById('chestActionHint');
-      if (hintEl) hintEl.textContent = 'Сначала открой замочек — нажми символы по порядку ✨';
-      return;
-    }
-
-    if (sess.phase !== 'tap') return;
-
-    sess.tapsCount += 1;
-    sess.lastTapAt = Date.now();
-    sess.charge = Math.min(100, sess.charge + sess.tapStep);
-    startChestDecayLoop();
-
-    SFX.chestTap(sess.charge / 100);
-    if (imgEl) {
-      imgEl.classList.remove('chest-tap-hit');
-      void imgEl.offsetWidth;
-      imgEl.classList.add('chest-tap-hit');
-    }
-    spawnChestTapSparkle(stageEl, sess.tier);
-    updateChestTapVisuals();
-
-    if (sess.charge >= 100) {
+    if (isRight) {
       sess.phase = 'bursting';
-      if (sess.decayTimer) {
-        clearInterval(sess.decayTimer);
-        sess.decayTimer = null;
-      }
+      sess.wrongAnswered = false;
+      SFX.cipherUnlock();
+      renderInteractiveChestModal();
+      const stageEl = document.getElementById('chestInteractiveStage');
+      const imgEl = document.getElementById('chestClosedImg');
       if (imgEl) {
-        imgEl.classList.remove('chest-tap-hit', 'chest-idle-img');
+        // Keep .chest-idle-img so dimensions stay locked at 112x112 (fixes stretch-then-shrink bug!)
+        imgEl.classList.remove('chest-locked-wiggle');
         imgEl.classList.add('chest-burst-pop');
       }
       spawnChestTapSparkle(stageEl, sess.tier);
       spawnChestTapSparkle(stageEl, sess.tier);
       chestRevealTimer = setTimeout(() => {
         finalizeAndRevealChest(sess.tier);
-      }, 280);
+      }, 620);
+    } else {
+      sess.wrongAnswered = true;
+      SFX.cipherWrong();
+      renderInteractiveChestModal();
+      const imgEl = document.getElementById('chestClosedImg');
+      if (imgEl) {
+        imgEl.classList.remove('chest-locked-wiggle');
+        void imgEl.offsetWidth;
+        imgEl.classList.add('chest-locked-wiggle');
+      }
     }
   }
 
-  function handleChestCipherInput(sym, btnEl) {
+  function dealAnotherChestQuestion() {
     const sess = activeChestSession;
-    if (!sess || sess.phase !== 'cipher' || !sess.cipher) return;
-    const expected = sess.cipher.code[sess.cipher.progressIdx];
-    if (sym === expected) {
-      SFX.cipherStep(sess.cipher.progressIdx);
-      sess.cipher.progressIdx += 1;
-      const stageEl = document.getElementById('chestInteractiveStage');
-      spawnChestTapSparkle(stageEl, sess.tier);
-      if (sess.cipher.progressIdx >= sess.cipher.code.length) {
-        sess.phase = 'tap';
-        SFX.cipherUnlock();
-      }
-      renderInteractiveChestModal();
-    } else {
-      SFX.cipherWrong();
-      if (btnEl) {
-        btnEl.classList.remove('cipher-wrong');
-        void btnEl.offsetWidth;
-        btnEl.classList.add('cipher-wrong');
-      }
-      const hintEl = document.getElementById('chestActionHint');
-      if (hintEl) hintEl.textContent = `Нужен символ «${expected}» — попробуй ещё раз ✨`;
+    if (!sess || sess.phase !== 'quiz') return;
+    const nextQ = pickNextChestQuestion(sess.usedQs);
+    if (nextQ) {
+      if (!sess.usedQs.includes(nextQ.q)) sess.usedQs.push(nextQ.q);
+      // If we exhausted every question, reset history keeping only the current one so we never repeat immediately
+      if (sess.usedQs.length >= 20) sess.usedQs = [nextQ.q];
     }
+    sess.question = nextQ;
+    sess.answeredIdx = null;
+    sess.wrongAnswered = false;
+    SFX.plant();
+    renderInteractiveChestModal();
   }
 
   function renderInteractiveChestModal() {
     const sess = activeChestSession;
     if (!sess || !chestModalInnerEl) return;
-    const { tier, chestDef, phase, cipher } = sess;
+    const { tier, chestDef, phase, question, answeredIdx, wrongAnswered } = sess;
+    const letters = ['A', 'B', 'C', 'D'];
+    const isAnswered = answeredIdx !== null;
 
-    let interactiveHtml = '';
-    let titleText = '';
-    let descText = '';
-
-    if (phase === 'cipher' && cipher) {
-      titleText = `${chestDef.name}`;
-      descText = 'Рассмотри сундук и сними замочек — нажми 3 символа по порядку ✨';
-
-      const slotsHtml = cipher.code.map((sym, idx) => {
-        const done = idx < cipher.progressIdx;
-        const active = idx === cipher.progressIdx;
-        return `<span class="cipher-slot ${done ? 'done' : active ? 'active' : ''}">${done ? '✓' : sym}</span>`;
-      }).join('<span class="cipher-arrow">→</span>');
-
-      const btnsHtml = cipher.buttons.map((sym) => (
-        `<button type="button" class="cipher-key-btn" data-cipher-sym="${sym}" aria-label="Символ ${sym}">${sym}</button>`
-      )).join('');
-
-      interactiveHtml = `
-        <div class="chest-cipher-box rarity-${tier}">
-          <div class="cipher-sequence">${slotsHtml}</div>
-          <div class="cipher-keys">${btnsHtml}</div>
-        </div>
-        <p class="chest-action-hint" id="chestActionHint">Нажми на следующий символ: <strong>${cipher.code[cipher.progressIdx]}</strong></p>
+    const optionsHtml = (question?.options || []).map((opt, idx) => {
+      let cls = 'chest-quiz-opt';
+      if (isAnswered) {
+        if (idx === question.correct_index) cls += ' is-correct';
+        else if (idx === answeredIdx) cls += ' is-wrong';
+        else cls += ' is-dim';
+      }
+      return `
+        <button type="button" class="${cls}" data-chest-opt="${idx}" ${isAnswered ? 'disabled' : ''}>
+          <span class="chest-quiz-letter">${letters[idx] || idx + 1}</span>
+          <span class="chest-quiz-opt-text">${escapeHtml(opt)}</span>
+        </button>
       `;
-    } else {
-      const pct = Math.round(sess.charge);
-      titleText = 'Замок щёлкнул! Постучи по сундуку!';
-      descText = 'Быстро кликай по сундуку (или жми Пробел), чтобы заполнить шкалу и открыть крышку ✨';
+    }).join('');
 
-      interactiveHtml = `
-        <div class="chest-charge-wrap">
-          <div class="chest-charge-head">
-            <span>Шкала открывания</span>
-            <strong id="chestChargePct">${pct}%</strong>
-          </div>
-          <div class="chest-charge-track rarity-${tier}">
-            <div class="chest-charge-fill rarity-${tier}" id="chestChargeFill" style="width:${pct}%"></div>
-          </div>
+    let feedbackHtml = '';
+    if (phase === 'bursting') {
+      feedbackHtml = `
+        <div class="chest-quiz-feedback ok">
+          <strong>✨ Верно! Сундук открывается…</strong>
+          ${question?.explain ? `<span>${escapeHtml(question.explain)}</span>` : ''}
         </div>
-        <button type="button" class="btn-primary chest-tap-cta" id="chestTapBtn">✨ Постучать по сундуку</button>
-        <p class="chest-action-hint" id="chestActionHint">Кликай по самому сундуку, кнопке или жми Пробел</p>
+      `;
+    } else if (wrongAnswered) {
+      feedbackHtml = `
+        <div class="chest-quiz-feedback bad">
+          <strong>Не совсем — держи разбор и пробуй другой вопрос:</strong>
+          ${question?.explain ? `<span>${escapeHtml(question.explain)}</span>` : ''}
+        </div>
+        <button type="button" class="btn-primary chest-next-q-btn" id="chestNextQuestionBtn">🔄 Другой вопрос</button>
       `;
     }
 
     chestModalInnerEl.innerHTML = `
       <button type="button" class="chest-modal-close-x" id="chestCancelBtn" title="Закрыть (сундук останется у тебя)" aria-label="Закрыть">✕</button>
       <span class="chest-rarity-tag rarity-${tier}">${chestDef.name} · ${chestDef.rarityLabel}</span>
-      <button type="button" class="chest-stage-visual chest-interactive-stage ${phase === 'tap' ? 'ready-to-tap' : 'locked-stage'}" id="chestInteractiveStage" aria-label="Нажать на сундук">
+      <div class="chest-stage-visual chest-interactive-stage compact-chest-stage" id="chestInteractiveStage">
         <div class="chest-burst-aura" id="chestInteractiveAura"></div>
         <img class="chest-idle-img" id="chestClosedImg" src="${chestDef.img}" alt="${chestDef.name}" draggable="false" />
-        ${phase === 'cipher' ? '<span class="chest-lock-badge">🔒</span>' : '<span class="chest-tap-badge">👆</span>'}
-      </button>
-      <h2 class="chest-reveal-title" id="chestModalTitle">${titleText}</h2>
-      <p class="chest-reveal-desc">${descText}</p>
-      ${interactiveHtml}
+      </div>
+      <h2 class="chest-reveal-title chest-quiz-heading" id="chestModalTitle">${phase === 'bursting' ? '✨ Замок открыт!' : 'Ответь на мини-вопрос, чтобы открыть сундук'}</h2>
+      <div class="chest-quiz-box rarity-${tier}">
+        <div class="chest-quiz-topic">📚 По последней домашке · ${escapeHtml(question?.topic || 'Учёба')}</div>
+        <div class="chest-quiz-q">${escapeHtml(question?.q || '')}</div>
+        <div class="chest-quiz-opts">${optionsHtml}</div>
+      </div>
+      ${feedbackHtml}
     `;
 
     const cancelBtn = document.getElementById('chestCancelBtn');
     if (cancelBtn) cancelBtn.addEventListener('click', closeChestModal);
 
-    const stageBtn = document.getElementById('chestInteractiveStage');
-    if (stageBtn) stageBtn.addEventListener('click', handleChestInteractiveTap);
-
-    const tapBtn = document.getElementById('chestTapBtn');
-    if (tapBtn) tapBtn.addEventListener('click', handleChestInteractiveTap);
-
-    chestModalInnerEl.querySelectorAll('.cipher-key-btn').forEach((btn) => {
-      btn.addEventListener('click', () => handleChestCipherInput(btn.dataset.cipherSym, btn));
+    chestModalInnerEl.querySelectorAll('[data-chest-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => handleChestQuizAnswer(Number(btn.dataset.chestOpt)));
     });
 
-    if (phase === 'tap') updateChestTapVisuals();
+    const nextQBtn = document.getElementById('chestNextQuestionBtn');
+    if (nextQBtn) nextQBtn.addEventListener('click', dealAnotherChestQuestion);
   }
 
   function finalizeAndRevealChest(tier) {
@@ -9607,6 +9650,9 @@
 
   function openStudyQuizModal({ topic, questions, isDemo = false }) {
     if (!quizModalEl || !quizModalInnerEl || !Array.isArray(questions) || questions.length === 0) return;
+    if (!isDemo) {
+      rememberStudyQuizQuestions(topic || 'Твоя учебная работа', questions);
+    }
     activeQuizSession = {
       topic: topic || 'Твоя учебная работа',
       questions,
@@ -10520,9 +10566,9 @@
         }
       }
     }
-    if (e.code === 'Space' && chestModalEl && !chestModalEl.hidden && activeChestSession?.phase === 'tap') {
+    if ((e.code === 'Space' || e.code === 'Enter') && chestModalEl && !chestModalEl.hidden && activeChestSession?.phase === 'quiz' && activeChestSession.wrongAnswered) {
       e.preventDefault();
-      handleChestInteractiveTap();
+      dealAnotherChestQuestion();
       return;
     }
     if (e.key === 'Escape') {
