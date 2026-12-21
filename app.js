@@ -6671,12 +6671,12 @@
         {
           seatIdx: 0,
           floor: { left: '51.875%', top: '51.111%', width: '14.0625%', height: '31.6667%', zIndex: 8, src: './assets/cafe-seat0-floor.png?v=103' },
-          chair: { left: '58.0%', bottom: '18.5%', width: '9.4%', zIndex: 9 }
+          chair: { left: '57.6%', bottom: '18.5%', width: '9.4%', zIndex: 9 }
         },
         {
           seatIdx: 1,
           floor: { left: '65.0%', top: '62.222%', width: '15.0%', height: '37.7778%', zIndex: 11, src: './assets/cafe-seat1-floor.png?v=103' },
-          chair: { left: '72.6%', bottom: '2.6%', width: '12.2%', zIndex: 12 }
+          chair: { left: '72.2%', bottom: '2.6%', width: '12.2%', zIndex: 12 }
         }
       ];
       builtInTurnedChairs.forEach((cfg) => {
@@ -6706,16 +6706,16 @@
         {
           seatIdx: 2,
           // Table 3 (Seat 2 — center-left sunlit floor)
-          table:       { left: '38.6%', bottom: '11.4%', width: '14.8%', zIndex: 11 },
-          chairTucked: { left: '32.0%', bottom: '10.6%', width: '10.6%', zIndex: 10 },
-          chairTurned: { left: '28.8%', bottom: '8.8%',  width: '10.6%', zIndex: 11 }
+          table:       { left: '39.2%', bottom: '11.4%', width: '14.8%', zIndex: 11 },
+          chairTucked: { left: '32.6%', bottom: '10.6%', width: '10.6%', zIndex: 10 },
+          chairTurned: { left: '28.4%', bottom: '8.8%',  width: '10.6%', zIndex: 11 }
         },
         {
           seatIdx: 3,
           // Table 4 (Seat 3 — left foreground floor)
-          table:       { left: '16.5%', bottom: '8.2%',  width: '15.2%', zIndex: 13 },
-          chairTucked: { left: '9.6%',  bottom: '7.4%',  width: '11.0%', zIndex: 12 },
-          chairTurned: { left: '6.4%',  bottom: '5.5%',  width: '11.0%', zIndex: 13 }
+          table:       { left: '17.5%', bottom: '8.2%',  width: '15.0%', zIndex: 13 },
+          chairTucked: { left: '10.6%', bottom: '7.4%',  width: '11.0%', zIndex: 12 },
+          chairTurned: { left: '7.4%',  bottom: '5.5%',  width: '11.0%', zIndex: 13 }
         }
       ];
       for (let ex = 0; ex < tableCount - BASE_CAFE_TABLES; ex += 1) {
@@ -6744,12 +6744,12 @@
         roomLayerEl.appendChild(chrEl);
       }
 
-      // Full-body seated guests seated SQUARELY on their turned front-3/4 wooden chairs (v103!)
+      // Full-body seated guests centered DEAD-SQUARE on the cream cushions of their turned front-3/4 chairs (v104!)
       const seatCoords = [
-        { left: '58.25%', bottom: '20.0%', width: '8.3%',  zIndex: 10 },
-        { left: '73.0%',  bottom: '4.5%',  width: '10.8%', zIndex: 13 },
-        { left: '29.15%', bottom: '10.4%', width: '9.4%',  zIndex: 12 },
-        { left: '6.8%',   bottom: '7.2%',  width: '9.8%',  zIndex: 14 }
+        { left: '58.95%', bottom: '20.9%', width: '8.3%',  zIndex: 10 },
+        { left: '73.95%', bottom: '5.6%',  width: '10.8%', zIndex: 13 },
+        { left: '29.95%', bottom: '11.4%', width: '9.4%',  zIndex: 12 },
+        { left: '9.0%',   bottom: '8.2%',  width: '9.8%',  zIndex: 14 }
       ];
       let anyGuest = false;
       (state.cafe?.seats || []).forEach((seat, idx) => {
