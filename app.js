@@ -904,7 +904,7 @@
   const HERO_ROOM_SPOTS = {
     greenhouse: { left: '39.5%', bottom: '17.5%', width: '13.8%' },
     kitchen:    { left: '84.5%', bottom: '7.5%',  width: '16.8%' },
-    cafe:       { left: '47.6%', bottom: '19.5%', width: '14.0%' }
+    cafe:       { left: '45.8%', bottom: '19.5%', width: '14.0%' }
   };
 
   // Distinct cozy floor/furniture spots in each room so cats sit naturally, uniformly sized & never overlap (v96)

@@ -338,7 +338,7 @@ html, body {
 .decor-prop.decor-gh-scratcher { left: 50.8%; bottom: 26.5%; width: 8.6%; height: auto; transform: translateX(-50%); z-index: 9; filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(74, 48, 28, 0.16)); }
 .decor-prop.decor-gh-catbowls { left: 29.8%; bottom: 4.4%; width: 14.5%; height: auto; transform: translateX(-50%); z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 2px 4px rgba(74, 48, 28, 0.15)); }
 .decor-prop.room-cafe-cathouse { left: 45.2%; bottom: 3.2%; width: 11.4%; height: auto; transform: translateX(-50%); z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 3px 6px rgba(74, 48, 28, 0.16)); }
-.decor-prop.room-cafe-cushions { left: 50.8%; bottom: 27.6%; width: 9.6%; height: auto; transform: translateX(-50%); z-index: 9; filter: var(--scene-light-filter) drop-shadow(0 2px 5px rgba(74, 48, 28, 0.14)); }
+.decor-prop.room-cafe-cushions { left: 50.3%; bottom: 31.2%; width: 6.4%; height: auto; transform: translateX(-50%); z-index: 9; filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(74, 48, 28, 0.22)); }
 .decor-prop.room-kitchen-catjar { left: 49.4%; top: 38.4%; width: 4.55%; height: auto; transform: none; z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(74, 48, 28, 0.14)); }
 
 /* Weather / Magic Ambient Lighting Overlays (v107 — strictly inside decor-layer below light-wash) */
