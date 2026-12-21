@@ -844,9 +844,9 @@
 
   // Verified grounded spots for the player's avatar in each of the 3 active rooms
   const HERO_ROOM_SPOTS = {
-    greenhouse: { left: '39.5%', bottom: '19.0%', width: '8.8%' },
-    kitchen:    { left: '84.5%', bottom: '10.0%', width: '9.8%' },
-    cafe:       { left: '47.6%', bottom: '21.5%', width: '9.0%' }
+    greenhouse: { left: '39.5%', bottom: '17.5%', width: '13.8%' },
+    kitchen:    { left: '84.5%', bottom: '7.5%',  width: '16.8%' },
+    cafe:       { left: '47.6%', bottom: '19.5%', width: '14.0%' }
   };
 
   // Distinct cozy floor/furniture spots in each room so wandering cats sit naturally & never overlap
