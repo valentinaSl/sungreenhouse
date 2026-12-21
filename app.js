@@ -2434,6 +2434,40 @@
       } catch {
         // Audio blocked before user gesture
       }
+    },
+    catTamed: () => {
+      if (!state.soundOn) return;
+      try {
+        const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextCtor) return;
+        if (!audioCtx) audioCtx = new AudioContextCtor();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        // Warm pastel heart-chime harp arpeggio (F5 -> A5 -> C6 -> D6 -> F6)
+        const notes = [
+          { f: 698.46, t: 0.00, d: 0.22, g: 0.052, type: 'sine' },
+          { f: 880.00, t: 0.09, d: 0.22, g: 0.054, type: 'sine' },
+          { f: 1046.50, t: 0.18, d: 0.24, g: 0.058, type: 'triangle' },
+          { f: 1174.66, t: 0.27, d: 0.22, g: 0.052, type: 'sine' },
+          { f: 1396.91, t: 0.36, d: 0.56, g: 0.062, type: 'triangle' },
+          { f: 1760.00, t: 0.40, d: 0.50, g: 0.034, type: 'sine' }
+        ];
+        notes.forEach((n) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = n.type;
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.0001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(n.g, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.03);
+        });
+      } catch {
+        // Audio blocked before user gesture
+      }
     }
   };
 
@@ -2579,6 +2613,138 @@
       pendingLevelUpTimer = null;
     }
     if (levelUpModalEl) levelUpModalEl.hidden = true;
+    flushPendingCatTamedModal();
+  }
+
+  let pendingCatTamedQueue = [];
+  let pendingCatTamedTimer = null;
+
+  function closeCatTamedModal() {
+    if (pendingCatTamedTimer) {
+      clearTimeout(pendingCatTamedTimer);
+      pendingCatTamedTimer = null;
+    }
+    if (catTamedModalEl) catTamedModalEl.hidden = true;
+    if (pendingCatTamedQueue.length > 0) {
+      pendingCatTamedTimer = setTimeout(() => {
+        pendingCatTamedTimer = null;
+        flushPendingCatTamedModal();
+      }, 220);
+    }
+  }
+
+  function enqueueCatTamedCelebration(catId) {
+    if (!catId || !CATS[catId]) return;
+    if (!pendingCatTamedQueue.includes(catId)) {
+      pendingCatTamedQueue.push(catId);
+    }
+    flushPendingCatTamedModal();
+  }
+
+  function flushPendingCatTamedModal() {
+    if (!catTamedModalEl || !catTamedModalInnerEl) return;
+    if (pendingCatTamedQueue.length === 0) return;
+    if (!catTamedModalEl.hidden) return;
+    // Wait cleanly if level-up modal is open or about to pop
+    if ((levelUpModalEl && !levelUpModalEl.hidden) || pendingLevelUpTimer) return;
+    if (pendingCatTamedTimer) return;
+
+    const catId = pendingCatTamedQueue.shift();
+    const cat = CATS[catId];
+    if (!cat) return;
+
+    const accId = state.catAccessories?.[cat.id] || null;
+    const accObj = accId ? CAT_ACCESSORIES.find((a) => a.id === accId) : null;
+    const headAnchor = CAT_HEAD_ANCHORS[cat.id] || { x: 50, y: 12, w: 36 };
+
+    const tamedCount = Object.values(state.cats || {}).filter((c) => c && c.permanent).length;
+    const unlockedCount = Math.max(tamedCount, (state.unlockedCats || []).length);
+    const readyCatAch = getReadyAchievements().some((a) => a.id === 'cat_2' || a.id === 'cat_4');
+
+    const ownWord = cat.female ? 'Навсегда твоя!' : 'Навсегда твой!';
+    const stayedWord = cat.female ? 'осталась жить у тебя навсегда' : 'остался жить у тебя навсегда';
+    const quoteText = cat.female
+      ? '«Мрр… с тобой так тепло и спокойно, что я никуда больше не уйду! Это теперь мой любимый дом ♥»'
+      : '«Мрр… с тобой так уютно и тепло, что я никуда больше не уйду! Это теперь мой любимый дом ♥»';
+
+    catTamedModalInnerEl.innerHTML = `
+      <button type="button" class="chest-modal-close-x" id="closeCatTamedModalBtn" aria-label="Закрыть">✕</button>
+      <div class="cat-tamed-ribbon">💖 Доверие 100 / 100 · ${ownWord}</div>
+      <div class="cat-tamed-portrait-stage" aria-hidden="true">
+        <div class="cat-tamed-halo"></div>
+        <span class="levelup-spark sp-1">💖</span>
+        <span class="levelup-spark sp-2">✨</span>
+        <span class="levelup-spark sp-3">🐾</span>
+        <span class="levelup-spark sp-4">🌸</span>
+        <div class="cat-tamed-portrait-ring">
+          <div class="cat-tamed-portrait-wrap">
+            <img class="cat-tamed-portrait-img" src="${cat.img}" alt="${escapeHtml(cat.name)}" draggable="false" />
+            ${accObj ? `<img class="cat-head-accessory" style="left:${headAnchor.x}%;top:${headAnchor.y}%;width:${headAnchor.w}%" src="${accObj.img}" alt="" draggable="false" />` : ''}
+          </div>
+          <span class="cat-tamed-heart-badge">100 ♥</span>
+        </div>
+      </div>
+      <h2 class="cat-tamed-title" id="catTamedModalTitle">Ура! ${escapeHtml(cat.name)} ${stayedWord}!</h2>
+      <p class="cat-tamed-sub">${escapeHtml(cat.title || 'Пушистый друг оранжереи')}</p>
+      <div class="cat-tamed-quote">${quoteText}</div>
+      <div class="cat-tamed-perks">
+        <div class="cat-tamed-perk-row">
+          <div class="cat-tamed-perk-icon">🏡</div>
+          <div>
+            <div class="cat-tamed-perk-title">Теперь живёт во всех твоих комнатах</div>
+            <div class="cat-tamed-perk-sub">Таймер исчез — ${escapeHtml(cat.name)} больше не уйдёт и будет сам${cat.female ? 'а' : ''} гулять между Оранжереей, Кухней и Кафешкой.</div>
+          </div>
+        </div>
+        <div class="cat-tamed-perk-row">
+          <div class="cat-tamed-perk-icon">🎀</div>
+          <div>
+            <div class="cat-tamed-perk-title">Можно наряжать и радовать гостей</div>
+            <div class="cat-tamed-perk-sub">В разделе «🐱 Коты» можно выбрать бантик, корону или берет, а гости в кафешке будут чаще просить погладить пушистика!</div>
+          </div>
+        </div>
+        ${readyCatAch ? `
+          <div class="cat-tamed-perk-row perk-ach">
+            <div class="cat-tamed-perk-icon">🎁</div>
+            <div>
+              <div class="cat-tamed-perk-title">Выполнено кошачье достижение!</div>
+              <div class="cat-tamed-perk-sub">Загляни в «🎁 Сундуки» внизу и забери заслуженный подарок.</div>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+      <div class="cat-tamed-count-pill">🐾 Приручено навсегда: ${tamedCount} из ${unlockedCount}</div>
+      <div class="cat-tamed-actions">
+        <button type="button" class="btn-soft" id="catTamedOpenCatsBtn">🐱 Открыть «Коты»</button>
+        <button type="button" class="btn-primary" id="catTamedOkBtn">💖 Обнять и дальше!</button>
+      </div>
+    `;
+
+    const closeBtn = document.getElementById('closeCatTamedModalBtn');
+    const okBtn = document.getElementById('catTamedOkBtn');
+    const openCatsBtn = document.getElementById('catTamedOpenCatsBtn');
+    if (closeBtn) closeBtn.addEventListener('click', closeCatTamedModal);
+    if (okBtn) okBtn.addEventListener('click', closeCatTamedModal);
+    if (openCatsBtn) {
+      openCatsBtn.addEventListener('click', () => {
+        closeCatTamedModal();
+        openDrawer('cats');
+      });
+    }
+
+    const delay = (quizModalEl && !quizModalEl.hidden) || (studyModalEl && !studyModalEl.hidden) ? 260 : 90;
+    pendingCatTamedTimer = setTimeout(() => {
+      pendingCatTamedTimer = null;
+      if ((levelUpModalEl && !levelUpModalEl.hidden) || pendingLevelUpTimer) {
+        // Level-up beat us to the screen — put back at front and wait for it to close
+        pendingCatTamedQueue.unshift(catId);
+        return;
+      }
+      SFX.catTamed();
+      if (window.ConservatoryMusic && state.musicOn && typeof window.ConservatoryMusic.playCozyPurr === 'function') {
+        window.ConservatoryMusic.playCozyPurr(true);
+      }
+      catTamedModalEl.hidden = false;
+    }, delay);
   }
 
   function showLevelUpCelebrationModal(gainedLevels) {
@@ -3270,6 +3436,13 @@
   if (levelUpModalEl) {
     levelUpModalEl.addEventListener('click', (e) => {
       if (e.target === levelUpModalEl) closeLevelUpModal();
+    });
+  }
+  const catTamedModalEl = document.getElementById('catTamedModal');
+  const catTamedModalInnerEl = document.getElementById('catTamedModalInner');
+  if (catTamedModalEl) {
+    catTamedModalEl.addEventListener('click', (e) => {
+      if (e.target === catTamedModalEl) closeCatTamedModal();
     });
   }
   const cookingModalEl = document.getElementById('cookingModal');
@@ -8732,6 +8905,7 @@
         if (cState.trust >= CAT_MAX_TRUST && !cState.permanent) {
           cState.permanent = true;
           showToast(`💖 ${cat.name} полностью доверяет тебе и остал${cat.female ? 'ась' : 'ся'} жить в оранжерее навсегда!`);
+          enqueueCatTamedCelebration(cat.id);
         }
       }
       addXp(8);
@@ -8798,6 +8972,7 @@
       showToast(`💖 ${cat.name} растаял${cat.female ? 'а' : ''} от печенья, простил${cat.female ? 'а' : ''} обиду и снова мурчит рядом!`);
     } else if (cState.permanent && !wasPermanent) {
       showToast(`💖 ${cat.name} в восторге от печенья с кухни и теперь живёт во всех твоих комнатах навсегда!`);
+      enqueueCatTamedCelebration(cat.id);
     } else {
       showToast(`🐱 ${cat.name} в полном восторге от печенья с кухни! (+18 ♥ доверия, ${cState.trust}/${CAT_MAX_TRUST})`);
     }
@@ -8894,6 +9069,7 @@
       showToast(`💖 ${cat.name} схрумкал${cat.female ? 'а' : ''} «${plant.name}», простил${cat.female ? 'а' : ''} обиду и снова дарит свои бонусы!`);
     } else if (cState.permanent && !wasPermanent) {
       showToast(`💖 ${cat.name} в восторге и теперь живёт в твоей оранжерее навсегда!`);
+      enqueueCatTamedCelebration(cat.id);
     } else if (eff.isFav) {
       showToast(`💖 ${cat.name} обожает «${plant.name}»! (+${eff.trust} доверия, ${cState.trust}/${CAT_MAX_TRUST} · +${eff.xp} XP)`);
     } else {
@@ -8917,9 +9093,13 @@
       return;
     }
     state.sunlight -= cat.lureSunCost;
+    const wasPermanentLure = Boolean(cState.permanent);
     if (cState.trust < CAT_MAX_TRUST) {
       cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + 3);
       if (cState.trust >= CAT_MAX_TRUST) cState.permanent = true;
+    }
+    if (cState.permanent && !wasPermanentLure) {
+      enqueueCatTamedCelebration(cat.id);
     }
 
     const stayMinutes = 35 + state.upgrades.cozyCushions * 10;
@@ -11849,7 +12029,12 @@
     if (plan.catTrust > 0) {
       Object.keys(CATS).forEach((id) => {
         if (state.cats[id] && isCatUnlocked(id)) {
-          state.cats[id].trust = Math.min(100, (state.cats[id].trust || 0) + plan.catTrust);
+          const wasPerm = Boolean(state.cats[id].permanent);
+          state.cats[id].trust = Math.min(CAT_MAX_TRUST, (state.cats[id].trust || 0) + plan.catTrust);
+          if (state.cats[id].trust >= CAT_MAX_TRUST && !wasPerm) {
+            state.cats[id].permanent = true;
+            enqueueCatTamedCelebration(id);
+          }
         }
       });
     }
@@ -12696,6 +12881,7 @@
       return;
     }
     if (e.key === 'Escape') {
+      closeCatTamedModal();
       closeLevelUpModal();
       closeStudyModal();
       closeStudyQuizModal();
