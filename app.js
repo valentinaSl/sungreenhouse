@@ -6356,10 +6356,10 @@
 
       // Full-body seated guests sitting squarely on the wooden cafe chairs (base 1-2 + bought 3-4) with visible knees, socks & shoes!
       const seatCoords = [
-        { left: '57.6%', bottom: '21.5%', width: '8.4%',  zIndex: 10 },
-        { left: '73.0%', bottom: '6.6%',  width: '10.6%', zIndex: 13 },
-        { left: '30.0%', bottom: '11.4%', width: '9.5%',  zIndex: 12 },
-        { left: '8.6%',  bottom: '9.2%',  width: '10.0%', zIndex: 14 }
+        { left: '58.5%', bottom: '20.3%', width: '7.9%',  zIndex: 10 },
+        { left: '73.4%', bottom: '6.6%',  width: '10.5%', zIndex: 13 },
+        { left: '30.1%', bottom: '11.4%', width: '9.5%',  zIndex: 12 },
+        { left: '8.7%',  bottom: '9.2%',  width: '10.0%', zIndex: 14 }
       ];
       let anyGuest = false;
       (state.cafe?.seats || []).forEach((seat, idx) => {
