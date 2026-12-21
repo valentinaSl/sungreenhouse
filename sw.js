@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sun-greenhouse-v107';
+const CACHE_NAME = 'sun-greenhouse-v108';
 const ASSETS = [
   './',
   './index.html',
@@ -87,6 +87,12 @@ const ASSETS = [
   './assets/dish-lemoncake.png',
   './assets/dish-peachpie.png',
   './assets/dish-cattreat.png',
+  './assets/dish-chamomile.png',
+  './assets/dish-peonyjam.png',
+  './assets/dish-sakuramochi.png',
+  './assets/dish-lotuspudding.png',
+  './assets/dish-startart.png',
+  './assets/dish-rainbowlatte.png',
   './assets/chest-dish.png',
   './assets/chest-decor.png',
   './assets/chest-seed.png',

@@ -1127,6 +1127,90 @@
       xp: 54,
       desc: 'Румяный тёплый пирог из садовых персиков с корицей.'
     },
+    chamomileTea: {
+      id: 'chamomileTea',
+      name: 'Ромашково-медовый чай',
+      station: 'kettle',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff5c4, #f0c966 62%, #d19b38 100%)',
+      forCats: false,
+      chestTier: 'wood',
+      img: './assets/dish-chamomile.png?v=108',
+      ingredients: { chamomile: 2 },
+      cookSec: 26 * 60,
+      sellCoins: 88,
+      xp: 32,
+      desc: 'Золотистый травяной чай с ромашкой и каплей тёплого цветочного мёда.'
+    },
+    peonyJam: {
+      id: 'peonyJam',
+      name: 'Цветочное варенье с пионом',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #ffd6e0, #ec8aa3 62%, #c95a78 100%)',
+      forCats: false,
+      chestTier: 'wood',
+      img: './assets/dish-peonyjam.png?v=108',
+      ingredients: { peony: 1, tulip: 1 },
+      cookSec: 32 * 60,
+      sellCoins: 112,
+      xp: 40,
+      desc: 'Нежное розовое варенье из лепестков пиона и тюльпана с хрустящими тостами.'
+    },
+    sakuraMochi: {
+      id: 'sakuraMochi',
+      name: 'Нежные моти с сакурой',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #ffeaf0, #f5b8c9 62%, #de8ba3 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-sakuramochi.png?v=108',
+      ingredients: { sakura: 2 },
+      cookSec: 34 * 60,
+      sellCoins: 144,
+      xp: 50,
+      desc: 'Воздушные розовые моти в весенних листочках сакуры на фарфоровом блюдце.'
+    },
+    lotusPudding: {
+      id: 'lotusPudding',
+      name: 'Сливочный пудинг с лотосом',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #f4edff, #cbb9ef 62%, #9a85cb 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-lotuspudding.png?v=108',
+      ingredients: { lotus: 1, hydrangea: 1 },
+      cookSec: 38 * 60,
+      sellCoins: 168,
+      xp: 58,
+      desc: 'Шёлковый молочный пудинг с нежным сиропом из лотоса и голубой гортензии.'
+    },
+    starTart: {
+      id: 'starTart',
+      name: 'Звёздный медовый тарт',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #e5e8ff, #9fa8e8 62%, #6872bd 100%)',
+      forCats: false,
+      chestTier: 'sun',
+      img: './assets/dish-startart.png?v=108',
+      ingredients: { starflower: 2 },
+      cookSec: 40 * 60,
+      sellCoins: 198,
+      xp: 68,
+      desc: 'Хрустящий золотистый тарт с ягодным кремом и мерцающими звёздными цветами.'
+    },
+    rainbowLatte: {
+      id: 'rainbowLatte',
+      name: 'Радужный розовый латте',
+      station: 'kettle',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff0f8, #f2a8d4 62%, #c986d9 100%)',
+      forCats: false,
+      chestTier: 'sun',
+      img: './assets/dish-rainbowlatte.png?v=108',
+      ingredients: { rainbowRose: 1, chamomile: 1 },
+      cookSec: 36 * 60,
+      sellCoins: 220,
+      xp: 76,
+      desc: 'Пышный сливочный латте с лепестками радужной розы и нежной пенкой.'
+    },
     catTreat: {
       id: 'catTreat',
       name: 'Сливочное печенье для котов',
@@ -1155,7 +1239,7 @@
       img: './assets/guest-student.png?v=90',
       fullImg: './assets/guest-student-full.png?v=90',
       seatedImg: './assets/guest-student-seated.png?v=102',
-      favDishes: ['lavTea', 'berryTart', 'tomatoSoup'],
+      favDishes: ['lavTea', 'berryTart', 'tomatoSoup', 'chamomileTea', 'peonyJam'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
         'После комплексного анализа мне срочно нужен чай и тишина…',
@@ -1173,7 +1257,7 @@
       img: './assets/guest-artist.png?v=90',
       fullImg: './assets/guest-artist-full.png?v=90',
       seatedImg: './assets/guest-artist-seated.png?v=102',
-      favDishes: ['berryTart', 'lavTea', 'lemonCake'],
+      favDishes: ['berryTart', 'lavTea', 'lemonCake', 'peonyJam', 'sakuraMochi', 'rainbowLatte'],
       favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
       quotes: [
         'Какой свет у вас в окнах! Можно я зарисую ваши букетики?',
@@ -1191,7 +1275,7 @@
       img: './assets/guest-granny.png?v=90',
       fullImg: './assets/guest-granny-full.png?v=90',
       seatedImg: './assets/guest-granny-seated.png?v=102',
-      favDishes: ['lavTea', 'tomatoSoup', 'peachPie'],
+      favDishes: ['lavTea', 'tomatoSoup', 'peachPie', 'chamomileTea', 'peonyJam', 'lotusPudding'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
         'Деточка, твои цветы растут от чистого сердца — сразу видно!',
@@ -1208,7 +1292,7 @@
       img: './assets/guest-musician.png?v=90',
       fullImg: './assets/guest-musician-full.png?v=90',
       seatedImg: './assets/guest-musician-seated.png?v=99',
-      favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie'],
+      favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie', 'sakuraMochi', 'lotusPudding', 'rainbowLatte'],
       favBouquets: ['summerMeadow', 'sakuraSpark', 'peonyMorning'],
       quotes: [
         'Под вашу музыку и аромат выпечки я написал лучший припев за месяц!',
@@ -1226,7 +1310,7 @@
       img: './assets/guest-astrologer.png?v=90',
       fullImg: './assets/guest-astrologer-full.png?v=90',
       seatedImg: './assets/guest-astrologer-seated.png?v=102',
-      favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup'],
+      favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup', 'starTart', 'lotusPudding', 'rainbowLatte'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
         'Звёзды подсказали, что сегодня здесь подают нечто волшебное ✨',
@@ -1360,6 +1444,8 @@
       unlockedDecor: [],
       chests: { dish: 0, decor: 0, seed: 0, cat: 0 },
       chestRotationIdx: 0,
+      forcedDishChestsLeft: 0,
+      v108DishBoostApplied: false,
       claimedAchievements: [],
       recentStudyQuizzes: [],
       chestSubjectQueue: [],
@@ -1753,6 +1839,23 @@
           const baseRot = Number.isInteger(parsed.chestRotationIdx) ? ((parsed.chestRotationIdx % 4) + 4) % 4 : 0;
           return (baseRot + legacyTotal) % CHEST_ROTATION.length;
         })(),
+        forcedDishChestsLeft: (() => {
+          if (parsed.v108DishBoostApplied) {
+            return Math.max(0, Math.floor(Number(parsed.forcedDishChestsLeft) || 0));
+          }
+          const plantsCount = Array.isArray(parsed.unlockedPlants) ? parsed.unlockedPlants.length : base.unlockedPlants.length;
+          const dishesCount = Array.isArray(parsed.unlockedDishes) ? parsed.unlockedDishes.length : base.unlockedDishes.length;
+          if (plantsCount >= 6 && dishesCount <= 6) {
+            return 3;
+          }
+          return Math.max(0, Math.floor(Number(parsed.forcedDishChestsLeft) || 0));
+        })(),
+        v108DishBoostApplied: (() => {
+          if (parsed.v108DishBoostApplied) return true;
+          const plantsCount = Array.isArray(parsed.unlockedPlants) ? parsed.unlockedPlants.length : base.unlockedPlants.length;
+          const dishesCount = Array.isArray(parsed.unlockedDishes) ? parsed.unlockedDishes.length : base.unlockedDishes.length;
+          return plantsCount >= 6 && dishesCount <= 6;
+        })(),
         claimedAchievements: Array.isArray(parsed.claimedAchievements) ? parsed.claimedAchievements : [],
         recentStudyQuizzes: Array.isArray(parsed.recentStudyQuizzes)
           ? parsed.recentStudyQuizzes.filter((x) => x && typeof x.q === 'string' && Array.isArray(x.options) && x.options.length >= 2).slice(0, 40)
@@ -2081,6 +2184,11 @@
       localStorage.setItem(SAVE_KEY, JSON.stringify(cloudState));
     } catch {}
     state = loadState();
+    if (!cloudState.v108DishBoostApplied && state.v108DishBoostApplied) {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch {}
+    }
     reconcileCatRooms(Date.now());
     cloudLastPayloadHash = JSON.stringify(state);
     if (updatedAt) cloudLastSavedAt = updatedAt;
@@ -2382,8 +2490,11 @@
   }
 
   function peekNextRotatingChest(offset = 0) {
+    const forced = Math.max(0, Math.floor(Number(state?.forcedDishChestsLeft) || 0));
+    if (offset < forced) return 'dish';
     const idx = Number.isInteger(state?.chestRotationIdx) ? state.chestRotationIdx : 0;
-    const pos = ((idx + offset) % CHEST_ROTATION.length + CHEST_ROTATION.length) % CHEST_ROTATION.length;
+    const rotOffset = offset - forced;
+    const pos = ((idx + rotOffset) % CHEST_ROTATION.length + CHEST_ROTATION.length) % CHEST_ROTATION.length;
     return CHEST_ROTATION[pos];
   }
 
@@ -2391,10 +2502,16 @@
     if (!state.chests) state.chests = { dish: 0, decor: 0, seed: 0, cat: 0 };
     const granted = [];
     for (let i = 0; i < count; i++) {
-      const t = peekNextRotatingChest(0);
-      state.chests[t] = (state.chests[t] || 0) + 1;
-      state.chestRotationIdx = ((Number(state.chestRotationIdx) || 0) + 1) % CHEST_ROTATION.length;
-      granted.push(t);
+      if ((state.forcedDishChestsLeft || 0) > 0) {
+        state.chests.dish = (state.chests.dish || 0) + 1;
+        state.forcedDishChestsLeft = Math.max(0, (state.forcedDishChestsLeft || 0) - 1);
+        granted.push('dish');
+      } else {
+        const t = peekNextRotatingChest(0);
+        state.chests[t] = (state.chests[t] || 0) + 1;
+        state.chestRotationIdx = ((Number(state.chestRotationIdx) || 0) + 1) % CHEST_ROTATION.length;
+        granted.push(t);
+      }
     }
     return granted;
   }
@@ -4000,10 +4117,15 @@
     if (ach.getVal(state) < ach.target) return;
 
     state.claimedAchievements.push(achId);
-    state.chests[ach.chest] = (state.chests[ach.chest] || 0) + 1;
+    let grantedTier = ach.chest;
+    if ((state.forcedDishChestsLeft || 0) > 0) {
+      grantedTier = 'dish';
+      state.forcedDishChestsLeft = Math.max(0, (state.forcedDishChestsLeft || 0) - 1);
+    }
+    state.chests[grantedTier] = (state.chests[grantedTier] || 0) + 1;
     lastNotifiedReadyAch = getReadyAchievements().length;
     SFX.sunburst();
-    const chestDef = CHESTS[ach.chest];
+    const chestDef = CHESTS[grantedTier];
     showToast(`🎁 Получен ${chestDef.name} (${chestDef.rarityLabel})! Открывай прямо здесь!`);
     renderHud();
     if (activeDrawer === 'chests') renderDrawerContent();
@@ -4049,10 +4171,19 @@
     };
 
     if (chestType === 'dish') {
-      const item = pickByProgression(
+      const unlockedRecipeIds = new Set(state.unlockedDishes || []);
+      const coveredPlants = new Set();
+      Object.values(KITCHEN_RECIPES).forEach((rec) => {
+        if (!rec.forCats && (rec.starter || unlockedRecipeIds.has(rec.id))) {
+          Object.keys(rec.ingredients || {}).forEach((pid) => coveredPlants.add(pid));
+        }
+      });
+      const isEligibleDish = (d) => !unlockedRecipeIds.has(d.id) && !d.starter && isRecipeUnlocked(d);
+      const itemUnused = pickByProgression(
         Object.values(KITCHEN_RECIPES),
-        (d) => !(state.unlockedDishes || []).includes(d.id) && !d.starter && isRecipeUnlocked(d)
+        (d) => isEligibleDish(d) && Object.keys(d.ingredients || {}).some((pid) => !coveredPlants.has(pid))
       );
+      const item = itemUnused || pickByProgression(Object.values(KITCHEN_RECIPES), isEligibleDish);
       if (item) return { kind: 'dish', item };
     } else if (chestType === 'decor') {
       const item = pickByProgression(
@@ -9305,6 +9436,7 @@
     if (activeDrawer === 'chests') {
       drawerTitleEl.textContent = '🎁 Сундуки и достижения';
       const nextRotType = peekNextRotatingChest(0);
+      const forcedDishLeft = Math.max(0, Math.floor(Number(state.forcedDishChestsLeft) || 0));
       const rotStripHtml = CHEST_ROTATION.map((t) => {
         const c = CHESTS[t];
         const isNext = t === nextRotType;
@@ -9313,10 +9445,13 @@
 
       const intro = document.createElement('div');
       intro.className = 'chest-next-hint';
+      const forcedNoteHtml = forcedDishLeft > 0
+        ? `<div class="chest-rot-sub">🍰 <strong>Приоритет рецептов:</strong> ${forcedDishLeft === 1 ? 'следующий 1 сундук будет Кулинарным' : `следующие ${forcedDishLeft} сундука будут Кулинарными`}, чтобы твои семена не лежали без дела — потом снова обычная очередь!</div>`
+        : `<div class="chest-rot-sub">Следующий за уровень, серию, заказ дня или учёбу: <strong>${CHESTS[nextRotType].name}</strong></div>`;
       intro.innerHTML = `
         <div>Для каждой награды — свой сундук, и они выдаются строго по очереди!</div>
         <div class="chest-rot-strip">${rotStripHtml}</div>
-        <div class="chest-rot-sub">Следующий за уровень, серию, заказ дня или учёбу: <strong>${CHESTS[nextRotType].name}</strong></div>
+        ${forcedNoteHtml}
       `;
       drawerBodyEl.appendChild(intro);
 
@@ -9374,7 +9509,8 @@
         const pct = Math.min(100, Math.round((curVal / ach.target) * 100));
         const isClaimed = claimedSet.has(ach.id);
         const isReady = !isClaimed && curVal >= ach.target;
-        const chest = CHESTS[ach.chest];
+        const effectiveChestTier = (!isClaimed && (state.forcedDishChestsLeft || 0) > 0) ? 'dish' : ach.chest;
+        const chest = CHESTS[effectiveChestTier];
 
         const row = document.createElement('div');
         row.className = `ach-card${isReady ? ' ready' : ''}${isClaimed ? ' claimed' : ''}`;
@@ -9383,7 +9519,7 @@
           <div class="ach-meta">
             <div class="ach-title-row">
               <span>${ach.title}</span>
-              <span class="chest-rarity-tag rarity-${ach.chest}">${chest.rarityLabel}</span>
+              <span class="chest-rarity-tag rarity-${effectiveChestTier}">${chest.rarityLabel}</span>
             </div>
             <div class="ach-desc">${ach.desc}</div>
             <div class="ach-progress-track"><div class="ach-progress-fill" style="width:${pct}%"></div></div>
