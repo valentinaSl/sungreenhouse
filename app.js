@@ -1096,7 +1096,7 @@
       tipBonus: 0,
       img: './assets/guest-student.png?v=90',
       fullImg: './assets/guest-student-full.png?v=90',
-      seatedImg: './assets/guest-student-seated.png?v=99',
+      seatedImg: './assets/guest-student-seated.png?v=102',
       favDishes: ['lavTea', 'berryTart', 'tomatoSoup'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
@@ -1114,7 +1114,7 @@
       tipBonus: 0,
       img: './assets/guest-artist.png?v=90',
       fullImg: './assets/guest-artist-full.png?v=90',
-      seatedImg: './assets/guest-artist-seated.png?v=99',
+      seatedImg: './assets/guest-artist-seated.png?v=102',
       favDishes: ['berryTart', 'lavTea', 'lemonCake'],
       favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
       quotes: [
@@ -1132,7 +1132,7 @@
       tipBonus: 0.15,
       img: './assets/guest-granny.png?v=90',
       fullImg: './assets/guest-granny-full.png?v=90',
-      seatedImg: './assets/guest-granny-seated.png?v=99',
+      seatedImg: './assets/guest-granny-seated.png?v=102',
       favDishes: ['lavTea', 'tomatoSoup', 'peachPie'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
@@ -1167,7 +1167,7 @@
       tipBonus: 0.50,
       img: './assets/guest-astrologer.png?v=90',
       fullImg: './assets/guest-astrologer-full.png?v=90',
-      seatedImg: './assets/guest-astrologer-seated.png?v=99',
+      seatedImg: './assets/guest-astrologer-seated.png?v=102',
       favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
@@ -6655,17 +6655,17 @@
         roomLayerEl.appendChild(glassEl);
       }
 
-      // Render newly purchased wooden café tables + matching chairs (Table 3 & Table 4) in grounded perspective!
+      // Render newly purchased wooden café tables + matching chairs (in-scene bg-cafe.jpg art style, v102!)
       const extraCafeFurniture = [
         {
           // Table 3 (Seat 2 — center-left sunlit floor)
-          table: { left: '38.0%', bottom: '11.6%', width: '12.6%', zIndex: 11 },
-          chair: { left: '29.2%', bottom: '9.5%',  width: '10.2%', zIndex: 11 }
+          table: { left: '38.5%', bottom: '11.4%', width: '15.2%', zIndex: 11 },
+          chair: { left: '28.6%', bottom: '9.2%',  width: '11.0%', zIndex: 11 }
         },
         {
           // Table 4 (Seat 3 — left foreground floor)
-          table: { left: '16.5%', bottom: '8.8%',  width: '13.2%', zIndex: 13 },
-          chair: { left: '7.8%',  bottom: '7.2%',  width: '10.8%', zIndex: 13 }
+          table: { left: '17.0%', bottom: '8.5%',  width: '15.8%', zIndex: 13 },
+          chair: { left: '7.2%',  bottom: '6.8%',  width: '11.6%', zIndex: 13 }
         }
       ];
       for (let ex = 0; ex < tableCount - BASE_CAFE_TABLES; ex += 1) {
@@ -6677,7 +6677,7 @@
         tblEl.style.bottom = cfg.table.bottom;
         tblEl.style.width = cfg.table.width;
         tblEl.style.zIndex = String(cfg.table.zIndex);
-        tblEl.innerHTML = '<div class="cafe-furniture-shadow table-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-table.png?v=88" alt="" draggable="false" />';
+        tblEl.innerHTML = '<div class="cafe-furniture-shadow table-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-table.png?v=102" alt="" draggable="false" />';
         roomLayerEl.appendChild(tblEl);
 
         const chrEl = document.createElement('div');
@@ -6686,16 +6686,16 @@
         chrEl.style.bottom = cfg.chair.bottom;
         chrEl.style.width = cfg.chair.width;
         chrEl.style.zIndex = String(cfg.chair.zIndex);
-        chrEl.innerHTML = '<div class="cafe-furniture-shadow chair-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-chair.png?v=88" alt="" draggable="false" />';
+        chrEl.innerHTML = '<div class="cafe-furniture-shadow chair-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-chair.png?v=102" alt="" draggable="false" />';
         roomLayerEl.appendChild(chrEl);
       }
 
-      // Full-body seated guests sitting squarely on the wooden cafe chairs (base 1-2 + bought 3-4) — name tag is position:absolute so bottom% = exact shoe ground!
+      // Full-body seated guests seated DEEPLY inside the wooden chair seats (back against backrest, hips fully on seat!)
       const seatCoords = [
-        { left: '59.5%', bottom: '18.2%', width: '8.3%',  zIndex: 10 },
-        { left: '74.4%', bottom: '3.6%',  width: '10.7%', zIndex: 13 },
-        { left: '30.5%', bottom: '8.4%',  width: '9.4%',  zIndex: 12 },
-        { left: '9.2%',  bottom: '6.0%',  width: '9.9%',  zIndex: 14 }
+        { left: '57.5%', bottom: '19.6%', width: '8.3%',  zIndex: 10 },
+        { left: '72.4%', bottom: '4.8%',  width: '10.8%', zIndex: 13 },
+        { left: '29.3%', bottom: '8.8%',  width: '9.4%',  zIndex: 12 },
+        { left: '8.0%',  bottom: '6.5%',  width: '9.9%',  zIndex: 14 }
       ];
       let anyGuest = false;
       (state.cafe?.seats || []).forEach((seat, idx) => {
