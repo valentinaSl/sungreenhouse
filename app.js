@@ -234,6 +234,139 @@
       xp: 85,
       img: './assets/plant-rainbowrose.png?v=88',
       desc: 'Сказочная пастельно-радужная роза. Растёт 120 мин и даёт +11 ♥ любому коту!'
+    },
+    // ===== Outdoor Garden Soil Vegetables (grown ONLY on raised earth beds in «🥕 Огород», multi-hour high value!) =====
+    radish: {
+      id: 'radish',
+      name: 'Хрустящая редисочка',
+      category: 'Грядка',
+      isVeg: true,
+      gardenOnly: true,
+      unlockType: 'starter',
+      seedCost: 25,
+      growSec: 120 * 60, // 2 часа
+      harvestYield: 3,
+      harvestCoins: 140,
+      sellCoins: 55,
+      xp: 75,
+      img: './assets/veg-radish.png?v=124',
+      desc: 'Сочная розовая редисочка прямо из земли на грядке. Растёт 2 ч · щедрые монеты и идеальна для печёной картошечки.'
+    },
+    carrot: {
+      id: 'carrot',
+      name: 'Сладкая морковка',
+      category: 'Грядка',
+      isVeg: true,
+      gardenOnly: true,
+      unlockType: 'starter',
+      seedCost: 30,
+      growSec: 150 * 60, // 2.5 часа
+      harvestYield: 3,
+      harvestCoins: 185,
+      sellCoins: 70,
+      xp: 95,
+      img: './assets/veg-carrot.png?v=124',
+      desc: 'Хрустящая сладкая морковка с пушистой ботвой в грядке. Растёт 2.5 ч · идёт на морковный торт с корицей!'
+    },
+    beet: {
+      id: 'beet',
+      name: 'Сахарная свёколка',
+      category: 'Грядка',
+      isVeg: true,
+      gardenOnly: true,
+      unlockType: 'starter',
+      seedCost: 35,
+      growSec: 180 * 60, // 3 часа
+      harvestYield: 3,
+      harvestCoins: 230,
+      sellCoins: 88,
+      xp: 115,
+      img: './assets/veg-beet.png?v=124',
+      desc: 'Рубиновая сладкая свёколка с грядки. Растёт 3 ч · главный ингредиент домашнего борща со сметаной!'
+    },
+    potato: {
+      id: 'potato',
+      name: 'Молодая картошечка',
+      category: 'Грядка',
+      isVeg: true,
+      gardenOnly: true,
+      unlockType: 'starter',
+      seedCost: 40,
+      growSec: 210 * 60, // 3.5 часа
+      harvestYield: 4,
+      harvestCoins: 280,
+      sellCoins: 95,
+      xp: 135,
+      img: './assets/veg-potato.png?v=124',
+      desc: 'Золотистые клубни с цветущим кустиком прямо в земле. Растёт 3.5 ч · богатый урожай ×4 для борща и запекания!'
+    },
+    eggplant: {
+      id: 'eggplant',
+      name: 'Бархатный баклажан',
+      category: 'Грядка',
+      isVeg: true,
+      gardenOnly: true,
+      unlockType: 'mystery',
+      chestTier: 'wood',
+      seedCost: 45,
+      growSec: 240 * 60, // 4 часа
+      harvestYield: 3,
+      harvestCoins: 340,
+      sellCoins: 125,
+      xp: 160,
+      img: './assets/veg-eggplant.png?v=124',
+      desc: 'Нежные лиловые баклажаны на пушистом кустике в огороде. Растут 4 ч · дорогая награда за терпение!'
+    },
+    pumpkin: {
+      id: 'pumpkin',
+      name: 'Медовая тыковка',
+      category: 'Грядка',
+      isVeg: true,
+      gardenOnly: true,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      seedCost: 55,
+      growSec: 270 * 60, // 4.5 часа
+      harvestYield: 2,
+      harvestCoins: 420,
+      sellCoins: 180,
+      xp: 195,
+      img: './assets/veg-pumpkin.png?v=124',
+      desc: 'Пузатая солнечная тыква на вьющихся плетях грядки. Растёт 4.5 ч · настоящая жемчужина огорода!'
+    },
+    corn: {
+      id: 'corn',
+      name: 'Золотая кукурузка',
+      category: 'Грядка',
+      isVeg: true,
+      gardenOnly: true,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      seedCost: 60,
+      growSec: 300 * 60, // 5 часов
+      harvestYield: 3,
+      harvestCoins: 490,
+      sellCoins: 175,
+      xp: 220,
+      img: './assets/veg-corn.png?v=124',
+      desc: 'Высокие медовые початки на солнечной грядке. Растёт 5 ч · щедрый золотой урожай!'
+    },
+    artichoke: {
+      id: 'artichoke',
+      name: 'Королевский артишок',
+      category: 'Грядка',
+      isVeg: true,
+      gardenOnly: true,
+      unlockType: 'mystery',
+      chestTier: 'sun',
+      seedCost: 70,
+      growSec: 360 * 60, // 6 часов
+      harvestYield: 2,
+      harvestCoins: 640,
+      sellCoins: 260,
+      xp: 280,
+      img: './assets/veg-artichoke.png?v=124',
+      desc: 'Редкий садовый деликатес для самых терпеливых. Растёт 6 ч · рекордные монеты и опыт с одной грядки!'
     }
   };
 
@@ -563,7 +696,7 @@
     const extraOutfits = Math.max(0, (Array.isArray(s?.home?.ownedOutfits) ? s.home.ownedOutfits.length : 0) - 3);
     const extraHairs = Math.max(0, (Array.isArray(s?.home?.ownedHairstyles) ? s.home.ownedHairstyles.length : 0) - 3);
     const slots = s?.slotUpgrades || {};
-    const slotBuys = (slots.pots || 0) + (slots.cafeTables || 0) + (slots.kettle || 0) + (slots.pot || 0) + (slots.oven || 0);
+    const slotBuys = (slots.pots || 0) + (slots.gardenBeds || 0) + (slots.cafeTables || 0) + (slots.kettle || 0) + (slots.pot || 0) + (slots.oven || 0);
     return ghOwned + roomOwned + bgOwned + catAccOwned + extraOutfits + extraHairs + slotBuys;
   }
 
@@ -713,6 +846,17 @@
       getVal: (s) => Math.max(1, Math.floor(Number(s?.level) || 1))
     },
     {
+      id: 'ogorod_harvest',
+      icon: '🥕',
+      titles: ['Первая грядка', 'Уютный огородник', 'Овощная корзина', 'Хозяйка урожая', 'Королева огорода', 'Легенда плодородия'],
+      baseTargets: [4, 12, 25, 45, 75],
+      baseStep: 35,
+      stepGrowth: 15,
+      chestStartIdx: 2,
+      desc: (t) => `Собери ${t.toLocaleString('ru-RU')} овощей с грядок в Огороде`,
+      getVal: (s) => Math.max(0, Math.floor(Number(s?.stats?.gardenHarvests) || 0))
+    },
+    {
       id: 'quizzes',
       icon: '🧠',
       titles: ['Разминка для ума', 'Острый ум', 'Мастер квизов', 'Эрудит HIT', 'Академик оранжереи', 'Непобедимый интеллект'],
@@ -802,7 +946,8 @@
         totalWaters: 0,
         chestsOpened: 0,
         urgentOrdersDone: 0,
-        totalCoinsEarned: 0
+        totalCoinsEarned: 0,
+        gardenHarvests: 0
       };
     }
     return st.stats;
@@ -835,6 +980,8 @@
   }
   const BASE_POT_COUNT = 4;
   const MAX_POT_COUNT = 9;
+  const BASE_GARDEN_BEDS = 6;
+  const MAX_GARDEN_BEDS = 9;
   const BASE_CAFE_TABLES = 2;
   const MAX_CAFE_TABLES = 4;
 
@@ -847,6 +994,14 @@
       baseCount: BASE_POT_COUNT,
       prices: [5000, 9000, 14000, 21000, 30000],
       desc: 'Открывает дополнительное постоянное место для семян на столе оранжереи (с 4 базовых до 9 горшков сеткой 3×3).'
+    },
+    gardenBeds: {
+      id: 'gardenBeds',
+      name: 'Новая лунка на грядке',
+      icon: '🥕',
+      baseCount: BASE_GARDEN_BEDS,
+      prices: [5000, 10000, 18000],
+      desc: 'Добавляет ещё одну плодородную лунку в деревянных грядках «🥕 Огорода» (с 6 базовых до 9 овощей одновременно!).'
     },
     cafeTables: {
       id: 'cafeTables',
@@ -882,7 +1037,7 @@
       desc: 'Позволяет печь сразу несколько тортов, пирогов и печений одновременно.'
     }
   };
-  const SLOT_UPGRADE_ORDER = ['pots', 'cafeTables', 'kettle', 'pot', 'oven'];
+  const SLOT_UPGRADE_ORDER = ['pots', 'gardenBeds', 'cafeTables', 'kettle', 'pot', 'oven'];
 
   const UPGRADES = [
     {
@@ -1078,6 +1233,17 @@
         { id: 'fairy_lights_cafe', name: 'Огоньки звёздной гирлянды', price: 310, icon: '✨', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#fff4c2,#f2d8ff)', desc: 'Волшебные тёплые огоньки и звёздные блики под потолком.' }
       ]
     },
+    ogorod: {
+      title: '🛍 Магазин огорода',
+      intro: 'Выбирай освещение для своего уютного огорода и открывай новые лунки на грядках!',
+      themes: [
+        { id: 'default', name: 'Солнечный день', price: 0, icon: '☀️', swatch: 'linear-gradient(135deg,#fff6df,#e7d8b5)', desc: 'Тёплое летнее солнце над деревянными грядками.' },
+        { id: 'golden', name: 'Медовый закат', price: 150, icon: '🌅', swatch: 'linear-gradient(135deg,#ffe6b8,#f0b672)', desc: 'Тёплый золотой свет заката над огородом и теплицей.' },
+        { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Свежий пасмурный свет и прохлада после летнего дождика.' },
+        { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#e6f3fc,#bfdcf0)', desc: 'Чистый хрустальный прохладный свет.' }
+      ],
+      props: []
+    },
     home: {
       title: '🛍 Магазин домика',
       intro: 'Выбирай свет, наряды, причёски и уютный декор домика — всё можно примерить!',
@@ -1098,11 +1264,12 @@
     }
   };
 
-  // ===== Multi-Room World Catalogs (Greenhouse, Kitchen, Cafe — v60 streamlined) =====
-  const ZONE_IDS = ['greenhouse', 'kitchen', 'cafe'];
+  // ===== Multi-Room World Catalogs (Greenhouse, Ogorod, Kitchen, Cafe — v124) =====
+  const ZONE_IDS = ['greenhouse', 'ogorod', 'kitchen', 'cafe'];
 
   const ZONES = {
     greenhouse: { id: 'greenhouse', name: 'Оранжерея', icon: '🌿', bg: './assets/greenhouse-bg.jpg' },
+    ogorod:     { id: 'ogorod',     name: 'Огород',    icon: '🥕', bg: './assets/bg-ogorod.jpg?v=124' },
     kitchen:    { id: 'kitchen',    name: 'Кухня',     icon: '🍲', bg: './assets/bg-kitchen.jpg' },
     cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/bg-cafe.jpg?v=83' }
   };
@@ -1225,9 +1392,10 @@
     };
   }
 
-  // Verified grounded spots for the player's avatar in each of the 3 active rooms
+  // Verified grounded spots for the player's avatar in each of the 4 active rooms
   const HERO_ROOM_SPOTS = {
     greenhouse: { left: '39.5%', bottom: '17.5%', width: '13.8%' },
+    ogorod:     { left: '27.0%', bottom: '20.5%', width: '13.4%' },
     kitchen:    { left: '84.5%', bottom: '7.5%',  width: '16.8%' },
     cafe:       { left: '45.8%', bottom: '19.5%', width: '14.0%' }
   };
@@ -1247,6 +1415,14 @@
       { left: '79.8%', bottom: '27.4%', width: '7.5%' }, // Right-center of plaid window bench (widely spaced)
       { left: '25.5%', bottom: '21.5%', width: '7.6%' }, // Back-left sunlit floor near window
       { left: '90.2%', bottom: '24.2%', width: '7.5%' }  // Far-right end of plaid window bench
+    ],
+    ogorod: [
+      { left: '14.5%', bottom: '31.5%', width: '7.6%' }, // Cozy wooden garden bench
+      { left: '17.5%', bottom: '8.5%',  width: '8.5%' }, // Front-left warm cobblestone path
+      { left: '64.0%', bottom: '13.5%', width: '8.2%' }, // Grass & stepping stones between the two raised beds
+      { left: '36.5%', bottom: '8.0%',  width: '8.4%' }, // Center-left cobblestone walkway
+      { left: '77.5%', bottom: '39.0%', width: '7.2%' }, // Back grass path near garden arbor gate
+      { left: '38.5%', bottom: '37.5%', width: '7.2%' }  // Sunlit threshold outside conservatory doors
     ],
     kitchen: [
       { left: '20.0%', bottom: '8.8%',  width: '8.5%' }, // Cozy rug in front of oven
@@ -1536,6 +1712,48 @@
       xp: 76,
       desc: 'Пышный сливочный латте с лепестками радужной розы и нежной пенкой.'
     },
+    borscht: {
+      id: 'borscht',
+      name: 'Домашний борщ со сметаной',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #f8a2b0, #c84258 64%, #8e2438 100%)',
+      forCats: false,
+      starter: true,
+      img: './assets/dish-borscht.png?v=124',
+      ingredients: { beet: 1, potato: 1 },
+      cookSec: 36 * 60,
+      sellCoins: 290,
+      xp: 90,
+      desc: 'Ароматный рубиновый борщ из свежей свёколки и молодой картошечки со сметаной и укропом!'
+    },
+    carrotCake: {
+      id: 'carrotCake',
+      name: 'Морковный торт с корицей',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff4dc, #e8a262 62%, #b86c34 100%)',
+      forCats: false,
+      starter: true,
+      img: './assets/dish-carrotcake.png?v=124',
+      ingredients: { carrot: 2 },
+      cookSec: 34 * 60,
+      sellCoins: 260,
+      xp: 82,
+      desc: 'Нежный пряный морковный бисквит со сливочным кремом, орешками и сахарной морковкой.'
+    },
+    bakedPotato: {
+      id: 'bakedPotato',
+      name: 'Картошечка с редисом и зеленью',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff8de, #e6c678 62%, #b89248 100%)',
+      forCats: false,
+      starter: true,
+      img: './assets/dish-bakedpotato.png?v=124',
+      ingredients: { potato: 1, radish: 1 },
+      cookSec: 30 * 60,
+      sellCoins: 245,
+      xp: 78,
+      desc: 'Запечённая до золотистой корочки молодая картошечка с хрустящей редиской, маслом и укропом.'
+    },
     catTreat: {
       id: 'catTreat',
       name: 'Сливочное печенье для котов',
@@ -1746,6 +1964,14 @@
         { plantId: null, progress: 0, readyAt: 0, wilted: false },
         { plantId: null, progress: 0, readyAt: 0, wilted: false }
       ],
+      gardenBeds: [
+        { plantId: null, progress: 0, readyAt: 0, wilted: false },
+        { plantId: null, progress: 0, readyAt: 0, wilted: false },
+        { plantId: null, progress: 0, readyAt: 0, wilted: false },
+        { plantId: null, progress: 0, readyAt: 0, wilted: false },
+        { plantId: null, progress: 0, readyAt: 0, wilted: false },
+        { plantId: null, progress: 0, readyAt: 0, wilted: false }
+      ],
       basket: {
         peony: 0,
         lavender: 0,
@@ -1760,9 +1986,17 @@
         hydrangea: 0,
         peachTree: 0,
         starflower: 0,
-        rainbowRose: 0
+        rainbowRose: 0,
+        radish: 0,
+        carrot: 0,
+        beet: 0,
+        potato: 0,
+        eggplant: 0,
+        pumpkin: 0,
+        corn: 0,
+        artichoke: 0
       },
-      unlockedPlants: ['lavender', 'strawberry', 'peony', 'tomato'],
+      unlockedPlants: ['lavender', 'strawberry', 'peony', 'tomato', 'radish', 'carrot', 'beet', 'potato'],
       unlockedCats: ['peach', 'zefir', 'baron'],
       unlockedDishes: ['lavTea', 'catTreat'],
       unlockedBouquets: ['lavMini'],
@@ -1780,7 +2014,8 @@
         totalWaters: 0,
         chestsOpened: 0,
         urgentOrdersDone: 0,
-        totalCoinsEarned: 0
+        totalCoinsEarned: 0,
+        gardenHarvests: 0
       },
       recentStudyQuizzes: [],
       chestSubjectQueue: [],
@@ -1815,9 +2050,10 @@
       roomDecor: {
         owned: [],
         bouquets: { theme: 'default', style: 'craft', activeProps: [] },
-        kitchen: { theme: 'default', style: 'ceramic', activeProps: [] },
-        cafe: { theme: 'default', style: 'bistro', activeProps: [] },
-        home: { activeProps: [] }
+        ogorod:   { theme: 'default', style: 'classic', activeProps: [] },
+        kitchen:  { theme: 'default', style: 'ceramic', activeProps: [] },
+        cafe:     { theme: 'default', style: 'bistro', activeProps: [] },
+        home:     { activeProps: [] }
       },
       home: {
         avatarName: 'Хозяйка',
@@ -1829,8 +2065,8 @@
         vases: [null, null]
       },
       globalLight: 'home:morning',
-      roomLights: { greenhouse: null, kitchen: null, cafe: null },
-      roomBackgrounds: { greenhouse: 'default', kitchen: 'default', cafe: 'default' },
+      roomLights: { greenhouse: null, ogorod: null, kitchen: null, cafe: null },
+      roomBackgrounds: { greenhouse: 'default', ogorod: 'default', kitchen: 'default', cafe: 'default' },
       ownedRoomBackgrounds: [],
       ownedCatAccessories: [],
       ownedCatAccessoriesByCat: {},
@@ -1870,6 +2106,7 @@
       },
       slotUpgrades: {
         pots: 0,
+        gardenBeds: 0,
         cafeTables: 0,
         kettle: 0,
         pot: 0,
@@ -1898,6 +2135,11 @@
   function getUnlockedPotCount(slotUpgrades = state?.slotUpgrades) {
     const extra = Math.max(0, Math.min(SLOT_UPGRADES.pots.prices.length, Math.floor(Number(slotUpgrades?.pots) || 0)));
     return Math.min(MAX_POT_COUNT, BASE_POT_COUNT + extra);
+  }
+
+  function getUnlockedGardenBedCount(slotUpgrades = state?.slotUpgrades) {
+    const extra = Math.max(0, Math.min(SLOT_UPGRADES.gardenBeds.prices.length, Math.floor(Number(slotUpgrades?.gardenBeds) || 0)));
+    return Math.min(MAX_GARDEN_BEDS, BASE_GARDEN_BEDS + extra);
   }
 
   function getUnlockedCafeTableCount(slotUpgrades = state?.slotUpgrades) {
@@ -2007,7 +2249,7 @@
   function buySlotUpgrade(slotKey) {
     const cfg = SLOT_UPGRADES[slotKey];
     if (!cfg) return;
-    if (!state.slotUpgrades) state.slotUpgrades = { pots: 0, cafeTables: 0, kettle: 0, pot: 0, oven: 0 };
+    if (!state.slotUpgrades) state.slotUpgrades = { pots: 0, gardenBeds: 0, cafeTables: 0, kettle: 0, pot: 0, oven: 0 };
     const price = getSlotUpgradeNextPrice(slotKey);
     if (price === null) {
       showToast(`${cfg.icon} «${cfg.name}» уже открыто на максимум!`);
@@ -2024,6 +2266,12 @@
       while (state.pots.length < targetPots) {
         state.pots.push({ plantId: null, progress: 0, readyAt: 0, wilted: false });
       }
+    } else if (slotKey === 'gardenBeds') {
+      if (!Array.isArray(state.gardenBeds)) state.gardenBeds = [];
+      const targetBeds = getUnlockedGardenBedCount(state.slotUpgrades);
+      while (state.gardenBeds.length < targetBeds) {
+        state.gardenBeds.push({ plantId: null, progress: 0, readyAt: 0, wilted: false });
+      }
     } else if (slotKey === 'cafeTables') {
       ensureCafeSeatsSynced();
       syncRoomVisitors();
@@ -2034,9 +2282,11 @@
     SFX.sunburst();
     const newTotal = slotKey === 'pots'
       ? getUnlockedPotCount()
-      : slotKey === 'cafeTables'
-        ? getUnlockedCafeTableCount()
-        : getStationCapacity(slotKey);
+      : slotKey === 'gardenBeds'
+        ? getUnlockedGardenBedCount()
+        : slotKey === 'cafeTables'
+          ? getUnlockedCafeTableCount()
+          : getStationCapacity(slotKey);
     const nextPrice = getSlotUpgradeNextPrice(slotKey);
     spawnFx(50, 32, slotKey === 'cafeTables' ? `🪑 +1 столик! Теперь: ${newTotal}` : `${cfg.icon} +1 слот! Теперь: ${newTotal}`);
     showToast(
@@ -2062,15 +2312,23 @@
     const maxed = price === null;
     const canBuy = !maxed && Math.floor(state.coins) >= price;
     const nextAfter = !maxed && bought + 1 < maxExtra ? cfg.prices[bought + 1] : null;
-    const unitBadge = slotKey === 'cafeTables' ? `${currentCount}/${maxCount} стол.` : `${currentCount}/${maxCount} слот.`;
+    const unitBadge = slotKey === 'cafeTables'
+      ? `${currentCount}/${maxCount} стол.`
+      : slotKey === 'gardenBeds'
+        ? `${currentCount}/${maxCount} лун.`
+        : `${currentCount}/${maxCount} слот.`;
     const nextHintLabel = slotKey === 'pots'
       ? `Дальше (${currentCount + 2}-й горшок):`
-      : slotKey === 'cafeTables'
-        ? `Дальше (${currentCount + 2}-й столик):`
-        : 'После этого следующий слот:';
+      : slotKey === 'gardenBeds'
+        ? `Дальше (${currentCount + 2}-я лунка):`
+        : slotKey === 'cafeTables'
+          ? `Дальше (${currentCount + 2}-й столик):`
+          : 'После этого следующий слот:';
     const buyBtnLabel = slotKey === 'pots'
       ? `Открыть ${currentCount + 1}-й горшок`
-      : slotKey === 'cafeTables'
+      : slotKey === 'gardenBeds'
+        ? `Открыть ${currentCount + 1}-ю лунку`
+        : slotKey === 'cafeTables'
         ? `Поставить ${currentCount + 1}-й столик`
         : '+1 слот';
     const thumbHtml = cfg.img
@@ -2204,7 +2462,8 @@
           totalWaters: Math.max(0, Math.floor(Number(parsed.stats?.totalWaters) || 0)),
           chestsOpened: Math.max(0, Math.floor(Number(parsed.stats?.chestsOpened) || 0)),
           urgentOrdersDone: Math.max(0, Math.floor(Number(parsed.stats?.urgentOrdersDone) || 0)),
-          totalCoinsEarned: Math.max(0, Math.floor(Number(parsed.stats?.totalCoinsEarned) || 0))
+          totalCoinsEarned: Math.max(0, Math.floor(Number(parsed.stats?.totalCoinsEarned) || 0)),
+          gardenHarvests: Math.max(0, Math.floor(Number(parsed.stats?.gardenHarvests) || 0))
         },
         recentStudyQuizzes: Array.isArray(parsed.recentStudyQuizzes)
           ? parsed.recentStudyQuizzes.filter((x) => x && typeof x.q === 'string' && Array.isArray(x.options) && x.options.length >= 2).slice(0, 40)
@@ -2364,6 +2623,14 @@
         if (!p || typeof p !== 'object') return { plantId: null, progress: 0, readyAt: 0, wilted: false };
         const readyAt = p.plantId && p.progress >= 1 ? (Number(p.readyAt) || nowInit) : 0;
         return { plantId: p.plantId || null, progress: Number(p.progress) || 0, readyAt, wilted: Boolean(p.wilted) };
+      });
+      const rawBeds = Array.isArray(parsed.gardenBeds) ? parsed.gardenBeds : [];
+      const unlockedBeds = getUnlockedGardenBedCount(merged.slotUpgrades);
+      merged.gardenBeds = Array.from({ length: unlockedBeds }, (_, i) => {
+        const b = rawBeds[i];
+        if (!b || typeof b !== 'object') return { plantId: null, progress: 0, readyAt: 0, wilted: false };
+        const readyAt = b.plantId && b.progress >= 1 ? (Number(b.readyAt) || nowInit) : 0;
+        return { plantId: b.plantId || null, progress: Number(b.progress) || 0, readyAt, wilted: Boolean(b.wilted) };
       });
       // Safely preserve any live plant from legacy extra pots if base pot count was lowered
       for (let i = unlockedPots; i < rawPots.length; i += 1) {
@@ -4563,6 +4830,8 @@
   }
 
   function isPlantUnlocked(plantId) {
+    const p = PLANTS[plantId];
+    if (p && p.unlockType === 'starter') return true;
     return Array.isArray(state.unlockedPlants) && state.unlockedPlants.includes(plantId);
   }
 
@@ -7450,7 +7719,7 @@
 
   function renderZoneTabs() {
     const now = Date.now();
-    const countsByZone = { greenhouse: 0, kitchen: 0, cafe: 0 };
+    const countsByZone = { greenhouse: 0, ogorod: 0, kitchen: 0, cafe: 0 };
     Object.keys(CATS).forEach((id) => {
       if (isCatUnlocked(id) && isCatPresent(id, now)) {
         const z = getCatRoom(id);
@@ -8569,6 +8838,81 @@
     if (zone === 'greenhouse') return;
     const speed = getGrowthSpeedMultiplier();
 
+    if (zone === 'ogorod') {
+      if (!Array.isArray(state.gardenBeds)) {
+        const cap = getUnlockedGardenBedCount();
+        state.gardenBeds = Array.from({ length: cap }, () => ({ plantId: null, progress: 0, readyAt: 0, wilted: false }));
+      }
+      const bedSpots = [
+        // Base 6: 3 spaced neatly along left raised bed + 3 spaced along right raised bed
+        { left: '43.0%', bottom: '29.5%', width: '8.2%' }, // 0: left bed front
+        { left: '54.5%', bottom: '33.8%', width: '8.0%' }, // 1: left bed middle
+        { left: '65.0%', bottom: '38.2%', width: '7.4%' }, // 2: left bed back
+        { left: '78.5%', bottom: '20.5%', width: '8.5%' }, // 3: right bed front
+        { left: '84.8%', bottom: '27.8%', width: '8.2%' }, // 4: right bed middle
+        { left: '91.2%', bottom: '35.5%', width: '7.4%' }, // 5: right bed back
+        // +3 expandable soil slots (bought via SLOT_UPGRADES.gardenBeds)
+        { left: '51.5%', bottom: '27.2%', width: '8.2%' }, // 6: left bed front-right
+        { left: '60.0%', bottom: '34.0%', width: '7.4%' }, // 7: left bed mid-right
+        { left: '88.0%', bottom: '19.5%', width: '8.0%' }  // 8: right bed front-right
+      ];
+
+      state.gardenBeds.forEach((bed, idx) => {
+        const spot = bedSpots[idx];
+        if (!spot) return;
+        const slot = document.createElement('div');
+        slot.className = 'garden-bed-slot';
+        slot.dataset.bedIdx = String(idx);
+        slot.style.left = spot.left;
+        slot.style.bottom = spot.bottom;
+        slot.style.width = spot.width;
+        const bVal = parseFloat(spot.bottom) || 25;
+        slot.style.zIndex = String(Math.max(8, Math.min(15, Math.round(16 - bVal / 5))));
+
+        if (!bed || !bed.plantId || !PLANTS[bed.plantId]) {
+          slot.classList.add('is-empty');
+          slot.innerHTML = `
+            <button type="button" class="garden-bed-empty-mound" title="Посадить овощ в землю на грядке">
+              <span>+ Посадить</span>
+            </button>
+          `;
+          slot.querySelector('button').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openGardenBedPopover(idx, slot);
+          });
+        } else {
+          const plant = PLANTS[bed.plantId];
+          const isReady = bed.progress >= 1;
+          const isWilted = Boolean(isReady && bed.wilted);
+          const remainingSec = Math.ceil(((1 - bed.progress) * plant.growSec) / speed);
+          const stageImg = isReady
+            ? plant.img
+            : (bed.progress < 0.55 ? './assets/veg-sprout.png?v=124' : plant.img);
+          const stageClass = isWilted
+            ? 'is-wilted'
+            : (isReady ? 'is-ready' : (bed.progress < 0.55 ? 'is-sprout' : 'is-growing-mature'));
+          const pillText = isWilted
+            ? '🥀 Убрать'
+            : isReady
+              ? '✨ Собрать'
+              : ((state.breakWatersLeft || 0) > 0 ? `💧 ${formatGrowTime(remainingSec)}` : formatGrowTime(remainingSec));
+
+          slot.classList.add(stageClass);
+          slot.innerHTML = `
+            <img class="garden-bed-sprite" src="${stageImg}" alt="${escapeHtml(plant.name)}" draggable="false" />
+            <div class="garden-bed-pill${isReady && !isWilted ? ' ready' : ''}${isWilted ? ' wilted' : ''}">${pillText}</div>
+          `;
+          slot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (bed.progress >= 1) harvestGardenBed(idx);
+            else inspectGrowingGardenBed(idx, slot);
+          });
+        }
+        roomLayerEl.appendChild(slot);
+      });
+      return;
+    }
+
     if (zone === 'bouquets') {
       // 1. Bouquet Customer right beside the gorgeous curved florist stand!
       const cust = state.bouquetShop?.customer;
@@ -9153,6 +9497,26 @@
     if (!roomLayerEl) return;
     const now = Date.now();
     const speed = getGrowthSpeedMultiplier(now);
+
+    if (zone === 'ogorod') {
+      (state.gardenBeds || []).forEach((bed, idx) => {
+        if (!bed || !bed.plantId || !PLANTS[bed.plantId]) return;
+        const slot = roomLayerEl.querySelector(`.garden-bed-slot[data-bed-idx="${idx}"]`);
+        if (!slot) return;
+        const pill = slot.querySelector('.garden-bed-pill');
+        if (!pill) return;
+        const plant = PLANTS[bed.plantId];
+        if (bed.progress >= 1 && bed.wilted) {
+          pill.textContent = '🥀 Убрать';
+        } else if (bed.progress >= 1) {
+          pill.textContent = '✨ Собрать';
+        } else {
+          const remSec = Math.ceil(((1 - bed.progress) * plant.growSec) / speed);
+          pill.textContent = (state.breakWatersLeft || 0) > 0 ? `💧 ${formatGrowTime(remSec)}` : formatGrowTime(remSec);
+        }
+      });
+      return;
+    }
 
     if (zone === 'cafe') {
       (state.cafe?.seats || []).forEach((seat, idx) => {
@@ -9787,12 +10151,159 @@
     saveState();
   }
 
-  // ===== Quick Pot Popover =====
+  // ===== Quick Pot Popover (Greenhouse) & Garden Bed Popover (Ogorod) =====
+  function formatGrowHoursOrMins(growSec) {
+    const mins = Math.round(growSec / 60);
+    if (mins < 60) return `${mins} мин`;
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return m > 0 ? `${h}ч ${m}м` : `${h} ч`;
+  }
+
+  function plantInGardenBed(bedIdx, plantId) {
+    const plant = PLANTS[plantId];
+    if (!plant || !plant.gardenOnly || !isPlantUnlocked(plantId)) return;
+    if (!Array.isArray(state.gardenBeds) || !state.gardenBeds[bedIdx] || state.gardenBeds[bedIdx].plantId) return;
+    if (!requireActiveSession('посадить овощ на грядке')) return;
+    if (state.sunlight < plant.seedCost) {
+      showToast(`Нужно ${plant.seedCost} ☀️ — сдай задачу, чтобы получить солнечный свет.`);
+      return;
+    }
+    state.sunlight -= plant.seedCost;
+    state.gardenBeds[bedIdx] = { plantId, progress: 0.02, readyAt: 0, wilted: false };
+    closePotPopover();
+    SFX.plant();
+    showToast(`🥕 Посажено в грядку: «${plant.name}» (${formatGrowHoursOrMins(plant.growSec)})!`);
+    renderHud();
+    if (state.currentZone === 'ogorod') renderRoomScene('ogorod');
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+    checkAutoSleepSession();
+  }
+
+  function inspectGrowingGardenBed(bedIdx, slotEl) {
+    if (isShopPreviewActive()) return;
+    const bed = state.gardenBeds?.[bedIdx];
+    if (!bed || !bed.plantId || bed.progress >= 1) return;
+    const plant = PLANTS[bed.plantId];
+    if (!plant) return;
+
+    slotEl.classList.remove('watered');
+    void slotEl.offsetWidth;
+    slotEl.classList.add('watered');
+
+    if ((state.breakWatersLeft || 0) > 0) {
+      if (!requireActiveSession('полить грядку')) return;
+      state.breakWatersLeft -= 1;
+      const waterStats = ensureStateStats();
+      waterStats.totalWaters = (waterStats.totalWaters || 0) + 1;
+      const waterPct = 8 + getWateringCanBonus();
+      bed.progress = Math.min(1, bed.progress + waterPct / 100);
+      addXp(3);
+      SFX.water();
+      spawnFx(parseFloat(slotEl.style.left) || 60, 100 - (parseFloat(slotEl.style.bottom) || 30) - 10, `💧 Полив +${waterPct}% (в лейке: ${state.breakWatersLeft})`);
+      if (bed.progress >= 1 || state.breakWatersLeft === 0 || bed.progress >= 0.55) {
+        renderRoomScene('ogorod');
+      } else {
+        updateRoomTimersOnly('ogorod');
+      }
+      renderHud();
+      checkAchievementToast();
+      saveState();
+      checkAutoSleepSession();
+      return;
+    }
+
+    const remainingSec = Math.ceil(((1 - bed.progress) * plant.growSec) / getGrowthSpeedMultiplier());
+    spawnFx(
+      parseFloat(slotEl.style.left) || 60,
+      100 - (parseFloat(slotEl.style.bottom) || 30) - 10,
+      isSunboostActive()
+        ? `☀️ Грядка ×2 · ещё ${formatGrowTime(remainingSec)}`
+        : `🌱 Зреет в земле · ещё ${formatGrowTime(remainingSec)}`
+    );
+  }
+
+  function harvestGardenBed(bedIdx) {
+    const bed = state.gardenBeds?.[bedIdx];
+    if (!bed || !bed.plantId || bed.progress < 1) return;
+    const plant = PLANTS[bed.plantId];
+    if (!plant) return;
+    if (bed.wilted) {
+      state.gardenBeds[bedIdx] = { plantId: null, progress: 0, readyAt: 0, wilted: false };
+      SFX.plant();
+      showToast(`🥀 Завядший овощ «${plant.name}» убран — грядка снова свободна!`);
+      renderHud();
+      renderRoomScene('ogorod');
+      if (activeDrawer) renderDrawerContent();
+      saveState();
+      return;
+    }
+    if (!requireActiveSession('собрать урожай с грядки')) return;
+    const doubleChance = (state.upgrades.richSoil || 0) * 0.08;
+    const isDouble = Math.random() < doubleChance;
+    const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
+    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier());
+
+    state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
+    state.totalHarvests = (state.totalHarvests || 0) + 1;
+    const gStats = ensureStateStats();
+    gStats.gardenHarvests = (gStats.gardenHarvests || 0) + 1;
+    state.coins += coinGain;
+    addEarnedCoinsStat(coinGain);
+    state.gardenBeds[bedIdx] = { plantId: null, progress: 0, readyAt: 0, wilted: false };
+    addXp(plant.xp);
+    SFX.harvest();
+
+    const bedEl = roomLayerEl?.querySelector(`.garden-bed-slot[data-bed-idx="${bedIdx}"]`);
+    spawnFx(
+      parseFloat(bedEl?.style.left) || 62,
+      100 - (parseFloat(bedEl?.style.bottom) || 30) - 10,
+      `${isDouble ? '✨ ×2! ' : ''}+${yieldCount} ${plant.name} · +${coinGain} 🪙`
+    );
+    showToast(`🥕 Собрано с грядки: +${yieldCount} «${plant.name}», +${coinGain} 🪙 и +${plant.xp} XP!`);
+
+    syncRoomVisitors();
+    renderHud();
+    renderRoomScene('ogorod');
+    checkAchievementToast();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+  }
+
+  function openGardenBedPopover(bedIdx, slotEl) {
+    activePotIndex = bedIdx;
+    popoverListEl.innerHTML = '';
+
+    Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id) && p.gardenOnly).forEach((plant) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'popover-seed-btn';
+      btn.disabled = state.sunlight < plant.seedCost;
+      btn.innerHTML = `
+        <img src="${plant.img}" alt="${escapeHtml(plant.name)}" />
+        <strong>${escapeHtml(plant.name)}</strong>
+        <span>${plant.seedCost} ☀️ · ${formatGrowHoursOrMins(plant.growSec)} · +${plant.harvestCoins} 🪙</span>
+      `;
+      btn.addEventListener('click', () => plantInGardenBed(bedIdx, plant.id));
+      popoverListEl.appendChild(btn);
+    });
+
+    potPopoverEl.hidden = false;
+    const rect = slotEl.getBoundingClientRect();
+    const popW = 320;
+    const popH = potPopoverEl.offsetHeight || 260;
+    const left = Math.max(16, Math.min(window.innerWidth - popW - 16, rect.left + rect.width / 2 - popW / 2));
+    const top = Math.max(82, rect.top - popH - 12);
+    potPopoverEl.style.left = `${left}px`;
+    potPopoverEl.style.top = `${top}px`;
+  }
+
   function openPotPopover(potIdx, slotEl) {
     activePotIndex = potIdx;
     popoverListEl.innerHTML = '';
 
-    Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id)).forEach((plant) => {
+    Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id) && !p.gardenOnly).forEach((plant) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'popover-seed-btn';
@@ -9881,18 +10392,59 @@
 
     if (activeDrawer === 'seeds') {
       drawerTitleEl.textContent = '🌱 Семена и рассада';
-      const freeIdx = state.pots.findIndex((p) => !p.plantId);
+      const freePotIdx = state.pots.findIndex((p) => !p.plantId);
+      const freeBedIdx = (state.gardenBeds || []).findIndex((b) => !b.plantId);
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
-      intro.textContent = freeIdx >= 0
-        ? 'Солнечный свет выдаётся за сданные задачи. Посади растение и спокойно иди решать — оно вырастет, пока ты учишься.'
-        : `Все ${state.pots.length} горшков на столе заняты. Дождись урожая или сдай задачу, чтобы ускорить рост Солнечным потоком ×2.`;
+      intro.textContent = 'Цветы и ягоды растут в горшках «🌿 Оранжереи», а сытные дорогие овощи — в земле на грядках «🥕 Огорода» (2–6 часов, зато много монет и опыта!).';
       drawerBodyEl.appendChild(intro);
 
-      Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id)).forEach((plant) => {
+      const hOgorodSeeds = document.createElement('div');
+      hOgorodSeeds.className = 'shop-section-title';
+      hOgorodSeeds.textContent = `🥕 Овощи для грядок Огорода (свободно лунок: ${(state.gardenBeds || []).filter((b) => !b.plantId).length}/${(state.gardenBeds || []).length})`;
+      drawerBodyEl.appendChild(hOgorodSeeds);
+
+      Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id) && p.gardenOnly).forEach((plant) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        const canAfford = state.sunlight >= plant.seedCost && freeBedIdx >= 0;
+        card.innerHTML = `
+          <div class="item-thumb"><img src="${plant.img}" alt="${escapeHtml(plant.name)}" /></div>
+          <div class="item-meta">
+            <div class="item-title">
+              ${escapeHtml(plant.name)}
+              <span class="tag-chip veg">🥕 ${formatGrowHoursOrMins(plant.growSec)}</span>
+            </div>
+            <div class="item-desc">${escapeHtml(plant.desc)}</div>
+            <div class="item-actions">
+              <button type="button" class="btn-soft small" ${canAfford ? '' : 'disabled'}>
+                В грядку · ${plant.seedCost} ☀️
+              </button>
+              <span class="item-desc">×${plant.harvestYield}, +${plant.harvestCoins} 🪙</span>
+            </div>
+          </div>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          const idx = (state.gardenBeds || []).findIndex((b) => !b.plantId);
+          if (idx >= 0) {
+            if (state.currentZone !== 'ogorod') switchZone('ogorod');
+            plantInGardenBed(idx, plant.id);
+          }
+        });
+        drawerBodyEl.appendChild(card);
+      });
+
+      drawerBodyEl.appendChild(createSlotUpgradeCard('gardenBeds'));
+
+      const hGhSeeds = document.createElement('div');
+      hGhSeeds.className = 'shop-section-title';
+      hGhSeeds.textContent = `🌿 Семена для горшков Оранжереи (свободно: ${state.pots.filter((p) => !p.plantId).length}/${state.pots.length})`;
+      drawerBodyEl.appendChild(hGhSeeds);
+
+      Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id) && !p.gardenOnly).forEach((plant) => {
         const card = document.createElement('div');
         card.className = `item-card${plant.unlockType === 'rare' ? ' rare-card' : ''}`;
-        const canAfford = state.sunlight >= plant.seedCost && freeIdx >= 0;
+        const canAfford = state.sunlight >= plant.seedCost && freePotIdx >= 0;
         card.innerHTML = `
           <div class="item-thumb"><img src="${plant.img}" alt="${plant.name}" /></div>
           <div class="item-meta">
@@ -9903,7 +10455,7 @@
             <div class="item-desc">${plant.desc}</div>
             <div class="item-actions">
               <button type="button" class="btn-soft small" ${canAfford ? '' : 'disabled'}>
-                Посадить · ${plant.seedCost} ☀️
+                В горшок · ${plant.seedCost} ☀️
               </button>
               <span class="item-desc">${Math.round(plant.growSec / 60)} мин · ×${plant.harvestYield}, +${plant.harvestCoins} 🪙</span>
             </div>
@@ -9911,7 +10463,10 @@
         `;
         card.querySelector('button').addEventListener('click', () => {
           const idx = state.pots.findIndex((p) => !p.plantId);
-          if (idx >= 0) plantInPot(idx, plant.id);
+          if (idx >= 0) {
+            if (state.currentZone !== 'greenhouse') switchZone('greenhouse');
+            plantInPot(idx, plant.id);
+          }
         });
         drawerBodyEl.appendChild(card);
       });
@@ -9924,7 +10479,7 @@
 
       const mysterySeedNote = document.createElement('div');
       mysterySeedNote.className = 'mystery-note-card';
-      mysterySeedNote.innerHTML = '<strong>🎁 Новые семена</strong><br/>Попадаются в Ботаническом сундуке за учёбу, уровни и достижения — какие именно, всегда сюрприз!';
+      mysterySeedNote.innerHTML = '<strong>🎁 Новые семена и редкие овощи</strong><br/>Попадаются в Ботаническом сундуке за учёбу, уровни и достижения — какие именно, всегда сюрприз!';
       drawerBodyEl.appendChild(mysterySeedNote);
       return;
     }
@@ -13077,6 +13632,9 @@
   let lastRoomTimerTick = 0;
 
   function hasActiveRoomTimers(zone) {
+    if (zone === 'ogorod') {
+      return (state.gardenBeds || []).some((b) => b && b.plantId && b.progress < 1);
+    }
     if (zone === 'kitchen') {
       return (state.kitchenQueue || []).some((s) => s && s.recipeId && s.progress < 1);
     }
@@ -13118,6 +13676,27 @@
             pot.readyAt += dtMs;
           } else if (now - pot.readyAt >= EXPIRY_24H_MS) {
             pot.wilted = true;
+          }
+        }
+      });
+      // 1b. Outdoor Garden Raised Soil Beds (multi-hour vegetables + 24h wilt timer!)
+      (state.gardenBeds || []).forEach((bed) => {
+        if (bed && bed.plantId && bed.progress < 1) {
+          const plant = PLANTS[bed.plantId];
+          if (plant) {
+            const prevStage = bed.progress < 0.55 ? 0 : 1;
+            bed.progress = Math.min(1, bed.progress + (dtSec * speed) / plant.growSec);
+            const nextStage = bed.progress >= 1 ? 2 : (bed.progress < 0.55 ? 0 : 1);
+            if (bed.progress >= 1 && !bed.readyAt) bed.readyAt = now;
+            if (nextStage !== prevStage && state.currentZone === 'ogorod') anyRoomProgressFinished = true;
+          }
+        } else if (bed && bed.plantId && bed.progress >= 1 && !bed.wilted) {
+          if (!bed.readyAt) bed.readyAt = now;
+          if (protectedNow) {
+            bed.readyAt += dtMs;
+          } else if (now - bed.readyAt >= EXPIRY_24H_MS) {
+            bed.wilted = true;
+            if (state.currentZone === 'ogorod') anyRoomProgressFinished = true;
           }
         }
       });
