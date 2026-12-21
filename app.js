@@ -3667,6 +3667,7 @@
   const sceneBgEl = document.getElementById('sceneBg');
   const decorLayerEl = document.getElementById('decorLayer');
   const fgDecorLayerEl = document.getElementById('fgDecorLayer');
+  const lampGlowLayerEl = document.getElementById('lampGlowLayer');
   const roomLayerEl = document.getElementById('roomLayer');
   const heroLayerEl = document.getElementById('heroLayer');
   const motesLayerEl = document.getElementById('motesLayer');
@@ -6569,7 +6570,7 @@
     }
 
     // 3. Cozy warm lamp/garland/candle illumination class:
-    // Active in dimmed/cozy/rain/winter moods, NEVER in "Полночь со светлячками" (user explicitly loves midnight clean!)
+    // Active in all dimmed/cozy/rain/winter/evening moods, NEVER in "Полночь со светлячками" (user explicitly loves midnight clean!)
     const isCozyLampsLit = !isMidnightFireflies && (
       roomBgId === 'rain' ||
       roomBgId === 'winter' ||
@@ -6579,6 +6580,9 @@
       lightClassName === 'theme-winter_frost' ||
       lightClassName === 'room-theme-winter_frost' ||
       lightClassName === 'theme-moonlight_glass' ||
+      lightClassName === 'room-theme-evening' ||
+      lightClassName === 'room-theme-aurora_dream' ||
+      lightClassName === 'room-theme-cinnamon' ||
       lightClassName === 'room-theme-golden'
     );
     sceneStageEl.classList.toggle('cozy-lamps-lit', isCozyLampsLit);
@@ -6606,6 +6610,8 @@
     );
     decorLayerEl.innerHTML = '<div class="decor-wall-tint"></div>';
     if (fgDecorLayerEl) fgDecorLayerEl.innerHTML = '';
+    if (lampGlowLayerEl) lampGlowLayerEl.innerHTML = '';
+    const glowHost = lampGlowLayerEl || decorLayerEl;
 
     // Unified global lighting/time-of-day applies identically across ALL 5 rooms,
     // EXCEPT when the player is actively previewing a lighting theme in a Shop (Try-On always shows cleanly!).
@@ -6647,6 +6653,9 @@
         img.alt = '';
         decorLayerEl.appendChild(img);
         // Warm top lantern light cones & halos when cozy lamps are lit (rain/winter/sunset — never in midnight fireflies!)
+        const wistSpill = document.createElement('div');
+        wistSpill.className = 'garland-ambient-spill gh-wisteria-spill';
+        glowHost.appendChild(wistSpill);
         [
           { l: '28.0%', t: '26.5%', d: '0s' },
           { l: '42.0%', t: '19.8%', d: '-0.8s' },
@@ -6660,7 +6669,7 @@
           glow.style.left = ln.l;
           glow.style.top = ln.t;
           glow.style.animationDelay = ln.d;
-          decorLayerEl.appendChild(glow);
+          glowHost.appendChild(glow);
         });
       } else if (d.outdoorDecor === 'butterflies') {
         [
@@ -6708,7 +6717,7 @@
       if (Array.isArray(d.activeProps) && d.activeProps.includes('woven_rug')) {
         const glow = document.createElement('div');
         glow.className = 'decor-lantern-glow';
-        decorLayerEl.appendChild(glow);
+        glowHost.appendChild(glow);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-gh-lantern';
         img.src = './assets/decor-gh-lantern.png?v=119';
@@ -6827,17 +6836,17 @@
           ];
           const bulbMarkup = bulbs.map((b) => `
             <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
-              <circle class="fairy-bulb-halo" cx="${b.x}" cy="${b.y + 4}" r="36" fill="url(#kitchenFairyHalo)" opacity="0.62" />
-              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.4" ry="4.5" fill="#fff6d6" opacity="0.92" />
-              <circle cx="${b.x}" cy="${b.y + 2}" r="1.8" fill="#fffef4" opacity="0.96" />
+              <circle class="fairy-bulb-halo" cx="${b.x}" cy="${b.y + 4}" r="42" fill="url(#kitchenFairyHalo)" opacity="0.68" />
+              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.8" ry="4.9" fill="#fff7d8" opacity="0.95" />
+              <circle cx="${b.x}" cy="${b.y + 2}" r="2.1" fill="#ffffff" opacity="0.98" />
             </g>
           `).join('');
           wrap.innerHTML = `
             <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
               <defs>
                 <radialGradient id="kitchenFairyHalo" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#ffefc0" stop-opacity="0.92" />
-                  <stop offset="48%" stop-color="#f7c874" stop-opacity="0.38" />
+                  <stop offset="0%" stop-color="#fff8d8" stop-opacity="0.95" />
+                  <stop offset="46%" stop-color="#f8ca72" stop-opacity="0.46" />
                   <stop offset="100%" stop-color="#f7c874" stop-opacity="0" />
                 </radialGradient>
               </defs>
@@ -6846,11 +6855,43 @@
             </svg>
           `;
           decorLayerEl.appendChild(wrap);
+          if (lampGlowLayerEl) {
+            const spill = document.createElement('div');
+            spill.className = 'garland-ambient-spill kitchen-fairy-spill';
+            lampGlowLayerEl.appendChild(spill);
+            const bloomWrap = document.createElement('div');
+            bloomWrap.className = 'decor-fairy-svg-wrap fairy-glow-bloom';
+            const bloomBulbs = bulbs.map((b) => `
+              <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
+                <circle cx="${b.x}" cy="${b.y + 8}" r="88" fill="url(#kitchenFairyBloomWide)" opacity="0.62" />
+                <circle cx="${b.x}" cy="${b.y + 4}" r="42" fill="url(#kitchenFairyBloomCore)" opacity="0.95" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="4.2" fill="#fffef5" opacity="0.96" />
+              </g>
+            `).join('');
+            bloomWrap.innerHTML = `
+              <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
+                <defs>
+                  <radialGradient id="kitchenFairyBloomCore" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fffde8" stop-opacity="1" />
+                    <stop offset="38%" stop-color="#ffe08c" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#ffba52" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="kitchenFairyBloomWide" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffd97e" stop-opacity="0.54" />
+                    <stop offset="55%" stop-color="#ffae48" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#ffae48" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                ${bloomBulbs}
+              </svg>
+            `;
+            lampGlowLayerEl.appendChild(bloomWrap);
+          }
         } else if (pid === 'cafe_table_candles') {
           // Put cozy watercolor candles with live flickering glow on the 2 base café tables (extra purchased tables render theirs directly on top in renderRoomScene!)
           [
-            { left: '65.4%', bottom: '39.4%', width: '3.2%', delay: '0s' },
-            { left: '81.6%', bottom: '29.8%', width: '3.7%', delay: '-1.3s' }
+            { left: '65.4%', bottom: '39.4%', width: '3.2%', bloomBottom: '41.4%', delay: '0s' },
+            { left: '81.6%', bottom: '29.8%', width: '3.7%', bloomBottom: '32.2%', delay: '-1.3s' }
           ].forEach((cSpot) => {
             const cw = document.createElement('div');
             cw.className = 'cafe-table-candle';
@@ -6862,7 +6903,30 @@
               <img src="./assets/decor-cf-candle.png?v=112" alt="" draggable="false" />
             `;
             decorLayerEl.appendChild(cw);
+            if (lampGlowLayerEl) {
+              const cb = document.createElement('div');
+              cb.className = 'cafe-candle-bloom';
+              cb.style.left = cSpot.left;
+              cb.style.bottom = cSpot.bloomBottom;
+              cb.style.animationDelay = cSpot.delay;
+              lampGlowLayerEl.appendChild(cb);
+            }
           });
+          if (lampGlowLayerEl) {
+            const extraTableCount = Math.max(0, getUnlockedCafeTableCount() - BASE_CAFE_TABLES);
+            const extraCandleBlooms = [
+              { left: '39.4%', bottom: '24.6%', delay: '-0.5s' },
+              { left: '61.2%', bottom: '24.2%', delay: '-1.4s' }
+            ];
+            for (let ex = 0; ex < extraTableCount && ex < extraCandleBlooms.length; ex += 1) {
+              const eb = document.createElement('div');
+              eb.className = 'cafe-candle-bloom';
+              eb.style.left = extraCandleBlooms[ex].left;
+              eb.style.bottom = extraCandleBlooms[ex].bottom;
+              eb.style.animationDelay = extraCandleBlooms[ex].delay;
+              lampGlowLayerEl.appendChild(eb);
+            }
+          }
         } else if (pid === 'fairy_lights_cafe') {
           const wrap = document.createElement('div');
           wrap.className = 'decor-fairy-svg-wrap';
@@ -6874,17 +6938,17 @@
           ];
           const bulbMarkup = bulbs.map((b) => `
             <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
-              <circle class="fairy-bulb-halo" cx="${b.x}" cy="${b.y + 2}" r="30" fill="url(#cafeFairyHalo)" opacity="0.6" />
-              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.2" ry="4.2" fill="#fff6d6" opacity="0.88" />
-              <circle cx="${b.x}" cy="${b.y + 2}" r="1.6" fill="#fffdf2" opacity="0.92" />
+              <circle class="fairy-bulb-halo" cx="${b.x}" cy="${b.y + 2}" r="36" fill="url(#cafeFairyHalo)" opacity="0.68" />
+              <ellipse cx="${b.x}" cy="${b.y + 3}" rx="3.6" ry="4.6" fill="#fff7d8" opacity="0.94" />
+              <circle cx="${b.x}" cy="${b.y + 2}" r="1.9" fill="#ffffff" opacity="0.98" />
             </g>
           `).join('');
           wrap.innerHTML = `
             <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
               <defs>
                 <radialGradient id="cafeFairyHalo" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fff3c6" stop-opacity="0.86" />
-                  <stop offset="50%" stop-color="#f7cf7e" stop-opacity="0.34" />
+                  <stop offset="0%" stop-color="#fff8d8" stop-opacity="0.94" />
+                  <stop offset="48%" stop-color="#f8cf7a" stop-opacity="0.44" />
                   <stop offset="100%" stop-color="#f7cf7e" stop-opacity="0" />
                 </radialGradient>
               </defs>
@@ -6893,11 +6957,43 @@
             </svg>
           `;
           decorLayerEl.appendChild(wrap);
+          if (lampGlowLayerEl) {
+            const spill = document.createElement('div');
+            spill.className = 'garland-ambient-spill cafe-fairy-spill';
+            lampGlowLayerEl.appendChild(spill);
+            const bloomWrap = document.createElement('div');
+            bloomWrap.className = 'decor-fairy-svg-wrap fairy-glow-bloom';
+            const bloomBulbs = bulbs.map((b) => `
+              <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
+                <circle cx="${b.x}" cy="${b.y + 6}" r="82" fill="url(#cafeFairyBloomWide)" opacity="0.6" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="38" fill="url(#cafeFairyBloomCore)" opacity="0.95" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="3.8" fill="#fffef5" opacity="0.96" />
+              </g>
+            `).join('');
+            bloomWrap.innerHTML = `
+              <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
+                <defs>
+                  <radialGradient id="cafeFairyBloomCore" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fffde8" stop-opacity="1" />
+                    <stop offset="38%" stop-color="#ffe08c" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#ffba52" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="cafeFairyBloomWide" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffd97e" stop-opacity="0.52" />
+                    <stop offset="55%" stop-color="#ffae48" stop-opacity="0.2" />
+                    <stop offset="100%" stop-color="#ffae48" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                ${bloomBulbs}
+              </svg>
+            `;
+            lampGlowLayerEl.appendChild(bloomWrap);
+          }
         } else if (propDef.img) {
           if (pid === 'cafe_gramophone') {
             const glow = document.createElement('div');
             glow.className = 'decor-lamp-glow';
-            decorLayerEl.appendChild(glow);
+            glowHost.appendChild(glow);
           }
           const img = document.createElement('img');
           img.className = `decor-prop ${propDef.css || ''}`;

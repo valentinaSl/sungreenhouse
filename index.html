@@ -6,11 +6,11 @@
   <title>Солнечная оранжерея</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
-  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=120" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=121" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=120" />
+  <link rel="stylesheet" href="./style.css?v=121" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -52,6 +52,9 @@
 
         <!-- Unified Scene-Wide Ambient Lighting Wash (bathes room, decor, furniture, plants, cats, guests & avatar in identical light) -->
         <div class="scene-light-wash" id="sceneLightWash" aria-hidden="true"></div>
+
+        <!-- Additive Warm Lamp / Lantern / Garland / Candle Light Bloom Layer (pierces darkened moods with cozy golden light) -->
+        <div class="lamp-glow-layer" id="lampGlowLayer" aria-hidden="true"></div>
 
         <!-- Floating Reward / Purr Particles -->
         <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
@@ -517,7 +520,7 @@
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   </div>
 
-  <script src="./music.js?v=120"></script>
-  <script src="./app.js?v=120"></script>
+  <script src="./music.js?v=121"></script>
+  <script src="./app.js?v=121"></script>
 </body>
 </html>
