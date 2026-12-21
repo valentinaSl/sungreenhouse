@@ -554,7 +554,12 @@
     const ghOwned = Math.max(0, (Array.isArray(s?.decor?.owned) ? s.decor.owned.length : 0) - 6);
     const roomOwned = Array.isArray(s?.roomDecor?.owned) ? s.roomDecor.owned.length : 0;
     const bgOwned = Array.isArray(s?.ownedRoomBackgrounds) ? s.ownedRoomBackgrounds.length : 0;
-    const catAccOwned = Array.isArray(s?.ownedCatAccessories) ? s.ownedCatAccessories.length : 0;
+    const catAccByCat = s?.ownedCatAccessoriesByCat && typeof s.ownedCatAccessoriesByCat === 'object'
+      ? Object.values(s.ownedCatAccessoriesByCat).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0)
+      : 0;
+    const catAccOwned = catAccByCat > 0
+      ? catAccByCat
+      : (Array.isArray(s?.ownedCatAccessories) ? s.ownedCatAccessories.length : 0);
     const extraOutfits = Math.max(0, (Array.isArray(s?.home?.ownedOutfits) ? s.home.ownedOutfits.length : 0) - 3);
     const extraHairs = Math.max(0, (Array.isArray(s?.home?.ownedHairstyles) ? s.home.ownedHairstyles.length : 0) - 3);
     const slots = s?.slotUpgrades || {};
@@ -1124,30 +1129,101 @@
     ]
   };
 
-  // Storybook watercolor cat head accessories (v107 — equippable on ANY cat!)
+  // Storybook watercolor cat head accessories (v123 — 2 unique signature items per cat + 5 classics, bought individually per cat!)
   const CAT_ACCESSORIES = [
-    { id: 'bow',   name: 'Розовый бантик',      icon: '🎀', price: 140, img: './assets/cat-acc-bow.png?v=107',   desc: 'Нежный пудрово-розовый шёлковый бант на макушку котика.' },
-    { id: 'beret', name: 'Клубничный берет',    icon: '🍓', price: 190, img: './assets/cat-acc-beret.png?v=107', desc: 'Уютный вязаный ягодный беретик с маленьким зелёным листиком.' },
-    { id: 'crown', name: 'Веночек из ромашек',  icon: '🌼', price: 210, img: './assets/cat-acc-crown.png?v=107', desc: 'Нежный садовый веночек из маленьких ромашек и веточек.' },
-    { id: 'tiara', name: 'Золотая мини-корона', icon: '👑', price: 280, img: './assets/cat-acc-tiara.png?v=107', desc: 'Маленькая сказочная корона с жемчужинками для главного пушистика.' },
-    { id: 'hat',   name: 'Соломенная шляпка',   icon: '👒', price: 240, img: './assets/cat-acc-hat.png?v=107',   desc: 'Летняя плетёная садовая шляпка с розовой ленточкой.' }
+    // --- Unique signature accessories tailored to each cat's name, personality & design ---
+    { id: 'peach_wreath',     catId: 'peach',  name: 'Персиковый веночек',         icon: '🍑', price: 210, scale: 0.96, dy: 2,  img: './assets/cat-acc-peach-wreath.png?v=123',     desc: 'Нежный веночек из цветов персика и мини-персика — создан специально для рыжего сони Персика.' },
+    { id: 'peach_starfish',   catId: 'peach',  name: 'Морская звёздочка-заколка',  icon: '⭐', price: 240, scale: 0.78, dy: 2,  img: './assets/cat-acc-peach-starfish.png?v=123',   desc: 'Коралловая морская звёздочка с жемчужинкой идеально подходит к его вязаной шапочке-акуле.' },
+
+    { id: 'zefir_peony',      catId: 'zefir',  name: 'Пионовый бантик Зефирки',    icon: '🌸', price: 220, scale: 0.96, dy: 0,  img: './assets/cat-acc-zefir-peony.png?v=123',      desc: 'Пышный пудровый пион на шёлковом банте — любимый цветок Зефирки в тон её розовому чепчику.' },
+    { id: 'zefir_pearls',     catId: 'zefir',  name: 'Жемчужная диадема',          icon: '🤍', price: 270, scale: 0.98, dy: 2,  img: './assets/cat-acc-zefir-pearls.png?v=123',     desc: 'Зефирно-белая жемчужная тиара с крошечными розочками для самой изящной модницы.' },
+
+    { id: 'baron_cap',        catId: 'baron',  name: 'Академическая шапочка',      icon: '🎓', price: 250, scale: 1.02, dy: 1,  img: './assets/cat-acc-baron-cap.png?v=123',        desc: 'Шоколадная бархатная конфедератка с золотой кисточкой для главного профессора оранжереи.' },
+    { id: 'baron_tophat',     catId: 'baron',  name: 'Цилиндр с веточкой лаванды', icon: '🎩', price: 280, scale: 0.98, dy: 0,  img: './assets/cat-acc-baron-tophat.png?v=123',     desc: 'Винтажный фетровый цилиндр джентльмена с любимой лавандой Барона за лентой.' },
+
+    { id: 'muffin_chef',      catId: 'muffin', name: 'Колпак шефа-кондитера',      icon: '👨‍🍳', price: 240, scale: 1.02, dy: 0,  img: './assets/cat-acc-muffin-chef.png?v=123',      desc: 'Пышный кремовый поварской колпак с золотым круассаном для главного дегустатора Маффина.' },
+    { id: 'muffin_tulip',     catId: 'muffin', name: 'Брошь-тюльпан на берет',     icon: '🌷', price: 210, scale: 0.78, dy: 2,  img: './assets/cat-acc-muffin-tulip.png?v=123',     desc: 'Нежный акварельный тюльпан с бантиком — любимый цветок для французского берета Маффина.' },
+
+    { id: 'minty_berry',      catId: 'minty',  name: 'Веточка мяты и голубики',    icon: '🫐', price: 210, scale: 0.86, dy: 2,  img: './assets/cat-acc-minty-berry.png?v=123',      desc: 'Свежие мятные листочки и три спелые голубички на панамку садовницы Мятки.' },
+    { id: 'minty_sunflower',  catId: 'minty',  name: 'Солнечный подсолнух',        icon: '🌻', price: 230, scale: 0.84, dy: 2,  img: './assets/cat-acc-minty-sunflower.png?v=123',  desc: 'Тёплый пастельный подсолнух-заколка, чтобы в саду всегда было солнечно.' },
+
+    { id: 'mochi_hydrangea',  catId: 'mochi',  name: 'Облачко гортензии',          icon: '💠', price: 230, scale: 0.88, dy: 1,  img: './assets/cat-acc-mochi-hydrangea.png?v=123',  desc: 'Небесно-сиреневая гортензия в тон голубым глазам и любимым цветам сиамского принца Моти.' },
+    { id: 'mochi_bow',        catId: 'mochi',  name: 'Сакуровый бантик-моти',      icon: '🍡', price: 220, scale: 0.92, dy: 2,  img: './assets/cat-acc-mochi-bow.png?v=123',        desc: 'Пудровый шёлковый бант с зелёным листиком и жемчужинкой под его клубничный чепчик.' },
+
+    { id: 'noir_deerstalker', catId: 'noir',   name: 'Кепи сыщика в клетку',       icon: '🕵️', price: 250, scale: 1.02, dy: 1,  img: './assets/cat-acc-noir-deerstalker.png?v=123', desc: 'Уютная клетчатая шляпа детектива для раскрытия самых сложных задач вместе с Угольком.' },
+    { id: 'noir_badge',       catId: 'noir',   name: 'Золотой значок детектива',   icon: '🔍', price: 230, scale: 0.78, dy: 2,  img: './assets/cat-acc-noir-badge.png?v=123',       desc: 'Винтажная латунная звезда на бирюзовой ленте в тон косынке главного сыщика.' },
+
+    { id: 'yuzu_crown',       catId: 'yuzu',   name: 'Корона Солнечного Короля',   icon: '👑', price: 320, scale: 1.04, dy: 1,  img: './assets/cat-acc-yuzu-crown.png?v=123',       desc: 'Золотая королевская корона с цветами апельсина — достойная трона и мантии Юзу.' },
+    { id: 'yuzu_halo',        catId: 'yuzu',   name: 'Солнечные лучики Юзу',       icon: '☀️', price: 280, scale: 1.05, dy: 2,  img: './assets/cat-acc-yuzu-halo.png?v=123',        desc: 'Золотой ободок-сияние с крошечными звёздочками жасмина для самого солнечного кота.' },
+
+    { id: 'stella_moon',      catId: 'stella', name: 'Полумесяц чародейки',        icon: '🌙', price: 260, scale: 0.88, dy: 0,  img: './assets/cat-acc-stella-moon.png?v=123',      desc: 'Золотой месяц с подвеской-звёздочкой, который волшебно сидит на шляпке Стеллы.' },
+    { id: 'stella_crystal',   catId: 'stella', name: 'Лавандовый кристалл звёзд',  icon: '🔮', price: 290, scale: 0.88, dy: 1,  img: './assets/cat-acc-stella-crystal.png?v=123',   desc: 'Сияющая звёздная заколка из аметистового хрусталя с золотыми искорками.' },
+
+    { id: 'miso_lily',        catId: 'miso',   name: 'Кувшинка с ромашкой',        icon: '🪷', price: 220, scale: 0.98, dy: 1,  img: './assets/cat-acc-miso-lily.png?v=123',        desc: 'Листочек кувшинки с белой ромашкой — идеальный штрих к лягушачьему капюшону Матча.' },
+    { id: 'miso_bow',         catId: 'miso',   name: 'Чайный бантик матча',        icon: '🍵', price: 210, scale: 0.92, dy: 2,  img: './assets/cat-acc-miso-bow.png?v=123',         desc: 'Нежный шалфейно-зелёный бант с золотым чайным листочком в узелке.' },
+
+    { id: 'cloud_nightcap',   catId: 'cloud',  name: 'Облачный колпачок для сна',  icon: '☁️', price: 240, scale: 0.98, dy: 0,  img: './assets/cat-acc-cloud-nightcap.png?v=123',   desc: 'Мягкий голубой вязаный колпачок с пушистым помпоном-облачком для сладкой сони.' },
+    { id: 'cloud_sakura',     catId: 'cloud',  name: 'Веточка сакуры и звёзд',     icon: '🌸', price: 260, scale: 0.88, dy: 2,  img: './assets/cat-acc-cloud-sakura.png?v=123',     desc: 'Хрупкая веточка цветущей сакуры с золотыми звёздочками в пару к её звёздной сумочке.' },
+
+    { id: 'bumble_antennae',  catId: 'bumble', name: 'Усики весёлого шмелика',     icon: '🐝', price: 250, scale: 1.04, dy: 2,  img: './assets/cat-acc-bumble-antennae.png?v=123',  desc: 'Пушистые пружинки-усики с медовыми помпонами — лучший апгрейд к пчелиному свитеру!' },
+    { id: 'bumble_bow',       catId: 'bumble', name: 'Медовый бантик с лимончиком',icon: '🍋', price: 230, scale: 0.94, dy: 2,  img: './assets/cat-acc-bumble-bow.png?v=123',       desc: 'Солнечный бантик в медовую клеточку с цветком любимого лимона Шмелика.' },
+
+    // --- 5 classic accessories (also bought individually per cat!) ---
+    { id: 'bow',   catId: null, name: 'Розовый бантик',      icon: '🎀', price: 140, scale: 0.94, dy: 2, img: './assets/cat-acc-bow.png?v=107',   desc: 'Нежный пудрово-розовый шёлковый бант на макушку котика.' },
+    { id: 'beret', catId: null, name: 'Клубничный берет',    icon: '🍓', price: 190, scale: 1.0,  dy: 1, img: './assets/cat-acc-beret.png?v=107', desc: 'Уютный вязаный ягодный беретик с маленьким зелёным листиком.' },
+    { id: 'crown', catId: null, name: 'Веночек из ромашек',  icon: '🌼', price: 210, scale: 0.98, dy: 2, img: './assets/cat-acc-crown.png?v=107', desc: 'Нежный садовый веночек из маленьких ромашек и веточек.' },
+    { id: 'tiara', catId: null, name: 'Золотая мини-корона', icon: '👑', price: 280, scale: 0.94, dy: 1, img: './assets/cat-acc-tiara.png?v=107', desc: 'Маленькая сказочная корона с жемчужинками для главного пушистика.' },
+    { id: 'hat',   catId: null, name: 'Соломенная шляпка',   icon: '👒', price: 240, scale: 1.02, dy: 1, img: './assets/cat-acc-hat.png?v=107',   desc: 'Летняя плетёная садовая шляпка с розовой ленточкой.' }
   ];
 
-  // Measured per-cat head top coordinates (% of 512x512 sprite) so every hat sits squarely on each cat's head!
+  // Measured per-cat head top coordinates (% of 512x512 sprite) so every hat & clip sits squarely on each cat's head!
   const CAT_HEAD_ANCHORS = {
-    peach:   { x: 56, y: 24, w: 34 },
-    zefir:   { x: 46, y: 12, w: 38 },
-    baron:   { x: 48, y: 9,  w: 38 },
-    muffin:  { x: 53, y: 11, w: 38 },
-    minty:   { x: 46, y: 10, w: 38 },
-    mochi:   { x: 48, y: 9,  w: 38 },
-    noir:    { x: 44, y: 15, w: 38 },
-    yuzu:    { x: 50, y: 8,  w: 38 },
-    stella:  { x: 56, y: 6,  w: 36 },
-    secret1: { x: 50, y: 10, w: 38 },
-    secret2: { x: 49, y: 13, w: 38 },
-    secret3: { x: 50, y: 10, w: 38 }
+    peach:  { x: 56, y: 27, w: 33 },
+    zefir:  { x: 46, y: 12, w: 36 },
+    baron:  { x: 48, y: 9,  w: 37 },
+    muffin: { x: 53, y: 11, w: 36 },
+    minty:  { x: 46, y: 11, w: 34 },
+    mochi:  { x: 48, y: 11, w: 34 },
+    noir:   { x: 44, y: 14, w: 36 },
+    yuzu:   { x: 50, y: 8,  w: 37 },
+    stella: { x: 53, y: 11, w: 31 },
+    miso:   { x: 50, y: 10, w: 36 },
+    cloud:  { x: 49, y: 13, w: 36 },
+    bumble: { x: 50, y: 10, w: 37 }
   };
+
+  function getCatAccessoryById(accId) {
+    if (!accId) return null;
+    return CAT_ACCESSORIES.find((a) => a.id === accId) || null;
+  }
+
+  function getAccessoriesForCat(catId) {
+    return {
+      exclusive: CAT_ACCESSORIES.filter((a) => a.catId === catId),
+      classic: CAT_ACCESSORIES.filter((a) => !a.catId)
+    };
+  }
+
+  function getCatOwnedAccessories(catId, st = state) {
+    const map = st?.ownedCatAccessoriesByCat;
+    if (map && Array.isArray(map[catId])) return map[catId];
+    return [];
+  }
+
+  function catOwnsAccessory(catId, accId, st = state) {
+    return getCatOwnedAccessories(catId, st).includes(accId);
+  }
+
+  function getCatAccessoryTransform(catId, accObj) {
+    const base = CAT_HEAD_ANCHORS[catId] || { x: 50, y: 12, w: 36 };
+    const sc = Number(accObj?.scale) || 1;
+    const dy = Number(accObj?.dy) || 0;
+    return {
+      left: base.x,
+      top: Math.max(2, base.y + dy),
+      width: Math.round(base.w * sc * 10) / 10
+    };
+  }
 
   // Verified grounded spots for the player's avatar in each of the 3 active rooms
   const HERO_ROOM_SPOTS = {
@@ -1757,6 +1833,7 @@
       roomBackgrounds: { greenhouse: 'default', kitchen: 'default', cafe: 'default' },
       ownedRoomBackgrounds: [],
       ownedCatAccessories: [],
+      ownedCatAccessoriesByCat: {},
       catAccessories: {},
       decor: {
         owned: ['wall:honey', 'outdoor:none', 'table:oak', 'layout:diamond', 'pots:classic', 'can:default'],
@@ -1808,6 +1885,8 @@
   let activeShopRoom = 'greenhouse';
   let activeShopTab = 'walls';
   let shopPreview = null; // Live try-on overrides while Shop drawer is open (blocks gameplay until exited)
+  let activeCatShopId = null; // Selected cat in the «🎀 Котикам» personal boutique
+  let catwearPreview = null;  // Live try-on preview { catId, accId } in Cat Boutique & room scene
   let activePotIndex = null;
   let openTreatCatId = null;
   let pendingImageDataUrl = null;
@@ -2208,6 +2287,27 @@
         ownedCatAccessories: Array.isArray(parsed.ownedCatAccessories)
           ? parsed.ownedCatAccessories.filter((s) => typeof s === 'string')
           : [],
+        ownedCatAccessoriesByCat: (() => {
+          const out = {};
+          const rawByCat = parsed.ownedCatAccessoriesByCat;
+          if (rawByCat && typeof rawByCat === 'object') {
+            Object.entries(rawByCat).forEach(([cid, list]) => {
+              if (CATS[cid] && Array.isArray(list)) {
+                out[cid] = [...new Set(list.filter((s) => typeof s === 'string'))];
+              }
+            });
+          }
+          // Migrate any previously equipped legacy accessories cleanly to that cat's personal wardrobe
+          if (parsed.catAccessories && typeof parsed.catAccessories === 'object') {
+            Object.entries(parsed.catAccessories).forEach(([cid, accId]) => {
+              if (CATS[cid] && typeof accId === 'string' && accId) {
+                if (!Array.isArray(out[cid])) out[cid] = [];
+                if (!out[cid].includes(accId)) out[cid].push(accId);
+              }
+            });
+          }
+          return out;
+        })(),
         catAccessories: (parsed.catAccessories && typeof parsed.catAccessories === 'object')
           ? { ...parsed.catAccessories }
           : {},
@@ -2925,8 +3025,8 @@
     if (!cat) return;
 
     const accId = state.catAccessories?.[cat.id] || null;
-    const accObj = accId ? CAT_ACCESSORIES.find((a) => a.id === accId) : null;
-    const headAnchor = CAT_HEAD_ANCHORS[cat.id] || { x: 50, y: 12, w: 36 };
+    const accObj = getCatAccessoryById(accId);
+    const accPos = getCatAccessoryTransform(cat.id, accObj);
 
     const tamedCount = Object.values(state.cats || {}).filter((c) => c && c.permanent).length;
     const unlockedCount = Math.max(tamedCount, (state.unlockedCats || []).length);
@@ -2950,7 +3050,7 @@
         <div class="cat-tamed-portrait-ring">
           <div class="cat-tamed-portrait-wrap">
             <img class="cat-tamed-portrait-img" src="${cat.img}" alt="${escapeHtml(cat.name)}" draggable="false" />
-            ${accObj ? `<img class="cat-head-accessory" style="left:${headAnchor.x}%;top:${headAnchor.y}%;width:${headAnchor.w}%" src="${accObj.img}" alt="" draggable="false" />` : ''}
+            ${accObj ? `<img class="cat-head-accessory" style="left:${accPos.left}%;top:${accPos.top}%;width:${accPos.width}%" src="${accObj.img}" alt="" draggable="false" />` : ''}
           </div>
           <span class="cat-tamed-heart-badge">100 ♥</span>
         </div>
@@ -9390,9 +9490,11 @@
       if (canPetGift) spotEl.classList.add('has-gift');
       if (cState.sulking) spotEl.classList.add('cat-sulking');
 
-      const accId = state.catAccessories?.[cat.id] || null;
-      const accObj = accId ? CAT_ACCESSORIES.find((a) => a.id === accId) : null;
-      const headAnchor = CAT_HEAD_ANCHORS[cat.id] || { x: 50, y: 12, w: 36 };
+      const accId = (catwearPreview && catwearPreview.catId === cat.id)
+        ? catwearPreview.accId
+        : (state.catAccessories?.[cat.id] || null);
+      const accObj = getCatAccessoryById(accId);
+      const accPos = getCatAccessoryTransform(cat.id, accObj);
       const animDelayStr = `-${((roomIdx + 1) * 0.85).toFixed(2)}s`;
 
       spotEl.innerHTML = `
@@ -9400,7 +9502,7 @@
         <div class="cat-sprite-wrap">
           <div class="cat-ground-shadow" aria-hidden="true"></div>
           <img class="cat-sprite" style="animation-delay:${animDelayStr}" src="${cState.sulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" draggable="false" />
-          ${accObj ? `<img class="cat-head-accessory" style="left:${headAnchor.x}%;top:${headAnchor.y}%;width:${headAnchor.w}%;animation-delay:${animDelayStr}" src="${accObj.img}" alt="" draggable="false" />` : ''}
+          ${accObj ? `<img class="cat-head-accessory" style="left:${accPos.left}%;top:${accPos.top}%;width:${accPos.width}%;animation-delay:${animDelayStr}" src="${accObj.img}" alt="" draggable="false" />` : ''}
         </div>
         <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`}</div>
       `;
@@ -9741,10 +9843,17 @@
 
   let lastDrawerRenderKey = '';
 
+  function clearCatwearPreview() {
+    if (!catwearPreview) return;
+    catwearPreview = null;
+    renderCats();
+  }
+
   function closeDrawer() {
     if (isShopPreviewActive()) {
       clearShopPreview(true);
     }
+    clearCatwearPreview();
     activeDrawer = null;
     lastDrawerRenderKey = '';
     openTreatCatId = null;
@@ -9970,22 +10079,26 @@
         const isPickerOpen = openTreatCatId === cat.id && (isSulking || (treatReady && !cState.permanent));
 
         const curAccId = state.catAccessories?.[cat.id] || null;
-        const ownedAccList = CAT_ACCESSORIES.filter((a) => (state.ownedCatAccessories || []).includes(a.id));
+        const curAccObj = getCatAccessoryById(curAccId);
+        const curAccPos = getCatAccessoryTransform(cat.id, curAccObj);
+        const ownedIdsForCat = getCatOwnedAccessories(cat.id);
+        const ownedAccList = CAT_ACCESSORIES.filter((a) => ownedIdsForCat.includes(a.id));
         const catAccBarHtml = ownedAccList.length > 0
           ? `
             <div class="cat-acc-bar">
               <span class="cat-acc-label">🎀</span>
               <button type="button" class="cat-acc-chip${!curAccId ? ' active' : ''}" data-cat-acc="" title="Без украшения">Нет</button>
               ${ownedAccList.map((a) => `
-                <button type="button" class="cat-acc-chip${curAccId === a.id ? ' active' : ''}" data-cat-acc="${a.id}" title="${a.name}">
-                  <img src="${a.img}" alt="${a.name}" />
+                <button type="button" class="cat-acc-chip${curAccId === a.id ? ' active' : ''}" data-cat-acc="${a.id}" title="${escapeHtml(a.name)}">
+                  <img src="${a.img}" alt="${escapeHtml(a.name)}" />
                 </button>
               `).join('')}
+              <button type="button" class="cat-acc-shop-link" data-action="open-cat-acc-shop">＋ Ещё</button>
             </div>
           `
           : `
             <div class="cat-acc-bar">
-              <button type="button" class="cat-acc-shop-link" data-action="open-cat-acc-shop">🎀 Купить шапочки и бантики котикам →</button>
+              <button type="button" class="cat-acc-shop-link" data-action="open-cat-acc-shop">🎀 Примерить и купить украшения для ${escapeHtml(cat.name)} →</button>
             </div>
           `;
 
@@ -9995,6 +10108,7 @@
           <div class="cat-card-top">
             <div class="item-thumb cat-thumb-wrap">
               <img src="${isSulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" />
+              ${curAccObj ? `<img class="cat-thumb-acc" style="left:${curAccPos.left}%;top:${curAccPos.top}%;width:${curAccPos.width}%" src="${curAccObj.img}" alt="" draggable="false" />` : ''}
             </div>
             <div class="item-meta">
               <div class="item-title">
@@ -10085,6 +10199,8 @@
         const openAccShopBtn = card.querySelector('[data-action="open-cat-acc-shop"]');
         if (openAccShopBtn) {
           openAccShopBtn.addEventListener('click', () => {
+            activeCatShopId = cat.id;
+            catwearPreview = null;
             activeShopRoom = 'catwear';
             openDrawer('shop');
           });
@@ -10359,10 +10475,12 @@
         b.textContent = label;
         b.addEventListener('click', () => {
           if (zid === 'wardrobe' || zid === 'catwear') {
+            if (zid !== 'catwear') clearCatwearPreview();
             activeShopRoom = zid;
             renderDrawerContent();
             return;
           }
+          clearCatwearPreview();
           if (isShopPreviewActive() && shopPreview.room !== zid) {
             clearShopPreview(true);
           }
@@ -10511,81 +10629,239 @@
       };
 
       if (room === 'catwear') {
-        if (!Array.isArray(state.ownedCatAccessories)) state.ownedCatAccessories = [];
+        if (!state.ownedCatAccessoriesByCat || typeof state.ownedCatAccessoriesByCat !== 'object') {
+          state.ownedCatAccessoriesByCat = {};
+        }
         if (!state.catAccessories || typeof state.catAccessories !== 'object') state.catAccessories = {};
 
-        const hAcc = document.createElement('div');
-        hAcc.className = 'shop-section-title';
-        hAcc.textContent = '🎀 Шапочки, бантики и короны для котиков';
-        drawerBodyEl.appendChild(hAcc);
-
         const unlockedCatsList = Object.values(CATS).filter((c) => isCatUnlocked(c.id));
+        if (unlockedCatsList.length === 0) return;
 
-        CAT_ACCESSORIES.forEach((acc) => {
-          const isOwned = state.ownedCatAccessories.includes(acc.id);
-          const price = getDecorPrice(acc.price);
-          const canBuy = !isOwned && state.coins >= price;
-          const wearingCats = unlockedCatsList.filter((c) => state.catAccessories[c.id] === acc.id);
+        if (!activeCatShopId || !unlockedCatsList.some((c) => c.id === activeCatShopId)) {
+          activeCatShopId = unlockedCatsList[0].id;
+        }
+        if (catwearPreview && catwearPreview.catId !== activeCatShopId) {
+          catwearPreview = null;
+          renderCats();
+        }
 
-          const card = document.createElement('div');
-          card.className = `item-card${isOwned ? ' equipped-card' : ''}`;
-          card.innerHTML = `
-            <div class="item-thumb"><img src="${acc.img}" alt="${acc.name}" /></div>
-            <div class="item-meta">
-              <div class="item-title">
-                ${acc.icon} ${acc.name}
-                ${isOwned ? '<span class="tag-chip veg">Куплено</span>' : ''}
-              </div>
-              <div class="item-desc">${acc.desc}</div>
-              ${isOwned ? `
-                <div class="cat-dress-row">
-                  <span class="cat-dress-label">Надеть на:</span>
-                  ${unlockedCatsList.slice(0, 8).map((c) => {
-                    const on = state.catAccessories[c.id] === acc.id;
-                    return `<button type="button" class="cat-dress-pill${on ? ' active' : ''}" data-dress-cat="${c.id}">${on ? '✓ ' : ''}${c.name}</button>`;
-                  }).join('')}
-                </div>
-              ` : `
-                <div class="item-actions">
-                  <button type="button" class="btn-soft small" data-act="buy-acc" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>
-                </div>
-              `}
-            </div>
+        const selCat = CATS[activeCatShopId] || unlockedCatsList[0];
+        const selOwnedList = getCatOwnedAccessories(selCat.id);
+        const equippedAccId = state.catAccessories[selCat.id] || null;
+        const previewAccId = (catwearPreview && catwearPreview.catId === selCat.id) ? catwearPreview.accId : null;
+        const shownAccId = previewAccId || equippedAccId;
+        const shownAccObj = getCatAccessoryById(shownAccId);
+        const shownPos = getCatAccessoryTransform(selCat.id, shownAccObj);
+
+        // 1. Unlocked cat selector pills (strictly unlocked cats — zero spoilers!)
+        const pickerHead = document.createElement('div');
+        pickerHead.className = 'shop-section-title';
+        pickerHead.textContent = '🐾 Выбери котика для примерки и покупок';
+        drawerBodyEl.appendChild(pickerHead);
+
+        const pickerBar = document.createElement('div');
+        pickerBar.className = 'cat-shop-picker';
+        unlockedCatsList.forEach((c) => {
+          const ownCnt = getCatOwnedAccessories(c.id).length;
+          const isSel = c.id === selCat.id;
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `cat-shop-pill${isSel ? ' active' : ''}`;
+          pill.dataset.selectCat = c.id;
+          pill.innerHTML = `
+            <img src="${c.img}" alt="${escapeHtml(c.name)}" draggable="false" />
+            <span>${escapeHtml(c.name)}</span>
+            ${ownCnt > 0 ? `<span class="cat-shop-own-count">${ownCnt}</span>` : ''}
           `;
-          const buyBtn = card.querySelector('[data-act="buy-acc"]');
-          if (buyBtn) {
-            buyBtn.addEventListener('click', () => {
-              const curPrice = getDecorPrice(acc.price);
-              if (state.coins < curPrice) return;
-              state.coins -= curPrice;
-              state.ownedCatAccessories.push(acc.id);
-              addXp(16);
-              SFX.sunburst();
-              showToast(`${acc.icon} Куплено «${acc.name}»! Теперь можешь надеть на любого котика (+16 XP)`);
-              renderHud();
-              renderDrawerContent();
-              saveState();
-            });
-          }
-          card.querySelectorAll('[data-dress-cat]').forEach((dBtn) => {
-            dBtn.addEventListener('click', () => {
-              const cid = dBtn.dataset.dressCat;
-              if (state.catAccessories[cid] === acc.id) {
-                delete state.catAccessories[cid];
-                SFX.plant();
-                showToast(`🐾 Снято с ${CATS[cid]?.name || 'котика'}`);
-              } else {
-                state.catAccessories[cid] = acc.id;
-                SFX.pet();
-                showToast(`${acc.icon} ${CATS[cid]?.name || 'Котик'} примерил «${acc.name}»!`);
-              }
-              renderCats();
-              renderDrawerContent();
-              saveState();
-            });
+          pill.addEventListener('click', () => {
+            if (activeCatShopId === c.id) return;
+            activeCatShopId = c.id;
+            clearCatwearPreview();
+            SFX.plant();
+            renderDrawerContent();
           });
-          drawerBodyEl.appendChild(card);
+          pickerBar.appendChild(pill);
         });
+        drawerBodyEl.appendChild(pickerBar);
+
+        // 2. Live Cat Fitting Mirror (shows exact visual fit on the selected cat!)
+        const mirrorCard = document.createElement('div');
+        mirrorCard.className = `cat-fitting-mirror${previewAccId ? ' is-previewing' : ''}`;
+        const previewPrice = previewAccId && shownAccObj ? getDecorPrice(shownAccObj.price) : 0;
+        const previewAlreadyOwned = previewAccId ? selOwnedList.includes(previewAccId) : false;
+        const mirrorStatusHtml = previewAccId && shownAccObj
+          ? `<span class="cat-mirror-status previewing">👀 Примерка: ${shownAccObj.icon} ${escapeHtml(shownAccObj.name)}</span>`
+          : (equippedAccId && shownAccObj
+              ? `<span class="cat-mirror-status wearing">✨ Надето: ${shownAccObj.icon} ${escapeHtml(shownAccObj.name)}</span>`
+              : `<span class="cat-mirror-status">Без украшения — выбери ниже и нажми «Примерить»</span>`);
+
+        mirrorCard.innerHTML = `
+          <div class="cat-mirror-stage">
+            <div class="cat-mirror-portrait">
+              <img class="cat-mirror-cat-img" src="${selCat.img}" alt="${escapeHtml(selCat.name)}" draggable="false" />
+              ${shownAccObj ? `<img class="cat-mirror-acc" style="left:${shownPos.left}%;top:${shownPos.top}%;width:${shownPos.width}%" src="${shownAccObj.img}" alt="${escapeHtml(shownAccObj.name)}" draggable="false" />` : ''}
+            </div>
+          </div>
+          <div class="cat-mirror-info">
+            <div class="cat-mirror-name">${escapeHtml(selCat.name)} <span class="mini-badge">🎀 ${selOwnedList.length}</span></div>
+            <div class="cat-mirror-sub">${escapeHtml(selCat.title || '')}</div>
+            ${mirrorStatusHtml}
+            <div class="cat-mirror-actions">
+              ${previewAccId ? `
+                <button type="button" class="btn-soft small" data-mirror-act="clear-preview">✕ Снять примерку</button>
+                ${!previewAlreadyOwned && shownAccObj ? `
+                  <button type="button" class="btn-soft small chest-open-btn" data-mirror-act="buy-preview" ${state.coins >= previewPrice ? '' : 'disabled'}>
+                    Купить для ${escapeHtml(selCat.name)} · ${previewPrice} 🪙
+                  </button>
+                ` : ''}
+              ` : (equippedAccId ? `
+                <button type="button" class="btn-soft small" data-mirror-act="unequip">Снять украшение</button>
+              ` : '')}
+            </div>
+          </div>
+        `;
+
+        const buyAccForSelectedCat = (accObj) => {
+          const curPrice = getDecorPrice(accObj.price);
+          if (state.coins < curPrice) return;
+          const prevScroll = drawerBodyEl ? drawerBodyEl.scrollTop : 0;
+          state.coins -= curPrice;
+          if (!Array.isArray(state.ownedCatAccessoriesByCat[selCat.id])) {
+            state.ownedCatAccessoriesByCat[selCat.id] = [];
+          }
+          if (!state.ownedCatAccessoriesByCat[selCat.id].includes(accObj.id)) {
+            state.ownedCatAccessoriesByCat[selCat.id].push(accObj.id);
+          }
+          state.catAccessories[selCat.id] = accObj.id;
+          catwearPreview = null;
+          addXp(16);
+          SFX.sunburst();
+          showToast(`${accObj.icon} Куплено для ${selCat.name} и сразу надето: «${accObj.name}» (+16 XP)`);
+          renderHud();
+          renderCats();
+          renderDrawerContent();
+          if (drawerBodyEl) drawerBodyEl.scrollTop = prevScroll;
+          saveState();
+        };
+
+        const clearPrevBtn = mirrorCard.querySelector('[data-mirror-act="clear-preview"]');
+        if (clearPrevBtn) {
+          clearPrevBtn.addEventListener('click', () => {
+            const prevScroll = drawerBodyEl ? drawerBodyEl.scrollTop : 0;
+            clearCatwearPreview();
+            SFX.plant();
+            renderDrawerContent();
+            if (drawerBodyEl) drawerBodyEl.scrollTop = prevScroll;
+          });
+        }
+        const buyPrevBtn = mirrorCard.querySelector('[data-mirror-act="buy-preview"]');
+        if (buyPrevBtn && shownAccObj) {
+          buyPrevBtn.addEventListener('click', () => buyAccForSelectedCat(shownAccObj));
+        }
+        const unequipMirrorBtn = mirrorCard.querySelector('[data-mirror-act="unequip"]');
+        if (unequipMirrorBtn) {
+          unequipMirrorBtn.addEventListener('click', () => {
+            const prevScroll = drawerBodyEl ? drawerBodyEl.scrollTop : 0;
+            delete state.catAccessories[selCat.id];
+            SFX.plant();
+            showToast(`🐾 Украшение снято с ${selCat.name}`);
+            renderCats();
+            renderDrawerContent();
+            if (drawerBodyEl) drawerBodyEl.scrollTop = prevScroll;
+            saveState();
+          });
+        }
+        drawerBodyEl.appendChild(mirrorCard);
+
+        const renderCatAccSection = (sectionTitle, list, isExclusiveSection) => {
+          const hSec = document.createElement('div');
+          hSec.className = 'shop-section-title';
+          hSec.textContent = sectionTitle;
+          drawerBodyEl.appendChild(hSec);
+
+          list.forEach((acc) => {
+            const isOwned = selOwnedList.includes(acc.id);
+            const isEquipped = equippedAccId === acc.id;
+            const isPreviewing = previewAccId === acc.id;
+            const price = getDecorPrice(acc.price);
+            const canBuy = !isOwned && state.coins >= price;
+
+            const card = document.createElement('div');
+            card.className = `item-card${isEquipped ? ' equipped-card' : ''}${isPreviewing ? ' previewing-card' : ''}`;
+            card.innerHTML = `
+              <div class="item-thumb"><img src="${acc.img}" alt="${escapeHtml(acc.name)}" /></div>
+              <div class="item-meta">
+                <div class="item-title">
+                  <span>${acc.icon} ${escapeHtml(acc.name)}</span>
+                  ${isExclusiveSection ? '<span class="tag-chip exclusive-chip">✨ Именное</span>' : ''}
+                  ${isOwned ? `<span class="tag-chip veg">${isEquipped ? 'Надето ✓' : 'В гардеробе'}</span>` : ''}
+                  ${isPreviewing ? '<span class="tag-chip preview-chip">👀 Примерка</span>' : ''}
+                </div>
+                <div class="item-desc">${escapeHtml(acc.desc)}</div>
+                <div class="item-actions">
+                  ${isOwned ? `
+                    <button type="button" class="btn-soft small" data-act="toggle-wear">
+                      ${isEquipped ? `✓ Снять с ${escapeHtml(selCat.name)}` : `Надеть на ${escapeHtml(selCat.name)}`}
+                    </button>
+                  ` : `
+                    <button type="button" class="btn-soft small${isPreviewing ? ' active-preview-btn' : ''}" data-act="preview-acc">
+                      ${isPreviewing ? '✕ Снять примерку' : '👀 Примерить'}
+                    </button>
+                    <button type="button" class="btn-soft small" data-act="buy-acc" ${canBuy ? '' : 'disabled'}>
+                      Купить · ${price} 🪙
+                    </button>
+                  `}
+                </div>
+              </div>
+            `;
+
+            const previewBtn = card.querySelector('[data-act="preview-acc"]');
+            if (previewBtn) {
+              previewBtn.addEventListener('click', () => {
+                const prevScroll = drawerBodyEl ? drawerBodyEl.scrollTop : 0;
+                if (catwearPreview && catwearPreview.catId === selCat.id && catwearPreview.accId === acc.id) {
+                  catwearPreview = null;
+                  SFX.plant();
+                } else {
+                  catwearPreview = { catId: selCat.id, accId: acc.id };
+                  SFX.pet();
+                }
+                renderCats();
+                renderDrawerContent();
+                if (drawerBodyEl) drawerBodyEl.scrollTop = prevScroll;
+              });
+            }
+            const buyBtn = card.querySelector('[data-act="buy-acc"]');
+            if (buyBtn) {
+              buyBtn.addEventListener('click', () => buyAccForSelectedCat(acc));
+            }
+            const wearBtn = card.querySelector('[data-act="toggle-wear"]');
+            if (wearBtn) {
+              wearBtn.addEventListener('click', () => {
+                const prevScroll = drawerBodyEl ? drawerBodyEl.scrollTop : 0;
+                catwearPreview = null;
+                if (state.catAccessories[selCat.id] === acc.id) {
+                  delete state.catAccessories[selCat.id];
+                  SFX.plant();
+                  showToast(`🐾 Снято с ${selCat.name}`);
+                } else {
+                  state.catAccessories[selCat.id] = acc.id;
+                  SFX.pet();
+                  showToast(`${acc.icon} ${selCat.name} теперь носит «${acc.name}»!`);
+                }
+                renderCats();
+                renderDrawerContent();
+                if (drawerBodyEl) drawerBodyEl.scrollTop = prevScroll;
+                saveState();
+              });
+            }
+            drawerBodyEl.appendChild(card);
+          });
+        };
+
+        const { exclusive, classic } = getAccessoriesForCat(selCat.id);
+        renderCatAccSection(`✨ Именные украшения — только для ${selCat.name}`, exclusive, true);
+        renderCatAccSection(`🎀 Классические украшения для ${selCat.name}`, classic, false);
         return;
       }
 

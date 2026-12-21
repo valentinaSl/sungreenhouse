@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sun-greenhouse-v122';
+const CACHE_NAME = 'sun-greenhouse-v123';
 const ASSETS = [
   './',
   './index.html',
@@ -146,7 +146,31 @@ const ASSETS = [
   './assets/bg-kitchen-sakura.jpg',
   './assets/bg-kitchen-rain.jpg',
   './assets/bg-kitchen-winter.jpg',
-  './assets/decor-cf-candle.png'
+  './assets/decor-cf-candle.png',
+  './assets/cat-acc-peach-wreath.png',
+  './assets/cat-acc-peach-starfish.png',
+  './assets/cat-acc-zefir-peony.png',
+  './assets/cat-acc-zefir-pearls.png',
+  './assets/cat-acc-baron-cap.png',
+  './assets/cat-acc-baron-tophat.png',
+  './assets/cat-acc-muffin-chef.png',
+  './assets/cat-acc-muffin-tulip.png',
+  './assets/cat-acc-minty-berry.png',
+  './assets/cat-acc-minty-sunflower.png',
+  './assets/cat-acc-mochi-hydrangea.png',
+  './assets/cat-acc-mochi-bow.png',
+  './assets/cat-acc-noir-deerstalker.png',
+  './assets/cat-acc-noir-badge.png',
+  './assets/cat-acc-yuzu-crown.png',
+  './assets/cat-acc-yuzu-halo.png',
+  './assets/cat-acc-stella-moon.png',
+  './assets/cat-acc-stella-crystal.png',
+  './assets/cat-acc-miso-lily.png',
+  './assets/cat-acc-miso-bow.png',
+  './assets/cat-acc-cloud-nightcap.png',
+  './assets/cat-acc-cloud-sakura.png',
+  './assets/cat-acc-bumble-antennae.png',
+  './assets/cat-acc-bumble-bow.png'
 ];
 
 self.addEventListener('install', (event) => {
