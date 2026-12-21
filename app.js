@@ -713,7 +713,7 @@
     ],
     outdoor: [
       { id: 'none', name: 'Чистые стёкла', price: 0, icon: '🪟', swatch: 'linear-gradient(135deg,#f8f3e8,#e9e2d2)', desc: 'Спокойный вид на летний сад без лишнего.' },
-      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png?v=88', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
+      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png?v=89', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
       { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png?v=88', desc: 'Нежные акварельные бабочки, плавно порхающие в солнечных лучах у окон.' },
       { id: 'fireflies', name: 'Золотые светлячки', price: 240, icon: '✨', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#fff3c4,#d6d8ff)', desc: 'Тёплые светлячки и звёздные огоньки за стеклянными арками.' }
     ],
@@ -4700,7 +4700,7 @@
       if (d.outdoorDecor === 'wisteria') {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-garland';
-        img.src = './assets/decor-garland.png?v=88';
+        img.src = './assets/decor-garland.png?v=89';
         img.alt = '';
         decorLayerEl.appendChild(img);
       } else if (d.outdoorDecor === 'butterflies') {

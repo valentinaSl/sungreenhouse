@@ -424,14 +424,14 @@ html, body {
 }
 
 .decor-garland {
-  top: -1.4%;
+  top: 6.2%;
   left: 50%;
-  width: 74%;
-  transform: translateX(-50%) scaleY(0.80);
+  width: 70%;
+  transform: translateX(-50%);
   transform-origin: top center;
   z-index: 9;
-  opacity: 0.90;
-  filter: var(--scene-light-filter) sepia(0.12) saturate(0.90) contrast(0.94) drop-shadow(0 3px 6px rgba(94, 68, 53, 0.12));
+  opacity: 0.96;
+  filter: var(--scene-light-filter) drop-shadow(0 3px 6px rgba(94, 68, 53, 0.14));
 }
 
 .decor-rug {
