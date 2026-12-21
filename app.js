@@ -1200,6 +1200,19 @@
     { id: 'starry',  name: 'Звёздная ночь',  icon: '🌙', desc: 'Мягкий лавандовый полумрак и тёплая лампа на полке.' }
   ];
 
+  // Level-based decor price scaling (+15% per level above 1, rounded to nearest 5 coins)
+  const DECOR_PRICE_LEVEL_STEP = 0.15;
+  function getDecorPriceMultiplier(level = state.level) {
+    const lvl = Math.max(1, Math.floor(Number(level) || 1));
+    return 1 + (lvl - 1) * DECOR_PRICE_LEVEL_STEP;
+  }
+  function getDecorPrice(basePrice, level = state.level) {
+    const base = Math.max(0, Number(basePrice) || 0);
+    if (base <= 0) return 0;
+    const raw = base * getDecorPriceMultiplier(level);
+    return Math.max(base, Math.round(raw / 5) * 5);
+  }
+
   // ===== Default State (Clean start: Sunlight comes strictly from studying!) =====
   function createInitialState() {
     const now = Date.now();
@@ -4227,7 +4240,7 @@
           ${visualHtml}
         </div>
         <h2 class="chest-reveal-title" id="chestModalTitle">${dItem.name}!</h2>
-        <p class="chest-reveal-sub">${z.icon} Магазин «${z.name}» · цена ${dItem.price} 🪙</p>
+        <p class="chest-reveal-sub">${z.icon} Магазин «${z.name}» · цена ${getDecorPrice(dItem.price)} 🪙</p>
         <p class="chest-reveal-desc">${dItem.desc} Вещь открылась в магазине — можешь примерить её и купить за монетки, если понравится!</p>
         ${bonusLine}
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
@@ -7670,6 +7683,14 @@
               : (ROOM_SHOP_CATALOG[room]?.intro || 'Украшай эту комнату за монетки 🪙!'));
       drawerBodyEl.appendChild(intro);
 
+      if ((state.level || 1) > 1) {
+        const scaleNote = document.createElement('div');
+        scaleNote.className = 'shop-level-price-note';
+        scaleNote.style.cssText = 'font-size:12px;color:#7a5a44;background:rgba(255,244,226,0.85);border:1px solid rgba(226,184,132,0.45);border-radius:12px;padding:6px 10px;margin:0 0 10px;';
+        scaleNote.textContent = `📈 Ур. ${state.level}: цены декора ×${getDecorPriceMultiplier().toFixed(2).replace(/\.00$/, '')} (растут вместе с уровнем и доходом)`;
+        drawerBodyEl.appendChild(scaleNote);
+      }
+
       if (isShopPreviewActive()) {
         const exitInlineBtn = document.createElement('button');
         exitInlineBtn.type = 'button';
@@ -7722,7 +7743,8 @@
           const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
           const equipped = (state.home.outfit || 'cozy') === o.id;
           const isPreviewing = isShopPreviewActive() && shopPreview.homeOutfit === o.id;
-          const canBuy = !owned && state.coins >= o.price;
+          const price = getDecorPrice(o.price);
+          const canBuy = !owned && state.coins >= price;
           const card = document.createElement('div');
           card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
           card.innerHTML = `
@@ -7737,7 +7759,7 @@
                     <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                     ${owned
                       ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
-                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${o.price} 🪙</button>`}
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
                   `}
               </div>
             </div>
@@ -7748,8 +7770,9 @@
           if (bBtn) {
             bBtn.addEventListener('click', () => {
               if (!owned) {
-                if (state.coins < o.price) return;
-                state.coins -= o.price;
+                const curPrice = getDecorPrice(o.price);
+                if (state.coins < curPrice) return;
+                state.coins -= curPrice;
                 state.home.ownedOutfits.push(o.id);
                 addXp(12); SFX.sunburst(); showToast(`👗 Куплен наряд «${o.name}»!`);
               } else { SFX.plant(); showToast(`👗 Надет наряд «${o.name}»`); }
@@ -7773,7 +7796,8 @@
           const owned = hr.price === 0 || (state.home.ownedHairstyles || []).includes(hr.id);
           const equipped = (state.home.hairstyle || 'waves') === hr.id;
           const isPreviewing = isShopPreviewActive() && shopPreview.homeHairstyle === hr.id;
-          const canBuy = !owned && state.coins >= hr.price;
+          const price = getDecorPrice(hr.price);
+          const canBuy = !owned && state.coins >= price;
           const card = document.createElement('div');
           card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
           card.innerHTML = `
@@ -7788,7 +7812,7 @@
                     <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                     ${owned
                       ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
-                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${hr.price} 🪙</button>`}
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
                   `}
               </div>
             </div>
@@ -7799,8 +7823,9 @@
           if (bBtn) {
             bBtn.addEventListener('click', () => {
               if (!owned) {
-                if (state.coins < hr.price) return;
-                state.coins -= hr.price;
+                const curPrice = getDecorPrice(hr.price);
+                if (state.coins < curPrice) return;
+                state.coins -= curPrice;
                 if (!Array.isArray(state.home.ownedHairstyles)) state.home.ownedHairstyles = ['waves', 'high_bun', 'buns'];
                 state.home.ownedHairstyles.push(hr.id);
                 addXp(12); SFX.sunburst(); showToast(`💇‍♀️ Куплена причёска «${hr.name}»!`);
@@ -7852,7 +7877,8 @@
             if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, unlockKey)) return;
             const isEquipped = currentId === item.id;
             const isPreviewing = isShopPreviewActive() && shopPreview.room === 'greenhouse' && shopPreview[decorField] === item.id;
-            const canBuy = !isOwned && state.coins >= item.price;
+            const price = getDecorPrice(item.price);
+            const canBuy = !isOwned && state.coins >= price;
 
             const card = document.createElement('div');
             card.className = `item-card${isPreviewing ? ' previewing-card' : isEquipped ? ' equipped-card' : ''}`;
@@ -7877,7 +7903,7 @@
                       </button>
                       ${isOwned
                         ? '<button type="button" class="btn-soft small" data-act="buy">Применить</button>'
-                        : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${item.price} 🪙</button>`
+                        : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`
                       }
                     `
                   }
@@ -7890,8 +7916,9 @@
             if (buyBtn) {
               buyBtn.addEventListener('click', () => {
                 if (!isOwned) {
-                  if (state.coins < item.price) return;
-                  state.coins -= item.price;
+                  const curPrice = getDecorPrice(item.price);
+                  if (state.coins < curPrice) return;
+                  state.coins -= curPrice;
                   if (!state.decor.owned.includes(key)) state.decor.owned.push(key);
                   addXp(12);
                   SFX.sunburst();
@@ -7955,7 +7982,8 @@
             const isPreviewing = isShopPreviewActive() && shopPreview.room === 'greenhouse' && (
               (shopPreview.propsAdd || []).includes(item.id) || (shopPreview.propsRemove || []).includes(item.id)
             );
-            const canBuy = !isOwned && state.coins >= item.price;
+            const price = getDecorPrice(item.price);
+            const canBuy = !isOwned && state.coins >= price;
             const card = document.createElement('div');
             card.className = `item-card${isPreviewing ? ' previewing-card' : isActive ? ' equipped-card' : ''}`;
             card.innerHTML = `
@@ -7967,15 +7995,16 @@
                   <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                   ${isOwned
                     ? `<button type="button" class="btn-soft small" data-act="buy">${isActive ? 'Убрать' : 'Поставить'}</button>`
-                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${item.price} 🪙</button>`}
+                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
                 </div>
               </div>
             `;
             card.querySelector('[data-act="preview"]').addEventListener('click', () => toggleShopPreviewProp(item.id, 'greenhouse'));
             card.querySelector('[data-act="buy"]').addEventListener('click', () => {
               if (!isOwned) {
-                if (state.coins < item.price) return;
-                state.coins -= item.price;
+                const curPrice = getDecorPrice(item.price);
+                if (state.coins < curPrice) return;
+                state.coins -= curPrice;
                 if (!state.decor.owned.includes(key)) state.decor.owned.push(key);
                 if (!state.decor.activeProps.includes(item.id)) state.decor.activeProps.push(item.id);
                 addXp(12); SFX.sunburst(); showToast(`🌷 Поставлено: ${item.name}! (+12 XP)`);
@@ -8019,7 +8048,8 @@
         if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, key)) return;
         const isEquipped = activeRoomCustomKey === roomLightKey;
         const isPreviewing = isShopPreviewActive() && shopPreview.room === room && shopPreview.roomTheme === item.id;
-        const canBuy = !isOwned && state.coins >= item.price;
+        const price = getDecorPrice(item.price);
+        const canBuy = !isOwned && state.coins >= price;
 
         const card = document.createElement('div');
         card.className = `item-card${isPreviewing ? ' previewing-card' : isEquipped ? ' equipped-card' : ''}`;
@@ -8035,7 +8065,7 @@
                   <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                   ${isOwned
                     ? '<button type="button" class="btn-soft small" data-act="buy">Включить</button>'
-                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${item.price} 🪙</button>`}
+                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
                 `}
             </div>
           </div>
@@ -8046,8 +8076,9 @@
         if (bBtn) {
           bBtn.addEventListener('click', () => {
             if (!isOwned) {
-              if (state.coins < item.price) return;
-              state.coins -= item.price;
+              const curPrice = getDecorPrice(item.price);
+              if (state.coins < curPrice) return;
+              state.coins -= curPrice;
               state.roomDecor.owned.push(key);
               addXp(12); SFX.sunburst(); showToast(`🛍 Куплено для «${zNameForShop}»: ${item.name}! Перенесено в меню ☀️`);
             } else {
@@ -8084,7 +8115,8 @@
           const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
           const equipped = (state.home.outfit || 'cozy') === o.id;
           const isPreviewing = isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeOutfit === o.id;
-          const canBuy = !owned && state.coins >= o.price;
+          const price = getDecorPrice(o.price);
+          const canBuy = !owned && state.coins >= price;
           const card = document.createElement('div');
           card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
           card.innerHTML = `
@@ -8099,7 +8131,7 @@
                     <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                     ${owned
                       ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
-                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${o.price} 🪙</button>`}
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
                   `}
               </div>
             </div>
@@ -8110,8 +8142,9 @@
           if (bBtn) {
             bBtn.addEventListener('click', () => {
               if (!owned) {
-                if (state.coins < o.price) return;
-                state.coins -= o.price;
+                const curPrice = getDecorPrice(o.price);
+                if (state.coins < curPrice) return;
+                state.coins -= curPrice;
                 state.home.ownedOutfits.push(o.id);
                 addXp(12); SFX.sunburst(); showToast(`👗 Куплен наряд «${o.name}»!`);
               } else { SFX.plant(); showToast(`👗 Надет наряд «${o.name}»`); }
@@ -8135,7 +8168,8 @@
           const owned = hr.price === 0 || (state.home.ownedHairstyles || []).includes(hr.id);
           const equipped = (state.home.hairstyle || 'waves') === hr.id;
           const isPreviewing = isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeHairstyle === hr.id;
-          const canBuy = !owned && state.coins >= hr.price;
+          const price = getDecorPrice(hr.price);
+          const canBuy = !owned && state.coins >= price;
           const card = document.createElement('div');
           card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
           card.innerHTML = `
@@ -8150,7 +8184,7 @@
                     <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                     ${owned
                       ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
-                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${hr.price} 🪙</button>`}
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
                   `}
               </div>
             </div>
@@ -8161,8 +8195,9 @@
           if (bBtn) {
             bBtn.addEventListener('click', () => {
               if (!owned) {
-                if (state.coins < hr.price) return;
-                state.coins -= hr.price;
+                const curPrice = getDecorPrice(hr.price);
+                if (state.coins < curPrice) return;
+                state.coins -= curPrice;
                 if (!Array.isArray(state.home.ownedHairstyles)) state.home.ownedHairstyles = ['waves', 'high_bun', 'buns'];
                 state.home.ownedHairstyles.push(hr.id);
                 addXp(12); SFX.sunburst(); showToast(`💇‍♀️ Куплена причёска «${hr.name}»!`);
@@ -8188,7 +8223,8 @@
           const isOwned = item.price === 0 || rOwned.has(key);
           const isEquipped = (rState.style || rCat.styles[0].id) === item.id;
           const isPreviewing = isShopPreviewActive() && shopPreview.room === room && shopPreview.roomStyle === item.id;
-          const canBuy = !isOwned && state.coins >= item.price;
+          const price = getDecorPrice(item.price);
+          const canBuy = !isOwned && state.coins >= price;
           const card = document.createElement('div');
           card.className = `item-card${isPreviewing ? ' previewing-card' : isEquipped ? ' equipped-card' : ''}`;
           const thumbHtml = item.img
@@ -8206,7 +8242,7 @@
                     <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                     ${isOwned
                       ? '<button type="button" class="btn-soft small" data-act="buy">Выбрать</button>'
-                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${item.price} 🪙</button>`}
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
                   `}
               </div>
             </div>
@@ -8217,8 +8253,9 @@
           if (bBtn) {
             bBtn.addEventListener('click', () => {
               if (!isOwned) {
-                if (state.coins < item.price) return;
-                state.coins -= item.price;
+                const curPrice = getDecorPrice(item.price);
+                if (state.coins < curPrice) return;
+                state.coins -= curPrice;
                 state.roomDecor.owned.push(key);
                 addXp(14); SFX.sunburst(); showToast(`🛍 Куплено: ${item.name}!`);
               } else { SFX.plant(); }
@@ -8250,7 +8287,8 @@
           const isPreviewing = isShopPreviewActive() && shopPreview.room === room && (
             (shopPreview.propsAdd || []).includes(item.id) || (shopPreview.propsRemove || []).includes(item.id)
           );
-          const canBuy = !isOwned && state.coins >= item.price;
+          const price = getDecorPrice(item.price);
+          const canBuy = !isOwned && state.coins >= price;
           const thumbHtml = item.img
             ? `<div class="item-thumb"><img src="${item.img}" alt="${item.name}" /></div>`
             : `<div class="swatch-thumb" style="background:${item.swatch}">${item.icon}</div>`;
@@ -8265,15 +8303,16 @@
                 <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                 ${isOwned
                   ? `<button type="button" class="btn-soft small" data-act="buy">${isActive ? 'Убрать' : 'Поставить'}</button>`
-                  : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${item.price} 🪙</button>`}
+                  : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
               </div>
             </div>
           `;
           card.querySelector('[data-act="preview"]').addEventListener('click', () => toggleShopPreviewProp(item.id, room));
           card.querySelector('[data-act="buy"]').addEventListener('click', () => {
             if (!isOwned) {
-              if (state.coins < item.price) return;
-              state.coins -= item.price;
+              const curPrice = getDecorPrice(item.price);
+              if (state.coins < curPrice) return;
+              state.coins -= curPrice;
               state.roomDecor.owned.push(key);
               if (!state.roomDecor[room].activeProps.includes(item.id)) state.roomDecor[room].activeProps.push(item.id);
               addXp(12); SFX.sunburst(); showToast(`🌷 Поставлено: ${item.name}!`);
@@ -8632,6 +8671,14 @@
       const curHair = (isShopPreviewActive() && shopPreview.homeHairstyle) || state.home.hairstyle || 'waves';
       const curOutfit = (isShopPreviewActive() && shopPreview.homeOutfit) || state.home.outfit || 'cozy';
 
+      if ((state.level || 1) > 1) {
+        const scaleNote = document.createElement('div');
+        scaleNote.className = 'shop-level-price-note';
+        scaleNote.style.cssText = 'font-size:12px;color:#7a5a44;background:rgba(255,244,226,0.85);border:1px solid rgba(226,184,132,0.45);border-radius:12px;padding:6px 10px;margin:0 0 10px;';
+        scaleNote.textContent = `📈 Ур. ${state.level}: цены нарядов ×${getDecorPriceMultiplier().toFixed(2).replace(/\.00$/, '')} (растут вместе с уровнем и доходом)`;
+        drawerBodyEl.appendChild(scaleNote);
+      }
+
       const hOutfits = document.createElement('div');
       hOutfits.className = 'shop-section-title';
       hOutfits.textContent = '👗 Гардероб — наряды';
@@ -8641,7 +8688,8 @@
         const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
         const equipped = (state.home.outfit || 'cozy') === o.id;
         const isPreviewing = isShopPreviewActive() && shopPreview.homeOutfit === o.id;
-        const canBuy = !owned && state.coins >= o.price;
+        const price = getDecorPrice(o.price);
+        const canBuy = !owned && state.coins >= price;
         const card = document.createElement('div');
         card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
         card.innerHTML = `
@@ -8656,7 +8704,7 @@
                   <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                   ${owned
                     ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
-                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${o.price} 🪙</button>`}
+                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
                 `
               }
             </div>
@@ -8668,8 +8716,9 @@
         if (b) {
           b.addEventListener('click', () => {
             if (!owned) {
-              if (state.coins < o.price) return;
-              state.coins -= o.price;
+              const curPrice = getDecorPrice(o.price);
+              if (state.coins < curPrice) return;
+              state.coins -= curPrice;
               state.home.ownedOutfits.push(o.id);
               addXp(12);
               SFX.sunburst();
@@ -8701,7 +8750,8 @@
         const owned = hr.price === 0 || (state.home.ownedHairstyles || []).includes(hr.id);
         const equipped = (state.home.hairstyle || 'waves') === hr.id;
         const isPreviewing = isShopPreviewActive() && shopPreview.homeHairstyle === hr.id;
-        const canBuy = !owned && state.coins >= hr.price;
+        const price = getDecorPrice(hr.price);
+        const canBuy = !owned && state.coins >= price;
         const card = document.createElement('div');
         card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
         card.innerHTML = `
@@ -8716,7 +8766,7 @@
                   <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
                   ${owned
                     ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
-                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${hr.price} 🪙</button>`}
+                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
                 `
               }
             </div>
@@ -8728,8 +8778,9 @@
         if (b) {
           b.addEventListener('click', () => {
             if (!owned) {
-              if (state.coins < hr.price) return;
-              state.coins -= hr.price;
+              const curPrice = getDecorPrice(hr.price);
+              if (state.coins < curPrice) return;
+              state.coins -= curPrice;
               if (!Array.isArray(state.home.ownedHairstyles)) state.home.ownedHairstyles = ['waves', 'high_bun', 'buns'];
               state.home.ownedHairstyles.push(hr.id);
               addXp(12);
