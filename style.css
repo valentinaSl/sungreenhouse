@@ -892,6 +892,8 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: flex-end;
+  transform-origin: bottom center;
+  will-change: transform;
 }
 
 /* Hand-Painted Ceramic Pot Skins (Розовый фарфор, Мята с золотом, Звёздное золото) */
@@ -909,7 +911,8 @@ html, body {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 5px 8px rgba(74, 52, 36, 0.22));
+  filter: var(--scene-sprite-filter) drop-shadow(0 5px 8px rgba(74, 52, 36, 0.22));
+  transition: filter 0.65s ease;
 }
 
 .empty-pot-plus {
@@ -950,7 +953,8 @@ html, body {
   z-index: 3;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 19%, #000 25%, #000 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, transparent 19%, #000 25%, #000 100%);
-  filter: drop-shadow(0 4px 6px rgba(74, 52, 36, 0.2));
+  filter: var(--scene-sprite-filter) drop-shadow(0 4px 6px rgba(74, 52, 36, 0.2));
+  transition: filter 0.65s ease;
 }
 
 .planter-slot.growing .pot-skin-cover {
@@ -969,16 +973,17 @@ html, body {
 
 .planter-slot.growing .plant-sprite {
   width: 74%;
+}
+
+.planter-slot.growing .plant-sprite-wrap {
   animation: plantSway 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
-  will-change: transform;
 }
 
-.planter-slot.ready .plant-sprite {
+.planter-slot.ready .plant-sprite-wrap {
   animation: readyGlow 1.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
-  will-change: transform;
 }
 
-.planter-slot.watered .plant-sprite {
+.planter-slot.watered .plant-sprite-wrap {
   animation: waterHop 0.42s ease;
 }
 
@@ -990,11 +995,11 @@ html, body {
 @keyframes readyGlow {
   from {
     transform: translate3d(0, 0, 0) scale(1);
-    filter: drop-shadow(0 10px 14px rgba(74, 52, 36, 0.26)) drop-shadow(0 0 12px rgba(247, 201, 103, 0.55));
+    filter: drop-shadow(0 0 10px rgba(247, 201, 103, 0.52));
   }
   to {
     transform: translate3d(0, -2.5px, 0) scale(1.018);
-    filter: drop-shadow(0 12px 15px rgba(74, 52, 36, 0.23)) drop-shadow(0 0 20px rgba(247, 201, 103, 0.9));
+    filter: drop-shadow(0 0 18px rgba(247, 201, 103, 0.88));
   }
 }
 
