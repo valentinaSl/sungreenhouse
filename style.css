@@ -543,12 +543,13 @@ html, body {
   border-color: rgba(216, 174, 78, 0.65);
 }
 
-/* ===== Volumetric Sunbeams ===== */
+/* ===== Volumetric Sunbeams (shines uniformly across bg, decor, furniture & sprites so beams never cut behind wall decor!) ===== */
 .sunbeams-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  z-index: 17;
 }
 
 .sunbeam {
