@@ -1096,7 +1096,7 @@
       tipBonus: 0,
       img: './assets/guest-student.png?v=90',
       fullImg: './assets/guest-student-full.png?v=90',
-      seatedImg: './assets/guest-student-seated.png?v=90',
+      seatedImg: './assets/guest-student-seated.png?v=99',
       favDishes: ['lavTea', 'berryTart', 'tomatoSoup'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
@@ -1114,7 +1114,7 @@
       tipBonus: 0,
       img: './assets/guest-artist.png?v=90',
       fullImg: './assets/guest-artist-full.png?v=90',
-      seatedImg: './assets/guest-artist-seated.png?v=90',
+      seatedImg: './assets/guest-artist-seated.png?v=99',
       favDishes: ['berryTart', 'lavTea', 'lemonCake'],
       favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
       quotes: [
@@ -1132,7 +1132,7 @@
       tipBonus: 0.15,
       img: './assets/guest-granny.png?v=90',
       fullImg: './assets/guest-granny-full.png?v=90',
-      seatedImg: './assets/guest-granny-seated.png?v=90',
+      seatedImg: './assets/guest-granny-seated.png?v=99',
       favDishes: ['lavTea', 'tomatoSoup', 'peachPie'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
@@ -1149,7 +1149,7 @@
       tipBonus: 0.30,
       img: './assets/guest-musician.png?v=90',
       fullImg: './assets/guest-musician-full.png?v=90',
-      seatedImg: './assets/guest-musician-seated.png?v=90',
+      seatedImg: './assets/guest-musician-seated.png?v=99',
       favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie'],
       favBouquets: ['summerMeadow', 'sakuraSpark', 'peonyMorning'],
       quotes: [
@@ -1167,7 +1167,7 @@
       tipBonus: 0.50,
       img: './assets/guest-astrologer.png?v=90',
       fullImg: './assets/guest-astrologer-full.png?v=90',
-      seatedImg: './assets/guest-astrologer-seated.png?v=90',
+      seatedImg: './assets/guest-astrologer-seated.png?v=99',
       favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
