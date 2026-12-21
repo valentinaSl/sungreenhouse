@@ -2213,7 +2213,44 @@
     cipherWrong: () => playTone([260, 215], 0.14, 0.04, 'sine'),
     quizCorrect: () => playTone([587.33, 739.99, 880], 0.19, 0.05, 'triangle'),
     quizWrong: () => playTone([311.13, 261.63], 0.18, 0.038, 'sine'),
-    quizComplete: () => playTone([523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98], 0.28, 0.056, 'triangle')
+    quizComplete: () => playTone([523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98], 0.28, 0.056, 'triangle'),
+    levelUp: () => {
+      if (!state.soundOn) return;
+      try {
+        const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextCtor) return;
+        if (!audioCtx) audioCtx = new AudioContextCtor();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        // Cheerful ascending cozy-RPG fanfare: C5 -> E5 -> G5 -> A5 -> C6 + sparkling major-9th bell chord
+        const melody = [
+          { f: 523.25, t: 0.00, d: 0.18, g: 0.060, type: 'triangle' },
+          { f: 659.25, t: 0.08, d: 0.18, g: 0.062, type: 'triangle' },
+          { f: 783.99, t: 0.16, d: 0.18, g: 0.065, type: 'triangle' },
+          { f: 880.00, t: 0.25, d: 0.16, g: 0.060, type: 'triangle' },
+          { f: 1046.50, t: 0.34, d: 0.56, g: 0.075, type: 'triangle' },
+          // Sparkling harmonic bell chord at the peak
+          { f: 1318.51, t: 0.36, d: 0.54, g: 0.042, type: 'sine' },
+          { f: 1567.98, t: 0.39, d: 0.56, g: 0.038, type: 'sine' },
+          { f: 2093.00, t: 0.44, d: 0.48, g: 0.025, type: 'sine' }
+        ];
+        melody.forEach((n) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = n.type;
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.0001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(n.g, now + n.t + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.03);
+        });
+      } catch {
+        // Audio blocked before user gesture
+      }
+    }
   };
 
   // ===== Helpers & Level Rewards =====
@@ -2341,6 +2378,163 @@
     };
   }
 
+  let pendingLevelUpTimer = null;
+
+  function closeLevelUpModal() {
+    if (pendingLevelUpTimer) {
+      clearTimeout(pendingLevelUpTimer);
+      pendingLevelUpTimer = null;
+    }
+    if (levelUpModalEl) levelUpModalEl.hidden = true;
+  }
+
+  function showLevelUpCelebrationModal(gainedLevels) {
+    if (!Array.isArray(gainedLevels) || gainedLevels.length === 0) return;
+    if (!levelUpModalEl || !levelUpModalInnerEl) return;
+
+    const first = gainedLevels[0];
+    const last = gainedLevels[gainedLevels.length - 1];
+    const totalSun = gainedLevels.reduce((sum, g) => sum + (Number(g.reward?.sunBonus) || 0), 0);
+
+    // Group granted chests by tier so multi-level jumps display cleanly
+    const chestCounts = {};
+    gainedLevels.forEach((g) => {
+      const c = g.reward?.chest || 'dish';
+      chestCounts[c] = (chestCounts[c] || 0) + 1;
+    });
+
+    const rewardItemsHtml = [];
+
+    // 1. Granted chests
+    Object.entries(chestCounts).forEach(([tier, qty]) => {
+      const cDef = CHESTS[tier] || CHESTS.dish;
+      rewardItemsHtml.push(`
+        <div class="levelup-reward-row reward-chest">
+          <div class="levelup-reward-thumb"><img src="${cDef.img}" alt="${escapeHtml(cDef.name)}" /></div>
+          <div class="levelup-reward-meta">
+            <div class="levelup-reward-title">🎁 ${escapeHtml(cDef.name)}${qty > 1 ? ` ×${qty}` : ''}</div>
+            <div class="levelup-reward-sub">Ждёт в разделе «Сундуки» внизу — ответь на карточку и забирай лут!</div>
+          </div>
+        </div>
+      `);
+    });
+
+    // 2. Sunlight bonus
+    if (totalSun > 0) {
+      rewardItemsHtml.push(`
+        <div class="levelup-reward-row reward-sun">
+          <div class="levelup-reward-thumb"><img src="./assets/sunlight-icon.png?v=95" alt="Солнечный свет" /></div>
+          <div class="levelup-reward-meta">
+            <div class="levelup-reward-title">☀️ +${totalSun} солнечного света</div>
+            <div class="levelup-reward-sub">Разовая премия за новый уровень — уже на твоём счёте</div>
+          </div>
+        </div>
+      `);
+    }
+
+    // 3. Any newly unlocked VIP guests
+    gainedLevels.forEach((g) => {
+      const gid = g.reward?.guestUnlock;
+      const guestObj = gid ? CAFE_GUESTS[gid] : null;
+      if (guestObj) {
+        const tipPct = Math.round((guestObj.tipBonus || 0) * 100);
+        rewardItemsHtml.push(`
+          <div class="levelup-reward-row reward-guest">
+            <div class="levelup-reward-thumb"><img src="${guestObj.img}" alt="${escapeHtml(guestObj.name)}" /></div>
+            <div class="levelup-reward-meta">
+              <div class="levelup-reward-title">☕ Новый гость в кафе: ${escapeHtml(guestObj.name)}</div>
+              <div class="levelup-reward-sub">${escapeHtml(guestObj.role)}${tipPct > 0 ? ` · +${tipPct}% к чаевым!` : ''}</div>
+            </div>
+          </div>
+        `);
+      }
+    });
+
+    // 4. Milestone perks (levels 3, 4, 5, 6)
+    gainedLevels.forEach((g) => {
+      if (g.lvl === 3 || g.lvl === 5) {
+        rewardItemsHtml.push(`
+          <div class="levelup-reward-row reward-perk">
+            <div class="levelup-reward-thumb emoji-thumb">💧</div>
+            <div class="levelup-reward-meta">
+              <div class="levelup-reward-title">+1 полив в лейку после каждой учёбы</div>
+              <div class="levelup-reward-sub">Постоянный бонус за уровень ${g.lvl}</div>
+            </div>
+          </div>
+        `);
+      } else if (g.lvl === 4) {
+        rewardItemsHtml.push(`
+          <div class="levelup-reward-row reward-perk">
+            <div class="levelup-reward-thumb emoji-thumb">🌤️</div>
+            <div class="levelup-reward-meta">
+              <div class="levelup-reward-title">+5% солнечного света за учёбу</div>
+              <div class="levelup-reward-sub">Постоянный бонус за уровень 4</div>
+            </div>
+          </div>
+        `);
+      } else if (g.lvl === 6) {
+        rewardItemsHtml.push(`
+          <div class="levelup-reward-row reward-perk">
+            <div class="levelup-reward-thumb emoji-thumb">🌟</div>
+            <div class="levelup-reward-meta">
+              <div class="levelup-reward-title">+5% шанс крита света за учёбу</div>
+              <div class="levelup-reward-sub">Постоянный бонус за уровень 6</div>
+            </div>
+          </div>
+        `);
+      }
+    });
+
+    const lvlHeadline = gainedLevels.length > 1
+      ? `Уровни ${first.lvl} → ${last.lvl}`
+      : `Уровень ${last.lvl}`;
+
+    levelUpModalInnerEl.innerHTML = `
+      <button type="button" class="chest-modal-close-x" id="closeLevelUpModalBtn" aria-label="Закрыть">✕</button>
+      <div class="levelup-ribbon">🎉 Повышение уровня!</div>
+      <div class="levelup-crest-stage" aria-hidden="true">
+        <div class="levelup-halo"></div>
+        <span class="levelup-spark sp-1">✨</span>
+        <span class="levelup-spark sp-2">🌸</span>
+        <span class="levelup-spark sp-3">☀️</span>
+        <span class="levelup-spark sp-4">⭐</span>
+        <div class="levelup-medal">
+          <span class="levelup-medal-label">УР.</span>
+          <span class="levelup-medal-num">${last.lvl}</span>
+        </div>
+      </div>
+      <h2 class="levelup-title" id="levelUpModalTitle">${lvlHeadline} · «${escapeHtml(last.reward?.title || 'Хранительница солнца')}»</h2>
+      <p class="levelup-lead">Ты молодец! За новый уровень ты получаешь:</p>
+      <div class="levelup-rewards-list">${rewardItemsHtml.join('')}</div>
+      <div class="levelup-actions">
+        <button type="button" class="btn-primary levelup-open-chests-btn" id="levelUpOpenChestsBtn">🎁 Открыть сундуки</button>
+        <button type="button" class="btn-soft levelup-ok-btn" id="levelUpContinueBtn">✨ Круто, дальше!</button>
+      </div>
+    `;
+
+    const closeBtn = document.getElementById('closeLevelUpModalBtn');
+    const okBtn = document.getElementById('levelUpContinueBtn');
+    const chestsBtn = document.getElementById('levelUpOpenChestsBtn');
+    if (closeBtn) closeBtn.addEventListener('click', closeLevelUpModal);
+    if (okBtn) okBtn.addEventListener('click', closeLevelUpModal);
+    if (chestsBtn) {
+      chestsBtn.addEventListener('click', () => {
+        closeLevelUpModal();
+        openDrawer('chests');
+      });
+    }
+
+    const revealNow = () => {
+      SFX.levelUp();
+      levelUpModalEl.hidden = false;
+    };
+
+    if (pendingLevelUpTimer) clearTimeout(pendingLevelUpTimer);
+    // If another modal is just closing (e.g., finishing a study quiz), wait a brief 220ms beat for clean reveal
+    const delay = (quizModalEl && !quizModalEl.hidden) || (studyModalEl && !studyModalEl.hidden) ? 240 : 60;
+    pendingLevelUpTimer = setTimeout(revealNow, delay);
+  }
+
   function addXp(amount) {
     state.xp += amount;
     let gainedLevels = [];
@@ -2356,11 +2550,9 @@
     if (gainedLevels.length > 0) {
       const last = gainedLevels[gainedLevels.length - 1];
       const chestDef = CHESTS[last.reward.chest] || CHESTS.dish;
-      SFX.sunburst();
       spawnFx(50, 22, `🎉 Уровень ${last.lvl}! +1 ${chestDef.name}`);
-      const guestMsg = last.reward.guestUnlock ? ` · Кайфовый гость «${CAFE_GUESTS[last.reward.guestUnlock]?.name}» теперь заглядывает к тебе!` : '';
-      showToast(`✨ Уровень ${last.lvl} («${last.reward.title}»)! Награда: 🎁 ${chestDef.name} + ${last.reward.sunBonus} ☀️${guestMsg}`);
       if (levelPopoverEl && !levelPopoverEl.hidden) renderLevelPopover();
+      showLevelUpCelebrationModal(gainedLevels);
     }
   }
 
@@ -2880,6 +3072,13 @@
   const chestModalInnerEl = document.getElementById('chestModalInner');
   const quizModalEl = document.getElementById('quizModal');
   const quizModalInnerEl = document.getElementById('quizModalInner');
+  const levelUpModalEl = document.getElementById('levelUpModal');
+  const levelUpModalInnerEl = document.getElementById('levelUpModalInner');
+  if (levelUpModalEl) {
+    levelUpModalEl.addEventListener('click', (e) => {
+      if (e.target === levelUpModalEl) closeLevelUpModal();
+    });
+  }
   const cookingModalEl = document.getElementById('cookingModal');
   const cookingStationBadgeEl = document.getElementById('cookingStationBadge');
   const cookingModalTitleEl = document.getElementById('cookingModalTitle');
@@ -11975,6 +12174,7 @@
       return;
     }
     if (e.key === 'Escape') {
+      closeLevelUpModal();
       closeStudyModal();
       closeStudyQuizModal();
       closeSettings();
