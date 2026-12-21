@@ -344,6 +344,25 @@ html, body {
   transition: filter 0.65s ease;
 }
 
+.cafe-extra-furniture.cafe-seat-turned-chair img {
+  filter: var(--scene-light-filter) drop-shadow(0 2px 4px rgba(74, 48, 28, 0.15));
+}
+
+.cafe-seat-floor-patch {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cafe-seat-floor-patch img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  filter: var(--scene-light-filter);
+  transition: filter 0.65s ease;
+}
+
 .cafe-furniture-shadow {
   position: absolute;
   left: 50%;
@@ -6236,7 +6255,8 @@ html, body {
 
 
 /* ===== v52: Bigger Visible Cobwebs, Sad Cat Face SVG Overlay & Burnt Oven Smoke ===== */
-.scene-stage.windows-dusty .scene-bg {
+.scene-stage.windows-dusty .scene-bg,
+.scene-stage.windows-dusty .cafe-seat-floor-patch img {
   filter: saturate(0.72) brightness(0.88) contrast(0.94);
 }
 

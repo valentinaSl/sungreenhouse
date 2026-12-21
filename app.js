@@ -6655,22 +6655,76 @@
         roomLayerEl.appendChild(glassEl);
       }
 
-      // Render newly purchased wooden café tables + matching chairs (in-scene bg-cafe.jpg art style, v102!)
-      const extraCafeFurniture = [
+      // Dynamic café chairs (v103): empty seats keep chairs neatly tucked in toward their table;
+      // occupied seats slide & rotate the chair to front-3/4 so every guest sits squarely on the cushion!
+      const cafeSeatsArr = state.cafe?.seats || [];
+      const isSeatActivelyRendered = (seatIdx) => {
+        const s = cafeSeatsArr[seatIdx];
+        if (!s || !CAFE_GUESTS[s.guestId]) return false;
+        if (s.orderKind === 'catVisit') return true;
+        return Boolean(getOrderItemInfo('dish', s.orderId));
+      };
+
+      // Built-in tables (Seats 0 & 1): when occupied, hide the baked tucked-in chair with a seamless
+      // feathered floor patch and place our front-3/4 turned chair directly beneath the seated guest.
+      const builtInTurnedChairs = [
         {
-          // Table 3 (Seat 2 — center-left sunlit floor)
-          table: { left: '38.5%', bottom: '11.4%', width: '15.2%', zIndex: 11 },
-          chair: { left: '28.6%', bottom: '9.2%',  width: '11.0%', zIndex: 11 }
+          seatIdx: 0,
+          floor: { left: '51.875%', top: '51.111%', width: '14.0625%', height: '31.6667%', zIndex: 8, src: './assets/cafe-seat0-floor.png?v=103' },
+          chair: { left: '58.0%', bottom: '18.5%', width: '9.4%', zIndex: 9 }
         },
         {
+          seatIdx: 1,
+          floor: { left: '65.0%', top: '62.222%', width: '15.0%', height: '37.7778%', zIndex: 11, src: './assets/cafe-seat1-floor.png?v=103' },
+          chair: { left: '72.6%', bottom: '2.6%', width: '12.2%', zIndex: 12 }
+        }
+      ];
+      builtInTurnedChairs.forEach((cfg) => {
+        if (!isSeatActivelyRendered(cfg.seatIdx)) return;
+        const fpEl = document.createElement('div');
+        fpEl.className = 'cafe-seat-floor-patch';
+        fpEl.style.left = cfg.floor.left;
+        fpEl.style.top = cfg.floor.top;
+        fpEl.style.width = cfg.floor.width;
+        fpEl.style.height = cfg.floor.height;
+        fpEl.style.zIndex = String(cfg.floor.zIndex);
+        fpEl.innerHTML = `<img src="${cfg.floor.src}" alt="" draggable="false" />`;
+        roomLayerEl.appendChild(fpEl);
+
+        const chrEl = document.createElement('div');
+        chrEl.className = 'cafe-extra-furniture cafe-extra-chair cafe-seat-turned-chair';
+        chrEl.style.left = cfg.chair.left;
+        chrEl.style.bottom = cfg.chair.bottom;
+        chrEl.style.width = cfg.chair.width;
+        chrEl.style.zIndex = String(cfg.chair.zIndex);
+        chrEl.innerHTML = '<div class="cafe-furniture-shadow chair-sh" aria-hidden="true"></div><img src="./assets/cafe-chair-turned.png?v=103" alt="" draggable="false" />';
+        roomLayerEl.appendChild(chrEl);
+      });
+
+      // Render newly purchased wooden café tables + dynamic chairs (tucked in when empty, turned front-3/4 when occupied!)
+      const extraCafeFurniture = [
+        {
+          seatIdx: 2,
+          // Table 3 (Seat 2 — center-left sunlit floor)
+          table:       { left: '38.6%', bottom: '11.4%', width: '14.8%', zIndex: 11 },
+          chairTucked: { left: '32.0%', bottom: '10.6%', width: '10.6%', zIndex: 10 },
+          chairTurned: { left: '28.8%', bottom: '8.8%',  width: '10.6%', zIndex: 11 }
+        },
+        {
+          seatIdx: 3,
           // Table 4 (Seat 3 — left foreground floor)
-          table: { left: '17.0%', bottom: '8.5%',  width: '15.8%', zIndex: 13 },
-          chair: { left: '7.2%',  bottom: '6.8%',  width: '11.6%', zIndex: 13 }
+          table:       { left: '16.5%', bottom: '8.2%',  width: '15.2%', zIndex: 13 },
+          chairTucked: { left: '9.6%',  bottom: '7.4%',  width: '11.0%', zIndex: 12 },
+          chairTurned: { left: '6.4%',  bottom: '5.5%',  width: '11.0%', zIndex: 13 }
         }
       ];
       for (let ex = 0; ex < tableCount - BASE_CAFE_TABLES; ex += 1) {
         const cfg = extraCafeFurniture[ex];
         if (!cfg) continue;
+        const occupied = isSeatActivelyRendered(cfg.seatIdx);
+        const chrCfg = occupied ? cfg.chairTurned : cfg.chairTucked;
+        const chrSrc = occupied ? './assets/cafe-chair-turned.png?v=103' : './assets/cafe-extra-chair.png?v=102';
+
         const tblEl = document.createElement('div');
         tblEl.className = 'cafe-extra-furniture cafe-extra-table';
         tblEl.style.left = cfg.table.left;
@@ -6681,21 +6735,21 @@
         roomLayerEl.appendChild(tblEl);
 
         const chrEl = document.createElement('div');
-        chrEl.className = 'cafe-extra-furniture cafe-extra-chair';
-        chrEl.style.left = cfg.chair.left;
-        chrEl.style.bottom = cfg.chair.bottom;
-        chrEl.style.width = cfg.chair.width;
-        chrEl.style.zIndex = String(cfg.chair.zIndex);
-        chrEl.innerHTML = '<div class="cafe-furniture-shadow chair-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-chair.png?v=102" alt="" draggable="false" />';
+        chrEl.className = `cafe-extra-furniture cafe-extra-chair${occupied ? ' cafe-seat-turned-chair' : ''}`;
+        chrEl.style.left = chrCfg.left;
+        chrEl.style.bottom = chrCfg.bottom;
+        chrEl.style.width = chrCfg.width;
+        chrEl.style.zIndex = String(chrCfg.zIndex);
+        chrEl.innerHTML = `<div class="cafe-furniture-shadow chair-sh" aria-hidden="true"></div><img src="${chrSrc}" alt="" draggable="false" />`;
         roomLayerEl.appendChild(chrEl);
       }
 
-      // Full-body seated guests seated DEEPLY inside the wooden chair seats (back against backrest, hips fully on seat!)
+      // Full-body seated guests seated SQUARELY on their turned front-3/4 wooden chairs (v103!)
       const seatCoords = [
-        { left: '57.5%', bottom: '19.6%', width: '8.3%',  zIndex: 10 },
-        { left: '72.4%', bottom: '4.8%',  width: '10.8%', zIndex: 13 },
-        { left: '29.3%', bottom: '8.8%',  width: '9.4%',  zIndex: 12 },
-        { left: '8.0%',  bottom: '6.5%',  width: '9.9%',  zIndex: 14 }
+        { left: '58.25%', bottom: '20.0%', width: '8.3%',  zIndex: 10 },
+        { left: '73.0%',  bottom: '4.5%',  width: '10.8%', zIndex: 13 },
+        { left: '29.15%', bottom: '10.4%', width: '9.4%',  zIndex: 12 },
+        { left: '6.8%',   bottom: '7.2%',  width: '9.8%',  zIndex: 14 }
       ];
       let anyGuest = false;
       (state.cafe?.seats || []).forEach((seat, idx) => {
