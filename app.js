@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   'use strict';
 
   const CLOUD_SLOT_KEY = (() => {
@@ -29,7 +29,7 @@
       harvestCoins: 16,
       sellCoins: 8,
       xp: 16,
-      img: './assets/plant-lavender.png?v=85',
+      img: './assets/plant-lavender.png?v=87',
       desc: 'Ароматные сиреневые веточки. Растут 35 мин. Любимый цветок Барона.'
     },
     strawberry: {
@@ -43,7 +43,7 @@
       harvestCoins: 22,
       sellCoins: 10,
       xp: 22,
-      img: './assets/plant-strawberry.png?v=85',
+      img: './assets/plant-strawberry.png?v=87',
       desc: 'Сладкие ягоды для будущих тартов в кафешке. Растут 45 мин. Персик их обожает.'
     },
     peony: {
@@ -57,7 +57,7 @@
       harvestCoins: 30,
       sellCoins: 14,
       xp: 30,
-      img: './assets/plant-peony.png?v=85',
+      img: './assets/plant-peony.png?v=87',
       desc: 'Пышный розовый пион — нежный цветок сада. Растёт 65 мин. Любимец Зефирки.'
     },
     tomato: {
@@ -72,7 +72,7 @@
       harvestCoins: 42,
       sellCoins: 16,
       xp: 40,
-      img: './assets/plant-tomato.png?v=85',
+      img: './assets/plant-tomato.png?v=87',
       desc: 'Солнечные томаты для уютного супа. Растут 80 мин — самый щедрый урожай.'
     },
     chamomile: {
@@ -88,7 +88,7 @@
       harvestCoins: 24,
       sellCoins: 11,
       xp: 20,
-      img: './assets/plant-chamomile.png?v=85',
+      img: './assets/plant-chamomile.png?v=87',
       desc: 'Нежные пушистые ромашки для вечернего чая. Растут 40 мин.'
     },
     lemon: {
@@ -104,7 +104,7 @@
       harvestCoins: 38,
       sellCoins: 16,
       xp: 34,
-      img: './assets/plant-lemon.png?v=85',
+      img: './assets/plant-lemon.png?v=87',
       desc: 'Карликовое лимонное деревце в полосатом горшке. Растёт 55 мин.'
     },
     sakura: {
@@ -120,7 +120,7 @@
       harvestCoins: 60,
       sellCoins: 26,
       xp: 55,
-      img: './assets/plant-sakura.png?v=85',
+      img: './assets/plant-sakura.png?v=87',
       desc: 'Нежный цветущий бонсай. Растёт 95 мин и даёт +8 ♥ доверия любому коту!'
     },
     lotus: {
@@ -136,7 +136,7 @@
       harvestCoins: 80,
       sellCoins: 34,
       xp: 70,
-      img: './assets/plant-lotus.png?v=85',
+      img: './assets/plant-lotus.png?v=87',
       desc: 'Пушистый лунный цветок из сказки. Растёт 115 мин и даёт +10 ♥ доверия любому коту!'
     },
     tulip: {
@@ -152,7 +152,7 @@
       harvestCoins: 28,
       sellCoins: 13,
       xp: 25,
-      img: './assets/plant-tulip.png?v=85',
+      img: './assets/plant-tulip.png?v=87',
       desc: 'Персиково-розовые пушистые весенние тюльпаны. Растут 45 мин.'
     },
     blueberry: {
@@ -168,7 +168,7 @@
       harvestCoins: 32,
       sellCoins: 14,
       xp: 28,
-      img: './assets/plant-blueberry.png?v=85',
+      img: './assets/plant-blueberry.png?v=87',
       desc: 'Пастельная голубика в кремовом горшке для домашней выпечки. Растёт 50 мин.'
     },
     hydrangea: {
@@ -184,7 +184,7 @@
       harvestCoins: 48,
       sellCoins: 20,
       xp: 42,
-      img: './assets/plant-hydrangea.png?v=85',
+      img: './assets/plant-hydrangea.png?v=87',
       desc: 'Воздушная небесно-сиреневая гортензия. Растёт 70 мин.'
     },
     peachTree: {
@@ -200,7 +200,7 @@
       harvestCoins: 62,
       sellCoins: 22,
       xp: 52,
-      img: './assets/plant-peach.png?v=85',
+      img: './assets/plant-peach.png?v=87',
       desc: 'Карликовое персиковое деревце с румяными плодами. Растёт 85 мин.'
     },
     starflower: {
@@ -216,7 +216,7 @@
       harvestCoins: 88,
       sellCoins: 36,
       xp: 72,
-      img: './assets/plant-starflower.png?v=85',
+      img: './assets/plant-starflower.png?v=87',
       desc: 'Сияющие звёздные цветы. Растут 105 мин и дают +9 ♥ доверия любому коту!'
     },
     rainbowRose: {
@@ -232,7 +232,7 @@
       harvestCoins: 105,
       sellCoins: 44,
       xp: 85,
-      img: './assets/plant-rainbowrose.png?v=85',
+      img: './assets/plant-rainbowrose.png?v=87',
       desc: 'Сказочная пастельно-радужная роза. Растёт 120 мин и даёт +11 ♥ любому коту!'
     }
   };
@@ -247,8 +247,8 @@
       id: 'peach',
       name: 'Персик',
       title: 'Рыжий соня в шапочке-акуле',
-      img: './assets/cat-peach.png?v=85',
-      sadImg: './assets/cat-peach-sad.png?v=85',
+      img: './assets/cat-peach.png?v=87',
+      sadImg: './assets/cat-peach-sad.png?v=87',
       spot: { left: '75.5%', bottom: '30.2%', width: '9.4%' },
       favPlant: 'strawberry',
       lureSunCost: 45,
@@ -266,8 +266,8 @@
       name: 'Зефирка',
       female: true,
       title: 'Белоснежка в розовом чепчике',
-      img: './assets/cat-zefir.png?v=85',
-      sadImg: './assets/cat-zefir-sad.png?v=85',
+      img: './assets/cat-zefir.png?v=87',
+      sadImg: './assets/cat-zefir-sad.png?v=87',
       spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
       favPlant: 'peony',
       lureSunCost: 65,
@@ -284,8 +284,8 @@
       id: 'baron',
       name: 'Барон',
       title: 'Шоколадный интеллигент в очках',
-      img: './assets/cat-baron.png?v=85',
-      sadImg: './assets/cat-baron-sad.png?v=85',
+      img: './assets/cat-baron.png?v=87',
+      sadImg: './assets/cat-baron-sad.png?v=87',
       spot: { left: '24.8%', bottom: '15.8%', width: '8.0%' },
       favPlant: 'lavender',
       lureSunCost: 90,
@@ -303,8 +303,8 @@
       name: 'Маффин',
       chestTier: 'wood',
       title: 'Трёхцветный гурман в берете',
-      img: './assets/cat-muffin.png?v=85',
-      sadImg: './assets/cat-muffin-sad.png?v=85',
+      img: './assets/cat-muffin.png?v=87',
+      sadImg: './assets/cat-muffin-sad.png?v=87',
       spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
       favPlant: 'tulip',
       lureSunCost: 50,
@@ -323,8 +323,8 @@
       female: true,
       chestTier: 'wood',
       title: 'Полосатая садовница в панамке',
-      img: './assets/cat-minty.png?v=85',
-      sadImg: './assets/cat-minty-sad.png?v=85',
+      img: './assets/cat-minty.png?v=87',
+      sadImg: './assets/cat-minty-sad.png?v=87',
       spot: { left: '25.5%', bottom: '13.5%', width: '8.6%' },
       favPlant: 'blueberry',
       lureSunCost: 55,
@@ -342,8 +342,8 @@
       name: 'Моти',
       chestTier: 'floral',
       title: 'Сиамский принц в клубничном чепчике',
-      img: './assets/cat-mochi.png?v=85',
-      sadImg: './assets/cat-mochi-sad.png?v=85',
+      img: './assets/cat-mochi.png?v=87',
+      sadImg: './assets/cat-mochi-sad.png?v=87',
       spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
       favPlant: 'hydrangea',
       lureSunCost: 70,
@@ -361,8 +361,8 @@
       name: 'Уголёк',
       chestTier: 'floral',
       title: 'Пушистый сыщик в косынке',
-      img: './assets/cat-noir.png?v=85',
-      sadImg: './assets/cat-noir-sad.png?v=85',
+      img: './assets/cat-noir.png?v=87',
+      sadImg: './assets/cat-noir-sad.png?v=87',
       spot: { left: '23.0%', bottom: '18.5%', width: '7.6%' },
       favPlant: 'peachTree',
       lureSunCost: 75,
@@ -380,8 +380,8 @@
       name: 'Юзу',
       chestTier: 'sun',
       title: 'Солнечный король с мандаринкой',
-      img: './assets/cat-yuzu.png?v=85',
-      sadImg: './assets/cat-yuzu-sad.png?v=85',
+      img: './assets/cat-yuzu.png?v=87',
+      sadImg: './assets/cat-yuzu-sad.png?v=87',
       spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
       favPlant: 'starflower',
       lureSunCost: 95,
@@ -400,8 +400,8 @@
       female: true,
       chestTier: 'sun',
       title: 'Звёздная чародейка в шляпке',
-      img: './assets/cat-stella.png?v=85',
-      sadImg: './assets/cat-stella-sad.png?v=85',
+      img: './assets/cat-stella.png?v=87',
+      sadImg: './assets/cat-stella-sad.png?v=87',
       spot: { left: '69.5%', bottom: '31.8%', width: '8.4%' },
       favPlant: 'rainbowRose',
       lureSunCost: 100,
@@ -419,8 +419,8 @@
       name: 'Матча',
       chestTier: 'wood',
       title: 'Чайный мечтатель в лягушачьем капюшоне',
-      img: './assets/cat-secret1.png?v=85',
-      sadImg: './assets/cat-secret1-sad.png?v=85',
+      img: './assets/cat-secret1.png?v=87',
+      sadImg: './assets/cat-secret1-sad.png?v=87',
       spot: { left: '22.0%', bottom: '6.5%', width: '8.4%' },
       favPlant: 'chamomile',
       lureSunCost: 52,
@@ -438,8 +438,8 @@
       female: true,
       chestTier: 'floral',
       title: 'Пушистая соня в овечьем чепчике',
-      img: './assets/cat-secret2.png?v=85',
-      sadImg: './assets/cat-secret2-sad.png?v=85',
+      img: './assets/cat-secret2.png?v=87',
+      sadImg: './assets/cat-secret2-sad.png?v=87',
       spot: { left: '79.5%', bottom: '27.5%', width: '8.2%' },
       favPlant: 'sakura',
       lureSunCost: 78,
@@ -456,8 +456,8 @@
       name: 'Шмелик',
       chestTier: 'sun',
       title: 'Полосатый добряк в пчелином свитере',
-      img: './assets/cat-secret3.png?v=85',
-      sadImg: './assets/cat-secret3-sad.png?v=85',
+      img: './assets/cat-secret3.png?v=87',
+      sadImg: './assets/cat-secret3-sad.png?v=87',
       spot: { left: '38.5%', bottom: '11.5%', width: '8.8%' },
       favPlant: 'lemon',
       lureSunCost: 88,
@@ -482,7 +482,7 @@
       name: 'Кулинарный сундук',
       shortLabel: '🍰 Рецепты',
       rarityLabel: 'Рецепты 🍰',
-      img: './assets/chest-dish.png?v=85',
+      img: './assets/chest-dish.png?v=87',
       desc: 'Внутри — новый секретный рецепт для кухни + приятные бонусы!',
       bonusCoins: 65,
       bonusSun: 20,
@@ -497,7 +497,7 @@
       name: 'Сундук уюта и декора',
       shortLabel: '🎀 Декор',
       rarityLabel: 'Декор 🎀',
-      img: './assets/chest-decor.png?v=85',
+      img: './assets/chest-decor.png?v=87',
       desc: 'Внутри — новое редкое украшение, мебель или свет для твоих комнат + бонусы!',
       bonusCoins: 75,
       bonusSun: 20,
@@ -512,7 +512,7 @@
       name: 'Ботанический сундук',
       shortLabel: '🌱 Семена',
       rarityLabel: 'Семена 🌱',
-      img: './assets/chest-seed.png?v=85',
+      img: './assets/chest-seed.png?v=87',
       desc: 'Внутри — новое редкое семя для оранжереи + свет и поливы!',
       bonusCoins: 65,
       bonusSun: 25,
@@ -527,7 +527,7 @@
       name: 'Кошачий сундук',
       shortLabel: '🐾 Котики',
       rarityLabel: 'Котики 🐾',
-      img: './assets/chest-cat.png?v=85',
+      img: './assets/chest-cat.png?v=87',
       desc: 'Внутри — новый тайный пушистый котик, который сразу прибежит в гости + бонусы!',
       bonusCoins: 80,
       bonusSun: 25,
@@ -592,7 +592,7 @@
       id: 'cafeTables',
       name: 'Новый столик в кафешке',
       icon: '🪑',
-      img: './assets/cafe-extra-table.png?v=85',
+      img: './assets/cafe-extra-table.png?v=87',
       baseCount: BASE_CAFE_TABLES,
       prices: [5000, 12000],
       desc: 'Ставит уютный деревянный столик со стулом в зале кафешки (до 4 столиков) — больше гостей и чаевых одновременно!'
@@ -713,14 +713,14 @@
     ],
     outdoor: [
       { id: 'none', name: 'Чистые стёкла', price: 0, icon: '🪟', swatch: 'linear-gradient(135deg,#f8f3e8,#e9e2d2)', desc: 'Спокойный вид на летний сад без лишнего.' },
-      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png?v=86', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
-      { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png?v=85', desc: 'Нежные акварельные бабочки, плавно порхающие в солнечных лучах у окон.' },
+      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png?v=87', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
+      { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png?v=87', desc: 'Нежные акварельные бабочки, плавно порхающие в солнечных лучах у окон.' },
       { id: 'fireflies', name: 'Золотые светлячки', price: 240, icon: '✨', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#fff3c4,#d6d8ff)', desc: 'Тёплые светлячки и звёздные огоньки за стеклянными арками.' }
     ],
     table: [
       { id: 'oak', name: 'Тёплый дуб', price: 0, icon: '🪵', swatch: 'linear-gradient(135deg,#e3bd90,#c49464)', desc: 'Натуральный деревянный садовый стол.' },
-      { id: 'gingham', name: 'Розовая скатерть-клетка', price: 160, img: './assets/decor-tablecloth.png?v=85', desc: 'Уютная розово-кремовая клетчатая скатерть с кружевом.' },
-      { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/decor-tablecloth-mint.png?v=85', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
+      { id: 'gingham', name: 'Розовая скатерть-клетка', price: 160, img: './assets/decor-tablecloth.png?v=87', desc: 'Уютная розово-кремовая клетчатая скатерть с кружевом.' },
+      { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/decor-tablecloth-mint.png?v=87', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
     ],
     layout: [
       { id: 'diamond', name: 'Классический ромб', price: 0, icon: '💠', swatch: 'linear-gradient(135deg,#faf3e6,#efe0c6)', desc: 'Горшочки аккуратным ромбом на столе (расширяется до сетки 3×3).' },
@@ -729,18 +729,18 @@
     ],
     pots: [
       { id: 'classic', name: 'Классическая керамика', price: 0, icon: '🪴', swatch: 'linear-gradient(135deg,#e8c6a6,#b8cdb5)', desc: 'Природные терракотовые и шалфейные горшочки.' },
-      { id: 'porcelain', name: 'Розовый фарфор', price: 130, img: './assets/pot-skin-porcelain.png?v=85', desc: 'Нежные пудрово-розовые фарфоровые горшки с розочкой и блюдцем на каждом месте.' },
-      { id: 'gold_mint', name: 'Мята с золотом', price: 180, img: './assets/pot-skin-gold_mint.png?v=85', desc: 'Шалфейно-мятные керамические горшки с золотой каёмкой и блюдцем.' },
-      { id: 'celestial_gold', name: 'Звёздное золото', price: 290, img: './assets/pot-skin-celestial_gold.png?v=85', chestOnly: true, chestTier: 'sun', desc: 'Редчайшая коллекция: крем-лавандовые горшки с золотым полумесяцем и звёздочками.' }
+      { id: 'porcelain', name: 'Розовый фарфор', price: 130, img: './assets/pot-skin-porcelain.png?v=87', desc: 'Нежные пудрово-розовые фарфоровые горшки с розочкой и блюдцем на каждом месте.' },
+      { id: 'gold_mint', name: 'Мята с золотом', price: 180, img: './assets/pot-skin-gold_mint.png?v=87', desc: 'Шалфейно-мятные керамические горшки с золотой каёмкой и блюдцем.' },
+      { id: 'celestial_gold', name: 'Звёздное золото', price: 290, img: './assets/pot-skin-celestial_gold.png?v=87', chestOnly: true, chestTier: 'sun', desc: 'Редчайшая коллекция: крем-лавандовые горшки с золотым полумесяцем и звёздочками.' }
     ],
     wateringCan: [
       { id: 'default', name: 'Жёлтая лейка', price: 0, icon: '🚿', swatch: 'linear-gradient(135deg,#ffebb3,#f2c86b)', bonusPct: 0, desc: 'Классическая жёлтая лейка на тумбе.' },
-      { id: 'pink_porcelain', name: 'Розовая фарфоровая лейка', price: 140, img: './assets/decor-can-pink.png?v=85', bonusPct: 1, desc: 'Нежная розовая лейка с ромашкой (+1% к каждому поливу в перерыве).' },
-      { id: 'vintage_gold', name: 'Золотая лейка с бантом', price: 250, img: './assets/decor-can-gold.png?v=85', bonusPct: 2, desc: 'Винтажная медово-золотая лейка (+2% к каждому поливу в перерыве).' }
+      { id: 'pink_porcelain', name: 'Розовая фарфоровая лейка', price: 140, img: './assets/decor-can-pink.png?v=87', bonusPct: 1, desc: 'Нежная розовая лейка с ромашкой (+1% к каждому поливу в перерыве).' },
+      { id: 'vintage_gold', name: 'Золотая лейка с бантом', price: 250, img: './assets/decor-can-gold.png?v=87', bonusPct: 2, desc: 'Винтажная медово-золотая лейка (+2% к каждому поливу в перерыве).' }
     ],
     props: [
-      { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/decor-vase.png?v=85', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
-      { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/decor-gh-lantern.png?v=85', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' }
+      { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/decor-vase.png?v=87', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
+      { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/decor-gh-lantern.png?v=87', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' }
     ]
   };
 
@@ -759,12 +759,12 @@
       styleLabel: 'Упаковка и ленты (повышают цену букетов)',
       styles: [
         { id: 'craft', name: 'Крафт-бумага', price: 0, icon: '🎀', bonus: 0, swatch: 'linear-gradient(135deg,#f4e4ce,#dec3a0)', desc: 'Уютная натуральная бумага с бантиком.' },
-        { id: 'silk', name: 'Шёлковые ленты', price: 170, img: './assets/style-bq-silk.png?v=85', bonus: 0.10, desc: 'Деревянные катушки с пастельными шёлковыми лентами и ножницами на стойке (+10% к букетам!).' },
-        { id: 'royal', name: 'Кружевная вуаль', price: 270, img: './assets/style-bq-royal.png?v=85', bonus: 0.20, desc: 'Рулон кремового кружева с бантом и шкатулка жемчужных булавок на стойке (+20% к букетам!).' }
+        { id: 'silk', name: 'Шёлковые ленты', price: 170, img: './assets/style-bq-silk.png?v=87', bonus: 0.10, desc: 'Деревянные катушки с пастельными шёлковыми лентами и ножницами на стойке (+10% к букетам!).' },
+        { id: 'royal', name: 'Кружевная вуаль', price: 270, img: './assets/style-bq-royal.png?v=87', bonus: 0.20, desc: 'Рулон кремового кружева с бантом и шкатулка жемчужных булавок на стойке (+20% к букетам!).' }
       ],
       props: [
-        { id: 'florist_sign', name: 'Штендер «Свежие цветы»', price: 130, img: './assets/decor-bq-easel.png?v=85', css: 'room-bouquets-easel', desc: 'Мятно-кремовый деревянный штендер с акварельным букетом у входа.' },
-        { id: 'ribbon_wreath', name: 'Венок из сухоцветов на дверь', price: 155, img: './assets/decor-bq-wreath.png?v=85', css: 'room-bouquets-wreath', desc: 'Нежный венок из роз, лаванды и шёлкового банта прямо на стеклянной двери.' },
+        { id: 'florist_sign', name: 'Штендер «Свежие цветы»', price: 130, img: './assets/decor-bq-easel.png?v=87', css: 'room-bouquets-easel', desc: 'Мятно-кремовый деревянный штендер с акварельным букетом у входа.' },
+        { id: 'ribbon_wreath', name: 'Венок из сухоцветов на дверь', price: 155, img: './assets/decor-bq-wreath.png?v=87', css: 'room-bouquets-wreath', desc: 'Нежный венок из роз, лаванды и шёлкового банта прямо на стеклянной двери.' },
         { id: 'petals_shower', name: 'Дождь из лепестков', price: 210, icon: '🌸', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#ffe4ee,#fff4dd)', desc: 'Парящие розовые лепестки пионов по всей мастерской.' }
       ]
     },
@@ -781,12 +781,12 @@
       styleLabel: 'Посуда и подача (повышают цену блюд)',
       styles: [
         { id: 'ceramic', name: 'Домашняя керамика', price: 0, icon: '🍽️', bonus: 0, swatch: 'linear-gradient(135deg,#f8efe4,#e6d4bc)', desc: 'Классические уютные тарелки.' },
-        { id: 'porcelain', name: 'Фарфор с розами', price: 185, img: './assets/style-kt-porcelain.png?v=85', bonus: 0.10, desc: 'Фарфоровый чайник, тарелочки и чашка с розочками прямо на острове (+10% к цене блюд!).' },
-        { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=85', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
+        { id: 'porcelain', name: 'Фарфор с розами', price: 185, img: './assets/style-kt-porcelain.png?v=87', bonus: 0.10, desc: 'Фарфоровый чайник, тарелочки и чашка с розочками прямо на острове (+10% к цене блюд!).' },
+        { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=87', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
       ],
       props: [
-        { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=85', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
-        { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=85', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
+        { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=87', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
+        { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=87', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
         { id: 'herb_sparkles', name: 'Искры трав и корицы', price: 195, icon: '🌿', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#e8f6df,#fff2c6)', desc: 'Тёплые золотые искры и веточки трав в воздухе кухни.' }
       ]
     },
@@ -803,13 +803,13 @@
       styleLabel: 'Сервировка столиков (повышает чаевые)',
       styles: [
         { id: 'bistro', name: 'Уютное бистро', price: 0, icon: '☕', bonus: 0, swatch: 'linear-gradient(135deg,#f7ead9,#e3ccb0)', desc: 'Классическая сервировка кафе.' },
-        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png?v=85', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
-        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=85', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
+        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png?v=87', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
+        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=87', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
-        { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=85', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
-        { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=85', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
-        { id: 'butterflies_cafe', name: 'Бабочки за окнами', price: 160, img: './assets/decor-butterfly-blue.png?v=85', desc: 'Акварельные пастельные бабочки, плавно порхающие у светлых окон кафешки.' },
+        { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=87', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
+        { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=87', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
+        { id: 'butterflies_cafe', name: 'Бабочки за окнами', price: 160, img: './assets/decor-butterfly-blue.png?v=87', desc: 'Акварельные пастельные бабочки, плавно порхающие у светлых окон кафешки.' },
         { id: 'fairy_lights_cafe', name: 'Огоньки звёздной гирлянды', price: 310, icon: '✨', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#fff4c2,#f2d8ff)', desc: 'Волшебные тёплые огоньки и звёздные блики под потолком.' }
       ]
     },
@@ -825,9 +825,9 @@
         { id: 'aurora_dream', name: 'Пастельное сияние', price: 340, icon: '🌌', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#ffd6ec,#c6c4ff,#c4f4e4)', desc: 'Сказочное переливающееся освещение — можно включать отдельно в любой комнате!' }
       ],
       props: [
-        { id: 'home_plush', name: 'Плюшевый мишка на диванчике', price: 145, img: './assets/decor-hm-plush.png?v=85', css: 'room-home-plush', desc: 'Вязаный карамельный мишка в розовом шарфике со звёздочкой на диване.' },
-        { id: 'home_books', name: 'Стопка книг со свечкой', price: 135, img: './assets/decor-hm-books.png?v=85', css: 'room-home-books', desc: 'Три пастельные книжки с закладкой и тёплой свечой на круглом столике.' },
-        { id: 'home_dreamcatcher', name: 'Ловец снов со звёздочками', price: 175, img: './assets/decor-hm-mobile.png?v=85', css: 'room-home-mobile', desc: 'Фетровый полумесяц с подвесными звёздочками и помпонами над окном.' },
+        { id: 'home_plush', name: 'Плюшевый мишка на диванчике', price: 145, img: './assets/decor-hm-plush.png?v=87', css: 'room-home-plush', desc: 'Вязаный карамельный мишка в розовом шарфике со звёздочкой на диване.' },
+        { id: 'home_books', name: 'Стопка книг со свечкой', price: 135, img: './assets/decor-hm-books.png?v=87', css: 'room-home-books', desc: 'Три пастельные книжки с закладкой и тёплой свечой на круглом столике.' },
+        { id: 'home_dreamcatcher', name: 'Ловец снов со звёздочками', price: 175, img: './assets/decor-hm-mobile.png?v=87', css: 'room-home-mobile', desc: 'Фетровый полумесяц с подвесными звёздочками и помпонами над окном.' },
         { id: 'fireflies_home', name: 'Светлячки у окна', price: 165, icon: '✨', chestOnly: true, chestTier: 'wood', swatch: 'linear-gradient(135deg,#fff4cc,#e8e4ff)', desc: 'Тёплые порхающие огоньки у вечернего окна.' }
       ]
     }
@@ -874,7 +874,7 @@
       id: 'lavMini',
       name: 'Лавандовый пучок Прованса',
       starter: true,
-      img: './assets/bouquet-lavender.png?v=85',
+      img: './assets/bouquet-lavender.png?v=87',
       ingredients: { lavender: 2 },
       craftSec: 25 * 60,
       sellCoins: 46,
@@ -885,7 +885,7 @@
       id: 'peonyMorning',
       name: 'Пионовое утро',
       chestTier: 'wood',
-      img: './assets/bouquet-pastel.png?v=85',
+      img: './assets/bouquet-pastel.png?v=87',
       ingredients: { peony: 2, lavender: 1 },
       craftSec: 30 * 60,
       sellCoins: 88,
@@ -896,7 +896,7 @@
       id: 'summerMeadow',
       name: 'Ромашковая полянка',
       chestTier: 'wood',
-      img: './assets/bouquet-summer.png?v=85',
+      img: './assets/bouquet-summer.png?v=87',
       ingredients: { chamomile: 2 },
       altIngredients: { tulip: 2 },
       craftSec: 30 * 60,
@@ -908,7 +908,7 @@
       id: 'cloudHydrangea',
       name: 'Небесная гортензия',
       chestTier: 'floral',
-      img: './assets/bouquet-hydrangea.png?v=85',
+      img: './assets/bouquet-hydrangea.png?v=87',
       ingredients: { hydrangea: 2, peony: 1 },
       craftSec: 35 * 60,
       sellCoins: 138,
@@ -919,7 +919,7 @@
       id: 'sakuraSpark',
       name: 'Весенняя ветка сакуры',
       chestTier: 'floral',
-      img: './assets/bouquet-sakura.png?v=85',
+      img: './assets/bouquet-sakura.png?v=87',
       ingredients: { sakura: 2 },
       altIngredients: { starflower: 2 },
       craftSec: 35 * 60,
@@ -931,7 +931,7 @@
       id: 'dreamRoyal',
       name: 'Королевский букет мечты',
       chestTier: 'sun',
-      img: './assets/bouquet-royal.png?v=85',
+      img: './assets/bouquet-royal.png?v=87',
       ingredients: { rainbowRose: 1, lotus: 1 },
       craftSec: 40 * 60,
       sellCoins: 270,
@@ -992,7 +992,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #f4dfb4, #d29c68 62%, #a86f46 100%)',
       forCats: false,
       starter: true,
-      img: './assets/dish-tea.png?v=85',
+      img: './assets/dish-tea.png?v=87',
       ingredients: { lavender: 2 },
       cookSec: 25 * 60,
       sellCoins: 42,
@@ -1006,7 +1006,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #fff3f4, #f7c5ce 62%, #e692a6 100%)',
       forCats: false,
       chestTier: 'wood',
-      img: './assets/dish-tart.png?v=85',
+      img: './assets/dish-tart.png?v=87',
       ingredients: { strawberry: 2 },
       cookSec: 30 * 60,
       sellCoins: 72,
@@ -1020,7 +1020,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #f28d64, #d95a3a 62%, #b53f26 100%)',
       forCats: false,
       chestTier: 'wood',
-      img: './assets/dish-soup.png?v=85',
+      img: './assets/dish-soup.png?v=87',
       ingredients: { tomato: 2 },
       cookSec: 35 * 60,
       sellCoins: 96,
@@ -1034,7 +1034,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #fff8d2, #f5d882 62%, #deb654 100%)',
       forCats: false,
       chestTier: 'floral',
-      img: './assets/dish-lemoncake.png?v=85',
+      img: './assets/dish-lemoncake.png?v=87',
       ingredients: { lemon: 1, blueberry: 1 },
       cookSec: 35 * 60,
       sellCoins: 122,
@@ -1048,7 +1048,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #ffe8cc, #f2b77c 62%, #d98c4e 100%)',
       forCats: false,
       chestTier: 'floral',
-      img: './assets/dish-peachpie.png?v=85',
+      img: './assets/dish-peachpie.png?v=87',
       ingredients: { peachTree: 2 },
       cookSec: 40 * 60,
       sellCoins: 152,
@@ -1062,7 +1062,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #fff6e2, #ecd0a4 62%, #cfa672 100%)',
       forCats: true,
       starter: true,
-      img: './assets/dish-cattreat.png?v=85',
+      img: './assets/dish-cattreat.png?v=87',
       ingredients: { strawberry: 1, lavender: 1 },
       altIngredients: { tomato: 1, strawberry: 1 },
       cookSec: 25 * 60,
@@ -1080,9 +1080,9 @@
       role: 'Сонный студент-инженер',
       minLevel: 1,
       tipBonus: 0,
-      img: './assets/guest-student.png?v=85',
-      fullImg: './assets/guest-student-full.png?v=85',
-      seatedImg: './assets/guest-student-seated.png?v=85',
+      img: './assets/guest-student.png?v=87',
+      fullImg: './assets/guest-student-full.png?v=87',
+      seatedImg: './assets/guest-student-seated.png?v=87',
       favDishes: ['lavTea', 'berryTart', 'tomatoSoup'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
@@ -1098,9 +1098,9 @@
       role: 'Художница в розовом берете',
       minLevel: 1,
       tipBonus: 0,
-      img: './assets/guest-artist.png?v=85',
-      fullImg: './assets/guest-artist-full.png?v=85',
-      seatedImg: './assets/guest-artist-seated.png?v=85',
+      img: './assets/guest-artist.png?v=87',
+      fullImg: './assets/guest-artist-full.png?v=87',
+      seatedImg: './assets/guest-artist-seated.png?v=87',
       favDishes: ['berryTart', 'lavTea', 'lemonCake'],
       favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
       quotes: [
@@ -1116,9 +1116,9 @@
       role: 'Бабушка-ботаник (+15% чаевых)',
       minLevel: 2,
       tipBonus: 0.15,
-      img: './assets/guest-granny.png?v=85',
-      fullImg: './assets/guest-granny-full.png?v=85',
-      seatedImg: './assets/guest-granny-seated.png?v=85',
+      img: './assets/guest-granny.png?v=87',
+      fullImg: './assets/guest-granny-full.png?v=87',
+      seatedImg: './assets/guest-granny-seated.png?v=87',
       favDishes: ['lavTea', 'tomatoSoup', 'peachPie'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
@@ -1133,9 +1133,9 @@
       role: 'VIP-гость · инди-музыкант (+30% чаевых)',
       minLevel: 4,
       tipBonus: 0.30,
-      img: './assets/guest-musician.png?v=85',
-      fullImg: './assets/guest-musician-full.png?v=85',
-      seatedImg: './assets/guest-musician-seated.png?v=85',
+      img: './assets/guest-musician.png?v=87',
+      fullImg: './assets/guest-musician-full.png?v=87',
+      seatedImg: './assets/guest-musician-seated.png?v=87',
       favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie'],
       favBouquets: ['summerMeadow', 'sakuraSpark', 'peonyMorning'],
       quotes: [
@@ -1151,9 +1151,9 @@
       role: 'VIP-гость · звёздный астролог (+50% чаевых)',
       minLevel: 6,
       tipBonus: 0.50,
-      img: './assets/guest-astrologer.png?v=85',
-      fullImg: './assets/guest-astrologer-full.png?v=85',
-      seatedImg: './assets/guest-astrologer-seated.png?v=85',
+      img: './assets/guest-astrologer.png?v=87',
+      fullImg: './assets/guest-astrologer-full.png?v=87',
+      seatedImg: './assets/guest-astrologer-seated.png?v=87',
       favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
@@ -1165,22 +1165,22 @@
   };
 
   const HERO_OUTFITS = [
-    { id: 'cozy',    name: 'Уютный свитер',        badge: '☕ Уютный свитер',  price: 0,   css: 'outfit-cozy',    img: './assets/avatar-outfit-cozy.png?v=85',    desc: 'Тёплый кремовый вязаный свитер, розовая юбка, пушистые тапочки и кружка чая.' },
-    { id: 'florist', name: 'Фартук флориста',      badge: '🌸 Флорист',       price: 0,   css: 'outfit-florist', img: './assets/avatar-outfit-florist.png?v=85', desc: 'Шалфейный льняной фартук с ножницами, букетик цветов и ботиночки.' },
-    { id: 'barista', name: 'Фартук бариста',       badge: '🥐 Бариста',       price: 0,   css: 'outfit-barista', img: './assets/avatar-outfit-barista.png?v=85', desc: 'Полосатый кофейный фартук, шоколадная юбка, туфельки и чашечка латте.' },
-    { id: 'bonnet',  name: 'Розовый кардиган и платье', badge: '🎀 Нежное платье', price: 95,  css: 'outfit-florist', img: './assets/avatar-outfit-bonnet.png?v=85',  desc: 'Розовый вязаный кардиган поверх кружевного платья, сердечко и тапочки-зайки.' },
-    { id: 'wreath',  name: 'Сарафан с ромашками',  badge: '🌼 Летний сарафан',price: 130, css: 'outfit-cozy',    img: './assets/avatar-outfit-wreath.png?v=85',  desc: 'Солнечный пастельный сарафан с вышитыми ромашками и плетёная корзинка.' },
-    { id: 'star',    name: 'Звёздный кардиган',    badge: '✨ Звёздный образ',price: 175, css: 'outfit-star',    img: './assets/avatar-outfit-star.png?v=85',    desc: 'Сиреневый кардиган со звёздами и луной, лавандовые ботинки и баночка звёздного света.' }
+    { id: 'cozy',    name: 'Уютный свитер',        badge: '☕ Уютный свитер',  price: 0,   css: 'outfit-cozy',    img: './assets/avatar-outfit-cozy.png?v=87',    desc: 'Тёплый кремовый вязаный свитер, розовая юбка, пушистые тапочки и кружка чая.' },
+    { id: 'florist', name: 'Фартук флориста',      badge: '🌸 Флорист',       price: 0,   css: 'outfit-florist', img: './assets/avatar-outfit-florist.png?v=87', desc: 'Шалфейный льняной фартук с ножницами, букетик цветов и ботиночки.' },
+    { id: 'barista', name: 'Фартук бариста',       badge: '🥐 Бариста',       price: 0,   css: 'outfit-barista', img: './assets/avatar-outfit-barista.png?v=87', desc: 'Полосатый кофейный фартук, шоколадная юбка, туфельки и чашечка латте.' },
+    { id: 'bonnet',  name: 'Розовый кардиган и платье', badge: '🎀 Нежное платье', price: 95,  css: 'outfit-florist', img: './assets/avatar-outfit-bonnet.png?v=87',  desc: 'Розовый вязаный кардиган поверх кружевного платья, сердечко и тапочки-зайки.' },
+    { id: 'wreath',  name: 'Сарафан с ромашками',  badge: '🌼 Летний сарафан',price: 130, css: 'outfit-cozy',    img: './assets/avatar-outfit-wreath.png?v=87',  desc: 'Солнечный пастельный сарафан с вышитыми ромашками и плетёная корзинка.' },
+    { id: 'star',    name: 'Звёздный кардиган',    badge: '✨ Звёздный образ',price: 175, css: 'outfit-star',    img: './assets/avatar-outfit-star.png?v=87',    desc: 'Сиреневый кардиган со звёздами и луной, лавандовые ботинки и баночка звёздного света.' }
   ];
 
   const HERO_HAIRSTYLES = [
-    { id: 'waves',       name: 'Длинные кудряшки',       price: 0,   img: './assets/avatar-hair-waves.png?v=85',       desc: 'Пышные тёмно-каштановые волны и мягкая чёлка.' },
-    { id: 'high_bun',    name: 'Уютный высокий пучок',   price: 0,   img: './assets/avatar-hair-high_bun.png?v=85',    desc: 'Аккуратный пучок на макушке с лёгкими прядками у лица.' },
-    { id: 'buns',        name: 'Два пучка с бантиками',  price: 0,   img: './assets/avatar-hair-buns.png?v=85',        desc: 'Милые двойные пучки, перевязанные розовыми шёлковыми лентами.' },
-    { id: 'bob',         name: 'Пышное каре с заколкой', price: 85,  img: './assets/avatar-hair-bob.png?v=85',         desc: 'Короткое волнистое каре с золотой заколкой-листиком.' },
-    { id: 'braids',      name: 'Косички с ромашками',    price: 105, img: './assets/avatar-hair-braids.png?v=85',      desc: 'Две уютные косички с вплетёнными ромашками и бантиками.' },
-    { id: 'bonnet_hair', name: 'Пушистый розовый чепчик',price: 120, img: './assets/avatar-hair-bonnet_hair.png?v=85', desc: 'Вязаный розовый чепчик на завязках с мягкими локонами.' },
-    { id: 'beret_hair',  name: 'Звёздный сиреневый берет',price: 150, img: './assets/avatar-hair-beret_hair.png?v=85', desc: 'Сказочный сиреневый берет с золотым полумесяцем и звёздочками.' }
+    { id: 'waves',       name: 'Длинные кудряшки',       price: 0,   img: './assets/avatar-hair-waves.png?v=87',       desc: 'Пышные тёмно-каштановые волны и мягкая чёлка.' },
+    { id: 'high_bun',    name: 'Уютный высокий пучок',   price: 0,   img: './assets/avatar-hair-high_bun.png?v=87',    desc: 'Аккуратный пучок на макушке с лёгкими прядками у лица.' },
+    { id: 'buns',        name: 'Два пучка с бантиками',  price: 0,   img: './assets/avatar-hair-buns.png?v=87',        desc: 'Милые двойные пучки, перевязанные розовыми шёлковыми лентами.' },
+    { id: 'bob',         name: 'Пышное каре с заколкой', price: 85,  img: './assets/avatar-hair-bob.png?v=87',         desc: 'Короткое волнистое каре с золотой заколкой-листиком.' },
+    { id: 'braids',      name: 'Косички с ромашками',    price: 105, img: './assets/avatar-hair-braids.png?v=87',      desc: 'Две уютные косички с вплетёнными ромашками и бантиками.' },
+    { id: 'bonnet_hair', name: 'Пушистый розовый чепчик',price: 120, img: './assets/avatar-hair-bonnet_hair.png?v=87', desc: 'Вязаный розовый чепчик на завязках с мягкими локонами.' },
+    { id: 'beret_hair',  name: 'Звёздный сиреневый берет',price: 150, img: './assets/avatar-hair-beret_hair.png?v=87', desc: 'Сказочный сиреневый берет с золотым полумесяцем и звёздочками.' }
   ];
 
   function renderAvatarCompositeHtml(outfitId, hairId, extraClass = '') {
@@ -2980,7 +2980,7 @@
     btn.style.top = `${topPct}%`;
     btn.innerHTML = isCoin
       ? '<span class="coin-drop-glyph">🪙</span>'
-      : '<img src="./assets/sunlight-icon.png?v=85" alt="Солнечный свет" draggable="false" />';
+      : '<img src="./assets/sunlight-icon.png?v=87" alt="Солнечный свет" draggable="false" />';
 
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -4700,15 +4700,15 @@
       if (d.outdoorDecor === 'wisteria') {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-garland';
-        img.src = './assets/decor-garland.png?v=86';
+        img.src = './assets/decor-garland.png?v=87';
         img.alt = '';
         decorLayerEl.appendChild(img);
       } else if (d.outdoorDecor === 'butterflies') {
         [
-          { left: '23.5%', top: '32%', delay: '0s',    img: './assets/decor-butterfly-pink.png?v=85', size: '33px', flip: false },
-          { left: '44.5%', top: '29%', delay: '-2.4s', img: './assets/decor-butterfly-blue.png?v=85', size: '31px', flip: true },
-          { left: '56.5%', top: '33%', delay: '-4.2s', img: './assets/decor-butterfly-pink.png?v=85', size: '29px', flip: true },
-          { left: '80.5%', top: '29%', delay: '-1.3s', img: './assets/decor-butterfly-blue.png?v=85', size: '34px', flip: false }
+          { left: '23.5%', top: '32%', delay: '0s',    img: './assets/decor-butterfly-pink.png?v=87', size: '33px', flip: false },
+          { left: '44.5%', top: '29%', delay: '-2.4s', img: './assets/decor-butterfly-blue.png?v=87', size: '31px', flip: true },
+          { left: '56.5%', top: '33%', delay: '-4.2s', img: './assets/decor-butterfly-pink.png?v=87', size: '29px', flip: true },
+          { left: '80.5%', top: '29%', delay: '-1.3s', img: './assets/decor-butterfly-blue.png?v=87', size: '34px', flip: false }
         ].forEach((s) => {
           const el = document.createElement('img');
           el.className = `painted-butterfly${s.flip ? ' flipped' : ''}`;
@@ -4752,28 +4752,28 @@
         decorLayerEl.appendChild(glow);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-gh-lantern';
-        img.src = './assets/decor-gh-lantern.png?v=85';
+        img.src = './assets/decor-gh-lantern.png?v=87';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
       if (d.tableStyle === 'gingham' || d.tableStyle === 'mint_lace') {
         const img = document.createElement('img');
         img.className = `decor-prop decor-tablecloth${d.tableStyle === 'mint_lace' ? ' mint' : ''}`;
-        img.src = d.tableStyle === 'mint_lace' ? './assets/decor-tablecloth-mint.png?v=85' : './assets/decor-tablecloth.png?v=85';
+        img.src = d.tableStyle === 'mint_lace' ? './assets/decor-tablecloth-mint.png?v=87' : './assets/decor-tablecloth.png?v=87';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('vase_roses')) {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-vase';
-        img.src = './assets/decor-vase.png?v=85';
+        img.src = './assets/decor-vase.png?v=87';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
       if (d.wateringCanSkin === 'pink_porcelain' || d.wateringCanSkin === 'vintage_gold') {
         const img = document.createElement('img');
         img.className = `decor-prop decor-can${d.wateringCanSkin === 'vintage_gold' ? ' gold' : ''}`;
-        img.src = d.wateringCanSkin === 'vintage_gold' ? './assets/decor-can-gold.png?v=85' : './assets/decor-can-pink.png?v=85';
+        img.src = d.wateringCanSkin === 'vintage_gold' ? './assets/decor-can-gold.png?v=87' : './assets/decor-can-pink.png?v=87';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
@@ -4795,12 +4795,12 @@
     // Real Hand-Painted In-Scene Style Upgrade Objects for Kitchen (baked soft chalk shadows!)
     const stylePropsMap = {
       kitchen: {
-        porcelain: { img: './assets/style-kt-porcelain.png?v=85', cls: 'style-prop-kt-porcelain' },
-        copper:    { img: './assets/style-kt-copper.png?v=85',    cls: 'style-prop-kt-copper' }
+        porcelain: { img: './assets/style-kt-porcelain.png?v=87', cls: 'style-prop-kt-porcelain' },
+        copper:    { img: './assets/style-kt-copper.png?v=87',    cls: 'style-prop-kt-copper' }
       },
       bouquets: {
-        silk:  { img: './assets/style-bq-silk.png?v=85',  cls: 'style-prop-bq-silk' },
-        royal: { img: './assets/style-bq-royal.png?v=85', cls: 'style-prop-bq-royal' }
+        silk:  { img: './assets/style-bq-silk.png?v=87',  cls: 'style-prop-bq-silk' },
+        royal: { img: './assets/style-bq-royal.png?v=87', cls: 'style-prop-bq-royal' }
       }
     };
     const stProp = stylePropsMap[zone]?.[rd.style];
@@ -4824,10 +4824,10 @@
         if (!propDef) return;
         if (pid === 'butterflies_cafe') {
           [
-            { left: '29.2%', top: '28.5%', delay: '0s',    img: './assets/decor-butterfly-blue.png?v=85', size: '30px', flip: false },
-            { left: '53.2%', top: '27.5%', delay: '-2.2s', img: './assets/decor-butterfly-pink.png?v=85', size: '29px', flip: true },
-            { left: '76.5%', top: '25.0%', delay: '-4.0s', img: './assets/decor-butterfly-blue.png?v=85', size: '32px', flip: true },
-            { left: '92.2%', top: '30.0%', delay: '-1.2s', img: './assets/decor-butterfly-pink.png?v=85', size: '30px', flip: false }
+            { left: '29.2%', top: '28.5%', delay: '0s',    img: './assets/decor-butterfly-blue.png?v=87', size: '30px', flip: false },
+            { left: '53.2%', top: '27.5%', delay: '-2.2s', img: './assets/decor-butterfly-pink.png?v=87', size: '29px', flip: true },
+            { left: '76.5%', top: '25.0%', delay: '-4.0s', img: './assets/decor-butterfly-blue.png?v=87', size: '32px', flip: true },
+            { left: '92.2%', top: '30.0%', delay: '-1.2s', img: './assets/decor-butterfly-pink.png?v=87', size: '30px', flip: false }
           ].forEach((s) => {
             const el = document.createElement('img');
             el.className = `painted-butterfly${s.flip ? ' flipped' : ''}`;
@@ -6368,7 +6368,7 @@
         tblEl.style.bottom = cfg.table.bottom;
         tblEl.style.width = cfg.table.width;
         tblEl.style.zIndex = String(cfg.table.zIndex);
-        tblEl.innerHTML = '<div class="cafe-furniture-shadow table-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-table.png?v=85" alt="" draggable="false" />';
+        tblEl.innerHTML = '<div class="cafe-furniture-shadow table-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-table.png?v=87" alt="" draggable="false" />';
         roomLayerEl.appendChild(tblEl);
 
         const chrEl = document.createElement('div');
@@ -6377,7 +6377,7 @@
         chrEl.style.bottom = cfg.chair.bottom;
         chrEl.style.width = cfg.chair.width;
         chrEl.style.zIndex = String(cfg.chair.zIndex);
-        chrEl.innerHTML = '<div class="cafe-furniture-shadow chair-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-chair.png?v=85" alt="" draggable="false" />';
+        chrEl.innerHTML = '<div class="cafe-furniture-shadow chair-sh" aria-hidden="true"></div><img src="./assets/cafe-extra-chair.png?v=87" alt="" draggable="false" />';
         roomLayerEl.appendChild(chrEl);
       }
 
@@ -6527,7 +6527,7 @@
       const cafeRd = getEffectiveRoomDecor('cafe');
       const cafeTablePresets = {
         lace: {
-          img: './assets/style-cf-lace.png?v=85',
+          img: './assets/style-cf-lace.png?v=87',
           spots: [
             { left: '65.5%',  bottom: '38.6%',  width: '7.6%',  zIndex: 12 },
             { left: '81.75%', bottom: '29.22%', width: '10.5%', zIndex: 12 },
@@ -6536,7 +6536,7 @@
           ]
         },
         porcelain: {
-          img: './assets/style-cf-porcelain.png?v=85',
+          img: './assets/style-cf-porcelain.png?v=87',
           spots: [
             { left: '65.5%',  bottom: '38.6%',  width: '7.8%',  zIndex: 12 },
             { left: '81.63%', bottom: '29.33%', width: '11.0%', zIndex: 12 },
@@ -6650,9 +6650,9 @@
     const spots = getActivePotSpots();
     const effPotStyle = getEffectiveDecor().potStyle || 'classic';
     const potSkinMap = {
-      porcelain: './assets/pot-skin-porcelain.png?v=85',
-      gold_mint: './assets/pot-skin-gold_mint.png?v=85',
-      celestial_gold: './assets/pot-skin-celestial_gold.png?v=85'
+      porcelain: './assets/pot-skin-porcelain.png?v=87',
+      gold_mint: './assets/pot-skin-gold_mint.png?v=87',
+      celestial_gold: './assets/pot-skin-celestial_gold.png?v=87'
     };
     const potSkinImg = potSkinMap[effPotStyle] || '';
     plantersLayerEl.innerHTML = '';
@@ -6694,7 +6694,7 @@
         slot.classList.add(wilted ? 'wilted' : (ready ? 'ready' : 'growing'));
         if (warnExpire) slot.classList.add('expire-warn');
         if (canWaterNow) slot.classList.add('can-water');
-        const spriteSrc = ready ? plant.img : './assets/plant-sprout.png?v=85';
+        const spriteSrc = ready ? plant.img : './assets/plant-sprout.png?v=87';
         const remainingSec = Math.ceil(((1 - pot.progress) * plant.growSec) / speed);
         const pct = Math.min(100, Math.round(pot.progress * 100));
         const statusText = wilted
@@ -7491,7 +7491,7 @@
             treatOpt.type = 'button';
             treatOpt.className = 'treat-option is-fav';
             treatOpt.innerHTML = `
-              <img src="./assets/dish-cattreat.png?v=85" alt="Печенье для котов" />
+              <img src="./assets/dish-cattreat.png?v=87" alt="Печенье для котов" />
               <div class="treat-option-info">
                 <strong>Печенье с кухни <span class="treat-fav-badge">🍲 Супер-лакомство</span></strong>
                 <span>На кухне: ${catTreatCount} шт. · гостит 60м</span>
