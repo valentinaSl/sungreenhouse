@@ -6,11 +6,11 @@
   <title>Солнечная оранжерея</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
-  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=109" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=110" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=109" />
+  <link rel="stylesheet" href="./style.css?v=110" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -35,6 +35,9 @@
 
         <!-- Player Avatar Layer (follows the player across Greenhouse / Kitchen / Cafe) -->
         <div class="hero-layer" id="heroLayer"></div>
+
+        <!-- Foreground Floor Decor Layer (props closer to viewer than hostess, e.g. Cafe Cat House) -->
+        <div class="fg-decor-layer" id="fgDecorLayer" aria-hidden="true"></div>
 
         <!-- Floating Dust Motes, Break Mini-Chores & Collectible Drops -->
         <div class="motes-layer" id="motesLayer" aria-hidden="true"></div>
@@ -514,7 +517,7 @@
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   </div>
 
-  <script src="./music.js?v=109"></script>
-  <script src="./app.js?v=109"></script>
+  <script src="./music.js?v=110"></script>
+  <script src="./app.js?v=110"></script>
 </body>
 </html>

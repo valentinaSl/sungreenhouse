@@ -819,7 +819,7 @@
         { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=88', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
-        { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=107', css: 'room-cafe-cathouse', desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
+        { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=107', css: 'room-cafe-cathouse', fg: true, desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
         { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=107', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
         { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=91', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
         { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=88', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
@@ -3391,6 +3391,7 @@
   const sceneStageEl = document.getElementById('sceneStage');
   const sceneBgEl = document.getElementById('sceneBg');
   const decorLayerEl = document.getElementById('decorLayer');
+  const fgDecorLayerEl = document.getElementById('fgDecorLayer');
   const roomLayerEl = document.getElementById('roomLayer');
   const heroLayerEl = document.getElementById('heroLayer');
   const motesLayerEl = document.getElementById('motesLayer');
@@ -6217,6 +6218,7 @@
       'room-theme-champagne', 'room-theme-cinnamon', 'room-theme-paris_rose', 'room-theme-aurora_dream'
     );
     decorLayerEl.innerHTML = '<div class="decor-wall-tint"></div>';
+    if (fgDecorLayerEl) fgDecorLayerEl.innerHTML = '';
 
     // Unified global lighting/time-of-day applies identically across ALL 5 rooms,
     // EXCEPT when the player is actively previewing a lighting theme in a Shop (Try-On always shows cleanly!).
@@ -6475,7 +6477,11 @@
           img.className = `decor-prop ${propDef.css || ''}`;
           img.src = propDef.img;
           img.alt = '';
-          decorLayerEl.appendChild(img);
+          if (propDef.fg && fgDecorLayerEl) {
+            fgDecorLayerEl.appendChild(img);
+          } else {
+            decorLayerEl.appendChild(img);
+          }
         }
       });
     }

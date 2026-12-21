@@ -196,6 +196,13 @@ html, body {
   z-index: 8;
 }
 
+.fg-decor-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
 .decor-wall-tint {
   display: none;
 }
@@ -4333,7 +4340,7 @@ html, body {
 
 .home-avatar-spot:hover,
 .home-avatar-spot:focus-within {
-  z-index: 42 !important;
+  z-index: 14;
 }
 
 @keyframes heroIdleBreathe {
