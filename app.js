@@ -4146,7 +4146,7 @@
     const isGh = returnZone === 'greenhouse';
     const zone = ZONES[returnZone] || ZONES.greenhouse;
     if (sceneBgEl) {
-      sceneBgEl.src = getEffectiveRoomBgUrl(zoneId);
+      sceneBgEl.src = getEffectiveRoomBgUrl(returnZone);
       sceneBgEl.alt = zone.name;
     }
     if (decorLayerEl) decorLayerEl.hidden = false;
@@ -9307,11 +9307,14 @@
     renderDrawerContent();
   }
 
+  let lastDrawerRenderKey = '';
+
   function closeDrawer() {
     if (isShopPreviewActive()) {
       clearShopPreview(true);
     }
     activeDrawer = null;
+    lastDrawerRenderKey = '';
     openTreatCatId = null;
     sideDrawerEl.classList.remove('open');
     sideDrawerEl.setAttribute('aria-hidden', 'true');
@@ -9320,6 +9323,18 @@
 
   function renderDrawerContent() {
     if (!activeDrawer) return;
+    const renderKey = `${activeDrawer}:${activeDrawer === 'shop' ? `${activeShopRoom}:${activeShopTab}` : ''}`;
+    const preserveScroll = renderKey === lastDrawerRenderKey;
+    const prevScrollTop = preserveScroll ? drawerBodyEl.scrollTop : 0;
+    lastDrawerRenderKey = renderKey;
+    try {
+      renderDrawerContentInner();
+    } finally {
+      drawerBodyEl.scrollTop = preserveScroll ? prevScrollTop : 0;
+    }
+  }
+
+  function renderDrawerContentInner() {
     const now = Date.now();
     drawerBodyEl.innerHTML = '';
 
