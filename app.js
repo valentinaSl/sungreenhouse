@@ -742,7 +742,7 @@
       { id: 'cat_bowls', name: 'Керамические мисочки для котиков', price: 165, img: './assets/decor-gh-catbowls.png?v=107', desc: 'Две пастельные керамические мисочки (корм и водичка с рыбкой) на плетёном коврике.' },
       { id: 'cat_scratcher', name: 'Когтеточка с помпоном', price: 240, img: './assets/decor-gh-scratcher.png?v=107', desc: 'Уютная деревянная когтеточка с джутом, мягкой лежанкой и розовым помпончиком.' },
       { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/decor-vase.png?v=88', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
-      { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/decor-gh-lantern.png?v=88', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' }
+      { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/decor-gh-lantern.png?v=114', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' }
     ]
   };
 
@@ -6397,7 +6397,7 @@
         decorLayerEl.appendChild(glow);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-gh-lantern';
-        img.src = './assets/decor-gh-lantern.png?v=88';
+        img.src = './assets/decor-gh-lantern.png?v=114';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }

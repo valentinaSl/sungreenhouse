@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sun-greenhouse-v113';
+const CACHE_NAME = 'sun-greenhouse-v114';
 const ASSETS = [
   './',
   './index.html',
