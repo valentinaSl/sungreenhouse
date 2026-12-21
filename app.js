@@ -708,6 +708,9 @@
       { id: 'sakura', name: 'Розовый зефир', price: 120, icon: '🌸', swatch: 'linear-gradient(135deg,#ffe2ea,#f8c2d0)', desc: 'Нежный розово-пудровый оттенок стен и стёкол.' },
       { id: 'sage', name: 'Шалфейный сад', price: 150, icon: '🌿', swatch: 'linear-gradient(135deg,#e2f2e4,#bdd8c2)', desc: 'Свежие ботанические мятно-шалфейные стены.' },
       { id: 'lavender', name: 'Лавандовый вечер', price: 180, icon: '🪻', swatch: 'linear-gradient(135deg,#ebe2fb,#d2c0f0)', desc: 'Мечтательный сиренево-персиковый свет заката.' },
+      { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Глубокий дождливый сине-бирюзовый свет и мягкие капли дождя в воздухе.' },
+      { id: 'midnight_fireflies', name: 'Полночь со светлячками', price: 230, icon: '✨', swatch: 'linear-gradient(135deg,#4f5b8f,#2a3158)', desc: 'Бархатный сумеречный свет и тёплые золотые светлячки в комнате.' },
+      { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#dff2ff,#a8d4f0)', desc: 'Чистый зимний хрустально-голубой свет и нежные медленные снежинки.' },
       { id: 'peach_blossom', name: 'Персиковый рассвет', price: 220, icon: '🍑', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#ffe2cb,#f8b8b8)', desc: 'Редкий тёплый абрикосово-розовый рассвет в оранжерее.' },
       { id: 'moonlight_glass', name: 'Лунная оранжерея', price: 320, icon: '🌙', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#c9d8ff,#7f8ed6)', desc: 'Сказочное лунное стекло и серебристое сияние ночи.' }
     ],
@@ -739,6 +742,8 @@
       { id: 'vintage_gold', name: 'Золотая лейка с бантом', price: 250, img: './assets/decor-can-gold.png?v=88', bonusPct: 2, desc: 'Винтажная медово-золотая лейка (+2% к каждому поливу в перерыве).' }
     ],
     props: [
+      { id: 'cat_bowls', name: 'Керамические мисочки для котиков', price: 165, img: './assets/decor-gh-catbowls.png?v=107', desc: 'Две пастельные керамические мисочки (корм и водичка с рыбкой) на плетёном коврике.' },
+      { id: 'cat_scratcher', name: 'Когтеточка с помпоном', price: 240, img: './assets/decor-gh-scratcher.png?v=107', desc: 'Уютная деревянная когтеточка с джутом, мягкой лежанкой и розовым помпончиком.' },
       { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/decor-vase.png?v=88', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
       { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/decor-gh-lantern.png?v=88', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' }
     ]
@@ -776,6 +781,9 @@
         { id: 'blush', name: 'Клубничный крем', price: 140, icon: '🍓', swatch: 'linear-gradient(135deg,#ffe4ea,#f6c6d0)', desc: 'Нежный пастельно-розовый свет выпечки.' },
         { id: 'mint', name: 'Мятная свежесть', price: 170, icon: '🍃', swatch: 'linear-gradient(135deg,#e2f4e6,#b9dcc4)', desc: 'Лёгкий шалфейный уют для чаепитий.' },
         { id: 'evening', name: 'Вечерняя лампа', price: 210, icon: '🕯️', swatch: 'linear-gradient(135deg,#ece0f8,#d0bde8)', desc: 'Мягкий тёплый вечерний полумрак на кухне.' },
+        { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Прохладный дождливый свет и мягкие капли за окном кухни.' },
+        { id: 'midnight_fireflies', name: 'Полночь со светлячками', price: 230, icon: '✨', swatch: 'linear-gradient(135deg,#4f5b8f,#2a3158)', desc: 'Глубокий вечерний уют и золотые светлячки на кухне.' },
+        { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#dff2ff,#a8d4f0)', desc: 'Хрустальный зимний свет и мягкие снежинки.' },
         { id: 'cinnamon', name: 'Коричный очаг', price: 155, icon: '🥨', chestOnly: true, chestTier: 'wood', swatch: 'linear-gradient(135deg,#f8dfc0,#dca272)', desc: 'Ароматный медово-коричный свет домашней пекарни.' }
       ],
       styleLabel: 'Посуда и подача (повышают цену блюд)',
@@ -785,6 +793,7 @@
         { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=88', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
       ],
       props: [
+        { id: 'kitchen_cat_jar', name: 'Баночка с печеньем для котиков', price: 160, img: './assets/decor-kt-catjar.png?v=107', css: 'room-kitchen-catjar', desc: 'Стеклянная баночка с розовой крышкой-ушками и печеньками-рыбками на столешнице.' },
         { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=88', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
         { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=88', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
         { id: 'herb_sparkles', name: 'Искры трав и корицы', price: 195, icon: '🌿', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#e8f6df,#fff2c6)', desc: 'Тёплые золотые искры и веточки трав в воздухе кухни.' }
@@ -798,6 +807,9 @@
         { id: 'golden', name: 'Медовый закат', price: 150, icon: '🌅', swatch: 'linear-gradient(135deg,#ffe6b8,#f0b672)', desc: 'Романтичный золотой свет на столиках.' },
         { id: 'lavender', name: 'Сиреневый вечер', price: 190, icon: '🪻', swatch: 'linear-gradient(135deg,#ece2fb,#cfb8f0)', desc: 'Мечтательная вечерняя атмосфера.' },
         { id: 'mint', name: 'Садовая прохлада', price: 165, icon: '🌿', swatch: 'linear-gradient(135deg,#e2f3e6,#badcc2)', desc: 'Свежий зелёный оттенок плюща.' },
+        { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Уютная дождливая прохлада и мягкие капельки в кафешке.' },
+        { id: 'midnight_fireflies', name: 'Полночь со светлячками', price: 230, icon: '✨', swatch: 'linear-gradient(135deg,#4f5b8f,#2a3158)', desc: 'Ночная кофейня в бархатных сумерках с золотыми светлячками.' },
+        { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#dff2ff,#a8d4f0)', desc: 'Свежий зимний хрустальный свет и нежные снежинки.' },
         { id: 'paris_rose', name: 'Парижская роза', price: 230, icon: '🌹', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#ffe0ec,#e6a8c4)', desc: 'Романтичное розово-кремовое освещение уютной кофейни.' }
       ],
       styleLabel: 'Сервировка столиков (повышает чаевые)',
@@ -807,6 +819,8 @@
         { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=88', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
+        { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=107', css: 'room-cafe-cathouse', desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
+        { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=107', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
         { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=91', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
         { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=88', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
         { id: 'butterflies_cafe', name: 'Бабочки за окнами', price: 160, img: './assets/decor-butterfly-blue.png?v=88', desc: 'Акварельные пастельные бабочки, плавно порхающие у светлых окон кафешки.' },
@@ -840,6 +854,50 @@
     greenhouse: { id: 'greenhouse', name: 'Оранжерея', icon: '🌿', bg: './assets/greenhouse-bg.jpg' },
     kitchen:    { id: 'kitchen',    name: 'Кухня',     icon: '🍲', bg: './assets/bg-kitchen.jpg' },
     cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/bg-cafe.jpg?v=83' }
+  };
+
+  // Real illustrated alternate room backgrounds / seasonal views (v107 — 100% geometry-matched!)
+  const ROOM_BACKGROUNDS = {
+    greenhouse: [
+      { id: 'default', name: 'Солнечное лето', icon: '☀️', price: 0, img: './assets/greenhouse-bg.jpg', desc: 'Базовый летний вид на зелёный цветущий сад.' },
+      { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 380, img: './assets/greenhouse-bg-sakura.jpg?v=107', desc: 'За всеми арками пышно цветёт розовая сакура, а на лианах и полу — нежные лепестки.' },
+      { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 420, img: './assets/greenhouse-bg-rain.jpg?v=107', desc: 'Мягкий дождь с капельками на стекле, влажный изумрудный сад и тёплые фонарики под крышей.' },
+      { id: 'winter',  name: 'Зимняя сказка',   icon: '❄️', price: 460, img: './assets/greenhouse-bg-winter.jpg?v=107', desc: 'Заснеженные ели за окнами, хвойные гирлянды с огоньками и уютное тепло внутри.' }
+    ],
+    cafe: [
+      { id: 'default', name: 'Летнее кафе',     icon: '☀️', price: 0, img: './assets/bg-cafe.jpg?v=83', desc: 'Классическая солнечная кофейня с зелёным садом.' },
+      { id: 'sakura',  name: 'Весенний Париж',  icon: '🌸', price: 390, img: './assets/bg-cafe-sakura.jpg?v=107', desc: 'За всеми арочными окнами цветёт сакура, а под потолком вьются розовые бутоны.' },
+      { id: 'rain',    name: 'Дождь за окном',  icon: '🌧️', price: 430, img: './assets/bg-cafe-rain.jpg?v=107', desc: 'Уютная дождливая европейская улочка с тёплыми фонарями и гирляндой под потолком.' }
+    ],
+    kitchen: [
+      { id: 'default', name: 'Утренняя кухня',  icon: '☀️', price: 0, img: './assets/bg-kitchen.jpg', desc: 'Светлая солнечная кухня с видом на летнюю оранжерею.' },
+      { id: 'winter',  name: 'Зимняя пекарня',  icon: '❄️', price: 390, img: './assets/bg-kitchen-winter.jpg?v=107', desc: 'Снегопад и заснеженные ёлки за окном и аркой, хвойная гирлянда с огоньками и корицей.' }
+    ]
+  };
+
+  // Storybook watercolor cat head accessories (v107 — equippable on ANY cat!)
+  const CAT_ACCESSORIES = [
+    { id: 'bow',   name: 'Розовый бантик',      icon: '🎀', price: 140, img: './assets/cat-acc-bow.png?v=107',   desc: 'Нежный пудрово-розовый шёлковый бант на макушку котика.' },
+    { id: 'beret', name: 'Клубничный берет',    icon: '🍓', price: 190, img: './assets/cat-acc-beret.png?v=107', desc: 'Уютный вязаный ягодный беретик с маленьким зелёным листиком.' },
+    { id: 'crown', name: 'Веночек из ромашек',  icon: '🌼', price: 210, img: './assets/cat-acc-crown.png?v=107', desc: 'Нежный садовый веночек из маленьких ромашек и веточек.' },
+    { id: 'tiara', name: 'Золотая мини-корона', icon: '👑', price: 280, img: './assets/cat-acc-tiara.png?v=107', desc: 'Маленькая сказочная корона с жемчужинками для главного пушистика.' },
+    { id: 'hat',   name: 'Соломенная шляпка',   icon: '👒', price: 240, img: './assets/cat-acc-hat.png?v=107',   desc: 'Летняя плетёная садовая шляпка с розовой ленточкой.' }
+  ];
+
+  // Measured per-cat head top coordinates (% of 512x512 sprite) so every hat sits squarely on each cat's head!
+  const CAT_HEAD_ANCHORS = {
+    peach:   { x: 56, y: 24, w: 34 },
+    zefir:   { x: 46, y: 12, w: 38 },
+    baron:   { x: 48, y: 9,  w: 38 },
+    muffin:  { x: 53, y: 11, w: 38 },
+    minty:   { x: 46, y: 10, w: 38 },
+    mochi:   { x: 48, y: 9,  w: 38 },
+    noir:    { x: 44, y: 15, w: 38 },
+    yuzu:    { x: 50, y: 8,  w: 38 },
+    stella:  { x: 56, y: 6,  w: 36 },
+    secret1: { x: 50, y: 10, w: 38 },
+    secret2: { x: 49, y: 13, w: 38 },
+    secret3: { x: 50, y: 10, w: 38 }
   };
 
   // Verified grounded spots for the player's avatar in each of the 3 active rooms
@@ -1351,6 +1409,10 @@
       },
       globalLight: 'home:morning',
       roomLights: { greenhouse: null, kitchen: null, cafe: null },
+      roomBackgrounds: { greenhouse: 'default', kitchen: 'default', cafe: 'default' },
+      ownedRoomBackgrounds: [],
+      ownedCatAccessories: [],
+      catAccessories: {},
       decor: {
         owned: ['wall:honey', 'outdoor:none', 'table:oak', 'layout:diamond', 'pots:classic', 'can:default'],
         wallTheme: 'honey',
@@ -1762,6 +1824,20 @@
           cafe: { ...base.roomDecor.cafe, ...(parsed.roomDecor?.cafe || {}), activeProps: Array.isArray(parsed.roomDecor?.cafe?.activeProps) ? parsed.roomDecor.cafe.activeProps : [] },
           home: { activeProps: Array.isArray(parsed.roomDecor?.home?.activeProps) ? parsed.roomDecor.home.activeProps : [] }
         },
+        roomBackgrounds: {
+          greenhouse: typeof parsed.roomBackgrounds?.greenhouse === 'string' ? parsed.roomBackgrounds.greenhouse : 'default',
+          kitchen: typeof parsed.roomBackgrounds?.kitchen === 'string' ? parsed.roomBackgrounds.kitchen : 'default',
+          cafe: typeof parsed.roomBackgrounds?.cafe === 'string' ? parsed.roomBackgrounds.cafe : 'default'
+        },
+        ownedRoomBackgrounds: Array.isArray(parsed.ownedRoomBackgrounds)
+          ? parsed.ownedRoomBackgrounds.filter((s) => typeof s === 'string')
+          : [],
+        ownedCatAccessories: Array.isArray(parsed.ownedCatAccessories)
+          ? parsed.ownedCatAccessories.filter((s) => typeof s === 'string')
+          : [],
+        catAccessories: (parsed.catAccessories && typeof parsed.catAccessories === 'object')
+          ? { ...parsed.catAccessories }
+          : {},
         home: {
           ...base.home,
           ...(parsed.home || {}),
@@ -3525,6 +3601,7 @@
       p.wateringCanSkin !== undefined ||
       p.roomTheme !== undefined ||
       p.roomStyle !== undefined ||
+      p.roomBg !== undefined ||
       p.homeOutfit !== undefined ||
       p.homeHairstyle !== undefined ||
       (p.propsAdd && p.propsAdd.length > 0) ||
@@ -3651,6 +3728,7 @@
     };
     if (p.homeOutfit !== undefined) addName(HERO_OUTFITS, p.homeOutfit);
     if (p.homeHairstyle !== undefined) addName(HERO_HAIRSTYLES, p.homeHairstyle);
+    if (p.roomBg !== undefined) addName(ROOM_BACKGROUNDS[p.room], p.roomBg);
     if (p.room === 'greenhouse') {
       if (p.wallTheme !== undefined) addName(SHOP_CATALOG.walls, p.wallTheme);
       if (p.outdoorDecor !== undefined) addName(SHOP_CATALOG.outdoor, p.outdoorDecor);
@@ -3689,7 +3767,7 @@
       const zone = ZONES[pr] || ZONES.greenhouse;
       const isGh = pr === 'greenhouse';
       if (sceneBgEl) {
-        sceneBgEl.src = zone.bg;
+        sceneBgEl.src = getEffectiveRoomBgUrl(pr);
         sceneBgEl.alt = zone.name;
       }
       if (decorLayerEl) decorLayerEl.hidden = false;
@@ -3783,7 +3861,7 @@
     const isGh = returnZone === 'greenhouse';
     const zone = ZONES[returnZone] || ZONES.greenhouse;
     if (sceneBgEl) {
-      sceneBgEl.src = zone.bg;
+      sceneBgEl.src = getEffectiveRoomBgUrl(zoneId);
       sceneBgEl.alt = zone.name;
     }
     if (decorLayerEl) decorLayerEl.hidden = false;
@@ -5755,16 +5833,83 @@
     if (useFrzBtn) useFrzBtn.addEventListener('click', activateFreeze24h);
   }
 
+  function getEffectiveRoomBgId(zoneId) {
+    const z = zoneId || getPreviewRoom();
+    if (isShopPreviewActive() && shopPreview.room === z && shopPreview.roomBg !== undefined) {
+      return shopPreview.roomBg;
+    }
+    return state.roomBackgrounds?.[z] || 'default';
+  }
+
+  function getEffectiveRoomBgUrl(zoneId) {
+    const z = zoneId || getPreviewRoom();
+    const bgId = getEffectiveRoomBgId(z);
+    const list = ROOM_BACKGROUNDS[z] || [];
+    const found = list.find((b) => b.id === bgId);
+    return found?.img || ZONES[z]?.bg || './assets/greenhouse-bg.jpg';
+  }
+
+  function appendWeatherAtmosphereEffects(lightClassName) {
+    if (!decorLayerEl) return;
+    if (lightClassName === 'theme-storm_cozy' || lightClassName === 'room-theme-storm_cozy') {
+      for (let i = 0; i < 24; i += 1) {
+        const drop = document.createElement('span');
+        drop.className = 'weather-rain-drop';
+        drop.style.left = `${(i * 4.3 + (i % 3) * 1.1).toFixed(1)}%`;
+        drop.style.animationDelay = `-${((i * 0.27) % 1.9).toFixed(2)}s`;
+        drop.style.animationDuration = `${(1.25 + (i % 4) * 0.22).toFixed(2)}s`;
+        decorLayerEl.appendChild(drop);
+      }
+    } else if (lightClassName === 'theme-midnight_fireflies' || lightClassName === 'room-theme-midnight_fireflies') {
+      const spots = [
+        { l: 14, t: 28 }, { l: 22, t: 46 }, { l: 31, t: 22 }, { l: 39, t: 38 }, { l: 47, t: 19 },
+        { l: 55, t: 33 }, { l: 64, t: 24 }, { l: 72, t: 42 }, { l: 80, t: 27 }, { l: 88, t: 38 },
+        { l: 27, t: 62 }, { l: 61, t: 58 }, { l: 77, t: 18 }, { l: 44, t: 54 }
+      ];
+      spots.forEach((s, idx) => {
+        const orb = document.createElement('span');
+        orb.className = 'decor-firefly-orb';
+        orb.style.left = `${s.l}%`;
+        orb.style.top = `${s.t}%`;
+        orb.style.width = `${6 + (idx % 4)}px`;
+        orb.style.height = `${6 + (idx % 4)}px`;
+        orb.style.animationDelay = `-${(idx * 0.65).toFixed(2)}s`;
+        orb.style.animationDuration = `${(4.8 + (idx % 3) * 0.9).toFixed(2)}s`;
+        decorLayerEl.appendChild(orb);
+      });
+    } else if (lightClassName === 'theme-winter_frost' || lightClassName === 'room-theme-winter_frost') {
+      for (let i = 0; i < 20; i += 1) {
+        const fl = document.createElement('span');
+        fl.className = 'weather-snow-flake';
+        fl.style.left = `${(i * 5.1 + (i % 3) * 1.4).toFixed(1)}%`;
+        const sz = 4 + (i % 4) * 1.6;
+        fl.style.width = `${sz}px`;
+        fl.style.height = `${sz}px`;
+        fl.style.animationDelay = `-${((i * 0.63) % 7.5).toFixed(2)}s`;
+        fl.style.animationDuration = `${(6.2 + (i % 5) * 1.1).toFixed(2)}s`;
+        decorLayerEl.appendChild(fl);
+      }
+    }
+  }
+
   function renderDecor(zoneOverride = null) {
     if (!sceneStageEl || !decorLayerEl) return;
     const zone = zoneOverride || getPreviewRoom();
+    if (sceneBgEl) {
+      const targetBg = getEffectiveRoomBgUrl(zone);
+      if (sceneBgEl.getAttribute('src') !== targetBg) {
+        sceneBgEl.src = targetBg;
+      }
+    }
     sceneStageEl.classList.remove(
       'theme-honey', 'theme-sakura', 'theme-sage', 'theme-lavender',
+      'theme-storm_cozy', 'theme-midnight_fireflies', 'theme-winter_frost',
       'theme-peach_blossom', 'theme-moonlight_glass',
       'pots-classic', 'pots-porcelain', 'pots-gold_mint', 'pots-celestial_gold',
       'home-mood-morning', 'home-mood-sunset', 'home-mood-starry',
       'room-theme-default', 'room-theme-blush', 'room-theme-mint',
       'room-theme-golden', 'room-theme-evening', 'room-theme-lavender', 'room-theme-berry',
+      'room-theme-storm_cozy', 'room-theme-midnight_fireflies', 'room-theme-winter_frost',
       'room-theme-champagne', 'room-theme-cinnamon', 'room-theme-paris_rose', 'room-theme-aurora_dream'
     );
     decorLayerEl.innerHTML = '<div class="decor-wall-tint"></div>';
@@ -5776,22 +5921,29 @@
       (zone !== 'greenhouse' && shopPreview.roomTheme !== undefined)
     );
 
+    let appliedLightClass = 'home-mood-morning';
     const applyRoomEffectiveLightClass = () => {
       const eff = resolveGlobalLight(getEffectiveLightKey(zone));
       if (eff && eff.cssClass && eff.cssClass !== 'home-mood-morning') {
         sceneStageEl.classList.add(eff.cssClass);
+        appliedLightClass = eff.cssClass;
       } else {
         sceneStageEl.classList.add('home-mood-morning');
+        appliedLightClass = 'home-mood-morning';
       }
     };
 
     if (zone === 'greenhouse') {
       const d = getEffectiveDecor();
       if (isPreviewingRoomOwnTheme) {
-        if (d.wallTheme && d.wallTheme !== 'honey') sceneStageEl.classList.add(`theme-${d.wallTheme}`);
+        if (d.wallTheme && d.wallTheme !== 'honey') {
+          appliedLightClass = `theme-${d.wallTheme}`;
+          sceneStageEl.classList.add(appliedLightClass);
+        }
       } else {
         applyRoomEffectiveLightClass();
       }
+      appendWeatherAtmosphereEffects(appliedLightClass);
       sceneStageEl.classList.add(`pots-${d.potStyle || 'classic'}`);
 
       if (d.outdoorDecor === 'wisteria') {
@@ -5860,6 +6012,20 @@
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
+      if (Array.isArray(d.activeProps) && d.activeProps.includes('cat_scratcher')) {
+        const img = document.createElement('img');
+        img.className = 'decor-prop decor-gh-scratcher';
+        img.src = './assets/decor-gh-scratcher.png?v=107';
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+      }
+      if (Array.isArray(d.activeProps) && d.activeProps.includes('cat_bowls')) {
+        const img = document.createElement('img');
+        img.className = 'decor-prop decor-gh-catbowls';
+        img.src = './assets/decor-gh-catbowls.png?v=107';
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+      }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('vase_roses')) {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-vase';
@@ -5881,13 +6047,16 @@
     const rd = getEffectiveRoomDecor(zone);
     if (isPreviewingRoomOwnTheme) {
       if (['morning', 'sunset', 'starry'].includes(rd.theme)) {
-        sceneStageEl.classList.add(`home-mood-${rd.theme}`);
+        appliedLightClass = `home-mood-${rd.theme}`;
+        sceneStageEl.classList.add(appliedLightClass);
       } else if (rd.theme && rd.theme !== 'default') {
-        sceneStageEl.classList.add(`room-theme-${rd.theme}`);
+        appliedLightClass = `room-theme-${rd.theme}`;
+        sceneStageEl.classList.add(appliedLightClass);
       }
     } else {
       applyRoomEffectiveLightClass();
     }
+    appendWeatherAtmosphereEffects(appliedLightClass);
 
     // Real Hand-Painted In-Scene Style Upgrade Objects for Kitchen (baked soft chalk shadows!)
     const stylePropsMap = {
@@ -6414,7 +6583,7 @@
 
     const zone = ZONES[zoneId];
     if (sceneBgEl) {
-      sceneBgEl.src = zone.bg;
+      sceneBgEl.src = getEffectiveRoomBgUrl(zoneId);
       sceneBgEl.alt = zone.name;
     }
 
@@ -8364,11 +8533,17 @@
       if (canPetGift) spotEl.classList.add('has-gift');
       if (cState.sulking) spotEl.classList.add('cat-sulking');
 
+      const accId = state.catAccessories?.[cat.id] || null;
+      const accObj = accId ? CAT_ACCESSORIES.find((a) => a.id === accId) : null;
+      const headAnchor = CAT_HEAD_ANCHORS[cat.id] || { x: 50, y: 12, w: 36 };
+      const animDelayStr = `-${((roomIdx + 1) * 0.85).toFixed(2)}s`;
+
       spotEl.innerHTML = `
         ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
         <div class="cat-sprite-wrap">
           <div class="cat-ground-shadow" aria-hidden="true"></div>
-          <img class="cat-sprite" style="animation-delay:-${((roomIdx + 1) * 0.85).toFixed(2)}s" src="${cState.sulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" draggable="false" />
+          <img class="cat-sprite" style="animation-delay:${animDelayStr}" src="${cState.sulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" draggable="false" />
+          ${accObj ? `<img class="cat-head-accessory" style="left:${headAnchor.x}%;top:${headAnchor.y}%;width:${headAnchor.w}%;animation-delay:${animDelayStr}" src="${accObj.img}" alt="" draggable="false" />` : ''}
         </div>
         <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`}</div>
       `;
@@ -8893,6 +9068,26 @@
         const isSulking = Boolean(cState.permanent && cState.sulking);
         const isPickerOpen = openTreatCatId === cat.id && (isSulking || (treatReady && !cState.permanent));
 
+        const curAccId = state.catAccessories?.[cat.id] || null;
+        const ownedAccList = CAT_ACCESSORIES.filter((a) => (state.ownedCatAccessories || []).includes(a.id));
+        const catAccBarHtml = ownedAccList.length > 0
+          ? `
+            <div class="cat-acc-bar">
+              <span class="cat-acc-label">🎀</span>
+              <button type="button" class="cat-acc-chip${!curAccId ? ' active' : ''}" data-cat-acc="" title="Без украшения">Нет</button>
+              ${ownedAccList.map((a) => `
+                <button type="button" class="cat-acc-chip${curAccId === a.id ? ' active' : ''}" data-cat-acc="${a.id}" title="${a.name}">
+                  <img src="${a.img}" alt="${a.name}" />
+                </button>
+              `).join('')}
+            </div>
+          `
+          : `
+            <div class="cat-acc-bar">
+              <button type="button" class="cat-acc-shop-link" data-action="open-cat-acc-shop">🎀 Купить шапочки и бантики котикам →</button>
+            </div>
+          `;
+
         const card = document.createElement('div');
         card.className = `item-card cat-card${isSulking ? ' cat-card-sulking' : ''}${isInGarden ? ' cat-card-garden' : ''}`;
         card.innerHTML = `
@@ -8928,6 +9123,7 @@
                     ? `<span class="cat-room-chip">📍 В: ${zoneObj ? `${zoneObj.icon} ${zoneObj.name}` : '🌿 Оранжерея'}</span> · ещё ${formatDuration(cState.presentUntil - now)} · ❤️ ${favLabel}`
                     : `❤️ Любимое: ${favLabel}`}
               </div>
+              ${catAccBarHtml}
               ${cState.permanent ? `
                 <div class="item-actions">
                   ${isSulking ? `
@@ -8965,6 +9161,33 @@
           </div>
           ${isPickerOpen ? '<div class="treat-picker" data-treat-picker></div>' : ''}
         `;
+
+        card.querySelectorAll('[data-cat-acc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!state.catAccessories || typeof state.catAccessories !== 'object') state.catAccessories = {};
+            const accVal = btn.dataset.catAcc || '';
+            if (!accVal) {
+              delete state.catAccessories[cat.id];
+              SFX.plant();
+              showToast(`🐾 Украшение снято с ${cat.name}`);
+            } else {
+              state.catAccessories[cat.id] = accVal;
+              const aObj = CAT_ACCESSORIES.find((x) => x.id === accVal);
+              SFX.pet();
+              showToast(`${aObj?.icon || '🎀'} ${cat.name} теперь носит «${aObj?.name || 'украшение'}»!`);
+            }
+            renderCats();
+            renderDrawerContent();
+            saveState();
+          });
+        });
+        const openAccShopBtn = card.querySelector('[data-action="open-cat-acc-shop"]');
+        if (openAccShopBtn) {
+          openAccShopBtn.addEventListener('click', () => {
+            activeShopRoom = 'catwear';
+            openDrawer('shop');
+          });
+        }
 
         const toggleBtn = card.querySelector('[data-action="toggle-treat"]');
         const sunBtn = card.querySelector('[data-action="lure-sun"]');
@@ -9185,19 +9408,22 @@
     }
 
     if (activeDrawer === 'shop') {
-      const validShopTabs = [...ZONE_IDS, 'wardrobe'];
+      const validShopTabs = [...ZONE_IDS, 'catwear', 'wardrobe'];
       const room = validShopTabs.includes(activeShopRoom) ? activeShopRoom : 'greenhouse';
       drawerTitleEl.textContent = room === 'greenhouse'
         ? '🛍 Магазин оранжереи'
-        : room === 'wardrobe'
-          ? '👗 Гардероб хозяйки'
-          : (ROOM_SHOP_CATALOG[room]?.title || '🛍 Магазин');
+        : room === 'catwear'
+          ? '🎀 Украшения для котиков'
+          : room === 'wardrobe'
+            ? '👗 Гардероб хозяйки'
+            : (ROOM_SHOP_CATALOG[room]?.title || '🛍 Магазин');
 
-      // 3-room boutique switcher + Hero Wardrobe tab
+      // 3-room boutique switcher + Cat Accessories + Hero Wardrobe tabs
       const roomBar = document.createElement('div');
       roomBar.className = 'shop-room-bar';
       [
         ...ZONE_IDS.map((zid) => ({ id: zid, label: `${ZONES[zid].icon} ${ZONES[zid].name}` })),
+        { id: 'catwear', label: '🎀 Котикам' },
         { id: 'wardrobe', label: '👗 Гардероб' }
       ].forEach(({ id: zid, label }) => {
         const b = document.createElement('button');
@@ -9205,8 +9431,8 @@
         b.className = `shop-room-pill ${room === zid ? 'active' : ''}`;
         b.textContent = label;
         b.addEventListener('click', () => {
-          if (zid === 'wardrobe') {
-            activeShopRoom = 'wardrobe';
+          if (zid === 'wardrobe' || zid === 'catwear') {
+            activeShopRoom = zid;
             renderDrawerContent();
             return;
           }
@@ -9228,10 +9454,12 @@
       intro.textContent = isShopPreviewActive()
         ? '👁 Режим примерки активен: смотри, как вещи выглядят прямо в комнате. Закрой Магазин или нажми «Снять примерку», чтобы вернуться к игре.'
         : (room === 'greenhouse'
-            ? 'Украшай оранжерею за монетки 🪙! Нажми «👁 Примерить» на любой вещи, чтобы увидеть её перед покупкой.'
-            : room === 'wardrobe'
-              ? 'Выбирай наряды и причёски для своего персонажа — примерка сразу видна на тебе в текущей комнате!'
-              : (ROOM_SHOP_CATALOG[room]?.intro || 'Украшай эту комнату за монетки 🪙!'));
+            ? 'Украшай оранжерею, меняй сезон за окнами и ставь котикам мисочки и когтеточку! Нажми «👁 Примерить», чтобы посмотреть заранее.'
+            : room === 'catwear'
+              ? 'Покупай шапочки, бантики и короны — купленное украшение можно надеть на любого своего котика (даже сразу на нескольких)!'
+              : room === 'wardrobe'
+                ? 'Выбирай наряды и причёски для своего персонажа — примерка сразу видна на тебе в текущей комнате!'
+                : (ROOM_SHOP_CATALOG[room]?.intro || 'Украшай эту комнату за монетки 🪙!'));
       drawerBodyEl.appendChild(intro);
 
       if ((state.level || 1) > 1) {
@@ -9279,6 +9507,160 @@
       const useFrzShopBtn = freezeShopCard.querySelector('[data-frz="use"]');
       if (useFrzShopBtn) useFrzShopBtn.addEventListener('click', activateFreeze24h);
       drawerBodyEl.appendChild(freezeShopCard);
+
+      // Helper: render real illustrated seasonal background switcher for any active room (with Live Try-On!)
+      const renderRoomBackgroundSection = (targetRoom) => {
+        const bgList = ROOM_BACKGROUNDS[targetRoom];
+        if (!Array.isArray(bgList) || bgList.length <= 1) return;
+        const hBg = document.createElement('div');
+        hBg.className = 'shop-section-title';
+        hBg.textContent = `🪟 Сменить фон и сезон комнаты (не только свет!)`;
+        drawerBodyEl.appendChild(hBg);
+
+        if (!state.roomBackgrounds || typeof state.roomBackgrounds !== 'object') {
+          state.roomBackgrounds = { greenhouse: 'default', kitchen: 'default', cafe: 'default' };
+        }
+        if (!Array.isArray(state.ownedRoomBackgrounds)) state.ownedRoomBackgrounds = [];
+        const curBgId = state.roomBackgrounds[targetRoom] || 'default';
+
+        bgList.forEach((bgItem) => {
+          const bgKey = `${targetRoom}:${bgItem.id}`;
+          const isOwned = bgItem.price === 0 || state.ownedRoomBackgrounds.includes(bgKey);
+          const isEquipped = curBgId === bgItem.id;
+          const isPreviewing = isShopPreviewActive() && shopPreview.room === targetRoom && shopPreview.roomBg === bgItem.id;
+          const price = getDecorPrice(bgItem.price);
+          const canBuy = !isOwned && state.coins >= price;
+
+          const card = document.createElement('div');
+          card.className = `item-card${isPreviewing ? ' previewing-card' : isEquipped ? ' equipped-card' : ''}`;
+          card.innerHTML = `
+            <div class="item-thumb bg-preview-thumb"><img src="${bgItem.img}" alt="${bgItem.name}" /></div>
+            <div class="item-meta">
+              <div class="item-title">${bgItem.icon} ${bgItem.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isEquipped ? '<span class="tag-chip veg">Установлен</span>' : ''}</div>
+              <div class="item-desc">${bgItem.desc}</div>
+              <div class="item-actions">
+                ${isEquipped && !isPreviewing
+                  ? '<span class="item-desc">✨ Текущий фон комнаты</span>'
+                  : `
+                    <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                    ${isOwned
+                      ? '<button type="button" class="btn-soft small" data-act="buy">Поставить фон</button>'
+                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
+                  `}
+              </div>
+            </div>
+          `;
+          const pBtn = card.querySelector('[data-act="preview"]');
+          if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('roomBg', bgItem.id, targetRoom));
+          const bBtn = card.querySelector('[data-act="buy"]');
+          if (bBtn) {
+            bBtn.addEventListener('click', () => {
+              if (!isOwned) {
+                const curPrice = getDecorPrice(bgItem.price);
+                if (state.coins < curPrice) return;
+                state.coins -= curPrice;
+                if (!state.ownedRoomBackgrounds.includes(bgKey)) state.ownedRoomBackgrounds.push(bgKey);
+                addXp(25);
+                SFX.sunburst();
+                showToast(`🪟 Куплен новый фон «${bgItem.name}»! (+25 XP)`);
+              } else {
+                SFX.plant();
+                showToast(`🪟 Фон комнаты: ${bgItem.name}`);
+              }
+              state.roomBackgrounds[targetRoom] = bgItem.id;
+              if (shopPreview && shopPreview.room === targetRoom && shopPreview.roomBg !== undefined) {
+                delete shopPreview.roomBg;
+                if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true);
+                else syncPreviewModeUI();
+              }
+              renderDecor(targetRoom);
+              renderHud();
+              renderDrawerContent();
+              saveState();
+            });
+          }
+          drawerBodyEl.appendChild(card);
+        });
+      };
+
+      if (room === 'catwear') {
+        if (!Array.isArray(state.ownedCatAccessories)) state.ownedCatAccessories = [];
+        if (!state.catAccessories || typeof state.catAccessories !== 'object') state.catAccessories = {};
+
+        const hAcc = document.createElement('div');
+        hAcc.className = 'shop-section-title';
+        hAcc.textContent = '🎀 Шапочки, бантики и короны для котиков';
+        drawerBodyEl.appendChild(hAcc);
+
+        const unlockedCatsList = Object.values(CATS).filter((c) => isCatUnlocked(c.id));
+
+        CAT_ACCESSORIES.forEach((acc) => {
+          const isOwned = state.ownedCatAccessories.includes(acc.id);
+          const price = getDecorPrice(acc.price);
+          const canBuy = !isOwned && state.coins >= price;
+          const wearingCats = unlockedCatsList.filter((c) => state.catAccessories[c.id] === acc.id);
+
+          const card = document.createElement('div');
+          card.className = `item-card${isOwned ? ' equipped-card' : ''}`;
+          card.innerHTML = `
+            <div class="item-thumb"><img src="${acc.img}" alt="${acc.name}" /></div>
+            <div class="item-meta">
+              <div class="item-title">
+                ${acc.icon} ${acc.name}
+                ${isOwned ? '<span class="tag-chip veg">Куплено</span>' : ''}
+              </div>
+              <div class="item-desc">${acc.desc}</div>
+              ${isOwned ? `
+                <div class="cat-dress-row">
+                  <span class="cat-dress-label">Надеть на:</span>
+                  ${unlockedCatsList.slice(0, 8).map((c) => {
+                    const on = state.catAccessories[c.id] === acc.id;
+                    return `<button type="button" class="cat-dress-pill${on ? ' active' : ''}" data-dress-cat="${c.id}">${on ? '✓ ' : ''}${c.name}</button>`;
+                  }).join('')}
+                </div>
+              ` : `
+                <div class="item-actions">
+                  <button type="button" class="btn-soft small" data-act="buy-acc" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>
+                </div>
+              `}
+            </div>
+          `;
+          const buyBtn = card.querySelector('[data-act="buy-acc"]');
+          if (buyBtn) {
+            buyBtn.addEventListener('click', () => {
+              const curPrice = getDecorPrice(acc.price);
+              if (state.coins < curPrice) return;
+              state.coins -= curPrice;
+              state.ownedCatAccessories.push(acc.id);
+              addXp(16);
+              SFX.sunburst();
+              showToast(`${acc.icon} Куплено «${acc.name}»! Теперь можешь надеть на любого котика (+16 XP)`);
+              renderHud();
+              renderDrawerContent();
+              saveState();
+            });
+          }
+          card.querySelectorAll('[data-dress-cat]').forEach((dBtn) => {
+            dBtn.addEventListener('click', () => {
+              const cid = dBtn.dataset.dressCat;
+              if (state.catAccessories[cid] === acc.id) {
+                delete state.catAccessories[cid];
+                SFX.plant();
+                showToast(`🐾 Снято с ${CATS[cid]?.name || 'котика'}`);
+              } else {
+                state.catAccessories[cid] = acc.id;
+                SFX.pet();
+                showToast(`${acc.icon} ${CATS[cid]?.name || 'Котик'} примерил «${acc.name}»!`);
+              }
+              renderCats();
+              renderDrawerContent();
+              saveState();
+            });
+          });
+          drawerBodyEl.appendChild(card);
+        });
+        return;
+      }
 
       if (room === 'wardrobe') {
         const previewRoom = state.currentZone || 'greenhouse';
@@ -9500,6 +9882,7 @@
         };
 
         if (activeShopTab === 'walls') {
+          renderRoomBackgroundSection('greenhouse');
           const customGhLight = getRoomCustomLightKey('greenhouse') || '';
           const curWallKey = customGhLight.startsWith('wall:') ? customGhLight.slice(5) : '';
           renderSingleSelectSection(
@@ -9586,6 +9969,9 @@
 
       // 1. Purchasable Per-Room Lighting Themes (Global Morning/Sunset/Night live in top HUD!)
       const zNameForShop = ZONES[room]?.name || 'комнаты';
+      // 0. Real Illustrated Seasonal Backgrounds for Kitchen & Cafe
+      renderRoomBackgroundSection(room);
+
       const hTheme = document.createElement('div');
       hTheme.className = 'shop-section-title';
       hTheme.textContent = `🎨 Свет для «${zNameForShop}» (свой в этой комнате · меню ☀️ сверху)`;

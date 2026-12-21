@@ -98,6 +98,24 @@ html, body {
   --scene-sprite-filter: hue-rotate(-18deg) saturate(1.03) brightness(0.98);
   --scene-wash-bg: radial-gradient(circle at 55% 25%, rgba(218, 200, 248, 0.24), rgba(196, 174, 232, 0.16) 70%);
 }
+.scene-stage.theme-storm_cozy,
+.scene-stage.room-theme-storm_cozy {
+  --scene-light-filter: saturate(0.84) brightness(0.88) hue-rotate(12deg) contrast(1.04);
+  --scene-sprite-filter: saturate(0.90) brightness(0.91) contrast(1.03);
+  --scene-wash-bg: linear-gradient(160deg, rgba(126, 166, 192, 0.28) 0%, rgba(84, 118, 146, 0.22) 56%, rgba(232, 186, 122, 0.16) 100%);
+}
+.scene-stage.theme-midnight_fireflies,
+.scene-stage.room-theme-midnight_fireflies {
+  --scene-light-filter: saturate(0.88) brightness(0.74) hue-rotate(-24deg) contrast(1.08);
+  --scene-sprite-filter: saturate(0.92) brightness(0.82) contrast(1.04);
+  --scene-wash-bg: radial-gradient(circle at 50% 42%, rgba(248, 206, 128, 0.12) 0%, rgba(56, 66, 126, 0.34) 55%, rgba(34, 40, 86, 0.44) 100%);
+}
+.scene-stage.theme-winter_frost,
+.scene-stage.room-theme-winter_frost {
+  --scene-light-filter: saturate(0.94) brightness(1.04) hue-rotate(16deg) contrast(1.02);
+  --scene-sprite-filter: saturate(0.96) brightness(1.02);
+  --scene-wash-bg: radial-gradient(circle at 50% 18%, rgba(226, 245, 255, 0.30) 0%, rgba(176, 218, 246, 0.20) 64%, rgba(236, 246, 255, 0.14) 100%);
+}
 .scene-stage.theme-peach_blossom {
   --scene-light-filter: sepia(0.18) hue-rotate(-18deg) saturate(1.2) brightness(1.02);
   --scene-sprite-filter: sepia(0.14) hue-rotate(-11deg) saturate(1.12) brightness(1.01);
@@ -310,6 +328,167 @@ html, body {
 
 /* Pixel-Exact In-Scene Chalk-Watercolor Overlays (v78+ — 1:1 matched to each room background & unified room lighting!) */
 .decor-prop.decor-gh-lantern { left: 19.94%; top: 63.49%; width: 12.50%; height: 15.87%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.decor-gh-scratcher { left: 50.8%; bottom: 26.5%; width: 8.6%; height: auto; transform: translateX(-50%); z-index: 9; filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(74, 48, 28, 0.16)); }
+.decor-prop.decor-gh-catbowls { left: 29.8%; bottom: 4.4%; width: 14.5%; height: auto; transform: translateX(-50%); z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 2px 4px rgba(74, 48, 28, 0.15)); }
+.decor-prop.room-cafe-cathouse { left: 45.2%; bottom: 3.2%; width: 11.4%; height: auto; transform: translateX(-50%); z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 3px 6px rgba(74, 48, 28, 0.16)); }
+.decor-prop.room-cafe-cushions { left: 50.8%; bottom: 27.6%; width: 9.6%; height: auto; transform: translateX(-50%); z-index: 9; filter: var(--scene-light-filter) drop-shadow(0 2px 5px rgba(74, 48, 28, 0.14)); }
+.decor-prop.room-kitchen-catjar { left: 49.4%; top: 38.4%; width: 4.55%; height: auto; transform: none; z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(74, 48, 28, 0.14)); }
+
+/* Weather / Magic Ambient Lighting Overlays (v107 — strictly inside decor-layer below light-wash) */
+.weather-rain-drop {
+  position: absolute;
+  top: -12%;
+  width: 1.5px;
+  height: 26px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgba(220, 240, 255, 0) 0%, rgba(215, 236, 252, 0.56) 65%, rgba(235, 248, 255, 0.8) 100%);
+  transform: rotate(11deg);
+  pointer-events: none;
+  animation: weatherRainFall 1.5s linear infinite;
+}
+
+@keyframes weatherRainFall {
+  0%   { transform: translate3d(0, -8vh, 0) rotate(11deg); opacity: 0; }
+  12%  { opacity: 0.72; }
+  88%  { opacity: 0.62; }
+  100% { transform: translate3d(-44px, 108vh, 0) rotate(11deg); opacity: 0; }
+}
+
+.weather-snow-flake {
+  position: absolute;
+  top: -8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(226, 244, 255, 0.72) 60%, rgba(226, 244, 255, 0) 100%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+  animation: weatherSnowDrift 7.2s ease-in-out infinite;
+}
+
+@keyframes weatherSnowDrift {
+  0%   { transform: translate3d(0, -6vh, 0); opacity: 0; }
+  15%  { opacity: 0.88; }
+  50%  { transform: translate3d(18px, 50vh, 0); opacity: 0.85; }
+  85%  { opacity: 0.75; }
+  100% { transform: translate3d(-12px, 106vh, 0); opacity: 0; }
+}
+
+/* Cat Head Accessories Overlay (v107 — synced with cat breathing!) */
+.cat-head-accessory {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  filter: var(--scene-sprite-filter) drop-shadow(0 2px 3px rgba(74, 48, 28, 0.16));
+  animation: catHeadAccBreath 4.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes catHeadAccBreath {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%      { transform: translate(-50%, calc(-50% - 2px)) scale(1.015); }
+}
+
+/* Cat Accessory Picker inside Cat Cards & Catwear Shop */
+.cat-acc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.cat-acc-label {
+  font-size: 12px;
+}
+
+.cat-acc-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(208, 174, 140, 0.55);
+  background: rgba(255, 252, 246, 0.92);
+  color: var(--wood);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.cat-acc-chip img {
+  width: 20px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.cat-acc-chip.active {
+  background: #ffe8d6;
+  border-color: #d9826c;
+  box-shadow: 0 2px 6px rgba(217, 130, 108, 0.28);
+}
+
+.cat-acc-shop-link {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px dashed rgba(214, 146, 122, 0.65);
+  background: rgba(255, 246, 238, 0.9);
+  color: var(--rose-deep);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cat-dress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.cat-dress-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(110, 78, 56, 0.8);
+}
+
+.cat-dress-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(208, 174, 140, 0.52);
+  background: #fffcf7;
+  color: var(--wood);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cat-dress-pill.active {
+  background: #ffe7dc;
+  border-color: #d97e68;
+  color: #7c3424;
+  font-weight: 800;
+}
+
+.item-thumb.bg-preview-thumb {
+  width: 78px;
+  height: 48px;
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid rgba(208, 174, 140, 0.55);
+}
+
+.item-thumb.bg-preview-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .decor-prop.room-bouquets-easel { left: 26.8%; bottom: 16.5%; width: 10.6%; transform: translateX(-50%); z-index: 10; opacity: 0.96; filter: var(--scene-light-filter) drop-shadow(0 8px 12px rgba(94, 72, 52, 0.22)); }
 .decor-prop.room-bouquets-wreath { top: 21.8%; left: 47.0%; width: 9.2%; transform: translateX(-50%) perspective(620px) rotateY(12deg); z-index: 10; opacity: 0.96; filter: var(--scene-light-filter) drop-shadow(0 5px 10px rgba(94, 72, 52, 0.20)); }
 .decor-prop.room-kitchen-cakestand { left: 51.94%; top: 45.56%; width: 10.88%; height: 17.56%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
