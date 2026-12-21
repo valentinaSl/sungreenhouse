@@ -247,8 +247,8 @@
       id: 'peach',
       name: 'Персик',
       title: 'Рыжий соня в шапочке-акуле',
-      img: './assets/cat-peach.png?v=90',
-      sadImg: './assets/cat-peach-sad.png?v=90',
+      img: './assets/cat-peach.png?v=96',
+      sadImg: './assets/cat-peach-sad.png?v=96',
       spot: { left: '75.5%', bottom: '30.2%', width: '9.4%' },
       favPlant: 'strawberry',
       lureSunCost: 45,
@@ -266,8 +266,8 @@
       name: 'Зефирка',
       female: true,
       title: 'Белоснежка в розовом чепчике',
-      img: './assets/cat-zefir.png?v=90',
-      sadImg: './assets/cat-zefir-sad.png?v=90',
+      img: './assets/cat-zefir.png?v=96',
+      sadImg: './assets/cat-zefir-sad.png?v=96',
       spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
       favPlant: 'peony',
       lureSunCost: 65,
@@ -284,8 +284,8 @@
       id: 'baron',
       name: 'Барон',
       title: 'Шоколадный интеллигент в очках',
-      img: './assets/cat-baron.png?v=90',
-      sadImg: './assets/cat-baron-sad.png?v=90',
+      img: './assets/cat-baron.png?v=96',
+      sadImg: './assets/cat-baron-sad.png?v=96',
       spot: { left: '24.8%', bottom: '15.8%', width: '8.0%' },
       favPlant: 'lavender',
       lureSunCost: 90,
@@ -303,8 +303,8 @@
       name: 'Маффин',
       chestTier: 'wood',
       title: 'Трёхцветный гурман в берете',
-      img: './assets/cat-muffin.png?v=90',
-      sadImg: './assets/cat-muffin-sad.png?v=90',
+      img: './assets/cat-muffin.png?v=96',
+      sadImg: './assets/cat-muffin-sad.png?v=96',
       spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
       favPlant: 'tulip',
       lureSunCost: 50,
@@ -323,8 +323,8 @@
       female: true,
       chestTier: 'wood',
       title: 'Полосатая садовница в панамке',
-      img: './assets/cat-minty.png?v=90',
-      sadImg: './assets/cat-minty-sad.png?v=90',
+      img: './assets/cat-minty.png?v=96',
+      sadImg: './assets/cat-minty-sad.png?v=96',
       spot: { left: '25.5%', bottom: '13.5%', width: '8.6%' },
       favPlant: 'blueberry',
       lureSunCost: 55,
@@ -342,8 +342,8 @@
       name: 'Моти',
       chestTier: 'floral',
       title: 'Сиамский принц в клубничном чепчике',
-      img: './assets/cat-mochi.png?v=90',
-      sadImg: './assets/cat-mochi-sad.png?v=90',
+      img: './assets/cat-mochi.png?v=96',
+      sadImg: './assets/cat-mochi-sad.png?v=96',
       spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
       favPlant: 'hydrangea',
       lureSunCost: 70,
@@ -361,8 +361,8 @@
       name: 'Уголёк',
       chestTier: 'floral',
       title: 'Пушистый сыщик в косынке',
-      img: './assets/cat-noir.png?v=90',
-      sadImg: './assets/cat-noir-sad.png?v=90',
+      img: './assets/cat-noir.png?v=96',
+      sadImg: './assets/cat-noir-sad.png?v=96',
       spot: { left: '23.0%', bottom: '18.5%', width: '7.6%' },
       favPlant: 'peachTree',
       lureSunCost: 75,
@@ -380,8 +380,8 @@
       name: 'Юзу',
       chestTier: 'sun',
       title: 'Солнечный король с мандаринкой',
-      img: './assets/cat-yuzu.png?v=90',
-      sadImg: './assets/cat-yuzu-sad.png?v=90',
+      img: './assets/cat-yuzu.png?v=96',
+      sadImg: './assets/cat-yuzu-sad.png?v=96',
       spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
       favPlant: 'starflower',
       lureSunCost: 95,
@@ -400,8 +400,8 @@
       female: true,
       chestTier: 'sun',
       title: 'Звёздная чародейка в шляпке',
-      img: './assets/cat-stella.png?v=90',
-      sadImg: './assets/cat-stella-sad.png?v=90',
+      img: './assets/cat-stella.png?v=96',
+      sadImg: './assets/cat-stella-sad.png?v=96',
       spot: { left: '69.5%', bottom: '31.8%', width: '8.4%' },
       favPlant: 'rainbowRose',
       lureSunCost: 100,
@@ -419,8 +419,8 @@
       name: 'Матча',
       chestTier: 'wood',
       title: 'Чайный мечтатель в лягушачьем капюшоне',
-      img: './assets/cat-secret1.png?v=90',
-      sadImg: './assets/cat-secret1-sad.png?v=90',
+      img: './assets/cat-secret1.png?v=96',
+      sadImg: './assets/cat-secret1-sad.png?v=96',
       spot: { left: '22.0%', bottom: '6.5%', width: '8.4%' },
       favPlant: 'chamomile',
       lureSunCost: 52,
@@ -438,8 +438,8 @@
       female: true,
       chestTier: 'floral',
       title: 'Пушистая соня в овечьем чепчике',
-      img: './assets/cat-secret2.png?v=90',
-      sadImg: './assets/cat-secret2-sad.png?v=90',
+      img: './assets/cat-secret2.png?v=96',
+      sadImg: './assets/cat-secret2-sad.png?v=96',
       spot: { left: '79.5%', bottom: '27.5%', width: '8.2%' },
       favPlant: 'sakura',
       lureSunCost: 78,
@@ -456,8 +456,8 @@
       name: 'Шмелик',
       chestTier: 'sun',
       title: 'Полосатый добряк в пчелином свитере',
-      img: './assets/cat-secret3.png?v=90',
-      sadImg: './assets/cat-secret3-sad.png?v=90',
+      img: './assets/cat-secret3.png?v=96',
+      sadImg: './assets/cat-secret3-sad.png?v=96',
       spot: { left: '38.5%', bottom: '11.5%', width: '8.8%' },
       favPlant: 'lemon',
       lureSunCost: 88,
@@ -849,23 +849,37 @@
     cafe:       { left: '47.6%', bottom: '19.5%', width: '14.0%' }
   };
 
-  // Distinct cozy floor/furniture spots in each room so wandering cats sit naturally & never overlap
+  // Distinct cozy floor/furniture spots in each room so cats sit naturally, uniformly sized & never overlap (v96)
+  const MAX_CATS_PER_ROOM = 4;
+  const MAX_FAV_CATS = 4;
+  const CAT_GARDEN_ROOM = 'garden';
+  const CAT_ROTATE_MIN_MS = 10 * 60 * 1000;
+  const CAT_ROTATE_MAX_MS = 15 * 60 * 1000;
+
   const ROOM_CAT_SPOTS = {
+    greenhouse: [
+      { left: '21.0%', bottom: '7.5%',  width: '8.5%' }, // Front-left warm floorboards near wooden cabinet
+      { left: '32.2%', bottom: '9.0%',  width: '8.4%' }, // Front-left-center floor (clear of avatar & slot 1)
+      { left: '68.0%', bottom: '30.8%', width: '7.5%' }, // Left side of plaid window bench
+      { left: '79.8%', bottom: '27.4%', width: '7.5%' }, // Right-center of plaid window bench (widely spaced)
+      { left: '25.5%', bottom: '21.5%', width: '7.6%' }, // Back-left sunlit floor near window
+      { left: '90.2%', bottom: '24.2%', width: '7.5%' }  // Far-right end of plaid window bench
+    ],
     kitchen: [
-      { left: '23.0%', bottom: '9.5%',  width: '9.8%' },
-      { left: '36.2%', bottom: '17.0%', width: '8.8%' },
-      { left: '63.5%', bottom: '11.0%', width: '9.0%' },
-      { left: '72.5%', bottom: '14.5%', width: '8.4%' },
-      { left: '45.0%', bottom: '10.0%', width: '9.2%' },
-      { left: '66.0%', bottom: '39.0%', width: '8.0%' }
+      { left: '20.0%', bottom: '8.8%',  width: '8.5%' }, // Cozy rug in front of oven
+      { left: '47.5%', bottom: '7.5%',  width: '8.5%' }, // Front floor beside kitchen island
+      { left: '63.5%', bottom: '9.5%',  width: '8.4%' }, // Center-right floor beside island
+      { left: '34.5%', bottom: '16.5%', width: '7.9%' }, // Sunlit floor right of oven
+      { left: '73.5%', bottom: '15.0%', width: '7.9%' }, // Warm floor left of hostess
+      { left: '25.0%', bottom: '23.0%', width: '7.5%' }  // Mid-left floor near cabinets
     ],
     cafe: [
-      { left: '56.5%', bottom: '8.8%',  width: '9.8%' }, // Right on the cozy plaid floor cushion!
-      { left: '64.5%', bottom: '8.5%',  width: '8.8%' }, // Warm sunlit floorboards right of cushion (clear of avatar!)
-      { left: '50.2%', bottom: '31.0%', width: '8.0%' }, // Back sunlit floor by middle window
-      { left: '62.5%', bottom: '10.2%', width: '8.8%' }, // Cozy floorboards right of cushion
-      { left: '93.5%', bottom: '15.0%', width: '8.4%' }, // Warm right nook by window
-      { left: '43.5%', bottom: '10.5%', width: '8.4%' }  // Sunlit spot beside Table 3
+      { left: '56.5%', bottom: '8.8%',  width: '8.5%' }, // Right on the cozy plaid floor cushion
+      { left: '67.5%', bottom: '8.5%',  width: '8.4%' }, // Warm floorboards right of cushion
+      { left: '42.5%', bottom: '7.5%',  width: '8.5%' }, // Front floor left of cushion (clear of avatar)
+      { left: '52.0%', bottom: '27.5%', width: '7.4%' }, // Back sunlit floor by middle window
+      { left: '93.0%', bottom: '14.5%', width: '7.8%' }, // Warm right nook by window
+      { left: '25.0%', bottom: '7.0%',  width: '8.5%' }  // Front-left floor near counter
     ]
   };
 
@@ -1358,6 +1372,9 @@
         cloud:  { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 },
         bumble: { presentUntil: 0, permanent: false, trust: 0, lastPetAt: 0, lastTreatAt: 0, room: 'greenhouse', nextMoveAt: 0 }
       },
+      catDisplayMode: 'rotate', // 'rotate' (living rotation + favorites) | 'custom' (hand-picked squad)
+      favoriteCats: [],
+      activeSquadCats: [],
       upgrades: {
         wateringCan: 0,
         sunGlass: 0,
@@ -1884,6 +1901,13 @@
         }
       }
       merged.roomLights = defaultRoomLights;
+      merged.catDisplayMode = parsed.catDisplayMode === 'custom' ? 'custom' : 'rotate';
+      merged.favoriteCats = Array.isArray(parsed.favoriteCats)
+        ? Array.from(new Set(parsed.favoriteCats.filter((id) => Boolean(CATS[id])))).slice(0, MAX_FAV_CATS)
+        : [];
+      merged.activeSquadCats = Array.isArray(parsed.activeSquadCats)
+        ? Array.from(new Set(parsed.activeSquadCats.filter((id) => Boolean(CATS[id]))))
+        : [];
       // One-time v18 unlock: clear hashes from pre-fix v16 HTTP-500 fallback while keeping all progress
       if (!parsed.v18HashResetDone) {
         if (merged.submittedHashes.length > 0) {
@@ -1971,6 +1995,7 @@
       localStorage.setItem(SAVE_KEY, JSON.stringify(cloudState));
     } catch {}
     state = loadState();
+    reconcileCatRooms(Date.now());
     cloudLastPayloadHash = JSON.stringify(state);
     if (updatedAt) cloudLastSavedAt = updatedAt;
     cloudSyncState = 'ok';
@@ -4911,48 +4936,334 @@
     }
   }
 
-  // ===== Multi-Room Engine & Autonomous Wandering Permanent Cats =====
-  function getCatRoom(catId) {
+  // ===== Multi-Room Engine, Smart Room Cap (<=4/room), Living Rotation & Custom Squad (v96) =====
+  function isCatCafePetting(catId, now = Date.now()) {
+    return (state.cats?.[catId]?.cafeVisitUntil || 0) > now;
+  }
+
+  function isCatFavorite(catId) {
+    return Array.isArray(state.favoriteCats) && state.favoriteCats.includes(catId);
+  }
+
+  function isCatInSquad(catId) {
+    return Array.isArray(state.activeSquadCats) && state.activeSquadCats.includes(catId);
+  }
+
+  function getCatRoom(catId, now = Date.now()) {
     const cState = state.cats[catId];
     if (!cState) return 'greenhouse';
+    if (isCatCafePetting(catId, now)) return 'cafe';
     if (!cState.permanent) {
-      if ((cState.cafeVisitUntil || 0) > Date.now()) return 'cafe';
+      if (ZONE_IDS.includes(cState.room)) return cState.room;
       return 'greenhouse';
     }
-    if (!ZONE_IDS.includes(cState.room)) cState.room = 'greenhouse';
+    if (ZONE_IDS.includes(cState.room) || cState.room === CAT_GARDEN_ROOM) return cState.room;
+    cState.room = 'greenhouse';
     return cState.room;
   }
 
+  function getRoomCatCounts(now = Date.now(), excludeCatId = null) {
+    const counts = { greenhouse: 0, kitchen: 0, cafe: 0 };
+    Object.keys(CATS).forEach((id) => {
+      if (id === excludeCatId) return;
+      if (!isCatUnlocked(id) || !isCatPresent(id, now)) return;
+      const r = getCatRoom(id, now);
+      if (ZONE_IDS.includes(r)) counts[r] += 1;
+    });
+    return counts;
+  }
+
+  function pickRoomWithSpace(preferredZone = null, excludeCatId = null, now = Date.now(), allowGarden = true) {
+    const counts = getRoomCatCounts(now, excludeCatId);
+    if (preferredZone && ZONE_IDS.includes(preferredZone) && counts[preferredZone] < MAX_CATS_PER_ROOM) {
+      return preferredZone;
+    }
+    const ordered = [...ZONE_IDS].sort((a, b) => counts[a] - counts[b]);
+    if (counts[ordered[0]] < MAX_CATS_PER_ROOM) return ordered[0];
+    return allowGarden ? CAT_GARDEN_ROOM : ordered[0];
+  }
+
+  function ensureCustomSquadSeeded(now = Date.now()) {
+    if (!Array.isArray(state.activeSquadCats)) state.activeSquadCats = [];
+    if (state.activeSquadCats.length > 0) return;
+    const candidates = Object.keys(CATS).filter((id) => isCatUnlocked(id) && isCatPresent(id, now));
+    const favFirst = [
+      ...candidates.filter((id) => isCatFavorite(id)),
+      ...candidates.filter((id) => !isCatFavorite(id))
+    ];
+    state.activeSquadCats = favFirst.slice(0, 6);
+  }
+
+  function reconcileCatRooms(now = Date.now()) {
+    let changed = false;
+    const mode = state.catDisplayMode === 'custom' ? 'custom' : 'rotate';
+    const presentIds = Object.keys(CATS).filter((id) => isCatUnlocked(id) && isCatPresent(id, now));
+
+    // Step 1: In custom mode, send unchecked permanent cats (not currently being petted in cafe) to garden
+    if (mode === 'custom') {
+      ensureCustomSquadSeeded(now);
+      presentIds.forEach((id) => {
+        const cState = state.cats[id];
+        if (!cState) return;
+        if (isCatCafePetting(id, now)) return;
+        const shouldBeInRooms = !cState.permanent || isCatInSquad(id);
+        if (!shouldBeInRooms && cState.room !== CAT_GARDEN_ROOM) {
+          cState.room = CAT_GARDEN_ROOM;
+          changed = true;
+        } else if (shouldBeInRooms && !ZONE_IDS.includes(cState.room)) {
+          cState.room = pickRoomWithSpace(state.currentZone, id, now, false);
+          changed = true;
+        }
+      });
+    } else {
+      // Rotation mode: favorites must ALWAYS stay in a real room (never resting in garden)
+      presentIds.forEach((id) => {
+        const cState = state.cats[id];
+        if (!cState) return;
+        if (isCatFavorite(id) && !ZONE_IDS.includes(cState.room)) {
+          cState.room = pickRoomWithSpace(state.currentZone, id, now, false);
+          changed = true;
+        }
+      });
+    }
+
+    // Step 2: Enforce MAX_CATS_PER_ROOM = 4 in every room (zero stacking!)
+    ZONE_IDS.forEach((z) => {
+      const inRoom = presentIds.filter((id) => getCatRoom(id, now) === z);
+      if (inRoom.length <= MAX_CATS_PER_ROOM) return;
+      // Keep priority order: cafe-petting > pinned favorites > recently summoned/permanent > others
+      const ranked = [...inRoom].sort((a, b) => {
+        const score = (id) => {
+          let s = 0;
+          if (isCatCafePetting(id, now)) s += 1000;
+          if (isCatFavorite(id)) s += 500;
+          if ((state.cats[id]?.pinnedUntil || 0) > now) s += 250;
+          if (state.cats[id]?.permanent) s += 50;
+          return s;
+        };
+        return score(b) - score(a);
+      });
+      const overflow = ranked.slice(MAX_CATS_PER_ROOM);
+      overflow.forEach((id) => {
+        const cState = state.cats[id];
+        if (!cState || isCatCafePetting(id, now)) return;
+        const counts = getRoomCatCounts(now, id);
+        const freeZones = ZONE_IDS.filter((oz) => oz !== z && counts[oz] < MAX_CATS_PER_ROOM)
+          .sort((a, b) => counts[a] - counts[b]);
+        if (freeZones.length > 0) {
+          cState.room = freeZones[0];
+          changed = true;
+        } else if (cState.permanent && !isCatFavorite(id)) {
+          cState.room = CAT_GARDEN_ROOM;
+          changed = true;
+        }
+      });
+    });
+
+    // Step 3: In rotation mode, pull resting garden cats back into rooms if free slots exist
+    if (mode === 'rotate') {
+      const gardenCats = presentIds.filter((id) => state.cats[id]?.permanent && getCatRoom(id, now) === CAT_GARDEN_ROOM);
+      gardenCats.forEach((id) => {
+        const counts = getRoomCatCounts(now, id);
+        const freeZones = ZONE_IDS.filter((z) => counts[z] < MAX_CATS_PER_ROOM)
+          .sort((a, b) => counts[a] - counts[b]);
+        if (freeZones.length > 0) {
+          state.cats[id].room = freeZones[0];
+          changed = true;
+        }
+      });
+    }
+
+    return changed;
+  }
+
+  function summonCatToRoom(catId, targetZone = state.currentZone, options = {}) {
+    const now = Date.now();
+    const cat = CATS[catId];
+    const cState = state.cats[catId];
+    const zone = ZONE_IDS.includes(targetZone) ? targetZone : 'greenhouse';
+    if (!cat || !cState) return false;
+
+    if (state.catDisplayMode === 'custom' && cState.permanent && !isCatInSquad(catId)) {
+      if (!Array.isArray(state.activeSquadCats)) state.activeSquadCats = [];
+      state.activeSquadCats.push(catId);
+    }
+
+    // If target room is already full (4 cats), gently shift 1 non-priority cat to another room or garden
+    const othersInTarget = Object.keys(CATS).filter(
+      (id) => id !== catId && isCatUnlocked(id) && isCatPresent(id, now) && getCatRoom(id, now) === zone
+    );
+    if (othersInTarget.length >= MAX_CATS_PER_ROOM) {
+      const candidate = [...othersInTarget].sort((a, b) => {
+        const score = (id) => (isCatCafePetting(id, now) ? 1000 : 0) + (isCatFavorite(id) ? 500 : 0) + ((state.cats[id]?.pinnedUntil || 0) > now ? 200 : 0);
+        return score(a) - score(b);
+      })[0];
+      if (candidate && !isCatCafePetting(candidate, now)) {
+        const counts = getRoomCatCounts(now, candidate);
+        const freeOthers = ZONE_IDS.filter((oz) => oz !== zone && counts[oz] < MAX_CATS_PER_ROOM)
+          .sort((a, b) => counts[a] - counts[b]);
+        if (freeOthers.length > 0) {
+          state.cats[candidate].room = freeOthers[0];
+        } else if (state.cats[candidate].permanent) {
+          state.cats[candidate].room = CAT_GARDEN_ROOM;
+        }
+      }
+    }
+
+    cState.room = zone;
+    cState.pinnedUntil = now + 12 * 60 * 1000;
+    cState.nextMoveAt = Math.max(cState.nextMoveAt || 0, now + 12 * 60 * 1000);
+    if (options.cafeVisitMs) {
+      cState.cafeVisitUntil = now + options.cafeVisitMs;
+    }
+
+    reconcileCatRooms(now);
+    if (!options.silent) {
+      SFX.pet();
+      if (window.ConservatoryMusic && state.musicOn && typeof window.ConservatoryMusic.playCatArrival === 'function') {
+        window.ConservatoryMusic.playCatArrival();
+      }
+      showToast(`🐾 ${cat.name} прибежал${cat.female ? 'а' : ''} в «${ZONES[zone].icon} ${ZONES[zone].name}»!`);
+      renderCats();
+      renderZoneTabs();
+      renderHud();
+      if (activeDrawer === 'cats') renderDrawerContent();
+      saveState();
+    }
+    return true;
+  }
+
+  function setCatDisplayMode(nextMode) {
+    const mode = nextMode === 'custom' ? 'custom' : 'rotate';
+    if (state.catDisplayMode === mode) return;
+    const now = Date.now();
+    state.catDisplayMode = mode;
+    if (mode === 'custom') {
+      ensureCustomSquadSeeded(now);
+    }
+    reconcileCatRooms(now);
+    renderCats();
+    renderZoneTabs();
+    renderHud();
+    if (activeDrawer === 'cats') renderDrawerContent();
+    showToast(mode === 'custom'
+      ? '☑️ Режим «Свой состав»: отметь котиков галочкой, остальные отдыхают в саду (бонусы идут!).'
+      : '🔄 Режим «Живая ротация»: котики сами гуляют по комнатам (до 4 в комнате), любимчики ⭐ всегда на виду!');
+    saveState();
+  }
+
+  function toggleFavoriteCat(catId) {
+    if (!CATS[catId]) return;
+    if (!Array.isArray(state.favoriteCats)) state.favoriteCats = [];
+    const idx = state.favoriteCats.indexOf(catId);
+    if (idx !== -1) {
+      state.favoriteCats.splice(idx, 1);
+      showToast(`☆ ${CATS[catId].name} снят${CATS[catId].female ? 'а' : ''} с закрепа любимчиков.`);
+    } else {
+      if (state.favoriteCats.length >= MAX_FAV_CATS) {
+        showToast(`Можно закрепить до ${MAX_FAV_CATS} любимчиков ⭐ — сначала сними звёздочку с одного из них.`);
+        return;
+      }
+      state.favoriteCats.push(catId);
+      const cState = state.cats[catId];
+      if (cState && cState.room === CAT_GARDEN_ROOM) {
+        summonCatToRoom(catId, state.currentZone, { silent: true });
+      }
+      showToast(`⭐ ${CATS[catId].name} теперь любимчик — всегда на виду в комнатах!`);
+    }
+    reconcileCatRooms(Date.now());
+    renderCats();
+    renderZoneTabs();
+    if (activeDrawer === 'cats') renderDrawerContent();
+    saveState();
+  }
+
+  function toggleSquadCat(catId) {
+    if (!CATS[catId]) return;
+    const now = Date.now();
+    if (!Array.isArray(state.activeSquadCats)) state.activeSquadCats = [];
+    const idx = state.activeSquadCats.indexOf(catId);
+    if (idx !== -1) {
+      state.activeSquadCats.splice(idx, 1);
+      if (state.cats[catId]?.permanent && !isCatCafePetting(catId, now)) {
+        state.cats[catId].room = CAT_GARDEN_ROOM;
+      }
+      showToast(`🌿 ${CATS[catId].name} пош${CATS[catId].female ? 'ла' : 'ёл'} отдохнуть в сад (бонусы и монетки активны!).`);
+    } else {
+      state.activeSquadCats.push(catId);
+      summonCatToRoom(catId, state.currentZone, { silent: true });
+      showToast(`☑️ ${CATS[catId].name} снова в доме — ждёт тебя в «${ZONES[getCatRoom(catId, now)].name}»!`);
+    }
+    reconcileCatRooms(now);
+    renderCats();
+    renderZoneTabs();
+    renderHud();
+    if (activeDrawer === 'cats') renderDrawerContent();
+    saveState();
+  }
+
   function tickCatWandering(now = Date.now()) {
-    let moved = false;
-    let curRoomChanged = false;
-    let enteredCurrentRoom = false;
     const curRoom = state.currentZone || 'greenhouse';
+    const beforeInCur = new Set(
+      Object.keys(CATS).filter((id) => isCatUnlocked(id) && isCatPresent(id, now) && getCatRoom(id, now) === curRoom)
+    );
+    let moved = reconcileCatRooms(now);
+    const mode = state.catDisplayMode === 'custom' ? 'custom' : 'rotate';
+
     Object.keys(CATS).forEach((id) => {
       const cState = state.cats[id];
       if (!cState || !cState.permanent || !isCatUnlocked(id)) return;
-      if (!ZONE_IDS.includes(cState.room)) {
-        const prevRoom = cState.room;
-        cState.room = ZONE_IDS[Math.floor(Math.random() * ZONE_IDS.length)];
-        moved = true;
-        if (prevRoom === curRoom || cState.room === curRoom) curRoomChanged = true;
-      }
+      if (isCatCafePetting(id, now)) return;
+      if (mode === 'custom' && !isCatInSquad(id)) return;
+      if ((cState.pinnedUntil || 0) > now) return;
+
       if (!cState.nextMoveAt) {
-        cState.nextMoveAt = now + (90 + Math.random() * 150) * 1000;
+        cState.nextMoveAt = now + CAT_ROTATE_MIN_MS + Math.random() * (CAT_ROTATE_MAX_MS - CAT_ROTATE_MIN_MS);
         return;
       }
-      if (now >= cState.nextMoveAt) {
-        const prevRoom = cState.room;
-        const others = ZONE_IDS.filter((z) => z !== cState.room);
-        cState.room = others[Math.floor(Math.random() * others.length)];
-        cState.nextMoveAt = now + (150 + Math.random() * 150) * 1000; // 2.5 - 5 min
+      if (now < cState.nextMoveAt) return;
+
+      cState.nextMoveAt = now + CAT_ROTATE_MIN_MS + Math.random() * (CAT_ROTATE_MAX_MS - CAT_ROTATE_MIN_MS);
+      const curCatRoom = getCatRoom(id, now);
+      if (curCatRoom === CAT_GARDEN_ROOM) return;
+
+      // In rotation mode, if there are permanent cats resting in garden and this cat is NOT a favorite, swap one in!
+      if (mode === 'rotate' && !isCatFavorite(id)) {
+        const resting = Object.keys(CATS).filter(
+          (oid) => oid !== id && isCatUnlocked(oid) && state.cats[oid]?.permanent && getCatRoom(oid, now) === CAT_GARDEN_ROOM
+        );
+        if (resting.length > 0 && Math.random() < 0.55) {
+          const incoming = resting[Math.floor(Math.random() * resting.length)];
+          state.cats[incoming].room = curCatRoom;
+          state.cats[incoming].nextMoveAt = now + CAT_ROTATE_MIN_MS + Math.random() * (CAT_ROTATE_MAX_MS - CAT_ROTATE_MIN_MS);
+          cState.room = CAT_GARDEN_ROOM;
+          moved = true;
+          return;
+        }
+      }
+
+      // Otherwise stroll into another room that has free capacity (< MAX_CATS_PER_ROOM)
+      const counts = getRoomCatCounts(now, id);
+      const openOthers = ZONE_IDS.filter((z) => z !== curCatRoom && counts[z] < MAX_CATS_PER_ROOM);
+      if (openOthers.length > 0) {
+        cState.room = openOthers[Math.floor(Math.random() * openOthers.length)];
         moved = true;
-        if (prevRoom === curRoom || cState.room === curRoom) curRoomChanged = true;
-        if (cState.room === curRoom) enteredCurrentRoom = true;
       }
     });
+
     if (moved) {
-      // Only re-render cats DOM if a cat actually entered or left the visible room (prevents animation snap!)
+      reconcileCatRooms(now);
+      const afterInCur = new Set(
+        Object.keys(CATS).filter((id) => isCatUnlocked(id) && isCatPresent(id, now) && getCatRoom(id, now) === curRoom)
+      );
+      let curRoomChanged = beforeInCur.size !== afterInCur.size;
+      let enteredCurrentRoom = false;
+      afterInCur.forEach((id) => {
+        if (!beforeInCur.has(id)) {
+          curRoomChanged = true;
+          enteredCurrentRoom = true;
+        }
+      });
       if (curRoomChanged) renderCats();
       renderZoneTabs();
       renderHud();
@@ -5919,10 +6230,8 @@
         return;
       }
 
-      // Physically bring the cat right into the Café so the guest pets them here!
-      cState.room = 'cafe';
-      cState.cafeVisitUntil = now + 7 * 60 * 1000;
-      cState.nextMoveAt = Math.max(cState.nextMoveAt || 0, now + 7 * 60 * 1000);
+      // Physically bring the cat right into the Café (even from garden/other room!) while respecting room cap
+      summonCatToRoom(catId, 'cafe', { silent: true, cafeVisitMs: 7 * 60 * 1000 });
 
       const friendLvl = state.cafe.friendship[guest.id] || 0;
       const tip = Math.round(16 * (1 + Math.min(5, friendLvl) * 0.1 + (guest.tipBonus || 0)) * getCafeTipMultiplier() * getQuizCoinMultiplier());
@@ -6899,8 +7208,7 @@
   // ===== Render Cats inside Active Room =====
   function getCatActiveSpot(catId, roomIndex = 0, zoneOverride = null) {
     const zone = zoneOverride || getPreviewRoom();
-    if (zone === 'greenhouse') return CATS[catId].spot;
-    const list = ROOM_CAT_SPOTS[zone] || ROOM_CAT_SPOTS.home;
+    const list = ROOM_CAT_SPOTS[zone] || ROOM_CAT_SPOTS.greenhouse;
     return list[roomIndex % list.length];
   }
 
@@ -6908,20 +7216,22 @@
     const now = Date.now();
     catsLayerEl.innerHTML = '';
     const zone = zoneOverride || getPreviewRoom();
-    let roomIdx = 0;
+    const visibleCats = Object.values(CATS).filter(
+      (cat) => isCatUnlocked(cat.id) && isCatPresent(cat.id, now) && getCatRoom(cat.id, now) === zone
+    );
 
-    Object.values(CATS).forEach((cat) => {
-      if (!isCatUnlocked(cat.id) || !isCatPresent(cat.id, now)) return;
-      if (getCatRoom(cat.id) !== zone) return;
+    visibleCats.forEach((cat, roomIdx) => {
       const cState = state.cats[cat.id];
       const spot = getCatActiveSpot(cat.id, roomIdx, zone);
-      roomIdx += 1;
+      const bottomNum = parseFloat(spot.bottom) || 10;
 
       const spotEl = document.createElement('div');
       spotEl.className = 'cat-spot';
       spotEl.style.left = spot.left;
       spotEl.style.bottom = spot.bottom;
       spotEl.style.width = spot.width;
+      // Subtle 2.5D depth sorting strictly below sunbeams (17) & light wash (18)
+      spotEl.style.zIndex = String(bottomNum >= 20 ? 12 : (bottomNum >= 12 ? 13 : 14));
       spotEl.dataset.catId = cat.id;
 
       const canPetGift = !cState.sulking && now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
@@ -6932,7 +7242,7 @@
         ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
         <div class="cat-sprite-wrap">
           <div class="cat-ground-shadow" aria-hidden="true"></div>
-          <img class="cat-sprite" style="animation-delay:-${(roomIdx * 0.85).toFixed(2)}s" src="${cState.sulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" draggable="false" />
+          <img class="cat-sprite" style="animation-delay:-${((roomIdx + 1) * 0.85).toFixed(2)}s" src="${cState.sulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" draggable="false" />
         </div>
         <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`}</div>
       `;
@@ -7041,6 +7351,7 @@
     }
     const stayMinutes = 60 + state.upgrades.cozyCushions * 10;
     cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
+    summonCatToRoom(catId, state.currentZone, { silent: true });
     openTreatCatId = null;
     addXp(18);
     SFX.sunburst();
@@ -7134,6 +7445,7 @@
 
     const stayMinutes = eff.stayMin + state.upgrades.cozyCushions * 10;
     cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
+    summonCatToRoom(catId, state.currentZone, { silent: true });
     openTreatCatId = null;
 
     addXp(eff.xp);
@@ -7180,6 +7492,8 @@
 
     const stayMinutes = 35 + state.upgrades.cozyCushions * 10;
     cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
+    summonCatToRoom(catId, state.currentZone, { silent: true });
+    const landedZone = getCatRoom(catId, now);
     SFX.pet();
     if (window.ConservatoryMusic && state.musicOn) {
       if (typeof window.ConservatoryMusic.playCatArrival === 'function') {
@@ -7188,9 +7502,10 @@
         window.ConservatoryMusic.playCozyPurr(true);
       }
     }
-    showToast(`🐱 ${cat.name} приш${cat.female ? 'ла' : 'ёл'} в оранжерею на ${stayMinutes} мин!`);
+    showToast(`🐱 ${cat.name} приш${cat.female ? 'ла' : 'ёл'} в «${ZONES[landedZone]?.name || 'Оранжерею'}» на ${stayMinutes} мин!`);
     renderHud();
     renderCats();
+    renderZoneTabs();
     checkAchievementToast();
     renderDrawerContent();
     saveState();
@@ -7390,16 +7705,59 @@
       `;
       drawerBodyEl.appendChild(catTimerCard);
 
-      Object.values(CATS)
-        .filter((cat) => isCatUnlocked(cat.id))
+      // Cat Room Display Mode Switcher (Living Rotation + Favorites vs Custom Squad, cap 4/room)
+      reconcileCatRooms(now);
+      const catMode = state.catDisplayMode === 'custom' ? 'custom' : 'rotate';
+      const unlockedCatsList = Object.values(CATS).filter((cat) => isCatUnlocked(cat.id));
+      const inRoomsCount = unlockedCatsList.filter((c) => isCatPresent(c.id, now) && ZONE_IDS.includes(getCatRoom(c.id, now))).length;
+      const inGardenCount = unlockedCatsList.filter((c) => state.cats[c.id]?.permanent && getCatRoom(c.id, now) === CAT_GARDEN_ROOM).length;
+      const favCount = (state.favoriteCats || []).filter((id) => isCatUnlocked(id)).length;
+
+      const modeCard = document.createElement('div');
+      modeCard.className = 'cats-mode-bar';
+      modeCard.innerHTML = `
+        <div class="cats-mode-pills">
+          <button type="button" class="cats-mode-pill ${catMode === 'rotate' ? 'active' : ''}" data-cat-mode="rotate">
+            🔄 Живая ротация
+          </button>
+          <button type="button" class="cats-mode-pill ${catMode === 'custom' ? 'active' : ''}" data-cat-mode="custom">
+            ☑️ Свой состав
+          </button>
+        </div>
+        <div class="cats-mode-meta">
+          <span>🐾 В комнатах: <strong>${inRoomsCount}</strong> (до ${MAX_CATS_PER_ROOM}/комнату)</span>
+          <span>🌿 В саду: <strong>${inGardenCount}</strong></span>
+          ${catMode === 'rotate' ? `<span>⭐ Любимчики: <strong>${favCount}/${MAX_FAV_CATS}</strong></span>` : ''}
+        </div>
+        <div class="cats-mode-hint">
+          ${catMode === 'rotate'
+            ? 'Котики сами гуляют по комнатам и отдыхают в саду, не толпясь. Нажми ☆, чтобы любимчик всегда оставался на виду!'
+            : 'Отмечай галочкой, кто гуляет в комнатах, а кто отдыхает в саду. Бонусы и монетки идут от всех постоянных котов!'}
+        </div>
+      `;
+      modeCard.querySelectorAll('[data-cat-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => setCatDisplayMode(btn.dataset.catMode));
+      });
+      drawerBodyEl.appendChild(modeCard);
+
+      unlockedCatsList
         .sort((a, b) => {
           const sa = state.cats[a.id]?.permanent && state.cats[a.id]?.sulking ? 1 : 0;
           const sb = state.cats[b.id]?.permanent && state.cats[b.id]?.sulking ? 1 : 0;
-          return sb - sa;
+          if (sa !== sb) return sb - sa;
+          const fa = isCatFavorite(a.id) ? 1 : 0;
+          const fb = isCatFavorite(b.id) ? 1 : 0;
+          return fb - fa;
         })
         .forEach((cat) => {
         const cState = state.cats[cat.id];
         const present = isCatPresent(cat.id, now);
+        const catRoom = getCatRoom(cat.id, now);
+        const isInGarden = cState.permanent && catRoom === CAT_GARDEN_ROOM;
+        const zoneObj = ZONE_IDS.includes(catRoom) ? ZONES[catRoom] : null;
+        const isFav = isCatFavorite(cat.id);
+        const inSquad = isCatInSquad(cat.id);
+        const curZoneObj = ZONES[state.currentZone] || ZONES.greenhouse;
         const fav = PLANTS[cat.favPlant];
         const favLabel = fav && isPlantUnlocked(fav.id) ? fav.name : 'редкое лакомство (сюрприз)';
         const treatReady = now - (cState.lastTreatAt || 0) >= CAT_TREAT_COOLDOWN_MS;
@@ -7410,7 +7768,7 @@
         const isPickerOpen = openTreatCatId === cat.id && (isSulking || (treatReady && !cState.permanent));
 
         const card = document.createElement('div');
-        card.className = `item-card cat-card${isSulking ? ' cat-card-sulking' : ''}`;
+        card.className = `item-card cat-card${isSulking ? ' cat-card-sulking' : ''}${isInGarden ? ' cat-card-garden' : ''}`;
         card.innerHTML = `
           <div class="cat-card-top">
             <div class="item-thumb cat-thumb-wrap">
@@ -7418,8 +7776,18 @@
             </div>
             <div class="item-meta">
               <div class="item-title">
-                ${cat.name}
+                <span>${cat.name}</span>
                 <span class="mini-badge">${isSulking ? '😿 Обижен' : `${cState.trust || 0}/${CAT_MAX_TRUST}`}</span>
+                ${catMode === 'rotate' && (cState.permanent || present) ? `
+                  <button type="button" class="cat-fav-btn ${isFav ? 'is-fav' : ''}" data-action="toggle-fav" title="${isFav ? 'Убрать из любимчиков' : 'Закрепить в любимчиках (всегда на виду)'}">
+                    ${isFav ? '⭐' : '☆'}
+                  </button>
+                ` : ''}
+                ${catMode === 'custom' && cState.permanent ? `
+                  <button type="button" class="cat-squad-btn ${inSquad ? 'is-in' : ''}" data-action="toggle-squad" title="${inSquad ? 'Отправить отдыхать в сад' : 'Вернуть в комнаты'}">
+                    ${inSquad ? '☑️ В доме' : '🌿 В саду'}
+                  </button>
+                ` : ''}
               </div>
               <div class="hearts-row" title="Доверие (${cState.trust || 0}/100)">${hearts}</div>
               <div class="item-desc">
@@ -7427,8 +7795,12 @@
               </div>
               <div class="item-desc">
                 ${cState.permanent
-                  ? `<span class="cat-room-chip">📍 Сейчас в: ${ZONES[getCatRoom(cat.id)].icon} ${ZONES[getCatRoom(cat.id)].name}</span> · ${isSulking ? 'ждёт вкусняшку' : '🏡 живёт навсегда'}`
-                  : present ? `✨ В гостях ещё ${formatDuration(cState.presentUntil - now)} · ❤️ любит: ${favLabel}` : `❤️ Любимое: ${favLabel}`}
+                  ? (isInGarden
+                      ? `<span class="cat-room-chip garden-chip">🌿 Отдыхает в саду</span> · бонусы идут!`
+                      : `<span class="cat-room-chip">📍 Сейчас в: ${zoneObj.icon} ${zoneObj.name}</span> · ${isSulking ? 'ждёт вкусняшку' : '🏡 живёт навсегда'}`)
+                  : present
+                    ? `<span class="cat-room-chip">📍 В: ${zoneObj ? `${zoneObj.icon} ${zoneObj.name}` : '🌿 Оранжерея'}</span> · ещё ${formatDuration(cState.presentUntil - now)} · ❤️ ${favLabel}`
+                    : `❤️ Любимое: ${favLabel}`}
               </div>
               ${cState.permanent ? `
                 <div class="item-actions">
@@ -7437,9 +7809,16 @@
                       ${isPickerOpen ? '✕ Закрыть выбор' : '🍪 Помириться вкусняшкой'}
                     </button>
                   ` : ''}
-                  <button type="button" class="btn-soft small" data-action="visit-cat-room">
-                    Пойти к коту (${ZONES[getCatRoom(cat.id)].icon} ${ZONES[getCatRoom(cat.id)].name}) →
-                  </button>
+                  ${catRoom !== state.currentZone ? `
+                    <button type="button" class="btn-soft small" data-action="summon-here">
+                      🐾 Позвать в ${curZoneObj.icon} ${curZoneObj.name}
+                    </button>
+                  ` : ''}
+                  ${zoneObj && catRoom !== state.currentZone ? `
+                    <button type="button" class="btn-soft small" data-action="visit-cat-room">
+                      К коту (${zoneObj.icon}) →
+                    </button>
+                  ` : ''}
                 </div>
               ` : `
                 <div class="item-actions">
@@ -7449,6 +7828,11 @@
                   <button type="button" class="btn-soft small" data-action="lure-sun" ${state.sunlight >= cat.lureSunCost ? '' : 'disabled'}>
                     Позвать · ${cat.lureSunCost} ☀️
                   </button>
+                  ${present && catRoom !== state.currentZone ? `
+                    <button type="button" class="btn-soft small" data-action="summon-here">
+                      🐾 Сюда (${curZoneObj.icon})
+                    </button>
+                  ` : ''}
                 </div>
               `}
             </div>
@@ -7459,11 +7843,25 @@
         const toggleBtn = card.querySelector('[data-action="toggle-treat"]');
         const sunBtn = card.querySelector('[data-action="lure-sun"]');
         const visitRoomBtn = card.querySelector('[data-action="visit-cat-room"]');
-        if (visitRoomBtn) {
+        const summonBtn = card.querySelector('[data-action="summon-here"]');
+        const favBtn = card.querySelector('[data-action="toggle-fav"]');
+        const squadBtn = card.querySelector('[data-action="toggle-squad"]');
+        if (visitRoomBtn && zoneObj) {
           visitRoomBtn.addEventListener('click', () => {
-            switchZone(getCatRoom(cat.id));
+            switchZone(catRoom);
             closeDrawer();
           });
+        }
+        if (summonBtn) {
+          summonBtn.addEventListener('click', () => {
+            summonCatToRoom(cat.id, state.currentZone);
+          });
+        }
+        if (favBtn) {
+          favBtn.addEventListener('click', () => toggleFavoriteCat(cat.id));
+        }
+        if (squadBtn) {
+          squadBtn.addEventListener('click', () => toggleSquadCat(cat.id));
         }
         if (toggleBtn) {
           toggleBtn.addEventListener('click', () => {

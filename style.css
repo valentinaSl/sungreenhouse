@@ -6110,6 +6110,120 @@ html, body {
   background: linear-gradient(90deg, #b89ae0, #e692b4);
 }
 
+/* Cat Display Mode Switcher & Squad Controls (v96) */
+.cats-mode-bar {
+  margin-bottom: 12px;
+  padding: 11px 12px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fbf7f0, #f5eee2);
+  border: 1.5px solid rgba(198, 174, 146, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cats-mode-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.cats-mode-pill {
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(190, 164, 138, 0.55);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--wood-soft);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+
+.cats-mode-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(168, 126, 98, 0.8);
+}
+
+.cats-mode-pill.active {
+  background: linear-gradient(135deg, #f3c4a8, #e9a9b5);
+  border-color: rgba(196, 120, 134, 0.85);
+  color: #4f2c22;
+  box-shadow: 0 3px 10px rgba(196, 120, 134, 0.25);
+}
+
+.cats-mode-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--wood-soft);
+}
+
+.cats-mode-meta strong {
+  color: var(--wood);
+}
+
+.cats-mode-hint {
+  font-size: 11.2px;
+  line-height: 1.38;
+  color: var(--wood-soft);
+}
+
+.cat-fav-btn {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(206, 172, 128, 0.65);
+  background: rgba(255, 252, 245, 0.92);
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease;
+}
+
+.cat-fav-btn:hover {
+  transform: scale(1.08);
+}
+
+.cat-fav-btn.is-fav {
+  background: linear-gradient(135deg, #fff1c2, #ffe0a3);
+  border-color: rgba(214, 162, 72, 0.85);
+}
+
+.cat-squad-btn {
+  margin-left: auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(154, 186, 150, 0.65);
+  background: rgba(242, 250, 240, 0.92);
+  color: #426444;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease;
+}
+
+.cat-squad-btn.is-in {
+  background: linear-gradient(135deg, #dff2d8, #c8e6c2);
+  border-color: rgba(110, 160, 108, 0.85);
+  color: #2c4e2e;
+}
+
+.cat-card-garden {
+  opacity: 0.9;
+  background: linear-gradient(145deg, #f9faf6, #f2f5ed);
+}
+
+.cat-room-chip.garden-chip {
+  background: rgba(220, 242, 214, 0.78);
+  border-color: rgba(132, 178, 126, 0.55);
+  color: #365a38;
+}
+
 .cats-timer-hint {
   font-size: 11px;
   font-weight: 600;
