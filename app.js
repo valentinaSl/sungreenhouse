@@ -807,7 +807,7 @@
         { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=88', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
-        { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=88', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
+        { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=91', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
         { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=88', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
         { id: 'butterflies_cafe', name: 'Бабочки за окнами', price: 160, img: './assets/decor-butterfly-blue.png?v=88', desc: 'Акварельные пастельные бабочки, плавно порхающие у светлых окон кафешки.' },
         { id: 'fairy_lights_cafe', name: 'Огоньки звёздной гирлянды', price: 310, icon: '✨', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#fff4c2,#f2d8ff)', desc: 'Волшебные тёплые огоньки и звёздные блики под потолком.' }

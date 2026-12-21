@@ -314,7 +314,7 @@ html, body {
 .decor-prop.room-bouquets-wreath { top: 21.8%; left: 47.0%; width: 9.2%; transform: translateX(-50%) perspective(620px) rotateY(12deg); z-index: 10; opacity: 0.96; filter: var(--scene-light-filter) drop-shadow(0 5px 10px rgba(94, 72, 52, 0.20)); }
 .decor-prop.room-kitchen-cakestand { left: 51.94%; top: 45.56%; width: 10.88%; height: 17.56%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.room-kitchen-herbs { left: 32.00%; top: 10.89%; width: 14.50%; height: 19.22%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
-.decor-prop.room-cafe-menu { left: 37.13%; top: 21.78%; width: 9.88%; height: 19.00%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.room-cafe-menu { left: 36.80%; top: 20.50%; width: 11.40%; height: 22.70%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.room-cafe-lamp { left: 10.19%; top: 42.00%; width: 6.69%; height: 19.22%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.room-home-plush { left: 85.2%; bottom: 26.8%; width: 10.8%; transform: translateX(-50%); z-index: 11; filter: var(--scene-light-filter) drop-shadow(0 6px 12px rgba(74, 52, 36, 0.22)); }
 .decor-prop.room-home-books { left: 54.8%; bottom: 29.0%; width: 7.4%; transform: translateX(-50%); z-index: 12; filter: var(--scene-light-filter) drop-shadow(0 5px 10px rgba(74, 52, 36, 0.22)); }
