@@ -1179,22 +1179,22 @@
   };
 
   const HERO_OUTFITS = [
-    { id: 'cozy',    name: 'Уютный свитер',        badge: '☕ Уютный свитер',  price: 0,   css: 'outfit-cozy',    img: './assets/avatar-outfit-cozy.png?v=90',    desc: 'Тёплый кремовый вязаный свитер, розовая юбка, пушистые тапочки и кружка чая.' },
-    { id: 'florist', name: 'Фартук флориста',      badge: '🌸 Флорист',       price: 0,   css: 'outfit-florist', img: './assets/avatar-outfit-florist.png?v=90', desc: 'Шалфейный льняной фартук с ножницами, букетик цветов и ботиночки.' },
-    { id: 'barista', name: 'Фартук бариста',       badge: '🥐 Бариста',       price: 0,   css: 'outfit-barista', img: './assets/avatar-outfit-barista.png?v=90', desc: 'Полосатый кофейный фартук, шоколадная юбка, туфельки и чашечка латте.' },
-    { id: 'bonnet',  name: 'Розовый кардиган и платье', badge: '🎀 Нежное платье', price: 95,  css: 'outfit-florist', img: './assets/avatar-outfit-bonnet.png?v=90',  desc: 'Розовый вязаный кардиган поверх кружевного платья, сердечко и тапочки-зайки.' },
-    { id: 'wreath',  name: 'Сарафан с ромашками',  badge: '🌼 Летний сарафан',price: 130, css: 'outfit-cozy',    img: './assets/avatar-outfit-wreath.png?v=90',  desc: 'Солнечный пастельный сарафан с вышитыми ромашками и плетёная корзинка.' },
-    { id: 'star',    name: 'Звёздный кардиган',    badge: '✨ Звёздный образ',price: 175, css: 'outfit-star',    img: './assets/avatar-outfit-star.png?v=90',    desc: 'Сиреневый кардиган со звёздами и луной, лавандовые ботинки и баночка звёздного света.' }
+    { id: 'cozy',    name: 'Уютный свитер',        badge: '☕ Уютный свитер',  price: 0,   css: 'outfit-cozy',    img: './assets/avatar-outfit-cozy.png?v=97',    desc: 'Тёплый кремовый вязаный свитер, розовая юбка, пушистые тапочки и кружка чая.' },
+    { id: 'florist', name: 'Фартук флориста',      badge: '🌸 Флорист',       price: 0,   css: 'outfit-florist', img: './assets/avatar-outfit-florist.png?v=97', desc: 'Шалфейный льняной фартук с ножницами, букетик цветов и ботиночки.' },
+    { id: 'barista', name: 'Фартук бариста',       badge: '🥐 Бариста',       price: 0,   css: 'outfit-barista', img: './assets/avatar-outfit-barista.png?v=97', desc: 'Полосатый кофейный фартук, шоколадная юбка, туфельки и чашечка латте.' },
+    { id: 'bonnet',  name: 'Розовый кардиган и платье', badge: '🎀 Нежное платье', price: 95,  css: 'outfit-florist', img: './assets/avatar-outfit-bonnet.png?v=97',  desc: 'Розовый вязаный кардиган поверх кружевного платья, сердечко и тапочки-зайки.' },
+    { id: 'wreath',  name: 'Сарафан с ромашками',  badge: '🌼 Летний сарафан',price: 130, css: 'outfit-cozy',    img: './assets/avatar-outfit-wreath.png?v=97',  desc: 'Солнечный пастельный сарафан с вышитыми ромашками и плетёная корзинка.' },
+    { id: 'star',    name: 'Звёздный кардиган',    badge: '✨ Звёздный образ',price: 175, css: 'outfit-star',    img: './assets/avatar-outfit-star.png?v=97',    desc: 'Сиреневый кардиган со звёздами и луной, лавандовые ботинки и баночка звёздного света.' }
   ];
 
   const HERO_HAIRSTYLES = [
-    { id: 'waves',       name: 'Длинные кудряшки',       price: 0,   img: './assets/avatar-hair-waves.png?v=90',       desc: 'Пышные тёмно-каштановые волны и мягкая чёлка.' },
-    { id: 'high_bun',    name: 'Уютный высокий пучок',   price: 0,   img: './assets/avatar-hair-high_bun.png?v=90',    desc: 'Аккуратный пучок на макушке с лёгкими прядками у лица.' },
-    { id: 'buns',        name: 'Два пучка с бантиками',  price: 0,   img: './assets/avatar-hair-buns.png?v=90',        desc: 'Милые двойные пучки, перевязанные розовыми шёлковыми лентами.' },
-    { id: 'bob',         name: 'Пышное каре с заколкой', price: 85,  img: './assets/avatar-hair-bob.png?v=90',         desc: 'Короткое волнистое каре с золотой заколкой-листиком.' },
-    { id: 'braids',      name: 'Косички с ромашками',    price: 105, img: './assets/avatar-hair-braids.png?v=90',      desc: 'Две уютные косички с вплетёнными ромашками и бантиками.' },
-    { id: 'bonnet_hair', name: 'Пушистый розовый чепчик',price: 120, img: './assets/avatar-hair-bonnet_hair.png?v=90', desc: 'Вязаный розовый чепчик на завязках с мягкими локонами.' },
-    { id: 'beret_hair',  name: 'Звёздный сиреневый берет',price: 150, img: './assets/avatar-hair-beret_hair.png?v=90', desc: 'Сказочный сиреневый берет с золотым полумесяцем и звёздочками.' }
+    { id: 'waves',       name: 'Длинные кудряшки',       price: 0,   img: './assets/avatar-hair-waves.png?v=97',       desc: 'Пышные тёмно-каштановые волны и мягкая чёлка.' },
+    { id: 'high_bun',    name: 'Уютный высокий пучок',   price: 0,   img: './assets/avatar-hair-high_bun.png?v=97',    desc: 'Аккуратный пучок на макушке с лёгкими прядками у лица.' },
+    { id: 'buns',        name: 'Два пучка с бантиками',  price: 0,   img: './assets/avatar-hair-buns.png?v=97',        desc: 'Милые двойные пучки, перевязанные розовыми шёлковыми лентами.' },
+    { id: 'bob',         name: 'Пышное каре с заколкой', price: 85,  img: './assets/avatar-hair-bob.png?v=97',         desc: 'Короткое волнистое каре с золотой заколкой-листиком.' },
+    { id: 'braids',      name: 'Косички с ромашками',    price: 105, img: './assets/avatar-hair-braids.png?v=97',      desc: 'Две уютные косички с вплетёнными ромашками и бантиками.' },
+    { id: 'bonnet_hair', name: 'Пушистый розовый чепчик',price: 120, img: './assets/avatar-hair-bonnet_hair.png?v=97', desc: 'Вязаный розовый чепчик на завязках с мягкими локонами.' },
+    { id: 'beret_hair',  name: 'Звёздный сиреневый берет',price: 150, img: './assets/avatar-hair-beret_hair.png?v=97', desc: 'Сказочный сиреневый берет с золотым полумесяцем и звёздочками.' }
   ];
 
   function renderAvatarCompositeHtml(outfitId, hairId, extraClass = '') {
