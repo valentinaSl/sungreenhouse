@@ -6,11 +6,11 @@
   <title>Солнечная оранжерея</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
-  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=151" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=152" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=151" />
+  <link rel="stylesheet" href="./style.css?v=152" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -444,6 +444,20 @@
       </div>
     </div>
 
+    <!-- Modal: Café Chalkboard — Dish of the Day, Theme Day & Weekend Wandering Merchant (v152) -->
+    <div class="modal-backdrop" id="cafeBoardModal" hidden>
+      <div class="modal-card cafe-board-modal-card" role="dialog" aria-modal="true" aria-labelledby="cafeBoardModalTitle">
+        <div class="modal-head">
+          <div>
+            <h2 id="cafeBoardModalTitle">📋 Меловая доска кафе</h2>
+            <p class="modal-sub" id="cafeBoardModalSub">Блюдо дня, тематический день и витрина Бродячего торговца по выходным</p>
+          </div>
+          <button type="button" class="drawer-close" id="closeCafeBoardModalBtn" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="cafe-board-modal-body" id="cafeBoardModalBody"></div>
+      </div>
+    </div>
+
     <!-- Level Progress & Upcoming Rewards Popover -->
     <div class="level-popover" id="levelPopover" hidden>
       <div class="popover-head">
@@ -525,6 +539,6 @@
   </div>
 
   <script src="./music.js?v=146"></script>
-  <script src="./app.js?v=151"></script>
+  <script src="./app.js?v=152"></script>
 </body>
 </html>

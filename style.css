@@ -8808,3 +8808,404 @@ html, body {
   border-radius: 2px;
   display: block;
 }
+
+/* ==========================================================================
+   v152: Interactive Café Chalkboard, Theme Days, Weekend Merchant,
+         Recipe Mastery, Masterpiece Badges, Spaced Repetition & Cook Filter
+   ========================================================================== */
+
+/* Interactive Dry-Pencil Chalkboard on Café Wall (between Window 3 & Window 4 — 100% unobstructed!) */
+.cafe-daily-board-hotspot {
+  position: absolute;
+  left: 85.3%;
+  top: 41.2%;
+  width: 6.4%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cafe-daily-board-hotspot:hover,
+.cafe-daily-board-hotspot:focus-visible {
+  transform: translate(-50%, -52%) scale(1.06);
+  outline: none;
+}
+
+.cafe-daily-board-hotspot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: var(--scene-light-filter) drop-shadow(0 4px 8px rgba(74, 52, 34, 0.24));
+  pointer-events: none;
+}
+
+.cafe-board-pill {
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #5b3a24;
+  background: rgba(255, 250, 241, 0.94);
+  border: 1px solid rgba(202, 160, 122, 0.65);
+  box-shadow: 0 3px 8px rgba(84, 56, 36, 0.16);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.cafe-daily-board-hotspot.has-merchant .cafe-board-pill {
+  background: linear-gradient(135deg, #fff4d6, #fde1b0);
+  border-color: rgba(204, 146, 74, 0.8);
+  color: #6a3d14;
+}
+
+/* Merchant-Exclusive Room Decor Props (NEVER in regular shop or chests!) */
+.decor-prop.decor-gh-merchant-clock {
+  left: 11.4%;
+  top: 32.8%;
+  width: 5.0%;
+  height: auto;
+  z-index: 6;
+}
+.scene-stage.modular-room-v2 .decor-gh-merchant-clock {
+  z-index: 6;
+}
+
+.decor-prop.room-cafe-merchant-teapot {
+  left: 38.6%;
+  top: 49.0%;
+  width: 5.8%;
+  height: auto;
+  transform: none;
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 4px 8px rgba(72, 50, 34, 0.2));
+}
+
+.decor-prop.room-kitchen-merchant-suncatcher {
+  left: 35.8%;
+  top: 13.8%;
+  width: 5.6%;
+  height: auto;
+  transform: none;
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 3px 6px rgba(80, 58, 36, 0.18));
+}
+
+/* Café Board & Weekend Merchant Modal */
+.cafe-board-modal-card {
+  width: min(560px, 94vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cafe-board-modal-body {
+  overflow-y: auto;
+  padding: 6px 2px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.board-special-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fffdf8, #f9efe1);
+  border: 1.5px solid rgba(208, 168, 126, 0.48);
+  box-shadow: 0 6px 18px rgba(102, 72, 48, 0.08);
+}
+
+.board-special-card.is-theme {
+  background: linear-gradient(135deg, #fdfaf5, #f2e8f7);
+  border-color: rgba(176, 148, 198, 0.45);
+}
+
+.board-special-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(206, 170, 136, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 32px;
+  overflow: hidden;
+}
+
+.board-special-thumb img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
+
+.board-special-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.board-special-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9b6a42;
+  margin-bottom: 2px;
+}
+
+.board-special-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #4b3122;
+  line-height: 1.15;
+}
+
+.board-special-desc {
+  font-size: 12.6px;
+  color: #6b4e3c;
+  margin-top: 4px;
+  line-height: 1.38;
+}
+
+.board-special-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.merchant-hero-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff9ee, #f3e6d0);
+  border: 1.5px solid rgba(196, 152, 98, 0.48);
+}
+
+.merchant-hero-banner img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: rgba(255, 252, 245, 0.72);
+  padding: 3px;
+}
+
+.merchant-hero-meta h3 {
+  margin: 0 0 3px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 21px;
+  color: #4b3122;
+}
+
+.merchant-hero-meta p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #6b4e3c;
+  line-height: 1.36;
+}
+
+.merchant-exclusive-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.6px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #efe4fa, #f9e4ce);
+  color: #673d7c;
+  border: 1px solid rgba(164, 122, 186, 0.45);
+}
+
+/* Stove «Можно приготовить сейчас» Filter Bar & Mastery / Dish-of-Day Chips */
+.cook-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  margin: 2px 0 10px;
+  border-radius: 14px;
+  background: rgba(255, 250, 243, 0.92);
+  border: 1px solid rgba(206, 168, 134, 0.42);
+}
+
+.cook-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12.8px;
+  font-weight: 800;
+  color: #543726;
+  user-select: none;
+}
+
+.cook-filter-toggle input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #689f63;
+  cursor: pointer;
+}
+
+.cook-filter-count {
+  font-size: 11.8px;
+  font-weight: 700;
+  color: #82624c;
+}
+
+.cook-empty-filter-box {
+  grid-column: 1 / -1;
+  padding: 16px;
+  border-radius: 16px;
+  text-align: center;
+  background: rgba(255, 251, 244, 0.92);
+  border: 1px dashed rgba(196, 158, 126, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cook-empty-filter-box p {
+  margin: 0;
+  font-size: 12.8px;
+  color: #6d4f3d;
+}
+
+.mastery-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.8px;
+  font-weight: 800;
+  background: rgba(255, 241, 198, 0.92);
+  color: #875512;
+  border: 1px solid rgba(218, 168, 76, 0.55);
+}
+
+.masterpiece-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.8px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff5d4, #ffe1a8);
+  color: #7d480a;
+  border: 1px solid rgba(220, 158, 56, 0.62);
+}
+
+.dod-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.6px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffe9df, #ffd8cc);
+  color: #8f3524;
+  border: 1px solid rgba(216, 120, 96, 0.52);
+}
+
+/* Chest Spaced Repetition Review Badge */
+.chest-sr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  font-size: 11.4px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f3e7ff, #ffeccc);
+  color: #653c88;
+  border: 1px solid rgba(164, 124, 202, 0.52);
+}
+
+/* Weekly Mini-Goals Cards inside «🎁 Сундуки → 📅 Цели недели» */
+.weekly-header-bar {
+  padding: 10px 12px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #fffdf8, #f7ecdd);
+  border: 1px solid rgba(206, 168, 134, 0.44);
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.weekly-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.8px;
+  font-weight: 800;
+  color: #533625;
+}
+
+.weekly-timer-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(196, 158, 126, 0.42);
+  color: #7d573c;
+}
+
+.weekly-bonus-card {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff7e2, #f8e4f6);
+  border: 1.5px solid rgba(206, 154, 114, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.weekly-bonus-card strong {
+  display: block;
+  font-size: 13px;
+  color: #553420;
+}
+
+.weekly-bonus-card span {
+  font-size: 11.6px;
+  color: #775540;
+}
+
+.cafe-order-dod-tag {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: #ffe7dc;
+  color: #8f3524;
+  border: 1px solid rgba(214, 118, 96, 0.45);
+}
