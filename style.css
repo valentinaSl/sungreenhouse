@@ -230,15 +230,52 @@ html, body {
   opacity: 1;
 }
 
-.lamp-glow-layer {
+.lamp-shadow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 18;
+  mix-blend-mode: multiply;
+  overflow: hidden;
+  opacity: 0;
+  background: radial-gradient(ellipse 76% 72% at 50% 48%, rgba(46, 30, 44, 0) 36%, rgba(44, 28, 44, 0.14) 70%, rgba(34, 20, 38, 0.30) 100%);
+  transition: opacity 0.55s ease;
+}
+
+.scene-stage.cozy-lamps-lit .lamp-shadow-layer {
+  opacity: 1;
+}
+
+.scene-stage.cozy-lamps-lit.home-mood-starry .lamp-shadow-layer,
+.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-shadow-layer,
+.scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .lamp-shadow-layer {
+  background: radial-gradient(ellipse 74% 70% at 50% 48%, rgba(32, 22, 46, 0) 34%, rgba(28, 18, 44, 0.22) 70%, rgba(20, 14, 38, 0.40) 100%);
+}
+
+.lamp-warm-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 19;
+  mix-blend-mode: soft-light;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.scene-stage.cozy-lamps-lit .lamp-warm-layer {
+  opacity: 1;
+}
+
+.lamp-glow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
   mix-blend-mode: screen;
   overflow: hidden;
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.55s ease;
 }
 
 .scene-stage.cozy-lamps-lit .lamp-glow-layer {
@@ -250,8 +287,8 @@ html, body {
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.55s ease;
-  background: radial-gradient(ellipse 68% 58% at 50% 34%, rgba(255, 228, 152, 0.24) 0%, rgba(255, 194, 102, 0.12) 48%, rgba(255, 174, 78, 0) 82%);
+  transition: opacity 0.6s ease;
+  background: radial-gradient(ellipse 64% 56% at 50% 44%, rgba(255, 192, 92, 0.52) 0%, rgba(246, 142, 52, 0.26) 44%, rgba(226, 98, 28, 0) 76%);
 }
 
 .scene-stage.cozy-lamps-lit .room-switch-ambient-glow {
@@ -261,7 +298,129 @@ html, body {
 .scene-stage.cozy-lamps-lit.home-mood-starry .room-switch-ambient-glow,
 .scene-stage.cozy-lamps-lit.theme-midnight_fireflies .room-switch-ambient-glow,
 .scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .room-switch-ambient-glow {
-  background: radial-gradient(ellipse 72% 62% at 50% 36%, rgba(255, 224, 138, 0.34) 0%, rgba(255, 188, 92, 0.17) 50%, rgba(255, 166, 68, 0) 84%);
+  background: radial-gradient(ellipse 68% 60% at 50% 44%, rgba(255, 188, 86, 0.68) 0%, rgba(244, 134, 46, 0.36) 44%, rgba(222, 92, 24, 0) 78%);
+}
+
+/* Feather-soft warm amber-honey light pools cast onto wood, floors, tables & foliage (zero hard circle edges!) */
+.warm-light-pool {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(255, 206, 108, 0.96) 0%,
+    rgba(255, 162, 64, 0.74) 24%,
+    rgba(242, 118, 38, 0.40) 46%,
+    rgba(222, 86, 22, 0.14) 62%,
+    rgba(210, 74, 18, 0) 72%
+  );
+  animation: warmPoolBreathe 4.2s ease-in-out infinite alternate;
+}
+
+.warm-light-pool.pool-candle {
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(255, 210, 110, 0.95) 0%,
+    rgba(255, 152, 54, 0.68) 26%,
+    rgba(236, 104, 28, 0.32) 48%,
+    rgba(214, 78, 18, 0.10) 62%,
+    rgba(200, 68, 14, 0) 72%
+  );
+}
+
+.warm-light-pool.pool-overhead {
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 62% 68% at 50% 14%,
+    rgba(255, 198, 96, 0.86) 0%,
+    rgba(250, 144, 52, 0.48) 34%,
+    rgba(230, 100, 28, 0.18) 58%,
+    rgba(216, 82, 20, 0) 76%
+  );
+}
+
+@keyframes warmPoolBreathe {
+  0%   { opacity: 0.88; }
+  100% { opacity: 1; }
+}
+
+/* Delicate pinpoint warm fairy lights & candle flames (like warm storybook fairy bulbs — zero milky white glare!) */
+.soft-spark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle,
+    rgba(255, 244, 204, 0.92) 0%,
+    rgba(255, 212, 126, 0.72) 14%,
+    rgba(255, 154, 58, 0.42) 32%,
+    rgba(236, 102, 28, 0.16) 52%,
+    rgba(218, 82, 20, 0) 70%
+  );
+  animation: sparkGentleTwinkle 3.2s ease-in-out infinite alternate;
+}
+
+.soft-spark.is-bottom {
+  transform: translate(-50%, 50%);
+}
+
+.soft-spark.spark-flame {
+  background: radial-gradient(circle at 50% 52%,
+    rgba(255, 248, 214, 0.96) 0%,
+    rgba(255, 206, 112, 0.76) 16%,
+    rgba(252, 146, 48, 0.44) 36%,
+    rgba(232, 96, 24, 0.16) 54%,
+    rgba(212, 76, 18, 0) 70%
+  );
+  animation: sparkFlameFlicker 2.4s ease-in-out infinite alternate;
+}
+
+.soft-spark.spark-star {
+  background: radial-gradient(circle,
+    rgba(255, 246, 208, 0.94) 0%,
+    rgba(255, 204, 108, 0.66) 20%,
+    rgba(248, 142, 48, 0.30) 44%,
+    rgba(230, 94, 24, 0) 70%
+  );
+  animation: sparkGentleTwinkle 2.8s ease-in-out infinite alternate;
+}
+
+.soft-spark.spark-tree-core {
+  background: radial-gradient(circle,
+    rgba(255, 184, 78, 0.34) 0%,
+    rgba(246, 134, 44, 0.20) 32%,
+    rgba(226, 94, 24, 0.08) 54%,
+    rgba(210, 74, 18, 0) 70%
+  );
+  animation: sparkGentleTwinkleBottom 4.0s ease-in-out infinite alternate;
+}
+
+@keyframes sparkGentleTwinkle {
+  0%   { opacity: 0.72; transform: translate(-50%, -50%) scale(0.92); }
+  100% { opacity: 1;    transform: translate(-50%, -50%) scale(1.06); }
+}
+
+.soft-spark.is-bottom {
+  animation-name: sparkGentleTwinkleBottom;
+}
+
+.soft-spark.is-bottom.spark-flame {
+  animation-name: sparkFlameFlickerBottom;
+}
+
+@keyframes sparkGentleTwinkleBottom {
+  0%   { opacity: 0.74; transform: translate(-50%, 50%) scale(0.93); }
+  100% { opacity: 1;    transform: translate(-50%, 50%) scale(1.06); }
+}
+
+@keyframes sparkFlameFlicker {
+  0%   { opacity: 0.80; transform: translate(-50%, -50%) scale(0.94); }
+  50%  { opacity: 0.96; transform: translate(-50%, -51%) scale(1.03); }
+  100% { opacity: 0.88; transform: translate(-50%, -50%) scale(0.98); }
+}
+
+@keyframes sparkFlameFlickerBottom {
+  0%   { opacity: 0.82; transform: translate(-50%, 50%) scale(0.94); }
+  50%  { opacity: 0.98; transform: translate(-50%, 51%) scale(1.04); }
+  100% { opacity: 0.88; transform: translate(-50%, 50%) scale(0.98); }
 }
 
 /* Real In-Scene Vintage Porcelain & Brass Wall Light Switch (v127) */
@@ -534,17 +693,17 @@ html, body {
   100% { transform: translate3d(-10px, 108cqh, 0) rotate(220deg); opacity: 0; }
 }
 
-/* Cozy Warm Lamp, Lantern, Garland & Café Table Candle Lighting (v121 — radiant warm bloom in dimmed/rain/winter/evening moods, off in midnight fireflies!) */
+/* Cozy Warm Lamp, Lantern, Garland & Café Table Candle Lighting (v128 — soft honey-amber storybook pools & delicate warm pinpoints!) */
 .wisteria-lantern-glow {
   position: absolute;
-  width: 18%;
-  height: 34%;
+  width: 8.5%;
+  height: 15%;
   transform: translate(-50%, -26%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 12;
   opacity: 0;
-  background: radial-gradient(circle at 50% 34%, rgba(255, 252, 222, 0.96) 0%, rgba(255, 218, 126, 0.64) 30%, rgba(255, 182, 76, 0.28) 58%, rgba(255, 168, 62, 0) 80%);
+  background: radial-gradient(circle at 50% 42%, rgba(255, 236, 182, 0.86) 0%, rgba(255, 172, 74, 0.50) 24%, rgba(238, 114, 38, 0.20) 48%, rgba(220, 86, 22, 0) 68%);
   transition: opacity 0.65s ease;
 }
 
@@ -552,18 +711,18 @@ html, body {
   position: absolute;
   left: 50%;
   top: 0;
-  width: 96%;
-  height: 52%;
+  width: 98%;
+  height: 50%;
   transform: translateX(-50%);
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(ellipse 68% 72% at 50% 16%, rgba(255, 224, 138, 0.42) 0%, rgba(255, 188, 92, 0.18) 52%, rgba(255, 174, 72, 0) 84%);
+  background: radial-gradient(ellipse 64% 66% at 50% 14%, rgba(255, 186, 86, 0.24) 0%, rgba(244, 132, 46, 0.10) 42%, rgba(224, 92, 24, 0) 70%);
   transition: opacity 0.65s ease;
 }
 
 .garland-ambient-spill.gh-wisteria-spill {
-  height: 54%;
-  background: radial-gradient(ellipse 66% 74% at 52% 20%, rgba(255, 226, 140, 0.38) 0%, rgba(255, 188, 94, 0.17) 52%, rgba(255, 174, 72, 0) 84%);
+  height: 50%;
+  background: radial-gradient(ellipse 64% 66% at 52% 16%, rgba(255, 184, 84, 0.22) 0%, rgba(242, 128, 44, 0.10) 42%, rgba(224, 92, 24, 0) 70%);
 }
 
 .fairy-glow-bloom {
@@ -573,18 +732,18 @@ html, body {
 
 .cafe-candle-bloom {
   position: absolute;
-  width: 16%;
-  height: 24%;
+  width: 7.5%;
+  height: 12%;
   transform: translate(-50%, 50%);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle, rgba(255, 246, 194, 0.78) 0%, rgba(255, 206, 102, 0.48) 32%, rgba(255, 168, 62, 0.20) 58%, rgba(255, 160, 52, 0) 80%);
+  background: radial-gradient(circle, rgba(255, 242, 198, 0.86) 0%, rgba(255, 174, 72, 0.48) 24%, rgba(236, 112, 34, 0.18) 48%, rgba(218, 84, 20, 0) 68%);
   transition: opacity 0.65s ease;
 }
 
 @keyframes cozyLampPulse {
-  0%   { opacity: 0.86; }
+  0%   { opacity: 0.84; }
   100% { opacity: 1; }
 }
 
@@ -604,22 +763,22 @@ html, body {
 }
 
 .scene-stage.cozy-lamps-lit .decor-lantern-glow {
-  left: 23.2%;
-  bottom: 11.5%;
-  width: 26%;
-  height: 39%;
+  left: 23.0%;
+  bottom: 22.8%;
+  width: 9.8%;
+  height: 15.5%;
   opacity: 1;
-  background: radial-gradient(circle at 50% 52%, rgba(255, 252, 220, 0.96) 0%, rgba(255, 214, 114, 0.64) 28%, rgba(255, 176, 68, 0.28) 54%, rgba(255, 162, 54, 0) 80%);
+  background: radial-gradient(circle at 50% 52%, rgba(255, 242, 196, 0.88) 0%, rgba(255, 174, 72, 0.50) 24%, rgba(236, 110, 32, 0.20) 48%, rgba(218, 84, 20, 0) 68%);
   animation: cozyLampPulse 3.1s ease-in-out infinite alternate;
 }
 
 .scene-stage.cozy-lamps-lit .decor-lamp-glow {
   left: 13.5%;
-  bottom: 36.5%;
-  width: 27%;
-  height: 42%;
+  bottom: 44.5%;
+  width: 11.5%;
+  height: 17.5%;
   opacity: 1;
-  background: radial-gradient(circle at 50% 48%, rgba(255, 252, 222, 0.96) 0%, rgba(255, 216, 122, 0.64) 28%, rgba(255, 178, 74, 0.28) 54%, rgba(255, 166, 62, 0) 80%);
+  background: radial-gradient(circle at 50% 48%, rgba(255, 240, 194, 0.86) 0%, rgba(255, 172, 70, 0.48) 26%, rgba(236, 110, 34, 0.20) 50%, rgba(218, 86, 22, 0) 68%);
   animation: cozyLampPulse 3.5s ease-in-out infinite alternate;
 }
 
@@ -673,24 +832,24 @@ html, body {
   position: absolute;
   left: 50%;
   top: 20%;
-  width: 240%;
-  height: 240%;
+  width: 210%;
+  height: 210%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   z-index: 3;
   mix-blend-mode: screen;
   pointer-events: none;
-  opacity: 0.46;
-  background: radial-gradient(circle, rgba(255, 244, 186, 0.78) 0%, rgba(255, 208, 120, 0.34) 45%, rgba(255, 196, 104, 0) 75%);
+  opacity: 0.42;
+  background: radial-gradient(circle, rgba(255, 240, 192, 0.78) 0%, rgba(255, 168, 68, 0.34) 36%, rgba(232, 102, 28, 0) 68%);
   transition: opacity 0.6s ease, transform 0.6s ease;
   animation: candleFlickerGlow 2.4s ease-in-out infinite alternate;
 }
 
 .scene-stage.cozy-lamps-lit .cafe-candle-glow {
-  width: 440%;
-  height: 440%;
-  opacity: 1;
-  background: radial-gradient(circle, rgba(255, 252, 224, 0.98) 0%, rgba(255, 218, 122, 0.62) 34%, rgba(255, 178, 74, 0.26) 60%, rgba(255, 166, 62, 0) 80%);
+  width: 280%;
+  height: 280%;
+  opacity: 0.92;
+  background: radial-gradient(circle, rgba(255, 244, 202, 0.88) 0%, rgba(255, 176, 74, 0.50) 26%, rgba(236, 110, 34, 0.20) 50%, rgba(218, 84, 20, 0) 68%);
 }
 
 @keyframes candleFlickerGlow {
@@ -1211,16 +1370,16 @@ html, body {
   filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.22));
 }
 
-/* Warm Holiday Tree & Snowman Lantern Glow in #lampGlowLayer */
+/* Delicate Warm Amber Tree & Lantern Aura (no milky bleach — paired with pinpoint tree lights + soft-light pool!) */
 .xmas-tree-glow {
   position: absolute;
-  width: 24%;
-  height: 36%;
+  width: 14%;
+  height: 22%;
   transform: translate(-50%, 50%);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle, rgba(255, 250, 212, 0.92) 0%, rgba(255, 212, 114, 0.56) 32%, rgba(255, 174, 70, 0.22) 58%, rgba(255, 162, 58, 0) 80%);
+  background: radial-gradient(circle, rgba(255, 224, 146, 0.44) 0%, rgba(255, 158, 60, 0.22) 34%, rgba(232, 102, 28, 0.08) 56%, rgba(218, 84, 20, 0) 70%);
   transition: opacity 0.65s ease;
 }
 

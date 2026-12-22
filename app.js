@@ -4209,6 +4209,7 @@
   const sceneBgEl = document.getElementById('sceneBg');
   const decorLayerEl = document.getElementById('decorLayer');
   const fgDecorLayerEl = document.getElementById('fgDecorLayer');
+  const lampWarmLayerEl = document.getElementById('lampWarmLayer');
   const lampGlowLayerEl = document.getElementById('lampGlowLayer');
   const roomWallSwitchEl = document.getElementById('roomWallSwitch');
   const roomWallSwitchImgEl = document.getElementById('roomWallSwitchImg');
@@ -7150,13 +7151,104 @@
     sceneStageEl.classList.toggle('cozy-lamps-lit', isLampsOn);
     sceneStageEl.classList.toggle('room-lamps-switched-off', canUseWallSwitch && !isLampsOn);
 
-    if (lampGlowLayerEl && canUseWallSwitch) {
+    if (lampWarmLayerEl && canUseWallSwitch) {
       const amb = document.createElement('div');
       amb.className = `room-switch-ambient-glow room-switch-ambient-${zone}`;
-      lampGlowLayerEl.appendChild(amb);
+      lampWarmLayerEl.appendChild(amb);
     }
 
     updateRoomWallSwitchUI(zone, canUseWallSwitch, isLampsOn);
+  }
+
+  // Storybook Warm Amber-Honey Light Helpers (v128 — soft-light pools + delicate pinpoint sparks, zero milky glare!)
+  function addWarmPool(leftPct, bottomPct, widthPct, heightPct, variant = '', delay = '0s') {
+    if (!lampWarmLayerEl) return;
+    const el = document.createElement('div');
+    el.className = `warm-light-pool${variant ? ` ${variant}` : ''}`;
+    el.style.left = `${leftPct}%`;
+    if (variant === 'pool-overhead') {
+      el.style.top = `${bottomPct}%`;
+    } else {
+      el.style.bottom = `${bottomPct}%`;
+    }
+    el.style.width = `${widthPct}%`;
+    el.style.height = `${heightPct}%`;
+    el.style.animationDelay = delay;
+    lampWarmLayerEl.appendChild(el);
+  }
+
+  function addSoftSpark(leftPct, posPct, sizePx, variant = '', isBottom = false, delay = '0s') {
+    if (!lampGlowLayerEl) return;
+    const el = document.createElement('span');
+    el.className = `soft-spark${variant ? ` ${variant}` : ''}${isBottom ? ' is-bottom' : ''}`;
+    el.style.left = `${leftPct}%`;
+    if (isBottom) el.style.bottom = `${posPct}%`;
+    else el.style.top = `${posPct}%`;
+    el.style.width = `${sizePx}px`;
+    el.style.height = `${sizePx}px`;
+    el.style.animationDelay = delay;
+    lampGlowLayerEl.appendChild(el);
+  }
+
+  function addTreeFairyLights(centerX, baseBottomY, treeWidthPct) {
+    // Rich warm amber-honey bounce pooling softly over tree, nearby window & wooden floor
+    addWarmPool(centerX, baseBottomY + treeWidthPct * 1.15, treeWidthPct * 3.1, treeWidthPct * 3.4, '', '-0.4s');
+    // Subtle cozy amber inner aura so the tree glows warmly from within (zero milky white fog!)
+    addSoftSpark(centerX, baseBottomY + treeWidthPct * 1.25, Math.round(treeWidthPct * 11), 'spark-tree-core', true, '-0.6s');
+    // Star topper warm golden sparkle (exact aspect-ratio height for 16:9 stage!)
+    addSoftSpark(centerX, baseBottomY + treeWidthPct * 2.34, 30, 'spark-star', true, '-0.2s');
+    // Delicate fairy lights nestled cleanly along pine boughs (keeps every bow & ornament crystal clear!)
+    const pts = [
+      { dx: -0.14, dy: 1.92, sz: 20, d: '0s' },
+      { dx:  0.16, dy: 1.82, sz: 21, d: '-0.7s' },
+      { dx: -0.24, dy: 1.58, sz: 22, d: '-1.3s' },
+      { dx:  0.04, dy: 1.52, sz: 23, d: '-0.4s' },
+      { dx:  0.26, dy: 1.42, sz: 20, d: '-1.9s' },
+      { dx: -0.32, dy: 1.20, sz: 23, d: '-0.9s' },
+      { dx: -0.05, dy: 1.14, sz: 21, d: '-2.1s' },
+      { dx:  0.23, dy: 1.08, sz: 24, d: '-1.5s' },
+      { dx: -0.36, dy: 0.82, sz: 22, d: '-0.3s' },
+      { dx:  0.02, dy: 0.78, sz: 23, d: '-1.1s' },
+      { dx:  0.34, dy: 0.74, sz: 21, d: '-1.7s' }
+    ];
+    pts.forEach((p) => {
+      addSoftSpark(
+        +(centerX + p.dx * treeWidthPct).toFixed(2),
+        +(baseBottomY + p.dy * treeWidthPct).toFixed(2),
+        p.sz,
+        '',
+        true,
+        p.d
+      );
+    });
+  }
+
+  function addPineArchFairyLights(zone) {
+    if (zone === 'ogorod') {
+      addWarmPool(90.5, 24, 34, 34, 'pool-overhead', '-0.3s');
+      [
+        { l: 83.2, t: 31.2, s: 17, d: '0s' },
+        { l: 87.0, t: 30.2, s: 18, d: '-0.8s' },
+        { l: 91.2, t: 30.8, s: 19, d: '-1.5s' },
+        { l: 95.4, t: 31.8, s: 17, d: '-0.4s' }
+      ].forEach((b) => addSoftSpark(b.l, b.t, b.s, '', false, b.d));
+      return;
+    }
+    addWarmPool(50, 0, 96, 54, 'pool-overhead', '-0.2s');
+    const bulbs = zone === 'kitchen'
+      ? [
+          { l: 14.5, t: 10.5, s: 20, d: '0s' },   { l: 23.8, t: 14.2, s: 22, d: '-0.7s' },
+          { l: 34.0, t: 15.6, s: 21, d: '-1.4s' }, { l: 44.8, t: 12.0, s: 23, d: '-0.3s' },
+          { l: 55.6, t: 14.6, s: 22, d: '-1.9s' }, { l: 66.2, t: 15.2, s: 21, d: '-1.1s' },
+          { l: 76.5, t: 13.0, s: 22, d: '-0.5s' }, { l: 85.4, t: 9.8,  s: 20, d: '-1.6s' }
+        ]
+      : [
+          { l: 13.5, t: 13.0, s: 21, d: '0s' },   { l: 22.0, t: 19.2, s: 23, d: '-0.6s' },
+          { l: 31.8, t: 21.8, s: 22, d: '-1.3s' }, { l: 42.5, t: 16.5, s: 24, d: '-0.3s' },
+          { l: 53.0, t: 15.8, s: 23, d: '-1.8s' }, { l: 63.4, t: 21.0, s: 22, d: '-1.0s' },
+          { l: 73.8, t: 19.8, s: 23, d: '-0.5s' }, { l: 84.5, t: 13.5, s: 21, d: '-1.5s' }
+        ];
+    bulbs.forEach((b) => addSoftSpark(b.l, b.t, b.s, '', false, b.d));
   }
 
   const ROOM_WALL_SWITCH_POS = {
@@ -7239,6 +7331,7 @@
     );
     decorLayerEl.innerHTML = '<div class="decor-wall-tint"></div>';
     if (fgDecorLayerEl) fgDecorLayerEl.innerHTML = '';
+    if (lampWarmLayerEl) lampWarmLayerEl.innerHTML = '';
     if (lampGlowLayerEl) lampGlowLayerEl.innerHTML = '';
     const glowHost = lampGlowLayerEl || decorLayerEl;
 
@@ -7281,19 +7374,15 @@
         img.src = './assets/decor-xmas-arch.png?v=125';
         img.alt = '';
         decorLayerEl.appendChild(img);
-        const archSpill = document.createElement('div');
-        archSpill.className = 'garland-ambient-spill gh-wisteria-spill';
-        glowHost.appendChild(archSpill);
+        addPineArchFairyLights('greenhouse');
       } else if (d.outdoorDecor === 'wisteria') {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-garland';
         img.src = './assets/decor-garland.png?v=92';
         img.alt = '';
         decorLayerEl.appendChild(img);
-        // Warm top lantern light cones & halos when cozy lamps are lit (rain/winter/sunset — never in midnight fireflies!)
-        const wistSpill = document.createElement('div');
-        wistSpill.className = 'garland-ambient-spill gh-wisteria-spill';
-        glowHost.appendChild(wistSpill);
+        // Warm amber-honey overhead pool + delicate warm lantern cores
+        addWarmPool(52, 0, 94, 56, 'pool-overhead', '-0.2s');
         [
           { l: '28.0%', t: '26.5%', d: '0s' },
           { l: '42.0%', t: '19.8%', d: '-0.8s' },
@@ -7353,9 +7442,9 @@
         });
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('woven_rug')) {
-        const glow = document.createElement('div');
-        glow.className = 'decor-lantern-glow';
-        glowHost.appendChild(glow);
+        // Soft rich amber pool on wooden floor & cabinet + delicate flickering flame inside glass lantern
+        addWarmPool(23.2, 24.0, 36, 42, 'pool-candle', '-0.3s');
+        addSoftSpark(23.0, 26.2, 42, 'spark-flame', true, '-0.5s');
         const img = document.createElement('img');
         img.className = 'decor-prop decor-gh-lantern';
         img.src = './assets/decor-gh-lantern.png?v=119';
@@ -7373,11 +7462,7 @@
         decorLayerEl.appendChild(img);
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('xmas_tree_gh')) {
-        const tg = document.createElement('div');
-        tg.className = 'xmas-tree-glow';
-        tg.style.left = '55.5%';
-        tg.style.bottom = '48%';
-        glowHost.appendChild(tg);
+        addTreeFairyLights(55.5, 30.5, 14.5);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-xmas-tree-gh';
         img.src = './assets/decor-xmas-tree.png?v=125';
@@ -7523,30 +7608,28 @@
           `;
           decorLayerEl.appendChild(wrap);
           if (lampGlowLayerEl) {
-            const spill = document.createElement('div');
-            spill.className = 'garland-ambient-spill kitchen-fairy-spill';
-            lampGlowLayerEl.appendChild(spill);
+            addWarmPool(50, 0, 96, 52, 'pool-overhead', '-0.3s');
             const bloomWrap = document.createElement('div');
             bloomWrap.className = 'decor-fairy-svg-wrap fairy-glow-bloom';
             const bloomBulbs = bulbs.map((b) => `
               <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
-                <circle cx="${b.x}" cy="${b.y + 8}" r="88" fill="url(#kitchenFairyBloomWide)" opacity="0.62" />
-                <circle cx="${b.x}" cy="${b.y + 4}" r="42" fill="url(#kitchenFairyBloomCore)" opacity="0.95" />
-                <circle cx="${b.x}" cy="${b.y + 2}" r="4.2" fill="#fffef5" opacity="0.96" />
+                <circle cx="${b.x}" cy="${b.y + 4}" r="36" fill="url(#kitchenFairyBloomWide)" opacity="0.62" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="16" fill="url(#kitchenFairyBloomCore)" opacity="0.92" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="2.6" fill="#fff2cc" opacity="0.94" />
               </g>
             `).join('');
             bloomWrap.innerHTML = `
               <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
                 <defs>
                   <radialGradient id="kitchenFairyBloomCore" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#fffde8" stop-opacity="1" />
-                    <stop offset="38%" stop-color="#ffe08c" stop-opacity="0.72" />
-                    <stop offset="100%" stop-color="#ffba52" stop-opacity="0" />
+                    <stop offset="0%" stop-color="#fff0c4" stop-opacity="0.92" />
+                    <stop offset="36%" stop-color="#ffaa4c" stop-opacity="0.64" />
+                    <stop offset="100%" stop-color="#e46620" stop-opacity="0" />
                   </radialGradient>
                   <radialGradient id="kitchenFairyBloomWide" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ffd97e" stop-opacity="0.54" />
-                    <stop offset="55%" stop-color="#ffae48" stop-opacity="0.22" />
-                    <stop offset="100%" stop-color="#ffae48" stop-opacity="0" />
+                    <stop offset="0%" stop-color="#ffa848" stop-opacity="0.46" />
+                    <stop offset="52%" stop-color="#e86e24" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#d45618" stop-opacity="0" />
                   </radialGradient>
                 </defs>
                 ${bloomBulbs}
@@ -7571,27 +7654,19 @@
             `;
             decorLayerEl.appendChild(cw);
             if (lampGlowLayerEl) {
-              const cb = document.createElement('div');
-              cb.className = 'cafe-candle-bloom';
-              cb.style.left = cSpot.left;
-              cb.style.bottom = cSpot.bloomBottom;
-              cb.style.animationDelay = cSpot.delay;
-              lampGlowLayerEl.appendChild(cb);
+              addWarmPool(parseFloat(cSpot.left), parseFloat(cSpot.bloomBottom) - 1.5, 22, 26, 'pool-candle', cSpot.delay);
+              addSoftSpark(parseFloat(cSpot.left), parseFloat(cSpot.bloomBottom) + 1.2, 34, 'spark-flame', true, cSpot.delay);
             }
           });
           if (lampGlowLayerEl) {
             const extraTableCount = Math.max(0, getUnlockedCafeTableCount() - BASE_CAFE_TABLES);
             const extraCandleBlooms = [
-              { left: '38.2%', bottom: '33.8%', delay: '-0.5s' },
-              { left: '15.1%', bottom: '30.8%', delay: '-1.4s' }
+              { left: 38.2, bottom: 33.8, delay: '-0.5s' },
+              { left: 15.1, bottom: 30.8, delay: '-1.4s' }
             ];
             for (let ex = 0; ex < extraTableCount && ex < extraCandleBlooms.length; ex += 1) {
-              const eb = document.createElement('div');
-              eb.className = 'cafe-candle-bloom';
-              eb.style.left = extraCandleBlooms[ex].left;
-              eb.style.bottom = extraCandleBlooms[ex].bottom;
-              eb.style.animationDelay = extraCandleBlooms[ex].delay;
-              lampGlowLayerEl.appendChild(eb);
+              addWarmPool(extraCandleBlooms[ex].left, extraCandleBlooms[ex].bottom - 1.2, 22, 26, 'pool-candle', extraCandleBlooms[ex].delay);
+              addSoftSpark(extraCandleBlooms[ex].left, extraCandleBlooms[ex].bottom + 1.2, 34, 'spark-flame', true, extraCandleBlooms[ex].delay);
             }
           }
         } else if (pid === 'fairy_lights_cafe') {
@@ -7625,30 +7700,28 @@
           `;
           decorLayerEl.appendChild(wrap);
           if (lampGlowLayerEl) {
-            const spill = document.createElement('div');
-            spill.className = 'garland-ambient-spill cafe-fairy-spill';
-            lampGlowLayerEl.appendChild(spill);
+            addWarmPool(50, 0, 96, 52, 'pool-overhead', '-0.2s');
             const bloomWrap = document.createElement('div');
             bloomWrap.className = 'decor-fairy-svg-wrap fairy-glow-bloom';
             const bloomBulbs = bulbs.map((b) => `
               <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
-                <circle cx="${b.x}" cy="${b.y + 6}" r="82" fill="url(#cafeFairyBloomWide)" opacity="0.6" />
-                <circle cx="${b.x}" cy="${b.y + 2}" r="38" fill="url(#cafeFairyBloomCore)" opacity="0.95" />
-                <circle cx="${b.x}" cy="${b.y + 2}" r="3.8" fill="#fffef5" opacity="0.96" />
+                <circle cx="${b.x}" cy="${b.y + 4}" r="34" fill="url(#cafeFairyBloomWide)" opacity="0.6" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="15" fill="url(#cafeFairyBloomCore)" opacity="0.92" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="2.4" fill="#fff2cc" opacity="0.94" />
               </g>
             `).join('');
             bloomWrap.innerHTML = `
               <svg class="decor-fairy-svg" viewBox="0 0 1120 200" fill="none" preserveAspectRatio="none">
                 <defs>
                   <radialGradient id="cafeFairyBloomCore" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#fffde8" stop-opacity="1" />
-                    <stop offset="38%" stop-color="#ffe08c" stop-opacity="0.72" />
-                    <stop offset="100%" stop-color="#ffba52" stop-opacity="0" />
+                    <stop offset="0%" stop-color="#fff0c4" stop-opacity="0.92" />
+                    <stop offset="36%" stop-color="#ffaa4c" stop-opacity="0.62" />
+                    <stop offset="100%" stop-color="#e46620" stop-opacity="0" />
                   </radialGradient>
                   <radialGradient id="cafeFairyBloomWide" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ffd97e" stop-opacity="0.52" />
-                    <stop offset="55%" stop-color="#ffae48" stop-opacity="0.2" />
-                    <stop offset="100%" stop-color="#ffae48" stop-opacity="0" />
+                    <stop offset="0%" stop-color="#ffa848" stop-opacity="0.44" />
+                    <stop offset="52%" stop-color="#e86e24" stop-opacity="0.15" />
+                    <stop offset="100%" stop-color="#d45618" stop-opacity="0" />
                   </radialGradient>
                 </defs>
                 ${bloomBulbs}
@@ -7658,33 +7731,21 @@
           }
         } else if (propDef.img) {
           if (pid === 'cafe_gramophone') {
-            const glow = document.createElement('div');
-            glow.className = 'decor-lamp-glow';
-            glowHost.appendChild(glow);
+            addWarmPool(13.8, 45.5, 32, 38, 'pool-candle', '-0.4s');
+            addSoftSpark(13.5, 49.5, 42, 'spark-flame', true, '-0.6s');
           } else if (pid === 'xmas_tree_cf') {
-            const tg = document.createElement('div');
-            tg.className = 'xmas-tree-glow';
-            tg.style.left = '66.2%';
-            tg.style.bottom = '54%';
-            glowHost.appendChild(tg);
+            addTreeFairyLights(66.2, 41.5, 11.4);
           } else if (pid === 'xmas_tree_og') {
-            const tg = document.createElement('div');
-            tg.className = 'xmas-tree-glow';
-            tg.style.left = '45.2%';
-            tg.style.bottom = '52%';
-            glowHost.appendChild(tg);
+            addTreeFairyLights(45.2, 39.2, 10.6);
           } else if (pid === 'xmas_snowman_og') {
-            const tg = document.createElement('div');
-            tg.className = 'xmas-tree-glow';
-            tg.style.left = '12.0%';
-            tg.style.bottom = '20%';
-            tg.style.width = '16%';
-            tg.style.height = '24%';
-            glowHost.appendChild(tg);
-          } else if (pid === 'xmas_arch_kt' || pid === 'xmas_arch_cf' || pid === 'xmas_arch_og') {
-            const sp = document.createElement('div');
-            sp.className = 'garland-ambient-spill';
-            glowHost.appendChild(sp);
+            addWarmPool(12.2, 18.2, 22, 26, 'pool-candle', '-0.3s');
+            addSoftSpark(12.2, 19.2, 34, 'spark-flame', true, '-0.5s');
+          } else if (pid === 'xmas_arch_kt') {
+            addPineArchFairyLights('kitchen');
+          } else if (pid === 'xmas_arch_cf') {
+            addPineArchFairyLights('cafe');
+          } else if (pid === 'xmas_arch_og') {
+            addPineArchFairyLights('ogorod');
           }
           const img = document.createElement('img');
           img.className = `decor-prop ${propDef.css || ''}`;
