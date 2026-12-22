@@ -6,11 +6,11 @@
   <title>Солнечная оранжерея</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
-  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=128" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=129" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=128" />
+  <link rel="stylesheet" href="./style.css?v=129" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -50,10 +50,18 @@
         <!-- Interactive Planter Slots on the Wooden Potting Table -->
         <div class="planters-layer" id="plantersLayer"></div>
 
+        <!-- Real In-Scene Vintage Porcelain & Brass Wall Light Switch (placed beneath scene light wash so it melts naturally into the wall!) -->
+        <button type="button" class="room-wall-switch" id="roomWallSwitch" hidden aria-label="Выключатель фонариков в комнате" title="Выключатель фонариков">
+          <span class="room-wall-switch-inner">
+            <img id="roomWallSwitchImg" src="./assets/wall-switch-off.png?v=127" alt="" draggable="false" />
+            <span class="room-wall-switch-jewel" aria-hidden="true"></span>
+          </span>
+        </button>
+
         <!-- Unified Scene-Wide Ambient Lighting Wash (bathes room, decor, furniture, plants, cats, guests & avatar in identical light) -->
         <div class="scene-light-wash" id="sceneLightWash" aria-hidden="true"></div>
 
-        <!-- Subtle Room Dark Veil when user flips the physical wall switch OFF in dimmed/evening/winter/rain modes -->
+        <!-- Subtle Room Dark Veil (reserved) -->
         <div class="room-dark-veil" id="roomDarkVeil" aria-hidden="true"></div>
 
         <!-- Storybook Soft Shadow Vignette (v128 — gentle evening corner depth so warm amber pools feel rich & cozy) -->
@@ -64,14 +72,6 @@
 
         <!-- Delicate Warm Pinpoint Flames, Candle Wicks & Fairy Bulb Sparkles Layer (v128) -->
         <div class="lamp-glow-layer" id="lampGlowLayer" aria-hidden="true"></div>
-
-        <!-- Real In-Scene Vintage Porcelain & Brass Wall Light Switch (toggles all room lanterns/garlands/candles independently per room) -->
-        <button type="button" class="room-wall-switch" id="roomWallSwitch" hidden aria-label="Выключатель фонариков в комнате" title="Выключатель фонариков">
-          <span class="room-wall-switch-inner">
-            <img id="roomWallSwitchImg" src="./assets/wall-switch-off.png?v=127" alt="" draggable="false" />
-            <span class="room-wall-switch-jewel" aria-hidden="true"></span>
-          </span>
-        </button>
 
         <!-- Floating Reward / Purr Particles -->
         <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
@@ -550,7 +550,7 @@
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   </div>
 
-  <script src="./music.js?v=128"></script>
-  <script src="./app.js?v=128"></script>
+  <script src="./music.js?v=129"></script>
+  <script src="./app.js?v=129"></script>
 </body>
 </html>

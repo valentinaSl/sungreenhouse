@@ -2154,12 +2154,7 @@
       },
       globalLight: 'home:morning',
       roomLights: { greenhouse: null, ogorod: null, kitchen: null, cafe: null },
-      roomLampSwitches: {
-        greenhouse: { starry: false, dimmed: true },
-        ogorod:     { starry: false, dimmed: true },
-        kitchen:    { starry: false, dimmed: true },
-        cafe:       { starry: false, dimmed: true }
-      },
+      roomLampSwitches: { greenhouse: false, ogorod: false, kitchen: false, cafe: false },
       roomBackgrounds: { greenhouse: 'default', ogorod: 'default', kitchen: 'default', cafe: 'default' },
       ownedRoomBackgrounds: [],
       ownedCatAccessories: [],
@@ -2649,10 +2644,8 @@
           const out = {};
           const raw = parsed.roomLampSwitches && typeof parsed.roomLampSwitches === 'object' ? parsed.roomLampSwitches : {};
           ZONE_IDS.forEach((zId) => {
-            out[zId] = {
-              starry: typeof raw[zId]?.starry === 'boolean' ? raw[zId].starry : false,
-              dimmed: typeof raw[zId]?.dimmed === 'boolean' ? raw[zId].dimmed : true
-            };
+            // v129: Every room starts OFF by default until user flips the physical wall switch ON
+            out[zId] = typeof raw[zId] === 'boolean' ? raw[zId] : false;
           });
           return out;
         })(),
@@ -6737,9 +6730,10 @@
     const meta = resolveGlobalLight(baseKey);
     state.globalLight = meta.key;
     state.home.mood = meta.key.slice(5);
-    // Reset all rooms to the newly chosen global time-of-day!
+    // Reset all rooms to the newly chosen global time-of-day and reset wall switches to OFF!
     const map = ensureRoomLightsMap();
     ZONE_IDS.forEach((zId) => { map[zId] = null; });
+    resetRoomLampSwitches();
     if (shopPreview && (shopPreview.wallTheme !== undefined || shopPreview.roomTheme !== undefined)) {
       delete shopPreview.wallTheme;
       delete shopPreview.roomTheme;
@@ -6776,6 +6770,7 @@
       ? lightKey
       : null;
     map[z] = nextKey;
+    resetRoomLampSwitches(z);
     if (nextKey) {
       if (z === 'greenhouse' && nextKey.startsWith('wall:')) {
         state.decor.wallTheme = nextKey.slice(5);
@@ -7121,33 +7116,23 @@
       });
     }
 
-    // 3. Per-Room Physical Wall Light Switch & Cozy Warm Lamp Illumination (v127):
-    // Works in ALL dimmed/cozy/rain/winter/evening moods AND in "Полночь со светлячками" (where lamps default OFF
-    // until user flips the real wall switch ON). Hidden in bright "Тёплое утро" and bright pastel daytime modes!
-    const isDefaultCozyLampsMode = (
+    // 3. Per-Room Physical Wall Light Switch (v129):
+    // Always present on the wall in EVERY room & EVERY mode (including "Тёплое утро"),
+    // starts OFF everywhere by default, stays ON once clicked until clicked OFF or mode changes!
+    const isDarkWeather = (
       roomBgId === 'rain' ||
       roomBgId === 'winter' ||
-      lightClassName === 'home-mood-sunset' ||
       lightClassName === 'theme-storm_cozy' ||
       lightClassName === 'room-theme-storm_cozy' ||
       lightClassName === 'theme-winter_frost' ||
-      lightClassName === 'room-theme-winter_frost' ||
-      lightClassName === 'theme-moonlight_glass' ||
-      lightClassName === 'room-theme-evening' ||
-      lightClassName === 'room-theme-aurora_dream' ||
-      lightClassName === 'room-theme-cinnamon' ||
-      lightClassName === 'room-theme-golden'
+      lightClassName === 'room-theme-winter_frost'
     );
-    const canUseWallSwitch = isMidnightFireflies || isDefaultCozyLampsMode;
-    const switchBucket = isMidnightFireflies ? 'starry' : 'dimmed';
-    const defaultLampOn = !isMidnightFireflies;
-    const savedSwitchVal = state.roomLampSwitches?.[zone]?.[switchBucket];
-    const isLampsOn = canUseWallSwitch
-      ? (typeof savedSwitchVal === 'boolean' ? savedSwitchVal : defaultLampOn)
-      : false;
+    const canUseWallSwitch = Boolean(ROOM_WALL_SWITCH_POS[zone]);
+    const isLampsOn = canUseWallSwitch && Boolean(state.roomLampSwitches?.[zone]);
 
-    lastWallSwitchContext = { zone, canUseWallSwitch, switchBucket, isLampsOn, isMidnightFireflies };
+    lastWallSwitchContext = { zone, canUseWallSwitch, isLampsOn, isMidnightFireflies };
 
+    sceneStageEl.classList.toggle('has-dark-weather', isDarkWeather);
     sceneStageEl.classList.toggle('cozy-lamps-lit', isLampsOn);
     sceneStageEl.classList.toggle('room-lamps-switched-off', canUseWallSwitch && !isLampsOn);
 
@@ -7158,6 +7143,17 @@
     }
 
     updateRoomWallSwitchUI(zone, canUseWallSwitch, isLampsOn);
+  }
+
+  function resetRoomLampSwitches(targetZone = null) {
+    if (!state.roomLampSwitches || typeof state.roomLampSwitches !== 'object') {
+      state.roomLampSwitches = {};
+    }
+    if (targetZone && ZONES[targetZone]) {
+      state.roomLampSwitches[targetZone] = false;
+    } else {
+      ZONE_IDS.forEach((zId) => { state.roomLampSwitches[zId] = false; });
+    }
   }
 
   // Storybook Warm Amber-Honey Light Helpers (v128 — soft-light pools + delicate pinpoint sparks, zero milky glare!)
@@ -7252,16 +7248,15 @@
   }
 
   const ROOM_WALL_SWITCH_POS = {
-    greenhouse: { left: '30.8%', top: '50.5%', width: '2.35%' },
-    ogorod:     { left: '31.2%', top: '48.5%', width: '2.05%' },
-    kitchen:    { left: '65.8%', top: '42.5%', width: '2.40%' },
-    cafe:       { left: '20.5%', top: '34.0%', width: '2.30%' }
+    greenhouse: { left: '30.8%', top: '50.5%', width: '1.80%' },
+    ogorod:     { left: '31.2%', top: '48.5%', width: '1.65%' },
+    kitchen:    { left: '65.8%', top: '42.5%', width: '1.90%' },
+    cafe:       { left: '20.5%', top: '34.0%', width: '1.85%' }
   };
 
   let lastWallSwitchContext = {
     zone: 'greenhouse',
-    canUseWallSwitch: false,
-    switchBucket: 'dimmed',
+    canUseWallSwitch: true,
     isLampsOn: false,
     isMidnightFireflies: false
   };
@@ -7295,11 +7290,8 @@
     if (!state.roomLampSwitches || typeof state.roomLampSwitches !== 'object') {
       state.roomLampSwitches = {};
     }
-    if (!state.roomLampSwitches[zone] || typeof state.roomLampSwitches[zone] !== 'object') {
-      state.roomLampSwitches[zone] = { starry: false, dimmed: true };
-    }
-    const nextOn = !ctx.isLampsOn;
-    state.roomLampSwitches[zone][ctx.switchBucket] = nextOn;
+    const nextOn = !Boolean(state.roomLampSwitches[zone]);
+    state.roomLampSwitches[zone] = nextOn;
     SFX.lightSwitch(nextOn);
     renderDecor(zone);
     const pos = ROOM_WALL_SWITCH_POS[zone];
@@ -11648,6 +11640,7 @@
                 showToast(`🪟 Фон комнаты: ${bgItem.name}`);
               }
               state.roomBackgrounds[targetRoom] = bgItem.id;
+              resetRoomLampSwitches(targetRoom);
               if (shopPreview && shopPreview.room === targetRoom && shopPreview.roomBg !== undefined) {
                 delete shopPreview.roomBg;
                 if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true);
@@ -12181,6 +12174,7 @@
               state.decor.wallTheme = id;
               const map = ensureRoomLightsMap();
               map.greenhouse = `wall:${id}`;
+              resetRoomLampSwitches('greenhouse');
             }
           );
           renderSingleSelectSection('Декор у окон и снаружи', SHOP_CATALOG.outdoor, 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
@@ -12309,8 +12303,8 @@
             }
             const map = ensureRoomLightsMap();
             map[room] = roomLightKey;
-            if (room === 'home') state.home.mood = item.id;
-            else state.roomDecor[room].theme = item.id;
+            if (room === 'home') { state.home.mood = item.id; resetRoomLampSwitches(); }
+            else { state.roomDecor[room].theme = item.id; resetRoomLampSwitches(room); }
             syncRoomVisitors();
             if (shopPreview && shopPreview.room === room && shopPreview.roomTheme !== undefined) {
               delete shopPreview.roomTheme;

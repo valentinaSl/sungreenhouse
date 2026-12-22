@@ -222,12 +222,7 @@ html, body {
   pointer-events: none;
   z-index: 18;
   opacity: 0;
-  background: radial-gradient(circle at 50% 42%, rgba(28, 34, 62, 0.16) 0%, rgba(18, 22, 46, 0.34) 68%, rgba(12, 16, 36, 0.46) 100%);
   transition: opacity 0.45s ease;
-}
-
-.scene-stage.room-lamps-switched-off:not(.home-mood-starry):not(.theme-midnight_fireflies):not(.room-theme-midnight_fireflies) .room-dark-veil {
-  opacity: 1;
 }
 
 .lamp-shadow-layer {
@@ -244,6 +239,10 @@ html, body {
 
 .scene-stage.cozy-lamps-lit .lamp-shadow-layer {
   opacity: 1;
+}
+
+.scene-stage.cozy-lamps-lit.home-mood-morning:not(.has-dark-weather) .lamp-shadow-layer {
+  opacity: 0.14;
 }
 
 .scene-stage.cozy-lamps-lit.home-mood-starry .lamp-shadow-layer,
@@ -423,20 +422,20 @@ html, body {
   100% { opacity: 0.88; transform: translate(-50%, 50%) scale(0.98); }
 }
 
-/* Real In-Scene Vintage Porcelain & Brass Wall Light Switch (v127) */
+/* Real In-Scene Vintage Porcelain & Brass Wall Light Switch (v129 — sits beneath room light wash so it melts naturally into the wall!) */
 .room-wall-switch {
   position: absolute;
   transform: translate(-50%, -50%);
-  z-index: 22;
+  z-index: 16;
   background: transparent;
   border: 0;
-  padding: 9px;
+  padding: 12px;
   margin: 0;
   cursor: pointer;
   box-sizing: content-box;
   outline: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
 }
 
 .room-wall-switch[hidden] {
@@ -449,16 +448,22 @@ html, body {
   height: auto;
   pointer-events: none;
   user-select: none;
-  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(62, 42, 24, 0.28));
-  transition: filter 0.3s ease;
+  opacity: 0.80;
+  filter: var(--scene-light-filter) sepia(0.26) brightness(0.90) saturate(0.88) contrast(0.90) drop-shadow(0 1px 1px rgba(74, 52, 32, 0.14));
+  transition: filter 0.3s ease, opacity 0.25s ease;
 }
 
 .room-wall-switch.is-on img {
-  filter: var(--scene-light-filter) brightness(1.06) drop-shadow(0 0 6px rgba(255, 214, 120, 0.42)) drop-shadow(0 2px 3px rgba(62, 42, 24, 0.24));
+  opacity: 0.88;
+  filter: var(--scene-light-filter) sepia(0.18) brightness(0.95) saturate(0.95) contrast(0.92) drop-shadow(0 1px 1.5px rgba(74, 52, 32, 0.16));
+}
+
+.room-wall-switch:hover img {
+  opacity: 0.96;
 }
 
 .room-wall-switch:hover {
-  transform: translate(-50%, -50%) scale(1.09);
+  transform: translate(-50%, -50%) scale(1.07);
 }
 
 .room-wall-switch:active {
@@ -466,7 +471,7 @@ html, body {
 }
 
 .room-wall-switch:focus-visible {
-  filter: drop-shadow(0 0 6px rgba(255, 224, 140, 0.85));
+  filter: drop-shadow(0 0 4px rgba(255, 212, 120, 0.72));
 }
 
 .room-wall-switch-inner {
@@ -480,19 +485,19 @@ html, body {
   position: absolute;
   left: 50%;
   top: 33.5%;
-  width: 44%;
+  width: 38%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle, rgba(255, 250, 210, 0.96) 0%, rgba(255, 204, 96, 0.65) 45%, rgba(255, 174, 62, 0) 80%);
+  background: radial-gradient(circle, rgba(255, 242, 188, 0.88) 0%, rgba(255, 178, 72, 0.52) 45%, rgba(236, 120, 38, 0) 78%);
   mix-blend-mode: screen;
   transition: opacity 0.25s ease;
 }
 
 .room-wall-switch.is-on .room-wall-switch-jewel {
-  opacity: 1;
+  opacity: 0.9;
 }
 
 /* Celestial gold pot style (chest-unlockable Greenhouse pot trim) */
