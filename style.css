@@ -731,9 +731,9 @@ html, body {
 }
 
 /* Pixel-Exact In-Scene Chalk-Watercolor Overlays (v78+ — 1:1 matched to each room background & unified room lighting!) */
-.decor-prop.decor-gh-lantern { left: 20.16%; bottom: 19.44%; width: 13.99%; height: auto; transform: none; z-index: 11; filter: var(--scene-light-filter) drop-shadow(0 3px 4px rgba(82, 54, 30, 0.24)); }
-.decor-prop.decor-gh-scratcher { left: 46.88%; top: 53.84%; bottom: auto; width: 7.51%; height: 16.53%; transform: none; z-index: 9; filter: var(--scene-light-filter); }
-.decor-prop.decor-gh-catbowls { left: 21.73%; top: 84.26%; bottom: auto; width: 16.74%; height: 12.57%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.decor-gh-lantern { left: 20.2%; top: 58.5%; bottom: auto; width: 13.5%; height: auto; transform: none; z-index: 6; filter: var(--scene-light-filter) drop-shadow(0 3px 4px rgba(82, 54, 30, 0.24)); }
+.decor-prop.decor-gh-scratcher { left: 42.2%; top: 55.0%; bottom: auto; width: 8.0%; height: auto; transform: none; z-index: 6; filter: var(--scene-light-filter); }
+.decor-prop.decor-gh-catbowls { left: 21.8%; top: 84.5%; bottom: auto; width: 14.2%; height: auto; transform: none; z-index: 6; filter: var(--scene-light-filter); }
 .decor-prop.room-cafe-cathouse { left: 38.19%; top: 73.44%; bottom: auto; width: 12.19%; height: 20.78%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.room-cafe-cushions { left: 45.80%; top: 61.80%; bottom: auto; width: 7.00%; height: 9.00%; transform: none; z-index: 9; filter: var(--scene-light-filter); }
 .decor-prop.room-kitchen-catjar { left: 49.00%; top: 40.44%; width: 4.06%; height: 9.11%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
@@ -1346,43 +1346,43 @@ html, body {
   color: #6d5242;
 }
 
-/* New Year Holiday Decor Placement across all 4 locations (v136 — 1:1 in-scene dry colored-pencil extractions!) */
+/* New Year Holiday Decor Placement across all 4 locations (v151 — Greenhouse v3 sticker-book calibrated!) */
 .decor-prop.decor-xmas-arch-gh {
-  left: 11.83%;
-  top: 3.57%;
-  width: 57.29%;
-  height: 18.12%;
+  left: 11.5%;
+  top: 2.5%;
+  width: 69.0%;
+  height: auto;
   transform: none;
   z-index: 10;
   filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-tree-gh {
-  left: 47.40%;
-  top: 31.08%;
-  width: 13.39%;
-  height: 38.49%;
+  left: 46.8%;
+  top: 32.0%;
+  width: 14.2%;
+  height: auto;
   transform: none;
-  z-index: 9;
+  z-index: 6;
   filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-nutcracker-gh {
-  left: 8.67%;
-  top: 31.99%;
+  left: 8.2%;
+  top: 29.8%;
   bottom: auto;
-  width: 4.36%;
-  height: 9.61%;
+  width: 3.5%;
+  height: auto;
   transform: none;
-  z-index: 10;
+  z-index: 6;
   filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-figurines-gh {
-  left: 3.72%;
-  top: 44.18%;
+  left: 4.0%;
+  top: 47.0%;
   bottom: auto;
-  width: 6.32%;
-  height: 11.51%;
+  width: 8.8%;
+  height: auto;
   transform: none;
-  z-index: 10;
+  z-index: 6;
   filter: var(--scene-light-filter);
 }
 .decor-tablecloth.xmas {
@@ -1786,10 +1786,10 @@ html, body {
 }
 
 .decor-garland {
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 38%;
+  top: -5.5%;
+  left: 5.0%;
+  width: 90.0%;
+  height: auto;
   transform: none;
   z-index: 9;
   opacity: 1;
@@ -1824,30 +1824,30 @@ html, body {
 }
 
 .decor-vase {
-  left: 20.09%;
-  top: 46.69%;
-  width: 7.22%;
-  height: 16.27%;
+  left: 20.2%;
+  top: 46.5%;
+  width: 7.6%;
+  height: auto;
   transform: none;
-  z-index: 8;
+  z-index: 6;
   filter: var(--scene-light-filter);
 }
 
 .decor-can {
-  left: 9.52%;
-  top: 53.44%;
-  width: 8.48%;
-  height: 13.76%;
+  left: 10.5%;
+  top: 54.0%;
+  width: 8.2%;
+  height: auto;
   transform: none;
-  z-index: 11;
+  z-index: 6;
   filter: var(--scene-light-filter);
 }
 
 .decor-can.gold {
-  left: 9.52%;
-  top: 53.44%;
-  width: 8.93%;
-  height: 13.89%;
+  left: 10.5%;
+  top: 54.0%;
+  width: 8.2%;
+  height: auto;
 }
 
 /* Warm lantern & lamp halos brighten naturally in dark/evening themes when room wall switch is ON */
@@ -8450,33 +8450,84 @@ html, body {
   --scene-sprite-filter: saturate(0.95) brightness(1.01);
 }
 
-/* Exact 1:1 pixel-locked coordinates on 1344x756 Greenhouse 2.0 modular canvas */
+/* Greenhouse v3 Sticker-Book Modular Layers (100% proportional standalone chroma-key stickers, ZERO holes!) */
 .decor-prop.gh2-layer {
   transform: none;
   pointer-events: none;
   user-select: none;
 }
-.decor-prop.gh2-furn-cabinet      { left: 0.000%;  top: 20.503%; width: 19.940%; height: 79.497%; z-index: 4; }
-.decor-prop.gh2-furn-bench        { left: 57.292%; top: 57.540%; width: 37.946%; height: 38.360%; z-index: 4; }
-.decor-prop.gh2-starter-side-pots { left: 52.976%; top: 48.677%; width: 13.690%; height: 26.190%; z-index: 5; }
-.decor-prop.gh2-starter-pillows   { left: 63.244%; top: 53.968%; width: 29.911%; height: 24.471%; z-index: 5; }
-.decor-prop.gh2-starter-cab-top   { left: 4.762%;  top: 16.667%; width: 9.226%;  height: 12.698%; z-index: 5; }
-.decor-prop.gh2-starter-teacups   { left: 4.167%;  top: 31.746%; width: 8.780%;  height: 10.582%; z-index: 5; }
-.decor-prop.gh2-starter-jars-mid  { left: 3.869%;  top: 44.444%; width: 8.780%;  height: 12.169%; z-index: 5; }
-.decor-prop.gh2-starter-jars-bot  { left: 3.720%;  top: 61.111%; width: 6.994%;  height: 12.169%; z-index: 5; }
-.decor-prop.gh2-starter-can-yellow{ left: 9.970%;  top: 54.233%; width: 7.143%;  height: 12.434%; z-index: 6; }
-.decor-prop.gh2-starter-cab-bottom{ left: 5.655%;  top: 76.984%; width: 12.500%; height: 22.222%; z-index: 5; }
-.decor-prop.gh2-furn-table        { left: 41.667%; top: 66.799%; width: 45.015%; height: 33.201%; z-index: 7; }
-.decor-prop.gh2-starter-vines     { left: 0.000%;  top: 0.000%;  width: 100.000%; height: 50.926%; z-index: 9; }
-.fg-decor-layer .gh2-starter-fg-left  { position: absolute; left: 0.000%;  top: 71.693%; width: 19.940%; height: 28.307%; z-index: 16; pointer-events: none; }
-.fg-decor-layer .gh2-starter-fg-right { position: absolute; left: 86.012%; top: 54.497%; width: 13.988%; height: 45.503%; z-index: 16; pointer-events: none; }
+.decor-prop.gh2-furn-cabinet      { left: -1.4%;  top: 19.6%; width: 23.2%; height: auto; z-index: 4; }
+.decor-prop.gh2-furn-bench        { left: 57.2%;  top: 55.2%; width: 40.4%; height: auto; z-index: 4; }
+.decor-prop.gh2-starter-side-pots { left: 58.0%;  top: 46.8%; width: 8.6%;  height: auto; z-index: 5; }
+.decor-prop.gh2-starter-pillows   { left: 63.4%;  top: 54.4%; width: 31.8%; height: auto; z-index: 5; }
+.decor-prop.gh2-starter-cab-top   { left: 5.0%;   top: 12.6%; width: 8.8%;  height: auto; z-index: 5; }
+.decor-prop.gh2-starter-teacups   { left: 4.6%;   top: 32.0%; width: 8.2%;  height: auto; z-index: 5; }
+.decor-prop.gh2-starter-jars-mid  { left: 4.6%;   top: 45.6%; width: 8.2%;  height: auto; z-index: 5; }
+.decor-prop.gh2-starter-jars-bot  { left: 3.6%;   top: 56.2%; width: 6.0%;  height: auto; z-index: 5; }
+.decor-prop.gh2-starter-can-yellow{ left: 10.6%;  top: 53.8%; width: 8.0%;  height: auto; z-index: 6; }
+.decor-prop.gh2-starter-cab-bottom{ left: 5.8%;   top: 81.2%; width: 10.6%; height: auto; z-index: 5; }
+.decor-prop.gh2-furn-table        { left: 41.2%;  top: 66.8%; width: 45.6%; height: auto; z-index: 7; }
+.decor-prop.gh2-starter-vines     { left: 0.0%;   top: 0.0%;  width: 100.0%; height: auto; z-index: 9; }
+.fg-decor-layer .gh2-starter-fg-left  { position: absolute; left: -1.0%; top: 72.0%; width: 18.5%; height: auto; z-index: 16; pointer-events: none; }
+.fg-decor-layer .gh2-starter-fg-right { position: absolute; left: 85.8%; top: 54.0%; width: 14.8%; height: auto; z-index: 16; pointer-events: none; }
 
-/* Ensure Greenhouse 2.0 table cloth sits strictly ABOVE gh2-furn-table (z:7) */
+/* Ensure Greenhouse v3 props & tablecloths layer cleanly above bare furniture */
 .scene-stage.modular-room-v2 .decor-tablecloth { z-index: 8; }
 .scene-stage.modular-room-v2 .decor-xmas-tree-gh { z-index: 6; }
 .scene-stage.modular-room-v2 .decor-gh-scratcher { z-index: 6; }
 .scene-stage.modular-room-v2 .decor-gh-lantern { z-index: 6; }
 .scene-stage.modular-room-v2 .decor-vase { z-index: 6; }
+.scene-stage.modular-room-v2 .decor-gh-catbowls { z-index: 6; }
+
+/* Clean Dollhouse Stage during «🛋 Расстановка»: hide hostess, cats, pots/buttons, chores & drops + frame full 16:9 room beside drawer! */
+.app-shell.layout-editing .conservatory-viewport {
+  background: radial-gradient(circle at 38% 50%, #f7efe3 0%, #eadac5 100%);
+}
+.scene-stage.layout-edit-mode {
+  border-radius: 16px;
+  box-shadow: 0 18px 46px rgba(92, 66, 48, 0.22);
+  overflow: hidden;
+  transition: width 0.22s ease, height 0.22s ease, left 0.22s ease, top 0.22s ease;
+}
+.scene-stage.layout-edit-mode #heroLayer,
+.scene-stage.layout-edit-mode #catsLayer,
+.scene-stage.layout-edit-mode #plantersLayer,
+.scene-stage.layout-edit-mode #choresLayer,
+.scene-stage.layout-edit-mode #dropsLayer {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.layout-window-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.layout-window-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 152, 126, 0.42);
+  background: rgba(255, 252, 247, 0.94);
+  color: #5b3b2d;
+  font-size: 11.6px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.layout-window-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(194, 134, 98, 0.72);
+}
+
+.layout-window-pill.active {
+  background: linear-gradient(135deg, #d7ecfb, #b9dff7);
+  border-color: rgba(102, 156, 200, 0.75);
+  color: #274a66;
+}
 
 /* ===== Room Arrangement («🛋 Расстановка») Side Drawer UI ===== */
 .layout-presets-row {

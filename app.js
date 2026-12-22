@@ -1137,15 +1137,15 @@
     ],
     outdoor: [
       { id: 'none', name: 'Чистые стёкла', price: 0, icon: '🪟', swatch: 'linear-gradient(135deg,#f8f3e8,#e9e2d2)', desc: 'Спокойный вид на летний сад без лишнего.' },
-      { id: 'xmas_arch', name: '🎄 Новогодняя хвойная арка', price: 180, img: './assets/decor-xmas-arch-gh.png?v=136', desc: 'Изящная карандашная хвойная гирлянда с бантиками, шишками и колокольчиками вдоль верхних балок оранжереи.' },
-      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png?v=92', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
+      { id: 'xmas_arch', name: '🎄 Новогодняя хвойная арка', price: 180, img: './assets/gh2/shop-xmas-arch-morning.png?v=151', desc: 'Изящная карандашная хвойная гирлянда с бантиками, шишками и колокольчиками вдоль верхних балок оранжереи.' },
+      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/gh2/shop-garland-morning.png?v=151', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
       { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png?v=88', desc: 'Нежные бабочки, плавно порхающие в солнечных лучах у окон.' }
     ],
     table: [
       { id: 'oak', name: 'Тёплый дуб', price: 0, icon: '🪵', swatch: 'linear-gradient(135deg,#e3bd90,#c49464)', desc: 'Натуральный деревянный садовый стол.' },
-      { id: 'xmas_tartan', name: '🎄 Новогодняя скатерть с остролистом', price: 190, img: './assets/decor-tablecloth-xmas.png?v=125', desc: 'Уютная клетчатая новогодняя скатерть с кружевом и веточками остролиста на стол оранжереи.' },
-      { id: 'gingham', name: 'Розовая скатерть-клетка', price: 160, img: './assets/decor-tablecloth.png?v=88', desc: 'Уютная розово-кремовая клетчатая скатерть с кружевом.' },
-      { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/decor-tablecloth-mint.png?v=88', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
+      { id: 'xmas_tartan', name: '🎄 Новогодняя скатерть с остролистом', price: 190, img: './assets/gh2/shop-cloth-xmas-morning.png?v=151', desc: 'Уютная клетчатая новогодняя скатерть с кружевом и веточками остролиста на стол оранжереи.' },
+      { id: 'gingham', name: 'Розовая скатерть-клетка', price: 160, img: './assets/gh2/shop-cloth-gingham-morning.png?v=151', desc: 'Уютная розово-кремовая клетчатая скатерть с кружевом.' },
+      { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/gh2/shop-cloth-mint-morning.png?v=151', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
     ],
     layout: [
       { id: 'diamond', name: 'Классический ромб', price: 0, icon: '💠', swatch: 'linear-gradient(135deg,#faf3e6,#efe0c6)', desc: 'Горшочки аккуратным ромбом на столе (расширяется до сетки 3×3).' },
@@ -1159,18 +1159,18 @@
       { id: 'celestial_gold', name: 'Звёздное золото', price: 290, img: './assets/pot-skin-celestial_gold.png?v=88', chestOnly: true, chestTier: 'sun', desc: 'Редчайшая коллекция: крем-лавандовые горшки с золотым полумесяцем и звёздочками.' }
     ],
     wateringCan: [
-      { id: 'default', name: 'Жёлтая лейка', price: 0, icon: '🚿', swatch: 'linear-gradient(135deg,#ffebb3,#f2c86b)', bonusPct: 0, desc: 'Классическая жёлтая лейка на тумбе.' },
-      { id: 'pink_porcelain', name: 'Розовая фарфоровая лейка', price: 140, img: './assets/decor-can-pink.png?v=138', bonusPct: 1, desc: 'Нежная розовая лейка с ромашкой (+1% к каждому поливу в перерыве).' },
-      { id: 'vintage_gold', name: 'Золотая лейка с бантом', price: 250, img: './assets/decor-can-gold.png?v=138', bonusPct: 2, desc: 'Винтажная медово-золотая лейка (+2% к каждому поливу в перерыве).' }
+      { id: 'default', name: 'Жёлтая лейка', price: 0, icon: '🚿', img: './assets/gh2/starter-can-yellow-morning.png?v=151', swatch: 'linear-gradient(135deg,#ffebb3,#f2c86b)', bonusPct: 0, desc: 'Классическая жёлтая лейка на тумбе.' },
+      { id: 'pink_porcelain', name: 'Розовая фарфоровая лейка', price: 140, img: './assets/gh2/shop-can-pink-morning.png?v=151', bonusPct: 1, desc: 'Нежная розовая лейка с ромашкой (+1% к каждому поливу в перерыве).' },
+      { id: 'vintage_gold', name: 'Золотая лейка с бантом', price: 250, img: './assets/gh2/shop-can-gold-morning.png?v=151', bonusPct: 2, desc: 'Винтажная медово-золотая лейка (+2% к каждому поливу в перерыве).' }
     ],
     props: [
-      { id: 'xmas_tree_gh', name: '🎄 Нарядная новогодняя ёлочка', price: 240, img: './assets/decor-xmas-tree-gh.png?v=136', desc: 'Пушистая новогодняя ёлочка в корзинке с бантиками, шарами, золотой звёздочкой и тёплыми огоньками.' },
-      { id: 'xmas_nutcracker_gh', name: '💂 Щелкунчик на полочку', price: 155, img: './assets/decor-xmas-nutcracker-gh.png?v=146', desc: 'Сказочный расписной деревянный Щелкунчик на верхнюю полку шкафа.' },
-      { id: 'xmas_figurines_gh', name: '⛄ Новогодние фигурки и снеговичок', price: 165, img: './assets/decor-xmas-figurines-gh.png?v=138', desc: 'Уютная зимняя композиция со снеговичком, мини-ёлочками и подарочком на шкафчик.' },
-      { id: 'cat_bowls', name: 'Керамические мисочки для котиков', price: 165, img: './assets/decor-gh-catbowls.png?v=138', desc: 'Две пастельные керамические мисочки (корм и водичка с рыбкой) на плетёном коврике.' },
-      { id: 'cat_scratcher', name: 'Когтеточка с помпоном', price: 240, img: './assets/decor-gh-scratcher.png?v=138', desc: 'Уютная деревянная когтеточка с джутом, мягкой лежанкой и розовым помпончиком.' },
-      { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/decor-vase.png?v=138', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
-      { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/decor-gh-lantern.png?v=119', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' }
+      { id: 'xmas_tree_gh', name: '🎄 Нарядная новогодняя ёлочка', price: 240, img: './assets/gh2/shop-xmas-tree-morning.png?v=151', desc: 'Пушистая новогодняя ёлочка в корзинке с бантиками, шарами, золотой звёздочкой и тёплыми огоньками.' },
+      { id: 'xmas_nutcracker_gh', name: '💂 Щелкунчик на полочку', price: 155, img: './assets/gh2/shop-nutcracker-morning.png?v=151', desc: 'Сказочный расписной деревянный Щелкунчик на верхнюю полку шкафа.' },
+      { id: 'xmas_figurines_gh', name: '⛄ Новогодние фигурки и снеговичок', price: 165, img: './assets/gh2/shop-figurines-morning.png?v=151', desc: 'Уютная зимняя композиция со снеговичком, мини-ёлочками и подарочком на шкафчик.' },
+      { id: 'cat_bowls', name: 'Керамические мисочки для котиков', price: 165, img: './assets/gh2/shop-catbowls-morning.png?v=151', desc: 'Две пастельные керамические мисочки (корм и водичка с рыбкой) на плетёном коврике.' },
+      { id: 'cat_scratcher', name: 'Когтеточка с помпоном', price: 240, img: './assets/gh2/shop-scratcher-morning.png?v=151', desc: 'Уютная деревянная когтеточка с джутом, мягкой лежанкой и розовым помпончиком.' },
+      { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/gh2/shop-vase-morning.png?v=151', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
+      { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/gh2/shop-lantern-morning.png?v=151', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' }
     ]
   };
 
@@ -1274,6 +1274,7 @@
   // Real illustrated alternate room backgrounds / seasonal views (v107 — 100% geometry-matched!)
   const ROOM_BACKGROUNDS = {
     greenhouse: [
+      { id: 'sky',     name: 'Чистое голубое небо', icon: '☁️', price: 0, img: './assets/gh2/out-sky-morning.jpg?v=151', desc: 'Мягкое чистое голубое небо за прозрачными стёклами без деревьев и погоды.' },
       { id: 'default', name: 'Солнечное лето', icon: '☀️', price: 0, img: './assets/greenhouse-bg.jpg', desc: 'Базовый летний вид на зелёный цветущий сад.' },
       { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 380, img: './assets/greenhouse-bg-sakura.jpg?v=107', desc: 'За всеми арками пышно цветёт розовая сакура, а на лианах и полу — нежные лепестки.' },
       { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 420, img: './assets/greenhouse-bg-rain.jpg?v=107', desc: 'Мягкий дождь с капельками на стекле, влажный изумрудный сад и тёплые фонарики под крышей.' },
@@ -4426,23 +4427,43 @@
   const geminiKeyInput = document.getElementById('geminiKeyInput');
   const toastStackEl = document.getElementById('toastStack');
 
-  // ===== Keep 16:9 Scene Coordinates Locked to Background Cover =====
+  // ===== Keep 16:9 Scene Coordinates Locked to Background Cover (or Full-Room Contain during «🛋 Расстановка») =====
   function syncStageRect() {
     const vw = viewportEl.clientWidth;
     const vh = viewportEl.clientHeight;
     const imgRatio = 16 / 9;
-    const viewRatio = vw / Math.max(1, vh);
     let w, h, left, top;
-    if (viewRatio > imgRatio) {
-      w = vw;
-      h = vw / imgRatio;
-      left = 0;
-      top = (vh - h) * 0.58; // keep table & bench visible
+
+    if (activeDrawer === 'layout' && vw >= 860) {
+      // Fit 100% of the 16:9 room (left cabinet to right-corner ficus!) cleanly beside the open Layout drawer
+      const drawerReserve = 392;
+      const padX = 18;
+      const topSafe = 78;
+      const botSafe = 82;
+      const availW = Math.max(320, vw - drawerReserve - padX * 2);
+      const availH = Math.max(200, vh - topSafe - botSafe);
+      if (availW / availH > imgRatio) {
+        h = availH;
+        w = h * imgRatio;
+      } else {
+        w = availW;
+        h = w / imgRatio;
+      }
+      left = padX + (availW - w) * 0.5;
+      top = topSafe + (availH - h) * 0.5;
     } else {
-      h = vh;
-      w = vh * imgRatio;
-      top = 0;
-      left = (vw - w) * 0.56; // keep potting table & bench nicely framed
+      const viewRatio = vw / Math.max(1, vh);
+      if (viewRatio > imgRatio) {
+        w = vw;
+        h = vw / imgRatio;
+        left = 0;
+        top = (vh - h) * 0.58; // keep table & bench visible
+      } else {
+        h = vh;
+        w = vh * imgRatio;
+        top = 0;
+        left = (vw - w) * 0.56; // keep potting table & bench nicely framed
+      }
     }
     sceneStageEl.style.width = `${w}px`;
     sceneStageEl.style.height = `${h}px`;
@@ -7033,8 +7054,11 @@
     }
 
     // 2. Outdoor weather (snow / rain / sakura petals) clipped STRICTLY inside window panes!
+    // Pure clear sky-blue glass ('sky') deliberately has ZERO outdoor trees or weather particles.
     let outdoorWeather = null;
-    if (roomBgId === 'winter' || lightClassName === 'theme-winter_frost' || lightClassName === 'room-theme-winter_frost') {
+    if (roomBgId === 'sky') {
+      outdoorWeather = null;
+    } else if (roomBgId === 'winter' || lightClassName === 'theme-winter_frost' || lightClassName === 'room-theme-winter_frost') {
       outdoorWeather = 'snow';
     } else if (roomBgId === 'rain' || lightClassName === 'theme-storm_cozy' || lightClassName === 'room-theme-storm_cozy') {
       outdoorWeather = 'rain';
@@ -7335,12 +7359,12 @@
   }
 
   function getGh2OutsideSeason(bgId) {
-    if (bgId === 'sakura' || bgId === 'rain' || bgId === 'winter') return bgId;
+    if (bgId === 'sky' || bgId === 'sakura' || bgId === 'rain' || bgId === 'winter') return bgId;
     return 'summer';
   }
 
   function gh2Asset(name, lightMode) {
-    return `./assets/gh2/${name}-${lightMode || 'morning'}.png?v=148`;
+    return `./assets/gh2/${name}-${lightMode || 'morning'}.png?v=151`;
   }
 
   function getGreenhouseLayout() {
@@ -7351,7 +7375,8 @@
         starter_vines: true, starter_cab_top: true, starter_teacups: true,
         starter_jars_mid: true, starter_jars_bot: true, starter_can_yellow: true,
         starter_cab_bottom: true, starter_side_pots: true, starter_pillows: true,
-        starter_fg_left: true, starter_fg_right: true
+        starter_fg_left: true, starter_fg_right: true,
+        show_tablecloth: true, show_arch: true
       };
     }
     return state.roomLayout.greenhouse;
@@ -7461,10 +7486,10 @@
       const lightMode = getGh2LightMode(appliedLightClass);
       const outSeason = getGh2OutsideSeason(ghBgId);
 
-      // SunGreenhouse 2.0 Modular Room: Layer 0 outside view + Layer 0.5 weather + Layer 1 transparent-glass shell!
+      // SunGreenhouse v3 Sticker-Book Modular Room: Layer 0 outside view + Layer 0.5 weather + Layer 1 spotless shell!
       sceneStageEl.classList.add('modular-room-v2');
       if (sceneOutsideBgEl) {
-        const outUrl = `./assets/gh2/out-${outSeason}-${lightMode}.jpg?v=148`;
+        const outUrl = `./assets/gh2/out-${outSeason}-${lightMode}.jpg?v=151`;
         sceneOutsideBgEl.hidden = false;
         if (sceneOutsideBgEl.getAttribute('src') !== outUrl) sceneOutsideBgEl.src = outUrl;
       }
@@ -7491,6 +7516,9 @@
       const hasNutcracker = activeProps.includes('xmas_nutcracker_gh');
       const hasFigurines = activeProps.includes('xmas_figurines_gh');
       const hasCustomCan = d.wateringCanSkin === 'pink_porcelain' || d.wateringCanSkin === 'vintage_gold';
+      const hasCloth = d.tableStyle === 'gingham' || d.tableStyle === 'mint_lace' || d.tableStyle === 'xmas_tartan';
+      const showCloth = hasCloth && layout.show_tablecloth !== false;
+      const showArch = layout.show_arch !== false;
 
       // --- Layer 2: Bare Modular Furniture (100% removable in «🛋 Расстановка»!) ---
       if (layout.furn_cabinet !== false) {
@@ -7508,10 +7536,13 @@
           addGh2Layer('gh2-starter-jars-mid', 'starter-jars-mid');
         }
         if (layout.starter_jars_bot !== false) addGh2Layer('gh2-starter-jars-bot', 'starter-jars-bot');
-        if (hasCustomCan) {
-          addGh2Layer(`decor-can${d.wateringCanSkin === 'vintage_gold' ? ' gold' : ''}`, d.wateringCanSkin === 'vintage_gold' ? 'shop-can-gold' : 'shop-can-pink');
-        } else if (layout.starter_can_yellow !== false) {
-          addGh2Layer('gh2-starter-can-yellow', 'starter-can-yellow');
+        // Watering can slot is 100% toggleable in «🛋 Расстановка» regardless of equipped skin (Yellow / Pink / Gold)!
+        if (layout.starter_can_yellow !== false) {
+          if (hasCustomCan) {
+            addGh2Layer(`decor-can${d.wateringCanSkin === 'vintage_gold' ? ' gold' : ''}`, d.wateringCanSkin === 'vintage_gold' ? 'shop-can-gold' : 'shop-can-pink');
+          } else {
+            addGh2Layer('gh2-starter-can-yellow', 'starter-can-yellow');
+          }
         }
         if (layout.starter_cab_bottom !== false) addGh2Layer('gh2-starter-cab-bottom', 'starter-cab-bottom');
       }
@@ -7523,39 +7554,41 @@
       }
 
       if (layout.furn_table !== false) {
-        addGh2Layer('gh2-furn-table', 'furn-table');
-        if (d.tableStyle === 'gingham' || d.tableStyle === 'mint_lace' || d.tableStyle === 'xmas_tartan') {
+        if (showCloth) {
+          // Tablecloth sticker includes tailored oak legs so there is zero double-leg overlap
           const clsMod = d.tableStyle === 'mint_lace' ? ' mint' : (d.tableStyle === 'xmas_tartan' ? ' xmas' : '');
           const clothAsset = d.tableStyle === 'mint_lace'
             ? 'shop-cloth-mint'
             : (d.tableStyle === 'xmas_tartan' ? 'shop-cloth-xmas' : 'shop-cloth-gingham');
           addGh2Layer(`decor-tablecloth${clsMod}`, clothAsset);
+        } else {
+          addGh2Layer('gh2-furn-table', 'furn-table');
         }
       }
 
       // --- Layer 3: Ceiling Beams & Window Arches (auto-swap starter vines with wisteria / xmas arch!) ---
-      if (d.outdoorDecor === 'xmas_arch') {
+      if (showArch && d.outdoorDecor === 'xmas_arch') {
         addGh2Layer('decor-xmas-arch-gh', 'shop-xmas-arch');
         addPineArchFairyLights('greenhouse');
-      } else if (d.outdoorDecor === 'wisteria') {
+      } else if (showArch && d.outdoorDecor === 'wisteria') {
         addGh2Layer('decor-garland', 'shop-garland');
-        // Self-illuminated glowing paper lanterns ONLY (zero ceiling halo rings!) + wide silky downward room illumination!
-        addLitFixture('decor-prop decor-garland', './assets/decor-garland-lit.png?v=146');
-        addWarmPool(52, 0, 100, 94, 'pool-overhead', '-0.2s');
-        addLightCarve(52, 46, 58, 54, 0.14);
+        // Pixel-locked glowing paper lanterns ONLY + silky downward room illumination!
+        addLitFixture('decor-prop decor-garland', './assets/gh2/shop-garland-lit.png?v=151');
+        addWarmPool(50, 0, 96, 86, 'pool-overhead', '-0.2s');
+        addLightCarve(50, 44, 58, 52, 0.14);
         [
-          { l: 28.0, t: 29.0, d: '0s' },
-          { l: 42.0, t: 23.0, d: '-0.8s' },
-          { l: 53.0, t: 31.5, d: '-1.5s' },
-          { l: 57.6, t: 26.0, d: '-0.4s' },
-          { l: 62.5, t: 30.5, d: '-1.9s' },
-          { l: 73.8, t: 16.0, d: '-1.1s' }
+          { l: 15.6, t: 42.7, d: '0s' },
+          { l: 29.0, t: 34.6, d: '-0.8s' },
+          { l: 43.0, t: 34.6, d: '-1.5s' },
+          { l: 57.0, t: 34.8, d: '-0.4s' },
+          { l: 71.0, t: 34.6, d: '-1.9s' },
+          { l: 84.3, t: 42.8, d: '-1.1s' }
         ].forEach((ln) => {
-          addRadiantAura(ln.l, ln.t, 28, 42, 'aura-wisteria', false, ln.d);
+          addRadiantAura(ln.l, ln.t, 26, 38, 'aura-wisteria', false, ln.d);
         });
       } else {
         if (layout.starter_vines !== false) addGh2Layer('gh2-starter-vines', 'starter-vines');
-        if (d.outdoorDecor === 'butterflies') {
+        if (showArch && d.outdoorDecor === 'butterflies') {
           [
             { left: '23.5%', top: '32%', delay: '0s',    img: './assets/decor-butterfly-pink.png?v=88', size: '33px', flip: false },
             { left: '44.5%', top: '29%', delay: '-2.4s', img: './assets/decor-butterfly-blue.png?v=88', size: '31px', flip: true },
@@ -7575,16 +7608,16 @@
         }
       }
 
-      // --- Floor & Windowsill Shop Decor (5-mode lighting-matched PNGs!) ---
+      // --- Floor & Windowsill Shop Decor (5-mode lighting-matched v3 stickers!) ---
       if (activeProps.includes('woven_rug')) {
-        addLitFixture('decor-prop decor-gh-lantern', './assets/decor-gh-lantern-lit.png?v=140');
-        addWarmPool(22.5, 25.0, 48, 56, 'pool-candle', '-0.3s');
-        addRadiantAura(22.5, 26.5, 32, 42, 'aura-lamp', true, '-0.4s');
-        addLightCarve(22.5, 73.5, 26, 34, 0.05);
+        addLitFixture('decor-prop decor-gh-lantern', './assets/gh2/shop-lantern-lit.png?v=151');
+        addWarmPool(24.2, 23.0, 48, 56, 'pool-candle', '-0.3s');
+        addRadiantAura(24.2, 25.0, 32, 42, 'aura-lamp', true, '-0.4s');
+        addLightCarve(24.2, 73.5, 26, 34, 0.05);
         addGh2Layer('decor-gh-lantern', 'shop-lantern');
       }
       if (activeProps.includes('xmas_tree_gh')) {
-        addTreeFairyLights(54.1, 30.4, 13.4);
+        addTreeFairyLights(53.9, 28.5, 14.2);
         addGh2Layer('decor-xmas-tree-gh', 'shop-xmas-tree');
       }
       if (activeProps.includes('cat_scratcher')) {
@@ -9282,8 +9315,8 @@
 
   function syncRoomVisitors(now = Date.now(), opts = {}) {
     const notifyLive = Boolean(opts && opts.notifyLive);
-    // v150: Café stays cozily open in ALL lighting modes (including Starry Night with fireflies!) so new guests never stop appearing!
-    const nightClosed = false;
+    // Starry Night is peaceful sleep/quiet mode: no new guests arrive until daytime!
+    const nightClosed = isNightShiftMode();
     const tableCount = ensureCafeSeatsSynced();
     // 1. Sync Café Guests (ONLY food/drinks from Kitchen, OR cat-visit if no dish orders possible & cats exist!)
     const unlockedGuests = getUnlockedGuests();
@@ -10758,7 +10791,9 @@
       cState.lastPetAt = now;
       state.lastCatCareAt = now;
       const trustGain = 4 + state.upgrades.cozyCushions;
-      const bonusCoins = Math.round((4 + state.upgrades.cozyCushions * 2) * getQuizCoinMultiplier());
+      const bonusCoins = cState.permanent
+        ? 3
+        : Math.round((4 + state.upgrades.cozyCushions * 2) * getQuizCoinMultiplier());
       state.coins += bonusCoins;
       addEarnedCoinsStat(bonusCoins);
       const petStats = ensureStateStats();
@@ -10772,8 +10807,8 @@
           enqueueCatTamedCelebration(cat.id);
         }
       } else if (cState.permanent) {
-        // v150: Already-tamed permanent cats (100/100 trust) reward petting with cozy sunlight!
-        sunGift = 4;
+        // Permanent cats (100/100 trust): reward petting with exact +3 coins & +1 sunlight!
+        sunGift = 1;
         state.sunlight = (state.sunlight || 0) + sunGift;
       }
       addXp(8);
@@ -10782,7 +10817,7 @@
         parseFloat(spotEl.style.left) || parseFloat(cat.spot.left),
         100 - (parseFloat(spotEl.style.bottom) || parseFloat(cat.spot.bottom)) - 14,
         sunGift > 0
-          ? `☀️ +${sunGift} · +${bonusCoins} 🪙 · 💖`
+          ? `+${bonusCoins} 🪙 · +${sunGift} ☀️ · 💖`
           : `♥ +${trustGain} доверия · +${bonusCoins} 🪙`
       );
       renderHud();
@@ -11280,6 +11315,10 @@
     }
     activeDrawer = type;
     closePotPopover();
+    const isLayoutMode = activeDrawer === 'layout';
+    sceneStageEl?.classList.toggle('layout-edit-mode', isLayoutMode);
+    document.getElementById('app')?.classList.toggle('layout-editing', isLayoutMode);
+    syncStageRect();
     sideDrawerEl.classList.add('open');
     sideDrawerEl.setAttribute('aria-hidden', 'false');
     document.querySelectorAll('.tool-btn').forEach((b) => {
@@ -11304,6 +11343,9 @@
     activeDrawer = null;
     lastDrawerRenderKey = '';
     openTreatCatId = null;
+    sceneStageEl?.classList.remove('layout-edit-mode');
+    document.getElementById('app')?.classList.remove('layout-editing');
+    syncStageRect();
     sideDrawerEl.classList.remove('open');
     sideDrawerEl.setAttribute('aria-hidden', 'true');
     document.querySelectorAll('.tool-btn').forEach((b) => b.classList.remove('active'));
@@ -13669,8 +13711,17 @@
 
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
-      intro.textContent = 'Снимай и надевай любую мебель, чашечки, баночки, лианы, подушки и купленный декор прямо вживую — всё меняется сразу на экране!';
+      intro.textContent = 'Во время расстановки хозяйка, котики и горшочки временно отходят в сторону, а вся комната видна целиком. Снимай и надевай любую мебель, вид за окном и декор в один клик!';
       drawerBodyEl.appendChild(intro);
+
+      const layoutBoolKeys = [
+        'furn_cabinet', 'furn_bench', 'furn_table',
+        'starter_vines', 'starter_cab_top', 'starter_teacups',
+        'starter_jars_mid', 'starter_jars_bot', 'starter_can_yellow',
+        'starter_cab_bottom', 'starter_side_pots', 'starter_pillows',
+        'starter_fg_left', 'starter_fg_right',
+        'show_tablecloth', 'show_arch'
+      ];
 
       // Quick 1-click room presets
       const presetsRow = document.createElement('div');
@@ -13679,19 +13730,39 @@
         {
           label: '✨ Уют по умолчанию',
           apply: () => {
-            Object.keys(layout).forEach((k) => { layout[k] = true; });
+            layoutBoolKeys.forEach((k) => { layout[k] = true; });
+            if ((!Array.isArray(d.activeProps) || d.activeProps.length === 0) && Array.isArray(layout._savedProps) && layout._savedProps.length > 0) {
+              d.activeProps = [...layout._savedProps];
+            }
+            if (!state.roomBackgrounds) state.roomBackgrounds = {};
+            if (state.roomBackgrounds.greenhouse === 'sky') {
+              state.roomBackgrounds.greenhouse = layout._savedBg && layout._savedBg !== 'sky' ? layout._savedBg : 'default';
+            }
           }
         },
         {
           label: '🪵 Голая мебель',
           apply: () => {
-            Object.keys(layout).forEach((k) => { layout[k] = k.startsWith('furn_'); });
+            if (Array.isArray(d.activeProps) && d.activeProps.length > 0) {
+              layout._savedProps = [...d.activeProps];
+            }
+            d.activeProps = [];
+            layoutBoolKeys.forEach((k) => { layout[k] = k.startsWith('furn_'); });
           }
         },
         {
           label: '🪟 Пустая коробка',
           apply: () => {
-            Object.keys(layout).forEach((k) => { layout[k] = false; });
+            if (Array.isArray(d.activeProps) && d.activeProps.length > 0) {
+              layout._savedProps = [...d.activeProps];
+            }
+            d.activeProps = [];
+            layoutBoolKeys.forEach((k) => { layout[k] = false; });
+            if (!state.roomBackgrounds) state.roomBackgrounds = {};
+            if (state.roomBackgrounds.greenhouse && state.roomBackgrounds.greenhouse !== 'sky') {
+              layout._savedBg = state.roomBackgrounds.greenhouse;
+            }
+            state.roomBackgrounds.greenhouse = 'sky';
           }
         }
       ].forEach((pr) => {
@@ -13709,6 +13780,36 @@
         presetsRow.appendChild(btn);
       });
       drawerBodyEl.appendChild(presetsRow);
+
+      // 0. Window View Selector (pure sky-blue clear glass + owned seasons!)
+      const winTitle = document.createElement('div');
+      winTitle.className = 'shop-section-title';
+      winTitle.textContent = '🪟 Вид за прозрачными стёклами';
+      drawerBodyEl.appendChild(winTitle);
+
+      const curGhBg = getEffectiveRoomBgId('greenhouse');
+      const ownedBgs = state.ownedRoomBackgrounds?.greenhouse || [];
+      const winPills = document.createElement('div');
+      winPills.className = 'layout-window-pills';
+      (ROOM_BACKGROUNDS.greenhouse || []).forEach((bg) => {
+        const isUnlocked = bg.price === 0 || ownedBgs.includes(bg.id);
+        if (!isUnlocked) return;
+        const pb = document.createElement('button');
+        pb.type = 'button';
+        pb.className = `layout-window-pill${curGhBg === bg.id ? ' active' : ''}`;
+        pb.textContent = `${bg.icon} ${bg.name}`;
+        pb.addEventListener('click', () => {
+          if (!state.roomBackgrounds) state.roomBackgrounds = {};
+          state.roomBackgrounds.greenhouse = bg.id;
+          if (bg.id !== 'sky') layout._savedBg = bg.id;
+          SFX.plant();
+          renderDecor('greenhouse');
+          renderDrawerContent();
+          saveState();
+        });
+        winPills.appendChild(pb);
+      });
+      drawerBodyEl.appendChild(winPills);
 
       const renderToggleSection = (title, items) => {
         const h = document.createElement('div');
@@ -13749,40 +13850,47 @@
         {
           name: 'Деревянный шкаф слева',
           sub: 'Пустой шкаф с полками и столешницей',
-          thumb: './assets/gh2/furn-cabinet-morning.png?v=148',
+          thumb: './assets/gh2/furn-cabinet-morning.png?v=151',
           isOn: () => layout.furn_cabinet !== false,
           toggle: () => { layout.furn_cabinet = (layout.furn_cabinet === false); }
         },
         {
           name: 'Центральный садовый стол',
           sub: 'Голый дубовый стол для горшков и скатертей',
-          thumb: './assets/gh2/furn-table-morning.png?v=148',
+          thumb: './assets/gh2/furn-table-morning.png?v=151',
           isOn: () => layout.furn_table !== false,
           toggle: () => { layout.furn_table = (layout.furn_table === false); }
         },
         {
           name: 'Оконная лавка и тумбочка',
           sub: 'Голая лавка вдоль правых окон без подушек',
-          thumb: './assets/gh2/furn-bench-morning.png?v=148',
+          thumb: './assets/gh2/furn-bench-morning.png?v=151',
           isOn: () => layout.furn_bench !== false,
           toggle: () => { layout.furn_bench = (layout.furn_bench === false); }
         }
       ]);
+
+      const canSkinName = d.wateringCanSkin === 'vintage_gold'
+        ? 'Золотая лейка с бантом'
+        : (d.wateringCanSkin === 'pink_porcelain' ? 'Розовая фарфоровая лейка' : 'Классическая жёлтая лейка');
+      const canSkinThumb = d.wateringCanSkin === 'vintage_gold'
+        ? './assets/gh2/shop-can-gold-morning.png?v=151'
+        : (d.wateringCanSkin === 'pink_porcelain' ? './assets/gh2/shop-can-pink-morning.png?v=151' : './assets/gh2/starter-can-yellow-morning.png?v=151');
 
       // 2. Removable Starter Details (every original piece from the greenhouse!)
       renderToggleSection('🌿 Базовые детали (съёмные)', [
         {
           name: 'Вьющиеся лианы на балках',
           sub: 'Плющ с розовыми цветочками под крышей',
-          thumb: './assets/gh2/starter-vines-morning.png?v=148',
+          thumb: './assets/gh2/starter-vines-morning.png?v=151',
           isOn: () => layout.starter_vines !== false,
-          replacedBy: () => (d.outdoorDecor === 'wisteria' ? 'Слот занят: Глициния' : (d.outdoorDecor === 'xmas_arch' ? 'Слот занят: 🎄 Арка' : '')),
+          replacedBy: () => (layout.show_arch !== false && d.outdoorDecor === 'wisteria' ? 'Слот занят: Глициния' : (layout.show_arch !== false && d.outdoorDecor === 'xmas_arch' ? 'Слот занят: 🎄 Арка' : '')),
           toggle: () => { layout.starter_vines = (layout.starter_vines === false); }
         },
         {
           name: 'Розовые чашечки (полка 1)',
           sub: 'Автоматически убираются, если стоит Щелкунчик',
-          thumb: './assets/gh2/starter-teacups-morning.png?v=148',
+          thumb: './assets/gh2/starter-teacups-morning.png?v=151',
           isOn: () => layout.starter_teacups !== false,
           replacedBy: () => (activeProps.includes('xmas_nutcracker_gh') ? 'Слот занят: 💂 Щелкунчик' : ''),
           toggle: () => { layout.starter_teacups = (layout.starter_teacups === false); }
@@ -13790,7 +13898,7 @@
         {
           name: 'Три стеклянные баночки (полка 2)',
           sub: 'Автоматически убираются под зимние фигурки',
-          thumb: './assets/gh2/starter-jars-mid-morning.png?v=148',
+          thumb: './assets/gh2/starter-jars-mid-morning.png?v=151',
           isOn: () => layout.starter_jars_mid !== false,
           replacedBy: () => (activeProps.includes('xmas_figurines_gh') ? 'Слот занят: ⛄ Фигурки' : ''),
           toggle: () => { layout.starter_jars_mid = (layout.starter_jars_mid === false); }
@@ -13798,66 +13906,88 @@
         {
           name: 'Голубая банка и горшочек сверху шкафа',
           sub: 'На верхнем карнизе шкафа',
-          thumb: './assets/gh2/starter-cab-top-morning.png?v=148',
+          thumb: './assets/gh2/starter-cab-top-morning.png?v=151',
           isOn: () => layout.starter_cab_top !== false,
           toggle: () => { layout.starter_cab_top = (layout.starter_cab_top === false); }
         },
         {
           name: 'Две баночки на столешнице',
           sub: 'Левый край столешницы шкафа',
-          thumb: './assets/gh2/starter-jars-bot-morning.png?v=148',
+          thumb: './assets/gh2/starter-jars-bot-morning.png?v=151',
           isOn: () => layout.starter_jars_bot !== false,
           toggle: () => { layout.starter_jars_bot = (layout.starter_jars_bot === false); }
         },
         {
-          name: 'Классическая жёлтая лейка',
-          sub: 'Заменяется розовой или золотой лейкой из магазина',
-          thumb: './assets/gh2/starter-can-yellow-morning.png?v=148',
+          name: canSkinName,
+          sub: 'Правый край столешницы шкафа (убирается полностью)',
+          thumb: canSkinThumb,
           isOn: () => layout.starter_can_yellow !== false,
-          replacedBy: () => (d.wateringCanSkin === 'pink_porcelain' ? 'Слот занят: Розовая лейка' : (d.wateringCanSkin === 'vintage_gold' ? 'Слот занят: Золотая лейка' : '')),
           toggle: () => { layout.starter_can_yellow = (layout.starter_can_yellow === false); }
         },
         {
           name: 'Корзинка и горшок внизу шкафа',
           sub: 'На нижней полке под ящиками',
-          thumb: './assets/gh2/starter-cab-bottom-morning.png?v=148',
+          thumb: './assets/gh2/starter-cab-bottom-morning.png?v=151',
           isOn: () => layout.starter_cab_bottom !== false,
           toggle: () => { layout.starter_cab_bottom = (layout.starter_cab_bottom === false); }
         },
         {
           name: 'Клетчатый матрасик и 3 подушки',
           sub: 'На деревянной лавке у правых окон',
-          thumb: './assets/gh2/starter-pillows-morning.png?v=148',
+          thumb: './assets/gh2/starter-pillows-morning.png?v=151',
           isOn: () => layout.starter_pillows !== false,
           toggle: () => { layout.starter_pillows = (layout.starter_pillows === false); }
         },
         {
           name: 'Горшочки на тумбочке и папоротник',
           sub: 'Уголок справа от стеклянных дверей',
-          thumb: './assets/gh2/starter-side-pots-morning.png?v=148',
+          thumb: './assets/gh2/starter-side-pots-morning.png?v=151',
           isOn: () => layout.starter_side_pots !== false,
           toggle: () => { layout.starter_side_pots = (layout.starter_side_pots === false); }
         },
         {
           name: 'Зелёная ветка слева на переднем плане',
           sub: 'Нижний левый угол экрана',
-          thumb: './assets/gh2/starter-fg-left-morning.png?v=148',
+          thumb: './assets/gh2/starter-fg-left-morning.png?v=151',
           isOn: () => layout.starter_fg_left !== false,
           toggle: () => { layout.starter_fg_left = (layout.starter_fg_left === false); }
         },
         {
           name: 'Большой фикус в горшке справа',
           sub: 'Нижний правый угол экрана',
-          thumb: './assets/gh2/starter-fg-right-morning.png?v=148',
+          thumb: './assets/gh2/starter-fg-right-morning.png?v=151',
           isOn: () => layout.starter_fg_right !== false,
           toggle: () => { layout.starter_fg_right = (layout.starter_fg_right === false); }
         }
       ]);
 
-      // 3. Owned Greenhouse Shop Props (quick toggle right from Layout too!)
+      // 3. Owned Greenhouse Shop Decor (tablecloth, ceiling arch/wisteria, and all owned props!)
+      const shopToggles = [];
+      if (d.tableStyle && d.tableStyle !== 'oak') {
+        const clothInfo = (SHOP_CATALOG.table || []).find((t) => t.id === d.tableStyle);
+        shopToggles.push({
+          name: clothInfo?.name || 'Скатерть на стол',
+          sub: 'Накрывает центральный стол (можно снять до голого дерева)',
+          thumb: clothInfo?.img || '',
+          icon: '🧵',
+          isOn: () => layout.show_tablecloth !== false,
+          toggle: () => { layout.show_tablecloth = (layout.show_tablecloth === false); }
+        });
+      }
+      if (d.outdoorDecor && d.outdoorDecor !== 'none') {
+        const archInfo = (SHOP_CATALOG.outdoor || []).find((o) => o.id === d.outdoorDecor);
+        shopToggles.push({
+          name: archInfo?.name || 'Верхний декор под крышей',
+          sub: 'Гирлянда или бабочки под балками оранжереи',
+          thumb: archInfo?.img || '',
+          icon: '✨',
+          isOn: () => layout.show_arch !== false,
+          toggle: () => { layout.show_arch = (layout.show_arch === false); }
+        });
+      }
       const ownedProps = (SHOP_CATALOG.props || []).filter((p) => (d.owned || []).includes(`prop:${p.id}`));
-      if (ownedProps.length > 0) {
-        renderToggleSection('🛍 Твой купленный декор', ownedProps.map((p) => ({
+      ownedProps.forEach((p) => {
+        shopToggles.push({
           name: p.name,
           sub: p.desc,
           thumb: p.img || '',
@@ -13869,7 +13999,10 @@
             if (idx >= 0) d.activeProps.splice(idx, 1);
             else d.activeProps.push(p.id);
           }
-        })));
+        });
+      });
+      if (shopToggles.length > 0) {
+        renderToggleSection('🛍 Твой купленный декор', shopToggles);
       }
       return;
     }
