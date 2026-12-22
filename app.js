@@ -5363,22 +5363,22 @@
 
   function isWeekendNow(now = Date.now()) {
     if (isWeekendMerchantForced()) return true;
-    const dow = new Date(now).getDay(); // 0 = Sun, 6 = Sat
-    return dow === 0 || dow === 6;
+    const dow = new Date(now).getDay(); // Israel weekend: 5 = Fri, 6 = Sat
+    return dow === 5 || dow === 6;
   }
 
   function getDaysUntilWeekend(now = Date.now()) {
     const dow = new Date(now).getDay();
-    if (dow === 0 || dow === 6) return 0;
-    return 6 - dow;
+    if (dow === 5 || dow === 6) return 0;
+    return 5 - dow;
   }
 
   function getWeekendKey(now = Date.now()) {
     const d = new Date(now);
     d.setHours(0, 0, 0, 0);
     const dow = d.getDay();
-    const diffToSat = dow === 0 ? -1 : (6 - dow);
-    d.setDate(d.getDate() + diffToSat);
+    const diffToFri = dow === 6 ? -1 : (5 - dow);
+    d.setDate(d.getDate() + diffToFri);
     return `wknd-${getLocalDayKey(d.getTime())}`;
   }
 
@@ -5398,7 +5398,7 @@
         masterpieceOvenBonus: 0
       };
     }
-    if (dow === 1 || dow === 4) {
+    if (dow === 0 || dow === 3) {
       return {
         id: 'baking_day',
         icon: '🥐',
@@ -5412,7 +5412,7 @@
         masterpieceOvenBonus: 0
       };
     }
-    if (dow === 2 || dow === 5) {
+    if (dow === 1 || dow === 4) {
       return {
         id: 'cat_day',
         icon: '🐾',
@@ -5552,7 +5552,7 @@
 
   function buyMerchantItem(item, wkKey) {
     if (!isWeekendNow()) {
-      showToast('🧳 Тётушка Мира приезжает только по субботам и воскресеньям!');
+      showToast('🧳 Тётушка Мира приезжает только по пятницам и субботам!');
       return;
     }
     if (!state.merchantPurchases || typeof state.merchantPurchases !== 'object') state.merchantPurchases = {};
@@ -5647,7 +5647,7 @@
     if (cafeBoardModalSubEl) {
       cafeBoardModalSubEl.textContent = weekendOn
         ? 'Сегодня выходные — Тётушка Мира привезла редкие эксклюзивы!'
-        : `До приезда Бродячего торговца (Сб–Вс): ${getDaysUntilWeekend(now)} дн.`;
+        : `До приезда Бродячего торговца (Пт–Сб): ${getDaysUntilWeekend(now)} дн.`;
     }
 
     cafeBoardModalBodyEl.innerHTML = '';
@@ -5657,7 +5657,7 @@
     tabBar.className = 'shop-tabs';
     [
       { id: 'today', label: '📌 Блюдо и тема дня' },
-      { id: 'merchant', label: weekendOn ? '🧳 Торговец здесь! ✨' : '🧳 Торговец (Сб–Вс)' }
+      { id: 'merchant', label: weekendOn ? '🧳 Торговец здесь! ✨' : '🧳 Торговец (Пт–Сб)' }
     ].forEach((t) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -5741,7 +5741,7 @@
         <h3>Тётушка Мира · Бродячий торговец</h3>
         <p>${weekendOn
           ? `«Заходи, дорогая! Привезла диковинки из дальних садов — таких нет ни в магазине, ни в сундуках.» (Коллекция: ${ownedExCount}/${MERCHANT_EXCLUSIVES.length})`
-          : `Сейчас в дороге за редкими семенами и антиквариатом. Вернётся в субботу и воскресенье (через ${getDaysUntilWeekend(now)} дн.)! Собрано эксклюзивов: ${ownedExCount}/${MERCHANT_EXCLUSIVES.length}.`
+          : `Сейчас в дороге за редкими семенами и антиквариатом. Вернётся в пятницу и субботу (через ${getDaysUntilWeekend(now)} дн.)! Собрано эксклюзивов: ${ownedExCount}/${MERCHANT_EXCLUSIVES.length}.`
         }</p>
       </div>
     `;
@@ -5751,7 +5751,7 @@
       const note = document.createElement('p');
       note.className = 'drawer-intro';
       note.style.marginTop = '4px';
-      note.textContent = 'По выходным (Сб и Вс) здесь открывается витрина с эксклюзивным декором, редкими семенами и секретным рецептом — копи монетки 🪙 к субботе!';
+      note.textContent = 'По выходным (Пт и Сб) здесь открывается витрина с эксклюзивным декором, редкими семенами и секретным рецептом — копи монетки 🪙 к пятнице!';
       cafeBoardModalBodyEl.appendChild(note);
       return;
     }
@@ -5828,16 +5828,16 @@
   function getIsoWeekKey(now = Date.now()) {
     const d = new Date(now);
     d.setHours(0, 0, 0, 0);
-    const dayNum = (d.getDay() + 6) % 7; // Mon=0 .. Sun=6
-    d.setDate(d.getDate() - dayNum); // Monday of current week
+    const dayNum = d.getDay(); // Israel week: Sun=0 .. Sat=6
+    d.setDate(d.getDate() - dayNum); // Sunday start of current week
     return `W-${getLocalDayKey(d.getTime())}`;
   }
 
   function getMsUntilNextWeek(now = Date.now()) {
     const d = new Date(now);
-    const dayNum = (d.getDay() + 6) % 7;
-    const nextMon = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (7 - dayNum), 0, 0, 0, 0);
-    return Math.max(0, nextMon.getTime() - now);
+    const dayNum = d.getDay();
+    const nextSun = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (7 - dayNum), 0, 0, 0, 0);
+    return Math.max(0, nextSun.getTime() - now);
   }
 
   function ensureWeeklyGoals(now = Date.now()) {
