@@ -5301,16 +5301,16 @@
 
   function getRecipeMastery(recipeId, st = state) {
     const count = Math.max(0, Math.floor(Number(st?.recipeMastery?.[recipeId]) || 0));
-    if (count >= 20) {
+    if (count >= 100) {
       return { count, stars: 3, starsText: '★★★', nextAt: null, coinMult: 1.22, cookMult: 0.90, masterpieceBonus: 0.10 };
     }
-    if (count >= 10) {
-      return { count, stars: 2, starsText: '★★', nextAt: 20, coinMult: 1.15, cookMult: 0.95, masterpieceBonus: 0.06 };
+    if (count >= 50) {
+      return { count, stars: 2, starsText: '★★', nextAt: 100, coinMult: 1.15, cookMult: 0.95, masterpieceBonus: 0.06 };
     }
-    if (count >= 4) {
-      return { count, stars: 1, starsText: '★', nextAt: 10, coinMult: 1.08, cookMult: 1.00, masterpieceBonus: 0.03 };
+    if (count >= 20) {
+      return { count, stars: 1, starsText: '★', nextAt: 50, coinMult: 1.08, cookMult: 1.00, masterpieceBonus: 0.03 };
     }
-    return { count, stars: 0, starsText: '', nextAt: 4, coinMult: 1.00, cookMult: 1.00, masterpieceBonus: 0 };
+    return { count, stars: 0, starsText: '', nextAt: 20, coinMult: 1.00, cookMult: 1.00, masterpieceBonus: 0 };
   }
 
   function getEffectiveCookSec(recipe) {
@@ -9569,7 +9569,7 @@
           const ingText = formatIngredientList(r.ingredients) + (r.altIngredients && Object.keys(r.altIngredients).every((pid) => isPlantUnlocked(pid)) ? ` ИЛИ ${formatIngredientList(r.altIngredients)}` : '');
           const masteryBadge = mastery.stars > 0
             ? `<span class="mastery-chip" title="Мастерство: +${Math.round((mastery.coinMult - 1) * 100)}% 🪙${mastery.nextAt ? ` · ${mastery.count}/${mastery.nextAt} до след. ★` : ' · Максимум!'}">${mastery.starsText}</span>`
-            : (mastery.count > 0 ? `<span class="tag-chip" title="Приготовь 4 раза до ★">★ ${mastery.count}/4</span>` : '');
+            : (mastery.count > 0 ? `<span class="tag-chip" title="Приготовь 20 раз до ★">★ ${mastery.count}/20</span>` : '');
           const card = document.createElement('div');
           card.className = `item-card${r.forCats ? ' rare-card' : ''}`;
           card.innerHTML = `
