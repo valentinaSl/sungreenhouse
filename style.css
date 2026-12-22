@@ -808,12 +808,12 @@ html, body {
   animation: none !important;
 }
 
-/* Café Tabletop Candles (base tables + extra purchased tables!) */
+/* Café Tabletop Candles (rendered in #roomLayer ABOVE doilies/trays so every candle is 100% crisp & visible!) */
 .cafe-table-candle {
   position: absolute;
   transform: translateX(-50%);
   pointer-events: none;
-  z-index: 10;
+  z-index: 15;
 }
 
 .cafe-table-candle img {
@@ -822,26 +822,26 @@ html, body {
   width: 100%;
   height: auto;
   display: block;
-  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(74, 48, 28, 0.2));
+  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(74, 48, 28, 0.22));
 }
 
 .cafe-table-candle.on-extra-table {
   left: 50%;
-  top: 7.5%;
+  top: 2.5%;
   bottom: auto;
-  width: 24%;
-  z-index: 4;
+  width: 34%;
+  z-index: 6;
 }
 
 .cafe-candle-glow {
   position: absolute;
   left: 50%;
-  top: 20%;
-  width: 210%;
-  height: 210%;
+  top: 14%;
+  width: 170%;
+  height: 170%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  z-index: 3;
+  z-index: 1;
   mix-blend-mode: screen;
   pointer-events: none;
   opacity: 0.42;
@@ -851,9 +851,9 @@ html, body {
 }
 
 .scene-stage.cozy-lamps-lit .cafe-candle-glow {
-  width: 280%;
-  height: 280%;
-  opacity: 0.92;
+  width: 230%;
+  height: 230%;
+  opacity: 0.90;
   background: radial-gradient(circle, rgba(255, 244, 202, 0.88) 0%, rgba(255, 176, 74, 0.50) 26%, rgba(236, 110, 34, 0.20) 50%, rgba(218, 84, 20, 0) 68%);
 }
 
@@ -1228,151 +1228,151 @@ html, body {
   color: #6d5242;
 }
 
-/* New Year Holiday Decor Placement across all 4 locations (v125 — QA-verified grounded spots!) */
+/* New Year Holiday Decor Placement across all 4 locations (v136 — 1:1 in-scene dry colored-pencil extractions!) */
 .decor-prop.decor-xmas-arch-gh {
-  left: 50%;
-  top: -0.5%;
-  width: 96%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 11.83%;
+  top: 3.57%;
+  width: 57.29%;
+  height: 18.12%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.18));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-tree-gh {
-  left: 55.5%;
-  bottom: 30.5%;
-  width: 14.5%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 47.40%;
+  top: 31.08%;
+  width: 13.39%;
+  height: 38.49%;
+  transform: none;
   z-index: 9;
-  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(64, 42, 24, 0.2));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-nutcracker-gh {
   left: 8.8%;
   bottom: 52.5%;
-  width: 3.4%;
+  width: 3.1%;
   height: auto;
   transform: translateX(-50%);
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(64, 42, 24, 0.2));
+  filter: var(--scene-light-filter) drop-shadow(0 1px 2px rgba(64, 42, 24, 0.16));
 }
 .decor-prop.decor-xmas-figurines-gh {
-  left: 11.4%;
+  left: 11.6%;
   bottom: 47.4%;
-  width: 6.4%;
+  width: 6.2%;
   height: auto;
   transform: translateX(-50%);
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(64, 42, 24, 0.18));
+  filter: var(--scene-light-filter) drop-shadow(0 1px 2px rgba(64, 42, 24, 0.15));
 }
 .decor-tablecloth.xmas {
   width: 46.429%;
   filter: var(--scene-light-filter);
 }
 
-/* Kitchen New Year Decor */
+/* Kitchen New Year Decor (1:1 in-scene colored pencil!) */
 .decor-prop.decor-xmas-arch-kt {
-  left: 48%;
-  top: 0;
-  width: 88%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 13.75%;
+  top: 0.00%;
+  width: 83.50%;
+  height: 28.56%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.18));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-towels-kt {
-  left: 15.5%;
-  bottom: 20.5%;
-  width: 6.8%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 16.06%;
+  top: 60.56%;
+  width: 10.88%;
+  height: 15.89%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 3px 4px rgba(64, 42, 24, 0.2));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-gingerbread-kt {
-  left: 65.5%;
-  bottom: 41.0%;
-  width: 8.4%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 63.00%;
+  top: 44.67%;
+  width: 10.56%;
+  height: 15.89%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(64, 42, 24, 0.2));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-nutcracker-kt {
-  left: 56.5%;
-  bottom: 60.8%;
-  width: 3.3%;
+  left: 58.6%;
+  bottom: 67.2%;
+  width: 2.8%;
   height: auto;
   transform: translateX(-50%);
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(64, 42, 24, 0.2));
+  filter: var(--scene-light-filter) drop-shadow(0 1px 2px rgba(64, 42, 24, 0.16));
 }
 
-/* Café New Year Decor */
+/* Café New Year Decor (1:1 in-scene colored pencil — tall tree stands ON FLOOR in corner!) */
 .decor-prop.decor-xmas-arch-cf {
-  left: 50%;
-  top: -0.5%;
-  width: 96%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 10.44%;
+  top: 2.78%;
+  width: 68.56%;
+  height: 10.56%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.18));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-tree-cf {
-  left: 66.2%;
-  bottom: 41.5%;
-  width: 11.4%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 41.44%;
+  top: 23.22%;
+  width: 12.44%;
+  height: 47.33%;
+  transform: none;
   z-index: 9;
-  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(64, 42, 24, 0.2));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-nutcracker-cf {
   left: 19.5%;
   bottom: 41.5%;
-  width: 4.5%;
+  width: 3.6%;
   height: auto;
   transform: translateX(-50%);
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(64, 42, 24, 0.2));
+  filter: var(--scene-light-filter) drop-shadow(0 1px 2px rgba(64, 42, 24, 0.16));
 }
 .decor-prop.decor-xmas-figurines-cf {
-  left: 54.2%;
+  left: 54.4%;
   bottom: 46.8%;
-  width: 7.2%;
+  width: 6.8%;
   height: auto;
   transform: translateX(-50%);
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(64, 42, 24, 0.18));
+  filter: var(--scene-light-filter) drop-shadow(0 1px 2px rgba(64, 42, 24, 0.15));
 }
 
-/* Ogorod New Year Decor */
+/* Ogorod New Year Decor (1:1 in-scene colored pencil — arch on BOTH conservatory entrance & gate!) */
 .decor-prop.decor-xmas-arch-og {
-  left: 90.5%;
-  top: 28.5%;
-  width: 19.5%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 22.17%;
+  top: 10.71%;
+  width: 75.52%;
+  height: 33.33%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(58, 38, 22, 0.18));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-tree-og {
-  left: 45.2%;
-  bottom: 39.2%;
-  width: 10.6%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 44.94%;
+  top: 28.97%;
+  width: 11.38%;
+  height: 32.94%;
+  transform: none;
   z-index: 9;
-  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.22));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-snowman-og {
-  left: 9.2%;
-  bottom: 13.5%;
-  width: 9.4%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 6.99%;
+  top: 56.48%;
+  width: 11.46%;
+  height: 23.68%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.22));
+  filter: var(--scene-light-filter);
 }
 
 /* Delicate Warm Amber Tree & Lantern Aura (no milky bleach — paired with pinpoint tree lights + soft-light pool!) */

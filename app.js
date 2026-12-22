@@ -1137,7 +1137,7 @@
     ],
     outdoor: [
       { id: 'none', name: 'Чистые стёкла', price: 0, icon: '🪟', swatch: 'linear-gradient(135deg,#f8f3e8,#e9e2d2)', desc: 'Спокойный вид на летний сад без лишнего.' },
-      { id: 'xmas_arch', name: '🎄 Новогодняя хвойная арка', price: 180, img: './assets/decor-xmas-arch.png?v=125', desc: 'Пышная хвойная арка с красными бантами, шишками, колокольчиками и тёплыми огоньками под крышей оранжереи.' },
+      { id: 'xmas_arch', name: '🎄 Новогодняя хвойная арка', price: 180, img: './assets/decor-xmas-arch-gh.png?v=136', desc: 'Изящная карандашная хвойная гирлянда с бантиками, шишками и колокольчиками вдоль верхних балок оранжереи.' },
       { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png?v=92', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
       { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png?v=88', desc: 'Нежные бабочки, плавно порхающие в солнечных лучах у окон.' }
     ],
@@ -1164,9 +1164,9 @@
       { id: 'vintage_gold', name: 'Золотая лейка с бантом', price: 250, img: './assets/decor-can-gold.png?v=88', bonusPct: 2, desc: 'Винтажная медово-золотая лейка (+2% к каждому поливу в перерыве).' }
     ],
     props: [
-      { id: 'xmas_tree_gh', name: '🎄 Нарядная новогодняя ёлочка', price: 240, img: './assets/decor-xmas-tree.png?v=125', desc: 'Пушистая новогодняя ёлочка в корзинке с бантиками, шарами, золотой звёздочкой и тёплыми огоньками.' },
-      { id: 'xmas_nutcracker_gh', name: '💂 Щелкунчик на полочку', price: 155, img: './assets/decor-xmas-nutcracker.png?v=125', desc: 'Сказочный расписной деревянный Щелкунчик на верхнюю полку шкафа.' },
-      { id: 'xmas_figurines_gh', name: '⛄ Новогодние фигурки и снеговичок', price: 165, img: './assets/decor-xmas-figurines.png?v=125', desc: 'Уютная зимняя композиция со снеговичком, мини-ёлочками и подарочком на шкафчик.' },
+      { id: 'xmas_tree_gh', name: '🎄 Нарядная новогодняя ёлочка', price: 240, img: './assets/decor-xmas-tree-gh.png?v=136', desc: 'Пушистая новогодняя ёлочка в корзинке с бантиками, шарами, золотой звёздочкой и тёплыми огоньками.' },
+      { id: 'xmas_nutcracker_gh', name: '💂 Щелкунчик на полочку', price: 155, img: './assets/decor-xmas-nutcracker.png?v=136', desc: 'Сказочный расписной деревянный Щелкунчик на верхнюю полку шкафа.' },
+      { id: 'xmas_figurines_gh', name: '⛄ Новогодние фигурки и снеговичок', price: 165, img: './assets/decor-xmas-figurines.png?v=136', desc: 'Уютная зимняя композиция со снеговичком, мини-ёлочками и подарочком на шкафчик.' },
       { id: 'cat_bowls', name: 'Керамические мисочки для котиков', price: 165, img: './assets/decor-gh-catbowls.png?v=107', desc: 'Две пастельные керамические мисочки (корм и водичка с рыбкой) на плетёном коврике.' },
       { id: 'cat_scratcher', name: 'Когтеточка с помпоном', price: 240, img: './assets/decor-gh-scratcher.png?v=107', desc: 'Уютная деревянная когтеточка с джутом, мягкой лежанкой и розовым помпончиком.' },
       { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/decor-vase.png?v=88', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
@@ -1203,10 +1203,10 @@
         { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=88', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
       ],
       props: [
-        { id: 'xmas_arch_kt', name: '🎄 Новогодняя хвойная гирлянда', price: 180, img: './assets/decor-xmas-arch.png?v=125', css: 'decor-xmas-arch-kt', desc: 'Пышная хвойная новогодняя арка с красными бантами, шишками и огоньками над кухней.' },
-        { id: 'xmas_towels_kt', name: '🧣 Новогодние полотенечка на духовку', price: 135, img: './assets/decor-xmas-towels.png?v=125', css: 'decor-xmas-towels-kt', desc: 'Льняные клетчатые новогодние полотенечка с веточкой ели прямо на ручке духовки.' },
-        { id: 'xmas_gingerbread_kt', name: '🍪 Пряничный домик на остров', price: 190, img: './assets/decor-xmas-gingerbread.png?v=125', css: 'decor-xmas-gingerbread-kt', desc: 'Уютный имбирный пряничный домик в глазури на деревянном острове кухни.' },
-        { id: 'xmas_nutcracker_kt', name: '💂 Щелкунчик на кухонную полку', price: 150, img: './assets/decor-xmas-nutcracker.png?v=125', css: 'decor-xmas-nutcracker-kt', desc: 'Миниатюрный расписной Щелкунчик на полке кухни.' },
+        { id: 'xmas_arch_kt', name: '🎄 Новогодняя хвойная гирлянда', price: 180, img: './assets/decor-xmas-arch-kt.png?v=136', css: 'decor-xmas-arch-kt', desc: 'Тонкая хвойная гирлянда с бантиками вдоль верхних балок и арки кухни — не закрывает полки и посуду.' },
+        { id: 'xmas_towels_kt', name: '🧣 Новогодние полотенечка на духовку', price: 135, img: './assets/decor-xmas-towels-kt.png?v=136', css: 'decor-xmas-towels-kt', desc: 'Льняные клетчатые новогодние полотенечка с веточкой ели прямо на ручке духовки.' },
+        { id: 'xmas_gingerbread_kt', name: '🍪 Пряничный домик на остров', price: 190, img: './assets/decor-xmas-gingerbread-kt.png?v=136', css: 'decor-xmas-gingerbread-kt', desc: 'Уютный имбирный пряничный домик в глазури на деревянном острове кухни.' },
+        { id: 'xmas_nutcracker_kt', name: '💂 Щелкунчик на кухонную полку', price: 150, img: './assets/decor-xmas-nutcracker.png?v=136', css: 'decor-xmas-nutcracker-kt', desc: 'Миниатюрный расписной Щелкунчик прямо на деревянной кухонной полке.' },
         { id: 'kitchen_fairy_lights', name: 'Тёплая гирлянда-фонарики', price: 175, icon: '✨', swatch: 'linear-gradient(135deg,#fff5d6,#f7cf86)', desc: 'Уютная нить тёплых золотых фонариков под балками кухни — мягко освещает комнату в дождь, снег и на закате.' },
         { id: 'kitchen_cat_jar', name: 'Баночка с печеньем для котиков', price: 160, img: './assets/decor-kt-catjar.png?v=107', css: 'room-kitchen-catjar', desc: 'Стеклянная баночка с розовой крышкой-ушками и печеньками-рыбками на столешнице.' },
         { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=88', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
@@ -1224,10 +1224,10 @@
         { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=88', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
-        { id: 'xmas_arch_cf', name: '🎄 Новогодние арки и гирлянды кафе', price: 185, img: './assets/decor-xmas-arch.png?v=125', css: 'decor-xmas-arch-cf', desc: 'Праздничная хвойная гирлянда с бантами, колокольчиками и огоньками под потолком кафешки.' },
-        { id: 'xmas_tree_cf', name: '🎄 Новогодняя ёлочка в кафешку', price: 245, img: './assets/decor-xmas-tree.png?v=125', css: 'decor-xmas-tree-cf', desc: 'Нарядная новогодняя ёлочка со звёздочкой у окна кафешки с тёплым свечением.' },
-        { id: 'xmas_nutcracker_cf', name: '💂 Щелкунчик на стойку кафе', price: 155, img: './assets/decor-xmas-nutcracker.png?v=125', css: 'decor-xmas-nutcracker-cf', desc: 'Расписной деревянный Щелкунчик на стойке у витрины.' },
-        { id: 'xmas_figurines_cf', name: '⛄ Зимние фигурки на подоконник', price: 165, img: './assets/decor-xmas-figurines.png?v=125', css: 'decor-xmas-figurines-cf', desc: 'Уютный снеговичок, мини-ёлочки и подарочек на подоконнике кафешки.' },
+        { id: 'xmas_arch_cf', name: '🎄 Новогодние арки и гирлянды кафе', price: 185, img: './assets/decor-xmas-arch-cf.png?v=136', css: 'decor-xmas-arch-cf', desc: 'Изящная хвойная гирлянда с бантиками вдоль потолочных балок кафешки.' },
+        { id: 'xmas_tree_cf', name: '🎄 Новогодняя ёлочка в уголок кафе', price: 245, img: './assets/decor-xmas-tree-cf.png?v=136', css: 'decor-xmas-tree-cf', desc: 'Высокая пушистая новогодняя ёлочка в корзинке на полу в уголке у окна кафешки.' },
+        { id: 'xmas_nutcracker_cf', name: '💂 Щелкунчик на стойку кафе', price: 155, img: './assets/decor-xmas-nutcracker.png?v=136', css: 'decor-xmas-nutcracker-cf', desc: 'Расписной деревянный Щелкунчик на стойке у витрины.' },
+        { id: 'xmas_figurines_cf', name: '⛄ Зимние фигурки на подоконник', price: 165, img: './assets/decor-xmas-figurines.png?v=136', css: 'decor-xmas-figurines-cf', desc: 'Уютный снеговичок, мини-ёлочки и подарочек на подоконнике кафешки.' },
         { id: 'cafe_table_candles', name: 'Свечки на столиках гостей', price: 165, img: './assets/decor-cf-candle.png?v=112', desc: 'Уютные горящие свечки на пастельных блюдцах с лавандой на каждом столике кафешки — мягко освещают зал!' },
         { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=107', css: 'room-cafe-cathouse', fg: true, desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
         { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=107', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
@@ -1242,9 +1242,9 @@
       intro: 'Украшай уютный огород и открывай новые лунки на грядках!',
       themes: [],
       props: [
-        { id: 'xmas_arch_og', name: '🎄 Новогодняя арка на калитку огорода', price: 165, img: './assets/decor-xmas-arch.png?v=125', css: 'decor-xmas-arch-og', desc: 'Хвойная гирлянда с бантами и колокольчиками на деревянной арке садовой калитки.' },
-        { id: 'xmas_tree_og', name: '🎄 Новогодняя ёлочка у входа в оранжерею', price: 220, img: './assets/decor-xmas-tree.png?v=125', css: 'decor-xmas-tree-og', desc: 'Нарядная садовая ёлочка со звёздочкой прямо у стеклянных дверей оранжереи.' },
-        { id: 'xmas_snowman_og', name: '⛄ Снеговичок и фонарик у лавочки', price: 180, img: './assets/decor-xmas-snowman.png?v=125', css: 'decor-xmas-snowman-og', desc: 'Добродушный снеговичок в вязаном шарфе с тёплым фонариком рядом с лавочкой.' }
+        { id: 'xmas_arch_og', name: '🎄 Новогодние гирлянды оранжереи и калитки', price: 165, img: './assets/decor-xmas-arch-og.png?v=136', css: 'decor-xmas-arch-og', desc: 'Хвойные гирлянды с бантиками на крыше входа в оранжерею и на деревянной арке садовой калитки.' },
+        { id: 'xmas_tree_og', name: '🎄 Новогодняя ёлочка у входа в оранжерею', price: 220, img: './assets/decor-xmas-tree-og.png?v=136', css: 'decor-xmas-tree-og', desc: 'Нарядная садовая ёлочка со звёздочкой прямо у стеклянных дверей оранжереи.' },
+        { id: 'xmas_snowman_og', name: '⛄ Снеговичок и фонарик у лавочки', price: 180, img: './assets/decor-xmas-snowman-og.png?v=136', css: 'decor-xmas-snowman-og', desc: 'Добродушный снеговичок в вязаном шарфе с тёплым фонариком рядом с лавочкой.' }
       ]
     },
     home: {
@@ -7079,29 +7079,37 @@
 
   function addPineArchFairyLights(zone) {
     if (zone === 'ogorod') {
-      addWarmPool(90.5, 24, 34, 34, 'pool-overhead', '-0.3s');
+      addWarmPool(36.0, 12, 34, 34, 'pool-overhead', '-0.2s');
+      addWarmPool(90.5, 24, 28, 30, 'pool-overhead', '-0.5s');
       [
-        { l: 83.2, t: 31.2, s: 17, d: '0s' },
-        { l: 87.0, t: 30.2, s: 18, d: '-0.8s' },
-        { l: 91.2, t: 30.8, s: 19, d: '-1.5s' },
-        { l: 95.4, t: 31.8, s: 17, d: '-0.4s' }
+        { l: 26.5, t: 22.8, s: 17, d: '0s' },
+        { l: 33.5, t: 16.5, s: 18, d: '-0.7s' },
+        { l: 40.5, t: 18.8, s: 17, d: '-1.3s' },
+        { l: 86.2, t: 31.2, s: 16, d: '-0.4s' },
+        { l: 91.5, t: 31.5, s: 17, d: '-1.5s' },
+        { l: 95.8, t: 31.2, s: 16, d: '-0.9s' }
       ].forEach((b) => addSoftSpark(b.l, b.t, b.s, '', false, b.d));
       return;
     }
-    addWarmPool(50, 0, 96, 54, 'pool-overhead', '-0.2s');
+    addWarmPool(50, 0, 96, 48, 'pool-overhead', '-0.2s');
     const bulbs = zone === 'kitchen'
       ? [
-          { l: 14.5, t: 10.5, s: 20, d: '0s' },   { l: 23.8, t: 14.2, s: 22, d: '-0.7s' },
-          { l: 34.0, t: 15.6, s: 21, d: '-1.4s' }, { l: 44.8, t: 12.0, s: 23, d: '-0.3s' },
-          { l: 55.6, t: 14.6, s: 22, d: '-1.9s' }, { l: 66.2, t: 15.2, s: 21, d: '-1.1s' },
-          { l: 76.5, t: 13.0, s: 22, d: '-0.5s' }, { l: 85.4, t: 9.8,  s: 20, d: '-1.6s' }
+          { l: 20.5, t: 3.5,  s: 18, d: '0s' },   { l: 31.5, t: 6.5,  s: 19, d: '-0.7s' },
+          { l: 43.0, t: 8.8,  s: 18, d: '-1.4s' }, { l: 54.0, t: 11.8, s: 19, d: '-0.3s' },
+          { l: 69.5, t: 16.5, s: 18, d: '-1.9s' }, { l: 78.5, t: 8.2,  s: 20, d: '-1.1s' },
+          { l: 88.5, t: 10.2, s: 18, d: '-0.5s' }, { l: 94.5, t: 17.8, s: 18, d: '-1.6s' }
         ]
-      : [
-          { l: 13.5, t: 13.0, s: 21, d: '0s' },   { l: 22.0, t: 19.2, s: 23, d: '-0.6s' },
-          { l: 31.8, t: 21.8, s: 22, d: '-1.3s' }, { l: 42.5, t: 16.5, s: 24, d: '-0.3s' },
-          { l: 53.0, t: 15.8, s: 23, d: '-1.8s' }, { l: 63.4, t: 21.0, s: 22, d: '-1.0s' },
-          { l: 73.8, t: 19.8, s: 23, d: '-0.5s' }, { l: 84.5, t: 13.5, s: 21, d: '-1.5s' }
-        ];
+      : (zone === 'cafe'
+        ? [
+            { l: 16.5, t: 6.8, s: 18, d: '0s' },   { l: 26.5, t: 6.2, s: 19, d: '-0.6s' },
+            { l: 38.0, t: 6.5, s: 19, d: '-1.3s' }, { l: 48.5, t: 6.2, s: 20, d: '-0.3s' },
+            { l: 59.0, t: 6.8, s: 19, d: '-1.8s' }, { l: 69.5, t: 7.2, s: 18, d: '-1.0s' }
+          ]
+        : [
+            { l: 17.5, t: 10.2, s: 19, d: '0s' },   { l: 25.0, t: 8.5,  s: 20, d: '-0.6s' },
+            { l: 33.5, t: 13.5, s: 19, d: '-1.3s' }, { l: 43.5, t: 11.2, s: 20, d: '-0.3s' },
+            { l: 52.5, t: 15.8, s: 19, d: '-1.8s' }, { l: 61.0, t: 14.2, s: 19, d: '-1.0s' }
+          ]);
     bulbs.forEach((b) => addSoftSpark(b.l, b.t, b.s, '', false, b.d));
   }
 
@@ -7221,7 +7229,7 @@
       if (d.outdoorDecor === 'xmas_arch') {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-xmas-arch-gh';
-        img.src = './assets/decor-xmas-arch.png?v=125';
+        img.src = './assets/decor-xmas-arch-gh.png?v=136';
         img.alt = '';
         decorLayerEl.appendChild(img);
         addPineArchFairyLights('greenhouse');
@@ -7287,24 +7295,24 @@
         decorLayerEl.appendChild(img);
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('xmas_tree_gh')) {
-        addTreeFairyLights(55.5, 30.5, 14.5);
+        addTreeFairyLights(54.1, 30.4, 13.4);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-xmas-tree-gh';
-        img.src = './assets/decor-xmas-tree.png?v=125';
+        img.src = './assets/decor-xmas-tree-gh.png?v=136';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('xmas_nutcracker_gh')) {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-xmas-nutcracker-gh';
-        img.src = './assets/decor-xmas-nutcracker.png?v=125';
+        img.src = './assets/decor-xmas-nutcracker.png?v=136';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('xmas_figurines_gh')) {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-xmas-figurines-gh';
-        img.src = './assets/decor-xmas-figurines.png?v=125';
+        img.src = './assets/decor-xmas-figurines.png?v=136';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
@@ -7463,35 +7471,25 @@
             lampGlowLayerEl.appendChild(bloomWrap);
           }
         } else if (pid === 'cafe_table_candles') {
-          // Put cozy watercolor candles with live flickering glow on the 2 base café tables (extra purchased tables render theirs directly on top in renderRoomScene!)
+          // Warm candle tabletop light pools & flames (actual visible candle sprites now render in #roomLayer ABOVE table doilies/trays in renderRoomScene!)
           [
-            { left: '65.4%', bottom: '39.4%', width: '3.2%', bloomBottom: '41.4%', delay: '0s' },
-            { left: '81.6%', bottom: '29.8%', width: '3.7%', bloomBottom: '32.2%', delay: '-1.3s' }
+            { left: 65.2, bloomBottom: 42.2, delay: '0s' },
+            { left: 81.4, bloomBottom: 33.0, delay: '-1.3s' }
           ].forEach((cSpot) => {
-            const cw = document.createElement('div');
-            cw.className = 'cafe-table-candle';
-            cw.style.left = cSpot.left;
-            cw.style.bottom = cSpot.bottom;
-            cw.style.width = cSpot.width;
-            cw.innerHTML = `
-              <span class="cafe-candle-glow" style="animation-delay:${cSpot.delay}" aria-hidden="true"></span>
-              <img src="./assets/decor-cf-candle.png?v=112" alt="" draggable="false" />
-            `;
-            decorLayerEl.appendChild(cw);
             if (lampGlowLayerEl) {
-              addWarmPool(parseFloat(cSpot.left), parseFloat(cSpot.bloomBottom) - 1.5, 22, 26, 'pool-candle', cSpot.delay);
-              addSoftSpark(parseFloat(cSpot.left), parseFloat(cSpot.bloomBottom) + 1.2, 34, 'spark-flame', true, cSpot.delay);
+              addWarmPool(cSpot.left, cSpot.bloomBottom - 2.0, 22, 26, 'pool-candle', cSpot.delay);
+              addSoftSpark(cSpot.left, cSpot.bloomBottom + 1.4, 28, 'spark-flame', true, cSpot.delay);
             }
           });
           if (lampGlowLayerEl) {
             const extraTableCount = Math.max(0, getUnlockedCafeTableCount() - BASE_CAFE_TABLES);
             const extraCandleBlooms = [
-              { left: 38.2, bottom: 33.8, delay: '-0.5s' },
-              { left: 15.1, bottom: 30.8, delay: '-1.4s' }
+              { left: 38.2, bottom: 34.4, delay: '-0.5s' },
+              { left: 15.1, bottom: 31.4, delay: '-1.4s' }
             ];
             for (let ex = 0; ex < extraTableCount && ex < extraCandleBlooms.length; ex += 1) {
-              addWarmPool(extraCandleBlooms[ex].left, extraCandleBlooms[ex].bottom - 1.2, 22, 26, 'pool-candle', extraCandleBlooms[ex].delay);
-              addSoftSpark(extraCandleBlooms[ex].left, extraCandleBlooms[ex].bottom + 1.2, 34, 'spark-flame', true, extraCandleBlooms[ex].delay);
+              addWarmPool(extraCandleBlooms[ex].left, extraCandleBlooms[ex].bottom - 1.5, 22, 26, 'pool-candle', extraCandleBlooms[ex].delay);
+              addSoftSpark(extraCandleBlooms[ex].left, extraCandleBlooms[ex].bottom + 1.4, 28, 'spark-flame', true, extraCandleBlooms[ex].delay);
             }
           }
         } else if (pid === 'fairy_lights_cafe') {
@@ -7559,12 +7557,12 @@
             addWarmPool(13.8, 45.5, 32, 38, 'pool-candle', '-0.4s');
             addSoftSpark(13.5, 49.5, 42, 'spark-flame', true, '-0.6s');
           } else if (pid === 'xmas_tree_cf') {
-            addTreeFairyLights(66.2, 41.5, 11.4);
+            addTreeFairyLights(47.6, 29.5, 12.4);
           } else if (pid === 'xmas_tree_og') {
-            addTreeFairyLights(45.2, 39.2, 10.6);
+            addTreeFairyLights(50.6, 38.1, 11.4);
           } else if (pid === 'xmas_snowman_og') {
-            addWarmPool(12.2, 18.2, 22, 26, 'pool-candle', '-0.3s');
-            addSoftSpark(12.2, 19.2, 34, 'spark-flame', true, '-0.5s');
+            addWarmPool(16.6, 24.0, 22, 26, 'pool-candle', '-0.3s');
+            addSoftSpark(16.8, 25.0, 32, 'spark-flame', true, '-0.5s');
           } else if (pid === 'xmas_arch_kt') {
             addPineArchFairyLights('kitchen');
           } else if (pid === 'xmas_arch_cf') {
@@ -9665,6 +9663,25 @@
           holder.style.zIndex = String(sp.zIndex || 12);
           holder.innerHTML = `<img src="${tableStylePreset.img}" alt="" draggable="false" />`;
           roomLayerEl.appendChild(holder);
+        });
+      }
+
+      // Base Café Tabletop Candles rendered RIGHT ABOVE table settings/doilies (v136 — 100% crisp & visible!)
+      if (hasCafeTableCandles) {
+        [
+          { left: '65.2%', bottom: '38.8%', width: '4.8%', delay: '0s' },
+          { left: '81.4%', bottom: '29.2%', width: '5.4%', delay: '-1.3s' }
+        ].forEach((cSpot) => {
+          const cw = document.createElement('div');
+          cw.className = 'cafe-table-candle';
+          cw.style.left = cSpot.left;
+          cw.style.bottom = cSpot.bottom;
+          cw.style.width = cSpot.width;
+          cw.innerHTML = `
+            <span class="cafe-candle-glow" style="animation-delay:${cSpot.delay}" aria-hidden="true"></span>
+            <img src="./assets/decor-cf-candle.png?v=112" alt="" draggable="false" />
+          `;
+          roomLayerEl.appendChild(cw);
         });
       }
 
