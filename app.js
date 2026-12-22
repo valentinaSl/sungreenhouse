@@ -382,6 +382,7 @@
       title: 'Рыжий соня в шапочке-акуле',
       img: './assets/cat-peach.png?v=98',
       sadImg: './assets/cat-peach-sad.png?v=98',
+      sleepImg: './assets/cat-peach-sleep.png?v=130',
       spot: { left: '75.5%', bottom: '30.2%', width: '9.4%' },
       favPlant: 'strawberry',
       lureSunCost: 45,
@@ -401,6 +402,7 @@
       title: 'Белоснежка в розовом чепчике',
       img: './assets/cat-zefir.png?v=98',
       sadImg: './assets/cat-zefir-sad.png?v=98',
+      sleepImg: './assets/cat-zefir-sleep.png?v=130',
       spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
       favPlant: 'peony',
       lureSunCost: 65,
@@ -419,6 +421,7 @@
       title: 'Шоколадный интеллигент в очках',
       img: './assets/cat-baron.png?v=98',
       sadImg: './assets/cat-baron-sad.png?v=98',
+      sleepImg: './assets/cat-baron-sleep.png?v=130',
       spot: { left: '24.8%', bottom: '15.8%', width: '8.0%' },
       favPlant: 'lavender',
       lureSunCost: 90,
@@ -438,6 +441,7 @@
       title: 'Трёхцветный гурман в берете',
       img: './assets/cat-muffin.png?v=98',
       sadImg: './assets/cat-muffin-sad.png?v=98',
+      sleepImg: './assets/cat-muffin-sleep.png?v=130',
       spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
       favPlant: 'tulip',
       lureSunCost: 50,
@@ -458,6 +462,7 @@
       title: 'Полосатая садовница в панамке',
       img: './assets/cat-minty.png?v=98',
       sadImg: './assets/cat-minty-sad.png?v=98',
+      sleepImg: './assets/cat-minty-sleep.png?v=130',
       spot: { left: '25.5%', bottom: '13.5%', width: '8.6%' },
       favPlant: 'blueberry',
       lureSunCost: 55,
@@ -477,6 +482,7 @@
       title: 'Сиамский принц в клубничном чепчике',
       img: './assets/cat-mochi.png?v=98',
       sadImg: './assets/cat-mochi-sad.png?v=98',
+      sleepImg: './assets/cat-mochi-sleep.png?v=130',
       spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
       favPlant: 'hydrangea',
       lureSunCost: 70,
@@ -496,6 +502,7 @@
       title: 'Пушистый сыщик в косынке',
       img: './assets/cat-noir.png?v=98',
       sadImg: './assets/cat-noir-sad.png?v=98',
+      sleepImg: './assets/cat-noir-sleep.png?v=130',
       spot: { left: '23.0%', bottom: '18.5%', width: '7.6%' },
       favPlant: 'peachTree',
       lureSunCost: 75,
@@ -515,6 +522,7 @@
       title: 'Солнечный король с мандаринкой',
       img: './assets/cat-yuzu.png?v=98',
       sadImg: './assets/cat-yuzu-sad.png?v=98',
+      sleepImg: './assets/cat-yuzu-sleep.png?v=130',
       spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
       favPlant: 'starflower',
       lureSunCost: 95,
@@ -535,6 +543,7 @@
       title: 'Звёздная чародейка в шляпке',
       img: './assets/cat-stella.png?v=98',
       sadImg: './assets/cat-stella-sad.png?v=98',
+      sleepImg: './assets/cat-stella-sleep.png?v=130',
       spot: { left: '69.5%', bottom: '31.8%', width: '8.4%' },
       favPlant: 'rainbowRose',
       lureSunCost: 100,
@@ -554,6 +563,7 @@
       title: 'Чайный мечтатель в лягушачьем капюшоне',
       img: './assets/cat-secret1.png?v=98',
       sadImg: './assets/cat-secret1-sad.png?v=98',
+      sleepImg: './assets/cat-secret1-sleep.png?v=130',
       spot: { left: '22.0%', bottom: '6.5%', width: '8.4%' },
       favPlant: 'chamomile',
       lureSunCost: 52,
@@ -573,6 +583,7 @@
       title: 'Пушистая соня в овечьем чепчике',
       img: './assets/cat-secret2.png?v=98',
       sadImg: './assets/cat-secret2-sad.png?v=98',
+      sleepImg: './assets/cat-secret2-sleep.png?v=130',
       spot: { left: '79.5%', bottom: '27.5%', width: '8.2%' },
       favPlant: 'sakura',
       lureSunCost: 78,
@@ -591,6 +602,7 @@
       title: 'Полосатый добряк в пчелином свитере',
       img: './assets/cat-secret3.png?v=98',
       sadImg: './assets/cat-secret3-sad.png?v=98',
+      sleepImg: './assets/cat-secret3-sleep.png?v=130',
       spot: { left: '38.5%', bottom: '11.5%', width: '8.8%' },
       favPlant: 'lemon',
       lureSunCost: 88,
@@ -4803,18 +4815,23 @@
     const look = getEffectiveHeroLook();
     const outfit = HERO_OUTFITS.find((o) => o.id === look.outfit) || HERO_OUTFITS[0];
     const hairstyle = HERO_HAIRSTYLES.find((h) => h.id === look.hairstyle) || HERO_HAIRSTYLES[0];
+    const isPreviewingLook = isShopPreviewActive() && (shopPreview.homeOutfit !== undefined || shopPreview.homeHairstyle !== undefined);
+    const isSleepyPajama = !isPreviewingLook && isRoomNightSleep(zone);
     heroLayerEl.innerHTML = '';
     const hero = document.createElement('div');
-    hero.className = `home-avatar-spot ${outfit.css}`;
+    hero.className = `home-avatar-spot ${outfit.css}${isSleepyPajama ? ' is-sleepy-night' : ''}`;
     hero.style.left = spot.left;
     hero.style.bottom = spot.bottom;
     hero.style.width = spot.width;
-    hero.title = 'Нажми, чтобы открыть 👗 Гардероб';
+    hero.title = isSleepyPajama ? 'Сонный ночной режим · нажми, чтобы открыть 👗 Гардероб' : 'Нажми, чтобы открыть 👗 Гардероб';
+    const spriteMarkup = isSleepyPajama
+      ? `<div class="avatar-composite home-avatar-sprite"><img class="avatar-layer avatar-layer-pajama" src="./assets/avatar-hero-pajama.png?v=130" alt="Хозяйка в пижаме" draggable="false" /></div>`
+      : renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite');
     hero.innerHTML = `
-      <div class="home-avatar-hover-tip">👗 Гардероб</div>
+      <div class="home-avatar-hover-tip">${isSleepyPajama ? '🌙 В пижамке · Гардероб' : '👗 Гардероб'}</div>
       <div class="standing-guest-figure home-avatar-figure">
         <div class="standing-guest-shadow" aria-hidden="true"></div>
-        ${renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite')}
+        ${spriteMarkup}
       </div>
     `;
     hero.addEventListener('click', (e) => {
@@ -6650,6 +6667,13 @@
     return getEffectiveLightKey('cafe') === 'home:starry';
   }
 
+  function isRoomNightSleep(zoneOverride = null) {
+    const z = zoneOverride || getPreviewRoom();
+    const eff = resolveGlobalLight(getEffectiveLightKey(z));
+    const cls = eff?.cssClass || '';
+    return cls === 'home-mood-starry' || cls === 'theme-midnight_fireflies' || cls === 'room-theme-midnight_fireflies';
+  }
+
   function resolveGlobalLight(lightKey) {
     const key = typeof lightKey === 'string' ? lightKey : 'home:morning';
     if (key.endsWith(':midnight_fireflies')) return BASE_GLOBAL_LIGHTS[2];
@@ -6744,6 +6768,8 @@
     syncRoomVisitors();
     SFX.plant();
     renderDecor(getPreviewRoom());
+    renderHeroAvatar(getPreviewRoom());
+    renderCats(getPreviewRoom());
     renderRoomScene();
     renderHud();
     if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
@@ -6788,6 +6814,8 @@
     syncRoomVisitors();
     SFX.plant();
     renderDecor(getPreviewRoom());
+    renderHeroAvatar(getPreviewRoom());
+    renderCats(getPreviewRoom());
     renderRoomScene();
     renderHud();
     if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
@@ -10224,25 +10252,31 @@
       spotEl.style.zIndex = String(bottomNum >= 20 ? 12 : (bottomNum >= 12 ? 13 : 14));
       spotEl.dataset.catId = cat.id;
 
+      const isNightAsleep = !cState.sulking && !(catwearPreview && catwearPreview.catId === cat.id) && isRoomNightSleep(zone) && Boolean(cat.sleepImg);
       const canPetGift = !cState.sulking && now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
       if (canPetGift) spotEl.classList.add('has-gift');
       if (cState.sulking) spotEl.classList.add('cat-sulking');
+      if (isNightAsleep) spotEl.classList.add('cat-sleeping');
 
       const accId = (catwearPreview && catwearPreview.catId === cat.id)
         ? catwearPreview.accId
         : (state.catAccessories?.[cat.id] || null);
-      const accObj = getCatAccessoryById(accId);
+      const accObj = isNightAsleep ? null : getCatAccessoryById(accId);
       const accPos = getCatAccessoryTransform(cat.id, accObj);
       const animDelayStr = `-${((roomIdx + 1) * 0.85).toFixed(2)}s`;
+      const catImgUrl = cState.sulking && cat.sadImg
+        ? cat.sadImg
+        : (isNightAsleep ? cat.sleepImg : cat.img);
 
       spotEl.innerHTML = `
         ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
+        ${isNightAsleep ? `<div class="cat-sleep-zzz" aria-hidden="true"><span class="zzz-1">z</span><span class="zzz-2">z</span><span class="zzz-3">Z</span></div>` : ''}
         <div class="cat-sprite-wrap">
           <div class="cat-ground-shadow" aria-hidden="true"></div>
-          <img class="cat-sprite" style="animation-delay:${animDelayStr}" src="${cState.sulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" draggable="false" />
+          <img class="cat-sprite" style="animation-delay:${animDelayStr}" src="${catImgUrl}" alt="${cat.name}" draggable="false" />
           ${accObj ? `<img class="cat-head-accessory" style="left:${accPos.left}%;top:${accPos.top}%;width:${accPos.width}%;animation-delay:${animDelayStr}" src="${accObj.img}" alt="" draggable="false" />` : ''}
         </div>
-        <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`}</div>
+        <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : (isNightAsleep ? `${cat.name} 💤` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`)}</div>
       `;
 
       spotEl.addEventListener('click', (e) => {
@@ -10283,7 +10317,16 @@
       setTimeout(() => bubble.remove(), 3800);
       return;
     }
-    bubble.textContent = cat.quotes[Math.floor(Math.random() * cat.quotes.length)];
+    if (spotEl.classList.contains('cat-sleeping')) {
+      const sleepyQuotes = [
+        'Мррр… з-з-з… тихонько мурчит сквозь сон 🌙',
+        'Сквозь сон потягивает лапки и улыбается… 💤',
+        'Мр-р-р… снится тёплая оранжерея и вкусняшки ✨'
+      ];
+      bubble.textContent = sleepyQuotes[Math.floor(Math.random() * sleepyQuotes.length)];
+    } else {
+      bubble.textContent = cat.quotes[Math.floor(Math.random() * cat.quotes.length)];
+    }
     spotEl.appendChild(bubble);
     setTimeout(() => bubble.remove(), 3600);
 

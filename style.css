@@ -1967,6 +1967,54 @@ html, body {
   transition: filter 0.65s ease;
 }
 
+.cat-spot.cat-sleeping .cat-sprite {
+  animation: catSleepBreathe 3.8s ease-in-out infinite alternate;
+  transform-origin: center 88%;
+}
+
+.cat-spot.cat-sleeping .cat-tag {
+  background: rgba(242, 236, 250, 0.90);
+  border-color: rgba(164, 152, 204, 0.52);
+  color: #4a3f68;
+}
+
+.cat-sleep-zzz {
+  position: absolute;
+  left: 62%;
+  top: 6%;
+  pointer-events: none;
+  z-index: 6;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  color: rgba(255, 246, 224, 0.92);
+  text-shadow: 0 1px 6px rgba(46, 36, 78, 0.72);
+}
+
+.cat-sleep-zzz span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  animation: sleepZzzFloat 3.6s ease-in-out infinite;
+}
+
+.cat-sleep-zzz .zzz-1 { font-size: 11px; animation-delay: 0s; }
+.cat-sleep-zzz .zzz-2 { font-size: 14px; animation-delay: 1.15s; left: 6px; }
+.cat-sleep-zzz .zzz-3 { font-size: 17px; animation-delay: 2.30s; left: 12px; }
+
+@keyframes catSleepBreathe {
+  from { transform: translate3d(0, 0, 0) scale(1, 1); }
+  to   { transform: translate3d(0, 0.5px, 0) scale(1.022, 1.032); }
+}
+
+@keyframes sleepZzzFloat {
+  0%   { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.75) rotate(-6deg); }
+  25%  { opacity: 0.92; }
+  75%  { opacity: 0.78; }
+  100% { opacity: 0; transform: translate3d(10px, -22px, 0) scale(1.12) rotate(8deg); }
+}
+
 .cat-spot.petted .cat-sprite {
   animation: catBounce 0.55s cubic-bezier(0.25, 0.8, 0.35, 1);
 }
@@ -5466,6 +5514,11 @@ html, body {
 
 .avatar-composite .avatar-layer-outfit { z-index: 1; }
 .avatar-composite .avatar-layer-hair { z-index: 2; }
+.avatar-composite .avatar-layer-pajama { z-index: 2; }
+
+.home-avatar-spot.is-sleepy-night .home-avatar-figure {
+  animation-duration: 4.8s;
+}
 
 .avatar-thumb-box {
   overflow: hidden;
