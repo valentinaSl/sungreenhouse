@@ -106,9 +106,9 @@ html, body {
 }
 .scene-stage.theme-midnight_fireflies,
 .scene-stage.room-theme-midnight_fireflies {
-  --scene-light-filter: saturate(0.88) brightness(0.74) hue-rotate(-24deg) contrast(1.08);
-  --scene-sprite-filter: saturate(0.92) brightness(0.82) contrast(1.04);
-  --scene-wash-bg: radial-gradient(circle at 50% 42%, rgba(248, 206, 128, 0.12) 0%, rgba(56, 66, 126, 0.34) 55%, rgba(34, 40, 86, 0.44) 100%);
+  --scene-light-filter: brightness(0.80) saturate(0.94) contrast(1.04);
+  --scene-sprite-filter: brightness(0.86) saturate(0.96) contrast(1.02);
+  --scene-wash-bg: radial-gradient(ellipse 84% 78% at 50% 45%, rgba(146, 162, 212, 0.44) 0%, rgba(92, 108, 168, 0.64) 58%, rgba(58, 72, 132, 0.78) 100%);
 }
 .scene-stage.theme-winter_frost,
 .scene-stage.room-theme-winter_frost {
@@ -134,9 +134,9 @@ html, body {
   --scene-wash-bg: radial-gradient(circle at 56% 24%, rgba(255, 206, 146, 0.28), rgba(238, 152, 128, 0.16) 72%);
 }
 .scene-stage.home-mood-starry {
-  --scene-light-filter: saturate(0.88) brightness(0.74) hue-rotate(-24deg) contrast(1.08);
-  --scene-sprite-filter: saturate(0.92) brightness(0.82) contrast(1.04);
-  --scene-wash-bg: radial-gradient(circle at 50% 42%, rgba(248, 206, 128, 0.12) 0%, rgba(56, 66, 126, 0.34) 55%, rgba(34, 40, 86, 0.44) 100%);
+  --scene-light-filter: brightness(0.80) saturate(0.94) contrast(1.04);
+  --scene-sprite-filter: brightness(0.86) saturate(0.96) contrast(1.02);
+  --scene-wash-bg: radial-gradient(ellipse 84% 78% at 50% 45%, rgba(146, 162, 212, 0.44) 0%, rgba(92, 108, 168, 0.64) 58%, rgba(58, 72, 132, 0.78) 100%);
 }
 .scene-stage.room-theme-blush {
   --scene-light-filter: hue-rotate(-14deg) saturate(1.16) brightness(1.03);
@@ -216,6 +216,12 @@ html, body {
   transition: background 0.65s ease;
 }
 
+.scene-stage.home-mood-starry .scene-light-wash,
+.scene-stage.theme-midnight_fireflies .scene-light-wash,
+.scene-stage.room-theme-midnight_fireflies .scene-light-wash {
+  mix-blend-mode: multiply;
+}
+
 .room-dark-veil {
   position: absolute;
   inset: 0;
@@ -259,7 +265,7 @@ html, body {
 .scene-stage.cozy-lamps-lit.home-mood-starry .lamp-shadow-layer,
 .scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-shadow-layer,
 .scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .lamp-shadow-layer {
-  background: radial-gradient(ellipse 74% 70% at 50% 48%, rgba(32, 22, 46, 0.04) 30%, rgba(28, 18, 44, 0.24) 70%, rgba(20, 14, 38, 0.44) 100%);
+  background: radial-gradient(ellipse 76% 72% at 50% 48%, rgba(28, 34, 68, 0) 34%, rgba(24, 30, 62, 0.18) 72%, rgba(18, 24, 54, 0.34) 100%);
 }
 
 /* Self-Illuminated Lit Fixtures Layer (v139 — renders glowing lampshades, lantern glass & candles ABOVE evening darkness!) */
@@ -538,14 +544,14 @@ html, body {
   height: auto;
   pointer-events: none;
   user-select: none;
-  opacity: 0.80;
-  filter: var(--scene-light-filter) sepia(0.26) brightness(0.90) saturate(0.88) contrast(0.90) drop-shadow(0 1px 1px rgba(74, 52, 32, 0.14));
+  opacity: 0.90;
+  filter: var(--scene-light-filter);
   transition: filter 0.3s ease, opacity 0.25s ease;
 }
 
 .room-wall-switch.is-on img {
-  opacity: 0.88;
-  filter: var(--scene-light-filter) sepia(0.18) brightness(0.95) saturate(0.95) contrast(0.92) drop-shadow(0 1px 1.5px rgba(74, 52, 32, 0.16));
+  opacity: 0.95;
+  filter: var(--scene-light-filter);
 }
 
 .room-wall-switch:hover img {
@@ -572,18 +578,7 @@ html, body {
 }
 
 .room-wall-switch-jewel {
-  position: absolute;
-  left: 50%;
-  top: 33.5%;
-  width: 38%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(circle, rgba(255, 242, 188, 0.88) 0%, rgba(255, 178, 72, 0.52) 45%, rgba(236, 120, 38, 0) 78%);
-  mix-blend-mode: screen;
-  transition: opacity 0.25s ease;
+  display: none !important;
 }
 
 .room-wall-switch.is-on .room-wall-switch-jewel {

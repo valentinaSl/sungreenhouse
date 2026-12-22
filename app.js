@@ -7115,19 +7115,19 @@
     addLightCarve(centerX, +(100 - (baseBottomY + treeWidthPct * 1.25)).toFixed(1), Math.round(treeWidthPct * 2.0), Math.round(treeWidthPct * 2.6), 0.14);
     // Star topper warm golden sparkle
     addSoftSpark(centerX, baseBottomY + treeWidthPct * 2.34, 34, 'spark-star', true, '-0.2s');
-    // Delicate fairy lights nestled cleanly along pine boughs (keeps every bow & ornament crystal clear!)
+    // Delicate golden fairy lights nestled cleanly along pine boughs (crisp & warm, zero foggy blobs!)
     const pts = [
-      { dx: -0.14, dy: 1.92, sz: 20, d: '0s' },
-      { dx:  0.16, dy: 1.82, sz: 21, d: '-0.7s' },
-      { dx: -0.24, dy: 1.58, sz: 22, d: '-1.3s' },
-      { dx:  0.04, dy: 1.52, sz: 23, d: '-0.4s' },
-      { dx:  0.26, dy: 1.42, sz: 20, d: '-1.9s' },
-      { dx: -0.32, dy: 1.20, sz: 23, d: '-0.9s' },
-      { dx: -0.05, dy: 1.14, sz: 21, d: '-2.1s' },
-      { dx:  0.23, dy: 1.08, sz: 24, d: '-1.5s' },
-      { dx: -0.36, dy: 0.82, sz: 22, d: '-0.3s' },
-      { dx:  0.02, dy: 0.78, sz: 23, d: '-1.1s' },
-      { dx:  0.34, dy: 0.74, sz: 21, d: '-1.7s' }
+      { dx: -0.14, dy: 1.92, sz: 13, d: '0s' },
+      { dx:  0.16, dy: 1.82, sz: 14, d: '-0.7s' },
+      { dx: -0.24, dy: 1.58, sz: 14, d: '-1.3s' },
+      { dx:  0.04, dy: 1.52, sz: 15, d: '-0.4s' },
+      { dx:  0.26, dy: 1.42, sz: 13, d: '-1.9s' },
+      { dx: -0.32, dy: 1.20, sz: 15, d: '-0.9s' },
+      { dx: -0.05, dy: 1.14, sz: 14, d: '-2.1s' },
+      { dx:  0.23, dy: 1.08, sz: 15, d: '-1.5s' },
+      { dx: -0.36, dy: 0.82, sz: 14, d: '-0.3s' },
+      { dx:  0.02, dy: 0.78, sz: 15, d: '-1.1s' },
+      { dx:  0.34, dy: 0.74, sz: 14, d: '-1.7s' }
     ];
     pts.forEach((p) => {
       addSoftSpark(
@@ -7161,21 +7161,21 @@
     addLightCarve(50, 14, 52, 26, 0.22);
     const bulbs = zone === 'kitchen'
       ? [
-          { l: 20.5, t: 3.5,  s: 23, d: '0s' },   { l: 31.5, t: 6.5,  s: 24, d: '-0.7s' },
-          { l: 43.0, t: 8.8,  s: 23, d: '-1.4s' }, { l: 54.0, t: 11.8, s: 24, d: '-0.3s' },
-          { l: 69.5, t: 16.5, s: 23, d: '-1.9s' }, { l: 78.5, t: 8.2,  s: 25, d: '-1.1s' },
-          { l: 88.5, t: 10.2, s: 23, d: '-0.5s' }, { l: 94.5, t: 17.8, s: 23, d: '-1.6s' }
+          { l: 20.5, t: 3.5,  s: 15, d: '0s' },   { l: 31.5, t: 6.5,  s: 16, d: '-0.7s' },
+          { l: 43.0, t: 8.8,  s: 15, d: '-1.4s' }, { l: 54.0, t: 11.8, s: 16, d: '-0.3s' },
+          { l: 69.5, t: 16.5, s: 15, d: '-1.9s' }, { l: 78.5, t: 8.2,  s: 16, d: '-1.1s' },
+          { l: 88.5, t: 10.2, s: 15, d: '-0.5s' }, { l: 94.5, t: 17.8, s: 15, d: '-1.6s' }
         ]
       : (zone === 'cafe'
         ? [
-            { l: 16.5, t: 6.8, s: 23, d: '0s' },   { l: 26.5, t: 6.2, s: 24, d: '-0.6s' },
-            { l: 38.0, t: 6.5, s: 24, d: '-1.3s' }, { l: 48.5, t: 6.2, s: 25, d: '-0.3s' },
-            { l: 59.0, t: 6.8, s: 24, d: '-1.8s' }, { l: 69.5, t: 7.2, s: 23, d: '-1.0s' }
+            { l: 16.5, t: 6.8, s: 15, d: '0s' },   { l: 26.5, t: 6.2, s: 16, d: '-0.6s' },
+            { l: 38.0, t: 6.5, s: 16, d: '-1.3s' }, { l: 48.5, t: 6.2, s: 16, d: '-0.3s' },
+            { l: 59.0, t: 6.8, s: 16, d: '-1.8s' }, { l: 69.5, t: 7.2, s: 15, d: '-1.0s' }
           ]
         : [
-            { l: 17.5, t: 10.2, s: 24, d: '0s' },   { l: 25.0, t: 8.5,  s: 25, d: '-0.6s' },
-            { l: 33.5, t: 13.5, s: 24, d: '-1.3s' }, { l: 43.5, t: 11.2, s: 25, d: '-0.3s' },
-            { l: 52.5, t: 15.8, s: 24, d: '-1.8s' }, { l: 61.0, t: 14.2, s: 24, d: '-1.0s' }
+            { l: 17.5, t: 10.2, s: 15, d: '0s' },   { l: 25.0, t: 8.5,  s: 16, d: '-0.6s' },
+            { l: 33.5, t: 13.5, s: 15, d: '-1.3s' }, { l: 43.5, t: 11.2, s: 16, d: '-0.3s' },
+            { l: 52.5, t: 15.8, s: 15, d: '-1.8s' }, { l: 61.0, t: 14.2, s: 15, d: '-1.0s' }
           ]);
     bulbs.forEach((b) => addSoftSpark(b.l, b.t, b.s, '', false, b.d));
   }
@@ -7210,7 +7210,7 @@
     roomWallSwitchEl.title = isOn
       ? 'Выключатель фонариков · Вкл (нажми, чтобы выключить)'
       : 'Выключатель фонариков · Выкл (нажми, чтобы включить)';
-    const targetSrc = isOn ? './assets/wall-switch-on.png?v=127' : './assets/wall-switch-off.png?v=127';
+    const targetSrc = isOn ? './assets/wall-switch-on.png?v=140' : './assets/wall-switch-off.png?v=140';
     if (roomWallSwitchImgEl.getAttribute('src') !== targetSrc) {
       roomWallSwitchImgEl.src = targetSrc;
     }
@@ -7342,7 +7342,7 @@
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('woven_rug')) {
         // Real self-illuminated brass lantern (glass glows warmly from within ABOVE night darkness!) + smooth wide golden radiance
-        addLitFixture('decor-prop decor-gh-lantern', './assets/decor-gh-lantern-lit.png?v=139');
+        addLitFixture('decor-prop decor-gh-lantern', './assets/decor-gh-lantern-lit.png?v=140');
         addWarmPool(22.5, 25.0, 48, 56, 'pool-candle', '-0.3s');
         addRadiantAura(22.5, 26.5, 32, 42, 'aura-lamp', true, '-0.4s');
         addLightCarve(22.5, 73.5, 26, 34, 0.05);
@@ -7644,7 +7644,7 @@
           } else if (pid === 'xmas_tree_og') {
             addTreeFairyLights(50.6, 38.1, 11.4);
           } else if (pid === 'xmas_snowman_og') {
-            addLitFixture('decor-prop decor-xmas-snowman-og', './assets/decor-xmas-snowman-og-lit.png?v=139');
+            addLitFixture('decor-prop decor-xmas-snowman-og', './assets/decor-xmas-snowman-og-lit.png?v=140');
             addWarmPool(16.6, 24.5, 34, 40, 'pool-candle', '-0.3s');
             addRadiantAura(16.8, 25.5, 22, 30, 'aura-lamp', true, '-0.4s');
             addLightCarve(16.8, 74.5, 20, 26, 0.08);
