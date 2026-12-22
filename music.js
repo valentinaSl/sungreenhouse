@@ -412,6 +412,7 @@
     setVolumes,
     setPianoVolume,
     setGardenVolume: () => {},
+    setSunBoost: () => {},
     setCatsState: () => {},
     setActiveCatsCount: () => {},
     setRoom,
