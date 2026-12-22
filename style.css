@@ -9218,3 +9218,69 @@ html, body {
   color: #8f3524;
   border: 1px solid rgba(214, 118, 96, 0.45);
 }
+
+/* v159: Chest Odds Collapsible Table & Jackpot Reveal Emblems */
+.chest-odds-details {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.85);
+  border: 1px solid rgba(204, 166, 130, 0.36);
+  font-size: 11.4px;
+  color: #634532;
+}
+
+.chest-odds-details summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #5b3b26;
+  user-select: none;
+}
+
+.chest-odds-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 10px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(204, 166, 130, 0.36);
+  font-size: 11px;
+}
+
+.chest-odds-grid strong {
+  color: #7c4b1e;
+  text-align: right;
+}
+
+.chest-treasure-emblem {
+  width: 96px;
+  height: 96px;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  background: linear-gradient(135deg, #fff9ea, #f9e4be);
+  border: 2px solid rgba(214, 164, 92, 0.55);
+  box-shadow: 0 10px 26px rgba(132, 88, 38, 0.22);
+  position: relative;
+  z-index: 2;
+}
+
+.chest-treasure-emblem.is-jackpot {
+  background: linear-gradient(135deg, #fff6cc, #ffd670);
+  border-color: #d99526;
+  box-shadow: 0 0 28px rgba(246, 188, 56, 0.65);
+}
+
+.chest-treasure-emblem.is-mega {
+  background: linear-gradient(135deg, #fff3c4, #f7c5ff, #b8ecff);
+  border-color: #d4891e;
+  box-shadow: 0 0 36px rgba(240, 174, 62, 0.85);
+}
+
+.chest-rarity-tag.is-jackpot-tag {
+  background: linear-gradient(135deg, #ffe799, #ffc957) !important;
+  color: #5f3404 !important;
+  border-color: rgba(196, 126, 22, 0.72) !important;
+}
