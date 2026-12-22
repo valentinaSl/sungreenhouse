@@ -225,6 +225,13 @@ html, body {
   transition: opacity 0.45s ease;
 }
 
+.scene-stage.cozy-lamps-lit .scene-light-wash {
+  -webkit-mask-image: var(--lamp-carve-mask, none);
+  mask-image: var(--lamp-carve-mask, none);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
 .lamp-shadow-layer {
   position: absolute;
   inset: 0;
@@ -233,7 +240,11 @@ html, body {
   mix-blend-mode: multiply;
   overflow: hidden;
   opacity: 0;
-  background: radial-gradient(ellipse 76% 72% at 50% 48%, rgba(46, 30, 44, 0) 36%, rgba(44, 28, 44, 0.14) 70%, rgba(34, 20, 38, 0.30) 100%);
+  background: radial-gradient(ellipse 76% 72% at 50% 48%, rgba(46, 30, 44, 0) 34%, rgba(44, 28, 44, 0.16) 70%, rgba(34, 20, 38, 0.34) 100%);
+  -webkit-mask-image: var(--lamp-carve-mask, none);
+  mask-image: var(--lamp-carve-mask, none);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
   transition: opacity 0.55s ease;
 }
 
@@ -248,7 +259,36 @@ html, body {
 .scene-stage.cozy-lamps-lit.home-mood-starry .lamp-shadow-layer,
 .scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-shadow-layer,
 .scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .lamp-shadow-layer {
-  background: radial-gradient(ellipse 74% 70% at 50% 48%, rgba(32, 22, 46, 0) 34%, rgba(28, 18, 44, 0.22) 70%, rgba(20, 14, 38, 0.40) 100%);
+  background: radial-gradient(ellipse 74% 70% at 50% 48%, rgba(32, 22, 46, 0.04) 30%, rgba(28, 18, 44, 0.24) 70%, rgba(20, 14, 38, 0.44) 100%);
+}
+
+/* Self-Illuminated Lit Fixtures Layer (v139 — renders glowing lampshades, lantern glass & candles ABOVE evening darkness!) */
+.lamp-lit-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 19;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.scene-stage.cozy-lamps-lit .lamp-lit-layer {
+  opacity: 1;
+}
+
+.lamp-lit-layer .decor-prop,
+.lamp-lit-layer .cafe-table-candle-lit {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  filter: brightness(1.06) saturate(1.06) !important;
+}
+
+.lamp-lit-layer .cafe-table-candle-lit {
+  transform: translateX(-50%);
+  height: auto;
+  display: block;
 }
 
 .lamp-warm-layer {
@@ -341,18 +381,68 @@ html, body {
   100% { opacity: 1; }
 }
 
-/* Delicate pinpoint warm fairy lights & candle flames (like warm storybook fairy bulbs — zero milky white glare!) */
+/* Silky Borderless Radiant Light Spread radiating outward from lit lamps, lanterns & candles (v139 — ZERO pinpoint dot stickers!) */
+.radiant-aura {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(255, 240, 188, 0.48) 0%,
+    rgba(255, 204, 114, 0.30) 18%,
+    rgba(248, 156, 62, 0.14) 38%,
+    rgba(232, 112, 32, 0.045) 58%,
+    rgba(214, 84, 18, 0) 76%
+  );
+  animation: warmPoolBreathe 3.8s ease-in-out infinite alternate;
+}
+
+.radiant-aura.is-bottom {
+  transform: translate(-50%, 50%);
+}
+
+.radiant-aura.aura-lamp {
+  background: radial-gradient(ellipse at 50% 52%,
+    rgba(255, 242, 194, 0.54) 0%,
+    rgba(255, 206, 118, 0.35) 18%,
+    rgba(250, 158, 64, 0.18) 38%,
+    rgba(234, 114, 34, 0.06) 58%,
+    rgba(216, 86, 20, 0) 78%
+  );
+}
+
+.radiant-aura.aura-candle {
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(255, 242, 196, 0.46) 0%,
+    rgba(255, 198, 106, 0.27) 18%,
+    rgba(246, 146, 54, 0.12) 38%,
+    rgba(230, 106, 28, 0.035) 58%,
+    rgba(212, 82, 18, 0) 76%
+  );
+}
+
+.radiant-aura.aura-wisteria {
+  background: radial-gradient(ellipse at 50% 48%,
+    rgba(255, 238, 184, 0.42) 0%,
+    rgba(255, 194, 102, 0.24) 20%,
+    rgba(244, 144, 52, 0.10) 42%,
+    rgba(226, 102, 26, 0.025) 60%,
+    rgba(210, 78, 18, 0) 76%
+  );
+}
+
+/* Soft warm glowing fairy bulbs on trees & garlands (gentle amber halo — zero harsh sticker specks!) */
 .soft-spark {
   position: absolute;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(circle,
-    rgba(255, 244, 204, 0.92) 0%,
-    rgba(255, 212, 126, 0.72) 14%,
-    rgba(255, 154, 58, 0.42) 32%,
-    rgba(236, 102, 28, 0.16) 52%,
-    rgba(218, 82, 20, 0) 70%
+    rgba(255, 244, 202, 0.78) 0%,
+    rgba(255, 208, 120, 0.52) 22%,
+    rgba(250, 154, 58, 0.24) 44%,
+    rgba(232, 104, 28, 0.07) 62%,
+    rgba(216, 82, 20, 0) 76%
   );
   animation: sparkGentleTwinkle 3.2s ease-in-out infinite alternate;
 }
@@ -851,10 +941,7 @@ html, body {
 }
 
 .scene-stage.cozy-lamps-lit .cafe-candle-glow {
-  width: 230%;
-  height: 230%;
-  opacity: 0.90;
-  background: radial-gradient(circle, rgba(255, 244, 202, 0.88) 0%, rgba(255, 176, 74, 0.50) 26%, rgba(236, 110, 34, 0.20) 50%, rgba(218, 84, 20, 0) 68%);
+  opacity: 0;
 }
 
 @keyframes candleFlickerGlow {

@@ -4205,6 +4205,7 @@
   const sceneBgEl = document.getElementById('sceneBg');
   const decorLayerEl = document.getElementById('decorLayer');
   const fgDecorLayerEl = document.getElementById('fgDecorLayer');
+  const lampLitLayerEl = document.getElementById('lampLitLayer');
   const lampWarmLayerEl = document.getElementById('lampWarmLayer');
   const lampGlowLayerEl = document.getElementById('lampGlowLayer');
   const roomWallSwitchEl = document.getElementById('roomWallSwitch');
@@ -7031,7 +7032,52 @@
     }
   }
 
-  // Storybook Warm Amber-Honey Light Helpers (v128 — soft-light pools + delicate pinpoint sparks, zero milky glare!)
+  // Storybook Self-Illuminated Lighting Engine (v139 — lit fixtures ABOVE darkness + dynamic shadow carving + silky borderless radiant spread!)
+  let activeLightCarves = [];
+
+  function addLightCarve(xPct, yTopPct, rxPct, ryPct, minAlpha = 0.06) {
+    activeLightCarves.push({ x: xPct, y: yTopPct, rx: rxPct, ry: ryPct, minA: minAlpha });
+  }
+
+  function applyLampDarknessCarve() {
+    if (!sceneStageEl) return;
+    if (!activeLightCarves.length) {
+      sceneStageEl.style.removeProperty('--lamp-carve-mask');
+      return;
+    }
+    const masks = activeLightCarves.map((c) => {
+      const midA = Math.min(0.62, c.minA + 0.36);
+      return `radial-gradient(ellipse ${c.rx}% ${c.ry}% at ${c.x}% ${c.y}%, rgba(0,0,0,${c.minA.toFixed(2)}) 0%, rgba(0,0,0,${midA.toFixed(2)}) 46%, rgba(0,0,0,1) 88%)`;
+    });
+    sceneStageEl.style.setProperty('--lamp-carve-mask', masks.join(', '));
+  }
+
+  function addLitFixture(className, src, styleObj = null) {
+    if (!lampLitLayerEl) return;
+    const img = document.createElement('img');
+    img.className = className;
+    img.src = src;
+    img.alt = '';
+    img.draggable = false;
+    if (styleObj) {
+      Object.entries(styleObj).forEach(([k, v]) => { img.style[k] = v; });
+    }
+    lampLitLayerEl.appendChild(img);
+  }
+
+  function addRadiantAura(leftPct, posPct, widthPct, heightPct, variant = '', isBottom = false, delay = '0s') {
+    if (!lampGlowLayerEl) return;
+    const el = document.createElement('div');
+    el.className = `radiant-aura${variant ? ` ${variant}` : ''}${isBottom ? ' is-bottom' : ''}`;
+    el.style.left = `${leftPct}%`;
+    if (isBottom) el.style.bottom = `${posPct}%`;
+    else el.style.top = `${posPct}%`;
+    el.style.width = `${widthPct}%`;
+    el.style.height = `${heightPct}%`;
+    el.style.animationDelay = delay;
+    lampGlowLayerEl.appendChild(el);
+  }
+
   function addWarmPool(leftPct, bottomPct, widthPct, heightPct, variant = '', delay = '0s') {
     if (!lampWarmLayerEl) return;
     const el = document.createElement('div');
@@ -7063,11 +7109,12 @@
 
   function addTreeFairyLights(centerX, baseBottomY, treeWidthPct) {
     // Rich warm amber-honey bounce pooling softly over tree, nearby window & wooden floor
-    addWarmPool(centerX, baseBottomY + treeWidthPct * 1.15, treeWidthPct * 3.1, treeWidthPct * 3.4, '', '-0.4s');
-    // Subtle cozy amber inner aura so the tree glows warmly from within (zero milky white fog!)
-    addSoftSpark(centerX, baseBottomY + treeWidthPct * 1.25, Math.round(treeWidthPct * 11), 'spark-tree-core', true, '-0.6s');
-    // Star topper warm golden sparkle (exact aspect-ratio height for 16:9 stage!)
-    addSoftSpark(centerX, baseBottomY + treeWidthPct * 2.34, 30, 'spark-star', true, '-0.2s');
+    addWarmPool(centerX, baseBottomY + treeWidthPct * 1.15, treeWidthPct * 3.4, treeWidthPct * 3.8, '', '-0.4s');
+    // Soft wide glowing aura radiating from the lit tree (zero harsh dots!)
+    addRadiantAura(centerX, baseBottomY + treeWidthPct * 1.25, treeWidthPct * 2.3, treeWidthPct * 3.1, 'aura-lamp', true, '-0.6s');
+    addLightCarve(centerX, +(100 - (baseBottomY + treeWidthPct * 1.25)).toFixed(1), Math.round(treeWidthPct * 2.0), Math.round(treeWidthPct * 2.6), 0.14);
+    // Star topper warm golden sparkle
+    addSoftSpark(centerX, baseBottomY + treeWidthPct * 2.34, 34, 'spark-star', true, '-0.2s');
     // Delicate fairy lights nestled cleanly along pine boughs (keeps every bow & ornament crystal clear!)
     const pts = [
       { dx: -0.14, dy: 1.92, sz: 20, d: '0s' },
@@ -7096,36 +7143,39 @@
 
   function addPineArchFairyLights(zone) {
     if (zone === 'ogorod') {
-      addWarmPool(36.0, 12, 34, 34, 'pool-overhead', '-0.2s');
-      addWarmPool(90.5, 24, 28, 30, 'pool-overhead', '-0.5s');
+      addWarmPool(36.0, 12, 36, 36, 'pool-overhead', '-0.2s');
+      addWarmPool(90.5, 24, 30, 32, 'pool-overhead', '-0.5s');
+      addLightCarve(35.0, 20.0, 22, 24, 0.20);
+      addLightCarve(90.5, 32.0, 18, 22, 0.22);
       [
-        { l: 26.5, t: 22.8, s: 17, d: '0s' },
-        { l: 33.5, t: 16.5, s: 18, d: '-0.7s' },
-        { l: 40.5, t: 18.8, s: 17, d: '-1.3s' },
-        { l: 86.2, t: 31.2, s: 16, d: '-0.4s' },
-        { l: 91.5, t: 31.5, s: 17, d: '-1.5s' },
-        { l: 95.8, t: 31.2, s: 16, d: '-0.9s' }
+        { l: 26.5, t: 22.8, s: 22, d: '0s' },
+        { l: 33.5, t: 16.5, s: 24, d: '-0.7s' },
+        { l: 40.5, t: 18.8, s: 22, d: '-1.3s' },
+        { l: 86.2, t: 31.2, s: 21, d: '-0.4s' },
+        { l: 91.5, t: 31.5, s: 22, d: '-1.5s' },
+        { l: 95.8, t: 31.2, s: 21, d: '-0.9s' }
       ].forEach((b) => addSoftSpark(b.l, b.t, b.s, '', false, b.d));
       return;
     }
-    addWarmPool(50, 0, 96, 48, 'pool-overhead', '-0.2s');
+    addWarmPool(50, 0, 96, 52, 'pool-overhead', '-0.2s');
+    addLightCarve(50, 14, 52, 26, 0.22);
     const bulbs = zone === 'kitchen'
       ? [
-          { l: 20.5, t: 3.5,  s: 18, d: '0s' },   { l: 31.5, t: 6.5,  s: 19, d: '-0.7s' },
-          { l: 43.0, t: 8.8,  s: 18, d: '-1.4s' }, { l: 54.0, t: 11.8, s: 19, d: '-0.3s' },
-          { l: 69.5, t: 16.5, s: 18, d: '-1.9s' }, { l: 78.5, t: 8.2,  s: 20, d: '-1.1s' },
-          { l: 88.5, t: 10.2, s: 18, d: '-0.5s' }, { l: 94.5, t: 17.8, s: 18, d: '-1.6s' }
+          { l: 20.5, t: 3.5,  s: 23, d: '0s' },   { l: 31.5, t: 6.5,  s: 24, d: '-0.7s' },
+          { l: 43.0, t: 8.8,  s: 23, d: '-1.4s' }, { l: 54.0, t: 11.8, s: 24, d: '-0.3s' },
+          { l: 69.5, t: 16.5, s: 23, d: '-1.9s' }, { l: 78.5, t: 8.2,  s: 25, d: '-1.1s' },
+          { l: 88.5, t: 10.2, s: 23, d: '-0.5s' }, { l: 94.5, t: 17.8, s: 23, d: '-1.6s' }
         ]
       : (zone === 'cafe'
         ? [
-            { l: 16.5, t: 6.8, s: 18, d: '0s' },   { l: 26.5, t: 6.2, s: 19, d: '-0.6s' },
-            { l: 38.0, t: 6.5, s: 19, d: '-1.3s' }, { l: 48.5, t: 6.2, s: 20, d: '-0.3s' },
-            { l: 59.0, t: 6.8, s: 19, d: '-1.8s' }, { l: 69.5, t: 7.2, s: 18, d: '-1.0s' }
+            { l: 16.5, t: 6.8, s: 23, d: '0s' },   { l: 26.5, t: 6.2, s: 24, d: '-0.6s' },
+            { l: 38.0, t: 6.5, s: 24, d: '-1.3s' }, { l: 48.5, t: 6.2, s: 25, d: '-0.3s' },
+            { l: 59.0, t: 6.8, s: 24, d: '-1.8s' }, { l: 69.5, t: 7.2, s: 23, d: '-1.0s' }
           ]
         : [
-            { l: 17.5, t: 10.2, s: 19, d: '0s' },   { l: 25.0, t: 8.5,  s: 20, d: '-0.6s' },
-            { l: 33.5, t: 13.5, s: 19, d: '-1.3s' }, { l: 43.5, t: 11.2, s: 20, d: '-0.3s' },
-            { l: 52.5, t: 15.8, s: 19, d: '-1.8s' }, { l: 61.0, t: 14.2, s: 19, d: '-1.0s' }
+            { l: 17.5, t: 10.2, s: 24, d: '0s' },   { l: 25.0, t: 8.5,  s: 25, d: '-0.6s' },
+            { l: 33.5, t: 13.5, s: 24, d: '-1.3s' }, { l: 43.5, t: 11.2, s: 25, d: '-0.3s' },
+            { l: 52.5, t: 15.8, s: 24, d: '-1.8s' }, { l: 61.0, t: 14.2, s: 24, d: '-1.0s' }
           ]);
     bulbs.forEach((b) => addSoftSpark(b.l, b.t, b.s, '', false, b.d));
   }
@@ -7206,8 +7256,10 @@
     );
     decorLayerEl.innerHTML = '<div class="decor-wall-tint"></div>';
     if (fgDecorLayerEl) fgDecorLayerEl.innerHTML = '';
+    if (lampLitLayerEl) lampLitLayerEl.innerHTML = '';
     if (lampWarmLayerEl) lampWarmLayerEl.innerHTML = '';
     if (lampGlowLayerEl) lampGlowLayerEl.innerHTML = '';
+    activeLightCarves = [];
     const glowHost = lampGlowLayerEl || decorLayerEl;
 
     // Unified global lighting/time-of-day applies identically across ALL 5 rooms,
@@ -7256,22 +7308,19 @@
         img.src = './assets/decor-garland.png?v=92';
         img.alt = '';
         decorLayerEl.appendChild(img);
-        // Warm amber-honey overhead pool + delicate warm lantern cores
-        addWarmPool(52, 0, 94, 56, 'pool-overhead', '-0.2s');
+        // Self-illuminated glowing paper lanterns ABOVE night wash + silky wide radiant light spread (zero pinpoint dots!)
+        addLitFixture('decor-prop decor-garland', './assets/decor-garland-lit.png?v=139');
+        addWarmPool(52, 0, 96, 62, 'pool-overhead', '-0.2s');
+        addLightCarve(52, 22, 46, 30, 0.16);
         [
-          { l: '28.0%', t: '26.5%', d: '0s' },
-          { l: '42.0%', t: '19.8%', d: '-0.8s' },
-          { l: '53.0%', t: '29.5%', d: '-1.5s' },
-          { l: '57.6%', t: '23.0%', d: '-0.4s' },
-          { l: '62.5%', t: '28.0%', d: '-1.9s' },
-          { l: '73.8%', t: '12.5%', d: '-1.1s' }
+          { l: 28.0, t: 26.5, d: '0s' },
+          { l: 42.0, t: 19.8, d: '-0.8s' },
+          { l: 53.0, t: 29.5, d: '-1.5s' },
+          { l: 57.6, t: 23.0, d: '-0.4s' },
+          { l: 62.5, t: 28.0, d: '-1.9s' },
+          { l: 73.8, t: 12.5, d: '-1.1s' }
         ].forEach((ln) => {
-          const glow = document.createElement('div');
-          glow.className = 'wisteria-lantern-glow';
-          glow.style.left = ln.l;
-          glow.style.top = ln.t;
-          glow.style.animationDelay = ln.d;
-          glowHost.appendChild(glow);
+          addRadiantAura(ln.l, ln.t, 16, 26, 'aura-wisteria', false, ln.d);
         });
       } else if (d.outdoorDecor === 'butterflies') {
         [
@@ -7292,9 +7341,11 @@
         });
       }
       if (Array.isArray(d.activeProps) && d.activeProps.includes('woven_rug')) {
-        // Soft rich amber pool on wooden floor & cabinet + delicate flickering flame inside glass lantern
-        addWarmPool(23.2, 24.0, 36, 42, 'pool-candle', '-0.3s');
-        addSoftSpark(23.0, 26.2, 42, 'spark-flame', true, '-0.5s');
+        // Real self-illuminated brass lantern (glass glows warmly from within ABOVE night darkness!) + smooth wide golden radiance
+        addLitFixture('decor-prop decor-gh-lantern', './assets/decor-gh-lantern-lit.png?v=139');
+        addWarmPool(22.5, 25.0, 48, 56, 'pool-candle', '-0.3s');
+        addRadiantAura(22.5, 26.5, 32, 42, 'aura-lamp', true, '-0.4s');
+        addLightCarve(22.5, 73.5, 26, 34, 0.05);
         const img = document.createElement('img');
         img.className = 'decor-prop decor-gh-lantern';
         img.src = './assets/decor-gh-lantern.png?v=119';
@@ -7361,6 +7412,7 @@
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
+      applyLampDarknessCarve();
       return;
     }
 
@@ -7458,14 +7510,15 @@
           `;
           decorLayerEl.appendChild(wrap);
           if (lampGlowLayerEl) {
-            addWarmPool(50, 0, 96, 52, 'pool-overhead', '-0.3s');
+            addWarmPool(50, 0, 96, 56, 'pool-overhead', '-0.3s');
+            addLightCarve(50, 14, 52, 28, 0.18);
             const bloomWrap = document.createElement('div');
             bloomWrap.className = 'decor-fairy-svg-wrap fairy-glow-bloom';
             const bloomBulbs = bulbs.map((b) => `
               <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
-                <circle cx="${b.x}" cy="${b.y + 4}" r="36" fill="url(#kitchenFairyBloomWide)" opacity="0.62" />
-                <circle cx="${b.x}" cy="${b.y + 2}" r="16" fill="url(#kitchenFairyBloomCore)" opacity="0.92" />
-                <circle cx="${b.x}" cy="${b.y + 2}" r="2.6" fill="#fff2cc" opacity="0.94" />
+                <circle cx="${b.x}" cy="${b.y + 4}" r="48" fill="url(#kitchenFairyBloomWide)" opacity="0.72" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="22" fill="url(#kitchenFairyBloomCore)" opacity="0.82" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="4.5" fill="#fff5d2" opacity="0.86" />
               </g>
             `).join('');
             bloomWrap.innerHTML = `
@@ -7488,26 +7541,35 @@
             lampGlowLayerEl.appendChild(bloomWrap);
           }
         } else if (pid === 'cafe_table_candles') {
-          // Warm candle tabletop light pools & flames (actual visible candle sprites now render in #roomLayer ABOVE table doilies/trays in renderRoomScene!)
+          // Real self-illuminated tabletop candles ABOVE night wash + smooth warm tabletop pools & radiant spread (ZERO pinpoint dots!)
           [
-            { left: 65.2, bloomBottom: 42.2, delay: '0s' },
-            { left: 81.4, bloomBottom: 33.0, delay: '-1.3s' }
+            { left: 65.2, bottom: 38.8, width: '4.8%', delay: '0s' },
+            { left: 81.4, bottom: 29.2, width: '5.4%', delay: '-1.3s' }
           ].forEach((cSpot) => {
-            if (lampGlowLayerEl) {
-              addWarmPool(cSpot.left, cSpot.bloomBottom - 2.0, 22, 26, 'pool-candle', cSpot.delay);
-              addSoftSpark(cSpot.left, cSpot.bloomBottom + 1.4, 28, 'spark-flame', true, cSpot.delay);
-            }
+            addLitFixture('cafe-table-candle-lit', './assets/decor-cf-candle-lit.png?v=139', {
+              left: `${cSpot.left}%`,
+              bottom: `${cSpot.bottom}%`,
+              width: cSpot.width
+            });
+            addWarmPool(cSpot.left, cSpot.bottom + 2.5, 28, 34, 'pool-candle', cSpot.delay);
+            addRadiantAura(cSpot.left, cSpot.bottom + 4.8, 22, 30, 'aura-candle', true, cSpot.delay);
+            addLightCarve(cSpot.left, +(100 - (cSpot.bottom + 4.8)).toFixed(1), 19, 25, 0.08);
           });
-          if (lampGlowLayerEl) {
-            const extraTableCount = Math.max(0, getUnlockedCafeTableCount() - BASE_CAFE_TABLES);
-            const extraCandleBlooms = [
-              { left: 38.2, bottom: 34.4, delay: '-0.5s' },
-              { left: 15.1, bottom: 31.4, delay: '-1.4s' }
-            ];
-            for (let ex = 0; ex < extraTableCount && ex < extraCandleBlooms.length; ex += 1) {
-              addWarmPool(extraCandleBlooms[ex].left, extraCandleBlooms[ex].bottom - 1.5, 22, 26, 'pool-candle', extraCandleBlooms[ex].delay);
-              addSoftSpark(extraCandleBlooms[ex].left, extraCandleBlooms[ex].bottom + 1.4, 28, 'spark-flame', true, extraCandleBlooms[ex].delay);
-            }
+          const extraTableCount = Math.max(0, getUnlockedCafeTableCount() - BASE_CAFE_TABLES);
+          const extraCandleSpots = [
+            { left: 38.2, bottom: 30.8, width: '4.6%', delay: '-0.5s' },
+            { left: 15.1, bottom: 27.8, width: '5.0%', delay: '-1.4s' }
+          ];
+          for (let ex = 0; ex < extraTableCount && ex < extraCandleSpots.length; ex += 1) {
+            const exSp = extraCandleSpots[ex];
+            addLitFixture('cafe-table-candle-lit', './assets/decor-cf-candle-lit.png?v=139', {
+              left: `${exSp.left}%`,
+              bottom: `${exSp.bottom}%`,
+              width: exSp.width
+            });
+            addWarmPool(exSp.left, exSp.bottom + 2.5, 26, 32, 'pool-candle', exSp.delay);
+            addRadiantAura(exSp.left, exSp.bottom + 4.5, 20, 28, 'aura-candle', true, exSp.delay);
+            addLightCarve(exSp.left, +(100 - (exSp.bottom + 4.5)).toFixed(1), 18, 24, 0.08);
           }
         } else if (pid === 'fairy_lights_cafe') {
           const wrap = document.createElement('div');
@@ -7540,14 +7602,15 @@
           `;
           decorLayerEl.appendChild(wrap);
           if (lampGlowLayerEl) {
-            addWarmPool(50, 0, 96, 52, 'pool-overhead', '-0.2s');
+            addWarmPool(50, 0, 96, 56, 'pool-overhead', '-0.2s');
+            addLightCarve(50, 14, 52, 28, 0.18);
             const bloomWrap = document.createElement('div');
             bloomWrap.className = 'decor-fairy-svg-wrap fairy-glow-bloom';
             const bloomBulbs = bulbs.map((b) => `
               <g class="fairy-bulb-node" style="animation-delay:-${b.d}s">
-                <circle cx="${b.x}" cy="${b.y + 4}" r="34" fill="url(#cafeFairyBloomWide)" opacity="0.6" />
-                <circle cx="${b.x}" cy="${b.y + 2}" r="15" fill="url(#cafeFairyBloomCore)" opacity="0.92" />
-                <circle cx="${b.x}" cy="${b.y + 2}" r="2.4" fill="#fff2cc" opacity="0.94" />
+                <circle cx="${b.x}" cy="${b.y + 4}" r="46" fill="url(#cafeFairyBloomWide)" opacity="0.70" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="20" fill="url(#cafeFairyBloomCore)" opacity="0.82" />
+                <circle cx="${b.x}" cy="${b.y + 2}" r="4.2" fill="#fff5d2" opacity="0.86" />
               </g>
             `).join('');
             bloomWrap.innerHTML = `
@@ -7571,15 +7634,20 @@
           }
         } else if (propDef.img) {
           if (pid === 'cafe_gramophone') {
-            addWarmPool(13.8, 45.5, 32, 38, 'pool-candle', '-0.4s');
-            addSoftSpark(13.5, 49.5, 42, 'spark-flame', true, '-0.6s');
+            // Self-illuminated glowing vintage table lamp ABOVE evening darkness + wide silky radiance across counter & wall (ZERO pinpoint dot!)
+            addLitFixture('decor-prop room-cafe-lamp', './assets/decor-cf-lamp-lit.png?v=139');
+            addWarmPool(13.5, 46.5, 46, 54, 'pool-candle', '-0.4s');
+            addRadiantAura(13.5, 50.0, 32, 42, 'aura-lamp', true, '-0.5s');
+            addLightCarve(13.5, 50.0, 26, 34, 0.05);
           } else if (pid === 'xmas_tree_cf') {
             addTreeFairyLights(47.6, 29.5, 12.4);
           } else if (pid === 'xmas_tree_og') {
             addTreeFairyLights(50.6, 38.1, 11.4);
           } else if (pid === 'xmas_snowman_og') {
-            addWarmPool(16.6, 24.0, 22, 26, 'pool-candle', '-0.3s');
-            addSoftSpark(16.8, 25.0, 32, 'spark-flame', true, '-0.5s');
+            addLitFixture('decor-prop decor-xmas-snowman-og', './assets/decor-xmas-snowman-og-lit.png?v=139');
+            addWarmPool(16.6, 24.5, 34, 40, 'pool-candle', '-0.3s');
+            addRadiantAura(16.8, 25.5, 22, 30, 'aura-lamp', true, '-0.4s');
+            addLightCarve(16.8, 74.5, 20, 26, 0.08);
           } else if (pid === 'xmas_arch_kt') {
             addPineArchFairyLights('kitchen');
           } else if (pid === 'xmas_arch_cf') {
@@ -7599,6 +7667,7 @@
         }
       });
     }
+    applyLampDarknessCarve();
   }
 
   // ===== Multi-Room Engine, Smart Room Cap (<=4/room), Living Rotation & Custom Squad (v96) =====
@@ -9804,6 +9873,7 @@
         }
       });
     }
+    applyLampDarknessCarve();
   }
 
   // ===== Render Planters on the Wooden Table =====

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sun-greenhouse-v138';
+const CACHE_NAME = 'sun-greenhouse-v139';
 const ASSETS = [
   './',
   './index.html',
@@ -251,7 +251,12 @@ const ASSETS = [
   './assets/decor-xmas-figurines-gh.png',
   './assets/decor-xmas-nutcracker-kt.png',
   './assets/decor-xmas-nutcracker-cf.png',
-  './assets/decor-xmas-figurines-cf.png'
+  './assets/decor-xmas-figurines-cf.png',
+  './assets/decor-gh-lantern-lit.png',
+  './assets/decor-cf-lamp-lit.png',
+  './assets/decor-cf-candle-lit.png',
+  './assets/decor-xmas-snowman-og-lit.png',
+  './assets/decor-garland-lit.png'
 ];
 
 self.addEventListener('install', (event) => {
