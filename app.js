@@ -11554,7 +11554,7 @@
     const doubleChance = (state.upgrades.richSoil || 0) * 0.08;
     const isDouble = Math.random() < doubleChance;
     const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
-    const shinyChance = Math.min(0.13, 0.08 + (state.upgrades.richSoil || 0) * 0.01);
+    const shinyChance = 0.03;
     const isShiny = Math.random() < shinyChance;
     const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getGreenhouseHarvestCoinMult() * (isShiny ? 2 : 1));
 
@@ -12153,7 +12153,7 @@
     const doubleChance = (state.upgrades.richSoil || 0) * 0.08;
     const isDouble = Math.random() < doubleChance;
     const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
-    const shinyChance = Math.min(0.13, 0.08 + (state.upgrades.richSoil || 0) * 0.01);
+    const shinyChance = 0.03;
     const isShiny = Math.random() < shinyChance;
     const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getGreenhouseHarvestCoinMult() * (isShiny ? 2 : 1));
 
