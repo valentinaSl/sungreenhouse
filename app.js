@@ -1165,7 +1165,7 @@
     ],
     props: [
       { id: 'xmas_tree_gh', name: '🎄 Нарядная новогодняя ёлочка', price: 240, img: './assets/decor-xmas-tree-gh.png?v=136', desc: 'Пушистая новогодняя ёлочка в корзинке с бантиками, шарами, золотой звёздочкой и тёплыми огоньками.' },
-      { id: 'xmas_nutcracker_gh', name: '💂 Щелкунчик на полочку', price: 155, img: './assets/decor-xmas-nutcracker-gh.png?v=138', desc: 'Сказочный расписной деревянный Щелкунчик на верхнюю полку шкафа.' },
+      { id: 'xmas_nutcracker_gh', name: '💂 Щелкунчик на полочку', price: 155, img: './assets/decor-xmas-nutcracker-gh.png?v=146', desc: 'Сказочный расписной деревянный Щелкунчик на верхнюю полку шкафа.' },
       { id: 'xmas_figurines_gh', name: '⛄ Новогодние фигурки и снеговичок', price: 165, img: './assets/decor-xmas-figurines-gh.png?v=138', desc: 'Уютная зимняя композиция со снеговичком, мини-ёлочками и подарочком на шкафчик.' },
       { id: 'cat_bowls', name: 'Керамические мисочки для котиков', price: 165, img: './assets/decor-gh-catbowls.png?v=138', desc: 'Две пастельные керамические мисочки (корм и водичка с рыбкой) на плетёном коврике.' },
       { id: 'cat_scratcher', name: 'Когтеточка с помпоном', price: 240, img: './assets/decor-gh-scratcher.png?v=138', desc: 'Уютная деревянная когтеточка с джутом, мягкой лежанкой и розовым помпончиком.' },
@@ -1199,19 +1199,19 @@
       styleLabel: 'Посуда и подача (повышают цену блюд)',
       styles: [
         { id: 'ceramic', name: 'Домашняя керамика', price: 0, icon: '🍽️', bonus: 0, swatch: 'linear-gradient(135deg,#f8efe4,#e6d4bc)', desc: 'Классические уютные тарелки.' },
-        { id: 'porcelain', name: 'Фарфор с розами', price: 185, img: './assets/style-kt-porcelain.png?v=138', bonus: 0.10, desc: 'Фарфоровый чайник, тарелочки и чашка с розочками прямо на острове (+10% к цене блюд!).' },
-        { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=138', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
+        { id: 'porcelain', name: 'Фарфор с розами', price: 185, img: './assets/style-kt-porcelain.png?v=146', bonus: 0.10, desc: 'Фарфоровый чайник, тарелочки и чашка с розочками прямо на острове (+10% к цене блюд!).' },
+        { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=146', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
       ],
       props: [
         { id: 'xmas_arch_kt', name: '🎄 Новогодняя хвойная гирлянда', price: 180, img: './assets/decor-xmas-arch-kt.png?v=136', css: 'decor-xmas-arch-kt', desc: 'Тонкая хвойная гирлянда с бантиками вдоль верхних балок и арки кухни — не закрывает полки и посуду.' },
         { id: 'xmas_runner_kt', name: '🎄 Новогодний раннер на остров', price: 165, img: './assets/decor-xmas-runner-kt.png?v=143', css: 'decor-xmas-runner-kt', desc: 'Уютная клетчатая новогодняя дорожка с кружевным краем и веточками остролиста прямо на кухонном острове.' },
         { id: 'xmas_rug_kt', name: '🎄 Новогодний коврик на пол', price: 155, img: './assets/decor-xmas-rug-kt.png?v=144', css: 'decor-xmas-rug-kt', desc: 'Уютный плетёный клетчатый новогодний коврик со снежинками и кисточками на полу у духовки.' },
         { id: 'xmas_towels_kt', name: '🧣 Новогодние полотенечка на духовку', price: 135, img: './assets/decor-xmas-towels-kt.png?v=136', css: 'decor-xmas-towels-kt', desc: 'Льняные клетчатые новогодние полотенечка с веточкой ели прямо на ручке духовки.' },
-        { id: 'xmas_gingerbread_kt', name: '🍪 Пряничный домик на остров', price: 190, img: './assets/decor-xmas-gingerbread-kt.png?v=136', css: 'decor-xmas-gingerbread-kt', desc: 'Уютный имбирный пряничный домик в глазури на деревянном острове кухни.' },
-        { id: 'xmas_nutcracker_kt', name: '💂 Щелкунчик на кухню', price: 150, img: './assets/decor-xmas-nutcracker-kt.png?v=142', css: 'decor-xmas-nutcracker-kt', desc: 'Винтажный резной деревянный Щелкунчик на деревянной столешнице рядом с тостером.' },
+        { id: 'xmas_gingerbread_kt', name: '🍪 Пряничный домик на остров', price: 190, img: './assets/decor-xmas-gingerbread-kt.png?v=146', css: 'decor-xmas-gingerbread-kt', desc: 'Уютный имбирный пряничный домик в глазури на деревянном острове кухни.' },
+        { id: 'xmas_nutcracker_kt', name: '💂 Щелкунчик на кухню', price: 150, img: './assets/decor-xmas-nutcracker-kt.png?v=146', css: 'decor-xmas-nutcracker-kt', desc: 'Винтажный резной деревянный Щелкунчик на деревянной столешнице рядом с тостером.' },
         { id: 'kitchen_fairy_lights', name: 'Тёплая гирлянда-фонарики', price: 175, icon: '✨', swatch: 'linear-gradient(135deg,#fff5d6,#f7cf86)', desc: 'Уютная нить тёплых золотых фонариков под балками кухни — мягко освещает комнату в дождь, снег и на закате.' },
         { id: 'kitchen_cat_jar', name: 'Баночка с печеньем для котиков', price: 160, img: './assets/decor-kt-catjar.png?v=138', css: 'room-kitchen-catjar', desc: 'Стеклянная баночка с розовой крышкой-ушками и печеньками-рыбками на столешнице.' },
-        { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=138', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
+        { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=146', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
         { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=88', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' }
       ]
     },
@@ -1228,11 +1228,11 @@
       props: [
         { id: 'xmas_arch_cf', name: '🎄 Новогодние арки и гирлянды кафе', price: 185, img: './assets/decor-xmas-arch-cf.png?v=136', css: 'decor-xmas-arch-cf', desc: 'Изящная хвойная гирлянда с бантиками вдоль потолочных балок кафешки.' },
         { id: 'xmas_tree_cf', name: '🎄 Новогодняя ёлочка в уголок кафе', price: 245, img: './assets/decor-xmas-tree-cf.png?v=136', css: 'decor-xmas-tree-cf', desc: 'Высокая пушистая новогодняя ёлочка в корзинке на полу в уголке у окна кафешки.' },
-        { id: 'xmas_nutcracker_cf', name: '💂 Щелкунчик на стойку кафе', price: 155, img: './assets/decor-xmas-nutcracker-cf.png?v=142', css: 'decor-xmas-nutcracker-cf', desc: 'Винтажный резной деревянный Щелкунчик на стойке у витрины.' },
+        { id: 'xmas_nutcracker_cf', name: '💂 Щелкунчик на стойку кафе', price: 155, img: './assets/decor-xmas-nutcracker-cf.png?v=146', css: 'decor-xmas-nutcracker-cf', desc: 'Винтажный резной деревянный Щелкунчик на деревянной крышке витрины кафе.' },
         { id: 'xmas_figurines_cf', name: '⛄ Зимние фигурки на подоконник', price: 165, img: './assets/decor-xmas-figurines-cf.png?v=138', css: 'decor-xmas-figurines-cf', desc: 'Уютный снеговичок, мини-ёлочки и подарочек на подоконнике кафешки.' },
         { id: 'cafe_table_candles', name: 'Свечки на столиках гостей', price: 165, img: './assets/decor-cf-candle.png?v=138', desc: 'Уютные горящие свечки на пастельных блюдцах с лавандой на каждом столике кафешки — мягко освещают зал!' },
         { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=138', css: 'room-cafe-cathouse', fg: true, desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
-        { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=138', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
+        { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=146', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
         { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=91', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
         { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=88', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
         { id: 'butterflies_cafe', name: 'Бабочки за окнами', price: 160, img: './assets/decor-butterfly-blue.png?v=88', desc: 'Акварельные пастельные бабочки, плавно порхающие у светлых окон кафешки.' },
@@ -7226,7 +7226,7 @@
     roomWallSwitchEl.title = isOn
       ? 'Выключатель фонариков · Вкл (нажми, чтобы выключить)'
       : 'Выключатель фонариков · Выкл (нажми, чтобы включить)';
-    const targetSrc = isOn ? './assets/wall-switch-on.png?v=140' : './assets/wall-switch-off.png?v=140';
+    const targetSrc = isOn ? './assets/wall-switch-on.png?v=146' : './assets/wall-switch-off.png?v=146';
     if (roomWallSwitchImgEl.getAttribute('src') !== targetSrc) {
       roomWallSwitchImgEl.src = targetSrc;
     }
@@ -7324,19 +7324,19 @@
         img.src = './assets/decor-garland.png?v=92';
         img.alt = '';
         decorLayerEl.appendChild(img);
-        // Self-illuminated glowing paper lanterns ABOVE night wash + silky wide radiant light spread (zero pinpoint dots!)
-        addLitFixture('decor-prop decor-garland', './assets/decor-garland-lit.png?v=139');
-        addWarmPool(52, 0, 96, 62, 'pool-overhead', '-0.2s');
-        addLightCarve(52, 22, 46, 30, 0.16);
+        // Self-illuminated glowing paper lanterns ONLY (zero ceiling halo rings!) + wide silky downward room illumination!
+        addLitFixture('decor-prop decor-garland', './assets/decor-garland-lit.png?v=146');
+        addWarmPool(52, 0, 100, 94, 'pool-overhead', '-0.2s');
+        addLightCarve(52, 46, 58, 54, 0.14);
         [
-          { l: 28.0, t: 26.5, d: '0s' },
-          { l: 42.0, t: 19.8, d: '-0.8s' },
-          { l: 53.0, t: 29.5, d: '-1.5s' },
-          { l: 57.6, t: 23.0, d: '-0.4s' },
-          { l: 62.5, t: 28.0, d: '-1.9s' },
-          { l: 73.8, t: 12.5, d: '-1.1s' }
+          { l: 28.0, t: 29.0, d: '0s' },
+          { l: 42.0, t: 23.0, d: '-0.8s' },
+          { l: 53.0, t: 31.5, d: '-1.5s' },
+          { l: 57.6, t: 26.0, d: '-0.4s' },
+          { l: 62.5, t: 30.5, d: '-1.9s' },
+          { l: 73.8, t: 16.0, d: '-1.1s' }
         ].forEach((ln) => {
-          addRadiantAura(ln.l, ln.t, 16, 26, 'aura-wisteria', false, ln.d);
+          addRadiantAura(ln.l, ln.t, 28, 42, 'aura-wisteria', false, ln.d);
         });
       } else if (d.outdoorDecor === 'butterflies') {
         [
@@ -7389,7 +7389,7 @@
       if (Array.isArray(d.activeProps) && d.activeProps.includes('xmas_nutcracker_gh')) {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-xmas-nutcracker-gh';
-        img.src = './assets/decor-xmas-nutcracker-gh.png?v=138';
+        img.src = './assets/decor-xmas-nutcracker-gh.png?v=146';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
@@ -7451,8 +7451,8 @@
     // Real Hand-Painted In-Scene Style Upgrade Objects for Kitchen (baked soft chalk shadows!)
     const stylePropsMap = {
       kitchen: {
-        porcelain: { img: './assets/style-kt-porcelain.png?v=138', cls: 'style-prop-kt-porcelain' },
-        copper:    { img: './assets/style-kt-copper.png?v=138',    cls: 'style-prop-kt-copper' }
+        porcelain: { img: './assets/style-kt-porcelain.png?v=146', cls: 'style-prop-kt-porcelain' },
+        copper:    { img: './assets/style-kt-copper.png?v=146',    cls: 'style-prop-kt-copper' }
       },
       bouquets: {
         silk:  { img: './assets/style-bq-silk.png?v=88',  cls: 'style-prop-bq-silk' },
@@ -7695,6 +7695,30 @@
         }
       });
     }
+
+    // Built-in real room lamps so switching lights ON in Kitchen & Ogorod illuminates a real dry-pencil fixture (v146!)
+    if (zone === 'kitchen') {
+      const ktLamp = document.createElement('img');
+      ktLamp.className = 'decor-prop room-kitchen-lamp';
+      ktLamp.src = './assets/decor-kt-lamp.png?v=146';
+      ktLamp.alt = '';
+      decorLayerEl.appendChild(ktLamp);
+      addLitFixture('decor-prop room-kitchen-lamp', './assets/decor-kt-lamp-lit.png?v=146');
+      addWarmPool(64.8, 56.0, 62, 74, 'pool-candle', '-0.3s');
+      addRadiantAura(64.8, 17.5, 36, 48, 'aura-lamp', false, '-0.3s');
+      addLightCarve(64.8, 28.0, 38, 48, 0.06);
+    } else if (zone === 'ogorod') {
+      const ogLamp = document.createElement('img');
+      ogLamp.className = 'decor-prop room-ogorod-lamp';
+      ogLamp.src = './assets/decor-og-lamp.png?v=146';
+      ogLamp.alt = '';
+      decorLayerEl.appendChild(ogLamp);
+      addLitFixture('decor-prop room-ogorod-lamp', './assets/decor-og-lamp-lit.png?v=146');
+      addWarmPool(26.0, 52.0, 56, 68, 'pool-candle', '-0.3s');
+      addRadiantAura(26.0, 32.5, 32, 44, 'aura-lamp', false, '-0.3s');
+      addLightCarve(26.0, 36.0, 34, 44, 0.06);
+    }
+
     applyLampDarknessCarve();
   }
 
@@ -9163,17 +9187,17 @@
         state.gardenBeds = Array.from({ length: cap }, () => ({ plantId: null, progress: 0, readyAt: 0, wilted: false }));
       }
       const bedSpots = [
-        // Base 6: 3 spaced neatly along left raised bed + 3 spaced along right raised bed
-        { left: '43.0%', bottom: '29.5%', width: '8.2%' }, // 0: left bed front
-        { left: '54.5%', bottom: '33.8%', width: '8.0%' }, // 1: left bed middle
-        { left: '65.0%', bottom: '38.2%', width: '7.4%' }, // 2: left bed back
-        { left: '78.5%', bottom: '20.5%', width: '8.5%' }, // 3: right bed front
-        { left: '84.8%', bottom: '27.8%', width: '8.2%' }, // 4: right bed middle
-        { left: '91.2%', bottom: '35.5%', width: '7.4%' }, // 5: right bed back
+        // Base 6: 3 spaced firmly INSIDE the dark soil of left raised bed + 3 INSIDE right raised bed (v146 — zero levitation!)
+        { left: '43.8%', bottom: '27.2%', width: '8.0%' }, // 0: left bed front-left
+        { left: '54.5%', bottom: '30.5%', width: '7.8%' }, // 1: left bed middle
+        { left: '64.8%', bottom: '34.8%', width: '7.2%' }, // 2: left bed back
+        { left: '78.5%', bottom: '16.8%', width: '8.4%' }, // 3: right bed front
+        { left: '84.5%', bottom: '24.8%', width: '8.0%' }, // 4: right bed middle
+        { left: '89.6%', bottom: '31.8%', width: '7.2%' }, // 5: right bed back
         // +3 expandable soil slots (bought via SLOT_UPGRADES.gardenBeds)
-        { left: '51.5%', bottom: '27.2%', width: '8.2%' }, // 6: left bed front-right
-        { left: '60.0%', bottom: '34.0%', width: '7.4%' }, // 7: left bed mid-right
-        { left: '88.0%', bottom: '19.5%', width: '8.0%' }  // 8: right bed front-right
+        { left: '51.0%', bottom: '25.2%', width: '7.8%' }, // 6: left bed front-right
+        { left: '59.8%', bottom: '29.2%', width: '7.4%' }, // 7: left bed mid-right
+        { left: '87.0%', bottom: '14.8%', width: '8.0%' }  // 8: right bed front-right
       ];
 
       state.gardenBeds.forEach((bed, idx) => {
@@ -9522,7 +9546,7 @@
       const builtInTurnedChairs = [
         {
           seatIdx: 0,
-          floor: { left: '51.875%', top: '51.111%', width: '14.0625%', height: '31.6667%', zIndex: 8, src: './assets/cafe-seat0-floor.png?v=103' },
+          floor: { left: '53.28%', top: '53.96%', width: '12.66%', height: '28.82%', zIndex: 8, src: './assets/cafe-seat0-floor.png?v=146' },
           chair: { left: '57.6%', bottom: '18.5%', width: '9.4%', zIndex: 9 }
         },
         {
@@ -9921,6 +9945,30 @@
         }
       });
     }
+
+    // Built-in real room lamps so switching lights ON in Kitchen & Ogorod illuminates a real dry-pencil fixture (v146!)
+    if (zone === 'kitchen') {
+      const ktLamp = document.createElement('img');
+      ktLamp.className = 'decor-prop room-kitchen-lamp';
+      ktLamp.src = './assets/decor-kt-lamp.png?v=146';
+      ktLamp.alt = '';
+      decorLayerEl.appendChild(ktLamp);
+      addLitFixture('decor-prop room-kitchen-lamp', './assets/decor-kt-lamp-lit.png?v=146');
+      addWarmPool(64.8, 56.0, 62, 74, 'pool-candle', '-0.3s');
+      addRadiantAura(64.8, 17.5, 36, 48, 'aura-lamp', false, '-0.3s');
+      addLightCarve(64.8, 28.0, 38, 48, 0.06);
+    } else if (zone === 'ogorod') {
+      const ogLamp = document.createElement('img');
+      ogLamp.className = 'decor-prop room-ogorod-lamp';
+      ogLamp.src = './assets/decor-og-lamp.png?v=146';
+      ogLamp.alt = '';
+      decorLayerEl.appendChild(ogLamp);
+      addLitFixture('decor-prop room-ogorod-lamp', './assets/decor-og-lamp-lit.png?v=146');
+      addWarmPool(26.0, 52.0, 56, 68, 'pool-candle', '-0.3s');
+      addRadiantAura(26.0, 32.5, 32, 44, 'aura-lamp', false, '-0.3s');
+      addLightCarve(26.0, 36.0, 34, 44, 0.06);
+    }
+
     applyLampDarknessCarve();
   }
 
@@ -9986,13 +10034,23 @@
         const expireSubHtml = ready && !wilted
           ? `<span class="plant-expire-sub">${isTimeProtected(now) ? '🧊 Заморозка — не завянет' : `⏳ Осталось жить: ${formatCountdownShort(remExpireMs)}`}</span>`
           : '';
-        const potCoverHtml = potSkinImg
-          ? `<img class="pot-skin-cover" src="${potSkinImg}" alt="" draggable="false" />`
+        const potSkinFrontMap = {
+          porcelain: './assets/pot-skin-porcelain-front.png?v=146',
+          gold_mint: './assets/pot-skin-gold_mint-front.png?v=146',
+          celestial_gold: './assets/pot-skin-celestial_gold-front.png?v=146'
+        };
+        const potSkinFrontImg = potSkinFrontMap[effPotSkin] || '';
+        const potBackHtml = potSkinImg
+          ? `<img class="pot-skin-back" src="${potSkinImg}" alt="" draggable="false" />`
+          : '';
+        const potCoverHtml = potSkinFrontImg
+          ? `<img class="pot-skin-cover" src="${potSkinFrontImg}" alt="" draggable="false" />`
           : '';
 
         slot.innerHTML = `
           ${canWaterNow ? `<div class="pot-water-badge" title="Нажми на горшок, чтобы полить (+${waterPct}%)">💧 +${waterPct}%</div>` : ''}
           <div class="plant-sprite-wrap">
+            ${potBackHtml}
             <img class="plant-sprite" src="${spriteSrc}" alt="${plant.name}" draggable="false" />
             ${potCoverHtml}
           </div>

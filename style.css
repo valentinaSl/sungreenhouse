@@ -428,12 +428,12 @@ html, body {
 }
 
 .radiant-aura.aura-wisteria {
-  background: radial-gradient(ellipse at 50% 48%,
-    rgba(255, 238, 184, 0.42) 0%,
-    rgba(255, 194, 102, 0.24) 20%,
-    rgba(244, 144, 52, 0.10) 42%,
-    rgba(226, 102, 26, 0.025) 60%,
-    rgba(210, 78, 18, 0) 76%
+  background: radial-gradient(ellipse at 50% 42%,
+    rgba(255, 232, 168, 0.28) 0%,
+    rgba(255, 190, 96, 0.18) 26%,
+    rgba(244, 146, 54, 0.09) 50%,
+    rgba(226, 104, 28, 0.03) 72%,
+    rgba(210, 78, 18, 0) 90%
   );
 }
 
@@ -709,7 +709,7 @@ html, body {
 .decor-prop.decor-gh-scratcher { left: 46.88%; top: 53.84%; bottom: auto; width: 7.51%; height: 16.53%; transform: none; z-index: 9; filter: var(--scene-light-filter); }
 .decor-prop.decor-gh-catbowls { left: 21.73%; top: 84.26%; bottom: auto; width: 16.74%; height: 12.57%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.room-cafe-cathouse { left: 38.19%; top: 73.44%; bottom: auto; width: 12.19%; height: 20.78%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
-.decor-prop.room-cafe-cushions { left: 47.25%; top: 61.22%; bottom: auto; width: 6.56%; height: 9.44%; transform: none; z-index: 9; filter: var(--scene-light-filter); }
+.decor-prop.room-cafe-cushions { left: 45.80%; top: 61.80%; bottom: auto; width: 7.00%; height: 9.00%; transform: none; z-index: 9; filter: var(--scene-light-filter); }
 .decor-prop.room-kitchen-catjar { left: 49.00%; top: 40.44%; width: 4.06%; height: 9.11%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 
 /* Outdoor Window-Only Weather Animation (v115 — 100% GPU translate3d, zero CPU layout thrashing!) */
@@ -1340,11 +1340,11 @@ html, body {
   filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-nutcracker-gh {
-  left: 8.56%;
-  top: 29.76%;
+  left: 8.67%;
+  top: 31.99%;
   bottom: auto;
-  width: 3.50%;
-  height: 12.17%;
+  width: 4.36%;
+  height: 9.61%;
   transform: none;
   z-index: 10;
   filter: var(--scene-light-filter);
@@ -1402,20 +1402,20 @@ html, body {
   filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-gingerbread-kt {
-  left: 63.00%;
-  top: 44.67%;
-  width: 10.56%;
-  height: 15.89%;
+  left: 70.40%;
+  top: 45.20%;
+  width: 9.40%;
+  height: 14.20%;
   transform: none;
   z-index: 10;
   filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-nutcracker-kt {
-  left: 59.19%;
-  top: 37.00%;
+  left: 59.80%;
+  top: 38.20%;
   bottom: auto;
-  width: 2.19%;
-  height: 11.89%;
+  width: 3.10%;
+  height: 9.60%;
   transform: none;
   z-index: 10;
   filter: var(--scene-light-filter);
@@ -1441,11 +1441,11 @@ html, body {
   filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-nutcracker-cf {
-  left: 14.75%;
-  top: 39.11%;
+  left: 23.10%;
+  top: 29.80%;
   bottom: auto;
-  width: 5.06%;
-  height: 21.44%;
+  width: 3.45%;
+  height: 13.60%;
   transform: none;
   z-index: 10;
   filter: var(--scene-light-filter);
@@ -1627,17 +1627,19 @@ html, body {
 }
 .decor-prop.room-bouquets-easel { left: 26.8%; bottom: 16.5%; width: 10.6%; transform: translateX(-50%); z-index: 10; opacity: 0.96; filter: var(--scene-light-filter) drop-shadow(0 8px 12px rgba(94, 72, 52, 0.22)); }
 .decor-prop.room-bouquets-wreath { top: 21.8%; left: 47.0%; width: 9.2%; transform: translateX(-50%) perspective(620px) rotateY(12deg); z-index: 10; opacity: 0.96; filter: var(--scene-light-filter) drop-shadow(0 5px 10px rgba(94, 72, 52, 0.20)); }
-.decor-prop.room-kitchen-cakestand { left: 51.25%; top: 43.44%; width: 9.81%; height: 17.11%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.room-kitchen-cakestand { left: 46.20%; top: 43.20%; width: 8.80%; height: 15.20%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.room-kitchen-herbs { left: 32.00%; top: 10.89%; width: 14.50%; height: 19.22%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.room-kitchen-lamp { left: 62.10%; top: 2.20%; width: 5.60%; height: 18.50%; transform: none; z-index: 11; filter: var(--scene-light-filter); }
+.decor-prop.room-ogorod-lamp { left: 22.80%; top: 25.20%; width: 6.26%; height: 44.50%; transform: none; z-index: 9; filter: var(--scene-light-filter); }
 .decor-prop.room-cafe-menu { left: 36.80%; top: 20.50%; width: 11.40%; height: 22.70%; transform: none; z-index: 8; filter: var(--scene-light-filter); }
 .decor-prop.room-cafe-lamp { left: 10.19%; top: 42.00%; width: 6.69%; height: 19.22%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.room-home-plush { left: 85.2%; bottom: 26.8%; width: 10.8%; transform: translateX(-50%); z-index: 11; filter: var(--scene-light-filter) drop-shadow(0 6px 12px rgba(74, 52, 36, 0.22)); }
 .decor-prop.room-home-books { left: 54.8%; bottom: 29.0%; width: 7.4%; transform: translateX(-50%); z-index: 12; filter: var(--scene-light-filter) drop-shadow(0 5px 10px rgba(74, 52, 36, 0.22)); }
 .decor-prop.room-home-mobile { top: 4.5%; left: 50.0%; width: 9.0%; transform: translateX(-50%); z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 5px 10px rgba(74, 52, 36, 0.18)); }
 
-/* Real Hand-Painted In-Scene Kitchen Style Upgrades (1:1 locked onto wooden island!) */
-.decor-prop.style-prop-kt-porcelain { left: 60.19%; top: 46.78%; width: 13.63%; height: 13.89%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
-.decor-prop.style-prop-kt-copper { left: 59.19%; top: 44.67%; width: 14.69%; height: 15.22%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+/* Real Hand-Painted In-Scene Kitchen Style Upgrades (separated cleanly on island center — zero overlap!) */
+.decor-prop.style-prop-kt-porcelain { left: 56.20%; top: 46.80%; width: 12.20%; height: 12.80%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.style-prop-kt-copper { left: 56.20%; top: 45.20%; width: 12.60%; height: 14.50%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.style-prop-bq-silk { left: 66.8%; bottom: 27.6%; width: 8.2%; transform: translateX(-50%); z-index: 13; filter: var(--scene-light-filter) drop-shadow(0 5px 8px rgba(74, 52, 36, 0.20)); }
 .decor-prop.style-prop-bq-royal { left: 66.5%; bottom: 27.4%; width: 9.0%; transform: translateX(-50%); z-index: 13; filter: var(--scene-light-filter) drop-shadow(0 5px 8px rgba(74, 52, 36, 0.20)); }
 
@@ -2321,6 +2323,7 @@ html, body {
   transform: translateX(-50%) translateY(-2px);
 }
 
+.pot-skin-back,
 .pot-skin-cover {
   position: absolute;
   left: 50%;
@@ -2330,19 +2333,27 @@ html, body {
   transform: translateX(-50%);
   pointer-events: none;
   user-select: none;
-  z-index: 3;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 19%, #000 25%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 19%, #000 25%, #000 100%);
   filter: var(--scene-sprite-filter) drop-shadow(0 4px 6px rgba(74, 52, 36, 0.2));
   transition: filter 0.65s ease;
 }
 
+.pot-skin-back {
+  z-index: 0;
+}
+
+.pot-skin-cover {
+  z-index: 3;
+}
+
+.planter-slot.growing .pot-skin-back,
 .planter-slot.growing .pot-skin-cover {
   width: 84%;
   bottom: -3px;
 }
 
 .plant-sprite {
+  position: relative;
+  z-index: 1;
   width: 96%;
   height: auto;
   display: block;
