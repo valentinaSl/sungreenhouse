@@ -1,11 +1,22 @@
-const CACHE_NAME = 'sun-greenhouse-v160';
+const CACHE_NAME = 'sun-greenhouse-v161';
 const ASSETS = [
   './',
   './index.html',
+  './tokens.css',
   './style.css',
+  './redesign-bible.css',
   './music.js',
   './app.js',
   './manifest.json',
+  './assets/fonts/Excalifont-Regular.woff2',
+  './assets/fonts/ShantellSans-500-cyrillic.woff2',
+  './assets/fonts/ShantellSans-500-latin.woff2',
+  './assets/fonts/ShantellSans-700-cyrillic.woff2',
+  './assets/fonts/ShantellSans-700-latin.woff2',
+  './assets/fonts/GreatVibes-400-cyrillic.woff2',
+  './assets/fonts/GreatVibes-400-latin.woff2',
+  './assets/fonts/MarckScript-400-cyrillic.woff2',
+  './assets/fonts/MarckScript-400-latin.woff2',
   './assets/greenhouse-bg.jpg',
   './assets/bg-kitchen.jpg',
   './assets/bg-cafe.jpg?v=83',

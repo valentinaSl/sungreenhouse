@@ -4543,18 +4543,17 @@
       left = padX + (availW - w) * 0.5;
       top = topSafe + (availH - h) * 0.5;
     } else {
+      // Style Bible v12: Unified 16:9 stage locked inside the viewport (contain on 4:3/narrow so ZERO cropping of cabinet/ficus across 1440x900 & 1024x768!)
       const viewRatio = vw / Math.max(1, vh);
-      if (viewRatio > imgRatio) {
-        w = vw;
-        h = vw / imgRatio;
-        left = 0;
-        top = (vh - h) * 0.58; // keep table & bench visible
-      } else {
+      if (viewRatio >= imgRatio) {
         h = vh;
-        w = vh * imgRatio;
-        top = 0;
-        left = (vw - w) * 0.56; // keep potting table & bench nicely framed
+        w = h * imgRatio;
+      } else {
+        w = vw;
+        h = w / imgRatio;
       }
+      left = (vw - w) * 0.5;
+      top = (vh - h) * 0.5;
     }
     sceneStageEl.style.width = `${w}px`;
     sceneStageEl.style.height = `${h}px`;
@@ -8449,6 +8448,7 @@
       const ghBgId = getEffectiveRoomBgId('greenhouse');
       const lightMode = getGh2LightMode(appliedLightClass);
       const outSeason = getGh2OutsideSeason(ghBgId);
+      appEl?.classList.toggle('night-ui', appliedLightClass === 'home-mood-starry' || appliedLightClass === 'theme-midnight_fireflies' || appliedLightClass === 'room-theme-midnight_fireflies');
 
       // SunGreenhouse v3 Sticker-Book Modular Room: Layer 0 outside view + Layer 0.5 weather + Layer 1 spotless shell!
       sceneStageEl.classList.add('modular-room-v2');
@@ -8637,6 +8637,7 @@
       applyRoomEffectiveLightClass();
     }
     const curRoomBgId = getEffectiveRoomBgId(zone);
+    appEl?.classList.toggle('night-ui', appliedLightClass === 'home-mood-starry' || appliedLightClass === 'theme-midnight_fireflies' || appliedLightClass === 'room-theme-midnight_fireflies');
     appendWindowWeatherEffects(zone, appliedLightClass, curRoomBgId);
 
     // Real Hand-Painted In-Scene Style Upgrade Objects for Kitchen (baked soft chalk shadows!)

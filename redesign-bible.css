@@ -1,0 +1,1126 @@
+/* ==========================================================================
+   SunGreenhouse — Style Bible v12 Complete Visual Redesign
+   Mechanics: 100% UNCHANGED · Visuals: Die-cut Stickers, Field Journal,
+   Stationery Popups, Passport Cards, Gazette Banners, Grounded Anchors
+   ========================================================================== */
+
+/* --- 1. Global Typography & Cozy Storybook Frame --- */
+html, body {
+  background: var(--paper-mat);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  letter-spacing: 0.01em;
+}
+
+button, input, select, textarea {
+  font-family: var(--font-ui);
+  color: var(--ink-primary);
+}
+
+.currency-value,
+.xp-text,
+.boost-timer,
+.streak-hud-count,
+.mini-badge,
+.urgent-hud-time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm storybook mat around the locked 16:9 stage (visible gracefully on 4:3 tablets / ultrawide) */
+.conservatory-viewport {
+  background:
+    radial-gradient(circle at 50% 45%, #F6ECDA 0%, #E7D6BC 62%, #D7C2A4 100%);
+}
+
+.app-shell.night-ui .conservatory-viewport {
+  background:
+    radial-gradient(circle at 50% 45%, #2D2A42 0%, #201E34 65%, #171628 100%);
+}
+
+.scene-stage {
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px rgba(107, 77, 56, 0.24), 0 18px 46px rgba(58, 40, 28, 0.22);
+}
+
+.app-shell.night-ui .scene-stage {
+  box-shadow: 0 0 0 2px rgba(246, 206, 126, 0.22), 0 18px 50px rgba(10, 10, 22, 0.55);
+}
+
+/* --- 2. Top Floating HUD — Die-Cut Paper Stickers (Ref 13 + Ref 11) --- */
+.top-hud {
+  padding: 12px 16px 0;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.hud-group {
+  gap: 8px;
+}
+
+/* Brand Badge */
+.brand-badge,
+.brand-badge-btn {
+  background: var(--paper-base);
+  border: 2px solid var(--line-cocoa);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sticker);
+  padding: 6px 13px 6px 9px;
+  min-height: var(--touch-min);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease;
+}
+
+.brand-badge-btn:hover {
+  transform: translateY(-1px);
+  background: var(--paper-card);
+}
+
+.brand-badge-btn:active {
+  transform: translateY(1px);
+}
+
+.brand-text h1 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink-primary);
+  margin: 0 0 2px;
+  letter-spacing: 0.015em;
+}
+
+.level-pill {
+  background: var(--accent-honey-soft);
+  border: 1.5px solid var(--line-cocoa-mid);
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  font-size: 11px;
+  border-radius: var(--radius-pill);
+  padding: 1px 7px;
+}
+
+.xp-track {
+  background: #EFE2CC;
+  border: 1.5px solid var(--line-cocoa-soft);
+  height: 8px;
+  border-radius: var(--radius-pill);
+}
+
+.xp-fill {
+  background: linear-gradient(90deg, var(--accent-sage) 0%, #A9C79B 100%);
+  border-radius: var(--radius-pill);
+}
+
+.xp-text {
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+/* Resource & Boost Pills */
+.currency-pill,
+.boost-pill,
+.break-pill,
+.urgent-hud-btn {
+  background: var(--paper-base);
+  border: 2px solid var(--line-cocoa);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sticker);
+  padding: 5px 12px 5px 9px;
+  min-height: var(--touch-min);
+}
+
+.sunlight-pill {
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFF3D4 100%);
+}
+
+.coin-pill {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FBF0D9 100%);
+}
+
+.water-pill {
+  background: linear-gradient(180deg, #F8FCFF 0%, #E7F3FA 100%);
+}
+
+.boost-pill {
+  background: linear-gradient(180deg, #FAFDF7 0%, #EBF4E4 100%);
+}
+
+.break-pill {
+  background: linear-gradient(180deg, #FFF8F5 0%, #FCE9E3 100%);
+}
+
+.currency-value {
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.currency-sub,
+.boost-timer {
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  line-height: 1.15;
+}
+
+.boost-label {
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink-primary);
+}
+
+/* Primary Honey 3D CTA («Сдать учёбу») */
+.btn-primary,
+.btn-primary.study-cta {
+  background: linear-gradient(180deg, var(--accent-honey-top) 0%, var(--accent-honey) 100%);
+  color: var(--ink-primary);
+  border: 2px solid var(--line-cocoa);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-btn-3d);
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  min-height: var(--touch-min);
+  padding: 8px 16px;
+  text-shadow: 0 1px 0 rgba(255, 253, 245, 0.72);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-primary.study-cta:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+  box-shadow: 0 4px 0 #9B692D, 0 0 0 3px var(--line-white-sticker), 0 10px 20px rgba(74, 53, 37, 0.22);
+}
+
+.btn-primary:active:not(:disabled),
+.btn-primary.study-cta:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #9B692D, 0 0 0 3px var(--line-white-sticker), 0 4px 10px rgba(74, 53, 37, 0.16);
+}
+
+.btn-primary:disabled {
+  opacity: 0.56;
+  filter: saturate(0.6);
+  box-shadow: 0 2px 0 rgba(107, 77, 56, 0.35);
+}
+
+/* Soft, Ghost & Danger Paper Buttons */
+.btn-soft {
+  background: linear-gradient(180deg, #FFFDF8 0%, #F5E9D3 100%);
+  color: var(--ink-primary);
+  border: 1.8px solid var(--line-cocoa);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 0 #D8C2A2;
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  min-height: 36px;
+  transition: transform 0.12s ease, background 0.14s ease, box-shadow 0.12s ease;
+}
+
+.btn-soft:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF0DD 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 #D8C2A2;
+}
+
+.btn-soft:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #D8C2A2;
+}
+
+.btn-ghost {
+  background: rgba(255, 251, 242, 0.72);
+  color: var(--ink-secondary);
+  border: 1.8px dashed var(--line-cocoa-mid);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui-bold);
+  font-weight: 600;
+  min-height: 38px;
+}
+
+.btn-ghost:hover {
+  background: var(--paper-warm);
+  color: var(--ink-primary);
+  border-style: solid;
+}
+
+.btn-danger-soft {
+  background: linear-gradient(180deg, #FFF7F8 0%, #F9E0E3 100%);
+  color: var(--accent-rose-deep);
+  border: 1.8px solid var(--accent-rose-deep);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 0 rgba(150, 75, 85, 0.28);
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+}
+
+/* Die-Cut Circular HUD Icon Buttons & Streak Pill (>= 44x44px touch target!) */
+.icon-btn {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  border-radius: 15px;
+  background: var(--paper-base);
+  border: 2px solid var(--line-cocoa);
+  box-shadow: var(--shadow-sticker);
+  color: var(--ink-primary);
+  font-size: 18px;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+  background: var(--paper-warm);
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+.icon-btn.music-btn.playing {
+  background: linear-gradient(180deg, #F5ECFC 0%, #E7D9F5 100%);
+  border-color: var(--accent-lavender-deep);
+}
+
+.icon-btn.light-btn.custom-light {
+  background: linear-gradient(180deg, #FFF7DE 0%, #FDE8B0 100%);
+  border-color: var(--accent-honey-deep);
+}
+
+.streak-hud-btn {
+  min-height: var(--touch-min);
+  padding: 0 12px;
+  border-radius: 15px;
+  background: var(--paper-base);
+  border: 2px solid var(--line-cocoa);
+  box-shadow: var(--shadow-sticker);
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+}
+
+.streak-hud-btn.streak-lit {
+  background: linear-gradient(180deg, #FFF7E0 0%, #FDE3B2 100%);
+  border-color: var(--accent-honey-deep);
+}
+
+/* --- 3. Bottom Navigation Dock — Warm Wooden Hotbar Tray (Ref 13) --- */
+.bottom-dock {
+  padding: 0 16px 14px;
+  gap: 12px;
+}
+
+.dock-zones,
+.dock-tools {
+  background: linear-gradient(180deg, #EEDAC0 0%, var(--paper-wood) 100%);
+  border: 2.5px solid var(--line-cocoa);
+  border-radius: 22px;
+  box-shadow: var(--shadow-wood-tray);
+  padding: 5px;
+  gap: 5px;
+}
+
+.zone-tab,
+.tool-btn {
+  background: var(--paper-base);
+  border: 1.8px solid rgba(107, 77, 56, 0.45);
+  border-radius: 16px;
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  font-size: 13px;
+  min-height: 42px;
+  padding: 7px 13px;
+  box-shadow: 0 2px 0 rgba(107, 77, 56, 0.2);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.zone-tab:hover,
+.tool-btn:hover {
+  background: #FFFFFF;
+  border-color: var(--line-cocoa);
+  transform: translateY(-1px);
+}
+
+.zone-tab.active {
+  background: linear-gradient(180deg, #F1F8EC 0%, #D6E7CD 100%);
+  border-color: var(--accent-sage-deep);
+  color: #36502F;
+  box-shadow: inset 0 -2px 0 rgba(74, 106, 66, 0.22), 0 2px 0 rgba(74, 106, 66, 0.25);
+}
+
+.tool-btn.active {
+  background: linear-gradient(180deg, #FFF6DC 0%, #F9E2A8 100%);
+  border-color: var(--accent-honey-deep);
+  color: var(--ink-primary);
+  box-shadow: inset 0 -2px 0 rgba(166, 110, 36, 0.22);
+}
+
+.mini-badge {
+  background: var(--accent-rose-soft);
+  color: var(--accent-rose-deep);
+  border: 1.4px solid rgba(150, 75, 85, 0.45);
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
+/* --- 4. Field Journal Side Drawer (Ref 14) --- */
+.side-drawer {
+  background:
+    linear-gradient(90deg, #E8D5B8 0%, #F6E9D2 3.5%, #FCF5E6 8%, #FFFBF2 100%);
+  border-left: 3px solid var(--line-cocoa);
+  box-shadow:
+    inset 12px 0 18px rgba(107, 77, 56, 0.10),
+    -10px 0 34px rgba(54, 37, 25, 0.24);
+  color: var(--ink-primary);
+}
+
+.drawer-header {
+  background: linear-gradient(180deg, #F8E8CC 0%, #F2DCB8 100%);
+  border-bottom: 2px dashed var(--line-cocoa-mid);
+  padding: 14px 18px 12px 22px;
+  position: relative;
+}
+
+.drawer-header::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -6px;
+  height: 2px;
+  background: rgba(255, 253, 247, 0.7);
+  pointer-events: none;
+}
+
+.drawer-header h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.drawer-close,
+.popover-close {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 12px;
+  background: var(--paper-base);
+  border: 2px solid var(--line-cocoa);
+  color: var(--ink-primary);
+  box-shadow: 0 2px 0 #D8C2A2;
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+
+.drawer-close:hover,
+.popover-close:hover {
+  background: var(--accent-rose-soft);
+  color: var(--accent-rose-deep);
+  transform: translateY(-1px);
+}
+
+.drawer-body {
+  padding: 14px 16px 24px 20px;
+}
+
+.drawer-body::-webkit-scrollbar,
+.modal-card::-webkit-scrollbar {
+  width: 8px;
+}
+
+.drawer-body::-webkit-scrollbar-thumb,
+.modal-card::-webkit-scrollbar-thumb {
+  background: rgba(154, 121, 95, 0.42);
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Colored Field Journal Bookmark Tabs (Ref 14) */
+.shop-tabs,
+.album-subtabs,
+.chest-subtabs,
+.shop-cat-tabs,
+.study-mode-tabs {
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1.8px dashed var(--line-cocoa-soft);
+}
+
+.shop-tab-btn,
+.study-tab-btn,
+.music-filter-pill,
+.layout-window-pill {
+  background: var(--paper-warm);
+  border: 1.8px solid var(--line-cocoa-mid);
+  border-radius: 12px 12px 6px 6px;
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  min-height: 36px;
+  padding: 6px 11px;
+  box-shadow: 0 2px 0 rgba(107, 77, 56, 0.16);
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+
+.shop-tab-btn:nth-child(5n+1) { background: #FAF0EC; }
+.shop-tab-btn:nth-child(5n+2) { background: #ECF4F8; }
+.shop-tab-btn:nth-child(5n+3) { background: #FBF4E2; }
+.shop-tab-btn:nth-child(5n+4) { background: #ECF4E8; }
+.shop-tab-btn:nth-child(5n+5) { background: #F3EDF8; }
+
+.shop-tab-btn.active,
+.study-tab-btn.active,
+.music-filter-pill.active,
+.layout-window-pill.active {
+  background: linear-gradient(180deg, var(--accent-honey-top) 0%, var(--accent-honey) 100%) !important;
+  border-color: var(--line-cocoa) !important;
+  color: var(--ink-primary) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 0 rgba(107, 77, 56, 0.30);
+}
+
+/* --- 5. Passport & Ticket Cards inside Journal (Ref 17) --- */
+.item-card,
+.ach-card,
+.puzzle-card,
+.weekly-bonus-card,
+.layout-item-row,
+.settings-section {
+  background: var(--paper-card);
+  border: 2px solid var(--line-cocoa-mid);
+  border-radius: 18px;
+  box-shadow: var(--shadow-paper-stack);
+  color: var(--ink-primary);
+}
+
+.item-card:hover {
+  border-color: var(--line-cocoa);
+}
+
+.item-card.equipped-card,
+.ach-card.ready {
+  background: linear-gradient(180deg, #F6FBF2 0%, #E8F3E2 100%);
+  border-color: var(--accent-sage-deep);
+  box-shadow: 0 3px 0 rgba(74, 106, 66, 0.30);
+}
+
+.item-card.rare-card {
+  background: linear-gradient(180deg, #FFFDF4 0%, #FBF0D3 100%);
+  border-color: var(--accent-honey-deep);
+}
+
+.item-card.previewing-card {
+  background: linear-gradient(180deg, #F3F8FC 0%, #E2EFF8 100%);
+  border: 2px dashed var(--accent-sky-deep);
+}
+
+/* Postage-Stamp / Medallion Frame for Cat & Guest Portraits (Ref 01 + Ref 17) */
+.cat-card .cat-avatar,
+.cat-card img.item-thumb,
+.guest-card img,
+.merchant-hero-banner img {
+  background: var(--paper-warm);
+  border: 2px solid var(--line-cocoa);
+  outline: 2px dashed rgba(107, 77, 56, 0.34);
+  outline-offset: 2px;
+  border-radius: 14px;
+  padding: 3px;
+}
+
+/* Dashed Ticket Tear-Off Dividers inside Cards */
+.cat-card-actions,
+.item-card-actions,
+.puzzle-card-actions,
+.settings-actions {
+  border-top: 1.5px dashed var(--line-cocoa-soft);
+  padding-top: 8px;
+  margin-top: 6px;
+}
+
+/* --- 6. Stationery Popups, Modals & Dialogs (Ref 15) --- */
+.modal-backdrop {
+  background: rgba(54, 39, 30, 0.44);
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  background-color: var(--paper-base);
+  background-image:
+    linear-gradient(rgba(156, 124, 94, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 124, 94, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 2.5px solid var(--line-cocoa);
+  border-radius: 22px;
+  box-shadow: var(--shadow-modal-sheet);
+  color: var(--ink-primary);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle Botanical Corner Sprigs (Strictly pointer-events: none!) */
+.modal-card::before,
+.modal-card::after {
+  content: '';
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.72;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.modal-card::before {
+  bottom: 6px;
+  left: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M8 40 C12 28, 22 20, 36 16' stroke='%236B4D38' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 32 C10 26, 12 18, 20 20 C22 26, 20 31, 16 32Z' fill='%2389A87E' stroke='%236B4D38' stroke-width='1.6'/%3E%3Cpath d='M25 24 C23 16, 30 11, 35 16 C33 22, 29 25, 25 24Z' fill='%23A9C39A' stroke='%236B4D38' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='38' r='3.5' fill='%23F2B6BE' stroke='%236B4D38' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+.modal-card::after {
+  bottom: 6px;
+  right: 8px;
+  transform: scaleX(-1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M8 40 C12 28, 22 20, 36 16' stroke='%236B4D38' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 32 C10 26, 12 18, 20 20 C22 26, 20 31, 16 32Z' fill='%2389A87E' stroke='%236B4D38' stroke-width='1.6'/%3E%3Cpath d='M25 24 C23 16, 30 11, 35 16 C33 22, 29 25, 25 24Z' fill='%23A9C39A' stroke='%236B4D38' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='38' r='3.5' fill='%23F5C35E' stroke='%236B4D38' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+.modal-head {
+  background: linear-gradient(180deg, #FCECD1 0%, #F4DAB3 100%);
+  border-bottom: 2px solid var(--line-cocoa);
+  border-radius: 16px 16px 10px 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.modal-head h2 {
+  font-family: var(--font-display);
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.modal-sub {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+/* Gazette / Newspaper & Celebration Postcards (Ref 16) */
+.cafe-board-modal-card,
+.levelup-modal-card,
+.cat-tamed-modal-card {
+  background-color: var(--paper-newsprint);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      rgba(107, 77, 56, 0.055) 27px,
+      rgba(107, 77, 56, 0.055) 28px
+    );
+  border: 2.5px solid var(--line-cocoa);
+  box-shadow: 6px 6px 0 #DFCAA9, 0 22px 48px rgba(54, 37, 25, 0.30);
+}
+
+.cafe-board-modal-card .modal-head {
+  background: transparent;
+  border-radius: 0;
+  border-top: 3px double var(--line-cocoa);
+  border-bottom: 3px double var(--line-cocoa);
+  padding: 10px 6px;
+}
+
+.study-dropzone {
+  background: rgba(255, 253, 247, 0.88);
+  border: 2.2px dashed var(--line-cocoa-mid);
+  border-radius: 18px;
+}
+
+.study-dropzone:hover {
+  border-color: var(--accent-honey-deep);
+  background: var(--accent-honey-soft);
+}
+
+.agent-code-input,
+#geminiKeyInput,
+input[type="text"],
+input[type="password"] {
+  background: var(--paper-card);
+  border: 2px solid var(--line-cocoa-mid);
+  border-radius: 12px;
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+}
+
+/* --- 7. Cozy Stationery Popovers (Ref 15) --- */
+.pot-popover,
+.level-popover,
+.urgent-popover,
+.streak-popover,
+.light-popover,
+.music-popover {
+  background: var(--paper-base);
+  border: 2.5px solid var(--line-cocoa);
+  border-radius: 20px;
+  box-shadow: var(--shadow-modal-sheet);
+  color: var(--ink-primary);
+}
+
+.popover-head {
+  background: linear-gradient(180deg, #FCECD1 0%, #F4DAB3 100%);
+  border-bottom: 1.8px dashed var(--line-cocoa-mid);
+  border-radius: 16px 16px 8px 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* --- 8. Die-Cut Speech Bubbles, Banners & Toasts (Ref 13 + Ref 15) --- */
+.pot-label,
+.cat-tag,
+.cafe-board-pill,
+.garden-bed-badge {
+  background: var(--paper-card);
+  border: 1.8px solid var(--line-cocoa);
+  box-shadow: var(--shadow-sticker-sm);
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+}
+
+.toast {
+  background: var(--paper-base);
+  border: 2px solid var(--line-cocoa);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sticker);
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+}
+
+.cafe-visitor-banner,
+.preview-banner {
+  background: linear-gradient(180deg, #FFFDF6 0%, #FAF0DC 100%);
+  border: 2px solid var(--line-cocoa);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sticker);
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+}
+
+/* --- 9. Grounded Contact Shadows & Greenhouse v3 Bottom-Center Anchors --- */
+.cat-spot img,
+.hero-layer img {
+  filter: var(--scene-sprite-filter) var(--shadow-contact-pet);
+}
+
+.scene-stage.modular-room-v2 .cat-spot img,
+.scene-stage.modular-room-v2 .hero-layer img {
+  filter: var(--scene-sprite-filter) var(--shadow-contact-pet);
+}
+
+/* Grounded Greenhouse v3 Modular Props (bottom-center anchor + soft warm contact shadow, ZERO shelf drift!) */
+.decor-prop.gh2-grounded {
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  top: auto !important;
+  filter: var(--shadow-contact-prop);
+}
+
+.scene-stage.modular-room-v2 .decor-layer .decor-prop.gh2-grounded {
+  filter: var(--shadow-contact-prop) !important;
+}
+
+/* Calibrated Greenhouse v3 Furniture & Starter Surfaces (measured on 1344x756 shell + trimmed PNGs) */
+.decor-prop.gh2-furn-cabinet {
+  left: 10.2%;
+  bottom: 0.0%;
+  top: auto;
+  width: 23.2%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 4;
+}
+
+.decor-prop.gh2-furn-bench {
+  left: 77.6%;
+  bottom: 0.8%;
+  top: auto;
+  width: 40.4%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 4;
+}
+
+.decor-prop.gh2-furn-table {
+  left: 63.8%;
+  bottom: -4.8%;
+  top: auto;
+  width: 45.6%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 7;
+}
+
+/* Cabinet Top Cornice & Shelves (bottom-center locked directly onto wood planes!) */
+.decor-prop.gh2-starter-cab-top {
+  left: 9.0%;
+  bottom: 61.5%;
+  top: auto;
+  width: 8.4%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 5;
+}
+
+.decor-prop.gh2-starter-teacups {
+  left: 8.8%;
+  bottom: 51.0%;
+  top: auto;
+  width: 7.8%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 5;
+}
+
+.decor-prop.decor-xmas-nutcracker-gh {
+  left: 11.4%;
+  bottom: 51.0%;
+  top: auto;
+  width: 2.5%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 6;
+}
+
+.decor-prop.gh2-starter-jars-mid {
+  left: 8.8%;
+  bottom: 40.8%;
+  top: auto;
+  width: 7.8%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 5;
+}
+
+.decor-prop.decor-xmas-figurines-gh {
+  left: 8.5%;
+  bottom: 40.8%;
+  top: auto;
+  width: 8.6%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 6;
+}
+
+.decor-prop.gh2-starter-jars-bot {
+  left: 6.2%;
+  bottom: 28.4%;
+  top: auto;
+  width: 5.8%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 5;
+}
+
+.decor-prop.gh2-starter-can-yellow,
+.scene-stage.modular-room-v2 .decor-can,
+.scene-stage.modular-room-v2 .decor-can.gold {
+  left: 14.3%;
+  bottom: 28.4%;
+  top: auto;
+  width: 7.8%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 6;
+}
+
+.decor-prop.gh2-starter-cab-bottom {
+  left: 11.4%;
+  bottom: 2.2%;
+  top: auto;
+  width: 10.2%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 5;
+}
+
+/* Bench Side-Table Pots & Cushion/Pillows (flush on wooden seat & side cabinet!) */
+.decor-prop.gh2-starter-side-pots {
+  left: 62.1%;
+  bottom: 37.8%;
+  top: auto;
+  width: 7.6%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 5;
+}
+
+.decor-prop.gh2-starter-pillows {
+  left: 79.4%;
+  bottom: 18.6%;
+  top: auto;
+  width: 31.6%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 5;
+}
+
+/* Foreground corner foliage (stays cleanly at edges without colliding with cabinet basket!) */
+.fg-decor-layer .gh2-starter-fg-left {
+  position: absolute;
+  left: 5.6%;
+  bottom: -2.0%;
+  top: auto;
+  width: 15.2%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.fg-decor-layer .gh2-starter-fg-right {
+  position: absolute;
+  left: 93.0%;
+  bottom: -1.0%;
+  top: auto;
+  width: 14.2%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 16;
+  pointer-events: none;
+}
+
+/* --- 10. Night Mode Warm Cream UI Adaptation (#FAF3E6 on Cozy Twilight) --- */
+.app-shell.night-ui .brand-badge,
+.app-shell.night-ui .brand-badge-btn,
+.app-shell.night-ui .currency-pill,
+.app-shell.night-ui .boost-pill,
+.app-shell.night-ui .break-pill,
+.app-shell.night-ui .icon-btn,
+.app-shell.night-ui .streak-hud-btn,
+.app-shell.night-ui .urgent-hud-btn {
+  background: var(--paper-night);
+  border-color: var(--line-night-gold);
+  box-shadow: 0 0 0 2px rgba(250, 243, 230, 0.22), 0 6px 18px rgba(10, 10, 24, 0.42);
+  color: var(--ink-night);
+}
+
+.app-shell.night-ui .brand-text h1,
+.app-shell.night-ui .currency-value,
+.app-shell.night-ui .boost-label,
+.app-shell.night-ui .streak-hud-btn {
+  color: var(--ink-night);
+}
+
+.app-shell.night-ui .currency-sub,
+.app-shell.night-ui .boost-timer,
+.app-shell.night-ui .xp-text {
+  color: var(--ink-night-soft);
+}
+
+.app-shell.night-ui .level-pill {
+  background: rgba(245, 195, 94, 0.22);
+  border-color: var(--line-night-gold);
+  color: var(--ink-night);
+}
+
+.app-shell.night-ui .dock-zones,
+.app-shell.night-ui .dock-tools {
+  background: var(--paper-night-wood);
+  border-color: var(--line-night-gold);
+  box-shadow: 0 4px 0 rgba(22, 18, 34, 0.72), 0 0 0 2px rgba(250, 243, 230, 0.18), 0 10px 26px rgba(8, 8, 22, 0.48);
+}
+
+.app-shell.night-ui .zone-tab,
+.app-shell.night-ui .tool-btn {
+  background: var(--paper-night-card);
+  border-color: rgba(246, 206, 126, 0.28);
+  color: var(--ink-night);
+  box-shadow: 0 2px 0 rgba(16, 13, 28, 0.55);
+}
+
+.app-shell.night-ui .zone-tab.active,
+.app-shell.night-ui .tool-btn.active {
+  background: linear-gradient(180deg, rgba(245, 195, 94, 0.34), rgba(206, 146, 62, 0.34));
+  border-color: var(--accent-honey);
+  color: var(--ink-night);
+}
+
+/* Enhanced 2-Layer Night Lighting Warm-vs-Cool Contrast (Ref 18 + Ref 19) */
+.scene-stage.cozy-lamps-lit.home-mood-starry .lamp-shadow-layer,
+.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-shadow-layer {
+  background: radial-gradient(ellipse 74% 70% at 50% 48%, rgba(30, 42, 78, 0) 30%, rgba(26, 38, 74, 0.24) 68%, rgba(20, 28, 60, 0.42) 100%);
+}
+
+.scene-stage.cozy-lamps-lit.home-mood-starry .lamp-warm-layer,
+.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-warm-layer {
+  opacity: 1;
+  filter: saturate(1.12);
+}
+
+/* --- 11. Responsive Landscape Tablet (1024x768) Ergonomics — Zero Overflow, >=44px Tap Targets --- */
+@media (max-width: 1240px) {
+  .top-hud {
+    padding: 8px 8px 0;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .hud-group {
+    gap: 4px;
+  }
+
+  .brand-badge,
+  .brand-badge-btn {
+    padding: 4px 8px 4px 6px;
+    gap: 6px;
+    min-height: 44px;
+  }
+
+  .brand-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-text h1 {
+    font-size: 17px;
+    margin-bottom: 1px;
+  }
+
+  .xp-track {
+    width: 48px;
+  }
+
+  .xp-text {
+    display: none;
+  }
+
+  .level-pill {
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+
+  .urgent-hud-btn {
+    padding: 4px 6px;
+    gap: 3px;
+    min-height: 44px;
+  }
+
+  .urgent-hud-time {
+    font-size: 10px;
+  }
+
+  .currency-pill,
+  .boost-pill,
+  .break-pill {
+    padding: 4px 6px 4px 5px;
+    gap: 4px;
+    min-height: 44px;
+  }
+
+  .currency-img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .currency-sub,
+  .boost-timer {
+    display: none;
+  }
+
+  .currency-value {
+    font-size: 13px;
+  }
+
+  .boost-label {
+    font-size: 10.5px;
+  }
+
+  .btn-primary.study-cta {
+    padding: 4px 8px;
+    font-size: 11.5px;
+    min-height: 44px;
+    gap: 4px;
+  }
+
+  .cta-sun-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .streak-hud-btn {
+    padding: 0 7px;
+    min-height: 44px;
+    font-size: 11.5px;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .bottom-dock {
+    padding: 0 8px 10px;
+    gap: 5px;
+  }
+
+  .dock-zones,
+  .dock-tools {
+    padding: 3px 4px;
+    gap: 3px;
+    border-radius: 17px;
+  }
+
+  .zone-tab,
+  .tool-btn {
+    padding: 4px 6.5px;
+    font-size: 11px;
+    letter-spacing: -0.015em;
+    min-height: 44px;
+    gap: 3px;
+    border-radius: 12px;
+  }
+
+  .mini-badge,
+  .zone-paws {
+    padding: 1px 4px;
+    font-size: 9.5px;
+  }
+}
