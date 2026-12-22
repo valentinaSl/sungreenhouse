@@ -1969,6 +1969,7 @@ html, body {
 }
 
 .cats-layer .cat-spot,
+.planters-layer .planter-slot,
 .planters-layer .pot-spot,
 .drops-layer .sun-drop {
   pointer-events: auto;
