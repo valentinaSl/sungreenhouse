@@ -10039,7 +10039,7 @@
           gold_mint: './assets/pot-skin-gold_mint-front.png?v=146',
           celestial_gold: './assets/pot-skin-celestial_gold-front.png?v=146'
         };
-        const potSkinFrontImg = potSkinFrontMap[effPotSkin] || '';
+        const potSkinFrontImg = potSkinFrontMap[effPotStyle] || '';
         const potBackHtml = potSkinImg
           ? `<img class="pot-skin-back" src="${potSkinImg}" alt="" draggable="false" />`
           : '';
