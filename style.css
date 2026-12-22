@@ -66,6 +66,31 @@ html, body {
   --scene-wash-bg: none;
 }
 
+.scene-outside-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.outside-weather-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.outside-weather-layer .window-snow-flake,
+.outside-weather-layer .window-rain-drop,
+.outside-weather-layer .window-sakura-petal {
+  position: absolute;
+  top: -8%;
+}
+
 .scene-bg {
   position: absolute;
   inset: 0;
@@ -73,6 +98,7 @@ html, body {
   height: 100%;
   object-fit: fill;
   pointer-events: none;
+  z-index: 3;
   filter: var(--scene-light-filter);
   transition: filter 0.65s ease;
 }
@@ -8391,4 +8417,189 @@ html, body {
 
 .cat-tamed-actions button {
   flex: 1;
+}
+
+/* ==========================================================================
+   SunGreenhouse 2.0 — Modular Layered Architecture (Greenhouse 2.0 Pilot)
+   True transparent glass windows, 5-mode hand-lit shell & pixel-locked layers
+   ========================================================================== */
+.scene-stage.modular-room-v2 .scene-bg,
+.scene-stage.modular-room-v2 .scene-outside-bg,
+.scene-stage.modular-room-v2 .decor-layer .decor-prop,
+.scene-stage.modular-room-v2 .fg-decor-layer .decor-prop,
+.scene-stage.modular-room-v2 .room-wall-switch img {
+  filter: none !important;
+}
+
+/* Gentle atmospheric whisper only (real lighting lives inside the 5-mode painted shell & sprites!) */
+.scene-stage.modular-room-v2.home-mood-sunset {
+  --scene-wash-bg: radial-gradient(circle at 56% 24%, rgba(255, 198, 146, 0.10), rgba(238, 152, 128, 0.05) 72%);
+  --scene-sprite-filter: saturate(1.06) sepia(0.10) hue-rotate(-6deg) brightness(0.97);
+}
+.scene-stage.modular-room-v2.home-mood-starry,
+.scene-stage.modular-room-v2.theme-midnight_fireflies {
+  --scene-wash-bg: radial-gradient(ellipse 84% 78% at 50% 45%, rgba(126, 142, 198, 0.14) 0%, rgba(84, 98, 160, 0.22) 64%, rgba(56, 68, 128, 0.28) 100%);
+  --scene-sprite-filter: brightness(0.84) saturate(0.86) contrast(1.02);
+}
+.scene-stage.modular-room-v2.theme-storm_cozy {
+  --scene-wash-bg: linear-gradient(160deg, rgba(114, 148, 174, 0.12) 0%, rgba(84, 114, 138, 0.08) 100%);
+  --scene-sprite-filter: saturate(0.88) brightness(0.90) contrast(1.02);
+}
+.scene-stage.modular-room-v2.theme-winter_frost {
+  --scene-wash-bg: radial-gradient(circle at 50% 18%, rgba(230, 242, 255, 0.10) 0%, rgba(196, 222, 244, 0.06) 70%);
+  --scene-sprite-filter: saturate(0.95) brightness(1.01);
+}
+
+/* Exact 1:1 pixel-locked coordinates on 1344x756 Greenhouse 2.0 modular canvas */
+.decor-prop.gh2-layer {
+  transform: none;
+  pointer-events: none;
+  user-select: none;
+}
+.decor-prop.gh2-furn-cabinet      { left: 0.000%;  top: 20.503%; width: 19.940%; height: 79.497%; z-index: 4; }
+.decor-prop.gh2-furn-bench        { left: 57.292%; top: 57.540%; width: 37.946%; height: 38.360%; z-index: 4; }
+.decor-prop.gh2-starter-side-pots { left: 52.976%; top: 48.677%; width: 13.690%; height: 26.190%; z-index: 5; }
+.decor-prop.gh2-starter-pillows   { left: 63.244%; top: 53.968%; width: 29.911%; height: 24.471%; z-index: 5; }
+.decor-prop.gh2-starter-cab-top   { left: 4.762%;  top: 16.667%; width: 9.226%;  height: 12.698%; z-index: 5; }
+.decor-prop.gh2-starter-teacups   { left: 4.167%;  top: 31.746%; width: 8.780%;  height: 10.582%; z-index: 5; }
+.decor-prop.gh2-starter-jars-mid  { left: 3.869%;  top: 44.444%; width: 8.780%;  height: 12.169%; z-index: 5; }
+.decor-prop.gh2-starter-jars-bot  { left: 3.720%;  top: 61.111%; width: 6.994%;  height: 12.169%; z-index: 5; }
+.decor-prop.gh2-starter-can-yellow{ left: 9.970%;  top: 54.233%; width: 7.143%;  height: 12.434%; z-index: 6; }
+.decor-prop.gh2-starter-cab-bottom{ left: 5.655%;  top: 76.984%; width: 12.500%; height: 22.222%; z-index: 5; }
+.decor-prop.gh2-furn-table        { left: 41.667%; top: 66.799%; width: 45.015%; height: 33.201%; z-index: 7; }
+.decor-prop.gh2-starter-vines     { left: 0.000%;  top: 0.000%;  width: 100.000%; height: 50.926%; z-index: 9; }
+.fg-decor-layer .gh2-starter-fg-left  { position: absolute; left: 0.000%;  top: 71.693%; width: 19.940%; height: 28.307%; z-index: 16; pointer-events: none; }
+.fg-decor-layer .gh2-starter-fg-right { position: absolute; left: 86.012%; top: 54.497%; width: 13.988%; height: 45.503%; z-index: 16; pointer-events: none; }
+
+/* Ensure Greenhouse 2.0 table cloth sits strictly ABOVE gh2-furn-table (z:7) */
+.scene-stage.modular-room-v2 .decor-tablecloth { z-index: 8; }
+.scene-stage.modular-room-v2 .decor-xmas-tree-gh { z-index: 6; }
+.scene-stage.modular-room-v2 .decor-gh-scratcher { z-index: 6; }
+.scene-stage.modular-room-v2 .decor-gh-lantern { z-index: 6; }
+.scene-stage.modular-room-v2 .decor-vase { z-index: 6; }
+
+/* ===== Room Arrangement («🛋 Расстановка») Side Drawer UI ===== */
+.layout-presets-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.layout-preset-btn {
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(196, 152, 126, 0.42);
+  background: linear-gradient(180deg, #fffdf9, #f8efe4);
+  color: #5b3b2d;
+  font-size: 11.4px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.2;
+  transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.layout-preset-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #fff9f2, #f5e5d5);
+  border-color: rgba(194, 134, 98, 0.72);
+}
+
+.layout-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.layout-item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 13px;
+  background: rgba(255, 252, 247, 0.92);
+  border: 1px solid rgba(206, 168, 140, 0.36);
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.layout-item-row.is-off {
+  opacity: 0.72;
+  background: rgba(246, 240, 232, 0.78);
+}
+
+.layout-item-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f4ece1, #e8dccb);
+  border: 1px solid rgba(196, 158, 130, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  font-size: 18px;
+}
+
+.layout-item-thumb img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
+
+.layout-item-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.layout-item-name {
+  font-size: 12.6px;
+  font-weight: 800;
+  color: #4f3327;
+  line-height: 1.2;
+}
+
+.layout-item-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(108, 76, 62, 0.82);
+  margin-top: 2px;
+  line-height: 1.22;
+}
+
+.layout-slot-badge {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.2px;
+  font-weight: 800;
+  background: rgba(235, 194, 128, 0.28);
+  color: #7d4e1f;
+  border: 1px solid rgba(210, 158, 88, 0.42);
+}
+
+.layout-toggle-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11.4px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid rgba(154, 186, 136, 0.6);
+  background: linear-gradient(180deg, #eef7e8, #dcecd2);
+  color: #365a2c;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+
+.layout-toggle-btn.is-off {
+  border-color: rgba(196, 166, 146, 0.55);
+  background: linear-gradient(180deg, #faf5ef, #eee5da);
+  color: #7a5c4c;
+}
+
+.layout-toggle-btn:hover {
+  transform: scale(1.03);
 }
