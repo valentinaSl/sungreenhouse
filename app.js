@@ -13241,7 +13241,7 @@
         btn.textContent = pr.label;
         btn.addEventListener('click', () => {
           pr.apply();
-          SFX.tap();
+          SFX.plant();
           renderDecor('greenhouse');
           renderDrawerContent();
           saveState();
@@ -13274,7 +13274,7 @@
           `;
           row.querySelector('.layout-toggle-btn').addEventListener('click', () => {
             it.toggle();
-            SFX.tap();
+            SFX.plant();
             renderDecor('greenhouse');
             renderDrawerContent();
             saveState();
