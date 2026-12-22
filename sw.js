@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sun-greenhouse-v130';
+const CACHE_NAME = 'sun-greenhouse-v131';
 const ASSETS = [
   './',
   './index.html',
@@ -233,6 +233,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // Let browser handle MP3 audio streaming & Range requests natively (avoid Cache API 206 issues)
+  if (event.request.headers.get('range') || url.pathname.endsWith('.mp3')) return;
   event.respondWith(
     fetch(new Request(event.request, { cache: 'no-cache' }))
       .then((resp) => {

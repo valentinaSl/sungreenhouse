@@ -2019,8 +2019,8 @@
       musicOn: true,
       gardenVolume: 0.42,
       pianoVolume: 0.56,
-      unlockedTracks: ['ny_snowfall_jazz', 'ny_fireplace_waltz', 'jazz_rainy_window', 'jazz_midnight_notes'],
-      activeTrackId: 'ny_snowfall_jazz',
+      unlockedTracks: ['ny_deck_halls', 'ny_wish_bg', 'jazz_backbay', 'jazz_bossa', 'piano_gymnopedie', 'nature_fireplace', 'nature_rain'],
+      activeTrackId: 'ny_deck_halls',
       musicPlaylistMode: 'all',
       musicAutoRotate: true,
       holidayTreats: {},
@@ -2579,12 +2579,26 @@
         lastChestKind: parsed.lastChestKind || 'seed',
         holidayTreats: (parsed.holidayTreats && typeof parsed.holidayTreats === 'object') ? { ...parsed.holidayTreats } : {},
         unlockedTracks: (() => {
-          const starters = ['ny_snowfall_jazz', 'ny_fireplace_waltz', 'jazz_rainy_window', 'jazz_midnight_notes'];
-          const raw = Array.isArray(parsed.unlockedTracks) ? parsed.unlockedTracks.filter((x) => typeof x === 'string') : [];
+          const starters = ['ny_deck_halls', 'ny_wish_bg', 'jazz_backbay', 'jazz_bossa', 'piano_gymnopedie', 'nature_fireplace', 'nature_rain'];
+          const legacyBonusMap = {
+            ny_nutcracker_lullaby: 'ny_silent_night',
+            jazz_coffee_steam: 'jazz_smooth',
+            jazz_velvet_cat: 'jazz_airport',
+            jazz_sakura_breeze: 'jazz_lobby',
+            jazz_starlight_library: 'piano_touching',
+            ny_sleigh_bells_soft: 'ny_silent_night'
+          };
+          const validIds = new Set([...starters, 'ny_silent_night', 'jazz_smooth', 'jazz_airport', 'jazz_lobby', 'piano_touching']);
+          const raw = Array.isArray(parsed.unlockedTracks)
+            ? parsed.unlockedTracks.map((x) => legacyBonusMap[x] || x).filter((x) => validIds.has(x))
+            : [];
           return [...new Set([...starters, ...raw])];
         })(),
-        activeTrackId: typeof parsed.activeTrackId === 'string' && parsed.activeTrackId ? parsed.activeTrackId : 'ny_snowfall_jazz',
-        musicPlaylistMode: ['all', 'holiday', 'jazz'].includes(parsed.musicPlaylistMode) ? parsed.musicPlaylistMode : 'all',
+        activeTrackId: (() => {
+          const validIds = new Set(['ny_deck_halls', 'ny_wish_bg', 'jazz_backbay', 'jazz_bossa', 'piano_gymnopedie', 'nature_fireplace', 'nature_rain', 'ny_silent_night', 'jazz_smooth', 'jazz_airport', 'jazz_lobby', 'piano_touching']);
+          return typeof parsed.activeTrackId === 'string' && validIds.has(parsed.activeTrackId) ? parsed.activeTrackId : 'ny_deck_halls';
+        })(),
+        musicPlaylistMode: ['all', 'holiday', 'jazz', 'piano', 'nature'].includes(parsed.musicPlaylistMode) ? parsed.musicPlaylistMode : 'all',
         musicAutoRotate: parsed.musicAutoRotate === undefined ? true : Boolean(parsed.musicAutoRotate),
         currentZone: ZONE_IDS.includes(parsed.currentZone) ? parsed.currentZone : 'greenhouse',
         roomAudioMix: ZONE_IDS.reduce((acc, z) => {
@@ -3691,7 +3705,7 @@
   function tryUnlockBonusMelody(chance = 0.5) {
     if (!window.ConservatoryMusic || typeof window.ConservatoryMusic.getTracks !== 'function') return null;
     if (!Array.isArray(state.unlockedTracks)) {
-      state.unlockedTracks = ['ny_snowfall_jazz', 'ny_fireplace_waltz', 'jazz_rainy_window', 'jazz_midnight_notes'];
+      state.unlockedTracks = ['ny_deck_halls', 'ny_wish_bg', 'jazz_backbay', 'jazz_bossa', 'piano_gymnopedie', 'nature_fireplace', 'nature_rain'];
     }
     const allTracks = window.ConservatoryMusic.getTracks();
     const locked = allTracks.filter((t) => !t.starter && !state.unlockedTracks.includes(t.id));
@@ -14585,14 +14599,11 @@
   window.addEventListener('keydown', unlockMusicOnce, { once: true });
 
   function renderMusicPopover() {
-    const gVol = Math.round((Number.isFinite(state.gardenVolume) ? state.gardenVolume : 0.42) * 100);
     const pVol = Math.round((Number.isFinite(state.pianoVolume) ? state.pianoVolume : 0.56) * 100);
-    toggleMusicBtn.textContent = state.musicOn ? 'Включён' : 'Выключен';
-    toggleSfxBtn.textContent = state.soundOn ? 'Вкл' : 'Выкл';
-    gardenVolSlider.value = String(gVol);
-    gardenVolPctEl.textContent = `${gVol}%`;
-    pianoVolSlider.value = String(pVol);
-    pianoVolPctEl.textContent = `${pVol}%`;
+    if (toggleMusicBtn) toggleMusicBtn.textContent = state.musicOn ? 'Включён' : 'Выключен';
+    if (toggleSfxBtn) toggleSfxBtn.textContent = state.soundOn ? 'Вкл' : 'Выкл';
+    if (pianoVolSlider) pianoVolSlider.value = String(pVol);
+    if (pianoVolPctEl) pianoVolPctEl.textContent = `${pVol}%`;
 
     const cm = window.ConservatoryMusic;
     const allTracks = (cm && typeof cm.getTracks === 'function') ? cm.getTracks() : [];
@@ -14600,28 +14611,26 @@
     const unlockedList = allTracks.filter((t) => t.starter || unlockedSet.has(t.id));
     const curMode = state.musicPlaylistMode || 'all';
     const visibleTracks = unlockedList.filter((t) => curMode === 'all' || t.category === curMode);
-    const activeId = (cm && typeof cm.getActiveTrack === 'function') ? cm.getActiveTrack().id : (state.activeTrackId || 'ny_snowfall_jazz');
+    const activeId = (cm && typeof cm.getActiveTrack === 'function') ? cm.getActiveTrack().id : (state.activeTrackId || 'ny_deck_halls');
 
     const meta = (cm && typeof cm.getRoomMeta === 'function')
       ? cm.getRoomMeta()
       : {
           popoverTitle: '🎵 Музыка для учёбы и уюта',
-          masterLabel: 'Общая музыка',
-          ambientLabel: '🔥 Камин и мурчание котов',
-          melodyLabel: '🎷 Громкость мелодии',
-          label: '🎄 Снежный вечер в оранжерее',
-          desc: 'Одна спокойная мелодия играет во всех комнатах сразу!'
+          masterLabel: 'Музыка',
+          melodyLabel: '🔊 Громкость музыки',
+          label: '🎄 Новогоднее пианино',
+          desc: 'Живые записи джаза, пианино, новогодней музыки, камина и дождя!'
         };
     if (musicPopoverTitleEl) musicPopoverTitleEl.textContent = meta.popoverTitle;
     if (musicMasterLabelEl) musicMasterLabelEl.textContent = meta.masterLabel;
-    if (ambientVolLabelEl) ambientVolLabelEl.textContent = meta.ambientLabel;
     if (melodyVolLabelEl) melodyVolLabelEl.textContent = meta.melodyLabel;
     const trackEl = document.getElementById('musicTrackLabel');
     if (trackEl) {
       trackEl.textContent = `🎵 Сейчас играет: ${meta.label}`;
     }
     if (musicRoomDescEl) {
-      musicRoomDescEl.textContent = `🎵 Открыто мелодий: ${unlockedList.length} / ${allTracks.length} — новые джазовые и новогодние мелодии выпадают из сундуков и за уровни!`;
+      musicRoomDescEl.textContent = `🎵 Открыто треков: ${unlockedList.length} / ${allTracks.length} — новые мелодии выпадают из сундуков и за уровни! (Kevin MacLeod CC BY 4.0 · BigSoundBank CC0)`;
     }
 
     document.querySelectorAll('[data-music-filter]').forEach((btn) => {
@@ -14645,12 +14654,14 @@
           <span>${isPlaying ? '▶ ' : ''}${tr.icon} ${escapeHtml(tr.name)}</span>
           <span class="music-track-sub">${escapeHtml(tr.styleLabel)}</span>
         `;
-        b.addEventListener('click', () => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
           musicUnlocked = true;
           state.activeTrackId = tr.id;
           if (!state.musicOn) state.musicOn = true;
           if (cm && typeof cm.setTrack === 'function') cm.setTrack(tr.id);
           syncAudioEngine();
+          renderMusicPopover();
           renderHud();
           saveState();
         });
@@ -14660,7 +14671,8 @@
   }
 
   document.querySelectorAll('[data-music-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
       state.musicPlaylistMode = btn.dataset.musicFilter || 'all';
       if (window.ConservatoryMusic && typeof window.ConservatoryMusic.setPlaylistMode === 'function') {
         window.ConservatoryMusic.setPlaylistMode(state.musicPlaylistMode);
@@ -14671,7 +14683,8 @@
     });
   });
 
-  document.getElementById('musicAutoRotateBtn')?.addEventListener('click', () => {
+  document.getElementById('musicAutoRotateBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
     state.musicAutoRotate = state.musicAutoRotate === false;
     if (window.ConservatoryMusic && typeof window.ConservatoryMusic.setAutoRotate === 'function') {
       window.ConservatoryMusic.setAutoRotate(state.musicAutoRotate);
@@ -14680,7 +14693,8 @@
     saveState();
   });
 
-  document.getElementById('nextTrackBtn')?.addEventListener('click', () => {
+  document.getElementById('nextTrackBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
     musicUnlocked = true;
     if (!state.musicOn) state.musicOn = true;
     if (window.ConservatoryMusic && typeof window.ConservatoryMusic.nextTrack === 'function') {
@@ -14688,6 +14702,7 @@
       state.activeTrackId = window.ConservatoryMusic.getActiveTrack().id;
     }
     syncAudioEngine();
+    renderMusicPopover();
     renderHud();
     saveState();
   });
@@ -14731,33 +14746,32 @@
     saveState();
   });
 
-  gardenVolSlider.addEventListener('input', (e) => {
-    musicUnlocked = true;
-    const v = Number(e.target.value) / 100;
-    const mix = getRoomAudioMix();
-    mix.ambient = v;
-    state.gardenVolume = v;
-    gardenVolPctEl.textContent = `${Math.round(v * 100)}%`;
-    if (!state.musicOn && v > 0) state.musicOn = true;
-    syncAudioEngine();
-    renderMusicPopover();
-    renderHud();
-    saveState();
-  });
+  if (gardenVolSlider) {
+    gardenVolSlider.addEventListener('input', (e) => {
+      musicUnlocked = true;
+      const v = Number(e.target.value) / 100;
+      state.gardenVolume = v;
+      if (gardenVolPctEl) gardenVolPctEl.textContent = `${Math.round(v * 100)}%`;
+      syncAudioEngine();
+      saveState();
+    });
+  }
 
-  pianoVolSlider.addEventListener('input', (e) => {
-    musicUnlocked = true;
-    const v = Number(e.target.value) / 100;
-    const mix = getRoomAudioMix();
-    mix.melody = v;
-    state.pianoVolume = v;
-    pianoVolPctEl.textContent = `${Math.round(v * 100)}%`;
-    if (!state.musicOn && v > 0) state.musicOn = true;
-    syncAudioEngine();
-    renderMusicPopover();
-    renderHud();
-    saveState();
-  });
+  if (pianoVolSlider) {
+    pianoVolSlider.addEventListener('input', (e) => {
+      musicUnlocked = true;
+      const v = Number(e.target.value) / 100;
+      const mix = getRoomAudioMix();
+      mix.melody = v;
+      state.pianoVolume = v;
+      if (pianoVolPctEl) pianoVolPctEl.textContent = `${Math.round(v * 100)}%`;
+      if (!state.musicOn && v > 0) state.musicOn = true;
+      syncAudioEngine();
+      renderMusicPopover();
+      renderHud();
+      saveState();
+    });
+  }
 
   document.getElementById('closePopoverBtn').addEventListener('click', closePotPopover);
   document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
