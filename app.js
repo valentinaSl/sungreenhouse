@@ -1357,78 +1357,101 @@
     return NEW_YEAR_CAT_TREATS.find((t) => Array.isArray(t.favCats) && t.favCats.includes(catId)) || NEW_YEAR_CAT_TREATS[0];
   }
 
-  // Storybook watercolor cat head accessories (v123 — 2 unique signature items per cat + 5 classics, bought individually per cat!)
+  // Dry colored-pencil baked-in cat looks (v137 — 4 bespoke full-cat redrawn sprites per cat, ZERO floating stickers!)
   const CAT_ACCESSORIES = [
-    // --- Unique signature accessories tailored to each cat's name, personality & design ---
-    { id: 'peach_wreath',     catId: 'peach',  name: 'Персиковый веночек',         icon: '🍑', price: 210, scale: 0.96, dy: 2,  img: './assets/cat-acc-peach-wreath.png?v=123',     desc: 'Нежный веночек из цветов персика и мини-персика — создан специально для рыжего сони Персика.' },
-    { id: 'peach_starfish',   catId: 'peach',  name: 'Морская звёздочка-заколка',  icon: '⭐', price: 240, scale: 0.78, dy: 2,  img: './assets/cat-acc-peach-starfish.png?v=123',   desc: 'Коралловая морская звёздочка с жемчужинкой идеально подходит к его вязаной шапочке-акуле.' },
+    // --- Персик ---
+    { id: 'peach_wreath',     catId: 'peach',  group: 'signature', name: 'Персиковый веночек',         icon: '🍑', price: 210, img: './assets/cat-look-peach_wreath.png?v=137',     desc: 'Нежный веночек из цветов персика и мини-персика, врисованный прямо в рыжую шёрстку Персика.' },
+    { id: 'peach_starfish',   catId: 'peach',  group: 'signature', name: 'Морская звёздочка на капюшон',icon: '⭐', price: 240, img: './assets/cat-look-peach_starfish.png?v=137',   desc: 'Коралловая морская звёздочка с жемчужинкой, аккуратно пришитая на его вязаную шапочку-акулу.' },
+    { id: 'peach_xmas',       catId: 'peach',  group: 'holiday',   name: 'Новогодний колпачок Персика', icon: '🎄', price: 260, img: './assets/cat-look-peach_xmas.png?v=137',       desc: 'Уютный вязаный красно-кремовый колпачок с помпоном и зимний шарфик для самого сонного котика.' },
+    { id: 'peach_bow',        catId: 'peach',  group: 'classic',   name: 'Нежный розовый бантик',       icon: '🎀', price: 150, img: './assets/cat-look-peach_bow.png?v=137',        desc: 'Пудрово-розовый шёлковый бантик за рыжим ушком Персика.' },
 
-    { id: 'zefir_peony',      catId: 'zefir',  name: 'Пионовый бантик Зефирки',    icon: '🌸', price: 220, scale: 0.96, dy: 0,  img: './assets/cat-acc-zefir-peony.png?v=123',      desc: 'Пышный пудровый пион на шёлковом банте — любимый цветок Зефирки в тон её розовому чепчику.' },
-    { id: 'zefir_pearls',     catId: 'zefir',  name: 'Жемчужная диадема',          icon: '🤍', price: 270, scale: 0.98, dy: 2,  img: './assets/cat-acc-zefir-pearls.png?v=123',     desc: 'Зефирно-белая жемчужная тиара с крошечными розочками для самой изящной модницы.' },
+    // --- Зефирка ---
+    { id: 'zefir_peony',      catId: 'zefir',  group: 'signature', name: 'Пионовый бантик Зефирки',     icon: '🌸', price: 220, img: './assets/cat-look-zefir_peony.png?v=137',      desc: 'Пышный пудровый пион с лентами, вшитый в её розовый вязаный чепчик.' },
+    { id: 'zefir_pearls',     catId: 'zefir',  group: 'signature', name: 'Жемчужная диадема',           icon: '🤍', price: 270, img: './assets/cat-look-zefir_pearls.png?v=137',     desc: 'Изящная жемчужная тиара с крошечными розочками и шёлковый бантик на шее.' },
+    { id: 'zefir_xmas',       catId: 'zefir',  group: 'holiday',   name: 'Зимний капюшон с мехом',      icon: '🎄', price: 260, img: './assets/cat-look-zefir_xmas.png?v=137',       desc: 'Мягкий ягодно-красный зимний капюшон с кремовым мехом и веточкой остролиста.' },
+    { id: 'zefir_crown',      catId: 'zefir',  group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 190, img: './assets/cat-look-zefir_crown.png?v=137',      desc: 'Нежный садовый веночек из ромашек с кремовым бантом на шее.' },
 
-    { id: 'baron_cap',        catId: 'baron',  name: 'Академическая шапочка',      icon: '🎓', price: 250, scale: 1.02, dy: 1,  img: './assets/cat-acc-baron-cap.png?v=123',        desc: 'Шоколадная бархатная конфедератка с золотой кисточкой для главного профессора оранжереи.' },
-    { id: 'baron_tophat',     catId: 'baron',  name: 'Цилиндр с веточкой лаванды', icon: '🎩', price: 280, scale: 0.98, dy: 0,  img: './assets/cat-acc-baron-tophat.png?v=123',     desc: 'Винтажный фетровый цилиндр джентльмена с любимой лавандой Барона за лентой.' },
+    // --- Барон ---
+    { id: 'baron_cap',        catId: 'baron',  group: 'signature', name: 'Академическая шапочка',       icon: '🎓', price: 250, img: './assets/cat-look-baron_cap.png?v=137',        desc: 'Шоколадная бархатная конфедератка с золотой кисточкой для главного профессора оранжереи.' },
+    { id: 'baron_tophat',     catId: 'baron',  group: 'signature', name: 'Цилиндр с веточкой лаванды',  icon: '🎩', price: 280, img: './assets/cat-look-baron_tophat.png?v=137',     desc: 'Винтажный фетровый цилиндр джентльмена с любимой лавандой Барона за лентой.' },
+    { id: 'baron_xmas',       catId: 'baron',  group: 'holiday',   name: 'Праздничный берет и шарфик',  icon: '🎄', price: 260, img: './assets/cat-look-baron_xmas.png?v=137',       desc: 'Клетчатый шотландский берет с остролистом и тёплый зимний шарфик под его мантию.' },
+    { id: 'baron_crown',      catId: 'baron',  group: 'classic',   name: 'Ботанический веночек',        icon: '🌼', price: 190, img: './assets/cat-look-baron_crown.png?v=137',      desc: 'Уютный веночек из ромашек и листьев шалфея на ушках интеллигента.' },
 
-    { id: 'muffin_chef',      catId: 'muffin', name: 'Колпак шефа-кондитера',      icon: '👨‍🍳', price: 240, scale: 1.02, dy: 0,  img: './assets/cat-acc-muffin-chef.png?v=123',      desc: 'Пышный кремовый поварской колпак с золотым круассаном для главного дегустатора Маффина.' },
-    { id: 'muffin_tulip',     catId: 'muffin', name: 'Брошь-тюльпан на берет',     icon: '🌷', price: 210, scale: 0.78, dy: 2,  img: './assets/cat-acc-muffin-tulip.png?v=123',     desc: 'Нежный акварельный тюльпан с бантиком — любимый цветок для французского берета Маффина.' },
+    // --- Маффин ---
+    { id: 'muffin_chef',      catId: 'muffin', group: 'signature', name: 'Колпак шефа-кондитера',       icon: '👨‍🍳', price: 240, img: './assets/cat-look-muffin_chef.png?v=137',      desc: 'Пышный кремовый поварской колпак с золотым круассаном для главного дегустатора Маффина.' },
+    { id: 'muffin_tulip',     catId: 'muffin', group: 'signature', name: 'Брошь-тюльпан на берет',      icon: '🌷', price: 210, img: './assets/cat-look-muffin_tulip.png?v=137',     desc: 'Нежный пастельный тюльпан с бантиком, приколотый прямо к французскому берету Маффина.' },
+    { id: 'muffin_xmas',      catId: 'muffin', group: 'holiday',   name: 'Новогодний берет с омелой',   icon: '🎄', price: 250, img: './assets/cat-look-muffin_xmas.png?v=137',      desc: 'Ягодно-красный вязаный зимний берет с кремовым помпоном и веточкой остролиста.' },
+    { id: 'muffin_straw',     catId: 'muffin', group: 'classic',   name: 'Садовая соломенная шляпка',   icon: '👒', price: 210, img: './assets/cat-look-muffin_straw.png?v=137',     desc: 'Плетёная летняя шляпка с пыльно-розовой лентой для пикника с круассанами.' },
 
-    { id: 'minty_berry',      catId: 'minty',  name: 'Веточка мяты и голубики',    icon: '🫐', price: 210, scale: 0.86, dy: 2,  img: './assets/cat-acc-minty-berry.png?v=123',      desc: 'Свежие мятные листочки и три спелые голубички на панамку садовницы Мятки.' },
-    { id: 'minty_sunflower',  catId: 'minty',  name: 'Солнечный подсолнух',        icon: '🌻', price: 230, scale: 0.84, dy: 2,  img: './assets/cat-acc-minty-sunflower.png?v=123',  desc: 'Тёплый пастельный подсолнух-заколка, чтобы в саду всегда было солнечно.' },
+    // --- Мятка ---
+    { id: 'minty_berry',      catId: 'minty',  group: 'signature', name: 'Веточка мяты и голубики',     icon: '🫐', price: 210, img: './assets/cat-look-minty_berry.png?v=137',      desc: 'Свежие мятные листочки и три спелые голубички за лентой панамки садовницы Мятки.' },
+    { id: 'minty_sunflower',  catId: 'minty',  group: 'signature', name: 'Солнечный подсолнух',         icon: '🌻', price: 230, img: './assets/cat-look-minty_sunflower.png?v=137',  desc: 'Тёплый пастельный подсолнух на полях её соломенной шляпки.' },
+    { id: 'minty_xmas',       catId: 'minty',  group: 'holiday',   name: 'Зимняя шапочка садовницы',    icon: '🎄', price: 250, img: './assets/cat-look-minty_xmas.png?v=137',       desc: 'Тёплая хвойно-зелёная вязаная шапочка с красным помпоном и ягодками.' },
+    { id: 'minty_bow',        catId: 'minty',  group: 'classic',   name: 'Розовый садовый бантик',      icon: '🎀', price: 150, img: './assets/cat-look-minty_bow.png?v=137',        desc: 'Пыльно-розовый льняной бантик за полосатым ушком Мятки.' },
 
-    { id: 'mochi_hydrangea',  catId: 'mochi',  name: 'Облачко гортензии',          icon: '💠', price: 230, scale: 0.88, dy: 1,  img: './assets/cat-acc-mochi-hydrangea.png?v=123',  desc: 'Небесно-сиреневая гортензия в тон голубым глазам и любимым цветам сиамского принца Моти.' },
-    { id: 'mochi_bow',        catId: 'mochi',  name: 'Сакуровый бантик-моти',      icon: '🍡', price: 220, scale: 0.92, dy: 2,  img: './assets/cat-acc-mochi-bow.png?v=123',        desc: 'Пудровый шёлковый бант с зелёным листиком и жемчужинкой под его клубничный чепчик.' },
+    // --- Моти ---
+    { id: 'mochi_hydrangea',  catId: 'mochi',  group: 'signature', name: 'Облачко гортензии',           icon: '💠', price: 230, img: './assets/cat-look-mochi_hydrangea.png?v=137',  desc: 'Небесно-сиреневая гортензия и голубой шёлковый бантик в тон глазам сиамского принца.' },
+    { id: 'mochi_bow',        catId: 'mochi',  group: 'signature', name: 'Сакуровый бантик-моти',       icon: '🍡', price: 220, img: './assets/cat-look-mochi_bow.png?v=137',        desc: 'Пудровый шёлковый бант с жемчужинкой прямо на его клубничном чепчике.' },
+    { id: 'mochi_xmas',       catId: 'mochi',  group: 'holiday',   name: 'Новогодний чепчик с бубенцом',icon: '🎄', price: 260, img: './assets/cat-look-mochi_xmas.png?v=137',       desc: 'Ягодный зимний чепчик с пушистой кремовой опушкой и золотым колокольчиком на ленте.' },
+    { id: 'mochi_tiara',      catId: 'mochi',  group: 'classic',   name: 'Золотая корона принца',       icon: '👑', price: 240, img: './assets/cat-look-mochi_tiara.png?v=137',      desc: 'Миниатюрная золотая корона с жемчужинами и кремовый шёлковый бант на шее.' },
 
-    { id: 'noir_deerstalker', catId: 'noir',   name: 'Кепи сыщика в клетку',       icon: '🕵️', price: 250, scale: 1.02, dy: 1,  img: './assets/cat-acc-noir-deerstalker.png?v=123', desc: 'Уютная клетчатая шляпа детектива для раскрытия самых сложных задач вместе с Угольком.' },
-    { id: 'noir_badge',       catId: 'noir',   name: 'Золотой значок детектива',   icon: '🔍', price: 230, scale: 0.78, dy: 2,  img: './assets/cat-acc-noir-badge.png?v=123',       desc: 'Винтажная латунная звезда на бирюзовой ленте в тон косынке главного сыщика.' },
+    // --- Уголёк ---
+    { id: 'noir_deerstalker', catId: 'noir',   group: 'signature', name: 'Кепи сыщика в клетку',        icon: '🕵️', price: 250, img: './assets/cat-look-noir_deerstalker.png?v=137', desc: 'Уютная клетчатая шляпа детектива, сидящая ровно между ушками Уголька.' },
+    { id: 'noir_badge',       catId: 'noir',   group: 'signature', name: 'Кепка и значок детектива',    icon: '🔍', price: 230, img: './assets/cat-look-noir_badge.png?v=137',       desc: 'Твидовая кепка с эмблемой и латунная звезда сыщика на его бирюзовой косынке.' },
+    { id: 'noir_xmas',        catId: 'noir',   group: 'holiday',   name: 'Зимний колпак и шарф сыщика', icon: '🎄', price: 260, img: './assets/cat-look-noir_xmas.png?v=137',        desc: 'Праздничная ягодная шапочка с кремовой опушкой и полосатый зимний шарф.' },
+    { id: 'noir_beret',       catId: 'noir',   group: 'classic',   name: 'Клубничный беретик',          icon: '🍓', price: 190, img: './assets/cat-look-noir_beret.png?v=137',       desc: 'Уютный вязаный ягодный беретик с зелёным листочком набекрень.' },
 
-    { id: 'yuzu_crown',       catId: 'yuzu',   name: 'Корона Солнечного Короля',   icon: '👑', price: 320, scale: 1.04, dy: 1,  img: './assets/cat-acc-yuzu-crown.png?v=123',       desc: 'Золотая королевская корона с цветами апельсина — достойная трона и мантии Юзу.' },
-    { id: 'yuzu_halo',        catId: 'yuzu',   name: 'Солнечные лучики Юзу',       icon: '☀️', price: 280, scale: 1.05, dy: 2,  img: './assets/cat-acc-yuzu-halo.png?v=123',        desc: 'Золотой ободок-сияние с крошечными звёздочками жасмина для самого солнечного кота.' },
+    // --- Юзу ---
+    { id: 'yuzu_crown',       catId: 'yuzu',   group: 'signature', name: 'Корона Солнечного Короля',    icon: '👑', price: 320, img: './assets/cat-look-yuzu_crown.png?v=137',       desc: 'Золотая королевская корона с цветами апельсина, созданная точно под ушки Юзу.' },
+    { id: 'yuzu_halo',        catId: 'yuzu',   group: 'signature', name: 'Солнечные лучики Юзу',        icon: '☀️', price: 280, img: './assets/cat-look-yuzu_halo.png?v=137',        desc: 'Золотистый цветочный ободок-сияние с жасмином вокруг его любимой мандаринки.' },
+    { id: 'yuzu_xmas',        catId: 'yuzu',   group: 'holiday',   name: 'Новогодняя хвойная корона',   icon: '🎄', price: 290, img: './assets/cat-look-yuzu_xmas.png?v=137',        desc: 'Хвойный веночек со звёздочками и красный праздничный бант на кремовой накидке.' },
+    { id: 'yuzu_beret',       catId: 'yuzu',   group: 'classic',   name: 'Ягодный берет короля',        icon: '🍓', price: 200, img: './assets/cat-look-yuzu_beret.png?v=137',       desc: 'Мягкий вязаный ягодный берет с зелёным листочком для самого солнечного кота.' },
 
-    { id: 'stella_moon',      catId: 'stella', name: 'Полумесяц чародейки',        icon: '🌙', price: 260, scale: 0.88, dy: 0,  img: './assets/cat-acc-stella-moon.png?v=123',      desc: 'Золотой месяц с подвеской-звёздочкой, который волшебно сидит на шляпке Стеллы.' },
-    { id: 'stella_crystal',   catId: 'stella', name: 'Лавандовый кристалл звёзд',  icon: '🔮', price: 290, scale: 0.88, dy: 1,  img: './assets/cat-acc-stella-crystal.png?v=123',   desc: 'Сияющая звёздная заколка из аметистового хрусталя с золотыми искорками.' },
+    // --- Стелла ---
+    { id: 'stella_moon',      catId: 'stella', group: 'signature', name: 'Полумесяц чародейки',         icon: '🌙', price: 260, img: './assets/cat-look-stella_moon.png?v=137',      desc: 'Золотой месяц и подвеска-звёздочка, вплетенные прямо в её лавандовую шляпку.' },
+    { id: 'stella_crystal',   catId: 'stella', group: 'signature', name: 'Лавандовый кристалл звёзд',   icon: '🔮', price: 290, img: './assets/cat-look-stella_crystal.png?v=137',   desc: 'Аметистовая звёздная диадема с золотыми искорками между мягкими ушками Стеллы.' },
+    { id: 'stella_xmas',      catId: 'stella', group: 'holiday',   name: 'Звёздный новогодний колпак',  icon: '🎄', price: 270, img: './assets/cat-look-stella_xmas.png?v=137',      desc: 'Сливовый вязаный колпак волшебницы в золотых звёздах с кремовым помпоном.' },
+    { id: 'stella_bow',       catId: 'stella', group: 'classic',   name: 'Шёлковый звёздный бантик',    icon: '🎀', price: 170, img: './assets/cat-look-stella_bow.png?v=137',       desc: 'Нежный сиренево-розовый шёлковый бант с золотой звёздочкой у ушка.' },
 
-    { id: 'miso_lily',        catId: 'miso',   name: 'Кувшинка с ромашкой',        icon: '🪷', price: 220, scale: 0.98, dy: 1,  img: './assets/cat-acc-miso-lily.png?v=123',        desc: 'Листочек кувшинки с белой ромашкой — идеальный штрих к лягушачьему капюшону Матча.' },
-    { id: 'miso_bow',         catId: 'miso',   name: 'Чайный бантик матча',        icon: '🍵', price: 210, scale: 0.92, dy: 2,  img: './assets/cat-acc-miso-bow.png?v=123',         desc: 'Нежный шалфейно-зелёный бант с золотым чайным листочком в узелке.' },
+    // --- Матча (miso) ---
+    { id: 'miso_lily',        catId: 'miso',   group: 'signature', name: 'Кувшинка с ромашкой',         icon: '🪷', price: 220, img: './assets/cat-look-miso_lily.png?v=137',        desc: 'Листочек кувшинки с белой ромашкой прямо на макушке его лягушачьего капюшона.' },
+    { id: 'miso_bow',         catId: 'miso',   group: 'signature', name: 'Чайный бантик матча',         icon: '🍵', price: 210, img: './assets/cat-look-miso_bow.png?v=137',         desc: 'Шалфейно-кремовый бант с золотым чайным листочком сбоку на капюшоне.' },
+    { id: 'miso_xmas',        catId: 'miso',   group: 'holiday',   name: 'Зимний капюшон с бубенцом',   icon: '🎄', price: 250, img: './assets/cat-look-miso_xmas.png?v=137',        desc: 'Хвойно-зелёный вязаный зимний капюшон с ягодками и золотым колокольчиком.' },
+    { id: 'miso_straw',       catId: 'miso',   group: 'classic',   name: 'Чайная соломенная шляпка',    icon: '👒', price: 210, img: './assets/cat-look-miso_straw.png?v=137',       desc: 'Плетёная садовая шляпка с шалфейной лентой для чаепитий на солнышке.' },
 
-    { id: 'cloud_nightcap',   catId: 'cloud',  name: 'Облачный колпачок для сна',  icon: '☁️', price: 240, scale: 0.98, dy: 0,  img: './assets/cat-acc-cloud-nightcap.png?v=123',   desc: 'Мягкий голубой вязаный колпачок с пушистым помпоном-облачком для сладкой сони.' },
-    { id: 'cloud_sakura',     catId: 'cloud',  name: 'Веточка сакуры и звёзд',     icon: '🌸', price: 260, scale: 0.88, dy: 2,  img: './assets/cat-acc-cloud-sakura.png?v=123',     desc: 'Хрупкая веточка цветущей сакуры с золотыми звёздочками в пару к её звёздной сумочке.' },
+    // --- Облачко (cloud) ---
+    { id: 'cloud_nightcap',   catId: 'cloud',  group: 'signature', name: 'Облачный колпачок для сна',   icon: '☁️', price: 240, img: './assets/cat-look-cloud_nightcap.png?v=137',   desc: 'Мягкий голубой вязаный колпачок с пушистым помпоном-облачком для сладкой сони.' },
+    { id: 'cloud_sakura',     catId: 'cloud',  group: 'signature', name: 'Веточка сакуры и звёзд',      icon: '🌸', price: 260, img: './assets/cat-look-cloud_sakura.png?v=137',     desc: 'Хрупкая веточка цветущей сакуры с золотыми звёздочками на её овечьем чепчике.' },
+    { id: 'cloud_xmas',       catId: 'cloud',  group: 'holiday',   name: 'Снежный зимний чепчик',       icon: '🎄', price: 260, img: './assets/cat-look-cloud_xmas.png?v=137',       desc: 'Пушистый бело-голубой зимний чепчик со снежинкой и красной ленточкой.' },
+    { id: 'cloud_tiara',      catId: 'cloud',  group: 'classic',   name: 'Жемчужная мини-корона',       icon: '👑', price: 240, img: './assets/cat-look-cloud_tiara.png?v=137',      desc: 'Миниатюрная золотая корона с жемчужинками между пушистыми ушками.' },
 
-    { id: 'bumble_antennae',  catId: 'bumble', name: 'Усики весёлого шмелика',     icon: '🐝', price: 250, scale: 1.04, dy: 2,  img: './assets/cat-acc-bumble-antennae.png?v=123',  desc: 'Пушистые пружинки-усики с медовыми помпонами — лучший апгрейд к пчелиному свитеру!' },
-    { id: 'bumble_bow',       catId: 'bumble', name: 'Медовый бантик с лимончиком',icon: '🍋', price: 230, scale: 0.94, dy: 2,  img: './assets/cat-acc-bumble-bow.png?v=123',       desc: 'Солнечный бантик в медовую клеточку с цветком любимого лимона Шмелика.' },
-
-    // --- 5 classic accessories (also bought individually per cat!) ---
-    { id: 'bow',   catId: null, name: 'Розовый бантик',      icon: '🎀', price: 140, scale: 0.94, dy: 2, img: './assets/cat-acc-bow.png?v=107',   desc: 'Нежный пудрово-розовый шёлковый бант на макушку котика.' },
-    { id: 'beret', catId: null, name: 'Клубничный берет',    icon: '🍓', price: 190, scale: 1.0,  dy: 1, img: './assets/cat-acc-beret.png?v=107', desc: 'Уютный вязаный ягодный беретик с маленьким зелёным листиком.' },
-    { id: 'crown', catId: null, name: 'Веночек из ромашек',  icon: '🌼', price: 210, scale: 0.98, dy: 2, img: './assets/cat-acc-crown.png?v=107', desc: 'Нежный садовый веночек из маленьких ромашек и веточек.' },
-    { id: 'tiara', catId: null, name: 'Золотая мини-корона', icon: '👑', price: 280, scale: 0.94, dy: 1, img: './assets/cat-acc-tiara.png?v=107', desc: 'Маленькая сказочная корона с жемчужинками для главного пушистика.' },
-    { id: 'hat',   catId: null, name: 'Соломенная шляпка',   icon: '👒', price: 240, scale: 1.02, dy: 1, img: './assets/cat-acc-hat.png?v=107',   desc: 'Летняя плетёная садовая шляпка с розовой ленточкой.' }
+    // --- Шмелик (bumble) ---
+    { id: 'bumble_antennae',  catId: 'bumble', group: 'signature', name: 'Усики весёлого шмелика',      icon: '🐝', price: 250, img: './assets/cat-look-bumble_antennae.png?v=137',  desc: 'Пушистые усики-помпоны на ободке — идеальный апгрейд к пчелиному свитеру.' },
+    { id: 'bumble_bow',       catId: 'bumble', group: 'signature', name: 'Медовый бантик с лимончиком', icon: '🍋', price: 230, img: './assets/cat-look-bumble_bow.png?v=137',       desc: 'Солнечный бантик в медовую клеточку с цветком лимона у ушка.' },
+    { id: 'bumble_xmas',      catId: 'bumble', group: 'holiday',   name: 'Праздничный медовый колпачок',icon: '🎄', price: 260, img: './assets/cat-look-bumble_xmas.png?v=137',      desc: 'Уютный ягодный новогодний колпак с кремовым помпоном набекрень.' },
+    { id: 'bumble_crown',     catId: 'bumble', group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 200, img: './assets/cat-look-bumble_crown.png?v=137',     desc: 'Солнечный веночек из полевых ромашек вокруг рыжих ушек.' }
   ];
-
-  // Measured per-cat head top coordinates (% of 512x512 sprite) so every hat & clip sits squarely on each cat's head!
-  const CAT_HEAD_ANCHORS = {
-    peach:  { x: 56, y: 27, w: 33 },
-    zefir:  { x: 46, y: 12, w: 36 },
-    baron:  { x: 48, y: 9,  w: 37 },
-    muffin: { x: 53, y: 11, w: 36 },
-    minty:  { x: 46, y: 11, w: 34 },
-    mochi:  { x: 48, y: 11, w: 34 },
-    noir:   { x: 44, y: 14, w: 36 },
-    yuzu:   { x: 50, y: 8,  w: 37 },
-    stella: { x: 53, y: 11, w: 31 },
-    miso:   { x: 50, y: 10, w: 36 },
-    cloud:  { x: 49, y: 13, w: 36 },
-    bumble: { x: 50, y: 10, w: 37 }
-  };
 
   function getCatAccessoryById(accId) {
     if (!accId) return null;
     return CAT_ACCESSORIES.find((a) => a.id === accId) || null;
   }
 
+  function getCatDisplayImg(cat, accId, opts = {}) {
+    if (!cat) return '';
+    if (opts.sulking && cat.sadImg) return cat.sadImg;
+    if (opts.sleeping && cat.sleepImg) return cat.sleepImg;
+    if (accId) {
+      const acc = getCatAccessoryById(accId);
+      if (acc && acc.catId === cat.id && acc.img) return acc.img;
+    }
+    return cat.img;
+  }
+
   function getAccessoriesForCat(catId) {
     return {
-      exclusive: CAT_ACCESSORIES.filter((a) => a.catId === catId),
-      classic: CAT_ACCESSORIES.filter((a) => !a.catId)
+      exclusive: CAT_ACCESSORIES.filter((a) => a.catId === catId && a.group !== 'classic'),
+      classic: CAT_ACCESSORIES.filter((a) => a.catId === catId && a.group === 'classic')
     };
   }
 
@@ -1440,17 +1463,6 @@
 
   function catOwnsAccessory(catId, accId, st = state) {
     return getCatOwnedAccessories(catId, st).includes(accId);
-  }
-
-  function getCatAccessoryTransform(catId, accObj) {
-    const base = CAT_HEAD_ANCHORS[catId] || { x: 50, y: 12, w: 36 };
-    const sc = Number(accObj?.scale) || 1;
-    const dy = Number(accObj?.dy) || 0;
-    return {
-      left: base.x,
-      top: Math.max(2, base.y + dy),
-      width: Math.round(base.w * sc * 10) / 10
-    };
   }
 
   // Verified grounded spots for the player's avatar in each of the 4 active rooms
@@ -2653,14 +2665,13 @@
           if (rawByCat && typeof rawByCat === 'object') {
             Object.entries(rawByCat).forEach(([cid, list]) => {
               if (CATS[cid] && Array.isArray(list)) {
-                out[cid] = [...new Set(list.filter((s) => typeof s === 'string'))];
+                out[cid] = [...new Set(list.filter((s) => typeof s === 'string' && getCatAccessoryById(s)?.catId === cid))];
               }
             });
           }
-          // Migrate any previously equipped legacy accessories cleanly to that cat's personal wardrobe
           if (parsed.catAccessories && typeof parsed.catAccessories === 'object') {
             Object.entries(parsed.catAccessories).forEach(([cid, accId]) => {
-              if (CATS[cid] && typeof accId === 'string' && accId) {
+              if (CATS[cid] && typeof accId === 'string' && getCatAccessoryById(accId)?.catId === cid) {
                 if (!Array.isArray(out[cid])) out[cid] = [];
                 if (!out[cid].includes(accId)) out[cid].push(accId);
               }
@@ -2668,9 +2679,17 @@
           }
           return out;
         })(),
-        catAccessories: (parsed.catAccessories && typeof parsed.catAccessories === 'object')
-          ? { ...parsed.catAccessories }
-          : {},
+        catAccessories: (() => {
+          const out = {};
+          if (parsed.catAccessories && typeof parsed.catAccessories === 'object') {
+            Object.entries(parsed.catAccessories).forEach(([cid, accId]) => {
+              if (CATS[cid] && typeof accId === 'string' && getCatAccessoryById(accId)?.catId === cid) {
+                out[cid] = accId;
+              }
+            });
+          }
+          return out;
+        })(),
         home: {
           ...base.home,
           ...(parsed.home || {}),
@@ -3422,8 +3441,7 @@
     if (!cat) return;
 
     const accId = state.catAccessories?.[cat.id] || null;
-    const accObj = getCatAccessoryById(accId);
-    const accPos = getCatAccessoryTransform(cat.id, accObj);
+    const tamedCatImg = getCatDisplayImg(cat, accId);
 
     const tamedCount = Object.values(state.cats || {}).filter((c) => c && c.permanent).length;
     const unlockedCount = Math.max(tamedCount, (state.unlockedCats || []).length);
@@ -3446,8 +3464,7 @@
         <span class="levelup-spark sp-4">🌸</span>
         <div class="cat-tamed-portrait-ring">
           <div class="cat-tamed-portrait-wrap">
-            <img class="cat-tamed-portrait-img" src="${cat.img}" alt="${escapeHtml(cat.name)}" draggable="false" />
-            ${accObj ? `<img class="cat-head-accessory" style="left:${accPos.left}%;top:${accPos.top}%;width:${accPos.width}%" src="${accObj.img}" alt="" draggable="false" />` : ''}
+            <img class="cat-tamed-portrait-img" src="${tamedCatImg}" alt="${escapeHtml(cat.name)}" draggable="false" />
           </div>
           <span class="cat-tamed-heart-badge">100 ♥</span>
         </div>
@@ -10083,12 +10100,11 @@
       const accId = (catwearPreview && catwearPreview.catId === cat.id)
         ? catwearPreview.accId
         : (state.catAccessories?.[cat.id] || null);
-      const accObj = isNightAsleep ? null : getCatAccessoryById(accId);
-      const accPos = getCatAccessoryTransform(cat.id, accObj);
       const animDelayStr = `-${((roomIdx + 1) * 0.85).toFixed(2)}s`;
-      const catImgUrl = cState.sulking && cat.sadImg
-        ? cat.sadImg
-        : (isNightAsleep ? cat.sleepImg : cat.img);
+      const catImgUrl = getCatDisplayImg(cat, accId, {
+        sulking: cState.sulking,
+        sleeping: isNightAsleep
+      });
 
       spotEl.innerHTML = `
         ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
@@ -10096,7 +10112,6 @@
         <div class="cat-sprite-wrap">
           <div class="cat-ground-shadow" aria-hidden="true"></div>
           <img class="cat-sprite" style="animation-delay:${animDelayStr}" src="${catImgUrl}" alt="${cat.name}" draggable="false" />
-          ${accObj ? `<img class="cat-head-accessory" style="left:${accPos.left}%;top:${accPos.top}%;width:${accPos.width}%;animation-delay:${animDelayStr}" src="${accObj.img}" alt="" draggable="false" />` : ''}
         </div>
         <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : (isNightAsleep ? `${cat.name} 💤` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`)}</div>
       `;
@@ -10949,10 +10964,8 @@
         const isPickerOpen = openTreatCatId === cat.id && (isSulking || (treatReady && !cState.permanent));
 
         const curAccId = state.catAccessories?.[cat.id] || null;
-        const curAccObj = getCatAccessoryById(curAccId);
-        const curAccPos = getCatAccessoryTransform(cat.id, curAccObj);
         const ownedIdsForCat = getCatOwnedAccessories(cat.id);
-        const ownedAccList = CAT_ACCESSORIES.filter((a) => ownedIdsForCat.includes(a.id));
+        const ownedAccList = CAT_ACCESSORIES.filter((a) => a.catId === cat.id && ownedIdsForCat.includes(a.id));
         const catAccBarHtml = ownedAccList.length > 0
           ? `
             <div class="cat-acc-bar">
@@ -10960,7 +10973,7 @@
               <button type="button" class="cat-acc-chip${!curAccId ? ' active' : ''}" data-cat-acc="" title="Без украшения">Нет</button>
               ${ownedAccList.map((a) => `
                 <button type="button" class="cat-acc-chip${curAccId === a.id ? ' active' : ''}" data-cat-acc="${a.id}" title="${escapeHtml(a.name)}">
-                  <img src="${a.img}" alt="${escapeHtml(a.name)}" />
+                  <img class="cat-acc-chip-img" src="${a.img}" alt="${escapeHtml(a.name)}" />
                 </button>
               `).join('')}
               <button type="button" class="cat-acc-shop-link" data-action="open-cat-acc-shop">＋ Ещё</button>
@@ -10968,7 +10981,7 @@
           `
           : `
             <div class="cat-acc-bar">
-              <button type="button" class="cat-acc-shop-link" data-action="open-cat-acc-shop">🎀 Примерить и купить украшения для ${escapeHtml(cat.name)} →</button>
+              <button type="button" class="cat-acc-shop-link" data-action="open-cat-acc-shop">🎀 Примерить и купить образы для ${escapeHtml(cat.name)} →</button>
             </div>
           `;
 
@@ -10977,8 +10990,7 @@
         card.innerHTML = `
           <div class="cat-card-top">
             <div class="item-thumb cat-thumb-wrap">
-              <img src="${isSulking && cat.sadImg ? cat.sadImg : cat.img}" alt="${cat.name}" />
-              ${curAccObj ? `<img class="cat-thumb-acc" style="left:${curAccPos.left}%;top:${curAccPos.top}%;width:${curAccPos.width}%" src="${curAccObj.img}" alt="" draggable="false" />` : ''}
+              <img src="${getCatDisplayImg(cat, curAccId, { sulking: isSulking })}" alt="${cat.name}" />
             </div>
             <div class="item-meta">
               <div class="item-title">
@@ -11544,7 +11556,7 @@
         const previewAccId = (catwearPreview && catwearPreview.catId === selCat.id) ? catwearPreview.accId : null;
         const shownAccId = previewAccId || equippedAccId;
         const shownAccObj = getCatAccessoryById(shownAccId);
-        const shownPos = getCatAccessoryTransform(selCat.id, shownAccObj);
+        const mirrorCatImg = getCatDisplayImg(selCat, shownAccId);
 
         // 1. Unlocked cat selector pills (strictly unlocked cats — zero spoilers!)
         const pickerHead = document.createElement('div');
@@ -11562,7 +11574,7 @@
           pill.className = `cat-shop-pill${isSel ? ' active' : ''}`;
           pill.dataset.selectCat = c.id;
           pill.innerHTML = `
-            <img src="${c.img}" alt="${escapeHtml(c.name)}" draggable="false" />
+            <img src="${getCatDisplayImg(c, state.catAccessories?.[c.id])}" alt="${escapeHtml(c.name)}" draggable="false" />
             <span>${escapeHtml(c.name)}</span>
             ${ownCnt > 0 ? `<span class="cat-shop-own-count">${ownCnt}</span>` : ''}
           `;
@@ -11591,8 +11603,7 @@
         mirrorCard.innerHTML = `
           <div class="cat-mirror-stage">
             <div class="cat-mirror-portrait">
-              <img class="cat-mirror-cat-img" src="${selCat.img}" alt="${escapeHtml(selCat.name)}" draggable="false" />
-              ${shownAccObj ? `<img class="cat-mirror-acc" style="left:${shownPos.left}%;top:${shownPos.top}%;width:${shownPos.width}%" src="${shownAccObj.img}" alt="${escapeHtml(shownAccObj.name)}" draggable="false" />` : ''}
+              <img class="cat-mirror-cat-img" src="${mirrorCatImg}" alt="${escapeHtml(selCat.name)}" draggable="false" />
             </div>
           </div>
           <div class="cat-mirror-info">
@@ -11686,7 +11697,7 @@
               <div class="item-meta">
                 <div class="item-title">
                   <span>${acc.icon} ${escapeHtml(acc.name)}</span>
-                  ${isExclusiveSection ? '<span class="tag-chip exclusive-chip">✨ Именное</span>' : ''}
+                  ${acc.group === 'holiday' ? '<span class="tag-chip holiday-chip">🎄 Новый год</span>' : (isExclusiveSection ? '<span class="tag-chip exclusive-chip">✨ Именное</span>' : '')}
                   ${isOwned ? `<span class="tag-chip veg">${isEquipped ? 'Надето ✓' : 'В гардеробе'}</span>` : ''}
                   ${isPreviewing ? '<span class="tag-chip preview-chip">👀 Примерка</span>' : ''}
                 </div>
@@ -11753,7 +11764,7 @@
         };
 
         const { exclusive, classic } = getAccessoriesForCat(selCat.id);
-        renderCatAccSection(`✨ Именные украшения — только для ${selCat.name}`, exclusive, true);
+        renderCatAccSection(`✨ Именные и новогодние образы — только для ${selCat.name}`, exclusive, true);
 
         // Festive buyable New Year gourmet treat tailored specifically for this cat!
         const favNy = getFavoriteHolidayTreatForCat(selCat.id);
