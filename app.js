@@ -1139,8 +1139,7 @@
       { id: 'none', name: 'Чистые стёкла', price: 0, icon: '🪟', swatch: 'linear-gradient(135deg,#f8f3e8,#e9e2d2)', desc: 'Спокойный вид на летний сад без лишнего.' },
       { id: 'xmas_arch', name: '🎄 Новогодняя хвойная арка', price: 180, img: './assets/decor-xmas-arch.png?v=125', desc: 'Пышная хвойная арка с красными бантами, шишками, колокольчиками и тёплыми огоньками под крышей оранжереи.' },
       { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png?v=92', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
-      { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png?v=88', desc: 'Нежные акварельные бабочки, плавно порхающие в солнечных лучах у окон.' },
-      { id: 'fireflies', name: 'Золотые светлячки', price: 240, icon: '✨', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#fff3c4,#d6d8ff)', desc: 'Тёплые светлячки и звёздные огоньки за стеклянными арками.' }
+      { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png?v=88', desc: 'Нежные бабочки, плавно порхающие в солнечных лучах у окон.' }
     ],
     table: [
       { id: 'oak', name: 'Тёплый дуб', price: 0, icon: '🪵', swatch: 'linear-gradient(135deg,#e3bd90,#c49464)', desc: 'Натуральный деревянный садовый стол.' },
@@ -1255,8 +1254,7 @@
       props: [
         { id: 'home_plush', name: 'Плюшевый мишка на диванчике', price: 145, img: './assets/decor-hm-plush.png?v=88', css: 'room-home-plush', desc: 'Вязаный карамельный мишка в розовом шарфике со звёздочкой на диване.' },
         { id: 'home_books', name: 'Стопка книг со свечкой', price: 135, img: './assets/decor-hm-books.png?v=88', css: 'room-home-books', desc: 'Три пастельные книжки с закладкой и тёплой свечой на круглом столике.' },
-        { id: 'home_dreamcatcher', name: 'Ловец снов со звёздочками', price: 175, img: './assets/decor-hm-mobile.png?v=88', css: 'room-home-mobile', desc: 'Фетровый полумесяц с подвесными звёздочками и помпонами над окном.' },
-        { id: 'fireflies_home', name: 'Светлячки у окна', price: 165, icon: '✨', chestOnly: true, chestTier: 'wood', swatch: 'linear-gradient(135deg,#fff4cc,#e8e4ff)', desc: 'Тёплые порхающие огоньки у вечернего окна.' }
+        { id: 'home_dreamcatcher', name: 'Ловец снов со звёздочками', price: 175, img: './assets/decor-hm-mobile.png?v=88', css: 'room-home-mobile', desc: 'Фетровый полумесяц с подвесными звёздочками и помпонами над окном.' }
       ]
     }
   };
@@ -2820,6 +2818,9 @@
       merged.roomLights = { greenhouse: null, ogorod: null, kitchen: null, cafe: null };
       if (!['honey', 'storm_cozy', 'winter_frost'].includes(merged.decor.wallTheme)) {
         merged.decor.wallTheme = 'honey';
+      }
+      if (merged.decor.outdoorDecor === 'fireflies') {
+        merged.decor.outdoorDecor = 'none';
       }
       merged.catDisplayMode = parsed.catDisplayMode === 'custom' ? 'custom' : 'rotate';
       merged.favoriteCats = Array.isArray(parsed.favoriteCats)
@@ -7262,31 +7263,6 @@
           el.style.top = s.top;
           el.style.width = s.size;
           el.style.animationDelay = s.delay;
-          decorLayerEl.appendChild(el);
-        });
-      } else if (d.outdoorDecor === 'fireflies') {
-        [
-          { left: '19%', top: '25%', size: 8,  delay: '0s',    dur: '5.4s' },
-          { left: '26%', top: '36%', size: 6,  delay: '-1.9s', dur: '6.2s' },
-          { left: '35%', top: '22%', size: 9,  delay: '-3.1s', dur: '5.8s' },
-          { left: '44%', top: '28%', size: 7,  delay: '-0.8s', dur: '6.6s' },
-          { left: '52%', top: '19%', size: 8,  delay: '-2.4s', dur: '5.2s' },
-          { left: '58%', top: '34%', size: 6,  delay: '-4.1s', dur: '6.0s' },
-          { left: '66%', top: '23%', size: 9,  delay: '-1.4s', dur: '5.6s' },
-          { left: '74%', top: '31%', size: 7,  delay: '-3.7s', dur: '6.4s' },
-          { left: '81%', top: '21%', size: 8,  delay: '-0.5s', dur: '5.9s' },
-          { left: '87%', top: '35%', size: 6,  delay: '-2.8s', dur: '6.1s' },
-          { left: '39%', top: '14%', size: 7,  delay: '-4.5s', dur: '5.5s' },
-          { left: '71%', top: '15%', size: 7,  delay: '-1.1s', dur: '6.3s' }
-        ].forEach((s) => {
-          const el = document.createElement('span');
-          el.className = 'decor-firefly-orb';
-          el.style.left = s.left;
-          el.style.top = s.top;
-          el.style.width = `${s.size * 2.2}px`;
-          el.style.height = `${s.size * 2.2}px`;
-          el.style.animationDelay = s.delay;
-          el.style.animationDuration = s.dur;
           decorLayerEl.appendChild(el);
         });
       }
