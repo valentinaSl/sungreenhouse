@@ -1,10 +1,11 @@
 /* ==========================================================================
-   SunGreenhouse — Style Bible v12 Complete Visual Redesign
-   Mechanics: 100% UNCHANGED · Visuals: Die-cut Stickers, Field Journal,
-   Stationery Popups, Passport Cards, Gazette Banners, Grounded Anchors
+   SunGreenhouse — Style Bible v12 Complete Visual Redesign (v162)
+   Refs: 01..25 in docs/style-bible/refs/ | Zero System Emojis | Tactile Wood,
+   Die-Cut Stickers, Open Field Journal, Stationery Popups, Gazette, Passports,
+   Grounded 16:9 Anchors & 2-Layer Warm-vs-Cool Night/Rain Lighting
    ========================================================================== */
 
-/* --- 1. Global Typography & Cozy Storybook Frame --- */
+/* --- 0. Global Typography, Drawn UI Icons & Cozy Storybook Frame --- */
 html, body {
   background: var(--paper-mat);
   color: var(--ink-primary);
@@ -26,82 +27,149 @@ button, input, select, textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Warm storybook mat around the locked 16:9 stage (visible gracefully on 4:3 tablets / ultrawide) */
+/* Hand-Drawn Watercolor Die-Cut Sticker Icons (Zero System Emojis!) */
+.ui-ico {
+  display: inline-block;
+  object-fit: contain;
+  vertical-align: -0.18em;
+  pointer-events: none;
+  user-select: none;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1.5px 2px rgba(74, 53, 37, 0.22));
+}
+
+.ui-ico-hud    { width: 26px; height: 26px; vertical-align: middle; }
+.ui-ico-dock   { width: 23px; height: 23px; vertical-align: middle; }
+.ui-ico-tab    { width: 20px; height: 20px; vertical-align: middle; }
+.ui-ico-sm     { width: 19px; height: 19px; vertical-align: -0.22em; }
+.ui-ico-xs     { width: 16px; height: 16px; vertical-align: -0.18em; }
+.ui-ico-inline { width: 1.18em; height: 1.18em; margin: 0 1px; vertical-align: -0.22em; }
+.ui-ico-heart  { width: 14px; height: 14px; margin: 0 1px; vertical-align: -0.15em; }
+.ui-ico-xl     { width: 52px; height: 52px; vertical-align: middle; }
+.ui-ico-sticker { filter: drop-shadow(0 2px 3px rgba(74, 53, 37, 0.24)); }
+
+.ui-close-svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  color: var(--ink-primary);
+}
+
+/* Warm storybook mat around the locked 16:9 stage */
 .conservatory-viewport {
-  background:
-    radial-gradient(circle at 50% 45%, #F6ECDA 0%, #E7D6BC 62%, #D7C2A4 100%);
+  background: radial-gradient(circle at 50% 45%, #F5EBD7 0%, #E6D3B5 62%, #D4BC9A 100%);
 }
 
 .app-shell.night-ui .conservatory-viewport {
-  background:
-    radial-gradient(circle at 50% 45%, #2D2A42 0%, #201E34 65%, #171628 100%);
+  background: radial-gradient(circle at 50% 45%, #2A2844 0%, #1E1C35 65%, #151428 100%);
 }
 
 .scene-stage {
-  border-radius: 14px;
-  box-shadow: 0 0 0 3px rgba(107, 77, 56, 0.24), 0 18px 46px rgba(58, 40, 28, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 0 0 3px rgba(94, 64, 45, 0.28), 0 18px 46px rgba(58, 40, 28, 0.24);
 }
 
 .app-shell.night-ui .scene-stage {
-  box-shadow: 0 0 0 2px rgba(246, 206, 126, 0.22), 0 18px 50px rgba(10, 10, 22, 0.55);
+  box-shadow: 0 0 0 2.5px rgba(246, 206, 126, 0.26), 0 18px 52px rgba(10, 10, 24, 0.58);
 }
 
-/* --- 2. Top Floating HUD — Die-Cut Paper Stickers (Ref 13 + Ref 11) --- */
+/* --- 1. Top Floating Wooden & Die-Cut Paper HUD (Ref 13 + Ref 11) --- */
 .top-hud {
-  padding: 12px 16px 0;
-  gap: 8px;
+  padding: 10px 10px 0;
+  gap: 5px;
   align-items: flex-start;
+  pointer-events: none;
 }
 
 .hud-group {
-  gap: 8px;
+  gap: 5px;
+  pointer-events: auto;
 }
 
-/* Brand Badge */
+/* Top-Left Wooden Title, Season & Level Plaque (Ref 13!) */
 .brand-badge,
 .brand-badge-btn {
-  background: var(--paper-base);
-  border: 2px solid var(--line-cocoa);
+  background: linear-gradient(180deg, #E8CCA5 0%, var(--wood-mid) 100%);
+  border: 2.5px solid var(--line-cocoa);
   border-radius: 20px;
-  box-shadow: var(--shadow-sticker);
-  padding: 6px 13px 6px 9px;
+  box-shadow: var(--shadow-wood-plaque);
+  padding: 4px 8px 4px 7px;
   min-height: var(--touch-min);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease;
+  gap: 6px;
+  transition: transform 0.14s ease, filter 0.15s ease;
 }
 
 .brand-badge-btn:hover {
   transform: translateY(-1px);
-  background: var(--paper-card);
+  filter: brightness(1.03);
 }
 
 .brand-badge-btn:active {
   transform: translateY(1px);
 }
 
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.brand-text {
+  background: var(--paper-base);
+  border: 1.8px solid var(--line-cocoa);
+  border-radius: 13px;
+  padding: 2px 8px 3px;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+}
+
+.brand-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
 .brand-text h1 {
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.02;
   color: var(--ink-primary);
-  margin: 0 0 2px;
-  letter-spacing: 0.015em;
+  margin: 0;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.hud-season-pill {
+  font-family: var(--font-ui-bold);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--paper-warm);
+  border: 1.4px solid var(--line-cocoa-mid);
+  border-radius: var(--radius-pill);
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+
+.level-row {
+  margin-top: 2px;
+  gap: 6px;
 }
 
 .level-pill {
-  background: var(--accent-honey-soft);
-  border: 1.5px solid var(--line-cocoa-mid);
+  background: linear-gradient(180deg, #FFF5D8 0%, #F7DFA0 100%);
+  border: 1.5px solid var(--line-cocoa);
   color: var(--ink-primary);
   font-family: var(--font-ui-bold);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 10.5px;
   border-radius: var(--radius-pill);
   padding: 1px 7px;
 }
 
 .xp-track {
-  background: #EFE2CC;
-  border: 1.5px solid var(--line-cocoa-soft);
+  background: #EFE0C7;
+  border: 1.5px solid var(--line-cocoa-mid);
   height: 8px;
   border-radius: var(--radius-pill);
 }
@@ -112,41 +180,54 @@ button, input, select, textarea {
 }
 
 .xp-text {
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--ink-secondary);
 }
 
-/* Resource & Boost Pills */
+.level-caret {
+  font-size: 10px;
+  color: var(--ink-secondary);
+  font-weight: 700;
+}
+
+/* Tactile Parchment & Wood-Trimmed Resource Plaques (Zero plain white browser pills!) */
 .currency-pill,
 .boost-pill,
 .break-pill,
 .urgent-hud-btn {
-  background: var(--paper-base);
-  border: 2px solid var(--line-cocoa);
-  border-radius: 18px;
-  box-shadow: var(--shadow-sticker);
-  padding: 5px 12px 5px 9px;
+  background: linear-gradient(180deg, var(--paper-base) 0%, var(--paper-warm) 100%);
+  border: 2.4px solid var(--line-cocoa);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 #C29A70, 0 0 0 2.5px var(--line-white-sticker), 0 7px 16px rgba(68, 46, 30, 0.20);
+  padding: 4px 8px 4px 6px;
   min-height: var(--touch-min);
+  gap: 5px;
 }
 
 .sunlight-pill {
-  background: linear-gradient(180deg, #FFFDF5 0%, #FFF3D4 100%);
+  background: linear-gradient(180deg, #FFFDF4 0%, #FBECC6 100%);
 }
 
 .coin-pill {
-  background: linear-gradient(180deg, #FFFDF7 0%, #FBF0D9 100%);
+  background: linear-gradient(180deg, #FFFBF0 0%, #F5E2BD 100%);
 }
 
 .water-pill {
-  background: linear-gradient(180deg, #F8FCFF 0%, #E7F3FA 100%);
+  background: linear-gradient(180deg, #F5FBFF 0%, #DFEFFA 100%);
 }
 
 .boost-pill {
-  background: linear-gradient(180deg, #FAFDF7 0%, #EBF4E4 100%);
+  background: linear-gradient(180deg, #F7FCF4 0%, #E3F0DC 100%);
 }
 
 .break-pill {
-  background: linear-gradient(180deg, #FFF8F5 0%, #FCE9E3 100%);
+  background: linear-gradient(180deg, #FFF7F4 0%, #F9E3DC 100%);
+}
+
+.currency-img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 
 .currency-value {
@@ -154,12 +235,12 @@ button, input, select, textarea {
   font-weight: 700;
   font-size: 15px;
   color: var(--ink-primary);
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .currency-sub,
 .boost-timer {
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--ink-secondary);
   line-height: 1.15;
 }
@@ -167,53 +248,61 @@ button, input, select, textarea {
 .boost-label {
   font-family: var(--font-ui-bold);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-primary);
 }
 
-/* Primary Honey 3D CTA («Сдать учёбу») */
+/* Primary Chunky Honey-Wood 3D CTA («Сдать учёбу») */
 .btn-primary,
 .btn-primary.study-cta {
   background: linear-gradient(180deg, var(--accent-honey-top) 0%, var(--accent-honey) 100%);
   color: var(--ink-primary);
-  border: 2px solid var(--line-cocoa);
-  border-radius: var(--radius-pill);
+  border: 2.5px solid var(--line-cocoa);
+  border-radius: 17px;
   box-shadow: var(--shadow-btn-3d);
   font-family: var(--font-ui-bold);
   font-weight: 700;
+  font-size: 13px;
   letter-spacing: 0.01em;
   min-height: var(--touch-min);
-  padding: 8px 16px;
-  text-shadow: 0 1px 0 rgba(255, 253, 245, 0.72);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+  padding: 6px 11px;
+  gap: 5px;
+  text-shadow: 0 1px 0 rgba(255, 253, 245, 0.78);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.14s ease;
+}
+
+.cta-sun-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 
 .btn-primary:hover:not(:disabled),
 .btn-primary.study-cta:hover:not(:disabled) {
   transform: translateY(-1px);
-  filter: brightness(1.03);
-  box-shadow: 0 4px 0 #9B692D, 0 0 0 3px var(--line-white-sticker), 0 10px 20px rgba(74, 53, 37, 0.22);
+  filter: brightness(1.04);
+  box-shadow: 0 4.5px 0 #9A6525, 0 0 0 3px var(--line-white-sticker), 0 10px 22px rgba(74, 53, 37, 0.24);
 }
 
 .btn-primary:active:not(:disabled),
 .btn-primary.study-cta:active:not(:disabled) {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #9B692D, 0 0 0 3px var(--line-white-sticker), 0 4px 10px rgba(74, 53, 37, 0.16);
+  box-shadow: 0 1px 0 #9A6525, 0 0 0 3px var(--line-white-sticker), 0 4px 10px rgba(74, 53, 37, 0.16);
 }
 
 .btn-primary:disabled {
   opacity: 0.56;
   filter: saturate(0.6);
-  box-shadow: 0 2px 0 rgba(107, 77, 56, 0.35);
+  box-shadow: 0 2px 0 rgba(94, 64, 45, 0.35);
 }
 
-/* Soft, Ghost & Danger Paper Buttons */
+/* Soft, Ghost & Danger Tactile Stationery Buttons */
 .btn-soft {
-  background: linear-gradient(180deg, #FFFDF8 0%, #F5E9D3 100%);
+  background: linear-gradient(180deg, #FFFDF7 0%, #F3E5CC 100%);
   color: var(--ink-primary);
-  border: 1.8px solid var(--line-cocoa);
+  border: 2px solid var(--line-cocoa);
   border-radius: var(--radius-sm);
-  box-shadow: 0 2px 0 #D8C2A2;
+  box-shadow: 0 2.5px 0 #D0B592;
   font-family: var(--font-ui-bold);
   font-weight: 700;
   min-height: 36px;
@@ -221,23 +310,23 @@ button, input, select, textarea {
 }
 
 .btn-soft:hover:not(:disabled) {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAF0DD 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9EED9 100%);
   transform: translateY(-1px);
-  box-shadow: 0 3px 0 #D8C2A2;
+  box-shadow: 0 3.5px 0 #D0B592;
 }
 
 .btn-soft:active:not(:disabled) {
   transform: translateY(1px);
-  box-shadow: 0 1px 0 #D8C2A2;
+  box-shadow: 0 1px 0 #D0B592;
 }
 
 .btn-ghost {
-  background: rgba(255, 251, 242, 0.72);
+  background: rgba(255, 251, 241, 0.80);
   color: var(--ink-secondary);
-  border: 1.8px dashed var(--line-cocoa-mid);
+  border: 2px dashed var(--line-cocoa-mid);
   border-radius: var(--radius-sm);
   font-family: var(--font-ui-bold);
-  font-weight: 600;
+  font-weight: 700;
   min-height: 38px;
 }
 
@@ -248,33 +337,36 @@ button, input, select, textarea {
 }
 
 .btn-danger-soft {
-  background: linear-gradient(180deg, #FFF7F8 0%, #F9E0E3 100%);
+  background: linear-gradient(180deg, #FFF7F8 0%, #F8DFE2 100%);
   color: var(--accent-rose-deep);
-  border: 1.8px solid var(--accent-rose-deep);
+  border: 2px solid var(--accent-rose-deep);
   border-radius: var(--radius-sm);
-  box-shadow: 0 2px 0 rgba(150, 75, 85, 0.28);
+  box-shadow: 0 2.5px 0 rgba(146, 72, 82, 0.30);
   font-family: var(--font-ui-bold);
   font-weight: 700;
 }
 
-/* Die-Cut Circular HUD Icon Buttons & Streak Pill (>= 44x44px touch target!) */
+/* Die-Cut Wooden/Parchment Action Sticker Tiles (>= 44x44px!) */
 .icon-btn {
   width: var(--touch-min);
   height: var(--touch-min);
   min-width: var(--touch-min);
   min-height: var(--touch-min);
-  border-radius: 15px;
-  background: var(--paper-base);
-  border: 2px solid var(--line-cocoa);
-  box-shadow: var(--shadow-sticker);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--paper-base) 0%, #F3E4CB 100%);
+  border: 2.4px solid var(--line-cocoa);
+  box-shadow: 0 3px 0 #C29A70, 0 0 0 3px var(--line-white-sticker), 0 6px 14px rgba(68, 46, 30, 0.20);
   color: var(--ink-primary);
-  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   transition: transform 0.12s ease, background 0.15s ease;
 }
 
 .icon-btn:hover {
   transform: translateY(-1px);
-  background: var(--paper-warm);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF0DD 100%);
 }
 
 .icon-btn:active {
@@ -282,88 +374,221 @@ button, input, select, textarea {
 }
 
 .icon-btn.music-btn.playing {
-  background: linear-gradient(180deg, #F5ECFC 0%, #E7D9F5 100%);
+  background: linear-gradient(180deg, #F6EEFD 0%, #E5D4F5 100%);
   border-color: var(--accent-lavender-deep);
 }
 
 .icon-btn.light-btn.custom-light {
-  background: linear-gradient(180deg, #FFF7DE 0%, #FDE8B0 100%);
+  background: linear-gradient(180deg, #FFF7DD 0%, #FCE4A8 100%);
   border-color: var(--accent-honey-deep);
 }
 
 .streak-hud-btn {
   min-height: var(--touch-min);
-  padding: 0 12px;
-  border-radius: 15px;
-  background: var(--paper-base);
-  border: 2px solid var(--line-cocoa);
-  box-shadow: var(--shadow-sticker);
+  padding: 0 11px;
+  gap: 5px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--paper-base) 0%, #F3E4CB 100%);
+  border: 2.4px solid var(--line-cocoa);
+  box-shadow: 0 3px 0 #C29A70, 0 0 0 3px var(--line-white-sticker), 0 6px 14px rgba(68, 46, 30, 0.20);
   color: var(--ink-primary);
   font-family: var(--font-ui-bold);
   font-weight: 700;
 }
 
 .streak-hud-btn.streak-lit {
-  background: linear-gradient(180deg, #FFF7E0 0%, #FDE3B2 100%);
+  background: linear-gradient(180deg, #FFF7E0 0%, #FDE2AE 100%);
   border-color: var(--accent-honey-deep);
 }
 
-/* --- 3. Bottom Navigation Dock — Warm Wooden Hotbar Tray (Ref 13) --- */
+/* --- 2. Left-Edge Collapsible Wooden Task Board (Ref 13!) --- */
+.hud-task-board {
+  position: fixed;
+  left: 12px;
+  top: 96px;
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: auto;
+  transition: transform 0.22s ease;
+}
+
+.hud-task-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-min);
+  padding: 6px 12px 6px 9px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #E5C79F 0%, var(--wood-mid) 100%);
+  border: 2.4px solid var(--line-cocoa);
+  box-shadow: var(--shadow-wood-plaque);
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.14s ease;
+}
+
+.hud-task-toggle:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.hud-task-badge {
+  background: var(--accent-rose-soft);
+  color: var(--accent-rose-deep);
+  border: 1.5px solid var(--accent-rose-deep);
+  border-radius: var(--radius-pill);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hud-task-paper {
+  margin-top: 8px;
+  width: 214px;
+  background: linear-gradient(180deg, #E4C59B 0%, #CCA274 100%);
+  border: 2.5px solid var(--line-cocoa);
+  border-radius: 18px;
+  padding: 7px;
+  box-shadow: var(--shadow-wood-tray);
+}
+
+.hud-task-board.collapsed .hud-task-paper {
+  display: none;
+}
+
+.hud-task-head {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.0;
+  text-align: center;
+  color: var(--ink-primary);
+  margin: 0 0 5px;
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.72);
+}
+
+.hud-task-list {
+  background: var(--paper-base);
+  border: 1.8px solid var(--line-cocoa);
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hud-task-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  text-align: left;
+  padding: 5px 7px;
+  border-radius: 10px;
+  border: 1.4px dashed var(--line-cocoa-soft);
+  background: var(--paper-card);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.hud-task-row:hover {
+  background: var(--accent-honey-soft);
+  border-style: solid;
+  border-color: var(--line-cocoa);
+}
+
+.hud-task-row.done {
+  opacity: 0.72;
+  background: var(--accent-sage-soft);
+}
+
+.hud-task-check {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.8px solid var(--line-cocoa);
+  background: var(--paper-warm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--accent-sage-deep);
+}
+
+.hud-task-row.done .hud-task-check {
+  background: var(--accent-sage);
+  color: #FFFDF7;
+}
+
+/* --- 3. Bottom Navigation Dock — Rich Wooden Hotbar Tray (Ref 13) --- */
 .bottom-dock {
-  padding: 0 16px 14px;
-  gap: 12px;
+  padding: 0 14px 12px;
+  gap: 10px;
 }
 
 .dock-zones,
 .dock-tools {
-  background: linear-gradient(180deg, #EEDAC0 0%, var(--paper-wood) 100%);
+  background: linear-gradient(180deg, #E2C39B 0%, var(--wood-mid) 58%, #C1976A 100%);
   border: 2.5px solid var(--line-cocoa);
   border-radius: 22px;
   box-shadow: var(--shadow-wood-tray);
-  padding: 5px;
+  padding: 5px 6px;
   gap: 5px;
 }
 
 .zone-tab,
 .tool-btn {
-  background: var(--paper-base);
-  border: 1.8px solid rgba(107, 77, 56, 0.45);
-  border-radius: 16px;
+  background: linear-gradient(180deg, var(--paper-card) 0%, #F7ECDA 100%);
+  border: 2px solid var(--line-cocoa);
+  border-radius: 15px;
   color: var(--ink-primary);
   font-family: var(--font-ui-bold);
   font-weight: 700;
   font-size: 13px;
-  min-height: 42px;
-  padding: 7px 13px;
-  box-shadow: 0 2px 0 rgba(107, 77, 56, 0.2);
-  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  min-height: var(--touch-min);
+  padding: 5px 11px;
+  gap: 6px;
+  box-shadow: 0 2.5px 0 rgba(94, 64, 45, 0.30);
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.12s ease;
 }
 
 .zone-tab:hover,
 .tool-btn:hover {
-  background: #FFFFFF;
-  border-color: var(--line-cocoa);
-  transform: translateY(-1px);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCF4E4 100%);
+  transform: translateY(-1.5px);
+  box-shadow: 0 3.5px 0 rgba(94, 64, 45, 0.34);
 }
 
 .zone-tab.active {
-  background: linear-gradient(180deg, #F1F8EC 0%, #D6E7CD 100%);
+  background: linear-gradient(180deg, #EFF8EA 0%, #CFE5C4 100%);
   border-color: var(--accent-sage-deep);
-  color: #36502F;
-  box-shadow: inset 0 -2px 0 rgba(74, 106, 66, 0.22), 0 2px 0 rgba(74, 106, 66, 0.25);
+  color: #344D2D;
+  box-shadow: inset 0 -2px 0 rgba(72, 104, 64, 0.25), 0 2px 0 rgba(72, 104, 64, 0.32);
 }
 
 .tool-btn.active {
-  background: linear-gradient(180deg, #FFF6DC 0%, #F9E2A8 100%);
+  background: linear-gradient(180deg, #FFF6DB 0%, #F7DDA0 100%);
   border-color: var(--accent-honey-deep);
   color: var(--ink-primary);
-  box-shadow: inset 0 -2px 0 rgba(166, 110, 36, 0.22);
+  box-shadow: inset 0 -2px 0 rgba(159, 104, 34, 0.26);
+}
+
+.tool-btn.tool-journal-hero {
+  background: linear-gradient(180deg, #FFFBF0 0%, #F5E5C6 100%);
 }
 
 .mini-badge {
   background: var(--accent-rose-soft);
   color: var(--accent-rose-deep);
-  border: 1.4px solid rgba(150, 75, 85, 0.45);
+  border: 1.5px solid rgba(146, 72, 82, 0.55);
   font-family: var(--font-ui-bold);
   font-weight: 700;
   border-radius: var(--radius-pill);
@@ -371,57 +596,165 @@ button, input, select, textarea {
   font-size: 11px;
 }
 
-/* --- 4. Field Journal Side Drawer (Ref 14) --- */
-.side-drawer {
+.zone-paws {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--accent-rose-soft);
+  border: 1.3px solid rgba(146, 72, 82, 0.45);
+  border-radius: var(--radius-pill);
+  padding: 1px 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-rose-deep);
+}
+
+/* --- 4. Open Leather-Bound Field Journal with Colored Ribbon Tabs (Ref 14!) --- */
+.side-drawer.field-journal-drawer {
+  background: linear-gradient(180deg, var(--leather-spine) 0%, var(--leather-deep) 100%);
+  border-left: 3px solid #442B1D;
+  box-shadow: -14px 0 42px rgba(42, 26, 16, 0.38);
+  padding: 10px 0 10px 10px;
+  width: min(460px, calc(100vw - 88px));
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell.layout-editing .side-drawer.field-journal-drawer {
+  width: 380px;
+  padding: 8px 0 8px 8px;
+}
+
+.app-shell.layout-editing .journal-ribbon-tabs {
+  display: none;
+}
+
+.journal-page-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   background:
-    linear-gradient(90deg, #E8D5B8 0%, #F6E9D2 3.5%, #FCF5E6 8%, #FFFBF2 100%);
-  border-left: 3px solid var(--line-cocoa);
+    linear-gradient(90deg, #DFC7A3 0%, #F1E2C6 3.5%, #FAF1DE 9%, #FFFBF0 100%);
+  border: 2.4px solid var(--line-cocoa);
+  border-right: none;
+  border-radius: 16px 0 0 16px;
   box-shadow:
-    inset 12px 0 18px rgba(107, 77, 56, 0.10),
-    -10px 0 34px rgba(54, 37, 25, 0.24);
+    inset 14px 0 20px rgba(107, 73, 52, 0.14),
+    inset 0 0 0 2px rgba(255, 253, 247, 0.55);
+  overflow: hidden;
+}
+
+/* 6 Colored Protruding Bookmark Ribbon Tabs along the left spine (Ref 14!) */
+.journal-ribbon-tabs {
+  position: absolute;
+  left: -74px;
+  top: 26px;
+  width: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(14px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.side-drawer.open .journal-ribbon-tabs {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.journal-ribbon-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 76px;
+  min-height: 52px;
+  padding: 5px 6px 5px 8px;
+  border: 2.2px solid var(--line-cocoa);
+  border-right: none;
+  border-radius: 13px 0 0 13px;
   color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: -3px 3px 0 rgba(58, 38, 25, 0.26);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.journal-ribbon-tab.tab-basket  { background: linear-gradient(180deg, #CFE3C5 0%, #A9C49B 100%); }
+.journal-ribbon-tab.tab-cats    { background: linear-gradient(180deg, #F5D4C8 0%, #E2AC9B 100%); }
+.journal-ribbon-tab.tab-guests  { background: linear-gradient(180deg, #CFE2EE 0%, #A4C3D7 100%); }
+.journal-ribbon-tab.tab-puzzles { background: linear-gradient(180deg, #DFD3EC 0%, #C0ACD7 100%); }
+.journal-ribbon-tab.tab-chests  { background: linear-gradient(180deg, #F9E5B4 0%, #E7C378 100%); }
+.journal-ribbon-tab.tab-shop    { background: linear-gradient(180deg, #F4D2D8 0%, #DFA8B2 100%); }
+
+.journal-ribbon-tab:hover {
+  transform: translateX(-4px);
+  filter: brightness(1.04);
+}
+
+.journal-ribbon-tab.active {
+  transform: translateX(-7px);
+  box-shadow: -4px 4px 0 rgba(58, 38, 25, 0.34), inset 3px 0 0 #FFFDF7;
+  filter: brightness(1.06);
 }
 
 .drawer-header {
-  background: linear-gradient(180deg, #F8E8CC 0%, #F2DCB8 100%);
+  background: linear-gradient(180deg, #F6E5C6 0%, #EED6B0 100%);
   border-bottom: 2px dashed var(--line-cocoa-mid);
-  padding: 14px 18px 12px 22px;
+  padding: 12px 16px 10px 20px;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.drawer-header::after {
-  content: '';
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: -6px;
-  height: 2px;
-  background: rgba(255, 253, 247, 0.7);
-  pointer-events: none;
+.journal-header-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.journal-kicker {
+  font-family: var(--font-ui-bold);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 .drawer-header h2 {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 31px;
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.05;
   color: var(--ink-primary);
   margin: 0;
 }
 
 .drawer-close,
 .popover-close {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-  min-height: 38px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   border-radius: 12px;
   background: var(--paper-base);
   border: 2px solid var(--line-cocoa);
   color: var(--ink-primary);
-  box-shadow: 0 2px 0 #D8C2A2;
-  font-family: var(--font-ui-bold);
-  font-weight: 700;
+  box-shadow: 0 2.5px 0 #CEB390;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   transition: transform 0.12s ease, background 0.14s ease;
 }
 
@@ -434,6 +767,8 @@ button, input, select, textarea {
 
 .drawer-body {
   padding: 14px 16px 24px 20px;
+  flex: 1;
+  overflow-y: auto;
 }
 
 .drawer-body::-webkit-scrollbar,
@@ -443,20 +778,20 @@ button, input, select, textarea {
 
 .drawer-body::-webkit-scrollbar-thumb,
 .modal-card::-webkit-scrollbar-thumb {
-  background: rgba(154, 121, 95, 0.42);
+  background: rgba(145, 110, 82, 0.44);
   border-radius: var(--radius-pill);
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
-/* Colored Field Journal Bookmark Tabs (Ref 14) */
+/* Colored Sub-Tabs inside Field Journal */
 .shop-tabs,
 .album-subtabs,
 .chest-subtabs,
 .shop-cat-tabs,
 .study-mode-tabs {
   gap: 6px;
-  padding-bottom: 6px;
+  padding-bottom: 7px;
   border-bottom: 1.8px dashed var(--line-cocoa-soft);
 }
 
@@ -465,14 +800,14 @@ button, input, select, textarea {
 .music-filter-pill,
 .layout-window-pill {
   background: var(--paper-warm);
-  border: 1.8px solid var(--line-cocoa-mid);
+  border: 1.9px solid var(--line-cocoa-mid);
   border-radius: 12px 12px 6px 6px;
   color: var(--ink-primary);
   font-family: var(--font-ui-bold);
   font-weight: 700;
   min-height: 36px;
   padding: 6px 11px;
-  box-shadow: 0 2px 0 rgba(107, 77, 56, 0.16);
+  box-shadow: 0 2px 0 rgba(94, 64, 45, 0.18);
   transition: transform 0.12s ease, background 0.14s ease;
 }
 
@@ -490,10 +825,10 @@ button, input, select, textarea {
   border-color: var(--line-cocoa) !important;
   color: var(--ink-primary) !important;
   transform: translateY(-2px);
-  box-shadow: 0 3px 0 rgba(107, 77, 56, 0.30);
+  box-shadow: 0 3px 0 rgba(94, 64, 45, 0.30);
 }
 
-/* --- 5. Passport & Ticket Cards inside Journal (Ref 17) --- */
+/* --- 5. Passport & Boarding-Pass Ticket Cards (Ref 17 + Ref 01 Postage Stamps!) --- */
 .item-card,
 .ach-card,
 .puzzle-card,
@@ -501,69 +836,75 @@ button, input, select, textarea {
 .layout-item-row,
 .settings-section {
   background: var(--paper-card);
-  border: 2px solid var(--line-cocoa-mid);
+  border: 2.2px solid var(--line-cocoa);
   border-radius: 18px;
   box-shadow: var(--shadow-paper-stack);
   color: var(--ink-primary);
+  position: relative;
 }
 
-.item-card:hover {
-  border-color: var(--line-cocoa);
+/* Passport header stripe for Cat & Guest & Puzzle cards */
+.cat-card,
+.guest-card,
+.album-cat-card,
+.album-guest-card {
+  background: linear-gradient(180deg, #FBF0DA 0px, #FBF0DA 30px, var(--paper-card) 30px, var(--paper-card) 100%) !important;
+  border: 2.2px solid var(--line-cocoa) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-paper-stack) !important;
 }
 
 .item-card.equipped-card,
 .ach-card.ready {
-  background: linear-gradient(180deg, #F6FBF2 0%, #E8F3E2 100%);
+  background: linear-gradient(180deg, #F5FBF1 0%, #E6F2DF 100%);
   border-color: var(--accent-sage-deep);
-  box-shadow: 0 3px 0 rgba(74, 106, 66, 0.30);
+  box-shadow: 0 3px 0 rgba(72, 104, 64, 0.32);
 }
 
 .item-card.rare-card {
-  background: linear-gradient(180deg, #FFFDF4 0%, #FBF0D3 100%);
+  background: linear-gradient(180deg, #FFFDF4 0%, #FBF0D2 100%);
   border-color: var(--accent-honey-deep);
 }
 
-.item-card.previewing-card {
-  background: linear-gradient(180deg, #F3F8FC 0%, #E2EFF8 100%);
-  border: 2px dashed var(--accent-sky-deep);
-}
-
-/* Postage-Stamp / Medallion Frame for Cat & Guest Portraits (Ref 01 + Ref 17) */
+/* Postage-Stamp / Scalloped Medallion Portrait Frame (Ref 01 + Ref 17!) */
 .cat-card .cat-avatar,
 .cat-card img.item-thumb,
+.album-cat-card img,
 .guest-card img,
+.album-guest-card img,
 .merchant-hero-banner img {
   background: var(--paper-warm);
   border: 2px solid var(--line-cocoa);
-  outline: 2px dashed rgba(107, 77, 56, 0.34);
+  outline: 2px dashed rgba(94, 64, 45, 0.38);
   outline-offset: 2px;
   border-radius: 14px;
   padding: 3px;
 }
 
-/* Dashed Ticket Tear-Off Dividers inside Cards */
+/* Dashed Ticket Tear-Off Perforation Line inside Passport/Ticket Cards (Ref 17!) */
 .cat-card-actions,
 .item-card-actions,
 .puzzle-card-actions,
 .settings-actions {
-  border-top: 1.5px dashed var(--line-cocoa-soft);
-  padding-top: 8px;
-  margin-top: 6px;
+  border-top: 2px dashed var(--line-cocoa-soft);
+  padding-top: 9px;
+  margin-top: 8px;
+  position: relative;
 }
 
-/* --- 6. Stationery Popups, Modals & Dialogs (Ref 15) --- */
+/* --- 6. Stationery Popups, Modals & Seasonal Botanical Corners (Ref 15!) --- */
 .modal-backdrop {
-  background: rgba(54, 39, 30, 0.44);
+  background: rgba(52, 37, 28, 0.46);
   backdrop-filter: blur(4px);
 }
 
 .modal-card {
   background-color: var(--paper-base);
   background-image:
-    linear-gradient(rgba(156, 124, 94, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(156, 124, 94, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(148, 114, 84, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 114, 84, 0.09) 1px, transparent 1px);
   background-size: 20px 20px;
-  border: 2.5px solid var(--line-cocoa);
+  border: 2.6px solid var(--line-cocoa);
   border-radius: 22px;
   box-shadow: var(--shadow-modal-sheet);
   color: var(--ink-primary);
@@ -571,36 +912,55 @@ button, input, select, textarea {
   overflow-x: hidden;
 }
 
-/* Subtle Botanical Corner Sprigs (Strictly pointer-events: none!) */
+/* Dynamic Seasonal Botanical Corner Sprigs (Winter / Spring / Summer / Autumn!) */
 .modal-card::before,
 .modal-card::after {
   content: '';
   position: absolute;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   pointer-events: none;
   z-index: 2;
-  opacity: 0.72;
+  opacity: 0.78;
   background-repeat: no-repeat;
   background-size: contain;
 }
 
+/* Default / Summer Botanical Sprig */
 .modal-card::before {
-  bottom: 6px;
-  left: 8px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M8 40 C12 28, 22 20, 36 16' stroke='%236B4D38' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 32 C10 26, 12 18, 20 20 C22 26, 20 31, 16 32Z' fill='%2389A87E' stroke='%236B4D38' stroke-width='1.6'/%3E%3Cpath d='M25 24 C23 16, 30 11, 35 16 C33 22, 29 25, 25 24Z' fill='%23A9C39A' stroke='%236B4D38' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='38' r='3.5' fill='%23F2B6BE' stroke='%236B4D38' stroke-width='1.4'/%3E%3C/svg%3E");
+  bottom: 4px;
+  left: 5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none'%3E%3Cpath d='M8 44 C14 30, 24 22, 40 16' stroke='%235E402D' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 34 C10 28, 12 20, 22 22 C24 28, 22 33, 18 34Z' fill='%2387A87A' stroke='%235E402D' stroke-width='1.6'/%3E%3Cpath d='M28 24 C26 16, 33 11, 39 16 C37 23, 32 26, 28 24Z' fill='%23A8C49A' stroke='%235E402D' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='40' r='4' fill='%23D7858F' stroke='%235E402D' stroke-width='1.5'/%3E%3Ccircle cx='21' cy='43' r='3' fill='%23F2BC52' stroke='%235E402D' stroke-width='1.4'/%3E%3C/svg%3E");
 }
 
 .modal-card::after {
-  bottom: 6px;
-  right: 8px;
+  bottom: 4px;
+  right: 5px;
   transform: scaleX(-1);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M8 40 C12 28, 22 20, 36 16' stroke='%236B4D38' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 32 C10 26, 12 18, 20 20 C22 26, 20 31, 16 32Z' fill='%2389A87E' stroke='%236B4D38' stroke-width='1.6'/%3E%3Cpath d='M25 24 C23 16, 30 11, 35 16 C33 22, 29 25, 25 24Z' fill='%23A9C39A' stroke='%236B4D38' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='38' r='3.5' fill='%23F5C35E' stroke='%236B4D38' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none'%3E%3Cpath d='M8 44 C14 30, 24 22, 40 16' stroke='%235E402D' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 34 C10 28, 12 20, 22 22 C24 28, 22 33, 18 34Z' fill='%2387A87A' stroke='%235E402D' stroke-width='1.6'/%3E%3Cpath d='M28 24 C26 16, 33 11, 39 16 C37 23, 32 26, 28 24Z' fill='%23A8C49A' stroke='%235E402D' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='40' r='4' fill='%23F2BC52' stroke='%235E402D' stroke-width='1.5'/%3E%3Ccircle cx='21' cy='43' r='3' fill='%23D7858F' stroke='%235E402D' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+/* Winter Season Holly & Pine Corner Sprigs */
+.app-shell[data-season="winter"] .modal-card::before,
+.app-shell[data-season="winter"] .modal-card::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none'%3E%3Cpath d='M10 42 C14 28, 24 22, 38 18' stroke='%235E402D' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 34 C11 26, 16 19, 24 24 C24 30, 21 34, 16 34Z' fill='%236B8F6B' stroke='%235E402D' stroke-width='1.6'/%3E%3Cpath d='M28 26 C26 17, 34 13, 40 20 C37 26, 32 28, 28 26Z' fill='%2383A682' stroke='%235E402D' stroke-width='1.6'/%3E%3Ccircle cx='15' cy='39' r='3.8' fill='%23C95D68' stroke='%235E402D' stroke-width='1.4'/%3E%3Ccircle cx='22' cy='41' r='3.5' fill='%23D7727D' stroke='%235E402D' stroke-width='1.4'/%3E%3Ccircle cx='18' cy='45' r='2.8' fill='%23F2BC52' stroke='%235E402D' stroke-width='1.3'/%3E%3C/svg%3E");
+}
+
+/* Spring Season Sakura Blossom Corner Sprigs */
+.app-shell[data-season="spring"] .modal-card::before,
+.app-shell[data-season="spring"] .modal-card::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none'%3E%3Cpath d='M8 44 C15 32, 26 24, 40 16' stroke='%235E402D' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='34' r='6' fill='%23F6C5CE' stroke='%235E402D' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='34' r='2' fill='%23F2BC52'/%3E%3Ccircle cx='32' cy='22' r='5' fill='%23FAD8DF' stroke='%235E402D' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='22' r='1.8' fill='%23F2BC52'/%3E%3Cpath d='M24 38 C28 34, 34 35, 35 40 C30 42, 26 41, 24 38Z' fill='%239BC08E' stroke='%235E402D' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+/* Autumn Season Persimmon & Oak Corner Sprigs */
+.app-shell[data-season="autumn"] .modal-card::before,
+.app-shell[data-season="autumn"] .modal-card::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none'%3E%3Cpath d='M8 44 C15 31, 26 23, 40 16' stroke='%235E402D' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M17 34 C10 27, 14 18, 24 22 C26 28, 22 34, 17 34Z' fill='%23D58860' stroke='%235E402D' stroke-width='1.6'/%3E%3Cpath d='M28 24 C26 16, 34 11, 40 17 C38 23, 33 26, 28 24Z' fill='%23E3AD5B' stroke='%235E402D' stroke-width='1.6'/%3E%3Ccircle cx='15' cy='40' r='5' fill='%23E07A48' stroke='%235E402D' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 .modal-head {
-  background: linear-gradient(180deg, #FCECD1 0%, #F4DAB3 100%);
-  border-bottom: 2px solid var(--line-cocoa);
+  background: linear-gradient(180deg, #FBEAD0 0%, #F1D3A7 100%);
+  border-bottom: 2.2px solid var(--line-cocoa);
   border-radius: 16px 16px 10px 10px;
   padding: 12px 16px;
   margin-bottom: 14px;
@@ -608,9 +968,9 @@ button, input, select, textarea {
 
 .modal-head h2 {
   font-family: var(--font-display);
-  font-size: 29px;
+  font-size: 30px;
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.06;
   color: var(--ink-primary);
   margin: 0;
 }
@@ -621,33 +981,138 @@ button, input, select, textarea {
   margin-top: 2px;
 }
 
-/* Gazette / Newspaper & Celebration Postcards (Ref 16) */
+/* Ref 15 Cozy Split YES / NO Dialog */
+.yesno-modal-card {
+  width: min(410px, 92vw);
+  padding: 16px 18px 0;
+  overflow: hidden;
+}
+
+.yesno-body {
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink-primary);
+  text-align: center;
+  padding: 6px 8px 18px;
+  margin: 0;
+}
+
+.yesno-split-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 -18px;
+  border-top: 2.2px solid var(--line-cocoa);
+  background: var(--paper-warm);
+}
+
+.yesno-btn {
+  min-height: 48px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-ui-bold);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.yesno-yes {
+  border-right: 2px solid var(--line-cocoa);
+  background: linear-gradient(180deg, #F4FAEF 0%, #E0EED8 100%);
+  color: var(--accent-sage-deep);
+}
+
+.yesno-yes:hover {
+  background: linear-gradient(180deg, #EAF6E2 0%, #CEE5C1 100%);
+}
+
+.yesno-no {
+  background: linear-gradient(180deg, #FFF9F8 0%, #F9E5E7 100%);
+  color: var(--accent-rose-deep);
+}
+
+.yesno-no:hover {
+  background: linear-gradient(180deg, #FCECED 0%, #F4D2D6 100%);
+}
+
+/* --- 7. Folded Vintage Newspaper / Gazette Banners (Ref 16!) --- */
+.gazette-modal-card,
 .cafe-board-modal-card,
 .levelup-modal-card,
 .cat-tamed-modal-card {
-  background-color: var(--paper-newsprint);
+  background-color: var(--paper-newsprint) !important;
   background-image:
     repeating-linear-gradient(
       0deg,
       transparent,
-      transparent 27px,
-      rgba(107, 77, 56, 0.055) 27px,
-      rgba(107, 77, 56, 0.055) 28px
-    );
-  border: 2.5px solid var(--line-cocoa);
-  box-shadow: 6px 6px 0 #DFCAA9, 0 22px 48px rgba(54, 37, 25, 0.30);
+      transparent 26px,
+      rgba(94, 64, 45, 0.055) 26px,
+      rgba(94, 64, 45, 0.055) 27px
+    ) !important;
+  border: 2.6px solid var(--line-cocoa) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    6px 0 0 #E9DBC0,
+    8.5px 0 0 var(--line-cocoa),
+    13px 4px 0 #DFCEB0,
+    15.5px 4px 0 var(--line-cocoa),
+    0 24px 52px rgba(48, 32, 20, 0.36) !important;
+}
+
+.gazette-masthead {
+  border-top: 3px double var(--line-cocoa);
+  border-bottom: 3px double var(--line-cocoa);
+  padding: 8px 6px 6px;
+  margin-bottom: 12px;
+}
+
+.gazette-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gazette-paper-name {
+  font-family: var(--font-ui-bold);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+}
+
+.gazette-day-stamp {
+  font-family: var(--font-ui-bold);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border: 2px solid var(--line-cocoa);
+  border-radius: 8px;
+  background: var(--paper-base);
+  color: var(--ink-primary);
+}
+
+.gazette-sub-bar {
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1.4px solid var(--line-cocoa-mid);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  text-align: center;
+  letter-spacing: 0.03em;
 }
 
 .cafe-board-modal-card .modal-head {
   background: transparent;
   border-radius: 0;
-  border-top: 3px double var(--line-cocoa);
-  border-bottom: 3px double var(--line-cocoa);
-  padding: 10px 6px;
+  border-bottom: 2px dashed var(--line-cocoa-mid);
+  padding: 4px 4px 10px;
 }
 
 .study-dropzone {
-  background: rgba(255, 253, 247, 0.88);
+  background: rgba(255, 253, 247, 0.90);
   border: 2.2px dashed var(--line-cocoa-mid);
   border-radius: 18px;
 }
@@ -668,14 +1133,18 @@ input[type="password"] {
   font-family: var(--font-ui);
 }
 
-/* --- 7. Cozy Stationery Popovers (Ref 15) --- */
+/* --- 8. Cozy Stationery Popovers (Ref 15) --- */
 .pot-popover,
 .level-popover,
 .urgent-popover,
 .streak-popover,
 .light-popover,
 .music-popover {
-  background: var(--paper-base);
+  background-color: var(--paper-base);
+  background-image:
+    linear-gradient(rgba(148, 114, 84, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 114, 84, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
   border: 2.5px solid var(--line-cocoa);
   border-radius: 20px;
   box-shadow: var(--shadow-modal-sheet);
@@ -683,23 +1152,46 @@ input[type="password"] {
 }
 
 .popover-head {
-  background: linear-gradient(180deg, #FCECD1 0%, #F4DAB3 100%);
-  border-bottom: 1.8px dashed var(--line-cocoa-mid);
+  background: linear-gradient(180deg, #FBEAD0 0%, #F1D3A7 100%);
+  border-bottom: 2px dashed var(--line-cocoa-mid);
   border-radius: 16px 16px 8px 8px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   margin-bottom: 10px;
   font-family: var(--font-ui-bold);
   font-weight: 700;
   color: var(--ink-primary);
 }
 
-/* --- 8. Die-Cut Speech Bubbles, Banners & Toasts (Ref 13 + Ref 15) --- */
+/* --- 9. Die-Cut Speech Bubbles, Banners, Coasters & Toasts (Ref 13 + Ref 15) --- */
+.cafe-board-modal-body,
+.modal-footer {
+  padding-bottom: 14px;
+}
+
+.cafe-daily-board-hotspot .cafe-board-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 9px;
+}
+
+.cafe-daily-board-hotspot .cafe-board-pill img,
+.cafe-board-pill img.ui-ico {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0;
+}
+
 .pot-label,
 .cat-tag,
 .cafe-board-pill,
-.garden-bed-badge {
+.garden-bed-badge,
+.garden-bed-pill,
+.stove-pill,
+.cafe-guest-name {
   background: var(--paper-card);
-  border: 1.8px solid var(--line-cocoa);
+  border: 2px solid var(--line-cocoa);
   box-shadow: var(--shadow-sticker-sm);
   color: var(--ink-primary);
   font-family: var(--font-ui-bold);
@@ -707,9 +1199,46 @@ input[type="password"] {
   border-radius: var(--radius-pill);
 }
 
+/* Crisp Legible "+ Посадить" Die-Cut Coasters on Both Tablecloth & Bare Oak */
+.empty-coaster {
+  background: rgba(255, 251, 241, 0.94) !important;
+  border: 2px dashed var(--line-cocoa) !important;
+  box-shadow: 0 0 0 2.5px rgba(255, 253, 247, 0.92), 0 4px 10px rgba(74, 53, 37, 0.22) !important;
+  color: var(--ink-primary) !important;
+  font-family: var(--font-ui-bold) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  min-width: 82px;
+  min-height: 30px;
+  padding: 3px 10px;
+}
+
+.planter-slot:hover .empty-coaster {
+  background: var(--accent-honey-soft) !important;
+  border-style: solid !important;
+  border-color: var(--accent-honey-deep) !important;
+}
+
+.garden-bed-empty-mound {
+  background: rgba(255, 251, 241, 0.92) !important;
+  border: 2px dashed var(--line-cocoa) !important;
+  box-shadow: 0 0 0 2.5px rgba(255, 253, 247, 0.86), 0 4px 10px rgba(58, 36, 20, 0.26) !important;
+  color: var(--ink-primary) !important;
+  font-family: var(--font-ui-bold) !important;
+}
+
+/* Always-clean Cat Name Tag slightly tucked at paws so it NEVER dips near bottom HUD */
+.cat-tag {
+  margin-top: -10px !important;
+  padding: 2px 9px !important;
+  font-size: 11.5px !important;
+  opacity: 0.96 !important;
+  transform: translateY(0) !important;
+}
+
 .toast {
   background: var(--paper-base);
-  border: 2px solid var(--line-cocoa);
+  border: 2.2px solid var(--line-cocoa);
   border-radius: 16px;
   box-shadow: var(--shadow-sticker);
   color: var(--ink-primary);
@@ -718,15 +1247,47 @@ input[type="password"] {
 
 .cafe-visitor-banner,
 .preview-banner {
-  background: linear-gradient(180deg, #FFFDF6 0%, #FAF0DC 100%);
-  border: 2px solid var(--line-cocoa);
+  background: linear-gradient(180deg, #FFFDF6 0%, #F8EBD4 100%);
+  border: 2.4px solid var(--line-cocoa);
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-sticker);
+  box-shadow: var(--shadow-wood-plaque);
   color: var(--ink-primary);
   font-family: var(--font-ui-bold);
 }
 
-/* --- 9. Grounded Contact Shadows & Greenhouse v3 Bottom-Center Anchors --- */
+/* --- 10. Block 1: Grounded Contact Shadows, Diegetic Decor & Greenhouse Table Lock --- */
+.cat-spot {
+  transform-origin: bottom center;
+}
+
+.cat-spot::before {
+  content: '';
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(74, 50, 32, 0.30) 0%, rgba(74, 50, 32, 0.12) 55%, rgba(74, 50, 32, 0) 76%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.planter-slot::before {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84%;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(74, 50, 32, 0.28) 0%, rgba(74, 50, 32, 0.10) 58%, rgba(74, 50, 32, 0) 78%);
+  pointer-events: none;
+  z-index: -1;
+}
+
 .cat-spot img,
 .hero-layer img {
   filter: var(--scene-sprite-filter) var(--shadow-contact-pet);
@@ -737,7 +1298,51 @@ input[type="password"] {
   filter: var(--scene-sprite-filter) var(--shadow-contact-pet);
 }
 
-/* Grounded Greenhouse v3 Modular Props (bottom-center anchor + soft warm contact shadow, ZERO shelf drift!) */
+/* Diegetic Clickable Room Props (Ref 12 — tappable without hover-only requirement!) */
+.diegetic-hotspot {
+  position: absolute;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.diegetic-hotspot-pill {
+  background: rgba(255, 251, 241, 0.94);
+  border: 1.8px solid var(--line-cocoa);
+  box-shadow: var(--shadow-sticker-sm);
+  border-radius: var(--radius-pill);
+  padding: 2px 9px;
+  font-family: var(--font-ui-bold);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.diegetic-hotspot:hover .diegetic-hotspot-pill,
+.diegetic-hotspot:focus-visible .diegetic-hotspot-pill {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Grounded Greenhouse v3 Modular Props (bottom-center anchor + soft warm contact shadow!) */
 .decor-prop.gh2-grounded {
   transform: translateX(-50%);
   transform-origin: bottom center;
@@ -749,7 +1354,6 @@ input[type="password"] {
   filter: var(--shadow-contact-prop) !important;
 }
 
-/* Calibrated Greenhouse v3 Furniture & Starter Surfaces (measured on 1344x756 shell + trimmed PNGs) */
 .decor-prop.gh2-furn-cabinet {
   left: 10.2%;
   bottom: 0.0%;
@@ -772,9 +1376,10 @@ input[type="password"] {
   z-index: 4;
 }
 
+/* Bare Oak Table calibrated 1:1 with greenhouse-bg.jpg & tablecloths (ZERO leg collision!) */
 .decor-prop.gh2-furn-table {
-  left: 63.8%;
-  bottom: -4.8%;
+  left: 64.0%;
+  bottom: -32.5%;
   top: auto;
   width: 45.6%;
   height: auto;
@@ -783,7 +1388,6 @@ input[type="password"] {
   z-index: 7;
 }
 
-/* Cabinet Top Cornice & Shelves (bottom-center locked directly onto wood planes!) */
 .decor-prop.gh2-starter-cab-top {
   left: 9.0%;
   bottom: 61.5%;
@@ -874,7 +1478,6 @@ input[type="password"] {
   z-index: 5;
 }
 
-/* Bench Side-Table Pots & Cushion/Pillows (flush on wooden seat & side cabinet!) */
 .decor-prop.gh2-starter-side-pots {
   left: 62.1%;
   bottom: 37.8%;
@@ -897,7 +1500,6 @@ input[type="password"] {
   z-index: 5;
 }
 
-/* Foreground corner foliage (stays cleanly at edges without colliding with cabinet basket!) */
 .fg-decor-layer .gh2-starter-fg-left {
   position: absolute;
   left: 5.6%;
@@ -924,9 +1526,101 @@ input[type="password"] {
   pointer-events: none;
 }
 
-/* --- 10. Night Mode Warm Cream UI Adaptation (#FAF3E6 on Cozy Twilight) --- */
+/* --- 11. Block 5: True 2-Layer Night & Rain Lighting (Ref 18 + Ref 19!) --- */
+/* Layer 1: Atmospheric Cool Indigo-Plum Dusk Multiply (NEVER flat grey or #000!) */
+.scene-stage.home-mood-starry,
+.scene-stage.theme-midnight_fireflies,
+.scene-stage.room-theme-midnight_fireflies {
+  --scene-light-filter: brightness(0.84) saturate(1.02) contrast(1.04);
+  --scene-sprite-filter: brightness(0.88) saturate(1.02) contrast(1.02);
+  --scene-wash-bg: radial-gradient(
+    ellipse 86% 80% at 50% 48%,
+    rgba(64, 72, 134, 0.36) 0%,
+    rgba(46, 52, 108, 0.56) 54%,
+    rgba(30, 34, 82, 0.76) 100%
+  );
+}
+
+/* Rain Mode Layer 1: Cool Misty Slate-Teal Multiply (replaces flat dull wash!) */
+.scene-stage.theme-storm_cozy,
+.scene-stage.room-theme-storm_cozy {
+  --scene-light-filter: brightness(0.92) saturate(0.92) contrast(1.03);
+  --scene-sprite-filter: brightness(0.94) saturate(0.96);
+  --scene-wash-bg: radial-gradient(
+    ellipse 88% 82% at 50% 46%,
+    rgba(116, 150, 178, 0.20) 0%,
+    rgba(74, 104, 134, 0.36) 62%,
+    rgba(52, 74, 106, 0.50) 100%
+  );
+}
+
+.scene-stage.theme-storm_cozy .scene-light-wash,
+.scene-stage.room-theme-storm_cozy .scene-light-wash {
+  mix-blend-mode: multiply;
+}
+
+/* Enhanced Carved Shadow Layer */
+.scene-stage.cozy-lamps-lit.home-mood-starry .lamp-shadow-layer,
+.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-shadow-layer,
+.scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .lamp-shadow-layer {
+  background: radial-gradient(
+    ellipse 74% 70% at 50% 48%,
+    rgba(34, 38, 84, 0.04) 24%,
+    rgba(28, 32, 76, 0.30) 64%,
+    rgba(22, 24, 62, 0.52) 100%
+  );
+}
+
+/* Layer 2: Radiant Warm Amber-Honey Pools & Rim Light ABOVE Twilight Multiply (Ref 18 + Ref 19!) */
+.scene-stage.cozy-lamps-lit .lamp-warm-layer {
+  mix-blend-mode: soft-light;
+  opacity: 1;
+}
+
+.scene-stage.cozy-lamps-lit .lamp-glow-layer {
+  mix-blend-mode: screen;
+  opacity: 1;
+}
+
+.scene-stage.cozy-lamps-lit.home-mood-starry .lamp-glow-layer,
+.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-glow-layer,
+.scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .lamp-glow-layer {
+  filter: saturate(1.16) brightness(1.06);
+}
+
+.scene-stage.cozy-lamps-lit.home-mood-starry .warm-light-pool,
+.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .warm-light-pool {
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(255, 224, 138, 0.96) 0%,
+    rgba(255, 178, 76, 0.80) 26%,
+    rgba(244, 128, 44, 0.46) 50%,
+    rgba(224, 92, 24, 0.18) 68%,
+    rgba(210, 74, 18, 0) 78%
+  );
+}
+
+/* Luminous Golden Dust Motes / Fireflies in Night Mode (Ref 18!) */
+.scene-stage.home-mood-starry .mote,
+.scene-stage.theme-midnight_fireflies .mote,
+.scene-stage.room-theme-midnight_fireflies .mote {
+  background: radial-gradient(circle, #FFF6D0 0%, #FFC45E 48%, rgba(255, 168, 56, 0) 100%) !important;
+  box-shadow: 0 0 10px 3px rgba(255, 198, 92, 0.65) !important;
+  z-index: 21;
+}
+
+/* Night UI Adaptation (#FAF3E6 Warm Cream on Cozy Twilight) */
 .app-shell.night-ui .brand-badge,
 .app-shell.night-ui .brand-badge-btn,
+.app-shell.night-ui .hud-task-toggle,
+.app-shell.night-ui .hud-task-paper {
+  background: linear-gradient(180deg, #4B3C5C 0%, #372B47 100%);
+  border-color: var(--line-night-gold);
+  box-shadow: 0 3px 0 rgba(18, 14, 30, 0.72), 0 0 0 2.5px rgba(250, 243, 230, 0.24), 0 8px 22px rgba(8, 8, 24, 0.48);
+  color: var(--ink-night);
+}
+
+.app-shell.night-ui .brand-text,
+.app-shell.night-ui .hud-task-list,
 .app-shell.night-ui .currency-pill,
 .app-shell.night-ui .boost-pill,
 .app-shell.night-ui .break-pill,
@@ -935,25 +1629,34 @@ input[type="password"] {
 .app-shell.night-ui .urgent-hud-btn {
   background: var(--paper-night);
   border-color: var(--line-night-gold);
-  box-shadow: 0 0 0 2px rgba(250, 243, 230, 0.22), 0 6px 18px rgba(10, 10, 24, 0.42);
+  box-shadow: 0 2.5px 0 rgba(18, 14, 30, 0.68), 0 0 0 2px rgba(250, 243, 230, 0.22), 0 6px 18px rgba(10, 10, 24, 0.42);
   color: var(--ink-night);
 }
 
 .app-shell.night-ui .brand-text h1,
 .app-shell.night-ui .currency-value,
 .app-shell.night-ui .boost-label,
-.app-shell.night-ui .streak-hud-btn {
+.app-shell.night-ui .streak-hud-btn,
+.app-shell.night-ui .hud-task-head,
+.app-shell.night-ui .hud-task-row {
   color: var(--ink-night);
+}
+
+.app-shell.night-ui .hud-task-row {
+  background: rgba(66, 56, 86, 0.85);
+  border-color: rgba(246, 206, 126, 0.30);
 }
 
 .app-shell.night-ui .currency-sub,
 .app-shell.night-ui .boost-timer,
-.app-shell.night-ui .xp-text {
+.app-shell.night-ui .xp-text,
+.app-shell.night-ui .hud-season-pill {
   color: var(--ink-night-soft);
 }
 
+.app-shell.night-ui .hud-season-pill,
 .app-shell.night-ui .level-pill {
-  background: rgba(245, 195, 94, 0.22);
+  background: rgba(245, 195, 94, 0.20);
   border-color: var(--line-night-gold);
   color: var(--ink-night);
 }
@@ -962,15 +1665,15 @@ input[type="password"] {
 .app-shell.night-ui .dock-tools {
   background: var(--paper-night-wood);
   border-color: var(--line-night-gold);
-  box-shadow: 0 4px 0 rgba(22, 18, 34, 0.72), 0 0 0 2px rgba(250, 243, 230, 0.18), 0 10px 26px rgba(8, 8, 22, 0.48);
+  box-shadow: 0 4px 0 rgba(20, 16, 32, 0.78), 0 0 0 2.5px rgba(250, 243, 230, 0.20), 0 10px 26px rgba(8, 8, 22, 0.50);
 }
 
 .app-shell.night-ui .zone-tab,
 .app-shell.night-ui .tool-btn {
   background: var(--paper-night-card);
-  border-color: rgba(246, 206, 126, 0.28);
+  border-color: rgba(246, 206, 126, 0.32);
   color: var(--ink-night);
-  box-shadow: 0 2px 0 rgba(16, 13, 28, 0.55);
+  box-shadow: 0 2px 0 rgba(16, 13, 28, 0.58);
 }
 
 .app-shell.night-ui .zone-tab.active,
@@ -980,20 +1683,8 @@ input[type="password"] {
   color: var(--ink-night);
 }
 
-/* Enhanced 2-Layer Night Lighting Warm-vs-Cool Contrast (Ref 18 + Ref 19) */
-.scene-stage.cozy-lamps-lit.home-mood-starry .lamp-shadow-layer,
-.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-shadow-layer {
-  background: radial-gradient(ellipse 74% 70% at 50% 48%, rgba(30, 42, 78, 0) 30%, rgba(26, 38, 74, 0.24) 68%, rgba(20, 28, 60, 0.42) 100%);
-}
-
-.scene-stage.cozy-lamps-lit.home-mood-starry .lamp-warm-layer,
-.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-warm-layer {
-  opacity: 1;
-  filter: saturate(1.12);
-}
-
-/* --- 11. Responsive Landscape Tablet (1024x768) Ergonomics — Zero Overflow, >=44px Tap Targets --- */
-@media (max-width: 1240px) {
+/* --- 12. Responsive Landscape Tablet (1024x768) Ergonomics — ZERO Overflow, >=44px Touch! --- */
+@media (max-width: 1280px) {
   .top-hud {
     padding: 8px 8px 0;
     gap: 5px;
@@ -1006,8 +1697,8 @@ input[type="password"] {
 
   .brand-badge,
   .brand-badge-btn {
-    padding: 4px 8px 4px 6px;
-    gap: 6px;
+    padding: 3px 6px 3px 5px;
+    gap: 5px;
     min-height: 44px;
   }
 
@@ -1016,17 +1707,21 @@ input[type="password"] {
     height: 24px;
   }
 
+  .brand-text {
+    padding: 2px 7px 3px;
+  }
+
   .brand-text h1 {
-    font-size: 17px;
-    margin-bottom: 1px;
+    font-size: 18px;
+  }
+
+  .hud-season-pill,
+  .xp-text {
+    display: none;
   }
 
   .xp-track {
-    width: 48px;
-  }
-
-  .xp-text {
-    display: none;
+    width: 46px;
   }
 
   .level-pill {
@@ -1047,14 +1742,14 @@ input[type="password"] {
   .currency-pill,
   .boost-pill,
   .break-pill {
-    padding: 4px 6px 4px 5px;
+    padding: 4px 7px 4px 5px;
     gap: 4px;
     min-height: 44px;
   }
 
   .currency-img {
-    width: 18px;
-    height: 18px;
+    width: 21px;
+    height: 21px;
   }
 
   .currency-sub,
@@ -1071,15 +1766,15 @@ input[type="password"] {
   }
 
   .btn-primary.study-cta {
-    padding: 4px 8px;
+    padding: 4px 9px;
     font-size: 11.5px;
     min-height: 44px;
     gap: 4px;
   }
 
   .cta-sun-icon {
-    width: 16px;
-    height: 16px;
+    width: 19px;
+    height: 19px;
   }
 
   .streak-hud-btn {
@@ -1093,34 +1788,48 @@ input[type="password"] {
     height: 44px;
     min-width: 44px;
     min-height: 44px;
-    font-size: 16px;
+  }
+
+  .ui-ico-hud {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hud-task-board {
+    left: 8px;
+    top: 82px;
   }
 
   .bottom-dock {
-    padding: 0 8px 10px;
+    padding: 0 6px 8px;
     gap: 5px;
   }
 
   .dock-zones,
   .dock-tools {
     padding: 3px 4px;
-    gap: 3px;
-    border-radius: 17px;
+    gap: 2.5px;
+    border-radius: 16px;
   }
 
   .zone-tab,
   .tool-btn {
-    padding: 4px 6.5px;
-    font-size: 11px;
-    letter-spacing: -0.015em;
+    padding: 4px 5.5px;
+    font-size: 10.5px;
+    letter-spacing: -0.02em;
     min-height: 44px;
     gap: 3px;
-    border-radius: 12px;
+    border-radius: 11px;
+  }
+
+  .ui-ico-dock {
+    width: 17px;
+    height: 17px;
   }
 
   .mini-badge,
   .zone-paws {
     padding: 1px 4px;
-    font-size: 9.5px;
+    font-size: 9px;
   }
 }

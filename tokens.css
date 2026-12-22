@@ -1,6 +1,6 @@
 /* ==========================================================================
    SunGreenhouse — Unified Design Tokens & Local Fonts (Style Bible v12)
-   Source of truth: GEMINI.md + docs/style-bible/style-bible.md
+   Single Source of Truth: GEMINI.md + docs/style-bible/style-bible.md
    ========================================================================== */
 
 /* --- Local Offline-First Cyrillic Fonts (assets/fonts/) --- */
@@ -48,8 +48,9 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
 }
 
+/* Display script aliases mapped cleanly to local Cyrillic calligraphy fonts */
 @font-face {
-  font-family: 'Great Vibes';
+  font-family: 'Fet';
   src: url('./assets/fonts/GreatVibes-400-cyrillic.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
@@ -58,7 +59,7 @@
 }
 
 @font-face {
-  font-family: 'Great Vibes';
+  font-family: 'Fet';
   src: url('./assets/fonts/GreatVibes-400-latin.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
@@ -67,7 +68,7 @@
 }
 
 @font-face {
-  font-family: 'Marck Script';
+  font-family: 'Sacramento Cyrillic';
   src: url('./assets/fonts/MarckScript-400-cyrillic.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
@@ -76,7 +77,7 @@
 }
 
 @font-face {
-  font-family: 'Marck Script';
+  font-family: 'Sacramento Cyrillic';
   src: url('./assets/fonts/MarckScript-400-latin.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
@@ -86,88 +87,94 @@
 
 :root {
   /* --- Typography --- */
-  --font-ui: 'Excalifont', 'Shantell Sans', sans-serif;
-  --font-ui-bold: 'Shantell Sans', 'Excalifont', sans-serif;
-  --font-display: 'Fet', 'Great Vibes', 'Marck Script', cursive;
-  --font-postcard: 'Sacramento Cyrillic', 'Marck Script', 'Great Vibes', cursive;
+  --font-ui: 'Excalifont', 'Shantell Sans', cursive, sans-serif;
+  --font-ui-bold: 'Shantell Sans', 'Excalifont', cursive, sans-serif;
+  --font-display: 'Fet', 'Sacramento Cyrillic', cursive;
+  --font-postcard: 'Sacramento Cyrillic', 'Fet', cursive;
 
   /* --- Warm Ink (Never pure #000000) --- */
   --ink-primary: #4A3525;
-  --ink-secondary: #6F5340;
-  --ink-muted: #8E725C;
+  --ink-secondary: #6E513D;
+  --ink-muted: #8E715B;
   --ink-night: #FAF3E6;
   --ink-night-soft: #E5D6BF;
 
-  /* --- Paper, Parchment & Wood Surfaces --- */
-  --paper-base: #FFFBF2;
+  /* --- Tactile Wood, Leather, Parchment & Paper Surfaces (Ref 13 + Ref 14 + Ref 15) --- */
+  --paper-base: #FFFBF1;
   --paper-card: #FFFDF7;
   --paper-warm: #FAF0DC;
   --paper-journal: #F8EED8;
-  --paper-newsprint: #F5ECDA;
-  --paper-kraft: #E9D3B4;
-  --paper-wood: #DFC39F;
-  --paper-wood-deep: #C4A27B;
-  --paper-mat: #EFE3CE;
-  --paper-night: rgba(43, 37, 56, 0.92);
-  --paper-night-card: rgba(56, 48, 72, 0.94);
-  --paper-night-wood: rgba(65, 53, 76, 0.94);
+  --paper-journal-edge: #ECDAC0;
+  --paper-newsprint: #F4EAD6;
+  --paper-kraft: #E5CCAA;
+  --wood-light: #E2C39C;
+  --wood-mid: #CFA679;
+  --wood-deep: #B08356;
+  --wood-trim: #8C613D;
+  --leather-spine: #6B4934;
+  --leather-deep: #533625;
+  --paper-mat: #E9DAC1;
+  --paper-night: rgba(44, 38, 60, 0.94);
+  --paper-night-card: rgba(58, 50, 76, 0.95);
+  --paper-night-wood: rgba(68, 54, 74, 0.95);
 
-  /* --- Hand-Drawn Borders & Sticker Rims --- */
-  --line-cocoa: #6B4D38;
-  --line-cocoa-mid: rgba(107, 77, 56, 0.52);
-  --line-cocoa-soft: rgba(107, 77, 56, 0.28);
-  --line-cocoa-faint: rgba(107, 77, 56, 0.14);
-  --line-white-sticker: rgba(255, 253, 247, 0.96);
-  --line-night-gold: rgba(246, 206, 126, 0.44);
+  /* --- Hand-Drawn Cocoa Outlines & Die-Cut White Sticker Rims --- */
+  --line-cocoa: #5E402D;
+  --line-cocoa-mid: rgba(94, 64, 45, 0.56);
+  --line-cocoa-soft: rgba(94, 64, 45, 0.30);
+  --line-cocoa-faint: rgba(94, 64, 45, 0.14);
+  --line-white-sticker: #FFFDF7;
+  --line-night-gold: rgba(246, 206, 126, 0.48);
 
-  /* --- Botanical & Bookmark Accents (Watercolor Saturation, Zero Neon) --- */
-  --accent-honey: #F5C35E;
-  --accent-honey-top: #FBE29B;
-  --accent-honey-deep: #A66E24;
+  /* --- Botanical & Bookmark Ribbon Accents (Watercolor Saturation, Zero Neon) --- */
+  --accent-honey: #F2BC52;
+  --accent-honey-top: #FBE39E;
+  --accent-honey-deep: #9F6822;
   --accent-honey-soft: #FFF2D1;
 
-  --accent-sage: #89A87E;
-  --accent-sage-deep: #4A6A42;
-  --accent-sage-soft: #E6F0E1;
+  --accent-sage: #87A87A;
+  --accent-sage-deep: #486840;
+  --accent-sage-soft: #E7F1E2;
 
-  --accent-rose: #D98A92;
-  --accent-rose-deep: #964B55;
-  --accent-rose-soft: #FCEAEc;
+  --accent-rose: #D7858F;
+  --accent-rose-deep: #924852;
+  --accent-rose-soft: #FCEAED;
 
-  --accent-sky: #8EB4CC;
-  --accent-sky-deep: #436D87;
-  --accent-sky-soft: #E4F0F7;
+  --accent-sky: #83ACC4;
+  --accent-sky-deep: #406982;
+  --accent-sky-soft: #E5F1F8;
 
-  --accent-lavender: #B59ECC;
-  --accent-lavender-deep: #684E82;
+  --accent-lavender: #AE97C7;
+  --accent-lavender-deep: #644A7E;
   --accent-lavender-soft: #F1EAF7;
 
-  --accent-terracotta: #D68A62;
+  --accent-terracotta: #D58860;
   --accent-terracotta-soft: #FBECE3;
 
-  /* --- Layered Paper Shadows & Grounded Contact Shadows --- */
-  --shadow-sticker: 0 0 0 3px var(--line-white-sticker), 0 5px 14px rgba(74, 53, 37, 0.17);
-  --shadow-sticker-sm: 0 0 0 2.5px var(--line-white-sticker), 0 3px 9px rgba(74, 53, 37, 0.15);
-  --shadow-paper-stack: 0 3px 0 #E4D0B4, 0 8px 18px rgba(74, 53, 37, 0.12);
-  --shadow-modal-sheet: 0 6px 0 #DFCAA9, 0 20px 48px rgba(54, 37, 25, 0.30);
-  --shadow-wood-tray: 0 4px 0 #B5926B, 0 0 0 3px var(--line-white-sticker), 0 10px 24px rgba(74, 53, 37, 0.18);
-  --shadow-btn-3d: 0 3px 0 #9B692D, 0 0 0 3px var(--line-white-sticker), 0 8px 18px rgba(74, 53, 37, 0.18);
-  --shadow-contact-prop: drop-shadow(0 5px 3px rgba(74, 53, 37, 0.24));
-  --shadow-contact-pet: drop-shadow(0 6px 5px rgba(74, 53, 37, 0.26));
+  /* --- Layered Wooden/Sticker Shadows & Grounded Contact Shadows --- */
+  --shadow-sticker: 0 0 0 3px var(--line-white-sticker), 0 5px 14px rgba(74, 53, 37, 0.20);
+  --shadow-sticker-sm: 0 0 0 2.5px var(--line-white-sticker), 0 3px 9px rgba(74, 53, 37, 0.16);
+  --shadow-wood-plaque: 0 3px 0 var(--wood-trim), 0 0 0 3px var(--line-white-sticker), 0 8px 18px rgba(62, 42, 28, 0.22);
+  --shadow-wood-tray: 0 4px 0 var(--wood-trim), 0 0 0 3.5px var(--line-white-sticker), 0 10px 24px rgba(62, 42, 28, 0.24);
+  --shadow-paper-stack: 0 3px 0 #DFC9AA, 0 8px 18px rgba(74, 53, 37, 0.14);
+  --shadow-modal-sheet: 0 6px 0 #D9C09E, 0 22px 50px rgba(52, 35, 24, 0.34);
+  --shadow-btn-3d: 0 3.5px 0 #9A6525, 0 0 0 3px var(--line-white-sticker), 0 8px 18px rgba(74, 53, 37, 0.22);
+  --shadow-contact-prop: drop-shadow(0 5px 3px rgba(74, 53, 37, 0.26));
+  --shadow-contact-pet: drop-shadow(0 6px 5px rgba(74, 53, 37, 0.28));
 
   /* --- Radii & Ergonomics (Desktop + Landscape Tablet >= 44px) --- */
   --radius-xs: 10px;
   --radius-sm: 14px;
   --radius-md: 18px;
-  --radius-lg: 24px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
   --touch-min: 44px;
 
   /* --- Legacy Aliases (100% Backwards Compatible with style.css) --- */
   --cream: var(--paper-base);
-  --cream-glass: rgba(255, 251, 242, 0.95);
+  --cream-glass: rgba(255, 251, 241, 0.96);
   --cream-strong: rgba(255, 253, 247, 0.98);
-  --blush: #F0C4C9;
+  --blush: #EFC1C7;
   --blush-soft: var(--accent-rose-soft);
   --rose-deep: var(--accent-rose-deep);
   --sage: var(--accent-sage);

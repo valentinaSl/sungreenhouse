@@ -414,7 +414,7 @@
       id: 'peach',
       name: 'Персик',
       title: 'Рыжий соня в шапочке-акуле',
-      img: './assets/cat-peach.png?v=98',
+      img: './assets/cat-peach.png?v=162',
       sadImg: './assets/cat-peach-sad.png?v=98',
       sleepImg: './assets/cat-peach-sleep.png?v=130',
       spot: { left: '75.5%', bottom: '30.2%', width: '9.4%' },
@@ -434,7 +434,7 @@
       name: 'Зефирка',
       female: true,
       title: 'Белоснежка в розовом чепчике',
-      img: './assets/cat-zefir.png?v=98',
+      img: './assets/cat-zefir.png?v=162',
       sadImg: './assets/cat-zefir-sad.png?v=98',
       sleepImg: './assets/cat-zefir-sleep.png?v=130',
       spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
@@ -453,7 +453,7 @@
       id: 'baron',
       name: 'Барон',
       title: 'Шоколадный интеллигент в очках',
-      img: './assets/cat-baron.png?v=98',
+      img: './assets/cat-baron.png?v=162',
       sadImg: './assets/cat-baron-sad.png?v=98',
       sleepImg: './assets/cat-baron-sleep.png?v=130',
       spot: { left: '24.8%', bottom: '15.8%', width: '8.0%' },
@@ -473,7 +473,7 @@
       name: 'Маффин',
       chestTier: 'wood',
       title: 'Трёхцветный гурман в берете',
-      img: './assets/cat-muffin.png?v=98',
+      img: './assets/cat-muffin.png?v=162',
       sadImg: './assets/cat-muffin-sad.png?v=98',
       sleepImg: './assets/cat-muffin-sleep.png?v=130',
       spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
@@ -494,7 +494,7 @@
       female: true,
       chestTier: 'wood',
       title: 'Полосатая садовница в панамке',
-      img: './assets/cat-minty.png?v=98',
+      img: './assets/cat-minty.png?v=162',
       sadImg: './assets/cat-minty-sad.png?v=98',
       sleepImg: './assets/cat-minty-sleep.png?v=130',
       spot: { left: '25.5%', bottom: '13.5%', width: '8.6%' },
@@ -514,7 +514,7 @@
       name: 'Моти',
       chestTier: 'floral',
       title: 'Сиамский принц в клубничном чепчике',
-      img: './assets/cat-mochi.png?v=98',
+      img: './assets/cat-mochi.png?v=162',
       sadImg: './assets/cat-mochi-sad.png?v=98',
       sleepImg: './assets/cat-mochi-sleep.png?v=130',
       spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
@@ -534,7 +534,7 @@
       name: 'Уголёк',
       chestTier: 'floral',
       title: 'Пушистый сыщик в косынке',
-      img: './assets/cat-noir.png?v=98',
+      img: './assets/cat-noir.png?v=162',
       sadImg: './assets/cat-noir-sad.png?v=98',
       sleepImg: './assets/cat-noir-sleep.png?v=130',
       spot: { left: '23.0%', bottom: '18.5%', width: '7.6%' },
@@ -554,7 +554,7 @@
       name: 'Юзу',
       chestTier: 'sun',
       title: 'Солнечный король с мандаринкой',
-      img: './assets/cat-yuzu.png?v=98',
+      img: './assets/cat-yuzu.png?v=162',
       sadImg: './assets/cat-yuzu-sad.png?v=98',
       sleepImg: './assets/cat-yuzu-sleep.png?v=130',
       spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
@@ -575,7 +575,7 @@
       female: true,
       chestTier: 'sun',
       title: 'Звёздная чародейка в шляпке',
-      img: './assets/cat-stella.png?v=98',
+      img: './assets/cat-stella.png?v=162',
       sadImg: './assets/cat-stella-sad.png?v=98',
       sleepImg: './assets/cat-stella-sleep.png?v=130',
       spot: { left: '69.5%', bottom: '31.8%', width: '8.4%' },
@@ -595,7 +595,7 @@
       name: 'Матча',
       chestTier: 'wood',
       title: 'Чайный мечтатель в лягушачьем капюшоне',
-      img: './assets/cat-secret1.png?v=98',
+      img: './assets/cat-secret1.png?v=162',
       sadImg: './assets/cat-secret1-sad.png?v=98',
       sleepImg: './assets/cat-secret1-sleep.png?v=130',
       spot: { left: '22.0%', bottom: '6.5%', width: '8.4%' },
@@ -615,7 +615,7 @@
       female: true,
       chestTier: 'floral',
       title: 'Пушистая соня в овечьем чепчике',
-      img: './assets/cat-secret2.png?v=98',
+      img: './assets/cat-secret2.png?v=162',
       sadImg: './assets/cat-secret2-sad.png?v=98',
       sleepImg: './assets/cat-secret2-sleep.png?v=130',
       spot: { left: '79.5%', bottom: '27.5%', width: '8.2%' },
@@ -634,7 +634,7 @@
       name: 'Шмелик',
       chestTier: 'sun',
       title: 'Полосатый добряк в пчелином свитере',
-      img: './assets/cat-secret3.png?v=98',
+      img: './assets/cat-secret3.png?v=162',
       sadImg: './assets/cat-secret3-sad.png?v=98',
       sleepImg: './assets/cat-secret3-sleep.png?v=130',
       spot: { left: '38.5%', bottom: '11.5%', width: '8.8%' },
@@ -1127,38 +1127,40 @@
   // Perspective wooden potting table layouts (4 base pots spanning table + 5 expandable paid slots = full 3×3 grid!)
   // Verified against greenhouse-bg.jpg 5%-grid & pots_10_check.png (all 9 bases strictly inside wooden tabletop!)
   const POT_LAYOUTS = {
+    // Calibrated strictly onto the real diagonal upper surface of the Greenhouse table
+    // (100% inside both bare oak furn-table & all 3 tablecloths, bottom >= 14.2% clear of HUD!)
     diamond: [
-      { left: '48.2%', bottom: '27.2%', width: '5.9%', z: 14, pillTop: true },
-      { left: '60.8%', bottom: '27.8%', width: '5.9%', z: 14, pillTop: true },
-      { left: '61.2%', bottom: '10.6%', width: '6.5%', z: 16 },
-      { left: '75.4%', bottom: '13.6%', width: '6.5%', z: 17 },
-      { left: '54.4%', bottom: '19.4%', width: '6.2%', z: 15, pillTop: true },
-      { left: '68.0%', bottom: '21.0%', width: '6.2%', z: 15, pillTop: true },
-      { left: '54.5%', bottom: '27.5%', width: '5.9%', z: 14, pillTop: true },
-      { left: '61.2%', bottom: '20.2%', width: '6.2%', z: 15, pillTop: true },
-      { left: '68.3%', bottom: '12.1%', width: '6.5%', z: 17 }
+      { left: '47.6%', bottom: '27.4%', width: '5.8%', z: 14, pillTop: true },
+      { left: '57.6%', bottom: '29.0%', width: '5.8%', z: 14, pillTop: true },
+      { left: '59.8%', bottom: '15.0%', width: '6.3%', z: 16 },
+      { left: '75.8%', bottom: '18.2%', width: '6.3%', z: 17 },
+      { left: '53.6%', bottom: '21.2%', width: '6.0%', z: 15, pillTop: true },
+      { left: '67.4%', bottom: '23.6%', width: '6.0%', z: 15, pillTop: true },
+      { left: '52.6%', bottom: '28.2%', width: '5.8%', z: 14, pillTop: true },
+      { left: '60.6%', bottom: '22.4%', width: '6.1%', z: 15, pillTop: true },
+      { left: '67.8%', bottom: '16.6%', width: '6.3%', z: 17 }
     ],
     line: [
-      { left: '47.6%', bottom: '27.0%', width: '5.9%', z: 14, pillTop: true },
-      { left: '53.4%', bottom: '22.4%', width: '6.1%', z: 15, pillTop: true },
-      { left: '59.4%', bottom: '17.4%', width: '6.3%', z: 16, pillTop: true },
-      { left: '65.6%', bottom: '11.6%', width: '6.5%', z: 17 },
-      { left: '61.4%', bottom: '25.8%', width: '6.0%', z: 14, pillTop: true },
-      { left: '72.6%', bottom: '17.6%', width: '6.4%', z: 16 },
-      { left: '54.6%', bottom: '27.4%', width: '5.9%', z: 14, pillTop: true },
-      { left: '66.8%', bottom: '22.0%', width: '6.2%', z: 15, pillTop: true },
-      { left: '75.4%', bottom: '13.0%', width: '6.5%', z: 17 }
+      { left: '47.4%', bottom: '27.4%', width: '5.8%', z: 14, pillTop: true },
+      { left: '52.0%', bottom: '23.2%', width: '6.0%', z: 15, pillTop: true },
+      { left: '56.4%', bottom: '19.0%', width: '6.2%', z: 16, pillTop: true },
+      { left: '60.8%', bottom: '15.0%', width: '6.3%', z: 17 },
+      { left: '57.6%', bottom: '28.8%', width: '5.8%', z: 14, pillTop: true },
+      { left: '66.4%', bottom: '23.4%', width: '6.1%', z: 16 },
+      { left: '52.6%', bottom: '28.2%', width: '5.8%', z: 14, pillTop: true },
+      { left: '71.4%', bottom: '20.8%', width: '6.2%', z: 16 },
+      { left: '76.0%', bottom: '18.0%', width: '6.3%', z: 17 }
     ],
     corners: [
-      { left: '47.6%', bottom: '27.4%', width: '5.9%', z: 14, pillTop: true },
-      { left: '60.8%', bottom: '28.0%', width: '5.9%', z: 14, pillTop: true },
-      { left: '60.6%', bottom: '10.6%', width: '6.5%', z: 16 },
-      { left: '75.8%', bottom: '14.0%', width: '6.5%', z: 17 },
-      { left: '53.8%', bottom: '19.6%', width: '6.2%', z: 15, pillTop: true },
-      { left: '68.8%', bottom: '21.4%', width: '6.2%', z: 15, pillTop: true },
-      { left: '54.2%', bottom: '27.7%', width: '5.9%', z: 14, pillTop: true },
-      { left: '61.3%', bottom: '20.4%', width: '6.2%', z: 15, pillTop: true },
-      { left: '68.2%', bottom: '12.3%', width: '6.5%', z: 17 }
+      { left: '47.2%', bottom: '27.6%', width: '5.8%', z: 14, pillTop: true },
+      { left: '57.8%', bottom: '29.2%', width: '5.8%', z: 14, pillTop: true },
+      { left: '59.6%', bottom: '14.8%', width: '6.3%', z: 16 },
+      { left: '76.6%', bottom: '18.0%', width: '6.3%', z: 17 },
+      { left: '53.2%', bottom: '21.2%', width: '6.0%', z: 15, pillTop: true },
+      { left: '67.6%', bottom: '23.6%', width: '6.0%', z: 15, pillTop: true },
+      { left: '52.5%', bottom: '28.4%', width: '5.8%', z: 14, pillTop: true },
+      { left: '60.6%', bottom: '22.4%', width: '6.1%', z: 15, pillTop: true },
+      { left: '68.0%', bottom: '16.4%', width: '6.3%', z: 17 }
     ]
   };
 
@@ -1408,19 +1410,19 @@
     // --- Персик ---
     { id: 'peach_wreath',     catId: 'peach',  group: 'signature', name: 'Персиковый веночек',         icon: '🍑', price: 210, img: './assets/cat-look-peach_wreath.png?v=137',     desc: 'Нежный веночек из цветов персика и мини-персика, врисованный прямо в рыжую шёрстку Персика.' },
     { id: 'peach_starfish',   catId: 'peach',  group: 'signature', name: 'Морская звёздочка на капюшон',icon: '⭐', price: 240, img: './assets/cat-look-peach_starfish.png?v=137',   desc: 'Коралловая морская звёздочка с жемчужинкой, аккуратно пришитая на его вязаную шапочку-акулу.' },
-    { id: 'peach_xmas',       catId: 'peach',  group: 'holiday',   name: 'Новогодний колпачок Персика', icon: '🎄', price: 260, img: './assets/cat-look-peach_xmas.png?v=137',       desc: 'Уютный вязаный красно-кремовый колпачок с помпоном и зимний шарфик для самого сонного котика.' },
+    { id: 'peach_xmas',       catId: 'peach',  group: 'holiday',   name: 'Новогодний колпачок Персика', icon: '🎄', price: 260, img: './assets/cat-look-peach_xmas.png?v=162',       desc: 'Уютный вязаный красно-кремовый колпачок с помпоном и зимний шарфик для самого сонного котика.' },
     { id: 'peach_bow',        catId: 'peach',  group: 'classic',   name: 'Нежный розовый бантик',       icon: '🎀', price: 150, img: './assets/cat-look-peach_bow.png?v=137',        desc: 'Пудрово-розовый шёлковый бантик за рыжим ушком Персика.' },
 
     // --- Зефирка ---
     { id: 'zefir_peony',      catId: 'zefir',  group: 'signature', name: 'Пионовый бантик Зефирки',     icon: '🌸', price: 220, img: './assets/cat-look-zefir_peony.png?v=137',      desc: 'Пышный пудровый пион с лентами, вшитый в её розовый вязаный чепчик.' },
     { id: 'zefir_pearls',     catId: 'zefir',  group: 'signature', name: 'Жемчужная диадема',           icon: '🤍', price: 270, img: './assets/cat-look-zefir_pearls.png?v=137',     desc: 'Изящная жемчужная тиара с крошечными розочками и шёлковый бантик на шее.' },
-    { id: 'zefir_xmas',       catId: 'zefir',  group: 'holiday',   name: 'Зимний капюшон с мехом',      icon: '🎄', price: 260, img: './assets/cat-look-zefir_xmas.png?v=137',       desc: 'Мягкий ягодно-красный зимний капюшон с кремовым мехом и веточкой остролиста.' },
+    { id: 'zefir_xmas',       catId: 'zefir',  group: 'holiday',   name: 'Зимний капюшон с мехом',      icon: '🎄', price: 260, img: './assets/cat-look-zefir_xmas.png?v=162',       desc: 'Мягкий ягодно-красный зимний капюшон с кремовым мехом и веточкой остролиста.' },
     { id: 'zefir_crown',      catId: 'zefir',  group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 190, img: './assets/cat-look-zefir_crown.png?v=137',      desc: 'Нежный садовый веночек из ромашек с кремовым бантом на шее.' },
 
     // --- Барон ---
     { id: 'baron_cap',        catId: 'baron',  group: 'signature', name: 'Академическая шапочка',       icon: '🎓', price: 250, img: './assets/cat-look-baron_cap.png?v=137',        desc: 'Шоколадная бархатная конфедератка с золотой кисточкой для главного профессора оранжереи.' },
     { id: 'baron_tophat',     catId: 'baron',  group: 'signature', name: 'Цилиндр с веточкой лаванды',  icon: '🎩', price: 280, img: './assets/cat-look-baron_tophat.png?v=137',     desc: 'Винтажный фетровый цилиндр джентльмена с любимой лавандой Барона за лентой.' },
-    { id: 'baron_xmas',       catId: 'baron',  group: 'holiday',   name: 'Праздничный берет и шарфик',  icon: '🎄', price: 260, img: './assets/cat-look-baron_xmas.png?v=137',       desc: 'Клетчатый шотландский берет с остролистом и тёплый зимний шарфик под его мантию.' },
+    { id: 'baron_xmas',       catId: 'baron',  group: 'holiday',   name: 'Праздничный берет и шарфик',  icon: '🎄', price: 260, img: './assets/cat-look-baron_xmas.png?v=162',       desc: 'Клетчатый шотландский берет с остролистом и тёплый зимний шарфик под его мантию.' },
     { id: 'baron_crown',      catId: 'baron',  group: 'classic',   name: 'Ботанический веночек',        icon: '🌼', price: 190, img: './assets/cat-look-baron_crown.png?v=137',      desc: 'Уютный веночек из ромашек и листьев шалфея на ушках интеллигента.' },
 
     // --- Маффин ---
@@ -1456,7 +1458,7 @@
     // --- Стелла ---
     { id: 'stella_moon',      catId: 'stella', group: 'signature', name: 'Полумесяц чародейки',         icon: '🌙', price: 260, img: './assets/cat-look-stella_moon.png?v=137',      desc: 'Золотой месяц и подвеска-звёздочка, вплетенные прямо в её лавандовую шляпку.' },
     { id: 'stella_crystal',   catId: 'stella', group: 'signature', name: 'Лавандовый кристалл звёзд',   icon: '🔮', price: 290, img: './assets/cat-look-stella_crystal.png?v=137',   desc: 'Аметистовая звёздная диадема с золотыми искорками между мягкими ушками Стеллы.' },
-    { id: 'stella_xmas',      catId: 'stella', group: 'holiday',   name: 'Звёздный новогодний колпак',  icon: '🎄', price: 270, img: './assets/cat-look-stella_xmas.png?v=137',      desc: 'Сливовый вязаный колпак волшебницы в золотых звёздах с кремовым помпоном.' },
+    { id: 'stella_xmas',      catId: 'stella', group: 'holiday',   name: 'Звёздный новогодний колпак',  icon: '🎄', price: 270, img: './assets/cat-look-stella_xmas.png?v=162',      desc: 'Сливовый вязаный колпак волшебницы в золотых звёздах с кремовым помпоном.' },
     { id: 'stella_bow',       catId: 'stella', group: 'classic',   name: 'Шёлковый звёздный бантик',    icon: '🎀', price: 170, img: './assets/cat-look-stella_bow.png?v=137',       desc: 'Нежный сиренево-розовый шёлковый бант с золотой звёздочкой у ушка.' },
 
     // --- Матча (miso) ---
@@ -1513,13 +1515,14 @@
 
   // Verified grounded spots for the player's avatar in each of the 4 active rooms
   const HERO_ROOM_SPOTS = {
-    greenhouse: { left: '39.5%', bottom: '17.5%', width: '13.8%' },
-    ogorod:     { left: '27.0%', bottom: '20.5%', width: '13.4%' },
-    kitchen:    { left: '84.5%', bottom: '7.5%',  width: '16.8%' },
-    cafe:       { left: '45.8%', bottom: '19.5%', width: '14.0%' }
+    greenhouse: { left: '38.5%', bottom: '21.5%', width: '13.4%' },
+    ogorod:     { left: '27.0%', bottom: '21.5%', width: '13.4%' },
+    kitchen:    { left: '84.0%', bottom: '14.0%', width: '15.8%' },
+    cafe:       { left: '45.8%', bottom: '21.0%', width: '13.6%' }
   };
 
-  // Distinct cozy floor/furniture spots in each room so cats sit naturally, uniformly sized & never overlap (v96)
+  // Distinct cozy floor/furniture spots in each room so cats sit naturally, uniformly sized,
+  // clear of guests/furniture, with >= 20px breathing room above bottom HUD on 1440x900 & 1024x768!
   const MAX_CATS_PER_ROOM = 4;
   const MAX_FAV_CATS = 4;
   const CAT_GARDEN_ROOM = 'garden';
@@ -1528,36 +1531,36 @@
 
   const ROOM_CAT_SPOTS = {
     greenhouse: [
-      { left: '21.0%', bottom: '7.5%',  width: '8.5%' }, // Front-left warm floorboards near wooden cabinet
-      { left: '32.2%', bottom: '9.0%',  width: '8.4%' }, // Front-left-center floor (clear of avatar & slot 1)
-      { left: '68.0%', bottom: '30.8%', width: '7.5%' }, // Left side of plaid window bench
-      { left: '79.8%', bottom: '27.4%', width: '7.5%' }, // Right-center of plaid window bench (widely spaced)
-      { left: '25.5%', bottom: '21.5%', width: '7.6%' }, // Back-left sunlit floor near window
-      { left: '90.2%', bottom: '24.2%', width: '7.5%' }  // Far-right end of plaid window bench
+      { left: '70.5%', bottom: '32.0%', width: '7.5%' }, // Cozy plaid window bench (100% clear of heroine & bowls!)
+      { left: '82.0%', bottom: '28.0%', width: '7.5%' }, // Right-center of plaid window bench
+      { left: '44.5%', bottom: '13.5%', width: '7.6%' }, // Sunlit floorboards cleanly right of heroine
+      { left: '90.2%', bottom: '24.5%', width: '7.2%' }, // Far-right end of plaid window bench
+      { left: '29.2%', bottom: '25.5%', width: '7.2%' }, // Back-left sunlit floor by arched window
+      { left: '34.5%', bottom: '12.8%', width: '7.6%' }  // Front sunlit floorboards
     ],
     ogorod: [
       { left: '14.5%', bottom: '31.5%', width: '7.6%' }, // Cozy wooden garden bench
-      { left: '17.5%', bottom: '8.5%',  width: '8.5%' }, // Front-left warm cobblestone path
-      { left: '64.0%', bottom: '13.5%', width: '8.2%' }, // Grass & stepping stones between the two raised beds
-      { left: '36.5%', bottom: '8.0%',  width: '8.4%' }, // Center-left cobblestone walkway
+      { left: '19.5%', bottom: '14.5%', width: '8.2%' }, // Front-left warm cobblestone path (>=20px above HUD)
+      { left: '64.0%', bottom: '15.0%', width: '8.0%' }, // Grass & stepping stones between raised beds
+      { left: '36.5%', bottom: '14.5%', width: '8.2%' }, // Center-left cobblestone walkway
       { left: '77.5%', bottom: '39.0%', width: '7.2%' }, // Back grass path near garden arbor gate
       { left: '38.5%', bottom: '37.5%', width: '7.2%' }  // Sunlit threshold outside conservatory doors
     ],
     kitchen: [
-      { left: '20.0%', bottom: '8.8%',  width: '8.5%' }, // Cozy rug in front of oven
-      { left: '47.5%', bottom: '7.5%',  width: '8.5%' }, // Front floor beside kitchen island
-      { left: '63.5%', bottom: '9.5%',  width: '8.4%' }, // Center-right floor beside island
-      { left: '34.5%', bottom: '16.5%', width: '7.9%' }, // Sunlit floor right of oven
-      { left: '73.5%', bottom: '15.0%', width: '7.9%' }, // Warm floor left of hostess
-      { left: '25.0%', bottom: '23.0%', width: '7.5%' }  // Mid-left floor near cabinets
+      { left: '27.5%', bottom: '12.0%', width: '8.0%' }, // Dead-center on cozy braided rug in front of oven
+      { left: '45.5%', bottom: '14.5%', width: '8.1%' }, // Front floor beside kitchen island
+      { left: '64.5%', bottom: '14.8%', width: '8.1%' }, // Center-right floor beside island
+      { left: '34.5%', bottom: '22.0%', width: '7.8%' }, // Sunlit floor right of oven
+      { left: '74.0%', bottom: '18.5%', width: '7.8%' }, // Warm floor left of hostess
+      { left: '26.5%', bottom: '26.0%', width: '7.4%' }  // Mid-left floor near cabinets
     ],
     cafe: [
-      { left: '56.5%', bottom: '8.8%',  width: '8.5%' }, // Right on the cozy plaid floor cushion
-      { left: '67.5%', bottom: '8.5%',  width: '8.4%' }, // Warm floorboards right of cushion
-      { left: '42.5%', bottom: '7.5%',  width: '8.5%' }, // Front floor left of cushion (clear of avatar)
-      { left: '52.0%', bottom: '27.5%', width: '7.4%' }, // Back sunlit floor by middle window
-      { left: '93.0%', bottom: '14.5%', width: '7.8%' }, // Warm right nook by window
-      { left: '25.0%', bottom: '7.0%',  width: '8.5%' }  // Front-left floor near counter
+      { left: '24.5%', bottom: '15.0%', width: '8.2%' }, // Warm open floorboards in front of bakery counter
+      { left: '36.5%', bottom: '15.5%', width: '8.2%' }, // Sunlit center-left floor (100% clear of guests!)
+      { left: '13.5%', bottom: '17.0%', width: '8.0%' }, // Front-left floor near counter
+      { left: '49.5%', bottom: '14.5%', width: '7.9%' }, // Front-center floor safely left of seated guests
+      { left: '51.0%', bottom: '29.5%', width: '7.2%' }, // Back sunlit floor by middle window
+      { left: '92.0%', bottom: '17.0%', width: '7.6%' }  // Warm right nook by window
     ]
   };
 
@@ -1684,7 +1687,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #f4dfb4, #d29c68 62%, #a86f46 100%)',
       forCats: false,
       starter: true,
-      img: './assets/dish-tea.png?v=90',
+      img: './assets/dish-tea.png?v=162',
       ingredients: { lavender: 2 },
       cookSec: 25 * 60,
       sellCoins: 42,
@@ -1698,7 +1701,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #fff3f4, #f7c5ce 62%, #e692a6 100%)',
       forCats: false,
       chestTier: 'wood',
-      img: './assets/dish-tart.png?v=90',
+      img: './assets/dish-tart.png?v=162',
       ingredients: { strawberry: 2 },
       cookSec: 30 * 60,
       sellCoins: 72,
@@ -1712,7 +1715,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #f28d64, #d95a3a 62%, #b53f26 100%)',
       forCats: false,
       chestTier: 'wood',
-      img: './assets/dish-soup.png?v=90',
+      img: './assets/dish-soup.png?v=162',
       ingredients: { tomato: 2 },
       cookSec: 35 * 60,
       sellCoins: 96,
@@ -1726,7 +1729,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #fff8d2, #f5d882 62%, #deb654 100%)',
       forCats: false,
       chestTier: 'floral',
-      img: './assets/dish-lemoncake.png?v=90',
+      img: './assets/dish-lemoncake.png?v=162',
       ingredients: { lemon: 1, blueberry: 1 },
       cookSec: 35 * 60,
       sellCoins: 122,
@@ -1740,7 +1743,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #ffe8cc, #f2b77c 62%, #d98c4e 100%)',
       forCats: false,
       chestTier: 'floral',
-      img: './assets/dish-peachpie.png?v=90',
+      img: './assets/dish-peachpie.png?v=162',
       ingredients: { peachTree: 2 },
       cookSec: 40 * 60,
       sellCoins: 152,
@@ -1754,7 +1757,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #fff5c4, #f0c966 62%, #d19b38 100%)',
       forCats: false,
       chestTier: 'wood',
-      img: './assets/dish-chamomile.png?v=108',
+      img: './assets/dish-chamomile.png?v=162',
       ingredients: { chamomile: 2 },
       cookSec: 26 * 60,
       sellCoins: 88,
@@ -1768,7 +1771,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #ffd6e0, #ec8aa3 62%, #c95a78 100%)',
       forCats: false,
       chestTier: 'wood',
-      img: './assets/dish-peonyjam.png?v=108',
+      img: './assets/dish-peonyjam.png?v=162',
       ingredients: { peony: 1, tulip: 1 },
       cookSec: 32 * 60,
       sellCoins: 112,
@@ -1782,7 +1785,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #ffeaf0, #f5b8c9 62%, #de8ba3 100%)',
       forCats: false,
       chestTier: 'floral',
-      img: './assets/dish-sakuramochi.png?v=108',
+      img: './assets/dish-sakuramochi.png?v=162',
       ingredients: { sakura: 2 },
       cookSec: 34 * 60,
       sellCoins: 144,
@@ -1796,7 +1799,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #f4edff, #cbb9ef 62%, #9a85cb 100%)',
       forCats: false,
       chestTier: 'floral',
-      img: './assets/dish-lotuspudding.png?v=108',
+      img: './assets/dish-lotuspudding.png?v=162',
       ingredients: { lotus: 1, hydrangea: 1 },
       cookSec: 38 * 60,
       sellCoins: 168,
@@ -1810,7 +1813,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #e5e8ff, #9fa8e8 62%, #6872bd 100%)',
       forCats: false,
       chestTier: 'sun',
-      img: './assets/dish-startart.png?v=108',
+      img: './assets/dish-startart.png?v=162',
       ingredients: { starflower: 2 },
       cookSec: 40 * 60,
       sellCoins: 198,
@@ -1824,7 +1827,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #fff0f8, #f2a8d4 62%, #c986d9 100%)',
       forCats: false,
       chestTier: 'sun',
-      img: './assets/dish-rainbowlatte.png?v=108',
+      img: './assets/dish-rainbowlatte.png?v=162',
       ingredients: { rainbowRose: 1, chamomile: 1 },
       cookSec: 36 * 60,
       sellCoins: 220,
@@ -1838,7 +1841,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #f8a2b0, #c84258 64%, #8e2438 100%)',
       forCats: false,
       starter: true,
-      img: './assets/dish-borscht.png?v=124',
+      img: './assets/dish-borscht.png?v=162',
       ingredients: { beet: 1, potato: 1 },
       cookSec: 36 * 60,
       sellCoins: 290,
@@ -1852,7 +1855,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #fff4dc, #e8a262 62%, #b86c34 100%)',
       forCats: false,
       starter: true,
-      img: './assets/dish-carrotcake.png?v=124',
+      img: './assets/dish-carrotcake.png?v=162',
       ingredients: { carrot: 2 },
       cookSec: 34 * 60,
       sellCoins: 260,
@@ -1866,7 +1869,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #fff8de, #e6c678 62%, #b89248 100%)',
       forCats: false,
       starter: true,
-      img: './assets/dish-bakedpotato.png?v=124',
+      img: './assets/dish-bakedpotato.png?v=162',
       ingredients: { potato: 1, radish: 1 },
       cookSec: 30 * 60,
       sellCoins: 245,
@@ -1880,7 +1883,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #fff6e2, #ecd0a4 62%, #cfa672 100%)',
       forCats: true,
       starter: true,
-      img: './assets/dish-cattreat.png?v=90',
+      img: './assets/dish-cattreat.png?v=162',
       ingredients: { strawberry: 1, lavender: 1 },
       altIngredients: { tomato: 1, strawberry: 1 },
       cookSec: 25 * 60,
@@ -1895,7 +1898,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #f4ebff, #cdb8f0 62%, #8e74c4 100%)',
       forCats: false,
       merchantOnly: true,
-      img: './assets/dish-moon-tart.png?v=152',
+      img: './assets/dish-moon-tart.png?v=162',
       ingredients: { moonOrchid: 1, wildBlueberry: 1 },
       altIngredients: { moonOrchid: 1, blueberry: 2 },
       cookSec: 36 * 60,
@@ -4798,35 +4801,51 @@
     }
 
     const anyAudioOn = Boolean(state.musicOn || state.soundOn);
-    soundToggleBtn.textContent = anyAudioOn ? '🔊' : '🔇';
+    const soundIconKey = anyAudioOn ? 'sound-on' : 'sound-off';
+    if (soundToggleBtn && soundToggleBtn.dataset.icoKey !== soundIconKey) {
+      soundToggleBtn.dataset.icoKey = soundIconKey;
+      soundToggleBtn.innerHTML = `<img class="ui-ico ui-ico-hud" src="./assets/ui/ico-${soundIconKey}.png?v=162" alt="Звук" draggable="false" />`;
+    }
     if (lightPopoverBtn) {
       const curZone = getPreviewRoom();
       const eff = resolveGlobalLight(getEffectiveLightKey(curZone));
       const baseGl = resolveGlobalLight(getGlobalLightKey());
       const zName = ZONES[curZone]?.name || 'Оранжерея';
-      lightPopoverBtn.textContent = eff.icon || '☀️';
+      const lightIconKey = (eff.key.includes('starry') || eff.key.includes('midnight'))
+        ? 'light'
+        : (eff.key.includes('winter') ? 'snowflake' : (eff.key.includes('storm') ? 'cloud' : 'sun'));
+      if (lightPopoverBtn.dataset.icoKey !== lightIconKey) {
+        lightPopoverBtn.dataset.icoKey = lightIconKey;
+        lightPopoverBtn.innerHTML = `<img class="ui-ico ui-ico-hud" src="./assets/ui/ico-${lightIconKey}.png?v=162" alt="Свет" draggable="false" />`;
+      }
       lightPopoverBtn.title = eff.isBase
         ? `Время суток во всех комнатах: ${eff.name} (нажми, чтобы переключить)`
         : `Свет в комнате «${zName}»: ${eff.name} · общее время суток: ${baseGl.name}`;
       lightPopoverBtn.classList.toggle('custom-light', eff.key !== 'home:morning');
+      syncHudSeasonBadge(curZone, eff);
     }
     if (streakPopoverBtn && streakHudIconEl && streakHudCountEl) {
       const vac = getActiveVacation(now);
       const frz = isFreezeActive(now);
       const stDays = state.streak?.days || 0;
       const doneToday = state.streak?.lastStudyDay === getLocalDayKey(now);
-      streakHudIconEl.textContent = vac ? '🏖' : (frz ? '🧊' : '🔥');
+      const streakIconKey = (vac || frz) ? 'snowflake' : 'streak';
+      if (streakHudIconEl.dataset.icoKey !== streakIconKey) {
+        streakHudIconEl.dataset.icoKey = streakIconKey;
+        streakHudIconEl.innerHTML = `<img class="ui-ico ui-ico-hud" src="./assets/ui/ico-${streakIconKey}.png?v=162" alt="" draggable="false" />`;
+      }
       streakHudCountEl.textContent = vac ? 'отпуск' : (frz ? formatCountdownShort(state.freezeUntil - now) : `${stDays}`);
       streakPopoverBtn.classList.toggle('streak-lit', doneToday && !vac && !frz);
       streakPopoverBtn.classList.toggle('streak-frozen', Boolean(frz || vac));
       streakPopoverBtn.classList.toggle('streak-dusty', Boolean(state.windowsDusty && !frz && !vac));
       streakPopoverBtn.title = vac
-        ? `🏖 ${vac.label} (${vac.start}..${vac.end}) — всё под защитой!`
+        ? `${vac.label} (${vac.start}..${vac.end}) — всё под защитой!`
         : frz
-          ? `🧊 Заморозка активна ещё ${formatCountdownShort(state.freezeUntil - now)} · Серия: ${stDays} дн.`
-          : `🔥 Серия учёбы: ${stDays} дн. · Нажми, чтобы увидеть заказ дня, заморозку и каникулы`;
+          ? `Заморозка активна ещё ${formatCountdownShort(state.freezeUntil - now)} · Серия: ${stDays} дн.`
+          : `Серия учёбы: ${stDays} дн. · Нажми, чтобы увидеть заказ дня, заморозку и каникулы`;
       if (streakPopoverEl && !streakPopoverEl.hidden) renderStreakPopover();
     }
+    refreshHudTaskBoard(now);
     renderUrgentHud(now);
     if (sceneStageEl) {
       sceneStageEl.classList.toggle('windows-dusty', Boolean(state.windowsDusty));
@@ -5017,7 +5036,7 @@
     hero.style.left = spot.left;
     hero.style.bottom = spot.bottom;
     hero.style.width = spot.width;
-    hero.title = isSleepyPajama ? 'Сонный ночной режим · нажми, чтобы открыть 👗 Гардероб' : 'Нажми, чтобы открыть 👗 Гардероб';
+    hero.title = isSleepyPajama ? 'Сонный ночной режим · нажми, чтобы открыть Гардероб' : 'Нажми, чтобы открыть Гардероб';
     const spriteMarkup = isSleepyPajama
       ? `<div class="avatar-composite home-avatar-sprite"><img class="avatar-layer avatar-layer-pajama" src="./assets/avatar-hero-pajama.png?v=130" alt="Хозяйка в пижаме" draggable="false" /></div>`
       : renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite');
@@ -5507,7 +5526,7 @@
       targetId: 'moonTart',
       name: '🧁 Рецепт «Тарталетка лунной орхидеи»',
       price: 280,
-      img: './assets/dish-moon-tart.png?v=152',
+      img: './assets/dish-moon-tart.png?v=162',
       roomLabel: '🍲 Кухня · Духовка',
       desc: 'Секретный рецепт выпечки из лунной орхидеи и дикой голубики (или обычной голубики) — только у Торговца!'
     }
@@ -8111,9 +8130,7 @@
       });
     }
 
-    // 3. Per-Room Physical Wall Light Switch (v129):
-    // Always present on the wall in EVERY room & EVERY mode (including "Тёплое утро"),
-    // starts OFF everywhere by default, stays ON once clicked until clicked OFF or mode changes!
+    // 3. Per-Room Physical Wall Light Switch + Automatic 2-Layer Night/Rain Cozy Lighting (Style Bible v12 Ref 18 & 19):
     const isDarkWeather = (
       roomBgId === 'rain' ||
       roomBgId === 'winter' ||
@@ -8122,8 +8139,17 @@
       lightClassName === 'theme-winter_frost' ||
       lightClassName === 'room-theme-winter_frost'
     );
+    const isNightOrRain = (
+      lightClassName === 'home-mood-starry' ||
+      lightClassName === 'theme-midnight_fireflies' ||
+      lightClassName === 'room-theme-midnight_fireflies' ||
+      lightClassName === 'theme-storm_cozy' ||
+      lightClassName === 'room-theme-storm_cozy' ||
+      roomBgId === 'rain'
+    );
     const canUseWallSwitch = Boolean(ROOM_WALL_SWITCH_POS[zone]);
-    const isLampsOn = canUseWallSwitch && Boolean(state.roomLampSwitches?.[zone]);
+    const swVal = state.roomLampSwitches?.[zone];
+    const isLampsOn = canUseWallSwitch && (swVal === true || (isNightOrRain && swVal !== 'manual_off'));
 
     lastWallSwitchContext = { zone, canUseWallSwitch, isLampsOn, isMidnightFireflies };
 
@@ -8376,13 +8402,13 @@
     if (!state.roomLampSwitches || typeof state.roomLampSwitches !== 'object') {
       state.roomLampSwitches = {};
     }
-    const nextOn = !Boolean(state.roomLampSwitches[zone]);
-    state.roomLampSwitches[zone] = nextOn;
+    const nextOn = !Boolean(ctx.isLampsOn);
+    state.roomLampSwitches[zone] = nextOn ? true : 'manual_off';
     SFX.lightSwitch(nextOn);
     renderDecor(zone);
     const pos = ROOM_WALL_SWITCH_POS[zone];
     if (pos) {
-      spawnFx(parseFloat(pos.left), Math.max(10, parseFloat(pos.top) - 6), nextOn ? '✨ Фонарики вкл' : '🌙 Фонарики выкл');
+      spawnFx(parseFloat(pos.left), Math.max(10, parseFloat(pos.top) - 6), nextOn ? 'Фонарики вкл' : 'Фонарики выкл');
     }
     saveState();
   }
@@ -8888,8 +8914,17 @@
       });
     }
 
-    // Built-in real room lamps so switching lights ON in Kitchen & Ogorod illuminates a real dry-pencil fixture (v146!)
-    if (zone === 'kitchen') {
+    // Built-in real room lamps & 2-layer warm amber pools across ALL 4 rooms (Style Bible v12 Ref 18 & 19!)
+    if (zone === 'greenhouse') {
+      // Warm amber pools around the brass floor lantern, potting table & overhead garland/tree
+      addWarmPool(24.0, 26.0, 38, 46, 'pool-candle', '-0.2s');
+      addRadiantAura(23.6, 26.5, 24, 34, 'aura-lamp', true, '-0.3s');
+      addLightCarve(24.0, 72.0, 24, 30, 0.06);
+      addWarmPool(56.0, 38.0, 54, 62, 'pool-candle', '-0.7s');
+      addRadiantAura(55.0, 48.0, 30, 40, 'aura-lamp', true, '-0.6s');
+      addLightCarve(56.0, 56.0, 34, 42, 0.10);
+      addWarmPool(50.0, 4.0, 82, 42, 'pool-overhead', '-0.4s');
+    } else if (zone === 'kitchen') {
       const ktLamp = document.createElement('img');
       ktLamp.className = 'decor-prop room-kitchen-lamp';
       ktLamp.src = './assets/decor-kt-lamp.png?v=146';
@@ -8899,6 +8934,10 @@
       addWarmPool(64.8, 56.0, 62, 74, 'pool-candle', '-0.3s');
       addRadiantAura(64.8, 17.5, 36, 48, 'aura-lamp', false, '-0.3s');
       addLightCarve(64.8, 28.0, 38, 48, 0.06);
+      // Warm amber stove hearth & glowing conservatory archway
+      addWarmPool(19.5, 42.0, 34, 42, 'pool-candle', '-0.8s');
+      addLightCarve(19.5, 56.0, 24, 32, 0.14);
+      addWarmPool(82.0, 46.0, 38, 52, 'pool-candle', '-0.5s');
     } else if (zone === 'ogorod') {
       const ogLamp = document.createElement('img');
       ogLamp.className = 'decor-prop room-ogorod-lamp';
@@ -8909,8 +8948,24 @@
       addWarmPool(26.0, 52.0, 56, 68, 'pool-candle', '-0.3s');
       addRadiantAura(26.0, 32.5, 32, 44, 'aura-lamp', false, '-0.3s');
       addLightCarve(26.0, 36.0, 34, 44, 0.06);
+      // Warm honey light spilling out of the conservatory glass doors onto the cobblestone path
+      addWarmPool(37.0, 42.0, 48, 56, 'pool-candle', '-0.9s');
+      addRadiantAura(36.0, 46.0, 28, 36, 'aura-lamp', true, '-0.6s');
+      addLightCarve(37.0, 50.0, 30, 36, 0.12);
+    } else if (zone === 'cafe') {
+      // Built-in warm amber candlelight on both round café tables + bakery counter glow + ceiling garland
+      addWarmPool(65.0, 42.0, 42, 50, 'pool-candle', '-0.2s');
+      addRadiantAura(65.0, 44.0, 24, 32, 'aura-lamp', true, '-0.4s');
+      addLightCarve(65.0, 56.0, 24, 30, 0.08);
+      addWarmPool(81.5, 38.0, 44, 52, 'pool-candle', '-0.8s');
+      addRadiantAura(81.5, 40.0, 26, 34, 'aura-lamp', true, '-0.5s');
+      addLightCarve(81.5, 60.0, 26, 32, 0.06);
+      addWarmPool(27.0, 46.0, 46, 54, 'pool-candle', '-0.4s');
+      addLightCarve(27.0, 52.0, 28, 34, 0.14);
+      addWarmPool(50.0, 4.0, 86, 40, 'pool-overhead', '-0.6s');
     }
 
+    renderDiegeticHotspots(zone);
     applyLampDarknessCarve();
   }
 
@@ -11463,8 +11518,17 @@
       });
     }
 
-    // Built-in real room lamps so switching lights ON in Kitchen & Ogorod illuminates a real dry-pencil fixture (v146!)
-    if (zone === 'kitchen') {
+    // Built-in real room lamps & 2-layer warm amber pools across ALL 4 rooms (Style Bible v12 Ref 18 & 19!)
+    if (zone === 'greenhouse') {
+      // Warm amber pools around the brass floor lantern, potting table & overhead garland/tree
+      addWarmPool(24.0, 26.0, 38, 46, 'pool-candle', '-0.2s');
+      addRadiantAura(23.6, 26.5, 24, 34, 'aura-lamp', true, '-0.3s');
+      addLightCarve(24.0, 72.0, 24, 30, 0.06);
+      addWarmPool(56.0, 38.0, 54, 62, 'pool-candle', '-0.7s');
+      addRadiantAura(55.0, 48.0, 30, 40, 'aura-lamp', true, '-0.6s');
+      addLightCarve(56.0, 56.0, 34, 42, 0.10);
+      addWarmPool(50.0, 4.0, 82, 42, 'pool-overhead', '-0.4s');
+    } else if (zone === 'kitchen') {
       const ktLamp = document.createElement('img');
       ktLamp.className = 'decor-prop room-kitchen-lamp';
       ktLamp.src = './assets/decor-kt-lamp.png?v=146';
@@ -11474,6 +11538,10 @@
       addWarmPool(64.8, 56.0, 62, 74, 'pool-candle', '-0.3s');
       addRadiantAura(64.8, 17.5, 36, 48, 'aura-lamp', false, '-0.3s');
       addLightCarve(64.8, 28.0, 38, 48, 0.06);
+      // Warm amber stove hearth & glowing conservatory archway
+      addWarmPool(19.5, 42.0, 34, 42, 'pool-candle', '-0.8s');
+      addLightCarve(19.5, 56.0, 24, 32, 0.14);
+      addWarmPool(82.0, 46.0, 38, 52, 'pool-candle', '-0.5s');
     } else if (zone === 'ogorod') {
       const ogLamp = document.createElement('img');
       ogLamp.className = 'decor-prop room-ogorod-lamp';
@@ -11484,8 +11552,24 @@
       addWarmPool(26.0, 52.0, 56, 68, 'pool-candle', '-0.3s');
       addRadiantAura(26.0, 32.5, 32, 44, 'aura-lamp', false, '-0.3s');
       addLightCarve(26.0, 36.0, 34, 44, 0.06);
+      // Warm honey light spilling out of the conservatory glass doors onto the cobblestone path
+      addWarmPool(37.0, 42.0, 48, 56, 'pool-candle', '-0.9s');
+      addRadiantAura(36.0, 46.0, 28, 36, 'aura-lamp', true, '-0.6s');
+      addLightCarve(37.0, 50.0, 30, 36, 0.12);
+    } else if (zone === 'cafe') {
+      // Built-in warm amber candlelight on both round café tables + bakery counter glow + ceiling garland
+      addWarmPool(65.0, 42.0, 42, 50, 'pool-candle', '-0.2s');
+      addRadiantAura(65.0, 44.0, 24, 32, 'aura-lamp', true, '-0.4s');
+      addLightCarve(65.0, 56.0, 24, 30, 0.08);
+      addWarmPool(81.5, 38.0, 44, 52, 'pool-candle', '-0.8s');
+      addRadiantAura(81.5, 40.0, 26, 34, 'aura-lamp', true, '-0.5s');
+      addLightCarve(81.5, 60.0, 26, 32, 0.06);
+      addWarmPool(27.0, 46.0, 46, 54, 'pool-candle', '-0.4s');
+      addLightCarve(27.0, 52.0, 28, 34, 0.14);
+      addWarmPool(50.0, 4.0, 86, 40, 'pool-overhead', '-0.6s');
     }
 
+    renderDiegeticHotspots(zone);
     applyLampDarknessCarve();
   }
 
@@ -12457,6 +12541,7 @@
     document.querySelectorAll('.tool-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.drawer === type);
     });
+    syncJournalRibbonTabs();
     renderDrawerContent();
   }
 
@@ -12482,6 +12567,7 @@
     sideDrawerEl.classList.remove('open');
     sideDrawerEl.setAttribute('aria-hidden', 'true');
     document.querySelectorAll('.tool-btn').forEach((b) => b.classList.remove('active'));
+    syncJournalRibbonTabs();
   }
 
   function renderDrawerContent() {
@@ -13134,7 +13220,7 @@
             treatOpt.type = 'button';
             treatOpt.className = 'treat-option is-fav';
             treatOpt.innerHTML = `
-              <img src="./assets/dish-cattreat.png?v=90" alt="Печенье для котов" />
+              <img src="./assets/dish-cattreat.png?v=162" alt="Печенье для котов" />
               <div class="treat-option-info">
                 <strong>Печенье с кухни <span class="treat-fav-badge">🍲 Супер-лакомство</span></strong>
                 <span>На кухне: ${catTreatCount} шт. · гостит 60м</span>
@@ -17253,7 +17339,371 @@
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
+  // ===== Style Bible v12 UI Engine: Zero-Emoji Sanitizer, Field Journal Ribbon Tabs,
+  // Left-Edge Wooden Task Board, Diegetic Decor, Season Corners & Cozy Yes/No Dialog =====
+  const EMOJI_TO_UI_ICON = [
+    [/🪙|💰|💸/gu, 'coin'],
+    [/💧|💦|🌊|🚿/gu, 'water'],
+    [/☀️|☀|🌞|🌤|🌅/gu, 'sun'],
+    [/🌙|🕯/gu, 'light'],
+    [/🔥/gu, 'streak'],
+    [/🐾|🐱|😿|😾/gu, 'paw'],
+    [/♥|❤️|❤|💖|💛|💔|♡/gu, 'heart'],
+    [/✨|⭐|🌟|💫|🎉|🏅|🏆/gu, 'sparkle'],
+    [/🎁|🗝|🔑/gu, 'chest'],
+    [/📖|📚|📋|📌|📅|📈/gu, 'journal'],
+    [/🎒|🧺|🧳/gu, 'backpack'],
+    [/🛍/gu, 'shop'],
+    [/🛋|🪑|🏡|🪟|🪵|🖼|🛠/gu, 'layout'],
+    [/🌿|🌱|🪴|🌸|🌷|🪷|💐|🌼|🌻|🥀|🎄/gu, 'leaf'],
+    [/🥕/gu, 'room-ogorod'],
+    [/🍲|🥣|🍽|🍳|🥄/gu, 'room-kitchen'],
+    [/☕|🍵|🫖|🍰|🧁|🥧|🍪|🥐|🍮|🍓|🍑|🍋|🍊|🫐|🍡|🐟|🍖/gu, 'room-cafe'],
+    [/🧩|💠|📐|🎲|🌀/gu, 'puzzle'],
+    [/❄️|❄|🧊|⛄|🏖/gu, 'snowflake'],
+    [/🎵|🎷|🎹|🎐/gu, 'music'],
+    [/🔊|🔔/gu, 'sound-on'],
+    [/🔇/gu, 'sound-off'],
+    [/⚙️|⚙/gu, 'settings'],
+    [/📸|👀|👁|🔍/gu, 'camera'],
+    [/☁️|☁|🌧|💨/gu, 'cloud'],
+    [/👗|👒|🎀|🧣|👑|🎩|🎓|💇|🧵|💂/gu, 'dress'],
+    [/⏳|⏱|🕰/gu, 'clock'],
+    [/⚡|🤖|💬|💭|⚠️|⚠|📡|🧠|⚛|🔬|💻|🕵|👨|👩|🐦|🐝|🕸|🔮/gu, 'mail'],
+    [/🔄|🔁|🔀|⏭|▶|👍|👎|✅|✓|☑|🗑|🔓|🔒|📍|💤|★|☆|🤍|♀/gu, 'sparkle']
+  ];
+  const ANY_EMOJI_RE = /(?:\p{Extended_Pictographic}|[\u2600-\u27BF\u2B00-\u2BFF\u23E9-\u23FA\u2764♥])[\uFE0E\uFE0F\u200D]*/gu;
+
+  function mapEmojiToIconKey(ch) {
+    for (let i = 0; i < EMOJI_TO_UI_ICON.length; i += 1) {
+      EMOJI_TO_UI_ICON[i][0].lastIndex = 0;
+      if (EMOJI_TO_UI_ICON[i][0].test(ch)) return EMOJI_TO_UI_ICON[i][1];
+    }
+    return null;
+  }
+
+  let emojiSanitizing = false;
+  function sanitizeTextNodeEmojis(textNode) {
+    const val = textNode.nodeValue;
+    if (!val) return;
+    ANY_EMOJI_RE.lastIndex = 0;
+    if (!ANY_EMOJI_RE.test(val)) return;
+    const parent = textNode.parentNode;
+    if (!parent) return;
+    const tag = parent.nodeName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'TITLE') return;
+
+    const frag = document.createDocumentFragment();
+    let lastIdx = 0;
+    ANY_EMOJI_RE.lastIndex = 0;
+    let m;
+    while ((m = ANY_EMOJI_RE.exec(val)) !== null) {
+      if (m.index > lastIdx) {
+        frag.appendChild(document.createTextNode(val.slice(lastIdx, m.index)));
+      }
+      const token = m[0];
+      if (token.startsWith('✕') || token.startsWith('×')) {
+        frag.appendChild(document.createTextNode('×'));
+      } else {
+        const key = mapEmojiToIconKey(token);
+        if (key) {
+          const img = document.createElement('img');
+          img.className = key === 'heart' ? 'ui-ico ui-ico-heart' : 'ui-ico ui-ico-inline';
+          img.src = `./assets/ui/ico-${key}.png?v=162`;
+          img.alt = '';
+          img.draggable = false;
+          frag.appendChild(img);
+        }
+      }
+      lastIdx = m.index + token.length;
+    }
+    if (lastIdx < val.length) {
+      frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+    }
+    parent.replaceChild(frag, textNode);
+  }
+
+  function sanitizeEmojisInTree(root) {
+    if (!root || emojiSanitizing) return;
+    emojiSanitizing = true;
+    try {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && ANY_EMOJI_RE.test(n.nodeValue)) {
+          nodes.push(n);
+        }
+        ANY_EMOJI_RE.lastIndex = 0;
+      }
+      nodes.forEach(sanitizeTextNodeEmojis);
+    } finally {
+      emojiSanitizing = false;
+    }
+  }
+
+  function initZeroEmojiEngine() {
+    if (!appEl) return;
+    sanitizeEmojisInTree(appEl);
+    const mo = new MutationObserver((mutations) => {
+      if (emojiSanitizing) return;
+      for (let i = 0; i < mutations.length; i += 1) {
+        const mut = mutations[i];
+        if (mut.type === 'characterData' && mut.target.nodeType === 3) {
+          emojiSanitizing = true;
+          try { sanitizeTextNodeEmojis(mut.target); } finally { emojiSanitizing = false; }
+        } else if (mut.type === 'childList') {
+          mut.addedNodes.forEach((node) => {
+            if (node.nodeType === 3) {
+              emojiSanitizing = true;
+              try { sanitizeTextNodeEmojis(node); } finally { emojiSanitizing = false; }
+            } else if (node.nodeType === 1) {
+              sanitizeEmojisInTree(node);
+            }
+          });
+        }
+      }
+    });
+    mo.observe(appEl, { childList: true, subtree: true, characterData: true });
+  }
+
+  function syncHudSeasonBadge(zone, effLight) {
+    const seasonPill = document.getElementById('hudSeasonPill');
+    const bgId = getEffectiveRoomBgId(zone || 'greenhouse');
+    let seasonKey = 'summer';
+    let seasonName = 'Лето';
+    if (bgId === 'winter' || effLight?.key?.includes('winter')) {
+      seasonKey = 'winter';
+      seasonName = 'Зима';
+    } else if (bgId === 'sakura') {
+      seasonKey = 'spring';
+      seasonName = 'Весна';
+    } else if (bgId === 'rain' || effLight?.key?.includes('storm')) {
+      seasonKey = 'autumn';
+      seasonName = 'Дождь';
+    }
+    if (appEl) appEl.dataset.season = seasonKey;
+    const moodShort = effLight?.key?.includes('starry') || effLight?.key?.includes('midnight')
+      ? 'Ночь'
+      : (effLight?.key?.includes('sunset') ? 'Закат' : (effLight?.key?.includes('storm') ? 'Гроза' : 'Утро'));
+    if (seasonPill) seasonPill.textContent = `${seasonName} · ${moodShort}`;
+  }
+
+  function syncJournalRibbonTabs() {
+    const tabs = document.querySelectorAll('#journalRibbonTabs .journal-ribbon-tab');
+    if (!tabs.length) return;
+    let activeKey = activeDrawer;
+    if (activeDrawer === 'album') {
+      activeKey = activeAlbumTab || 'cats';
+    }
+    tabs.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.journalTab === activeKey);
+    });
+  }
+
+  function initJournalRibbonTabs() {
+    document.querySelectorAll('#journalRibbonTabs .journal-ribbon-tab').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.dataset.journalTab;
+        if (!key) return;
+        if (key === 'cats' || key === 'guests' || key === 'puzzles') {
+          activeAlbumTab = key;
+          if (activeDrawer === 'album') {
+            lastDrawerRenderKey = '';
+            renderDrawerContent();
+            syncJournalRibbonTabs();
+          } else {
+            openDrawer('album');
+          }
+          return;
+        }
+        if (activeDrawer === key) return;
+        activeDrawer = null;
+        openDrawer(key);
+      });
+    });
+  }
+
+  let lastHudTaskSignature = '';
+  function refreshHudTaskBoard(now = Date.now()) {
+    const listEl = document.getElementById('hudTaskList');
+    const badgeEl = document.getElementById('hudTaskCountBadge');
+    if (!listEl) return;
+
+    const tasks = [];
+    const readyPots = (state.pots || []).filter((p) => p && p.plantId && p.progress >= 1 && !p.wilted).length;
+    const readyBeds = (state.gardenBeds || []).filter((b) => b && b.plantId && b.progress >= 1 && !b.wilted).length;
+    const waitingGuests = (state.cafe?.seats || []).filter((s) => s && s.phase === 'ordering').length;
+    const studiedToday = state.streak?.lastStudyDay === getLocalDayKey(now);
+    const chestsAvail = getTotalChestNotifications();
+
+    tasks.push({
+      id: 'study',
+      done: studiedToday,
+      ico: 'sun',
+      label: studiedToday ? 'Учёба сдана сегодня' : 'Сдать учёбу за свет',
+      act: () => openStudyModal()
+    });
+    if (waitingGuests > 0) {
+      tasks.push({
+        id: 'cafe',
+        done: false,
+        ico: 'room-cafe',
+        label: `Гости в кафе (${waitingGuests})`,
+        act: () => switchZone('cafe')
+      });
+    }
+    if (readyPots > 0) {
+      tasks.push({
+        id: 'pots',
+        done: false,
+        ico: 'room-greenhouse',
+        label: `Собрать цветы (${readyPots})`,
+        act: () => switchZone('greenhouse')
+      });
+    }
+    if (readyBeds > 0) {
+      tasks.push({
+        id: 'beds',
+        done: false,
+        ico: 'room-ogorod',
+        label: `Урожай в огороде (${readyBeds})`,
+        act: () => switchZone('ogorod')
+      });
+    }
+    if (chestsAvail > 0) {
+      tasks.push({
+        id: 'chests',
+        done: false,
+        ico: 'chest',
+        label: `Открыть сундуки (${chestsAvail})`,
+        act: () => openDrawer('chests')
+      });
+    }
+    if (tasks.length < 3) {
+      tasks.push({
+        id: 'puzzles',
+        done: false,
+        ico: 'puzzle',
+        label: 'Пазлы и гости в журнале',
+        act: () => { activeAlbumTab = 'puzzles'; openDrawer('album'); }
+      });
+    }
+
+    const pendingCount = tasks.filter((t) => !t.done).length;
+    if (badgeEl) badgeEl.textContent = String(pendingCount);
+    const sig = tasks.map((t) => `${t.id}:${t.done ? 1 : 0}:${t.label}`).join('|');
+    if (sig === lastHudTaskSignature) return;
+    lastHudTaskSignature = sig;
+
+    listEl.innerHTML = '';
+    tasks.slice(0, 4).forEach((t) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `hud-task-row${t.done ? ' done' : ''}`;
+      btn.innerHTML = `
+        <span class="hud-task-check">${t.done ? 'v' : ''}</span>
+        <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-${t.ico}.png?v=162" alt="" draggable="false" />
+        <span>${escapeHtml(t.label)}</span>
+      `;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        t.act();
+      });
+      listEl.appendChild(btn);
+    });
+  }
+
+  function initHudTaskBoard() {
+    const board = document.getElementById('hudTaskBoard');
+    const toggle = document.getElementById('hudTaskToggleBtn');
+    if (!board || !toggle) return;
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      board.classList.toggle('collapsed');
+    });
+  }
+
+  function renderDiegeticHotspots(zone) {
+    if (!decorLayerEl) return;
+    const spots = [];
+    if (zone === 'greenhouse') {
+      spots.push({
+        left: '14.3%', bottom: '28.5%', width: '7.5%', height: '13%',
+        ico: 'water', label: 'Лейка и полив',
+        act: () => {
+          const w = Math.max(0, Math.floor(state.breakWatersLeft || 0));
+          showToast(w > 0 ? `В лейке ${w} зарядов полива — кликай по растущим горшкам!` : 'Лейка пуста — сдай учёбу или загляни в магазин за красивой лейкой!');
+        }
+      });
+      spots.push({
+        left: '8.8%', bottom: '41.0%', width: '8.2%', height: '12%',
+        ico: 'backpack', label: 'Запасы на полке',
+        act: () => openDrawer('basket')
+      });
+      spots.push({
+        left: '79.0%', bottom: '21.0%', width: '16%', height: '15%',
+        ico: 'paw', label: 'Котики в журнале',
+        act: () => { activeAlbumTab = 'cats'; openDrawer('album'); }
+      });
+    } else if (zone === 'ogorod') {
+      spots.push({
+        left: '36.5%', bottom: '44.0%', width: '11%', height: '18%',
+        ico: 'room-greenhouse', label: 'Войти в Оранжерею',
+        act: () => switchZone('greenhouse')
+      });
+    } else if (zone === 'kitchen') {
+      spots.push({
+        left: '55.5%', bottom: '59.0%', width: '9.5%', height: '14%',
+        ico: 'backpack', label: 'Полка запасов',
+        act: () => openDrawer('basket')
+      });
+    }
+    spots.forEach((sp) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'diegetic-hotspot';
+      btn.style.left = sp.left;
+      btn.style.bottom = sp.bottom;
+      btn.style.width = sp.width;
+      btn.style.height = sp.height;
+      btn.title = sp.label;
+      btn.setAttribute('aria-label', sp.label);
+      btn.innerHTML = `<span class="diegetic-hotspot-pill"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-${sp.ico}.png?v=162" alt="" draggable="false" />${escapeHtml(sp.label)}</span>`;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isShopPreviewActive()) return;
+        sp.act();
+      });
+      decorLayerEl.appendChild(btn);
+    });
+  }
+
+  function openCozyConfirm(title, bodyText, onConfirm) {
+    const modal = document.getElementById('cozyConfirmModal');
+    const titleEl = document.getElementById('cozyConfirmTitle');
+    const bodyEl = document.getElementById('cozyConfirmBody');
+    const yesBtn = document.getElementById('cozyConfirmYesBtn');
+    const noBtn = document.getElementById('cozyConfirmNoBtn');
+    const closeBtn = document.getElementById('cozyConfirmCloseBtn');
+    if (!modal || !yesBtn || !noBtn) {
+      if (window.confirm(bodyText)) onConfirm?.();
+      return;
+    }
+    if (titleEl) titleEl.textContent = title || 'Подтверждение';
+    if (bodyEl) bodyEl.textContent = bodyText || '';
+    const close = () => { modal.hidden = true; };
+    yesBtn.onclick = () => { close(); onConfirm?.(); };
+    noBtn.onclick = close;
+    if (closeBtn) closeBtn.onclick = close;
+    modal.hidden = false;
+  }
+
   // ===== Boot =====
+  initJournalRibbonTabs();
+  initHudTaskBoard();
+  initZeroEmojiEngine();
   applyAwayConsequences();
   lastNotifiedReadyAch = getReadyAchievementRewardCount();
   syncStageRect();
