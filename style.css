@@ -1379,6 +1379,15 @@ html, body {
   z-index: 9;
   filter: var(--scene-light-filter);
 }
+.decor-prop.decor-xmas-rug-kt {
+  left: 6.63%;
+  top: 82.78%;
+  width: 33.00%;
+  height: 17.22%;
+  transform: none;
+  z-index: 8;
+  filter: var(--scene-light-filter);
+}
 .decor-prop.decor-xmas-towels-kt {
   left: 16.06%;
   top: 60.56%;
