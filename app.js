@@ -2628,6 +2628,7 @@
         roomDecor: {
           owned: Array.isArray(parsed.roomDecor?.owned) ? parsed.roomDecor.owned : [],
           bouquets: { ...base.roomDecor.bouquets, ...(parsed.roomDecor?.bouquets || {}), activeProps: Array.isArray(parsed.roomDecor?.bouquets?.activeProps) ? parsed.roomDecor.bouquets.activeProps : [] },
+          ogorod: { ...base.roomDecor.ogorod, ...(parsed.roomDecor?.ogorod || {}), activeProps: Array.isArray(parsed.roomDecor?.ogorod?.activeProps) ? parsed.roomDecor.ogorod.activeProps : [] },
           kitchen: { ...base.roomDecor.kitchen, ...(parsed.roomDecor?.kitchen || {}), activeProps: Array.isArray(parsed.roomDecor?.kitchen?.activeProps) ? parsed.roomDecor.kitchen.activeProps : [] },
           cafe: { ...base.roomDecor.cafe, ...(parsed.roomDecor?.cafe || {}), activeProps: Array.isArray(parsed.roomDecor?.cafe?.activeProps) ? parsed.roomDecor.cafe.activeProps : [] },
           home: { activeProps: Array.isArray(parsed.roomDecor?.home?.activeProps) ? parsed.roomDecor.home.activeProps : [] }
@@ -7547,7 +7548,7 @@
             tg.style.width = '16%';
             tg.style.height = '24%';
             glowHost.appendChild(tg);
-          } else if (pid === 'xmas_arch_kt' || pid === 'xmas_arch_cf') {
+          } else if (pid === 'xmas_arch_kt' || pid === 'xmas_arch_cf' || pid === 'xmas_arch_og') {
             const sp = document.createElement('div');
             sp.className = 'garland-ambient-spill';
             glowHost.appendChild(sp);
