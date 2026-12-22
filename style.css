@@ -1965,6 +1965,13 @@ html, body {
 .motes-layer, .chores-layer, .drops-layer, .cats-layer, .planters-layer, .fx-layer {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+}
+
+.cats-layer .cat-spot,
+.planters-layer .pot-spot,
+.drops-layer .sun-drop {
+  pointer-events: auto;
 }
 
 .chores-layer {
@@ -8822,6 +8829,7 @@ html, body {
   width: 6.4%;
   transform: translate(-50%, -50%);
   z-index: 15;
+  pointer-events: auto;
   background: transparent;
   border: 0;
   padding: 0;
