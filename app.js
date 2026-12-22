@@ -5404,12 +5404,12 @@
         icon: '🥐',
         name: 'День ароматной выпечки',
         short: '🥐 Выпечка',
-        desc: 'Блюда из 🥧 Духовки приносят +15% монет у гостей и +4% к шансу блюда-шедевра ★.',
+        desc: 'Блюда из 🥧 Духовки приносят +15% монет у гостей в Кафешке.',
         bakingBonus: 0.15,
         teaBonus: 0,
         catBonus: 0,
         dodExtraBonus: 0,
-        masterpieceOvenBonus: 0.04
+        masterpieceOvenBonus: 0
       };
     }
     if (dow === 2 || dow === 5) {
@@ -9918,9 +9918,7 @@
     const leveledMastery = nextMastery.stars > prevMastery.stars;
 
     const todayTheme = getTodayCafeTheme();
-    const mpChance = !r.forCats
-      ? Math.min(0.28, 0.08 + nextMastery.masterpieceBonus + (wasPerfect ? 0.03 : 0) + ((r.station === 'oven' && todayTheme.masterpieceOvenBonus) ? todayTheme.masterpieceOvenBonus : 0))
-      : 0;
+    const mpChance = !r.forCats ? 0.03 : 0;
     const isMasterpiece = !r.forCats && Math.random() < mpChance;
     if (isMasterpiece) {
       if (!state.masterpieceDishes || typeof state.masterpieceDishes !== 'object') state.masterpieceDishes = {};
