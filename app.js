@@ -2154,6 +2154,12 @@
       },
       globalLight: 'home:morning',
       roomLights: { greenhouse: null, ogorod: null, kitchen: null, cafe: null },
+      roomLampSwitches: {
+        greenhouse: { starry: false, dimmed: true },
+        ogorod:     { starry: false, dimmed: true },
+        kitchen:    { starry: false, dimmed: true },
+        cafe:       { starry: false, dimmed: true }
+      },
       roomBackgrounds: { greenhouse: 'default', ogorod: 'default', kitchen: 'default', cafe: 'default' },
       ownedRoomBackgrounds: [],
       ownedCatAccessories: [],
@@ -2635,9 +2641,21 @@
         },
         roomBackgrounds: {
           greenhouse: typeof parsed.roomBackgrounds?.greenhouse === 'string' ? parsed.roomBackgrounds.greenhouse : 'default',
+          ogorod: typeof parsed.roomBackgrounds?.ogorod === 'string' ? parsed.roomBackgrounds.ogorod : 'default',
           kitchen: typeof parsed.roomBackgrounds?.kitchen === 'string' ? parsed.roomBackgrounds.kitchen : 'default',
           cafe: typeof parsed.roomBackgrounds?.cafe === 'string' ? parsed.roomBackgrounds.cafe : 'default'
         },
+        roomLampSwitches: (() => {
+          const out = {};
+          const raw = parsed.roomLampSwitches && typeof parsed.roomLampSwitches === 'object' ? parsed.roomLampSwitches : {};
+          ZONE_IDS.forEach((zId) => {
+            out[zId] = {
+              starry: typeof raw[zId]?.starry === 'boolean' ? raw[zId].starry : false,
+              dimmed: typeof raw[zId]?.dimmed === 'boolean' ? raw[zId].dimmed : true
+            };
+          });
+          return out;
+        })(),
         ownedRoomBackgrounds: Array.isArray(parsed.ownedRoomBackgrounds)
           ? parsed.ownedRoomBackgrounds.filter((s) => typeof s === 'string')
           : [],
@@ -3134,6 +3152,41 @@
     quizCorrect: () => playTone([587.33, 739.99, 880], 0.19, 0.05, 'triangle'),
     quizWrong: () => playTone([311.13, 261.63], 0.18, 0.038, 'sine'),
     quizComplete: () => playTone([523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98], 0.28, 0.056, 'triangle'),
+    lightSwitch: (isOn = true) => {
+      if (!state.soundOn) return;
+      try {
+        const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextCtor) return;
+        if (!audioCtx) audioCtx = new AudioContextCtor();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        // Crisp vintage mechanical toggle click-clack
+        const makeClick = (tOffset, freq, dur, amp) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + tOffset);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.42, now + tOffset + dur);
+          gain.gain.setValueAtTime(0.0001, now + tOffset);
+          gain.gain.linearRampToValueAtTime(amp, now + tOffset + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + tOffset + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + tOffset);
+          osc.stop(now + tOffset + dur + 0.01);
+        };
+        if (isOn) {
+          makeClick(0.00, 920, 0.032, 0.062);
+          makeClick(0.028, 1380, 0.038, 0.048);
+          playTone([659.25, 880], 0.14, 0.022, 'sine');
+        } else {
+          makeClick(0.00, 760, 0.030, 0.058);
+          makeClick(0.026, 460, 0.042, 0.046);
+        }
+      } catch {
+        // Audio blocked before gesture
+      }
+    },
     levelUp: () => {
       if (!state.soundOn) return;
       try {
@@ -4157,6 +4210,8 @@
   const decorLayerEl = document.getElementById('decorLayer');
   const fgDecorLayerEl = document.getElementById('fgDecorLayer');
   const lampGlowLayerEl = document.getElementById('lampGlowLayer');
+  const roomWallSwitchEl = document.getElementById('roomWallSwitch');
+  const roomWallSwitchImgEl = document.getElementById('roomWallSwitchImg');
   const roomLayerEl = document.getElementById('roomLayer');
   const heroLayerEl = document.getElementById('heroLayer');
   const motesLayerEl = document.getElementById('motesLayer');
@@ -7065,9 +7120,10 @@
       });
     }
 
-    // 3. Cozy warm lamp/garland/candle illumination class:
-    // Active in all dimmed/cozy/rain/winter/evening moods, NEVER in "Полночь со светлячками" (user explicitly loves midnight clean!)
-    const isCozyLampsLit = !isMidnightFireflies && (
+    // 3. Per-Room Physical Wall Light Switch & Cozy Warm Lamp Illumination (v127):
+    // Works in ALL dimmed/cozy/rain/winter/evening moods AND in "Полночь со светлячками" (where lamps default OFF
+    // until user flips the real wall switch ON). Hidden in bright "Тёплое утро" and bright pastel daytime modes!
+    const isDefaultCozyLampsMode = (
       roomBgId === 'rain' ||
       roomBgId === 'winter' ||
       lightClassName === 'home-mood-sunset' ||
@@ -7081,7 +7137,84 @@
       lightClassName === 'room-theme-cinnamon' ||
       lightClassName === 'room-theme-golden'
     );
-    sceneStageEl.classList.toggle('cozy-lamps-lit', isCozyLampsLit);
+    const canUseWallSwitch = isMidnightFireflies || isDefaultCozyLampsMode;
+    const switchBucket = isMidnightFireflies ? 'starry' : 'dimmed';
+    const defaultLampOn = !isMidnightFireflies;
+    const savedSwitchVal = state.roomLampSwitches?.[zone]?.[switchBucket];
+    const isLampsOn = canUseWallSwitch
+      ? (typeof savedSwitchVal === 'boolean' ? savedSwitchVal : defaultLampOn)
+      : false;
+
+    lastWallSwitchContext = { zone, canUseWallSwitch, switchBucket, isLampsOn, isMidnightFireflies };
+
+    sceneStageEl.classList.toggle('cozy-lamps-lit', isLampsOn);
+    sceneStageEl.classList.toggle('room-lamps-switched-off', canUseWallSwitch && !isLampsOn);
+
+    if (lampGlowLayerEl && canUseWallSwitch) {
+      const amb = document.createElement('div');
+      amb.className = `room-switch-ambient-glow room-switch-ambient-${zone}`;
+      lampGlowLayerEl.appendChild(amb);
+    }
+
+    updateRoomWallSwitchUI(zone, canUseWallSwitch, isLampsOn);
+  }
+
+  const ROOM_WALL_SWITCH_POS = {
+    greenhouse: { left: '30.8%', top: '50.5%', width: '2.35%' },
+    ogorod:     { left: '31.2%', top: '48.5%', width: '2.05%' },
+    kitchen:    { left: '65.8%', top: '42.5%', width: '2.40%' },
+    cafe:       { left: '20.5%', top: '34.0%', width: '2.30%' }
+  };
+
+  let lastWallSwitchContext = {
+    zone: 'greenhouse',
+    canUseWallSwitch: false,
+    switchBucket: 'dimmed',
+    isLampsOn: false,
+    isMidnightFireflies: false
+  };
+
+  function updateRoomWallSwitchUI(zone, canUse, isOn) {
+    if (!roomWallSwitchEl || !roomWallSwitchImgEl) return;
+    const pos = ROOM_WALL_SWITCH_POS[zone];
+    if (!canUse || !pos) {
+      roomWallSwitchEl.hidden = true;
+      return;
+    }
+    roomWallSwitchEl.hidden = false;
+    roomWallSwitchEl.style.left = pos.left;
+    roomWallSwitchEl.style.top = pos.top;
+    roomWallSwitchEl.style.width = pos.width;
+    roomWallSwitchEl.classList.toggle('is-on', Boolean(isOn));
+    roomWallSwitchEl.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    roomWallSwitchEl.title = isOn
+      ? 'Выключатель фонариков · Вкл (нажми, чтобы выключить)'
+      : 'Выключатель фонариков · Выкл (нажми, чтобы включить)';
+    const targetSrc = isOn ? './assets/wall-switch-on.png?v=127' : './assets/wall-switch-off.png?v=127';
+    if (roomWallSwitchImgEl.getAttribute('src') !== targetSrc) {
+      roomWallSwitchImgEl.src = targetSrc;
+    }
+  }
+
+  function toggleRoomWallSwitch() {
+    const ctx = lastWallSwitchContext;
+    if (!ctx || !ctx.canUseWallSwitch) return;
+    const zone = ctx.zone || getPreviewRoom();
+    if (!state.roomLampSwitches || typeof state.roomLampSwitches !== 'object') {
+      state.roomLampSwitches = {};
+    }
+    if (!state.roomLampSwitches[zone] || typeof state.roomLampSwitches[zone] !== 'object') {
+      state.roomLampSwitches[zone] = { starry: false, dimmed: true };
+    }
+    const nextOn = !ctx.isLampsOn;
+    state.roomLampSwitches[zone][ctx.switchBucket] = nextOn;
+    SFX.lightSwitch(nextOn);
+    renderDecor(zone);
+    const pos = ROOM_WALL_SWITCH_POS[zone];
+    if (pos) {
+      spawnFx(parseFloat(pos.left), Math.max(10, parseFloat(pos.top) - 6), nextOn ? '✨ Фонарики вкл' : '🌙 Фонарики выкл');
+    }
+    saveState();
   }
 
   function renderDecor(zoneOverride = null) {
@@ -14240,6 +14373,13 @@
   if (closeLightPopoverBtn) {
     closeLightPopoverBtn.addEventListener('click', () => {
       if (lightPopoverEl) lightPopoverEl.hidden = true;
+    });
+  }
+
+  if (roomWallSwitchEl) {
+    roomWallSwitchEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleRoomWallSwitch();
     });
   }
 

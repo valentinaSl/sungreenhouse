@@ -216,6 +216,20 @@ html, body {
   transition: background 0.65s ease;
 }
 
+.room-dark-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 18;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(28, 34, 62, 0.16) 0%, rgba(18, 22, 46, 0.34) 68%, rgba(12, 16, 36, 0.46) 100%);
+  transition: opacity 0.45s ease;
+}
+
+.scene-stage.room-lamps-switched-off:not(.home-mood-starry):not(.theme-midnight_fireflies):not(.room-theme-midnight_fireflies) .room-dark-veil {
+  opacity: 1;
+}
+
 .lamp-glow-layer {
   position: absolute;
   inset: 0;
@@ -223,6 +237,103 @@ html, body {
   z-index: 19;
   mix-blend-mode: screen;
   overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.scene-stage.cozy-lamps-lit .lamp-glow-layer {
+  opacity: 1;
+}
+
+.room-switch-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  background: radial-gradient(ellipse 68% 58% at 50% 34%, rgba(255, 228, 152, 0.24) 0%, rgba(255, 194, 102, 0.12) 48%, rgba(255, 174, 78, 0) 82%);
+}
+
+.scene-stage.cozy-lamps-lit .room-switch-ambient-glow {
+  opacity: 1;
+}
+
+.scene-stage.cozy-lamps-lit.home-mood-starry .room-switch-ambient-glow,
+.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .room-switch-ambient-glow,
+.scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .room-switch-ambient-glow {
+  background: radial-gradient(ellipse 72% 62% at 50% 36%, rgba(255, 224, 138, 0.34) 0%, rgba(255, 188, 92, 0.17) 50%, rgba(255, 166, 68, 0) 84%);
+}
+
+/* Real In-Scene Vintage Porcelain & Brass Wall Light Switch (v127) */
+.room-wall-switch {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 22;
+  background: transparent;
+  border: 0;
+  padding: 9px;
+  margin: 0;
+  cursor: pointer;
+  box-sizing: content-box;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+
+.room-wall-switch[hidden] {
+  display: none !important;
+}
+
+.room-wall-switch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(62, 42, 24, 0.28));
+  transition: filter 0.3s ease;
+}
+
+.room-wall-switch.is-on img {
+  filter: var(--scene-light-filter) brightness(1.06) drop-shadow(0 0 6px rgba(255, 214, 120, 0.42)) drop-shadow(0 2px 3px rgba(62, 42, 24, 0.24));
+}
+
+.room-wall-switch:hover {
+  transform: translate(-50%, -50%) scale(1.09);
+}
+
+.room-wall-switch:active {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+.room-wall-switch:focus-visible {
+  filter: drop-shadow(0 0 6px rgba(255, 224, 140, 0.85));
+}
+
+.room-wall-switch-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+.room-wall-switch-jewel {
+  position: absolute;
+  left: 50%;
+  top: 33.5%;
+  width: 44%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 250, 210, 0.96) 0%, rgba(255, 204, 96, 0.65) 45%, rgba(255, 174, 62, 0) 80%);
+  mix-blend-mode: screen;
+  transition: opacity 0.25s ease;
+}
+
+.room-wall-switch.is-on .room-wall-switch-jewel {
+  opacity: 1;
 }
 
 /* Celestial gold pot style (chest-unlockable Greenhouse pot trim) */
@@ -516,16 +627,21 @@ html, body {
   opacity: 1;
 }
 
-.scene-stage.home-mood-starry .lamp-glow-layer,
-.scene-stage.theme-midnight_fireflies .lamp-glow-layer,
-.scene-stage.room-theme-midnight_fireflies .lamp-glow-layer {
-  display: none !important;
+.scene-stage:not(.cozy-lamps-lit) .decor-lantern-glow,
+.scene-stage:not(.cozy-lamps-lit) .decor-lamp-glow,
+.scene-stage:not(.cozy-lamps-lit) .wisteria-lantern-glow,
+.scene-stage:not(.cozy-lamps-lit) .xmas-tree-glow,
+.scene-stage:not(.cozy-lamps-lit) .garland-ambient-spill,
+.scene-stage:not(.cozy-lamps-lit) .fairy-glow-bloom,
+.scene-stage:not(.cozy-lamps-lit) .cafe-candle-bloom {
+  opacity: 0 !important;
+  animation: none !important;
 }
 
-.scene-stage.home-mood-starry .decor-lantern-glow,
-.scene-stage.home-mood-starry .decor-lamp-glow,
-.scene-stage.home-mood-starry .wisteria-lantern-glow {
+.scene-stage.room-lamps-switched-off .cafe-candle-glow,
+.scene-stage.room-lamps-switched-off .decor-fairy-svg-wrap .fairy-bulb-halo {
   opacity: 0 !important;
+  animation: none !important;
 }
 
 /* Café Tabletop Candles (base tables + extra purchased tables!) */
@@ -1427,11 +1543,11 @@ html, body {
   height: 12.04%;
 }
 
-/* Warm lantern & lamp halos brighten naturally in dark/evening themes (never in midnight fireflies!) */
-.scene-stage.theme-moonlight_glass .decor-lantern-glow,
-.scene-stage.room-theme-evening .decor-lantern-glow,
-.scene-stage.theme-moonlight_glass .decor-lamp-glow,
-.scene-stage.room-theme-evening .decor-lamp-glow {
+/* Warm lantern & lamp halos brighten naturally in dark/evening themes when room wall switch is ON */
+.scene-stage.cozy-lamps-lit.theme-moonlight_glass .decor-lantern-glow,
+.scene-stage.cozy-lamps-lit.room-theme-evening .decor-lantern-glow,
+.scene-stage.cozy-lamps-lit.theme-moonlight_glass .decor-lamp-glow,
+.scene-stage.cozy-lamps-lit.room-theme-evening .decor-lamp-glow {
   opacity: 1;
   transform: translateX(-50%) scale(1.12);
 }
