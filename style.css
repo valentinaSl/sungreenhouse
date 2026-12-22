@@ -621,11 +621,11 @@ html, body {
 
 /* Pixel-Exact In-Scene Chalk-Watercolor Overlays (v78+ — 1:1 matched to each room background & unified room lighting!) */
 .decor-prop.decor-gh-lantern { left: 20.16%; bottom: 19.44%; width: 13.99%; height: auto; transform: none; z-index: 11; filter: var(--scene-light-filter) drop-shadow(0 3px 4px rgba(82, 54, 30, 0.24)); }
-.decor-prop.decor-gh-scratcher { left: 50.8%; bottom: 26.5%; width: 8.6%; height: auto; transform: translateX(-50%); z-index: 9; filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(74, 48, 28, 0.16)); }
-.decor-prop.decor-gh-catbowls { left: 29.8%; bottom: 4.4%; width: 14.5%; height: auto; transform: translateX(-50%); z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 2px 4px rgba(74, 48, 28, 0.15)); }
-.decor-prop.room-cafe-cathouse { left: 45.2%; bottom: 3.2%; width: 11.4%; height: auto; transform: translateX(-50%); z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 3px 6px rgba(74, 48, 28, 0.16)); }
-.decor-prop.room-cafe-cushions { left: 50.3%; bottom: 31.2%; width: 6.4%; height: auto; transform: translateX(-50%); z-index: 9; filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(74, 48, 28, 0.22)); }
-.decor-prop.room-kitchen-catjar { left: 49.4%; top: 38.4%; width: 4.55%; height: auto; transform: none; z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(74, 48, 28, 0.14)); }
+.decor-prop.decor-gh-scratcher { left: 46.88%; top: 53.84%; bottom: auto; width: 7.51%; height: 16.53%; transform: none; z-index: 9; filter: var(--scene-light-filter); }
+.decor-prop.decor-gh-catbowls { left: 21.73%; top: 84.26%; bottom: auto; width: 16.74%; height: 12.57%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.room-cafe-cathouse { left: 38.19%; top: 73.44%; bottom: auto; width: 12.19%; height: 20.78%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.room-cafe-cushions { left: 47.25%; top: 61.22%; bottom: auto; width: 6.56%; height: 9.44%; transform: none; z-index: 9; filter: var(--scene-light-filter); }
+.decor-prop.room-kitchen-catjar { left: 49.00%; top: 40.44%; width: 4.06%; height: 9.11%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 
 /* Outdoor Window-Only Weather Animation (v115 — 100% GPU translate3d, zero CPU layout thrashing!) */
 .window-weather-pane {
@@ -822,7 +822,7 @@ html, body {
   width: 100%;
   height: auto;
   display: block;
-  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(74, 48, 28, 0.22));
+  filter: var(--scene-light-filter);
 }
 
 .cafe-table-candle.on-extra-table {
@@ -1248,22 +1248,24 @@ html, body {
   filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-nutcracker-gh {
-  left: 8.8%;
-  bottom: 52.5%;
-  width: 3.1%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 8.56%;
+  top: 29.76%;
+  bottom: auto;
+  width: 3.50%;
+  height: 12.17%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 1px 2px rgba(64, 42, 24, 0.16));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-figurines-gh {
-  left: 11.6%;
-  bottom: 47.4%;
-  width: 6.2%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 3.72%;
+  top: 44.18%;
+  bottom: auto;
+  width: 6.32%;
+  height: 11.51%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 1px 2px rgba(64, 42, 24, 0.15));
+  filter: var(--scene-light-filter);
 }
 .decor-tablecloth.xmas {
   width: 46.429%;
@@ -1299,13 +1301,14 @@ html, body {
   filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-nutcracker-kt {
-  left: 59.1%;
-  bottom: 67.2%;
-  width: 1.62%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 57.69%;
+  top: 24.56%;
+  bottom: auto;
+  width: 2.63%;
+  height: 8.33%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 1px 2px rgba(64, 42, 24, 0.16));
+  filter: var(--scene-light-filter);
 }
 
 /* Café New Year Decor (1:1 in-scene colored pencil — tall tree stands ON FLOOR in corner!) */
@@ -1328,22 +1331,24 @@ html, body {
   filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-nutcracker-cf {
-  left: 19.5%;
-  bottom: 41.5%;
-  width: 3.6%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 14.75%;
+  top: 42.67%;
+  bottom: auto;
+  width: 4.88%;
+  height: 17.56%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 1px 2px rgba(64, 42, 24, 0.16));
+  filter: var(--scene-light-filter);
 }
 .decor-prop.decor-xmas-figurines-cf {
-  left: 54.4%;
-  bottom: 46.8%;
-  width: 6.8%;
-  height: auto;
-  transform: translateX(-50%);
+  left: 48.56%;
+  top: 44.00%;
+  bottom: auto;
+  width: 5.63%;
+  height: 8.56%;
+  transform: none;
   z-index: 10;
-  filter: var(--scene-light-filter) drop-shadow(0 1px 2px rgba(64, 42, 24, 0.15));
+  filter: var(--scene-light-filter);
 }
 
 /* Ogorod New Year Decor (1:1 in-scene colored pencil — arch on BOTH conservatory entrance & gate!) */
@@ -1512,7 +1517,7 @@ html, body {
 }
 .decor-prop.room-bouquets-easel { left: 26.8%; bottom: 16.5%; width: 10.6%; transform: translateX(-50%); z-index: 10; opacity: 0.96; filter: var(--scene-light-filter) drop-shadow(0 8px 12px rgba(94, 72, 52, 0.22)); }
 .decor-prop.room-bouquets-wreath { top: 21.8%; left: 47.0%; width: 9.2%; transform: translateX(-50%) perspective(620px) rotateY(12deg); z-index: 10; opacity: 0.96; filter: var(--scene-light-filter) drop-shadow(0 5px 10px rgba(94, 72, 52, 0.20)); }
-.decor-prop.room-kitchen-cakestand { left: 51.94%; top: 45.56%; width: 10.88%; height: 17.56%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.room-kitchen-cakestand { left: 51.25%; top: 43.44%; width: 9.81%; height: 17.11%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.room-kitchen-herbs { left: 32.00%; top: 10.89%; width: 14.50%; height: 19.22%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.room-cafe-menu { left: 36.80%; top: 20.50%; width: 11.40%; height: 22.70%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.room-cafe-lamp { left: 10.19%; top: 42.00%; width: 6.69%; height: 19.22%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
@@ -1521,8 +1526,8 @@ html, body {
 .decor-prop.room-home-mobile { top: 4.5%; left: 50.0%; width: 9.0%; transform: translateX(-50%); z-index: 10; filter: var(--scene-light-filter) drop-shadow(0 5px 10px rgba(74, 52, 36, 0.18)); }
 
 /* Real Hand-Painted In-Scene Kitchen Style Upgrades (1:1 locked onto wooden island!) */
-.decor-prop.style-prop-kt-porcelain { left: 62.31%; top: 47.89%; width: 12.13%; height: 12.78%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
-.decor-prop.style-prop-kt-copper { left: 61.00%; top: 44.78%; width: 15.56%; height: 15.33%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.style-prop-kt-porcelain { left: 60.19%; top: 46.78%; width: 13.63%; height: 13.89%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
+.decor-prop.style-prop-kt-copper { left: 59.19%; top: 44.67%; width: 14.69%; height: 15.22%; transform: none; z-index: 10; filter: var(--scene-light-filter); }
 .decor-prop.style-prop-bq-silk { left: 66.8%; bottom: 27.6%; width: 8.2%; transform: translateX(-50%); z-index: 13; filter: var(--scene-light-filter) drop-shadow(0 5px 8px rgba(74, 52, 36, 0.20)); }
 .decor-prop.style-prop-bq-royal { left: 66.5%; bottom: 27.4%; width: 9.0%; transform: translateX(-50%); z-index: 13; filter: var(--scene-light-filter) drop-shadow(0 5px 8px rgba(74, 52, 36, 0.20)); }
 
@@ -1681,30 +1686,30 @@ html, body {
 }
 
 .decor-vase {
-  left: 18.60%;
-  top: 47.49%;
-  width: 6.99%;
-  height: 15.48%;
+  left: 20.09%;
+  top: 46.69%;
+  width: 7.22%;
+  height: 16.27%;
   transform: none;
   z-index: 8;
   filter: var(--scene-light-filter);
 }
 
 .decor-can {
-  left: 9.97%;
-  top: 54.37%;
-  width: 7.59%;
-  height: 11.90%;
+  left: 9.52%;
+  top: 53.44%;
+  width: 8.48%;
+  height: 13.76%;
   transform: none;
   z-index: 11;
   filter: var(--scene-light-filter);
 }
 
 .decor-can.gold {
-  left: 9.90%;
-  top: 54.23%;
-  width: 8.63%;
-  height: 12.04%;
+  left: 9.52%;
+  top: 53.44%;
+  width: 8.93%;
+  height: 13.89%;
 }
 
 /* Warm lantern & lamp halos brighten naturally in dark/evening themes when room wall switch is ON */
