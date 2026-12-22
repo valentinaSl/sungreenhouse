@@ -726,6 +726,10 @@ html, body {
   border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px;
 }
 
+.window-weather-pane.outdoor-pane {
+  z-index: 12;
+}
+
 .window-rain-drop {
   position: absolute;
   top: 0;

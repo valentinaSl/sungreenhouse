@@ -1290,6 +1290,12 @@
       { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 380, img: './assets/bg-kitchen-sakura.jpg?v=112', desc: 'Пышные розовые ветки сакуры и летящие лепестки за окном кухни и за стеклянной оранжереей.' },
       { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 410, img: './assets/bg-kitchen-rain.jpg?v=112', desc: 'Тихий дождь за окном и крышей оранжереи, уютные огоньки на арке и тепло от печки.' },
       { id: 'winter',  name: 'Зимняя пекарня',  icon: '❄️', price: 390, img: './assets/bg-kitchen-winter.jpg?v=107', desc: 'Живой снегопад и заснеженные ёлки за окном и аркой, хвойная гирлянда с огоньками.' }
+    ],
+    ogorod: [
+      { id: 'default', name: 'Солнечный огород', icon: '☀️', price: 0, img: './assets/bg-ogorod.jpg?v=124', desc: 'Тёплый летний огород с цветущими розами и солнечным небом.' },
+      { id: 'sakura',  name: 'Цветение сакуры',  icon: '🌸', price: 380, img: './assets/bg-ogorod-sakura.jpg?v=145', desc: 'Весь огород утопает в цветущей розовой сакуре, а нежные лепестки кружатся над дорожкой, лавочкой и грядками.' },
+      { id: 'rain',    name: 'Дождливый уют',    icon: '🌧️', price: 410, img: './assets/bg-ogorod-rain.jpg?v=145', desc: 'Тихий дождик, влажная брусчатка, сочная зелень и тёплый золотой свет внутри оранжереи.' },
+      { id: 'winter',  name: 'Зимний огород',    icon: '❄️', price: 440, img: './assets/bg-ogorod-winter.jpg?v=145', desc: 'Пушистый снег на крыше оранжереи, лавочке и краях грядок, заснеженные ели и мягкий снегопад.' }
     ]
   };
 
@@ -6909,6 +6915,9 @@
       { left: 48.3, top: 22.0, width: 10.8, height: 29.8, arch: true },
       { left: 72.2, top: 18.0, width: 9.2,  height: 36.2, arch: true },
       { left: 89.2, top: 9.8,  width: 10.6, height: 46.5, arch: true }
+    ],
+    ogorod: [
+      { left: 0, top: 0, width: 100, height: 100, arch: false, fullOutdoor: true }
     ]
   };
 
@@ -6954,39 +6963,44 @@
     if (outdoorWeather && panes.length > 0) {
       panes.forEach((pane, pIdx) => {
         const box = document.createElement('div');
-        box.className = `window-weather-pane${pane.arch ? ' arch-pane' : ''}`;
+        box.className = `window-weather-pane${pane.arch ? ' arch-pane' : ''}${pane.fullOutdoor ? ' outdoor-pane' : ''}`;
         box.style.left = `${pane.left}%`;
         box.style.top = `${pane.top}%`;
         box.style.width = `${pane.width}%`;
         box.style.height = `${pane.height}%`;
 
-        const count = outdoorWeather === 'rain'
-          ? Math.min(8, Math.max(4, Math.round(pane.width * 0.28)))
-          : outdoorWeather === 'snow'
-            ? Math.min(9, Math.max(4, Math.round(pane.width * 0.30)))
-            : Math.min(5, Math.max(2, Math.round(pane.width * 0.16)));
+        const count = pane.fullOutdoor
+          ? (outdoorWeather === 'rain' ? 24 : outdoorWeather === 'snow' ? 24 : 16)
+          : outdoorWeather === 'rain'
+            ? Math.min(8, Math.max(4, Math.round(pane.width * 0.28)))
+            : outdoorWeather === 'snow'
+              ? Math.min(9, Math.max(4, Math.round(pane.width * 0.30)))
+              : Math.min(5, Math.max(2, Math.round(pane.width * 0.16)));
 
         for (let i = 0; i < count; i += 1) {
           const el = document.createElement('span');
           const seed = pIdx * 17 + i * 7;
           if (outdoorWeather === 'snow') {
             el.className = 'window-snow-flake';
-            const sz = 3.2 + (seed % 4) * 1.15;
+            const sz = (pane.fullOutdoor ? 3.6 : 3.2) + (seed % 4) * 1.15;
             el.style.width = `${sz}px`;
             el.style.height = `${sz}px`;
             el.style.left = `${((i + 0.5) * (100 / count) + ((seed % 5) - 2) * 2.2).toFixed(1)}%`;
-            el.style.animationDelay = `-${((seed * 0.41) % 6.2).toFixed(2)}s`;
-            el.style.animationDuration = `${(4.4 + (seed % 4) * 0.85).toFixed(2)}s`;
+            const dur = pane.fullOutdoor ? (7.8 + (seed % 4) * 1.15) : (4.4 + (seed % 4) * 0.85);
+            el.style.animationDelay = `-${((seed * 0.41) % dur).toFixed(2)}s`;
+            el.style.animationDuration = `${dur.toFixed(2)}s`;
           } else if (outdoorWeather === 'rain') {
             el.className = 'window-rain-drop';
             el.style.left = `${((i + 0.4) * (100 / count) + ((seed % 3) - 1) * 2.5).toFixed(1)}%`;
-            el.style.animationDelay = `-${((seed * 0.19) % 1.35).toFixed(2)}s`;
-            el.style.animationDuration = `${(0.85 + (seed % 4) * 0.14).toFixed(2)}s`;
+            const dur = pane.fullOutdoor ? (1.15 + (seed % 4) * 0.16) : (0.85 + (seed % 4) * 0.14);
+            el.style.animationDelay = `-${((seed * 0.19) % dur).toFixed(2)}s`;
+            el.style.animationDuration = `${dur.toFixed(2)}s`;
           } else {
             el.className = 'window-sakura-petal';
             el.style.left = `${((i + 0.5) * (100 / count)).toFixed(1)}%`;
-            el.style.animationDelay = `-${((seed * 0.67) % 6.5).toFixed(2)}s`;
-            el.style.animationDuration = `${(5.5 + (seed % 4) * 0.9).toFixed(2)}s`;
+            const dur = pane.fullOutdoor ? (8.5 + (seed % 4) * 1.25) : (5.5 + (seed % 4) * 0.9);
+            el.style.animationDelay = `-${((seed * 0.67) % dur).toFixed(2)}s`;
+            el.style.animationDuration = `${dur.toFixed(2)}s`;
           }
           box.appendChild(el);
         }
@@ -11571,7 +11585,7 @@
         drawerBodyEl.appendChild(hBg);
 
         if (!state.roomBackgrounds || typeof state.roomBackgrounds !== 'object') {
-          state.roomBackgrounds = { greenhouse: 'default', kitchen: 'default', cafe: 'default' };
+          state.roomBackgrounds = { greenhouse: 'default', ogorod: 'default', kitchen: 'default', cafe: 'default' };
         }
         if (!Array.isArray(state.ownedRoomBackgrounds)) state.ownedRoomBackgrounds = [];
         const curBgId = state.roomBackgrounds[targetRoom] || 'default';
