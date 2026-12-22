@@ -1204,6 +1204,7 @@
       ],
       props: [
         { id: 'xmas_arch_kt', name: '🎄 Новогодняя хвойная гирлянда', price: 180, img: './assets/decor-xmas-arch-kt.png?v=136', css: 'decor-xmas-arch-kt', desc: 'Тонкая хвойная гирлянда с бантиками вдоль верхних балок и арки кухни — не закрывает полки и посуду.' },
+        { id: 'xmas_runner_kt', name: '🎄 Новогодний раннер на остров', price: 165, img: './assets/decor-xmas-runner-kt.png?v=143', css: 'decor-xmas-runner-kt', desc: 'Уютная клетчатая новогодняя дорожка с кружевным краем и веточками остролиста прямо на кухонном острове.' },
         { id: 'xmas_towels_kt', name: '🧣 Новогодние полотенечка на духовку', price: 135, img: './assets/decor-xmas-towels-kt.png?v=136', css: 'decor-xmas-towels-kt', desc: 'Льняные клетчатые новогодние полотенечка с веточкой ели прямо на ручке духовки.' },
         { id: 'xmas_gingerbread_kt', name: '🍪 Пряничный домик на остров', price: 190, img: './assets/decor-xmas-gingerbread-kt.png?v=136', css: 'decor-xmas-gingerbread-kt', desc: 'Уютный имбирный пряничный домик в глазури на деревянном острове кухни.' },
         { id: 'xmas_nutcracker_kt', name: '💂 Щелкунчик на кухню', price: 150, img: './assets/decor-xmas-nutcracker-kt.png?v=142', css: 'decor-xmas-nutcracker-kt', desc: 'Винтажный резной деревянный Щелкунчик на деревянной столешнице рядом с тостером.' },
