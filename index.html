@@ -6,11 +6,11 @@
   <title>Солнечная оранжерея</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
-  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=148" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=150" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=148" />
+  <link rel="stylesheet" href="./style.css?v=150" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -253,20 +253,11 @@
       </div>
 
       <div class="dock-tools">
-        <button class="tool-btn" type="button" data-drawer="seeds">
-          <span>🌱</span> Семена
+        <button class="tool-btn" type="button" data-drawer="album" id="albumToolBtn" title="Альбом: коты, гости кафе и коллекция пазлов">
+          <span>📖</span> Альбом <span class="mini-badge" id="catsActiveBadge">0/3</span>
         </button>
-        <button class="tool-btn" type="button" data-drawer="kitchen" title="Книга рецептов кухни">
-          <span>📖</span> Рецепты
-        </button>
-        <button class="tool-btn" type="button" data-drawer="cafe" title="Прилавок и альбом гостей">
-          <span>📋</span> Прилавок
-        </button>
-        <button class="tool-btn" type="button" data-drawer="basket">
-          <span>🧺</span> Корзинка <span class="mini-badge" id="basketCountBadge">0</span>
-        </button>
-        <button class="tool-btn" type="button" data-drawer="cats">
-          <span>🐱</span> Коты <span class="mini-badge" id="catsActiveBadge">0/3</span>
+        <button class="tool-btn" type="button" data-drawer="basket" title="Инвентарь: урожай, готовые блюда и запасы">
+          <span>🎒</span> Инвентарь <span class="mini-badge" id="basketCountBadge">0</span>
         </button>
         <button class="tool-btn chest-tool-btn" type="button" data-drawer="chests" id="chestsToolBtn">
           <span>🎁</span> Сундуки <span class="mini-badge" id="chestsBadge" hidden>0</span>
@@ -276,9 +267,6 @@
         </button>
         <button class="tool-btn" type="button" data-drawer="layout" id="layoutToolBtn" title="Расстановка мебели и съёмных деталей комнаты">
           <span>🛋</span> Расстановка
-        </button>
-        <button class="tool-btn" type="button" data-drawer="upgrades">
-          <span>✨</span> Улучшения
         </button>
       </div>
     </nav>
@@ -300,7 +288,7 @@
             <img src="./assets/sunlight-icon.png?v=95" alt="" class="modal-sun-icon" />
             <div>
               <h2 id="studyModalTitle">Получить солнечный свет</h2>
-              <p class="modal-sub">Сдай фото тетрадки, учебный чат/подготовку к лабе (Gemini) или забери награду от Antigravity.</p>
+              <p class="modal-sub">Сдай фото тетради или забери готовую награду от Antigravity.</p>
             </div>
           </div>
           <button type="button" class="drawer-close" id="closeStudyModalBtn" aria-label="Закрыть">✕</button>
@@ -308,7 +296,6 @@
 
         <div class="study-mode-tabs" role="tablist">
           <button type="button" class="study-tab-btn active" data-study-tab="photo" role="tab" aria-selected="true">📸 Фото тетради</button>
-          <button type="button" class="study-tab-btn" data-study-tab="chat" role="tab" aria-selected="false">💬 Чат / Лаба (Gemini)</button>
           <button type="button" class="study-tab-btn" data-study-tab="agent" role="tab" aria-selected="false">🤖 От Antigravity <span class="study-tab-dot" id="agentTabBadge" hidden>0</span></button>
         </div>
 
@@ -328,26 +315,7 @@
           </div>
         </div>
 
-        <!-- Tab 2: Study Chat / Lab Prep Text or Gemini Share Link -->
-        <div class="study-panel" id="studyChatPanel" hidden>
-          <div class="study-chat-kinds">
-            <button type="button" class="chat-kind-pill active" data-chat-kind="Подготовка к лабе в Gemini">🔬 Подготовка к лабе</button>
-            <button type="button" class="chat-kind-pill" data-chat-kind="Учебный разбор в чате Gemini">💬 Чат в Gemini</button>
-            <button type="button" class="chat-kind-pill" data-chat-kind="Разбор лекции / конспекта">📚 Теория / лекция</button>
-          </div>
-          <textarea
-            id="studyChatInput"
-            class="study-chat-textarea"
-            rows="6"
-            placeholder="Вставь сюда переписку из Gemini (Ctrl+A → Ctrl+C → Ctrl+V), публичную ссылку-шеринг Gemini или текст своего разбора к лабе/лекции…&#10;&#10;ИИ честно оценит реальный объём работы (как за упражнения!), начислит свет и откроет 5 вопросов по теме!"
-          ></textarea>
-          <div class="study-chat-meta">
-            <span id="studyChatCharCount">0 символов (нужно от 60)</span>
-            <button type="button" class="btn-ghost small-link-btn" id="clearChatInputBtn">Очистить</button>
-          </div>
-        </div>
-
-        <!-- Tab 3: Verified Directly by Antigravity -->
+        <!-- Tab 2: Verified Directly by Antigravity -->
         <div class="study-panel" id="studyAgentPanel" hidden>
           <div class="agent-verify-box">
             <div class="agent-verify-head">
@@ -557,6 +525,6 @@
   </div>
 
   <script src="./music.js?v=146"></script>
-  <script src="./app.js?v=149"></script>
+  <script src="./app.js?v=150"></script>
 </body>
 </html>

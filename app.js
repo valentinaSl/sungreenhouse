@@ -2172,6 +2172,17 @@
           starter_fg_right: true
         }
       },
+      catGifts: {
+        pending: null,
+        nextGiftAt: 0,
+        dayKey: '',
+        productsToday: 0,
+        puzzleDayKey: ''
+      },
+      puzzles: {
+        ownedPieces: { sakura_garden: [], winter_pines: [], sunset_meadow: [] },
+        framedId: null
+      },
       ownedRoomBackgrounds: [],
       ownedCatAccessories: [],
       ownedCatAccessoriesByCat: {},
@@ -2226,6 +2237,11 @@
   let activeDrawer = null;
   let activeShopRoom = 'greenhouse';
   let activeShopTab = 'walls';
+  let activeAlbumTab = 'cats';        // 'cats' | 'guests' | 'puzzles'
+  let activeWardrobeTab = 'outfits';  // 'outfits' | 'hair' | 'profile'
+  let activeCatwearTab = 'signature'; // 'signature' | 'classic' | 'holiday'
+  let activeUpgradesTab = 'slots';    // 'slots' | 'tools'
+  let activeRoomSubTab = { ogorod: 'bg', kitchen: 'bg', cafe: 'bg' };
   let shopPreview = null; // Live try-on overrides while Shop drawer is open (blocks gameplay until exited)
   let activeCatShopId = null; // Selected cat in the «🎀 Котикам» personal boutique
   let catwearPreview = null;  // Live try-on preview { catId, accId } in Cat Boutique & room scene
@@ -2898,6 +2914,23 @@
           ...(parsed.roomLayout?.greenhouse && typeof parsed.roomLayout.greenhouse === 'object' ? parsed.roomLayout.greenhouse : {})
         }
       };
+      // v150: Daily cat gifts (non-stacking) & collectible 6-piece wall puzzles
+      merged.catGifts = {
+        pending: parsed.catGifts?.pending && typeof parsed.catGifts.pending === 'object' ? parsed.catGifts.pending : null,
+        nextGiftAt: Number(parsed.catGifts?.nextGiftAt) || 0,
+        dayKey: typeof parsed.catGifts?.dayKey === 'string' ? parsed.catGifts.dayKey : '',
+        productsToday: Math.max(0, Math.floor(Number(parsed.catGifts?.productsToday) || 0)),
+        puzzleDayKey: typeof parsed.catGifts?.puzzleDayKey === 'string' ? parsed.catGifts.puzzleDayKey : ''
+      };
+      const rawPieces = parsed.puzzles?.ownedPieces && typeof parsed.puzzles.ownedPieces === 'object' ? parsed.puzzles.ownedPieces : {};
+      merged.puzzles = {
+        ownedPieces: {
+          sakura_garden: Array.isArray(rawPieces.sakura_garden) ? Array.from(new Set(rawPieces.sakura_garden.filter((n) => n >= 0 && n < 6))) : [],
+          winter_pines:  Array.isArray(rawPieces.winter_pines)  ? Array.from(new Set(rawPieces.winter_pines.filter((n) => n >= 0 && n < 6))) : [],
+          sunset_meadow: Array.isArray(rawPieces.sunset_meadow) ? Array.from(new Set(rawPieces.sunset_meadow.filter((n) => n >= 0 && n < 6))) : []
+        },
+        framedId: typeof parsed.puzzles?.framedId === 'string' ? parsed.puzzles.framedId : null
+      };
       // One-time v18 unlock: clear hashes from pre-fix v16 HTTP-500 fallback while keeping all progress
       if (!parsed.v18HashResetDone) {
         if (merged.submittedHashes.length > 0) {
@@ -3184,7 +3217,11 @@
     pet: () => playTone([440, 554.37, 659.25], 0.2, 0.04, 'sine'),
     sunburst: () => playTone([392, 493.88, 587.33, 783.99, 987.77], 0.34, 0.065, 'triangle'),
     coin: () => playTone([880, 1174.66], 0.14, 0.04, 'sine'),
-    cafeBell: () => playTone([659.25, 987.77], 0.18, 0.035, 'sine'),
+    cafeBell: () => {
+      // Crisp, warm audible brass café door chime («динь-динь!») so you hear new visitors even away from screen!
+      playTone([1046.5, 1318.51, 1567.98], 0.24, 0.095, 'sine');
+      setTimeout(() => playTone([1318.51, 1567.98], 0.34, 0.085, 'triangle'), 160);
+    },
     chestTap: (p = 0) => {
       const ratio = Math.max(0, Math.min(1, Number(p) || 0));
       const base = 310 + ratio * 340;
@@ -4544,21 +4581,20 @@
       html += `<div class="level-perks-active">Твои активные бонусы: ${activePerksList.join(' · ')}</div>`;
     }
 
-    for (let lvl = curLvl + 1; lvl <= curLvl + 4; lvl++) {
-      const r = getLevelReward(lvl);
-      const chestDef = CHESTS[r.chest] || CHESTS.dish;
-      const isNext = lvl === curLvl + 1;
-      html += `
-        <div class="level-reward-card ${isNext ? 'next-up' : ''}">
-          <div class="level-reward-head">
-            <strong>${isNext ? '🎁 Следующий · ' : ''}Уровень ${lvl} (${r.title})</strong>
-            <span class="level-reward-pill">${isNext ? `ещё ${leftXp} XP` : `${xpForLevel(lvl - 1)} XP`}</span>
-          </div>
-          <div class="level-reward-loot">🎁 ${chestDef.name} (${chestDef.rarityLabel})</div>
-          <div class="level-reward-perk">${r.perk}</div>
+    // v150: Show ONLY the next level reward cleanly (compact & readable!)
+    const nextLvl = curLvl + 1;
+    const r = getLevelReward(nextLvl);
+    const chestDef = CHESTS[r.chest] || CHESTS.dish;
+    html += `
+      <div class="level-reward-card next-up">
+        <div class="level-reward-head">
+          <strong>🎁 Следующий · Уровень ${nextLvl} (${r.title})</strong>
+          <span class="level-reward-pill">ещё ${leftXp} XP</span>
         </div>
-      `;
-    }
+        <div class="level-reward-loot">🎁 ${chestDef.name} (${chestDef.rarityLabel})</div>
+        <div class="level-reward-perk">${r.perk}</div>
+      </div>
+    `;
 
     levelPopoverBodyEl.innerHTML = html;
   }
@@ -4629,8 +4665,11 @@
       breakPillEl.hidden = true;
     }
 
-    const totalBasket = Object.values(state.basket).reduce((a, b) => a + b, 0);
-    basketCountBadgeEl.textContent = totalBasket;
+    const totalCrops = Object.values(state.basket || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    const totalDishes = Object.values(state.dishes || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    const totalBouquets = Object.values(state.bouquets || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    const totalTreats = Object.values(state.holidayTreats || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    if (basketCountBadgeEl) basketCountBadgeEl.textContent = totalCrops + totalDishes + totalBouquets + totalTreats;
 
     const unlockedCatIds = Object.keys(CATS).filter((id) => isCatUnlocked(id));
     const activeCats = unlockedCatIds.filter((id) => isCatPresent(id, now)).length;
@@ -7558,6 +7597,19 @@
         addGh2Layer('decor-vase', 'shop-vase');
       }
 
+      // --- Completed Collectible Puzzle Frame on Greenhouse Left Wall (v150!) ---
+      if (state.puzzles?.framedId && CAT_PUZZLES[state.puzzles.framedId]) {
+        const pz = CAT_PUZZLES[state.puzzles.framedId];
+        const ownedP = state.puzzles?.ownedPieces?.[pz.id] || [];
+        if (ownedP.length >= 6) {
+          const fr = document.createElement('div');
+          fr.className = 'gh2-puzzle-frame';
+          fr.title = `🖼 Собранный пазл: ${pz.name}`;
+          fr.innerHTML = `<img src="${pz.img}" alt="${pz.name}" draggable="false" />`;
+          decorLayerEl.appendChild(fr);
+        }
+      }
+
       // --- Foreground Removable Corner Plants ---
       if (layout.starter_fg_left !== false) addGh2Layer('gh2-starter-fg-left', 'starter-fg-left', fgDecorLayerEl);
       if (layout.starter_fg_right !== false) addGh2Layer('gh2-starter-fg-right', 'starter-fg-right', fgDecorLayerEl);
@@ -7888,12 +7940,12 @@
   }
 
   function getRoomCatCounts(now = Date.now(), excludeCatId = null) {
-    const counts = { greenhouse: 0, kitchen: 0, cafe: 0 };
+    const counts = { greenhouse: 0, ogorod: 0, kitchen: 0, cafe: 0 };
     Object.keys(CATS).forEach((id) => {
       if (id === excludeCatId) return;
       if (!isCatUnlocked(id) || !isCatPresent(id, now)) return;
       const r = getCatRoom(id, now);
-      if (ZONE_IDS.includes(r)) counts[r] += 1;
+      if (ZONE_IDS.includes(r)) counts[r] = (counts[r] || 0) + 1;
     });
     return counts;
   }
@@ -9055,9 +9107,183 @@
       .map((r) => r.id);
   }
 
+  // ===== Collectible Daily Cat Puzzles & Non-Stacking Cat Gifts (v150) =====
+  const CAT_PUZZLES = {
+    sakura_garden: {
+      id: 'sakura_garden',
+      name: '🌸 Весенний сад сакуры',
+      img: './assets/gh2/out-sakura-morning.jpg?v=148',
+      desc: 'Нежный цветущий сад с каменной тропинкой — 6 кусочков, которые приносят котики (1 раз в день).'
+    },
+    winter_pines: {
+      id: 'winter_pines',
+      name: '❄️ Тихий зимний лес',
+      img: './assets/gh2/out-winter-morning.jpg?v=148',
+      desc: 'Заснеженные ели в утреннем свете — 6 кусочков пазла для рамки в оранжерее.'
+    },
+    sunset_meadow: {
+      id: 'sunset_meadow',
+      name: '🌅 Закатная тропинка',
+      img: './assets/gh2/out-summer-sunset.jpg?v=148',
+      desc: 'Тёплый розовый закат над летним садом — 6 кусочков пазла от твоих котиков.'
+    }
+  };
+  const CAT_GIFT_MIN_GAP_MS = 2.5 * 60 * 60 * 1000; // 2.5ч минимум после сбора подарка (не сразу!)
+  const CAT_GIFT_MAX_GAP_MS = 4.5 * 60 * 60 * 1000; // 4.5ч максимум → 1–3 раза в день в разное время
+  const CAT_GIFTS_MAX_PRODUCTS_PER_DAY = 3;
+
+  function ensureCatGiftsState() {
+    if (!state.catGifts || typeof state.catGifts !== 'object') {
+      state.catGifts = { pending: null, nextGiftAt: 0, dayKey: '', productsToday: 0, puzzleDayKey: '' };
+    }
+    if (!state.puzzles || typeof state.puzzles !== 'object') {
+      state.puzzles = { ownedPieces: { sakura_garden: [], winter_pines: [], sunset_meadow: [] }, framedId: null };
+    }
+    if (!state.puzzles.ownedPieces || typeof state.puzzles.ownedPieces !== 'object') {
+      state.puzzles.ownedPieces = { sakura_garden: [], winter_pines: [], sunset_meadow: [] };
+    }
+    Object.keys(CAT_PUZZLES).forEach((pid) => {
+      if (!Array.isArray(state.puzzles.ownedPieces[pid])) state.puzzles.ownedPieces[pid] = [];
+    });
+    return state.catGifts;
+  }
+
+  function findNextMissingPuzzlePiece() {
+    ensureCatGiftsState();
+    for (const pid of Object.keys(CAT_PUZZLES)) {
+      const owned = state.puzzles.ownedPieces[pid] || [];
+      for (let idx = 0; idx < 6; idx++) {
+        if (!owned.includes(idx)) return { puzzleId: pid, pieceIdx: idx };
+      }
+    }
+    return null;
+  }
+
+  function tickCatGifts(now = Date.now()) {
+    const cg = ensureCatGiftsState();
+    const today = getLocalDayKey(now);
+    if (cg.dayKey !== today) {
+      cg.dayKey = today;
+      cg.productsToday = 0;
+    }
+    // Strictly NO stacking: if a gift is already waiting for pickup, do NOT spawn a new one!
+    if (cg.pending) return false;
+
+    const presentCats = Object.values(CATS).filter((c) => isCatUnlocked(c.id) && isCatPresent(c.id, now) && !state.cats[c.id]?.sulking);
+    if (presentCats.length === 0) return false;
+
+    // First-time init: schedule first gift in ~20-40 min (or if never set and player already has permanent cats, within 2 min so it feels alive!)
+    if (!cg.nextGiftAt) {
+      const hasPerm = presentCats.some((c) => state.cats[c.id]?.permanent);
+      cg.nextGiftAt = now + (hasPerm ? 25 * 1000 : 18 * 60 * 1000);
+      return false;
+    }
+    if (now < cg.nextGiftAt) return false;
+
+    const canPuzzleToday = cg.puzzleDayKey !== today && Boolean(findNextMissingPuzzlePiece());
+    const canProductToday = (cg.productsToday || 0) < CAT_GIFTS_MAX_PRODUCTS_PER_DAY;
+    if (!canPuzzleToday && !canProductToday) {
+      // Done for today; check again tomorrow morning
+      cg.nextGiftAt = now + 2 * 60 * 60 * 1000;
+      return false;
+    }
+
+    // Prefer permanent cats as gift-bringers, fallback to any present cat
+    const permPresent = presentCats.filter((c) => state.cats[c.id]?.permanent);
+    const pool = permPresent.length > 0 ? permPresent : presentCats;
+    const carrier = pool[Math.floor(Math.random() * pool.length)];
+
+    // Bring daily puzzle piece once per day (priority if available and random roll or first gift of day)
+    if (canPuzzleToday && (!canProductToday || cg.productsToday === 0 || Math.random() < 0.55)) {
+      const nextP = findNextMissingPuzzlePiece();
+      if (nextP) {
+        cg.pending = {
+          kind: 'puzzle',
+          catId: carrier.id,
+          puzzleId: nextP.puzzleId,
+          pieceIdx: nextP.pieceIdx,
+          createdAt: now
+        };
+        renderCats();
+        if (activeDrawer === 'album') renderDrawerContent();
+        saveState();
+        return true;
+      }
+    }
+
+    // Otherwise bring an ordinary useful product (unlocked crop/veg or cooked dish — NEVER mystery chest loot!)
+    const unlockedPlants = Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id));
+    const unlockedDishes = Object.values(KITCHEN_RECIPES).filter((r) => isDishUnlocked(r.id));
+    if (unlockedDishes.length > 0 && Math.random() < 0.35) {
+      const dish = unlockedDishes[Math.floor(Math.random() * unlockedDishes.length)];
+      cg.pending = { kind: 'dish', catId: carrier.id, itemId: dish.id, qty: 1, createdAt: now };
+    } else if (unlockedPlants.length > 0) {
+      const pl = unlockedPlants[Math.floor(Math.random() * unlockedPlants.length)];
+      cg.pending = { kind: 'plant', catId: carrier.id, itemId: pl.id, qty: pl.gardenOnly ? 1 : 2, createdAt: now };
+    } else {
+      return false;
+    }
+    renderCats();
+    if (activeDrawer === 'album') renderDrawerContent();
+    saveState();
+    return true;
+  }
+
+  function collectCatGift() {
+    const now = Date.now();
+    const cg = ensureCatGiftsState();
+    const gift = cg.pending;
+    if (!gift) return;
+    const today = getLocalDayKey(now);
+    const cat = CATS[gift.catId];
+    const catName = cat ? cat.name : 'Котик';
+
+    if (gift.kind === 'puzzle') {
+      const pz = CAT_PUZZLES[gift.puzzleId];
+      if (pz) {
+        const list = state.puzzles.ownedPieces[pz.id];
+        if (!list.includes(gift.pieceIdx)) list.push(gift.pieceIdx);
+        cg.puzzleDayKey = today;
+        SFX.sunburst();
+        const doneNow = list.length >= 6;
+        showToast(doneNow
+          ? `🧩 ${catName} принёс последний кусочек пазла «${pz.name}»! Пазл собран — повесь его в рамочку в 📖 Альбоме!`
+          : `🧩 ${catName} принёс кусочек пазла «${pz.name}» (${list.length}/6)! Смотри в 📖 Альбом → Пазлы.`);
+        addXp(14);
+      }
+    } else if (gift.kind === 'dish') {
+      const dish = KITCHEN_RECIPES[gift.itemId];
+      if (dish) {
+        state.dishes[dish.id] = (state.dishes[dish.id] || 0) + (gift.qty || 1);
+        cg.productsToday = (cg.productsToday || 0) + 1;
+        SFX.harvest();
+        showToast(`🎁 ${catName} принёс тебе в подарок: ${dish.name} ×${gift.qty || 1} (убрано в 🎒 Инвентарь)!`);
+        addXp(8);
+      }
+    } else if (gift.kind === 'plant') {
+      const pl = PLANTS[gift.itemId];
+      if (pl) {
+        state.basket[pl.id] = (state.basket[pl.id] || 0) + (gift.qty || 1);
+        cg.productsToday = (cg.productsToday || 0) + 1;
+        SFX.harvest();
+        showToast(`🎁 ${catName} принёс тебе свежий подарок: ${pl.name} ×${gift.qty || 1} (убрано в 🎒 Инвентарь)!`);
+        addXp(8);
+      }
+    }
+
+    // Clear pending gift & set random 2.5–4.5h cooldown so the next gift NEVER appears immediately!
+    cg.pending = null;
+    cg.nextGiftAt = now + CAT_GIFT_MIN_GAP_MS + Math.random() * (CAT_GIFT_MAX_GAP_MS - CAT_GIFT_MIN_GAP_MS);
+    renderCats();
+    renderHud();
+    if (activeDrawer === 'album' || activeDrawer === 'basket') renderDrawerContent();
+    saveState();
+  }
+
   function syncRoomVisitors(now = Date.now(), opts = {}) {
     const notifyLive = Boolean(opts && opts.notifyLive);
-    const nightClosed = isNightShiftMode();
+    // v150: Café stays cozily open in ALL lighting modes (including Starry Night with fireflies!) so new guests never stop appearing!
+    const nightClosed = false;
     const tableCount = ensureCafeSeatsSynced();
     // 1. Sync Café Guests (ONLY food/drinks from Kitchen, OR cat-visit if no dish orders possible & cats exist!)
     const unlockedGuests = getUnlockedGuests();
@@ -9133,8 +9359,13 @@
       }
     }
 
-    if (spawnedCount > 0 && state.currentZone !== 'cafe') {
-      state.cafe.unseenArrival = true;
+    if (spawnedCount > 0) {
+      if (state.currentZone !== 'cafe') {
+        state.cafe.unseenArrival = true;
+      } else {
+        state.cafe.unseenArrival = false;
+      }
+      // v150: Always chime the cozy café door bell whenever a new visitor arrives live (even if looking away from screen!)
       if (notifyLive) SFX.cafeBell();
     } else if (state.currentZone === 'cafe') {
       state.cafe.unseenArrival = false;
@@ -10391,8 +10622,14 @@
     const visibleCats = Object.values(CATS).filter(
       (cat) => isCatUnlocked(cat.id) && isCatPresent(cat.id, now) && getCatRoom(cat.id, now) === zone
     );
+    const pendingGift = state.catGifts?.pending || null;
 
-    visibleCats.forEach((cat, roomIdx) => {
+    // v150: Center-Stage Live Cat Try-On — if previewing an accessory in Shop → Котикам,
+    // bring that cat right in front of the player's eyes even if it's not currently visiting this room!
+    const previewCatId = catwearPreview?.catId || null;
+    const renderList = visibleCats.filter((c) => c.id !== previewCatId);
+
+    renderList.forEach((cat, roomIdx) => {
       const cState = state.cats[cat.id];
       const spot = getCatActiveSpot(cat.id, roomIdx, zone);
       const bottomNum = parseFloat(spot.bottom) || 10;
@@ -10406,22 +10643,26 @@
       spotEl.style.zIndex = String(bottomNum >= 20 ? 12 : (bottomNum >= 12 ? 13 : 14));
       spotEl.dataset.catId = cat.id;
 
-      const isNightAsleep = !cState.sulking && !(catwearPreview && catwearPreview.catId === cat.id) && isRoomNightSleep(zone) && Boolean(cat.sleepImg);
+      const isNightAsleep = !cState.sulking && isRoomNightSleep(zone) && Boolean(cat.sleepImg);
       const canPetGift = !cState.sulking && now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
+      const holdsGift = Boolean(pendingGift && pendingGift.catId === cat.id);
       if (canPetGift) spotEl.classList.add('has-gift');
       if (cState.sulking) spotEl.classList.add('cat-sulking');
       if (isNightAsleep) spotEl.classList.add('cat-sleeping');
 
-      const accId = (catwearPreview && catwearPreview.catId === cat.id)
-        ? catwearPreview.accId
-        : (state.catAccessories?.[cat.id] || null);
+      const accId = state.catAccessories?.[cat.id] || null;
       const animDelayStr = `-${((roomIdx + 1) * 0.85).toFixed(2)}s`;
       const catImgUrl = getCatDisplayImg(cat, accId, {
         sulking: cState.sulking,
         sleeping: isNightAsleep
       });
 
+      const giftBadgeHtml = holdsGift
+        ? `<button type="button" class="cat-gift-badge${pendingGift.kind === 'puzzle' ? ' is-puzzle' : ''}" data-collect-cat-gift="1">${pendingGift.kind === 'puzzle' ? '🧩 Пазлик!' : '🎁 Подарок!'}</button>`
+        : '';
+
       spotEl.innerHTML = `
+        ${giftBadgeHtml}
         ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
         ${isNightAsleep ? `<div class="cat-sleep-zzz" aria-hidden="true"><span class="zzz-1">z</span><span class="zzz-2">z</span><span class="zzz-3">Z</span></div>` : ''}
         <div class="cat-sprite-wrap">
@@ -10431,13 +10672,44 @@
         <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : (isNightAsleep ? `${cat.name} 💤` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`)}</div>
       `;
 
+      const giftBtn = spotEl.querySelector('[data-collect-cat-gift]');
+      if (giftBtn) {
+        giftBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          collectCatGift();
+        });
+      }
+
       spotEl.addEventListener('click', (e) => {
         e.stopPropagation();
+        if (holdsGift) {
+          collectCatGift();
+          return;
+        }
         petCat(cat.id, spotEl);
       });
 
       catsLayerEl.appendChild(spotEl);
     });
+
+    // Render live center-stage try-on cat right in front of the user's eyes!
+    if (previewCatId && CATS[previewCatId] && isCatUnlocked(previewCatId)) {
+      const pCat = CATS[previewCatId];
+      const pAccObj = getCatAccessoryById(catwearPreview.accId);
+      const pSpotEl = document.createElement('div');
+      pSpotEl.className = 'cat-spot cat-preview-stage';
+      pSpotEl.dataset.catId = pCat.id;
+      pSpotEl.dataset.previewCat = '1';
+      const pImgUrl = getCatDisplayImg(pCat, catwearPreview.accId, { sulking: false, sleeping: false });
+      pSpotEl.innerHTML = `
+        <div class="cat-sprite-wrap">
+          <div class="cat-ground-shadow" aria-hidden="true"></div>
+          <img class="cat-sprite" src="${pImgUrl}" alt="${pCat.name}" draggable="false" />
+        </div>
+        <div class="cat-tag">👀 Примерка · ${pCat.name}${pAccObj ? ` (${pAccObj.icon})` : ''}</div>
+      `;
+      catsLayerEl.appendChild(pSpotEl);
+    }
   }
 
   function petCat(catId, spotEl) {
@@ -10491,6 +10763,7 @@
       addEarnedCoinsStat(bonusCoins);
       const petStats = ensureStateStats();
       petStats.catCareActions = (petStats.catCareActions || 0) + 1;
+      let sunGift = 0;
       if (cState.trust < CAT_MAX_TRUST) {
         cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + trustGain);
         if (cState.trust >= CAT_MAX_TRUST && !cState.permanent) {
@@ -10498,18 +10771,24 @@
           showToast(`💖 ${cat.name} полностью доверяет тебе и остал${cat.female ? 'ась' : 'ся'} жить в оранжерее навсегда!`);
           enqueueCatTamedCelebration(cat.id);
         }
+      } else if (cState.permanent) {
+        // v150: Already-tamed permanent cats (100/100 trust) reward petting with cozy sunlight!
+        sunGift = 4;
+        state.sunlight = (state.sunlight || 0) + sunGift;
       }
       addXp(8);
       spotEl.classList.remove('has-gift');
       spawnFx(
         parseFloat(spotEl.style.left) || parseFloat(cat.spot.left),
         100 - (parseFloat(spotEl.style.bottom) || parseFloat(cat.spot.bottom)) - 14,
-        `♥ +${trustGain} доверия · +${bonusCoins} 🪙`
+        sunGift > 0
+          ? `☀️ +${sunGift} · +${bonusCoins} 🪙 · 💖`
+          : `♥ +${trustGain} доверия · +${bonusCoins} 🪙`
       );
       renderHud();
       renderZoneTabs();
       checkAchievementToast();
-      if (activeDrawer === 'cats') renderDrawerContent();
+      if (activeDrawer === 'cats' || activeDrawer === 'album') renderDrawerContent();
       saveState();
     } else {
       const waitMin = Math.ceil((CAT_PET_COOLDOWN_MS - (now - (cState.lastPetAt || 0))) / 60000);
@@ -10980,12 +11259,24 @@
   // ===== Side Drawer =====
   function openDrawer(type) {
     if (isShopPreviewActive() && type !== 'shop') return;
+    // v150: Seamless routing of legacy drawer keys into unified Album & Shop!
+    if (type === 'cats') {
+      activeAlbumTab = 'cats';
+      type = 'album';
+    } else if (type === 'cafe') {
+      activeAlbumTab = 'guests';
+      type = 'album';
+    } else if (type === 'upgrades') {
+      activeShopRoom = 'upgrades';
+      type = 'shop';
+    } else if (type === 'shop' && activeShopRoom === 'upgrades') {
+      activeShopRoom = state.currentZone || 'greenhouse';
+    } else if (type === 'shop') {
+      activeShopRoom = state.currentZone || 'greenhouse';
+    }
     if (activeDrawer === type) {
       closeDrawer();
       return;
-    }
-    if (type === 'shop') {
-      activeShopRoom = state.currentZone || 'greenhouse';
     }
     activeDrawer = type;
     closePotPopover();
@@ -11020,7 +11311,10 @@
 
   function renderDrawerContent() {
     if (!activeDrawer) return;
-    const renderKey = `${activeDrawer}:${activeDrawer === 'shop' ? `${activeShopRoom}:${activeShopTab}` : ''}`;
+    const subKey = activeDrawer === 'shop'
+      ? `${activeShopRoom}:${activeShopTab}:${activeWardrobeTab}:${activeCatwearTab}:${activeUpgradesTab}:${activeRoomSubTab[activeShopRoom] || ''}`
+      : (activeDrawer === 'album' ? activeAlbumTab : '');
+    const renderKey = `${activeDrawer}:${subKey}`;
     const preserveScroll = renderKey === lastDrawerRenderKey;
     const prevScrollTop = preserveScroll ? drawerBodyEl.scrollTop : 0;
     lastDrawerRenderKey = renderKey;
@@ -11130,43 +11424,229 @@
     }
 
     if (activeDrawer === 'basket') {
-      drawerTitleEl.textContent = '🧺 Корзинка урожая';
+      drawerTitleEl.textContent = '🎒 Инвентарь';
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
-      intro.textContent = 'Собранный урожай хранится здесь: готовь из него блюда на 🍲 Кухне или угощай 🐱 котиков. Продавать просто так нельзя — только готовые блюда гостям в ☕ Кафешке!';
+      intro.textContent = 'Всё, что у тебя сейчас в наличии: готовые блюда и вкусняшки с кухни, собранный урожай (цветы, ягоды и овощи с грядок) и запасы.';
       drawerBodyEl.appendChild(intro);
 
-      let any = false;
-      Object.values(PLANTS).forEach((plant) => {
-        const count = state.basket[plant.id] || 0;
-        if (count <= 0) return;
-        any = true;
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        card.innerHTML = `
-          <div class="item-thumb"><img src="${plant.img}" alt="${plant.name}" /></div>
-          <div class="item-meta">
-            <div class="item-title">${plant.name} <span class="mini-badge">×${count}</span></div>
-            <div class="item-desc">🌿 Ингредиент для 🍲 Кухни и угощений 🐱 котам</div>
-          </div>
-        `;
-        drawerBodyEl.appendChild(card);
-      });
+      let totalAny = 0;
 
-      if (!any) {
+      // 1. Cooked Dishes & Treats ready to serve
+      const readyDishes = Object.values(KITCHEN_RECIPES).filter((r) => (state.dishes?.[r.id] || 0) > 0);
+      if (readyDishes.length > 0) {
+        const hD = document.createElement('div');
+        hD.className = 'shop-section-title';
+        hD.textContent = '🍲 Готовые блюда и вкусняшки';
+        drawerBodyEl.appendChild(hD);
+        readyDishes.forEach((dish) => {
+          const count = state.dishes[dish.id] || 0;
+          totalAny += count;
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-thumb"><img src="${dish.img}" alt="${escapeHtml(dish.name)}" /></div>
+            <div class="item-meta">
+              <div class="item-title">${escapeHtml(dish.name)} <span class="mini-badge">×${count}</span></div>
+              <div class="item-desc">☕ Готово для гостей в Кафешке (~${dish.sellCoins} 🪙)</div>
+            </div>
+          `;
+          drawerBodyEl.appendChild(card);
+        });
+      }
+
+      // 2. Harvested Crops, Flowers & Garden Vegetables
+      const harvested = Object.values(PLANTS).filter((p) => (state.basket?.[p.id] || 0) > 0);
+      if (harvested.length > 0) {
+        const hC = document.createElement('div');
+        hC.className = 'shop-section-title';
+        hC.textContent = '🌿 Выращенный урожай и овощи';
+        drawerBodyEl.appendChild(hC);
+        harvested.forEach((plant) => {
+          const count = state.basket[plant.id] || 0;
+          totalAny += count;
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-thumb"><img src="${plant.img}" alt="${escapeHtml(plant.name)}" /></div>
+            <div class="item-meta">
+              <div class="item-title">${escapeHtml(plant.name)} <span class="mini-badge">×${count}</span> <span class="tag-chip ${plant.isVeg ? 'veg' : ''}">${plant.category}</span></div>
+              <div class="item-desc">Ингредиент для 🍲 Кухни и угощений 🐱 котам</div>
+            </div>
+          `;
+          drawerBodyEl.appendChild(card);
+        });
+      }
+
+      // 3. Any ready bouquets or leftover treats in stock
+      const stockTreats = NEW_YEAR_CAT_TREATS.filter((t) => (state.holidayTreats?.[t.id] || 0) > 0);
+      const stockBouquets = Object.values(BOUQUET_RECIPES).filter((b) => (state.bouquets?.[b.id] || 0) > 0);
+      if (stockTreats.length > 0 || stockBouquets.length > 0) {
+        const hO = document.createElement('div');
+        hO.className = 'shop-section-title';
+        hO.textContent = '🎁 Прочие запасы';
+        drawerBodyEl.appendChild(hO);
+        stockTreats.forEach((tr) => {
+          const cnt = state.holidayTreats[tr.id] || 0;
+          totalAny += cnt;
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-thumb"><img src="${tr.img}" alt="${escapeHtml(tr.name)}" /></div>
+            <div class="item-meta">
+              <div class="item-title">${tr.icon} ${escapeHtml(tr.name)} <span class="mini-badge">×${cnt}</span></div>
+              <div class="item-desc">Угощение для котиков (+20 ♥ доверия)</div>
+            </div>
+          `;
+          drawerBodyEl.appendChild(card);
+        });
+        stockBouquets.forEach((bq) => {
+          const cnt = state.bouquets[bq.id] || 0;
+          totalAny += cnt;
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-thumb"><img src="${bq.img}" alt="${escapeHtml(bq.name)}" /></div>
+            <div class="item-meta">
+              <div class="item-title">💐 ${escapeHtml(bq.name)} <span class="mini-badge">×${cnt}</span></div>
+              <div class="item-desc">Собранный букет</div>
+            </div>
+          `;
+          drawerBodyEl.appendChild(card);
+        });
+      }
+
+      if (totalAny === 0) {
         const empty = document.createElement('p');
         empty.className = 'drawer-intro';
-        empty.textContent = 'Пока пусто — собери готовый урожай со стола оранжереи!';
+        empty.textContent = 'Пока пусто — собери урожай в Оранжерее/Огороде или приготовь блюдо на Кухне!';
         drawerBodyEl.appendChild(empty);
       }
       return;
     }
 
-    if (activeDrawer === 'cats') {
-      drawerTitleEl.textContent = '🐱 Коты-гости';
+    if (activeDrawer === 'album') {
+      drawerTitleEl.textContent = '📖 Альбом друзей и коллекций';
+      if (!['cats', 'guests', 'puzzles'].includes(activeAlbumTab)) activeAlbumTab = 'cats';
+      const albumBar = document.createElement('div');
+      albumBar.className = 'shop-tabs';
+      const pendingGift = state.catGifts?.pending || null;
+      const totalPuzzlePieces = Object.keys(CAT_PUZZLES).reduce((s, pid) => s + ((state.puzzles?.ownedPieces?.[pid] || []).length), 0);
+      [
+        { id: 'cats', label: `🐱 Коты${pendingGift ? ' 🎁' : ''}` },
+        { id: 'guests', label: '☕ Гости' },
+        { id: 'puzzles', label: `🧩 Пазлы (${totalPuzzlePieces}/${Object.keys(CAT_PUZZLES).length * 6})` }
+      ].forEach((t) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `shop-tab-btn ${activeAlbumTab === t.id ? 'active' : ''}`;
+        b.textContent = t.label;
+        b.addEventListener('click', () => {
+          activeAlbumTab = t.id;
+          renderDrawerContent();
+        });
+        albumBar.appendChild(b);
+      });
+      drawerBodyEl.appendChild(albumBar);
+
+      if (activeAlbumTab === 'puzzles') {
+        ensureCatGiftsState();
+        const todayKey = getLocalDayKey(now);
+        const gotToday = state.catGifts?.puzzleDayKey === todayKey;
+        const pIntro = document.createElement('p');
+        pIntro.className = 'drawer-intro';
+        pIntro.textContent = gotToday
+          ? '✅ Сегодняшний кусочек пазла уже получен! Завтра котики принесут следующий. Собранный пазл (6/6) можно повесить в рамочку в Оранжерее!'
+          : '🧩 Раз в день кто-то из котиков приносит тебе 1 кусочек пазла. Собери все 6 кусочков — и повесь готовую картину в рамочку прямо в Оранжерее!';
+        drawerBodyEl.appendChild(pIntro);
+
+        if (pendingGift && pendingGift.kind === 'puzzle') {
+          const gCat = CATS[pendingGift.catId];
+          const alertEl = document.createElement('div');
+          alertEl.className = 'cat-gift-alert-card is-puzzle';
+          alertEl.innerHTML = `
+            <div style="font-size:26px">🧩</div>
+            <div style="flex:1">
+              <div style="font-weight:800;font-size:13px;color:#5b2e6e">${escapeHtml(gCat?.name || 'Котик')} принёс тебе кусочек пазла!</div>
+              <div style="font-size:11.5px;color:#7a5288">Нажми, чтобы вклеить его в коллекцию.</div>
+            </div>
+            <button type="button" class="btn-soft small chest-open-btn" id="collectPuzzleGiftBtn">Забрать</button>
+          `;
+          alertEl.querySelector('#collectPuzzleGiftBtn').addEventListener('click', collectCatGift);
+          drawerBodyEl.appendChild(alertEl);
+        }
+
+        Object.values(CAT_PUZZLES).forEach((pz) => {
+          const owned = state.puzzles?.ownedPieces?.[pz.id] || [];
+          const complete = owned.length >= 6;
+          const isFramed = state.puzzles?.framedId === pz.id;
+          const card = document.createElement('div');
+          card.className = 'puzzle-card';
+          let tilesHtml = '';
+          for (let i = 0; i < 6; i++) {
+            const col = i % 3;
+            const row = Math.floor(i / 3);
+            const has = owned.includes(i);
+            const posX = col === 0 ? '0%' : (col === 1 ? '50%' : '100%');
+            const posY = row === 0 ? '0%' : '100%';
+            tilesHtml += has
+              ? `<div class="puzzle-tile" style="background-image:url('${pz.img}');background-position:${posX} ${posY};"></div>`
+              : `<div class="puzzle-tile locked">🧩</div>`;
+          }
+          card.innerHTML = `
+            <div class="puzzle-card-head">
+              <div class="puzzle-card-title">${pz.name}</div>
+              <span class="mini-badge">${owned.length}/6</span>
+            </div>
+            <div class="puzzle-grid">${tilesHtml}</div>
+            <div class="puzzle-card-actions">
+              <span class="item-desc">${complete ? '✨ Пазл полностью собран!' : pz.desc}</span>
+              ${complete ? `
+                <button type="button" class="btn-soft small ${isFramed ? 'active' : ''}" data-frame-pz="${pz.id}">
+                  ${isFramed ? '✓ Висит в рамочке (снять)' : '🖼 Повесить в рамочку'}
+                </button>
+              ` : ''}
+            </div>
+          `;
+          const fBtn = card.querySelector('[data-frame-pz]');
+          if (fBtn) {
+            fBtn.addEventListener('click', () => {
+              state.puzzles.framedId = isFramed ? null : pz.id;
+              SFX.plant();
+              showToast(isFramed ? '🖼 Картина снята со стены' : `🖼 Картина «${pz.name}» повешена в рамочку в Оранжерее!`);
+              renderDecor();
+              renderDrawerContent();
+              saveState();
+            });
+          }
+          drawerBodyEl.appendChild(card);
+        });
+        return;
+      }
+
+      if (activeAlbumTab === 'cats' && pendingGift) {
+        const gCat = CATS[pendingGift.catId];
+        const isPz = pendingGift.kind === 'puzzle';
+        const gCard = document.createElement('div');
+        gCard.className = `cat-gift-alert-card${isPz ? ' is-puzzle' : ''}`;
+        gCard.innerHTML = `
+          <div style="font-size:26px">${isPz ? '🧩' : '🎁'}</div>
+          <div style="flex:1">
+            <div style="font-weight:800;font-size:13px;color:#5a341b">${escapeHtml(gCat?.name || 'Котик')} принёс тебе ${isPz ? 'кусочек пазла!' : 'подарок!'}</div>
+            <div style="font-size:11.5px;color:#7a563c">Забери, чтобы котики смогли принести следующий чуть позже.</div>
+          </div>
+          <button type="button" class="btn-soft small chest-open-btn" id="collectCatGiftBannerBtn">Забрать</button>
+        `;
+        gCard.querySelector('#collectCatGiftBannerBtn').addEventListener('click', collectCatGift);
+        drawerBodyEl.appendChild(gCard);
+      }
+    }
+
+    if (activeDrawer === 'cats' || (activeDrawer === 'album' && activeAlbumTab === 'cats')) {
+      if (activeDrawer === 'cats') drawerTitleEl.textContent = '🐱 Коты-гости';
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
-      intro.textContent = 'Угостить кота можно любым урожаем (1 шт.): за любимое он даёт максимум доверия, а за обычное — поменьше (чем дольше растёт растение, тем приятнее коту).';
+      intro.textContent = 'Угощай котиков урожаем, чтобы поднимать доверие до 100 ♥. Постоянные коты (100 ♥) дают ☀️ солнышко за поглаживание, гуляют по всем 4 комнатам (включая Огород!) и 1–3 раза в день приносят подарки и кусочки пазла!';
       drawerBodyEl.appendChild(intro);
 
       // Unified Cat Attention Timer Card inside Cat Catalog!
@@ -11443,26 +11923,24 @@
           head.textContent = `Выбери угощение (печенье с кухни или ${CAT_TREAT_COST_QTY} шт. из корзинки):`;
           pickerEl.appendChild(head);
 
-          // 0. Special Buyable New Year Holiday Treat tailored to THIS cat!
+          // 0. Show leftover holiday treat ONLY if player already owns it in inventory (no buying!)
           const favNyTreat = getFavoriteHolidayTreatForCat(cat.id);
           let shownAny = false;
-          if (favNyTreat) {
+          const nyOwnedQty = favNyTreat ? Math.max(0, Math.floor(Number(state.holidayTreats?.[favNyTreat.id]) || 0)) : 0;
+          if (favNyTreat && nyOwnedQty > 0) {
             shownAny = true;
-            const nyOwnedQty = Math.max(0, Math.floor(Number(state.holidayTreats?.[favNyTreat.id]) || 0));
-            const nyCanAfford = nyOwnedQty > 0 || Math.floor(state.coins) >= favNyTreat.price;
             const nyBtn = document.createElement('button');
             nyBtn.type = 'button';
             nyBtn.className = 'treat-option is-fav';
-            nyBtn.disabled = !nyCanAfford;
             nyBtn.innerHTML = `
               <img src="${favNyTreat.img}" alt="${escapeHtml(favNyTreat.name)}" />
               <div class="treat-option-info">
-                <strong>${escapeHtml(favNyTreat.name)} <span class="treat-fav-badge">🎄 Новогоднее</span></strong>
-                <span>${nyOwnedQty > 0 ? `В запасе: ${nyOwnedQty} шт. · гостит 75м` : `Купить и угостить · ${favNyTreat.price} 🪙 · гостит 75м`}</span>
+                <strong>${escapeHtml(favNyTreat.name)} <span class="treat-fav-badge">🎁 В запасе</span></strong>
+                <span>В инвентаре: ${nyOwnedQty} шт. · гостит 75м</span>
               </div>
               <span class="treat-trust-pill">+20 ♥</span>
             `;
-            nyBtn.addEventListener('click', () => feedCatWithHolidayTreat(cat.id, favNyTreat.id, true));
+            nyBtn.addEventListener('click', () => feedCatWithHolidayTreat(cat.id, favNyTreat.id, false));
             pickerEl.appendChild(nyBtn);
           }
 
@@ -11670,7 +12148,7 @@
     }
 
     if (activeDrawer === 'shop') {
-      const validShopTabs = [...ZONE_IDS, 'catwear', 'wardrobe'];
+      const validShopTabs = [...ZONE_IDS, 'catwear', 'wardrobe', 'upgrades'];
       const room = validShopTabs.includes(activeShopRoom) ? activeShopRoom : 'greenhouse';
       drawerTitleEl.textContent = room === 'greenhouse'
         ? '🛍 Магазин оранжереи'
@@ -11678,22 +12156,25 @@
           ? '🎀 Украшения для котиков'
           : room === 'wardrobe'
             ? '👗 Гардероб хозяйки'
-            : (ROOM_SHOP_CATALOG[room]?.title || '🛍 Магазин');
+            : room === 'upgrades'
+              ? '✨ Улучшения и слоты'
+              : (ROOM_SHOP_CATALOG[room]?.title || '🛍 Магазин');
 
-      // 3-room boutique switcher + Cat Accessories + Hero Wardrobe tabs
+      // Unified 7-tab Shop switcher (4 rooms + Catwear + Wardrobe + Upgrades!)
       const roomBar = document.createElement('div');
       roomBar.className = 'shop-room-bar';
       [
         ...ZONE_IDS.map((zid) => ({ id: zid, label: `${ZONES[zid].icon} ${ZONES[zid].name}` })),
         { id: 'catwear', label: '🎀 Котикам' },
-        { id: 'wardrobe', label: '👗 Гардероб' }
+        { id: 'wardrobe', label: '👗 Гардероб' },
+        { id: 'upgrades', label: '✨ Улучшения' }
       ].forEach(({ id: zid, label }) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `shop-room-pill ${room === zid ? 'active' : ''}`;
         b.textContent = label;
         b.addEventListener('click', () => {
-          if (zid === 'wardrobe' || zid === 'catwear') {
+          if (zid === 'wardrobe' || zid === 'catwear' || zid === 'upgrades') {
             if (zid !== 'catwear') clearCatwearPreview();
             activeShopRoom = zid;
             renderDrawerContent();
@@ -11718,15 +12199,17 @@
       intro.textContent = isShopPreviewActive()
         ? '👁 Режим примерки активен: смотри, как вещи выглядят прямо в комнате. Закрой Магазин или нажми «Снять примерку», чтобы вернуться к игре.'
         : (room === 'greenhouse'
-            ? 'Украшай оранжерею, меняй сезон за окнами и ставь котикам мисочки и когтеточку! Нажми «👁 Примерить», чтобы посмотреть заранее.'
+            ? 'Украшай оранжерею, меняй сезон за окнами и ставь декор — всё разложено по категориям!'
             : room === 'catwear'
-              ? 'Покупай шапочки, бантики и короны — купленное украшение можно надеть на любого своего котика (даже сразу на нескольких)!'
+              ? 'Выбери котика и нажми «👀 Примерить» — он сразу появится прямо перед глазами в комнате, а после закрытия вернётся на своё место!'
               : room === 'wardrobe'
-                ? 'Выбирай наряды и причёски для своего персонажа — примерка сразу видна на тебе в текущей комнате!'
-                : (ROOM_SHOP_CATALOG[room]?.intro || 'Украшай эту комнату за монетки 🪙!'));
+                ? 'Выбирай наряды и укладки для хозяйки — примерка сразу видна на тебе в текущей комнате!'
+                : room === 'upgrades'
+                  ? 'Расширяй горшки, грядки, столики кафе и кухонную плиту, и прокачивай инструменты оранжереи.'
+                  : (ROOM_SHOP_CATALOG[room]?.intro || 'Украшай эту комнату за монетки 🪙!'));
       drawerBodyEl.appendChild(intro);
 
-      if ((state.level || 1) > 1) {
+      if ((state.level || 1) > 1 && room !== 'upgrades') {
         const scaleNote = document.createElement('div');
         scaleNote.className = 'shop-level-price-note';
         scaleNote.style.cssText = 'font-size:12px;color:#7a5a44;background:rgba(255,244,226,0.85);border:1px solid rgba(226,184,132,0.45);border-radius:12px;padding:6px 10px;margin:0 0 10px;';
@@ -11744,33 +12227,76 @@
         drawerBodyEl.appendChild(exitInlineBtn);
       }
 
-      // Freeze 1-Day Protection Card (available in EVERY room's shop!)
-      const frzTokens = state.freezeTokens || 0;
-      const frzActive = isFreezeActive(now);
-      const freezeShopCard = document.createElement('div');
-      freezeShopCard.className = 'item-card freeze-shop-card';
-      freezeShopCard.innerHTML = `
-        <div class="swatch-thumb" style="background:linear-gradient(135deg,#e2f2ff,#d6e4ff)">🧊</div>
-        <div class="item-meta">
-          <div class="item-title">
-            Заморозка на 1 день
-            <span class="mini-badge">В запасе: ${frzTokens}/${FREEZE_MAX_STOCK}</span>
-          </div>
-          <div class="item-desc">${frzActive
-            ? `✨ Активна ещё ${formatCountdownShort(state.freezeUntil - now)} — все 24ч/48ч таймеры, коты и серия на паузе!`
-            : 'Если заболела или выходной: ставит на паузу цветы, плиту, котов, пыль и 🔥 серию на 24 часа.'}</div>
-          <div class="item-actions">
-            <button type="button" class="btn-soft small" data-frz="buy" ${frzTokens >= FREEZE_MAX_STOCK || state.coins < FREEZE_PRICE ? 'disabled' : ''}>
-              Купить · ${FREEZE_PRICE} 🪙
-            </button>
-            ${frzTokens > 0 ? `<button type="button" class="btn-soft small chest-open-btn" data-frz="use">${frzActive ? '+24ч к паузе' : 'Активировать 24ч'}</button>` : ''}
-          </div>
-        </div>
-      `;
-      freezeShopCard.querySelector('[data-frz="buy"]').addEventListener('click', buyFreezeToken);
-      const useFrzShopBtn = freezeShopCard.querySelector('[data-frz="use"]');
-      if (useFrzShopBtn) useFrzShopBtn.addEventListener('click', activateFreeze24h);
-      drawerBodyEl.appendChild(freezeShopCard);
+      // v150: Upgrades tab inside Shop (with clean Slots / Tools sub-tabs!)
+      if (room === 'upgrades') {
+        if (!['slots', 'tools'].includes(activeUpgradesTab)) activeUpgradesTab = 'slots';
+        const uBar = document.createElement('div');
+        uBar.className = 'shop-tabs';
+        [
+          { id: 'slots', label: '🔓 Слоты и места' },
+          { id: 'tools', label: '🛠 Инструменты и уют' }
+        ].forEach((t) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `shop-tab-btn ${activeUpgradesTab === t.id ? 'active' : ''}`;
+          b.textContent = t.label;
+          b.addEventListener('click', () => { activeUpgradesTab = t.id; renderDrawerContent(); });
+          uBar.appendChild(b);
+        });
+        drawerBodyEl.appendChild(uBar);
+
+        if (activeUpgradesTab === 'slots') {
+          const hSlots = document.createElement('div');
+          hSlots.className = 'shop-section-title';
+          hSlots.textContent = '🔓 Расширение слотов (за монеты)';
+          drawerBodyEl.appendChild(hSlots);
+          SLOT_UPGRADE_ORDER.forEach((slotKey) => {
+            drawerBodyEl.appendChild(createSlotUpgradeCard(slotKey));
+          });
+        } else {
+          const hTools = document.createElement('div');
+          hTools.className = 'shop-section-title';
+          hTools.textContent = '🛠 Инструменты и уют';
+          drawerBodyEl.appendChild(hTools);
+          UPGRADES.forEach((u) => {
+            const lvl = state.upgrades[u.id] || 0;
+            const maxed = lvl >= u.maxLevel;
+            const cost = upgradeCost(u);
+            const canBuy = !maxed && state.sunlight >= cost.sun && state.coins >= cost.coins;
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.innerHTML = `
+              <div class="item-thumb" style="font-size:28px">${u.icon}</div>
+              <div class="item-meta">
+                <div class="item-title">${u.name} <span class="mini-badge">Ур. ${lvl}/${u.maxLevel}</span></div>
+                <div class="item-desc">${u.desc}</div>
+                <div class="item-actions">
+                  ${maxed
+                    ? '<span class="tag-chip veg">Максимум</span>'
+                    : `<button type="button" class="btn-soft small" ${canBuy ? '' : 'disabled'}>Улучшить · ${cost.sun} ☀️ + ${cost.coins} 🪙</button>`
+                  }
+                </div>
+              </div>
+            `;
+            const btn = card.querySelector('button');
+            if (btn) {
+              btn.addEventListener('click', () => {
+                state.sunlight -= cost.sun;
+                state.coins -= cost.coins;
+                state.upgrades[u.id] = lvl + 1;
+                addXp(20);
+                SFX.sunburst();
+                showToast(`✨ ${u.name} улучшено до Ур. ${lvl + 1}!`);
+                renderHud();
+                renderDrawerContent();
+                saveState();
+              });
+            }
+            drawerBodyEl.appendChild(card);
+          });
+        }
+        return;
+      }
 
       // Helper: render real illustrated seasonal background switcher for any active room (with Live Try-On!)
       const renderRoomBackgroundSection = (targetRoom) => {
@@ -12078,57 +12604,36 @@
           });
         };
 
+        // v150: Category tabs for Catwear (NO buyable holiday cat food!)
         const { exclusive, classic } = getAccessoriesForCat(selCat.id);
-        renderCatAccSection(`✨ Именные и новогодние образы — только для ${selCat.name}`, exclusive, true);
+        const signatureOnly = exclusive.filter((a) => a.group !== 'holiday');
+        const holidayOnly = [...exclusive, ...classic].filter((a) => a.group === 'holiday');
+        const classicOnly = classic.filter((a) => a.group !== 'holiday');
 
-        // Festive buyable New Year gourmet treat tailored specifically for this cat!
-        const favNy = getFavoriteHolidayTreatForCat(selCat.id);
-        if (favNy) {
-          const hNyFood = document.createElement('div');
-          hNyFood.className = 'shop-section-title';
-          hNyFood.textContent = `🎄 Новогодняя еда для ${selCat.name}`;
-          drawerBodyEl.appendChild(hNyFood);
+        if (!['signature', 'classic', 'holiday'].includes(activeCatwearTab)) activeCatwearTab = 'signature';
+        const cwTabs = document.createElement('div');
+        cwTabs.className = 'shop-tabs';
+        [
+          { id: 'signature', label: `✨ Именные (${signatureOnly.length})` },
+          { id: 'classic',   label: `🎀 Классика (${classicOnly.length})` },
+          { id: 'holiday',   label: `🎄 Новый год (${holidayOnly.length})` }
+        ].forEach((t) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `shop-tab-btn ${activeCatwearTab === t.id ? 'active' : ''}`;
+          b.textContent = t.label;
+          b.addEventListener('click', () => { activeCatwearTab = t.id; renderDrawerContent(); });
+          cwTabs.appendChild(b);
+        });
+        drawerBodyEl.appendChild(cwTabs);
 
-          const stockQty = Math.max(0, Math.floor(Number(state.holidayTreats?.[favNy.id]) || 0));
-          const canBuyFood = Math.floor(state.coins) >= favNy.price;
-          const cSt = state.cats[selCat.id];
-          const canFeedNow = cSt && (cSt.sulking || (Date.now() - (cSt.lastTreatAt || 0) >= CAT_TREAT_COOLDOWN_MS));
-          const foodCard = document.createElement('div');
-          foodCard.className = 'item-card';
-          foodCard.innerHTML = `
-            <div class="item-thumb"><img src="${favNy.img}" alt="${escapeHtml(favNy.name)}" /></div>
-            <div class="item-meta">
-              <div class="item-title">
-                <span>${favNy.icon} ${escapeHtml(favNy.name)}</span>
-                <span class="tag-chip holiday-chip">🎄 Новый год · +20 ♥</span>
-                ${stockQty > 0 ? `<span class="mini-badge">×${stockQty}</span>` : ''}
-              </div>
-              <div class="item-desc">${escapeHtml(favNy.desc)}</div>
-              <div class="item-actions">
-                <button type="button" class="btn-soft small" data-ny-act="buy" ${canBuyFood ? '' : 'disabled'}>
-                  Купить 1 шт. · ${favNy.price} 🪙
-                </button>
-                <button type="button" class="btn-soft small chest-open-btn" data-ny-act="feed" ${(stockQty > 0 || canBuyFood) && canFeedNow ? '' : 'disabled'}>
-                  ${stockQty > 0 ? `🍽 Угостить ${escapeHtml(selCat.name)}` : `🍽 Купить и угостить`}
-                </button>
-              </div>
-            </div>
-          `;
-          foodCard.querySelector('[data-ny-act="buy"]')?.addEventListener('click', () => {
-            const prevScroll = drawerBodyEl ? drawerBodyEl.scrollTop : 0;
-            if (buyHolidayTreat(favNy.id, 1)) {
-              showToast(`🎄 Куплено угощение «${favNy.name}»! Можно угостить ${selCat.name} прямо сейчас.`);
-              renderDrawerContent();
-              if (drawerBodyEl) drawerBodyEl.scrollTop = prevScroll;
-            }
-          });
-          foodCard.querySelector('[data-ny-act="feed"]')?.addEventListener('click', () => {
-            feedCatWithHolidayTreat(selCat.id, favNy.id, true);
-          });
-          drawerBodyEl.appendChild(foodCard);
+        if (activeCatwearTab === 'signature') {
+          renderCatAccSection(`✨ Именные образы — только для ${selCat.name}`, signatureOnly, true);
+        } else if (activeCatwearTab === 'holiday') {
+          renderCatAccSection(`🎄 Новогодний образ для ${selCat.name}`, holidayOnly, true);
+        } else {
+          renderCatAccSection(`🎀 Классические украшения для ${selCat.name}`, classicOnly, false);
         }
-
-        renderCatAccSection(`🎀 Классические украшения для ${selCat.name}`, classic, false);
         return;
       }
 
@@ -12137,58 +12642,100 @@
         const curHair = (isShopPreviewActive() && shopPreview.homeHairstyle) || state.home.hairstyle || 'waves';
         const curOutfit = (isShopPreviewActive() && shopPreview.homeOutfit) || state.home.outfit || 'cozy';
 
-        const hOut = document.createElement('div');
-        hOut.className = 'shop-section-title';
-        hOut.textContent = '👗 Наряды персонажа (примерка прямо здесь!)';
-        drawerBodyEl.appendChild(hOut);
-
-        HERO_OUTFITS.forEach((o) => {
-          const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
-          const equipped = (state.home.outfit || 'cozy') === o.id;
-          const isPreviewing = isShopPreviewActive() && shopPreview.homeOutfit === o.id;
-          const price = getDecorPrice(o.price);
-          const canBuy = !owned && state.coins >= price;
-          const card = document.createElement('div');
-          card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
-          card.innerHTML = `
-            <div class="item-thumb avatar-thumb-box">${renderAvatarCompositeHtml(o.id, curHair, 'thumb-avatar')}</div>
-            <div class="item-meta">
-              <div class="item-title">${o.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Надето</span>' : ''}</div>
-              <div class="item-desc">${o.desc}</div>
-              <div class="item-actions">
-                ${equipped && !isPreviewing
-                  ? '<span class="item-desc">✨ Твой текущий наряд</span>'
-                  : `
-                    <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
-                    ${owned
-                      ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
-                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
-                  `}
-              </div>
-            </div>
-          `;
-          const pBtn = card.querySelector('[data-act="preview"]');
-          if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeOutfit', o.id, previewRoom));
-          const bBtn = card.querySelector('[data-act="buy"]');
-          if (bBtn) {
-            bBtn.addEventListener('click', () => {
-              if (!owned) {
-                const curPrice = getDecorPrice(o.price);
-                if (state.coins < curPrice) return;
-                state.coins -= curPrice;
-                state.home.ownedOutfits.push(o.id);
-                addXp(12); SFX.sunburst(); showToast(`👗 Куплен наряд «${o.name}»!`);
-              } else { SFX.plant(); showToast(`👗 Надет наряд «${o.name}»`); }
-              state.home.outfit = o.id;
-              if (shopPreview && shopPreview.homeOutfit !== undefined) {
-                delete shopPreview.homeOutfit;
-                if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
-              }
-              renderHeroAvatar(); renderHud(); renderDrawerContent(); saveState();
-            });
-          }
-          drawerBodyEl.appendChild(card);
+        if (!['outfits', 'hair', 'profile'].includes(activeWardrobeTab)) activeWardrobeTab = 'outfits';
+        const wTabs = document.createElement('div');
+        wTabs.className = 'shop-tabs';
+        [
+          { id: 'outfits', label: '👗 Наряды' },
+          { id: 'hair',    label: '💇‍♀️ Причёски и укладки' },
+          { id: 'profile', label: '🎀 Имя' }
+        ].forEach((t) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `shop-tab-btn ${activeWardrobeTab === t.id ? 'active' : ''}`;
+          b.textContent = t.label;
+          b.addEventListener('click', () => { activeWardrobeTab = t.id; renderDrawerContent(); });
+          wTabs.appendChild(b);
         });
+        drawerBodyEl.appendChild(wTabs);
+
+        if (activeWardrobeTab === 'profile') {
+          const hName = document.createElement('div');
+          hName.className = 'shop-section-title';
+          hName.textContent = '🎀 Имя хозяйки';
+          drawerBodyEl.appendChild(hName);
+          const nameRow = document.createElement('div');
+          nameRow.className = 'home-name-row';
+          nameRow.innerHTML = `
+            <input type="text" id="shopHeroNameInput" maxlength="20" value="${(state.home.avatarName || 'Хозяйка').replace(/"/g, '&quot;')}" placeholder="Твоё имя" />
+            <button type="button" class="btn-soft small" id="shopSaveHeroNameBtn">Сохранить</button>
+          `;
+          drawerBodyEl.appendChild(nameRow);
+          nameRow.querySelector('#shopSaveHeroNameBtn').addEventListener('click', () => {
+            const val = nameRow.querySelector('#shopHeroNameInput').value.trim() || 'Хозяйка';
+            state.home.avatarName = val;
+            renderHeroAvatar();
+            saveState();
+            showToast(`🎀 Приятно познакомиться, ${val}!`);
+          });
+          return;
+        }
+
+        if (activeWardrobeTab === 'outfits') {
+          const hOut = document.createElement('div');
+          hOut.className = 'shop-section-title';
+          hOut.textContent = '👗 Наряды персонажа (примерка прямо здесь!)';
+          drawerBodyEl.appendChild(hOut);
+
+          HERO_OUTFITS.forEach((o) => {
+            const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
+            const equipped = (state.home.outfit || 'cozy') === o.id;
+            const isPreviewing = isShopPreviewActive() && shopPreview.homeOutfit === o.id;
+            const price = getDecorPrice(o.price);
+            const canBuy = !owned && state.coins >= price;
+            const card = document.createElement('div');
+            card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
+            card.innerHTML = `
+              <div class="item-thumb avatar-thumb-box">${renderAvatarCompositeHtml(o.id, curHair, 'thumb-avatar')}</div>
+              <div class="item-meta">
+                <div class="item-title">${o.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Надето</span>' : ''}</div>
+                <div class="item-desc">${o.desc}</div>
+                <div class="item-actions">
+                  ${equipped && !isPreviewing
+                    ? '<span class="item-desc">✨ Твой текущий наряд</span>'
+                    : `
+                      <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                      ${owned
+                        ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
+                        : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
+                    `}
+                </div>
+              </div>
+            `;
+            const pBtn = card.querySelector('[data-act="preview"]');
+            if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeOutfit', o.id, previewRoom));
+            const bBtn = card.querySelector('[data-act="buy"]');
+            if (bBtn) {
+              bBtn.addEventListener('click', () => {
+                if (!owned) {
+                  const curPrice = getDecorPrice(o.price);
+                  if (state.coins < curPrice) return;
+                  state.coins -= curPrice;
+                  state.home.ownedOutfits.push(o.id);
+                  addXp(12); SFX.sunburst(); showToast(`👗 Куплен наряд «${o.name}»!`);
+                } else { SFX.plant(); showToast(`👗 Надет наряд «${o.name}»`); }
+                state.home.outfit = o.id;
+                if (shopPreview && shopPreview.homeOutfit !== undefined) {
+                  delete shopPreview.homeOutfit;
+                  if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
+                }
+                renderHeroAvatar(); renderHud(); renderDrawerContent(); saveState();
+              });
+            }
+            drawerBodyEl.appendChild(card);
+          });
+          return;
+        }
 
         const hHair = document.createElement('div');
         hHair.className = 'shop-section-title';
@@ -12247,12 +12794,12 @@
       }
 
       if (room === 'greenhouse') {
-        if (!['walls', 'table', 'pots', 'decor'].includes(activeShopTab)) activeShopTab = 'walls';
+        if (!['walls', 'table', 'decor', 'xmas'].includes(activeShopTab)) activeShopTab = 'walls';
         const tabs = [
-          { id: 'walls', label: '🏠 Стены и окна' },
-          { id: 'table', label: '🪑 Стол и место' },
-          { id: 'pots', label: '🪴 Горшки и лейка' },
-          { id: 'decor', label: '🌷 Цветы и декор' }
+          { id: 'walls', label: '🪟 Вид и свет' },
+          { id: 'table', label: '🪵 Стол и горшки' },
+          { id: 'decor', label: '🪴 Лейка и декор' },
+          { id: 'xmas',  label: '🎄 Новый год' }
         ];
         const tabBar = document.createElement('div');
         tabBar.className = 'shop-tabs';
@@ -12267,7 +12814,9 @@
         drawerBodyEl.appendChild(tabBar);
 
         const ownedSet = new Set(state.decor.owned || []);
+        const isXmasItem = (it) => String(it.id || '').includes('xmas') || String(it.name || '').includes('🎄') || String(it.name || '').includes('⛄') || String(it.name || '').includes('💂');
         const renderSingleSelectSection = (title, items, prefix, decorField, currentId, onEquip) => {
+          if (!items || items.length === 0) return;
           const h = document.createElement('div');
           h.className = 'shop-section-title';
           h.textContent = title;
@@ -12351,36 +12900,13 @@
           });
         };
 
-        if (activeShopTab === 'walls') {
-          renderRoomBackgroundSection('greenhouse');
-          // v134: Show ONLY unbought Storm Cozy / Winter Frost; once both are bought, this section disappears completely!
-          const unboughtLights = SHOP_CATALOG.walls.filter((w) => w.price > 0 && !ownedSet.has(`wall:${w.id}`));
-          if (unboughtLights.length > 0) {
-            renderSingleSelectSection(
-              'Особый свет для всех комнат (после покупки — в меню ☀️ сверху)',
-              unboughtLights,
-              'wall',
-              'wallTheme',
-              '',
-              (id) => {
-                state.decor.wallTheme = id;
-                selectGlobalLight(`wall:${id}`, true);
-              }
-            );
-          }
-          renderSingleSelectSection('Декор у окон и снаружи', SHOP_CATALOG.outdoor, 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
-        } else if (activeShopTab === 'table') {
-          renderSingleSelectSection('Поменять стол / скатерть', SHOP_CATALOG.table, 'table', 'tableStyle', state.decor.tableStyle, (id) => { state.decor.tableStyle = id; });
-          renderSingleSelectSection('Переставить горшки на столе', SHOP_CATALOG.layout, 'layout', 'potLayout', state.decor.potLayout, (id) => { state.decor.potLayout = id; });
-        } else if (activeShopTab === 'pots') {
-          renderSingleSelectSection('Стиль горшков и блюдец', SHOP_CATALOG.pots, 'pots', 'potStyle', state.decor.potStyle, (id) => { state.decor.potStyle = id; });
-          renderSingleSelectSection('Поменять лейку на тумбе', SHOP_CATALOG.wateringCan, 'can', 'wateringCanSkin', state.decor.wateringCanSkin, (id) => { state.decor.wateringCanSkin = id; });
-        } else if (activeShopTab === 'decor') {
+        const renderGhPropsList = (title, list) => {
+          if (!list || list.length === 0) return;
           const h = document.createElement('div');
           h.className = 'shop-section-title';
-          h.textContent = 'Цветы и уютные вещи (можно примерять вместе)';
+          h.textContent = title;
           drawerBodyEl.appendChild(h);
-          SHOP_CATALOG.props.forEach((item) => {
+          list.forEach((item) => {
             const key = `prop:${item.id}`;
             const isOwned = ownedSet.has(key);
             const isActive = (state.decor.activeProps || []).includes(item.id);
@@ -12429,130 +12955,71 @@
             });
             drawerBodyEl.appendChild(card);
           });
+        };
+
+        if (activeShopTab === 'walls') {
+          renderRoomBackgroundSection('greenhouse');
+          const unboughtLights = SHOP_CATALOG.walls.filter((w) => w.price > 0 && !ownedSet.has(`wall:${w.id}`));
+          if (unboughtLights.length > 0) {
+            renderSingleSelectSection(
+              'Особый свет для всех комнат (после покупки — в меню ☀️ сверху)',
+              unboughtLights, 'wall', 'wallTheme', '',
+              (id) => { state.decor.wallTheme = id; selectGlobalLight(`wall:${id}`, true); }
+            );
+          }
+          renderSingleSelectSection('Декор под крышей и у окон', SHOP_CATALOG.outdoor.filter((it) => !isXmasItem(it)), 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
+        } else if (activeShopTab === 'table') {
+          renderSingleSelectSection('Скатерть на стол', SHOP_CATALOG.table.filter((it) => !isXmasItem(it)), 'table', 'tableStyle', state.decor.tableStyle, (id) => { state.decor.tableStyle = id; });
+          renderSingleSelectSection('Стиль горшков и блюдец', SHOP_CATALOG.pots, 'pots', 'potStyle', state.decor.potStyle, (id) => { state.decor.potStyle = id; });
+          renderSingleSelectSection('Расстановка горшков на столе', SHOP_CATALOG.layout, 'layout', 'potLayout', state.decor.potLayout, (id) => { state.decor.potLayout = id; });
+        } else if (activeShopTab === 'decor') {
+          renderSingleSelectSection('Лейка на тумбе', SHOP_CATALOG.wateringCan, 'can', 'wateringCanSkin', state.decor.wateringCanSkin, (id) => { state.decor.wateringCanSkin = id; });
+          renderGhPropsList('Уютные вещи и кошачий декор', SHOP_CATALOG.props.filter((it) => !isXmasItem(it)));
+        } else if (activeShopTab === 'xmas') {
+          renderSingleSelectSection('🎄 Новогодняя арка под крышу', SHOP_CATALOG.outdoor.filter((it) => isXmasItem(it) || it.id === 'none'), 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
+          renderSingleSelectSection('🎄 Новогодняя скатерть', SHOP_CATALOG.table.filter((it) => isXmasItem(it) || it.id === 'oak'), 'table', 'tableStyle', state.decor.tableStyle, (id) => { state.decor.tableStyle = id; });
+          renderGhPropsList('🎄 Новогодние украшения оранжереи', SHOP_CATALOG.props.filter((it) => isXmasItem(it)));
         }
         return;
       }
 
-      // ===== Individual Boutique for Bouquets / Kitchen / Cafe / Home =====
+      // ===== Type-Sorted Boutique for Ogorod / Kitchen / Cafe (with dedicated 🎄 Новый год tab!) =====
       const rCat = ROOM_SHOP_CATALOG[room];
       const rOwned = new Set(state.roomDecor?.owned || []);
-      const rState = room === 'home' ? null : (state.roomDecor?.[room] || { theme: 'default', style: '', activeProps: [] });
+      const rState = state.roomDecor?.[room] || { theme: 'default', style: '', activeProps: [] };
+      const isRoomXmas = (it) => String(it.id || '').includes('xmas') || String(it.name || '').includes('🎄') || String(it.name || '').includes('⛄') || String(it.name || '').includes('💂') || String(it.name || '').includes('🍪') || String(it.name || '').includes('🧣');
+      const allProps = rCat?.props || [];
+      const regularProps = allProps.filter((it) => !isRoomXmas(it));
+      const xmasProps = allProps.filter((it) => isRoomXmas(it));
 
-      // 0. Real Illustrated Seasonal Backgrounds for Kitchen & Cafe (per-room light themes removed in v134!)
-      renderRoomBackgroundSection(room);
+      const roomSubTabs = [
+        { id: 'bg', label: room === 'ogorod' ? '🪟 Сезон огорода' : '🪟 Вид за окном' },
+        ...(rCat?.styles ? [{ id: 'styles', label: room === 'kitchen' ? '🍽 Посуда' : '🍽 Сервировка' }] : []),
+        ...(regularProps.length > 0 ? [{ id: 'decor', label: '🪴 Декор' }] : []),
+        ...(xmasProps.length > 0 ? [{ id: 'xmas', label: '🎄 Новый год' }] : [])
+      ];
+      if (!roomSubTabs.some((t) => t.id === activeRoomSubTab[room])) {
+        activeRoomSubTab[room] = roomSubTabs[0].id;
+      }
+      const curSub = activeRoomSubTab[room];
+      const rTabBar = document.createElement('div');
+      rTabBar.className = 'shop-tabs';
+      roomSubTabs.forEach((t) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `shop-tab-btn ${curSub === t.id ? 'active' : ''}`;
+        b.textContent = t.label;
+        b.addEventListener('click', () => { activeRoomSubTab[room] = t.id; renderDrawerContent(); });
+        rTabBar.appendChild(b);
+      });
+      drawerBodyEl.appendChild(rTabBar);
 
-      // 2. Specialty Upgrades (Wrap for Bouquets / Cookware for Kitchen / Service for Cafe) OR Hero Wardrobe (Outfits + Hairstyles) for Home
-      if (room === 'home') {
-        const curHair = (isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeHairstyle) || state.home.hairstyle || 'waves';
-        const curOutfit = (isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeOutfit) || state.home.outfit || 'cozy';
+      if (curSub === 'bg') {
+        renderRoomBackgroundSection(room);
+        return;
+      }
 
-        const hOut = document.createElement('div');
-        hOut.className = 'shop-section-title';
-        hOut.textContent = '👗 Наряды персонажа (можно примерить!)';
-        drawerBodyEl.appendChild(hOut);
-
-        HERO_OUTFITS.forEach((o) => {
-          const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
-          const equipped = (state.home.outfit || 'cozy') === o.id;
-          const isPreviewing = isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeOutfit === o.id;
-          const price = getDecorPrice(o.price);
-          const canBuy = !owned && state.coins >= price;
-          const card = document.createElement('div');
-          card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
-          card.innerHTML = `
-            <div class="item-thumb avatar-thumb-box">${renderAvatarCompositeHtml(o.id, curHair, 'thumb-avatar')}</div>
-            <div class="item-meta">
-              <div class="item-title">${o.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Надето</span>' : ''}</div>
-              <div class="item-desc">${o.desc}</div>
-              <div class="item-actions">
-                ${equipped && !isPreviewing
-                  ? '<span class="item-desc">✨ Твой текущий наряд</span>'
-                  : `
-                    <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
-                    ${owned
-                      ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
-                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
-                  `}
-              </div>
-            </div>
-          `;
-          const pBtn = card.querySelector('[data-act="preview"]');
-          if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeOutfit', o.id, 'home'));
-          const bBtn = card.querySelector('[data-act="buy"]');
-          if (bBtn) {
-            bBtn.addEventListener('click', () => {
-              if (!owned) {
-                const curPrice = getDecorPrice(o.price);
-                if (state.coins < curPrice) return;
-                state.coins -= curPrice;
-                state.home.ownedOutfits.push(o.id);
-                addXp(12); SFX.sunburst(); showToast(`👗 Куплен наряд «${o.name}»!`);
-              } else { SFX.plant(); showToast(`👗 Надет наряд «${o.name}»`); }
-              state.home.outfit = o.id;
-              if (shopPreview && shopPreview.room === 'home' && shopPreview.homeOutfit !== undefined) {
-                delete shopPreview.homeOutfit;
-                if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
-              }
-              renderRoomScene('home'); renderHud(); renderDrawerContent(); saveState();
-            });
-          }
-          drawerBodyEl.appendChild(card);
-        });
-
-        const hHair = document.createElement('div');
-        hHair.className = 'shop-section-title';
-        hHair.textContent = '💇‍♀️ Причёски и головные уборы (можно примерить!)';
-        drawerBodyEl.appendChild(hHair);
-
-        HERO_HAIRSTYLES.forEach((hr) => {
-          const owned = hr.price === 0 || (state.home.ownedHairstyles || []).includes(hr.id);
-          const equipped = (state.home.hairstyle || 'waves') === hr.id;
-          const isPreviewing = isShopPreviewActive() && shopPreview.room === 'home' && shopPreview.homeHairstyle === hr.id;
-          const price = getDecorPrice(hr.price);
-          const canBuy = !owned && state.coins >= price;
-          const card = document.createElement('div');
-          card.className = `item-card${isPreviewing ? ' previewing-card' : equipped ? ' equipped-card' : ''}`;
-          card.innerHTML = `
-            <div class="item-thumb avatar-thumb-box avatar-thumb-head">${renderAvatarCompositeHtml(curOutfit, hr.id, 'thumb-avatar')}</div>
-            <div class="item-meta">
-              <div class="item-title">${hr.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Выбрано</span>' : ''}</div>
-              <div class="item-desc">${hr.desc}</div>
-              <div class="item-actions">
-                ${equipped && !isPreviewing
-                  ? '<span class="item-desc">✨ Твоя текущая причёска</span>'
-                  : `
-                    <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
-                    ${owned
-                      ? '<button type="button" class="btn-soft small" data-act="buy">Надеть</button>'
-                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
-                  `}
-              </div>
-            </div>
-          `;
-          const pBtn = card.querySelector('[data-act="preview"]');
-          if (pBtn) pBtn.addEventListener('click', () => toggleShopPreviewSingle('homeHairstyle', hr.id, 'home'));
-          const bBtn = card.querySelector('[data-act="buy"]');
-          if (bBtn) {
-            bBtn.addEventListener('click', () => {
-              if (!owned) {
-                const curPrice = getDecorPrice(hr.price);
-                if (state.coins < curPrice) return;
-                state.coins -= curPrice;
-                if (!Array.isArray(state.home.ownedHairstyles)) state.home.ownedHairstyles = ['waves', 'high_bun', 'buns'];
-                state.home.ownedHairstyles.push(hr.id);
-                addXp(12); SFX.sunburst(); showToast(`💇‍♀️ Куплена причёска «${hr.name}»!`);
-              } else { SFX.plant(); showToast(`💇‍♀️ Выбрана причёска «${hr.name}»`); }
-              state.home.hairstyle = hr.id;
-              if (shopPreview && shopPreview.room === 'home' && shopPreview.homeHairstyle !== undefined) {
-                delete shopPreview.homeHairstyle;
-                if (!hasAnyPreviewOverrides(shopPreview)) clearShopPreview(true); else syncPreviewModeUI();
-              }
-              renderRoomScene('home'); renderHud(); renderDrawerContent(); saveState();
-            });
-          }
-          drawerBodyEl.appendChild(card);
-        });
-      } else if (rCat.styles) {
+      if (curSub === 'styles' && rCat.styles) {
         const hSt = document.createElement('div');
         hSt.className = 'shop-section-title';
         hSt.textContent = `✨ ${rCat.styleLabel} (можно примерять!)`;
@@ -12609,16 +13076,18 @@
           }
           drawerBodyEl.appendChild(card);
         });
+        return;
       }
 
-      // 3. Room Props (all previewable live!)
-      if (rCat.props && rCat.props.length > 0) {
+      // Render either regular Decor props OR New Year Holiday props
+      const showProps = curSub === 'xmas' ? xmasProps : regularProps;
+      if (showProps.length > 0) {
         const hPr = document.createElement('div');
         hPr.className = 'shop-section-title';
-        hPr.textContent = '🌷 Украшения этой комнаты (можно примерять!)';
+        hPr.textContent = curSub === 'xmas' ? '🎄 Новогодний декор (можно примерять!)' : '🌷 Украшения этой комнаты (можно примерять!)';
         drawerBodyEl.appendChild(hPr);
 
-        rCat.props.forEach((item) => {
+        showProps.forEach((item) => {
           const key = `${room}:prop:${item.id}`;
           const isOwned = rOwned.has(key);
           if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, key)) return;
@@ -12672,13 +13141,6 @@
           });
           drawerBodyEl.appendChild(card);
         });
-      }
-      if (room === 'cafe') {
-        const hExpand = document.createElement('div');
-        hExpand.className = 'shop-section-title';
-        hExpand.textContent = '🪑 Расширение зала — новые столики';
-        drawerBodyEl.appendChild(hExpand);
-        drawerBodyEl.appendChild(createSlotUpgradeCard('cafeTables'));
       }
       return;
     }
@@ -12896,13 +13358,11 @@
       return;
     }
 
-    if (activeDrawer === 'cafe') {
-      drawerTitleEl.textContent = '☕ Кафешка и гости';
+    if (activeDrawer === 'cafe' || (activeDrawer === 'album' && activeAlbumTab === 'guests')) {
+      if (activeDrawer === 'cafe') drawerTitleEl.textContent = '☕ Кафешка и гости';
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
-      intro.textContent = isNightShiftMode()
-        ? `🌙 Сейчас Звёздная ночь — кафешка закрыта для новых гостей до рассвета (если кто-то уже сидит, спокойно доест). Вернуть день можно кнопкой 🌙 сверху. Обслужено гостей: ${state.cafe.totalServed || 0}.`
-        : `В Кафешке гости заказывают блюда и чай с 🍲 Кухни. Гости заходят, когда есть урожай/еда или когда в оранжерее есть котики 🐾. Обслужено гостей: ${state.cafe.totalServed || 0}.`;
+      intro.textContent = `В Кафешке гости заказывают блюда и чай с 🍲 Кухни и заходят погладить котиков 🐾 (кафешка открыта и днём, и в Звёздную ночь!). Обслужено гостей: ${state.cafe.totalServed || 0}.`;
       drawerBodyEl.appendChild(intro);
 
       // Show live table status (guest or cooldown pause between visits)
@@ -13508,7 +13968,7 @@
   }
 
   function setStudyTab(tab) {
-    activeStudyTab = ['photo', 'chat', 'agent'].includes(tab) ? tab : 'photo';
+    activeStudyTab = tab === 'agent' ? 'agent' : 'photo';
     document.querySelectorAll('.study-tab-btn').forEach((btn) => {
       const isAct = btn.dataset.studyTab === activeStudyTab;
       btn.classList.toggle('active', isAct);
@@ -14682,18 +15142,20 @@
       }
     }
     tickCatWandering(now);
+    tickCatGifts(now);
 
     // Refresh cat timers subtly every tick for cats in the current room
     const displayZone = getPreviewRoom();
     let needCatRerender = false;
     Object.keys(CATS).forEach((id) => {
       const el = catsLayerEl.querySelector(`[data-cat-id="${id}"]`);
-      const shouldShow = isCatUnlocked(id) && isCatPresent(id, now) && getCatRoom(id) === displayZone;
+      const isPreviewedHere = Boolean(catwearPreview && catwearPreview.catId === id);
+      const shouldShow = isPreviewedHere || (isCatUnlocked(id) && isCatPresent(id, now) && getCatRoom(id) === displayZone);
       if (shouldShow && !el) {
         needCatRerender = true;
       } else if (!shouldShow && el) {
         needCatRerender = true;
-      } else if (shouldShow && el) {
+      } else if (shouldShow && el && !isPreviewedHere) {
         const cState = state.cats[id];
         const tag = el.querySelector('.cat-tag');
         if (tag && !cState.permanent) {

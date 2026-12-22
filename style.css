@@ -8603,3 +8603,157 @@ html, body {
 .layout-toggle-btn:hover {
   transform: scale(1.03);
 }
+
+/* ==========================================================================
+   v150: Center-Stage Cat Try-On, Cat Daily Gifts, Puzzle Collection & Frame
+   ========================================================================== */
+.cat-spot.cat-preview-stage {
+  left: 42% !important;
+  bottom: 14% !important;
+  width: 13.8% !important;
+  z-index: 16 !important;
+  filter: drop-shadow(0 10px 22px rgba(96, 62, 42, 0.34));
+  pointer-events: none;
+}
+
+.cat-spot.cat-preview-stage .cat-tag {
+  background: linear-gradient(135deg, #fff5de, #fde2c4);
+  color: #6b3b24;
+  border-color: rgba(214, 148, 86, 0.72);
+  font-weight: 800;
+}
+
+.cat-gift-badge {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff8e2, #ffe3b8);
+  border: 1.5px solid rgba(218, 150, 74, 0.85);
+  color: #6b3b16;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(120, 72, 26, 0.24);
+  cursor: pointer;
+  z-index: 20;
+  animation: giftBob 1.9s ease-in-out infinite;
+}
+
+.cat-gift-badge.is-puzzle {
+  background: linear-gradient(135deg, #f6eaff, #ffe6f2);
+  border-color: rgba(188, 124, 206, 0.82);
+  color: #5b2e6e;
+}
+
+@keyframes giftBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+.cat-gift-alert-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff9ea, #ffedd0);
+  border: 1.5px solid rgba(224, 164, 92, 0.65);
+  box-shadow: 0 4px 14px rgba(140, 92, 38, 0.12);
+}
+
+.cat-gift-alert-card.is-puzzle {
+  background: linear-gradient(135deg, #fbf4ff, #ffeef7);
+  border-color: rgba(196, 138, 210, 0.6);
+}
+
+.puzzle-card {
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: rgba(255, 252, 247, 0.94);
+  border: 1px solid rgba(206, 168, 140, 0.42);
+}
+
+.puzzle-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.puzzle-card-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #4f3327;
+}
+
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 3px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e9dfd2;
+  padding: 3px;
+  border: 2px solid #c69f78;
+}
+
+.puzzle-tile {
+  position: relative;
+  border-radius: 4px;
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.puzzle-tile.locked {
+  background-image: none !important;
+  background: linear-gradient(135deg, #efe6da, #e2d5c4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(128, 98, 78, 0.55);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.puzzle-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+/* Completed Puzzle Hanging Picture Frame on Greenhouse Left Wall */
+.gh2-puzzle-frame {
+  position: absolute;
+  left: 2.0%;
+  top: 2.2%;
+  width: 9.2%;
+  aspect-ratio: 16 / 10;
+  z-index: 6;
+  padding: 4px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #c99b6d, #a5774b);
+  border: 1.5px solid #7d5734;
+  box-shadow: 0 4px 10px rgba(72, 46, 26, 0.26);
+  transform: perspective(260px) rotateY(22deg) skewY(6deg);
+  pointer-events: none;
+}
+
+.gh2-puzzle-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
