@@ -7060,7 +7060,91 @@ html, body {
 .quiz-footer {
   margin-top: 14px;
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card-rate-bar {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(208, 174, 142, 0.44);
+  background: rgba(255, 250, 240, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-rate-bar.compact {
+  margin-top: 4px;
+  padding: 7px 10px;
+  border-radius: 12px;
+}
+
+.card-rate-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--wood-soft);
+}
+
+.card-rate-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-rate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(206, 172, 138, 0.55);
+  background: rgba(255, 255, 255, 0.94);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--wood);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.card-rate-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(214, 146, 120, 0.85);
+}
+
+.card-rate-btn.like.is-active {
+  background: linear-gradient(135deg, #e8f8ea, #d3f0d7);
+  border-color: #6ab074;
+  color: #25562d;
+  box-shadow: 0 3px 10px rgba(96, 158, 92, 0.22);
+}
+
+.card-rate-btn.dislike.is-active {
+  background: linear-gradient(135deg, #fff0f2, #fad9e0);
+  border-color: #d97888;
+  color: #7d2c3a;
+  box-shadow: 0 3px 10px rgba(208, 108, 126, 0.2);
+}
+
+.card-rate-gate-hint {
+  margin: 0;
+  font-size: 11.8px;
+  font-weight: 700;
+  color: #9e5a38;
+}
+
+.quiz-next-btn:disabled,
+.chest-next-q-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
 }
 
 .quiz-hint-bar {

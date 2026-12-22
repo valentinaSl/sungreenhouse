@@ -2167,6 +2167,8 @@
       merchantPurchases: {},
       cookFilterCanNow: true,
       recentStudyQuizzes: [],
+      likedQuizCards: [],
+      dislikedQuizCards: [],
       chestSubjectQueue: [],
       lastChestSubject: null,
       chestQuizSeen: [],
@@ -2661,6 +2663,12 @@
         cookFilterCanNow: parsed.cookFilterCanNow === undefined ? true : Boolean(parsed.cookFilterCanNow),
         recentStudyQuizzes: Array.isArray(parsed.recentStudyQuizzes)
           ? parsed.recentStudyQuizzes.filter((x) => x && typeof x.q === 'string' && Array.isArray(x.options) && x.options.length >= 2).slice(0, 40)
+          : [],
+        likedQuizCards: Array.isArray(parsed.likedQuizCards)
+          ? [...new Set(parsed.likedQuizCards.filter((s) => typeof s === 'string' && s.trim()))].slice(-500)
+          : [],
+        dislikedQuizCards: Array.isArray(parsed.dislikedQuizCards)
+          ? [...new Set(parsed.dislikedQuizCards.filter((s) => typeof s === 'string' && s.trim()))].slice(-500)
           : [],
         chestSubjectQueue: Array.isArray(parsed.chestSubjectQueue)
           ? parsed.chestSubjectQueue.filter((s) => typeof s === 'string')
@@ -6975,12 +6983,64 @@
       .replace(/"/g, '&quot;');
   }
 
+  function normalizeQuizCardKey(card) {
+    return String(typeof card === 'string' ? card : card?.q || '').trim();
+  }
+
+  function isQuizCardDisliked(card) {
+    const key = normalizeQuizCardKey(card);
+    if (!key) return false;
+    return Array.isArray(state.dislikedQuizCards) && state.dislikedQuizCards.includes(key);
+  }
+
+  function rateQuizCard(card, vote, topicFallback = 'Учёба', allowPersistToRecent = true) {
+    const key = normalizeQuizCardKey(card);
+    if (!key || (vote !== 'like' && vote !== 'dislike')) return;
+    if (!Array.isArray(state.likedQuizCards)) state.likedQuizCards = [];
+    if (!Array.isArray(state.dislikedQuizCards)) state.dislikedQuizCards = [];
+
+    if (vote === 'dislike') {
+      state.likedQuizCards = state.likedQuizCards.filter((x) => x !== key);
+      if (!state.dislikedQuizCards.includes(key)) {
+        state.dislikedQuizCards.push(key);
+        if (state.dislikedQuizCards.length > 500) {
+          state.dislikedQuizCards = state.dislikedQuizCards.slice(-500);
+        }
+      }
+      if (Array.isArray(state.recentStudyQuizzes)) {
+        state.recentStudyQuizzes = state.recentStudyQuizzes.filter((x) => x && normalizeQuizCardKey(x) !== key);
+      }
+      if (state.chestQuizStats && typeof state.chestQuizStats === 'object') {
+        delete state.chestQuizStats[key];
+        if (card?.id) delete state.chestQuizStats[card.id];
+      }
+      if (Array.isArray(state.chestQuizSeen)) {
+        state.chestQuizSeen = state.chestQuizSeen.filter((k) => k !== key && k !== card?.id);
+      }
+      saveState();
+      return;
+    }
+
+    state.dislikedQuizCards = state.dislikedQuizCards.filter((x) => x !== key);
+    if (!state.likedQuizCards.includes(key)) {
+      state.likedQuizCards.push(key);
+      if (state.likedQuizCards.length > 500) {
+        state.likedQuizCards = state.likedQuizCards.slice(-500);
+      }
+    }
+    if (allowPersistToRecent && card && typeof card === 'object') {
+      rememberStudyQuizQuestions(card.topic || topicFallback, [card]);
+    } else {
+      saveState();
+    }
+  }
+
   function rememberStudyQuizQuestions(topic, questions) {
     if (!Array.isArray(questions) || questions.length === 0) return;
     if (!Array.isArray(state.recentStudyQuizzes)) state.recentStudyQuizzes = [];
     const now = Date.now();
     const incoming = questions
-      .filter((item) => item && typeof item.q === 'string' && Array.isArray(item.options) && item.options.length >= 2)
+      .filter((item) => item && typeof item.q === 'string' && Array.isArray(item.options) && item.options.length >= 2 && !isQuizCardDisliked(item))
       .map((item) => {
         const cleanTopic = String(topic || 'Учёба').slice(0, 64);
         const cleanQ = String(item.q).trim();
@@ -7063,11 +7123,11 @@
       })
       .filter(Boolean);
 
-    // Deduplicate by exact question text, keeping core bank + non-duplicate user study cards
+    // Deduplicate by exact question text, keeping core bank + non-duplicate user study cards, excluding disliked cards
     const seenQ = new Set();
     const merged = [];
     [...builtIn, ...saved].forEach((c) => {
-      if (!c || !c.q || seenQ.has(c.q)) return;
+      if (!c || !c.q || seenQ.has(c.q) || isQuizCardDisliked(c)) return;
       seenQ.add(c.q);
       merged.push(c);
     });
@@ -7159,20 +7219,25 @@
 
     const subjectId = getNextRotatedSubjectId(avoidSubjectId);
     let pool = getCardsForSubject(subjectId);
-    if (pool.length === 0) pool = STUDY_FLASHCARDS_BANK;
+    if (pool.length === 0) {
+      pool = STUDY_SUBJECTS.flatMap((s) => getCardsForSubject(s.id));
+    }
+    if (pool.length === 0) return null;
 
     const seenSet = new Set(state.chestQuizSeen);
-    let candidates = pool.filter((c) => !usedSet.has(c.q) && !seenSet.has(c.id || c.q));
+    let candidates = pool.filter((c) => !usedSet.has(c.q) && !seenSet.has(c.id || c.q) && !isQuizCardDisliked(c));
 
     // If every card in this subject has been seen in recent chests, clear ONLY this subject's seen keys so it cycles freshly!
     if (candidates.length === 0) {
       const subjKeys = new Set(pool.map((c) => c.id || c.q));
       state.chestQuizSeen = state.chestQuizSeen.filter((k) => !subjKeys.has(k));
-      candidates = pool.filter((c) => !usedSet.has(c.q));
+      candidates = pool.filter((c) => !usedSet.has(c.q) && !isQuizCardDisliked(c));
     }
-    if (candidates.length === 0) candidates = pool;
+    if (candidates.length === 0) candidates = pool.filter((c) => !isQuizCardDisliked(c));
+    if (candidates.length === 0) return null;
 
-    const picked = candidates[Math.floor(Math.random() * candidates.length)] || STUDY_FLASHCARDS_BANK[0];
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    if (!picked) return null;
     markChestCardSeen(picked);
     saveState();
     return shuffleQuestionOptions(picked);
@@ -7207,6 +7272,11 @@
 
     clearChestSession();
     const firstQ = pickNextChestQuestion([]);
+    if (!firstQ) {
+      chestModalEl.hidden = false;
+      finalizeAndRevealChest(tier);
+      return;
+    }
     activeChestSession = {
       tier,
       chestDef,
@@ -7215,7 +7285,8 @@
       usedQs: firstQ ? [firstQ.q] : [],
       answeredIdx: null,
       wrongAnswered: false,
-      attempts: 0
+      attempts: 0,
+      cardRating: null
     };
 
     const cardEl = chestModalEl.querySelector('.chest-modal-card');
@@ -7249,9 +7320,11 @@
       }
       spawnChestTapSparkle(stageEl, sess.tier);
       spawnChestTapSparkle(stageEl, sess.tier);
-      chestRevealTimer = setTimeout(() => {
-        finalizeAndRevealChest(sess.tier);
-      }, 620);
+      if (sess.cardRating) {
+        chestRevealTimer = setTimeout(() => {
+          finalizeAndRevealChest(sess.tier);
+        }, 620);
+      }
     } else {
       sess.wrongAnswered = true;
       SFX.cipherWrong();
@@ -7267,16 +7340,19 @@
 
   function dealAnotherChestQuestion() {
     const sess = activeChestSession;
-    if (!sess || sess.phase !== 'quiz') return;
+    if (!sess || sess.phase !== 'quiz' || !sess.cardRating) return;
     const prevSubj = sess.question?.subject || null;
     const nextQ = pickNextChestQuestion(sess.usedQs, prevSubj);
-    if (nextQ) {
-      if (!sess.usedQs.includes(nextQ.q)) sess.usedQs.push(nextQ.q);
-      if (sess.usedQs.length >= 30) sess.usedQs = [nextQ.q];
+    if (!nextQ) {
+      finalizeAndRevealChest(sess.tier);
+      return;
     }
+    if (!sess.usedQs.includes(nextQ.q)) sess.usedQs.push(nextQ.q);
+    if (sess.usedQs.length >= 30) sess.usedQs = [nextQ.q];
     sess.question = nextQ;
     sess.answeredIdx = null;
     sess.wrongAnswered = false;
+    sess.cardRating = null;
     SFX.plant();
     renderInteractiveChestModal();
   }
@@ -7304,12 +7380,15 @@
     }).join('');
 
     let feedbackHtml = '';
+    const hasCardRating = Boolean(sess.cardRating);
     if (phase === 'bursting') {
       feedbackHtml = `
         <div class="chest-quiz-feedback ok">
-          <strong>✨ Верно! Сундук открывается…</strong>
+          <strong>✨ Верно! ${hasCardRating ? 'Сундук открывается…' : 'Замок открыт!'}</strong>
           ${question?.explain ? `<span>${escapeHtml(question.explain)}</span>` : ''}
         </div>
+        ${!hasCardRating ? '<p class="card-rate-gate-hint">Отметь 👍 или 👎 внизу карточки, чтобы открыть сундук</p>' : ''}
+        <button type="button" class="btn-primary chest-next-q-btn" id="chestRevealReadyBtn" ${hasCardRating ? '' : 'disabled'}>🎁 Открыть сундук!</button>
       `;
     } else if (wrongAnswered) {
       feedbackHtml = `
@@ -7317,7 +7396,8 @@
           <strong>Не совсем — держи разбор и пробуй другой вопрос:</strong>
           ${question?.explain ? `<span>${escapeHtml(question.explain)}</span>` : ''}
         </div>
-        <button type="button" class="btn-primary chest-next-q-btn" id="chestNextQuestionBtn">🔄 Другой вопрос</button>
+        ${!hasCardRating ? '<p class="card-rate-gate-hint">Отметь 👍 или 👎 внизу карточки, чтобы получить следующую</p>' : ''}
+        <button type="button" class="btn-primary chest-next-q-btn" id="chestNextQuestionBtn" ${hasCardRating ? '' : 'disabled'}>🔄 Другой вопрос</button>
       `;
     }
 
@@ -7329,6 +7409,12 @@
     const srBannerHtml = question?.isReviewBonus
       ? `<div class="chest-sr-badge">🔁 Умное повторение · ${escapeHtml(question.reviewReason || 'Закрепление')} (+15 🪙 · +15 XP · +1 ☀️)</div>`
       : '';
+
+    const rateLabel = sess.cardRating === 'like'
+      ? '✅ Сохранена на следующие разы'
+      : sess.cardRating === 'dislike'
+        ? '🗑 Забудем — больше не покажем'
+        : 'Оставить на следующие разы?';
 
     chestModalInnerEl.innerHTML = `
       <button type="button" class="chest-modal-close-x" id="chestCancelBtn" title="Закрыть (сундук останется у тебя)" aria-label="Закрыть">✕</button>
@@ -7343,6 +7429,13 @@
         <div class="chest-quiz-topic">${subjBadgeHtml}</div>
         <div class="chest-quiz-q">${escapeHtml(question?.q || '')}</div>
         <div class="chest-quiz-opts">${optionsHtml}</div>
+        <div class="card-rate-bar compact" role="group" aria-label="Оценка карточки">
+          <span class="card-rate-label">${rateLabel}</span>
+          <div class="card-rate-actions">
+            <button type="button" class="card-rate-btn like ${sess.cardRating === 'like' ? 'is-active' : ''}" data-chest-rate="like">👍 Лайк</button>
+            <button type="button" class="card-rate-btn dislike ${sess.cardRating === 'dislike' ? 'is-active' : ''}" data-chest-rate="dislike">👎 Дизлайк</button>
+          </div>
+        </div>
       </div>
       ${feedbackHtml}
     `;
@@ -7353,6 +7446,29 @@
     chestModalInnerEl.querySelectorAll('[data-chest-opt]').forEach((btn) => {
       btn.addEventListener('click', () => handleChestQuizAnswer(Number(btn.dataset.chestOpt)));
     });
+
+    chestModalInnerEl.querySelectorAll('[data-chest-rate]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vote = btn.dataset.chestRate;
+        if (!sess.question) return;
+        sess.cardRating = vote;
+        rateQuizCard(sess.question, vote, sess.question?.topic || 'Учёба', true);
+        SFX.plant();
+        renderInteractiveChestModal();
+      });
+    });
+
+    const revealReadyBtn = document.getElementById('chestRevealReadyBtn');
+    if (revealReadyBtn) {
+      revealReadyBtn.addEventListener('click', () => {
+        if (!sess.cardRating) return;
+        if (chestRevealTimer) {
+          clearTimeout(chestRevealTimer);
+          chestRevealTimer = null;
+        }
+        finalizeAndRevealChest(sess.tier);
+      });
+    }
 
     const nextQBtn = document.getElementById('chestNextQuestionBtn');
     if (nextQBtn) nextQBtn.addEventListener('click', dealAnotherChestQuestion);
@@ -16013,15 +16129,13 @@
 
   function openStudyQuizModal({ topic, questions, isDemo = false }) {
     if (!quizModalEl || !quizModalInnerEl || !Array.isArray(questions) || questions.length === 0) return;
-    if (!isDemo) {
-      rememberStudyQuizQuestions(topic || 'Твоя учебная работа', questions);
-    }
     activeQuizSession = {
       topic: topic || 'Твоя учебная работа',
       questions,
       index: 0,
       score: 0,
       answeredIdx: null,
+      ratings: {},
       finished: false,
       claimed: false,
       isDemo: Boolean(isDemo)
@@ -16055,7 +16169,7 @@
 
   function nextStudyQuizStep() {
     const s = activeQuizSession;
-    if (!s || s.answeredIdx === null) return;
+    if (!s || s.answeredIdx === null || !s.ratings?.[s.index]) return;
     if (s.index + 1 < s.questions.length) {
       s.index += 1;
       s.answeredIdx = null;
@@ -16189,6 +16303,13 @@
       return `<span class="${cls}"></span>`;
     }).join('');
 
+    const currentRating = s.ratings?.[s.index] || null;
+    const rateLabel = currentRating === 'like'
+      ? '✅ Сохранена на следующие разы'
+      : currentRating === 'dislike'
+        ? '🗑 Не сохраняем — забудем'
+        : 'Сохранить карточку на следующие разы?';
+
     quizModalInnerEl.innerHTML = `
       <div class="quiz-head">
         <div class="quiz-head-left">
@@ -16225,19 +16346,41 @@
           <div class="quiz-feedback-title">${isRight ? '✨ Верно! +1 к бафам' : '🌿 Почти! Запоминаем логику:'}</div>
           <p class="quiz-feedback-explain">${escapeQuizHtml(item.explain)}</p>
         </div>
-        <div class="quiz-footer">
-          <button type="button" class="btn-primary quiz-next-btn" id="nextQuizBtn">
-            ${s.index + 1 < total ? 'Следующий вопрос →' : '🎁 Показать мои бафы!'}
-          </button>
-        </div>
       ` : `
         <p class="quiz-hint-bar">🎁 3/5 → +10м рост ×2 · 4/5 → +15м рост ×2, 🪙 +50% (20м) и Сундук · 5/5 → +25м рост ×2, 🪙 ×2 (30м), +5 ♥ котам и Сундук</p>
       `}
+
+      <div class="card-rate-bar" role="group" aria-label="Оценка карточки">
+        <span class="card-rate-label">${rateLabel}</span>
+        <div class="card-rate-actions">
+          <button type="button" class="card-rate-btn like ${currentRating === 'like' ? 'is-active' : ''}" data-quiz-rate="like">👍 Лайк</button>
+          <button type="button" class="card-rate-btn dislike ${currentRating === 'dislike' ? 'is-active' : ''}" data-quiz-rate="dislike">👎 Дизлайк</button>
+        </div>
+      </div>
+
+      ${answered ? `
+        <div class="quiz-footer">
+          ${!currentRating ? '<span class="card-rate-gate-hint">Отметь 👍 или 👎, чтобы идти дальше</span>' : ''}
+          <button type="button" class="btn-primary quiz-next-btn" id="nextQuizBtn" ${currentRating ? '' : 'disabled'}>
+            ${s.index + 1 < total ? 'Следующий вопрос →' : '🎁 Показать мои бафы!'}
+          </button>
+        </div>
+      ` : ''}
     `;
 
     document.getElementById('skipQuizBtn')?.addEventListener('click', closeStudyQuizModal);
     quizModalInnerEl.querySelectorAll('[data-quiz-opt]').forEach((btn) => {
       btn.addEventListener('click', () => answerStudyQuiz(Number(btn.dataset.quizOpt)));
+    });
+    quizModalInnerEl.querySelectorAll('[data-quiz-rate]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vote = btn.dataset.quizRate;
+        if (!s.ratings) s.ratings = {};
+        s.ratings[s.index] = vote;
+        rateQuizCard(item, vote, s.topic, !s.isDemo);
+        SFX.plant();
+        renderStudyQuizModal();
+      });
     });
     document.getElementById('nextQuizBtn')?.addEventListener('click', nextStudyQuizStep);
   }
