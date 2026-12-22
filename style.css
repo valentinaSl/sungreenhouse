@@ -918,6 +918,12 @@ html, body {
   z-index: 6;
 }
 
+.cafe-table-candle.on-extra-table.with-table-style {
+  left: 72%;
+  top: 3.5%;
+  width: 27%;
+}
+
 .cafe-candle-glow {
   position: absolute;
   left: 50%;

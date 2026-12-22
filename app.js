@@ -7541,11 +7541,18 @@
             lampGlowLayerEl.appendChild(bloomWrap);
           }
         } else if (pid === 'cafe_table_candles') {
-          // Real self-illuminated tabletop candles ABOVE night wash + smooth warm tabletop pools & radiant spread (ZERO pinpoint dots!)
-          [
-            { left: 65.2, bottom: 38.8, width: '4.8%', delay: '0s' },
-            { left: 81.4, bottom: 29.2, width: '5.4%', delay: '-1.3s' }
-          ].forEach((cSpot) => {
+          // Real self-illuminated tabletop candles ABOVE night wash — shifts neatly beside doily/porcelain when both are equipped!
+          const hasTableStyle = rd?.style === 'lace' || rd?.style === 'porcelain';
+          const baseCandleSpots = hasTableStyle
+            ? [
+                { left: 68.8, bottom: 39.2, width: '3.9%', delay: '0s' },
+                { left: 86.2, bottom: 29.8, width: '4.5%', delay: '-1.3s' }
+              ]
+            : [
+                { left: 65.2, bottom: 38.8, width: '4.8%', delay: '0s' },
+                { left: 81.4, bottom: 29.2, width: '5.4%', delay: '-1.3s' }
+              ];
+          baseCandleSpots.forEach((cSpot) => {
             addLitFixture('cafe-table-candle-lit', './assets/decor-cf-candle-lit.png?v=139', {
               left: `${cSpot.left}%`,
               bottom: `${cSpot.bottom}%`,
@@ -7556,10 +7563,15 @@
             addLightCarve(cSpot.left, +(100 - (cSpot.bottom + 4.8)).toFixed(1), 19, 25, 0.08);
           });
           const extraTableCount = Math.max(0, getUnlockedCafeTableCount() - BASE_CAFE_TABLES);
-          const extraCandleSpots = [
-            { left: 38.2, bottom: 30.8, width: '4.6%', delay: '-0.5s' },
-            { left: 15.1, bottom: 27.8, width: '5.0%', delay: '-1.4s' }
-          ];
+          const extraCandleSpots = hasTableStyle
+            ? [
+                { left: 40.0, bottom: 31.0, width: '3.8%', delay: '-0.5s' },
+                { left: 17.0, bottom: 28.0, width: '4.2%', delay: '-1.4s' }
+              ]
+            : [
+                { left: 38.2, bottom: 30.8, width: '4.6%', delay: '-0.5s' },
+                { left: 15.1, bottom: 27.8, width: '5.0%', delay: '-1.4s' }
+              ];
           for (let ex = 0; ex < extraTableCount && ex < extraCandleSpots.length; ex += 1) {
             const exSp = extraCandleSpots[ex];
             addLitFixture('cafe-table-candle-lit', './assets/decor-cf-candle-lit.png?v=139', {
@@ -9560,7 +9572,7 @@
         tblEl.innerHTML = `
           <div class="cafe-furniture-shadow table-sh" aria-hidden="true"></div>
           <img src="./assets/cafe-extra-table.png?v=102" alt="" draggable="false" />
-          ${hasCafeTableCandles ? `<div class="cafe-table-candle on-extra-table"><span class="cafe-candle-glow" style="animation-delay:-${(ex * 0.9 + 0.5).toFixed(1)}s" aria-hidden="true"></span><img src="./assets/decor-cf-candle.png?v=138" alt="" draggable="false" /></div>` : ''}
+          ${hasCafeTableCandles ? `<div class="cafe-table-candle on-extra-table${(getEffectiveRoomDecor('cafe')?.style === 'lace' || getEffectiveRoomDecor('cafe')?.style === 'porcelain') ? ' with-table-style' : ''}"><span class="cafe-candle-glow" style="animation-delay:-${(ex * 0.9 + 0.5).toFixed(1)}s" aria-hidden="true"></span><img src="./assets/decor-cf-candle.png?v=138" alt="" draggable="false" /></div>` : ''}
         `;
         roomLayerEl.appendChild(tblEl);
 
@@ -9716,26 +9728,40 @@
         if (gSprite) gSprite.style.animationDelay = `-${(idx * 1.45).toFixed(2)}s`;
       });
 
-      // Foreground Table Settings on ALL active wooden cafe tables (soft chalk-watercolor style centered flat on each table!)
+      // Foreground Table Settings on ALL active wooden cafe tables (shifts gently left when tabletop candles are also equipped so they sit side-by-side without overlapping!)
       const cafeRd = getEffectiveRoomDecor('cafe');
       const cafeTablePresets = {
         lace: {
           img: './assets/style-cf-lace.png?v=138',
-          spots: [
-            { left: '65.5%',  bottom: '38.6%',  width: '7.6%',  zIndex: 12 },
-            { left: '81.75%', bottom: '29.22%', width: '10.8%', zIndex: 12 },
-            { left: '38.0%',  bottom: '26.8%',  width: '7.4%',  zIndex: 12 },
-            { left: '16.5%',  bottom: '24.4%',  width: '7.8%',  zIndex: 14 }
-          ]
+          spots: hasCafeTableCandles
+            ? [
+                { left: '63.4%', bottom: '38.6%',  width: '7.0%',  zIndex: 12 },
+                { left: '79.4%', bottom: '29.22%', width: '9.8%',  zIndex: 12 },
+                { left: '36.6%', bottom: '26.8%',  width: '6.8%',  zIndex: 12 },
+                { left: '15.1%', bottom: '24.4%',  width: '7.2%',  zIndex: 14 }
+              ]
+            : [
+                { left: '65.5%',  bottom: '38.6%',  width: '7.6%',  zIndex: 12 },
+                { left: '81.75%', bottom: '29.22%', width: '10.8%', zIndex: 12 },
+                { left: '38.0%',  bottom: '26.8%',  width: '7.4%',  zIndex: 12 },
+                { left: '16.5%',  bottom: '24.4%',  width: '7.8%',  zIndex: 14 }
+              ]
         },
         porcelain: {
           img: './assets/style-cf-porcelain.png?v=138',
-          spots: [
-            { left: '65.5%',  bottom: '38.6%',  width: '8.0%',  zIndex: 12 },
-            { left: '81.63%', bottom: '29.33%', width: '11.4%', zIndex: 12 },
-            { left: '38.0%',  bottom: '26.8%',  width: '7.6%',  zIndex: 12 },
-            { left: '16.5%',  bottom: '24.4%',  width: '8.0%',  zIndex: 14 }
-          ]
+          spots: hasCafeTableCandles
+            ? [
+                { left: '63.2%', bottom: '38.6%',  width: '7.2%',  zIndex: 12 },
+                { left: '79.2%', bottom: '29.33%', width: '10.2%', zIndex: 12 },
+                { left: '36.6%', bottom: '26.8%',  width: '7.0%',  zIndex: 12 },
+                { left: '15.1%', bottom: '24.4%',  width: '7.4%',  zIndex: 14 }
+              ]
+            : [
+                { left: '65.5%',  bottom: '38.6%',  width: '8.0%',  zIndex: 12 },
+                { left: '81.63%', bottom: '29.33%', width: '11.4%', zIndex: 12 },
+                { left: '38.0%',  bottom: '26.8%',  width: '7.6%',  zIndex: 12 },
+                { left: '16.5%',  bottom: '24.4%',  width: '8.0%',  zIndex: 14 }
+              ]
         }
       };
       const tableStylePreset = cafeTablePresets[cafeRd?.style];
@@ -9752,12 +9778,18 @@
         });
       }
 
-      // Base Café Tabletop Candles rendered RIGHT ABOVE table settings/doilies (v136 — 100% crisp & visible!)
+      // Base Café Tabletop Candles rendered RIGHT ABOVE table settings — sit side-by-side beside doily/porcelain when both are active!
       if (hasCafeTableCandles) {
-        [
-          { left: '65.2%', bottom: '38.8%', width: '4.8%', delay: '0s' },
-          { left: '81.4%', bottom: '29.2%', width: '5.4%', delay: '-1.3s' }
-        ].forEach((cSpot) => {
+        const candleSpots = tableStylePreset
+          ? [
+              { left: '68.8%', bottom: '39.2%', width: '3.9%', delay: '0s' },
+              { left: '86.2%', bottom: '29.8%', width: '4.5%', delay: '-1.3s' }
+            ]
+          : [
+              { left: '65.2%', bottom: '38.8%', width: '4.8%', delay: '0s' },
+              { left: '81.4%', bottom: '29.2%', width: '5.4%', delay: '-1.3s' }
+            ];
+        candleSpots.forEach((cSpot) => {
           const cw = document.createElement('div');
           cw.className = 'cafe-table-candle';
           cw.style.left = cSpot.left;
