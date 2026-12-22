@@ -948,6 +948,256 @@ html, body {
   color: #6d5242;
 }
 
+/* New Year Holiday Decor Placement across all 4 locations (v125 — QA-verified grounded spots!) */
+.decor-prop.decor-xmas-arch-gh {
+  left: 50%;
+  top: -0.5%;
+  width: 96%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.18));
+}
+.decor-prop.decor-xmas-tree-gh {
+  left: 55.5%;
+  bottom: 30.5%;
+  width: 14.5%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 9;
+  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(64, 42, 24, 0.2));
+}
+.decor-prop.decor-xmas-nutcracker-gh {
+  left: 8.8%;
+  bottom: 52.5%;
+  width: 3.4%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(64, 42, 24, 0.2));
+}
+.decor-prop.decor-xmas-figurines-gh {
+  left: 11.4%;
+  bottom: 47.4%;
+  width: 6.4%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(64, 42, 24, 0.18));
+}
+.decor-tablecloth.xmas {
+  width: 46.429%;
+  filter: var(--scene-light-filter);
+}
+
+/* Kitchen New Year Decor */
+.decor-prop.decor-xmas-arch-kt {
+  left: 48%;
+  top: 0;
+  width: 88%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.18));
+}
+.decor-prop.decor-xmas-towels-kt {
+  left: 15.5%;
+  bottom: 20.5%;
+  width: 6.8%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 3px 4px rgba(64, 42, 24, 0.2));
+}
+.decor-prop.decor-xmas-gingerbread-kt {
+  left: 65.5%;
+  bottom: 41.0%;
+  width: 8.4%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(64, 42, 24, 0.2));
+}
+.decor-prop.decor-xmas-nutcracker-kt {
+  left: 56.5%;
+  bottom: 60.8%;
+  width: 3.3%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(64, 42, 24, 0.2));
+}
+
+/* Café New Year Decor */
+.decor-prop.decor-xmas-arch-cf {
+  left: 50%;
+  top: -0.5%;
+  width: 96%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.18));
+}
+.decor-prop.decor-xmas-tree-cf {
+  left: 66.2%;
+  bottom: 41.5%;
+  width: 11.4%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 9;
+  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(64, 42, 24, 0.2));
+}
+.decor-prop.decor-xmas-nutcracker-cf {
+  left: 19.5%;
+  bottom: 41.5%;
+  width: 4.5%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(64, 42, 24, 0.2));
+}
+.decor-prop.decor-xmas-figurines-cf {
+  left: 54.2%;
+  bottom: 46.8%;
+  width: 7.2%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 2px 3px rgba(64, 42, 24, 0.18));
+}
+
+/* Ogorod New Year Decor */
+.decor-prop.decor-xmas-arch-og {
+  left: 90.5%;
+  top: 28.5%;
+  width: 19.5%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 3px 5px rgba(58, 38, 22, 0.18));
+}
+.decor-prop.decor-xmas-tree-og {
+  left: 45.2%;
+  bottom: 39.2%;
+  width: 10.6%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 9;
+  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.22));
+}
+.decor-prop.decor-xmas-snowman-og {
+  left: 9.2%;
+  bottom: 13.5%;
+  width: 9.4%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 10;
+  filter: var(--scene-light-filter) drop-shadow(0 4px 6px rgba(58, 38, 22, 0.22));
+}
+
+/* Warm Holiday Tree & Snowman Lantern Glow in #lampGlowLayer */
+.xmas-tree-glow {
+  position: absolute;
+  width: 24%;
+  height: 36%;
+  transform: translate(-50%, 50%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 250, 212, 0.92) 0%, rgba(255, 212, 114, 0.56) 32%, rgba(255, 174, 70, 0.22) 58%, rgba(255, 162, 58, 0) 80%);
+  transition: opacity 0.65s ease;
+}
+
+.scene-stage.cozy-lamps-lit .xmas-tree-glow {
+  opacity: 1;
+  animation: cozyLampPulse 3.2s ease-in-out infinite alternate;
+}
+
+/* Study Jazz & Holiday Playlist UI inside Music Popover (v125) */
+.music-row-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.music-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.music-filter-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(206, 174, 144, 0.52);
+  background: rgba(255, 252, 246, 0.94);
+  color: var(--wood);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.music-filter-pill.active {
+  background: linear-gradient(135deg, #fff1f4, #fff6e0);
+  border-color: #d97a96;
+  color: #8f3554;
+}
+
+.music-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 185px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.music-track-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 6px 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(210, 178, 146, 0.45);
+  background: rgba(255, 252, 247, 0.94);
+  color: var(--wood);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.music-track-item:hover {
+  background: #fff7ec;
+  border-color: rgba(226, 152, 168, 0.72);
+}
+
+.music-track-item.active {
+  background: linear-gradient(135deg, #fff4df, #ffedf2);
+  border-color: rgba(226, 146, 166, 0.85);
+  box-shadow: 0 2px 8px rgba(217, 122, 150, 0.15);
+}
+
+.music-track-sub {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--wood-soft);
+  flex-shrink: 0;
+}
+
+.tag-chip.holiday-chip {
+  background: linear-gradient(135deg, #ffe4e8, #e6f4e8);
+  border: 1px solid rgba(206, 124, 134, 0.55);
+  color: #8c2e3e;
+}
+
 .cat-dress-pill {
   padding: 3px 9px;
   border-radius: 999px;

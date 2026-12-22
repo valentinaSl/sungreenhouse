@@ -1128,12 +1128,14 @@
     ],
     outdoor: [
       { id: 'none', name: 'Чистые стёкла', price: 0, icon: '🪟', swatch: 'linear-gradient(135deg,#f8f3e8,#e9e2d2)', desc: 'Спокойный вид на летний сад без лишнего.' },
+      { id: 'xmas_arch', name: '🎄 Новогодняя хвойная арка', price: 180, img: './assets/decor-xmas-arch.png?v=125', desc: 'Пышная хвойная арка с красными бантами, шишками, колокольчиками и тёплыми огоньками под крышей оранжереи.' },
       { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/decor-garland.png?v=92', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
       { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png?v=88', desc: 'Нежные акварельные бабочки, плавно порхающие в солнечных лучах у окон.' },
       { id: 'fireflies', name: 'Золотые светлячки', price: 240, icon: '✨', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#fff3c4,#d6d8ff)', desc: 'Тёплые светлячки и звёздные огоньки за стеклянными арками.' }
     ],
     table: [
       { id: 'oak', name: 'Тёплый дуб', price: 0, icon: '🪵', swatch: 'linear-gradient(135deg,#e3bd90,#c49464)', desc: 'Натуральный деревянный садовый стол.' },
+      { id: 'xmas_tartan', name: '🎄 Новогодняя скатерть с остролистом', price: 190, img: './assets/decor-tablecloth-xmas.png?v=125', desc: 'Уютная клетчатая новогодняя скатерть с кружевом и веточками остролиста на стол оранжереи.' },
       { id: 'gingham', name: 'Розовая скатерть-клетка', price: 160, img: './assets/decor-tablecloth.png?v=88', desc: 'Уютная розово-кремовая клетчатая скатерть с кружевом.' },
       { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/decor-tablecloth-mint.png?v=88', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
     ],
@@ -1154,6 +1156,9 @@
       { id: 'vintage_gold', name: 'Золотая лейка с бантом', price: 250, img: './assets/decor-can-gold.png?v=88', bonusPct: 2, desc: 'Винтажная медово-золотая лейка (+2% к каждому поливу в перерыве).' }
     ],
     props: [
+      { id: 'xmas_tree_gh', name: '🎄 Нарядная новогодняя ёлочка', price: 240, img: './assets/decor-xmas-tree.png?v=125', desc: 'Пушистая новогодняя ёлочка в корзинке с бантиками, шарами, золотой звёздочкой и тёплыми огоньками.' },
+      { id: 'xmas_nutcracker_gh', name: '💂 Щелкунчик на полочку', price: 155, img: './assets/decor-xmas-nutcracker.png?v=125', desc: 'Сказочный расписной деревянный Щелкунчик на верхнюю полку шкафа.' },
+      { id: 'xmas_figurines_gh', name: '⛄ Новогодние фигурки и снеговичок', price: 165, img: './assets/decor-xmas-figurines.png?v=125', desc: 'Уютная зимняя композиция со снеговичком, мини-ёлочками и подарочком на шкафчик.' },
       { id: 'cat_bowls', name: 'Керамические мисочки для котиков', price: 165, img: './assets/decor-gh-catbowls.png?v=107', desc: 'Две пастельные керамические мисочки (корм и водичка с рыбкой) на плетёном коврике.' },
       { id: 'cat_scratcher', name: 'Когтеточка с помпоном', price: 240, img: './assets/decor-gh-scratcher.png?v=107', desc: 'Уютная деревянная когтеточка с джутом, мягкой лежанкой и розовым помпончиком.' },
       { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/decor-vase.png?v=88', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
@@ -1201,6 +1206,10 @@
         { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=88', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
       ],
       props: [
+        { id: 'xmas_arch_kt', name: '🎄 Новогодняя хвойная гирлянда', price: 180, img: './assets/decor-xmas-arch.png?v=125', css: 'decor-xmas-arch-kt', desc: 'Пышная хвойная новогодняя арка с красными бантами, шишками и огоньками над кухней.' },
+        { id: 'xmas_towels_kt', name: '🧣 Новогодние полотенечка на духовку', price: 135, img: './assets/decor-xmas-towels.png?v=125', css: 'decor-xmas-towels-kt', desc: 'Льняные клетчатые новогодние полотенечка с веточкой ели прямо на ручке духовки.' },
+        { id: 'xmas_gingerbread_kt', name: '🍪 Пряничный домик на остров', price: 190, img: './assets/decor-xmas-gingerbread.png?v=125', css: 'decor-xmas-gingerbread-kt', desc: 'Уютный имбирный пряничный домик в глазури на деревянном острове кухни.' },
+        { id: 'xmas_nutcracker_kt', name: '💂 Щелкунчик на кухонную полку', price: 150, img: './assets/decor-xmas-nutcracker.png?v=125', css: 'decor-xmas-nutcracker-kt', desc: 'Миниатюрный расписной Щелкунчик на полке кухни.' },
         { id: 'kitchen_fairy_lights', name: 'Тёплая гирлянда-фонарики', price: 175, icon: '✨', swatch: 'linear-gradient(135deg,#fff5d6,#f7cf86)', desc: 'Уютная нить тёплых золотых фонариков под балками кухни — мягко освещает комнату в дождь, снег и на закате.' },
         { id: 'kitchen_cat_jar', name: 'Баночка с печеньем для котиков', price: 160, img: './assets/decor-kt-catjar.png?v=107', css: 'room-kitchen-catjar', desc: 'Стеклянная баночка с розовой крышкой-ушками и печеньками-рыбками на столешнице.' },
         { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=88', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
@@ -1224,6 +1233,10 @@
         { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=88', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
+        { id: 'xmas_arch_cf', name: '🎄 Новогодние арки и гирлянды кафе', price: 185, img: './assets/decor-xmas-arch.png?v=125', css: 'decor-xmas-arch-cf', desc: 'Праздничная хвойная гирлянда с бантами, колокольчиками и огоньками под потолком кафешки.' },
+        { id: 'xmas_tree_cf', name: '🎄 Новогодняя ёлочка в кафешку', price: 245, img: './assets/decor-xmas-tree.png?v=125', css: 'decor-xmas-tree-cf', desc: 'Нарядная новогодняя ёлочка со звёздочкой у окна кафешки с тёплым свечением.' },
+        { id: 'xmas_nutcracker_cf', name: '💂 Щелкунчик на стойку кафе', price: 155, img: './assets/decor-xmas-nutcracker.png?v=125', css: 'decor-xmas-nutcracker-cf', desc: 'Расписной деревянный Щелкунчик на стойке у витрины.' },
+        { id: 'xmas_figurines_cf', name: '⛄ Зимние фигурки на подоконник', price: 165, img: './assets/decor-xmas-figurines.png?v=125', css: 'decor-xmas-figurines-cf', desc: 'Уютный снеговичок, мини-ёлочки и подарочек на подоконнике кафешки.' },
         { id: 'cafe_table_candles', name: 'Свечки на столиках гостей', price: 165, img: './assets/decor-cf-candle.png?v=112', desc: 'Уютные горящие свечки на пастельных блюдцах с лавандой на каждом столике кафешки — мягко освещают зал!' },
         { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=107', css: 'room-cafe-cathouse', fg: true, desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
         { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=107', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
@@ -1242,7 +1255,11 @@
         { id: 'storm_cozy', name: 'Грозовой уют', price: 195, icon: '🌧️', swatch: 'linear-gradient(135deg,#b8ced9,#6d8ea3)', desc: 'Свежий пасмурный свет и прохлада после летнего дождика.' },
         { id: 'winter_frost', name: 'Морозный хрусталь', price: 210, icon: '❄️', swatch: 'linear-gradient(135deg,#e6f3fc,#bfdcf0)', desc: 'Чистый хрустальный прохладный свет.' }
       ],
-      props: []
+      props: [
+        { id: 'xmas_arch_og', name: '🎄 Новогодняя арка на калитку огорода', price: 165, img: './assets/decor-xmas-arch.png?v=125', css: 'decor-xmas-arch-og', desc: 'Хвойная гирлянда с бантами и колокольчиками на деревянной арке садовой калитки.' },
+        { id: 'xmas_tree_og', name: '🎄 Новогодняя ёлочка у входа в оранжерею', price: 220, img: './assets/decor-xmas-tree.png?v=125', css: 'decor-xmas-tree-og', desc: 'Нарядная садовая ёлочка со звёздочкой прямо у стеклянных дверей оранжереи.' },
+        { id: 'xmas_snowman_og', name: '⛄ Снеговичок и фонарик у лавочки', price: 180, img: './assets/decor-xmas-snowman.png?v=125', css: 'decor-xmas-snowman-og', desc: 'Добродушный снеговичок в вязаном шарфе с тёплым фонариком рядом с лавочкой.' }
+      ]
     },
     home: {
       title: '🛍 Магазин домика',
@@ -1295,6 +1312,72 @@
       { id: 'winter',  name: 'Зимняя пекарня',  icon: '❄️', price: 390, img: './assets/bg-kitchen-winter.jpg?v=107', desc: 'Живой снегопад и заснеженные ёлки за окном и аркой, хвойная гирлянда с огоньками.' }
     ]
   };
+
+  // Buyable New Year Holiday Gourmet Cat Treats (each cat has a signature favorite!)
+  const NEW_YEAR_CAT_TREATS = [
+    {
+      id: 'ny_salmon',
+      name: 'Новогодний лососёвый тарт',
+      icon: '🐟',
+      price: 85,
+      img: './assets/treat-ny-salmon.png?v=125',
+      favCats: ['peach', 'mochi'],
+      desc: 'Сливочный новогодний мини-киш с лососем, укропом и клюквинкой — особенно обожают Персик и Моти!'
+    },
+    {
+      id: 'ny_milk',
+      name: 'Тёплое молочко с зефирками',
+      icon: '☕',
+      price: 80,
+      img: './assets/treat-ny-milk.png?v=125',
+      favCats: ['zefir', 'cloud'],
+      desc: 'Кружечка тёплого сливочного молочка с розовыми зефирками и корицей — зимний фаворит Зефирки и Облачка!'
+    },
+    {
+      id: 'ny_gingerfish',
+      name: 'Имбирные рыбки в глазури',
+      icon: '🍪',
+      price: 75,
+      img: './assets/treat-ny-gingerfish.png?v=125',
+      favCats: ['muffin', 'noir'],
+      desc: 'Хрустящие пряничные рыбки с белой глазурью и веточкой остролиста — любимое угощение Маффина и Уголька!'
+    },
+    {
+      id: 'ny_pate',
+      name: 'Праздничный паштет с клюквой',
+      icon: '🍖',
+      price: 90,
+      img: './assets/treat-ny-pate.png?v=125',
+      favCats: ['baron', 'minty'],
+      desc: 'Нежный запечённый новогодний паштет с розмарином и клюквой — выбор гурманов Барона и Мятки!'
+    },
+    {
+      id: 'ny_pudding',
+      name: 'Звёздный сливочный пудинг',
+      icon: '🍮',
+      price: 95,
+      img: './assets/treat-ny-pudding.png?v=125',
+      favCats: ['stella', 'miso'],
+      desc: 'Воздушный ванильный новогодний пудинг со звёздочками и мятой — волшебное лакомство Стеллы и Матча!'
+    },
+    {
+      id: 'ny_mandarin',
+      name: 'Медовые кексики-мандаринки',
+      icon: '🍊',
+      price: 95,
+      img: './assets/treat-ny-mandarin.png?v=125',
+      favCats: ['yuzu', 'bumble'],
+      desc: 'Ароматные зимние медовые кексики со сливочным кремом и долькой сладкого мандарина!'
+    }
+  ];
+
+  function getHolidayTreatById(treatId) {
+    return NEW_YEAR_CAT_TREATS.find((t) => t.id === treatId) || null;
+  }
+
+  function getFavoriteHolidayTreatForCat(catId) {
+    return NEW_YEAR_CAT_TREATS.find((t) => Array.isArray(t.favCats) && t.favCats.includes(catId)) || NEW_YEAR_CAT_TREATS[0];
+  }
 
   // Storybook watercolor cat head accessories (v123 — 2 unique signature items per cat + 5 classics, bought individually per cat!)
   const CAT_ACCESSORIES = [
@@ -1922,8 +2005,13 @@
       xp: 0,
       soundOn: true,
       musicOn: true,
-      gardenVolume: 0.78,
-      pianoVolume: 0.36,
+      gardenVolume: 0.42,
+      pianoVolume: 0.56,
+      unlockedTracks: ['ny_snowfall_jazz', 'ny_fireplace_waltz', 'jazz_rainy_window', 'jazz_midnight_notes'],
+      activeTrackId: 'ny_snowfall_jazz',
+      musicPlaylistMode: 'all',
+      musicAutoRotate: true,
+      holidayTreats: {},
       roomAudioMix: {
         greenhouse: { ambient: 0.78, melody: 0.36 },
         bouquets:   { ambient: 0.78, melody: 0.36 },
@@ -2476,6 +2564,15 @@
           ? parsed.chestQuizSeen.filter((s) => typeof s === 'string').slice(-120)
           : [],
         lastChestKind: parsed.lastChestKind || 'seed',
+        holidayTreats: (parsed.holidayTreats && typeof parsed.holidayTreats === 'object') ? { ...parsed.holidayTreats } : {},
+        unlockedTracks: (() => {
+          const starters = ['ny_snowfall_jazz', 'ny_fireplace_waltz', 'jazz_rainy_window', 'jazz_midnight_notes'];
+          const raw = Array.isArray(parsed.unlockedTracks) ? parsed.unlockedTracks.filter((x) => typeof x === 'string') : [];
+          return [...new Set([...starters, ...raw])];
+        })(),
+        activeTrackId: typeof parsed.activeTrackId === 'string' && parsed.activeTrackId ? parsed.activeTrackId : 'ny_snowfall_jazz',
+        musicPlaylistMode: ['all', 'holiday', 'jazz'].includes(parsed.musicPlaylistMode) ? parsed.musicPlaylistMode : 'all',
+        musicAutoRotate: parsed.musicAutoRotate === undefined ? true : Boolean(parsed.musicAutoRotate),
         currentZone: ZONE_IDS.includes(parsed.currentZone) ? parsed.currentZone : 'greenhouse',
         roomAudioMix: ZONE_IDS.reduce((acc, z) => {
           const fallbackAmb = Number.isFinite(parsed.gardenVolume) ? parsed.gardenVolume : base.gardenVolume;
@@ -3532,22 +3629,46 @@
     pendingLevelUpTimer = setTimeout(revealNow, delay);
   }
 
+  function tryUnlockBonusMelody(chance = 0.5) {
+    if (!window.ConservatoryMusic || typeof window.ConservatoryMusic.getTracks !== 'function') return null;
+    if (!Array.isArray(state.unlockedTracks)) {
+      state.unlockedTracks = ['ny_snowfall_jazz', 'ny_fireplace_waltz', 'jazz_rainy_window', 'jazz_midnight_notes'];
+    }
+    const allTracks = window.ConservatoryMusic.getTracks();
+    const locked = allTracks.filter((t) => !t.starter && !state.unlockedTracks.includes(t.id));
+    if (locked.length === 0) return null;
+    if (Math.random() > chance) return null;
+    const picked = locked[Math.floor(Math.random() * locked.length)];
+    state.unlockedTracks.push(picked.id);
+    if (typeof window.ConservatoryMusic.setUnlockedTracks === 'function') {
+      window.ConservatoryMusic.setUnlockedTracks(state.unlockedTracks);
+    }
+    return picked;
+  }
+
   function addXp(amount) {
     state.xp += amount;
     let gainedLevels = [];
+    let unlockedMelody = null;
     while (state.xp >= xpForLevel(state.level)) {
       state.xp -= xpForLevel(state.level);
       state.level += 1;
       const [grantedChest] = awardNextRotatingChest(1);
       const sunBonus = state.level === 2 ? 25 : (state.level === 3 ? 30 : 35);
       state.sunlight += sunBonus;
-      const reward = { ...getLevelReward(state.level), chest: grantedChest, sunBonus };
+      if (!unlockedMelody) {
+        unlockedMelody = tryUnlockBonusMelody(state.level % 2 === 0 ? 1.0 : 0.65);
+      }
+      const reward = { ...getLevelReward(state.level), chest: grantedChest, sunBonus, melody: unlockedMelody };
       gainedLevels.push({ lvl: state.level, reward });
     }
     if (gainedLevels.length > 0) {
       const last = gainedLevels[gainedLevels.length - 1];
       const chestDef = CHESTS[last.reward.chest] || CHESTS.dish;
       spawnFx(50, 22, `🎉 Уровень ${last.lvl}! +1 ${chestDef.name}`);
+      if (unlockedMelody) {
+        showToast(`🎵 Новая мелодия за уровень: ${unlockedMelody.icon} «${unlockedMelody.name}»! Слушай в меню 🎵 сверху!`);
+      }
       if (levelPopoverEl && !levelPopoverEl.hidden) renderLevelPopover();
       showLevelUpCelebrationModal(gainedLevels);
     }
@@ -6312,6 +6433,11 @@
       if (l.xp) { addXp(l.xp); bonusParts.push(`+${l.xp} XP`); }
     }
 
+    const chestMelodyBonus = tryUnlockBonusMelody(0.45);
+    if (chestMelodyBonus) {
+      bonusParts.push(`🎵 Мелодия «${chestMelodyBonus.name}»`);
+    }
+
     if (activeChestSession) activeChestSession.phase = 'revealed';
     checkAchievementToast();
     saveState();
@@ -7015,7 +7141,16 @@
       appendWindowWeatherEffects('greenhouse', appliedLightClass, ghBgId);
       sceneStageEl.classList.add(`pots-${d.potStyle || 'classic'}`);
 
-      if (d.outdoorDecor === 'wisteria') {
+      if (d.outdoorDecor === 'xmas_arch') {
+        const img = document.createElement('img');
+        img.className = 'decor-prop decor-xmas-arch-gh';
+        img.src = './assets/decor-xmas-arch.png?v=125';
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+        const archSpill = document.createElement('div');
+        archSpill.className = 'garland-ambient-spill gh-wisteria-spill';
+        glowHost.appendChild(archSpill);
+      } else if (d.outdoorDecor === 'wisteria') {
         const img = document.createElement('img');
         img.className = 'decor-prop decor-garland';
         img.src = './assets/decor-garland.png?v=92';
@@ -7093,10 +7228,39 @@
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
-      if (d.tableStyle === 'gingham' || d.tableStyle === 'mint_lace') {
+      if (d.tableStyle === 'gingham' || d.tableStyle === 'mint_lace' || d.tableStyle === 'xmas_tartan') {
         const img = document.createElement('img');
-        img.className = `decor-prop decor-tablecloth${d.tableStyle === 'mint_lace' ? ' mint' : ''}`;
-        img.src = d.tableStyle === 'mint_lace' ? './assets/decor-tablecloth-mint.png?v=88' : './assets/decor-tablecloth.png?v=88';
+        const clsMod = d.tableStyle === 'mint_lace' ? ' mint' : (d.tableStyle === 'xmas_tartan' ? ' xmas' : '');
+        img.className = `decor-prop decor-tablecloth${clsMod}`;
+        img.src = d.tableStyle === 'mint_lace'
+          ? './assets/decor-tablecloth-mint.png?v=88'
+          : (d.tableStyle === 'xmas_tartan' ? './assets/decor-tablecloth-xmas.png?v=125' : './assets/decor-tablecloth.png?v=88');
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+      }
+      if (Array.isArray(d.activeProps) && d.activeProps.includes('xmas_tree_gh')) {
+        const tg = document.createElement('div');
+        tg.className = 'xmas-tree-glow';
+        tg.style.left = '55.5%';
+        tg.style.bottom = '48%';
+        glowHost.appendChild(tg);
+        const img = document.createElement('img');
+        img.className = 'decor-prop decor-xmas-tree-gh';
+        img.src = './assets/decor-xmas-tree.png?v=125';
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+      }
+      if (Array.isArray(d.activeProps) && d.activeProps.includes('xmas_nutcracker_gh')) {
+        const img = document.createElement('img');
+        img.className = 'decor-prop decor-xmas-nutcracker-gh';
+        img.src = './assets/decor-xmas-nutcracker.png?v=125';
+        img.alt = '';
+        decorLayerEl.appendChild(img);
+      }
+      if (Array.isArray(d.activeProps) && d.activeProps.includes('xmas_figurines_gh')) {
+        const img = document.createElement('img');
+        img.className = 'decor-prop decor-xmas-figurines-gh';
+        img.src = './assets/decor-xmas-figurines.png?v=125';
         img.alt = '';
         decorLayerEl.appendChild(img);
       }
@@ -7363,6 +7527,30 @@
             const glow = document.createElement('div');
             glow.className = 'decor-lamp-glow';
             glowHost.appendChild(glow);
+          } else if (pid === 'xmas_tree_cf') {
+            const tg = document.createElement('div');
+            tg.className = 'xmas-tree-glow';
+            tg.style.left = '66.2%';
+            tg.style.bottom = '54%';
+            glowHost.appendChild(tg);
+          } else if (pid === 'xmas_tree_og') {
+            const tg = document.createElement('div');
+            tg.className = 'xmas-tree-glow';
+            tg.style.left = '45.2%';
+            tg.style.bottom = '52%';
+            glowHost.appendChild(tg);
+          } else if (pid === 'xmas_snowman_og') {
+            const tg = document.createElement('div');
+            tg.className = 'xmas-tree-glow';
+            tg.style.left = '12.0%';
+            tg.style.bottom = '20%';
+            tg.style.width = '16%';
+            tg.style.height = '24%';
+            glowHost.appendChild(tg);
+          } else if (pid === 'xmas_arch_kt' || pid === 'xmas_arch_cf') {
+            const sp = document.createElement('div');
+            sp.className = 'garland-ambient-spill';
+            glowHost.appendChild(sp);
           }
           const img = document.createElement('img');
           img.className = `decor-prop ${propDef.css || ''}`;
@@ -7806,9 +7994,8 @@
     renderZoneTabs();
     renderHud();
     if (window.ConservatoryMusic) {
-      const mix = getRoomAudioMix(zoneId);
-      window.ConservatoryMusic.setGardenVolume(mix.ambient);
-      window.ConservatoryMusic.setPianoVolume(mix.melody);
+      window.ConservatoryMusic.setGardenVolume(Number.isFinite(state.gardenVolume) ? state.gardenVolume : 0.42);
+      window.ConservatoryMusic.setPianoVolume(Number.isFinite(state.pianoVolume) ? state.pianoVolume : 0.56);
       window.ConservatoryMusic.setRoom(zoneId);
     }
     renderMusicPopover();
@@ -9952,6 +10139,82 @@
     }
   }
 
+  function buyHolidayTreat(treatId, qty = 1) {
+    const tr = getHolidayTreatById(treatId);
+    if (!tr) return false;
+    const cost = tr.price * qty;
+    if (Math.floor(state.coins) < cost) {
+      showToast(`Нужно ${cost} 🪙 для «${tr.name}»!`);
+      return false;
+    }
+    state.coins -= cost;
+    if (!state.holidayTreats || typeof state.holidayTreats !== 'object') state.holidayTreats = {};
+    state.holidayTreats[tr.id] = (state.holidayTreats[tr.id] || 0) + qty;
+    SFX.coin();
+    renderHud();
+    saveState();
+    return true;
+  }
+
+  function feedCatWithHolidayTreat(catId, treatId, autoBuy = false) {
+    const cat = CATS[catId];
+    const tr = getHolidayTreatById(treatId);
+    const cState = state.cats[catId];
+    if (!cat || !tr || !cState) return;
+    const now = Date.now();
+    if (!cState.sulking && now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
+      const waitMin = Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - cState.lastTreatAt)) / 60000);
+      showToast(`${cat.name} пока сыт${cat.female ? 'а' : ''} — угости через ${waitMin} мин.`);
+      return;
+    }
+    if (!state.holidayTreats || typeof state.holidayTreats !== 'object') state.holidayTreats = {};
+    if ((state.holidayTreats[tr.id] || 0) <= 0) {
+      if (!autoBuy || !buyHolidayTreat(tr.id, 1)) return;
+    }
+    state.holidayTreats[tr.id] = Math.max(0, (state.holidayTreats[tr.id] || 1) - 1);
+    cState.lastTreatAt = now;
+    state.lastCatCareAt = now;
+    const hStats = ensureStateStats();
+    hStats.catCareActions = (hStats.catCareActions || 0) + 1;
+    const wasSulking = Boolean(cState.sulking);
+    cState.sulking = false;
+    const isFav = Array.isArray(tr.favCats) && tr.favCats.includes(catId);
+    const trustGain = isFav ? 20 : 14;
+    const wasPresent = isCatPresent(catId, now);
+    const wasPermanent = Boolean(cState.permanent);
+    if (cState.trust < CAT_MAX_TRUST) {
+      cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + trustGain);
+      if (cState.trust >= CAT_MAX_TRUST) cState.permanent = true;
+    }
+    const stayMinutes = (isFav ? 75 : 55) + state.upgrades.cozyCushions * 10;
+    cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
+    summonCatToRoom(catId, state.currentZone, { silent: true });
+    openTreatCatId = null;
+    addXp(isFav ? 24 : 18);
+    SFX.sunburst();
+    if (window.ConservatoryMusic && state.musicOn) {
+      if (!wasPresent && typeof window.ConservatoryMusic.playCatArrival === 'function') {
+        window.ConservatoryMusic.playCatArrival();
+      } else {
+        window.ConservatoryMusic.playCozyPurr(true);
+      }
+    }
+    if (wasSulking) {
+      showToast(`🎄💖 ${cat.name} растаял${cat.female ? 'а' : ''} от новогоднего угощения «${tr.name}»!`);
+    } else if (cState.permanent && !wasPermanent) {
+      showToast(`🎄💖 ${cat.name} в восторге от «${tr.name}» и теперь живёт с тобой навсегда!`);
+      enqueueCatTamedCelebration(cat.id);
+    } else {
+      showToast(`🎄 ${cat.name} в восторге от новогоднего угощения «${tr.name}»! (+${trustGain} ♥ доверия, ${cState.trust}/${CAT_MAX_TRUST})`);
+    }
+    renderHud();
+    renderCats();
+    renderZoneTabs();
+    checkAchievementToast();
+    renderDrawerContent();
+    saveState();
+  }
+
   function feedCatWithGourmetTreat(catId) {
     const cat = CATS[catId];
     const cState = state.cats[catId];
@@ -10801,9 +11064,31 @@
           head.textContent = `Выбери угощение (печенье с кухни или ${CAT_TREAT_COST_QTY} шт. из корзинки):`;
           pickerEl.appendChild(head);
 
+          // 0. Special Buyable New Year Holiday Treat tailored to THIS cat!
+          const favNyTreat = getFavoriteHolidayTreatForCat(cat.id);
+          let shownAny = false;
+          if (favNyTreat) {
+            shownAny = true;
+            const nyOwnedQty = Math.max(0, Math.floor(Number(state.holidayTreats?.[favNyTreat.id]) || 0));
+            const nyCanAfford = nyOwnedQty > 0 || Math.floor(state.coins) >= favNyTreat.price;
+            const nyBtn = document.createElement('button');
+            nyBtn.type = 'button';
+            nyBtn.className = 'treat-option is-fav';
+            nyBtn.disabled = !nyCanAfford;
+            nyBtn.innerHTML = `
+              <img src="${favNyTreat.img}" alt="${escapeHtml(favNyTreat.name)}" />
+              <div class="treat-option-info">
+                <strong>${escapeHtml(favNyTreat.name)} <span class="treat-fav-badge">🎄 Новогоднее</span></strong>
+                <span>${nyOwnedQty > 0 ? `В запасе: ${nyOwnedQty} шт. · гостит 75м` : `Купить и угостить · ${favNyTreat.price} 🪙 · гостит 75м`}</span>
+              </div>
+              <span class="treat-trust-pill">+20 ♥</span>
+            `;
+            nyBtn.addEventListener('click', () => feedCatWithHolidayTreat(cat.id, favNyTreat.id, true));
+            pickerEl.appendChild(nyBtn);
+          }
+
           // Special Gourmet Cat Treat from Kitchen (only if owned!)
           const catTreatCount = state.dishes?.catTreat || 0;
-          let shownAny = false;
           if (catTreatCount > 0) {
             shownAny = true;
             const treatOpt = document.createElement('button');
@@ -11416,6 +11701,54 @@
 
         const { exclusive, classic } = getAccessoriesForCat(selCat.id);
         renderCatAccSection(`✨ Именные украшения — только для ${selCat.name}`, exclusive, true);
+
+        // Festive buyable New Year gourmet treat tailored specifically for this cat!
+        const favNy = getFavoriteHolidayTreatForCat(selCat.id);
+        if (favNy) {
+          const hNyFood = document.createElement('div');
+          hNyFood.className = 'shop-section-title';
+          hNyFood.textContent = `🎄 Новогодняя еда для ${selCat.name}`;
+          drawerBodyEl.appendChild(hNyFood);
+
+          const stockQty = Math.max(0, Math.floor(Number(state.holidayTreats?.[favNy.id]) || 0));
+          const canBuyFood = Math.floor(state.coins) >= favNy.price;
+          const cSt = state.cats[selCat.id];
+          const canFeedNow = cSt && (cSt.sulking || (Date.now() - (cSt.lastTreatAt || 0) >= CAT_TREAT_COOLDOWN_MS));
+          const foodCard = document.createElement('div');
+          foodCard.className = 'item-card';
+          foodCard.innerHTML = `
+            <div class="item-thumb"><img src="${favNy.img}" alt="${escapeHtml(favNy.name)}" /></div>
+            <div class="item-meta">
+              <div class="item-title">
+                <span>${favNy.icon} ${escapeHtml(favNy.name)}</span>
+                <span class="tag-chip holiday-chip">🎄 Новый год · +20 ♥</span>
+                ${stockQty > 0 ? `<span class="mini-badge">×${stockQty}</span>` : ''}
+              </div>
+              <div class="item-desc">${escapeHtml(favNy.desc)}</div>
+              <div class="item-actions">
+                <button type="button" class="btn-soft small" data-ny-act="buy" ${canBuyFood ? '' : 'disabled'}>
+                  Купить 1 шт. · ${favNy.price} 🪙
+                </button>
+                <button type="button" class="btn-soft small chest-open-btn" data-ny-act="feed" ${(stockQty > 0 || canBuyFood) && canFeedNow ? '' : 'disabled'}>
+                  ${stockQty > 0 ? `🍽 Угостить ${escapeHtml(selCat.name)}` : `🍽 Купить и угостить`}
+                </button>
+              </div>
+            </div>
+          `;
+          foodCard.querySelector('[data-ny-act="buy"]')?.addEventListener('click', () => {
+            const prevScroll = drawerBodyEl ? drawerBodyEl.scrollTop : 0;
+            if (buyHolidayTreat(favNy.id, 1)) {
+              showToast(`🎄 Куплено угощение «${favNy.name}»! Можно угостить ${selCat.name} прямо сейчас.`);
+              renderDrawerContent();
+              if (drawerBodyEl) drawerBodyEl.scrollTop = prevScroll;
+            }
+          });
+          foodCard.querySelector('[data-ny-act="feed"]')?.addEventListener('click', () => {
+            feedCatWithHolidayTreat(selCat.id, favNy.id, true);
+          });
+          drawerBodyEl.appendChild(foodCard);
+        }
+
         renderCatAccSection(`🎀 Классические украшения для ${selCat.name}`, classic, false);
         return;
       }
@@ -13968,7 +14301,6 @@
   function syncAudioEngine() {
     if (!window.ConservatoryMusic) return;
     const z = state.currentZone || 'greenhouse';
-    const mix = getRoomAudioMix(z);
     const now = Date.now();
     const unlockedCatIds = Object.keys(CATS).filter((id) => isCatUnlocked(id));
     const activeCats = unlockedCatIds.filter((id) => isCatPresent(id, now)).length;
@@ -13978,8 +14310,28 @@
     } else {
       window.ConservatoryMusic.setActiveCatsCount(activeCats);
     }
-    window.ConservatoryMusic.setGardenVolume(mix.ambient);
-    window.ConservatoryMusic.setPianoVolume(mix.melody);
+    if (typeof window.ConservatoryMusic.setUnlockedTracks === 'function') {
+      window.ConservatoryMusic.setUnlockedTracks(state.unlockedTracks || []);
+    }
+    if (typeof window.ConservatoryMusic.setPlaylistMode === 'function') {
+      window.ConservatoryMusic.setPlaylistMode(state.musicPlaylistMode || 'all');
+    }
+    if (typeof window.ConservatoryMusic.setAutoRotate === 'function') {
+      window.ConservatoryMusic.setAutoRotate(state.musicAutoRotate !== false);
+    }
+    if (typeof window.ConservatoryMusic.setTrack === 'function' && state.activeTrackId) {
+      window.ConservatoryMusic.setTrack(state.activeTrackId);
+    }
+    window.ConservatoryMusic.onTrackChange = (tr) => {
+      if (tr && tr.id) {
+        state.activeTrackId = tr.id;
+        if (musicPopoverEl && !musicPopoverEl.hidden) renderMusicPopover();
+      }
+    };
+    const ambVol = Number.isFinite(state.gardenVolume) ? state.gardenVolume : 0.42;
+    const melVol = Number.isFinite(state.pianoVolume) ? state.pianoVolume : 0.56;
+    window.ConservatoryMusic.setGardenVolume(ambVol);
+    window.ConservatoryMusic.setPianoVolume(melVol);
     window.ConservatoryMusic.setRoom(z);
     window.ConservatoryMusic.setEnabled(Boolean(state.musicOn));
     renderMusicPopover();
@@ -13994,10 +14346,8 @@
   window.addEventListener('keydown', unlockMusicOnce, { once: true });
 
   function renderMusicPopover() {
-    const z = state.currentZone || 'greenhouse';
-    const mix = getRoomAudioMix(z);
-    const gVol = Math.round((mix.ambient ?? 0.78) * 100);
-    const pVol = Math.round((mix.melody ?? 0.36) * 100);
+    const gVol = Math.round((Number.isFinite(state.gardenVolume) ? state.gardenVolume : 0.42) * 100);
+    const pVol = Math.round((Number.isFinite(state.pianoVolume) ? state.pianoVolume : 0.56) * 100);
     toggleMusicBtn.textContent = state.musicOn ? 'Включён' : 'Выключен';
     toggleSfxBtn.textContent = state.soundOn ? 'Вкл' : 'Выкл';
     gardenVolSlider.value = String(gVol);
@@ -14005,26 +14355,103 @@
     pianoVolSlider.value = String(pVol);
     pianoVolPctEl.textContent = `${pVol}%`;
 
-    const meta = (window.ConservatoryMusic && typeof window.ConservatoryMusic.getRoomMeta === 'function')
-      ? window.ConservatoryMusic.getRoomMeta(z)
+    const cm = window.ConservatoryMusic;
+    const allTracks = (cm && typeof cm.getTracks === 'function') ? cm.getTracks() : [];
+    const unlockedSet = new Set(state.unlockedTracks || []);
+    const unlockedList = allTracks.filter((t) => t.starter || unlockedSet.has(t.id));
+    const curMode = state.musicPlaylistMode || 'all';
+    const visibleTracks = unlockedList.filter((t) => curMode === 'all' || t.category === curMode);
+    const activeId = (cm && typeof cm.getActiveTrack === 'function') ? cm.getActiveTrack().id : (state.activeTrackId || 'ny_snowfall_jazz');
+
+    const meta = (cm && typeof cm.getRoomMeta === 'function')
+      ? cm.getRoomMeta()
       : {
-          popoverTitle: '🌿 Атмосфера оранжереи',
-          masterLabel: 'Звук оранжереи',
-          ambientLabel: '🌿 Сад, птички и коты',
-          melodyLabel: '🎹 Тихое пианино',
-          label: '🌿 Оранжерея · Тёплое пианино',
-          desc: 'В фоне звук места и коты. Мелодию можно сделать тише во второй строке.'
+          popoverTitle: '🎵 Музыка для учёбы и уюта',
+          masterLabel: 'Общая музыка',
+          ambientLabel: '🔥 Камин и мурчание котов',
+          melodyLabel: '🎷 Громкость мелодии',
+          label: '🎄 Снежный вечер в оранжерее',
+          desc: 'Одна спокойная мелодия играет во всех комнатах сразу!'
         };
     if (musicPopoverTitleEl) musicPopoverTitleEl.textContent = meta.popoverTitle;
     if (musicMasterLabelEl) musicMasterLabelEl.textContent = meta.masterLabel;
     if (ambientVolLabelEl) ambientVolLabelEl.textContent = meta.ambientLabel;
     if (melodyVolLabelEl) melodyVolLabelEl.textContent = meta.melodyLabel;
-    if (musicRoomDescEl) musicRoomDescEl.textContent = meta.desc;
     const trackEl = document.getElementById('musicTrackLabel');
     if (trackEl) {
       trackEl.textContent = `🎵 Сейчас играет: ${meta.label}`;
     }
+    if (musicRoomDescEl) {
+      musicRoomDescEl.textContent = `🎵 Открыто мелодий: ${unlockedList.length} / ${allTracks.length} — новые джазовые и новогодние мелодии выпадают из сундуков и за уровни!`;
+    }
+
+    document.querySelectorAll('[data-music-filter]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.musicFilter === curMode);
+    });
+    const autoBtn = document.getElementById('musicAutoRotateBtn');
+    if (autoBtn) {
+      autoBtn.classList.toggle('active', state.musicAutoRotate !== false);
+    }
+
+    const listEl = document.getElementById('musicTrackList');
+    if (listEl) {
+      listEl.innerHTML = '';
+      visibleTracks.forEach((tr) => {
+        const isPlaying = tr.id === activeId;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `music-track-item${isPlaying ? ' active' : ''}`;
+        b.dataset.trackId = tr.id;
+        b.innerHTML = `
+          <span>${isPlaying ? '▶ ' : ''}${tr.icon} ${escapeHtml(tr.name)}</span>
+          <span class="music-track-sub">${escapeHtml(tr.styleLabel)}</span>
+        `;
+        b.addEventListener('click', () => {
+          musicUnlocked = true;
+          state.activeTrackId = tr.id;
+          if (!state.musicOn) state.musicOn = true;
+          if (cm && typeof cm.setTrack === 'function') cm.setTrack(tr.id);
+          syncAudioEngine();
+          renderHud();
+          saveState();
+        });
+        listEl.appendChild(b);
+      });
+    }
   }
+
+  document.querySelectorAll('[data-music-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.musicPlaylistMode = btn.dataset.musicFilter || 'all';
+      if (window.ConservatoryMusic && typeof window.ConservatoryMusic.setPlaylistMode === 'function') {
+        window.ConservatoryMusic.setPlaylistMode(state.musicPlaylistMode);
+        state.activeTrackId = window.ConservatoryMusic.getActiveTrack().id;
+      }
+      renderMusicPopover();
+      saveState();
+    });
+  });
+
+  document.getElementById('musicAutoRotateBtn')?.addEventListener('click', () => {
+    state.musicAutoRotate = state.musicAutoRotate === false;
+    if (window.ConservatoryMusic && typeof window.ConservatoryMusic.setAutoRotate === 'function') {
+      window.ConservatoryMusic.setAutoRotate(state.musicAutoRotate);
+    }
+    renderMusicPopover();
+    saveState();
+  });
+
+  document.getElementById('nextTrackBtn')?.addEventListener('click', () => {
+    musicUnlocked = true;
+    if (!state.musicOn) state.musicOn = true;
+    if (window.ConservatoryMusic && typeof window.ConservatoryMusic.nextTrack === 'function') {
+      window.ConservatoryMusic.nextTrack();
+      state.activeTrackId = window.ConservatoryMusic.getActiveTrack().id;
+    }
+    syncAudioEngine();
+    renderHud();
+    saveState();
+  });
 
   if (cafeVisitorBannerEl) {
     cafeVisitorBannerEl.addEventListener('click', () => {

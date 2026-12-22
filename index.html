@@ -6,11 +6,11 @@
   <title>Солнечная оранжерея</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
-  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=124" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=125" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=124" />
+  <link rel="stylesheet" href="./style.css?v=125" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -485,37 +485,47 @@
       <div class="light-popover-body" id="lightPopoverBody"></div>
     </div>
 
-    <!-- Living 5-Room Soundscape Popover -->
+    <!-- Unified Study Jazz & Holiday Music Popover (v125) -->
     <div class="music-popover" id="musicPopover" hidden>
       <div class="popover-head">
-        <span id="musicPopoverTitle">🌿 Атмосфера оранжереи</span>
+        <span id="musicPopoverTitle">🎵 Музыка для учёбы и уюта</span>
         <button type="button" class="popover-close" id="closeMusicPopoverBtn" aria-label="Закрыть">✕</button>
       </div>
       <div class="music-controls">
         <div class="music-row">
-          <span class="music-label" id="musicMasterLabel">Звук оранжереи</span>
-          <button type="button" class="btn-soft small" id="toggleMusicBtn">Включён</button>
+          <span class="music-label" id="musicMasterLabel">Общая музыка</span>
+          <div class="music-row-btns">
+            <button type="button" class="btn-soft small" id="nextTrackBtn" title="Следующая мелодия">⏭ Следующая</button>
+            <button type="button" class="btn-soft small" id="toggleMusicBtn">Включён</button>
+          </div>
         </div>
         <div class="music-slider-wrap">
           <div class="music-row">
-            <span class="music-label" id="ambientVolLabel">🌿 Сад, птички и коты</span>
-            <span class="music-pct" id="gardenVolPct">78%</span>
+            <span class="music-label" id="melodyVolLabel">🎷 Громкость мелодии</span>
+            <span class="music-pct" id="pianoVolPct">56%</span>
           </div>
-          <input type="range" id="gardenVolSlider" min="0" max="100" value="78" />
+          <input type="range" id="pianoVolSlider" min="0" max="100" value="56" />
         </div>
         <div class="music-slider-wrap">
           <div class="music-row">
-            <span class="music-label" id="melodyVolLabel">🎹 Тихое пианино</span>
-            <span class="music-pct" id="pianoVolPct">36%</span>
+            <span class="music-label" id="ambientVolLabel">🔥 Камин и мурчание котов</span>
+            <span class="music-pct" id="gardenVolPct">42%</span>
           </div>
-          <input type="range" id="pianoVolSlider" min="0" max="100" value="36" />
+          <input type="range" id="gardenVolSlider" min="0" max="100" value="42" />
         </div>
         <div class="music-row">
           <span class="music-label">🔔 Звуки кликов</span>
           <button type="button" class="btn-soft small" id="toggleSfxBtn">Вкл</button>
         </div>
-        <p class="music-track-pill" id="musicTrackLabel">🎵 Сейчас играет: 🌿 Оранжерея · Тёплое пианино</p>
-        <p class="music-hint" id="musicRoomDesc">В фоне птички, ветерок-колокольчик и мурчание котов. Пианино можно сделать тише во второй строке.</p>
+        <p class="music-track-pill" id="musicTrackLabel">🎵 Сейчас играет: 🎄 Снежный вечер в оранжерее</p>
+        <div class="music-filter-bar" id="musicFilterBar">
+          <button type="button" class="music-filter-pill active" data-music-filter="all">🎵 Все</button>
+          <button type="button" class="music-filter-pill" data-music-filter="holiday">🎄 Новогодние</button>
+          <button type="button" class="music-filter-pill" data-music-filter="jazz">🎷 Джаз</button>
+          <button type="button" class="music-filter-pill" id="musicAutoRotateBtn" title="Автоматически переключать мелодии по кругу">🔀 Авто</button>
+        </div>
+        <div class="music-track-list" id="musicTrackList"></div>
+        <p class="music-hint" id="musicRoomDesc">Одна спокойная мелодия играет во всех комнатах сразу — новые треки выпадают из сундуков и за уровни!</p>
       </div>
     </div>
 
@@ -523,7 +533,7 @@
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   </div>
 
-  <script src="./music.js?v=124"></script>
-  <script src="./app.js?v=124"></script>
+  <script src="./music.js?v=125"></script>
+  <script src="./app.js?v=125"></script>
 </body>
 </html>
