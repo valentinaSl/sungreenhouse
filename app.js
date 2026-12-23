@@ -414,9 +414,9 @@
       id: 'peach',
       name: 'Персик',
       title: 'Рыжий соня в шапочке-акуле',
-      img: './assets/cat-peach.png?v=162',
+      img: './assets/cat-peach.png?v=163',
       sadImg: './assets/cat-peach-sad.png?v=98',
-      sleepImg: './assets/cat-peach-sleep.png?v=130',
+      sleepImg: './assets/cat-peach-sleep.png?v=163',
       spot: { left: '75.5%', bottom: '30.2%', width: '9.4%' },
       favPlant: 'strawberry',
       lureSunCost: 45,
@@ -436,7 +436,7 @@
       title: 'Белоснежка в розовом чепчике',
       img: './assets/cat-zefir.png?v=162',
       sadImg: './assets/cat-zefir-sad.png?v=98',
-      sleepImg: './assets/cat-zefir-sleep.png?v=130',
+      sleepImg: './assets/cat-zefir-sleep.png?v=163',
       spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
       favPlant: 'peony',
       lureSunCost: 65,
@@ -455,7 +455,7 @@
       title: 'Шоколадный интеллигент в очках',
       img: './assets/cat-baron.png?v=162',
       sadImg: './assets/cat-baron-sad.png?v=98',
-      sleepImg: './assets/cat-baron-sleep.png?v=130',
+      sleepImg: './assets/cat-baron-sleep.png?v=163',
       spot: { left: '24.8%', bottom: '15.8%', width: '8.0%' },
       favPlant: 'lavender',
       lureSunCost: 90,
@@ -475,7 +475,7 @@
       title: 'Трёхцветный гурман в берете',
       img: './assets/cat-muffin.png?v=162',
       sadImg: './assets/cat-muffin-sad.png?v=98',
-      sleepImg: './assets/cat-muffin-sleep.png?v=130',
+      sleepImg: './assets/cat-muffin-sleep.png?v=163',
       spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
       favPlant: 'tulip',
       lureSunCost: 50,
@@ -496,7 +496,7 @@
       title: 'Полосатая садовница в панамке',
       img: './assets/cat-minty.png?v=162',
       sadImg: './assets/cat-minty-sad.png?v=98',
-      sleepImg: './assets/cat-minty-sleep.png?v=130',
+      sleepImg: './assets/cat-minty-sleep.png?v=163',
       spot: { left: '25.5%', bottom: '13.5%', width: '8.6%' },
       favPlant: 'blueberry',
       lureSunCost: 55,
@@ -516,7 +516,7 @@
       title: 'Сиамский принц в клубничном чепчике',
       img: './assets/cat-mochi.png?v=162',
       sadImg: './assets/cat-mochi-sad.png?v=98',
-      sleepImg: './assets/cat-mochi-sleep.png?v=130',
+      sleepImg: './assets/cat-mochi-sleep.png?v=163',
       spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
       favPlant: 'hydrangea',
       lureSunCost: 70,
@@ -536,7 +536,7 @@
       title: 'Пушистый сыщик в косынке',
       img: './assets/cat-noir.png?v=162',
       sadImg: './assets/cat-noir-sad.png?v=98',
-      sleepImg: './assets/cat-noir-sleep.png?v=130',
+      sleepImg: './assets/cat-noir-sleep.png?v=163',
       spot: { left: '23.0%', bottom: '18.5%', width: '7.6%' },
       favPlant: 'peachTree',
       lureSunCost: 75,
@@ -556,7 +556,7 @@
       title: 'Солнечный король с мандаринкой',
       img: './assets/cat-yuzu.png?v=162',
       sadImg: './assets/cat-yuzu-sad.png?v=98',
-      sleepImg: './assets/cat-yuzu-sleep.png?v=130',
+      sleepImg: './assets/cat-yuzu-sleep.png?v=163',
       spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
       favPlant: 'starflower',
       lureSunCost: 95,
@@ -577,7 +577,7 @@
       title: 'Звёздная чародейка в шляпке',
       img: './assets/cat-stella.png?v=162',
       sadImg: './assets/cat-stella-sad.png?v=98',
-      sleepImg: './assets/cat-stella-sleep.png?v=130',
+      sleepImg: './assets/cat-stella-sleep.png?v=163',
       spot: { left: '69.5%', bottom: '31.8%', width: '8.4%' },
       favPlant: 'rainbowRose',
       lureSunCost: 100,
@@ -597,7 +597,7 @@
       title: 'Чайный мечтатель в лягушачьем капюшоне',
       img: './assets/cat-secret1.png?v=162',
       sadImg: './assets/cat-secret1-sad.png?v=98',
-      sleepImg: './assets/cat-secret1-sleep.png?v=130',
+      sleepImg: './assets/cat-secret1-sleep.png?v=163',
       spot: { left: '22.0%', bottom: '6.5%', width: '8.4%' },
       favPlant: 'chamomile',
       lureSunCost: 52,
@@ -617,7 +617,7 @@
       title: 'Пушистая соня в овечьем чепчике',
       img: './assets/cat-secret2.png?v=162',
       sadImg: './assets/cat-secret2-sad.png?v=98',
-      sleepImg: './assets/cat-secret2-sleep.png?v=130',
+      sleepImg: './assets/cat-secret2-sleep.png?v=163',
       spot: { left: '79.5%', bottom: '27.5%', width: '8.2%' },
       favPlant: 'sakura',
       lureSunCost: 78,
@@ -636,7 +636,7 @@
       title: 'Полосатый добряк в пчелином свитере',
       img: './assets/cat-secret3.png?v=162',
       sadImg: './assets/cat-secret3-sad.png?v=98',
-      sleepImg: './assets/cat-secret3-sleep.png?v=130',
+      sleepImg: './assets/cat-secret3-sleep.png?v=163',
       spot: { left: '38.5%', bottom: '11.5%', width: '8.8%' },
       favPlant: 'lemon',
       lureSunCost: 88,
@@ -4746,7 +4746,7 @@
     const curXp = Math.floor(state.xp);
     const xpPct = Math.min(100, Math.round((curXp / needXp) * 100));
     xpFillEl.style.width = `${xpPct}%`;
-    if (xpTextEl) xpTextEl.textContent = `${curXp}/${needXp} XP`;
+    if (xpTextEl) xpTextEl.textContent = `${curXp}/${needXp}`;
     if (levelPopoverEl && !levelPopoverEl.hidden) renderLevelPopover();
 
     sunlightValEl.textContent = Math.floor(state.sunlight);
@@ -4761,18 +4761,18 @@
 
     const quizBuffOn = (state.quizCoinBuffUntil || 0) > now && (state.quizCoinBuffPct || 0) > 0;
     const quizPctLabel = Math.round((state.quizCoinBuffPct || 0) * 100);
-    const coinBuffShort = quizPctLabel >= 100 ? '🪙 ×2' : `🪙 +${quizPctLabel}%`;
+    const coinBuffShort = quizPctLabel >= 100 ? 'Монеты x2' : `Монеты +${quizPctLabel}%`;
     if (boostOn) {
-      boostLabelEl.textContent = quizBuffOn ? `🌱 ×2 · ${coinBuffShort}` : '🌱 Рост ×2';
+      boostLabelEl.textContent = quizBuffOn ? `Рост x2 · ${coinBuffShort}` : 'Рост x2';
       boostTimerEl.textContent = quizBuffOn
         ? `${formatDuration(state.boostUntil - now)} · ${formatDuration(state.quizCoinBuffUntil - now)}`
         : `ещё ${formatDuration(state.boostUntil - now)}`;
     } else if (quizBuffOn) {
-      boostLabelEl.textContent = `Временный ${coinBuffShort}`;
+      boostLabelEl.textContent = `Бонус ${coinBuffShort}`;
       boostTimerEl.textContent = `ещё ${formatDuration(state.quizCoinBuffUntil - now)}`;
     } else {
-      boostLabelEl.textContent = 'Рост ×1 · 🪙 ×1';
-      boostTimerEl.textContent = 'учёба → временно ×2';
+      boostLabelEl.textContent = 'Рост x1 · Монеты x1';
+      boostTimerEl.textContent = 'учёба -> x2';
     }
 
     if (breakPillEl) {
@@ -5038,10 +5038,12 @@
     hero.style.width = spot.width;
     hero.title = isSleepyPajama ? 'Сонный ночной режим · нажми, чтобы открыть Гардероб' : 'Нажми, чтобы открыть Гардероб';
     const spriteMarkup = isSleepyPajama
-      ? `<div class="avatar-composite home-avatar-sprite"><img class="avatar-layer avatar-layer-pajama" src="./assets/avatar-hero-pajama.png?v=130" alt="Хозяйка в пижаме" draggable="false" /></div>`
-      : renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite');
+      ? `<div class="avatar-composite home-avatar-sprite"><img class="avatar-layer avatar-layer-pajama" src="./assets/avatar-hero-pajama.png?v=163" alt="Хозяйка в пижаме" draggable="false" /></div>`
+      : (!isPreviewingLook
+          ? `<div class="avatar-composite home-avatar-sprite"><img class="avatar-layer avatar-layer-master" src="./assets/avatar-hero.png?v=163" alt="Хозяйка оранжереи" draggable="false" /></div>`
+          : renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite'));
     hero.innerHTML = `
-      <div class="home-avatar-hover-tip">${isSleepyPajama ? '🌙 В пижамке · Гардероб' : '👗 Гардероб'}</div>
+      <div class="home-avatar-hover-tip">${isSleepyPajama ? 'В пижамке · Гардероб' : 'Гардероб'}</div>
       <div class="standing-guest-figure home-avatar-figure">
         <div class="standing-guest-shadow" aria-hidden="true"></div>
         ${spriteMarkup}
@@ -10837,9 +10839,9 @@
         const sign = document.createElement('div');
         sign.className = 'cafe-empty-sign night-closed-sign bouquets-night-sign';
         sign.innerHTML = `
-          <strong>🌙 Букетная закрыта на ночь</strong>
-          <span>Покупатели придут утром — можно спокойно собирать букеты в тишине под звёздами ✨</span>
-          <button type="button" class="btn-soft small night-reopen-btn">☀️ Открыть с рассветом</button>
+          <strong>Букетная закрыта</strong>
+          <span>Покупатели придут утром — можно спокойно собирать букеты в тишине под звёздами</span>
+          <button type="button" class="btn-soft small night-reopen-btn"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-sun.png?v=163" alt="" draggable="false" /> Открыть с рассветом</button>
         `;
         sign.querySelector('.night-reopen-btn').addEventListener('click', () => selectGlobalLight('home:morning'));
         roomLayerEl.appendChild(sign);
@@ -11423,17 +11425,17 @@
         if (isNightShiftMode()) {
           sign.className = 'cafe-empty-sign night-closed-sign';
           sign.innerHTML = `
-            <strong>🌙 Кафешка закрыта на ночь</strong>
-            <span>Гости ушли спать — сейчас только тишина, ты, растения и мурчащие котики 🐾</span>
-            <button type="button" class="btn-soft small night-reopen-btn">☀️ Открыть с рассветом</button>
+            <strong>Кафешка закрыта</strong>
+            <span>Гости ушли спать — сейчас только тишина, ты, растения и мурчащие котики</span>
+            <button type="button" class="btn-soft small night-reopen-btn"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-sun.png?v=163" alt="" draggable="false" /> Открыть с рассветом</button>
           `;
           sign.querySelector('.night-reopen-btn').addEventListener('click', () => selectGlobalLight('home:morning'));
         } else if (nextArrivalMs > 0) {
           sign.className = 'cafe-empty-sign';
-          sign.innerHTML = '<strong>☕ В кафешке сейчас тихо</strong>Столики свободны — новые гости заглянут в любой момент.';
+          sign.innerHTML = '<strong>В кафешке тихо</strong><span>Столики свободны — новые гости заглянут в любой момент.</span>';
         } else {
           sign.className = 'cafe-empty-sign';
-          sign.innerHTML = '<strong>☕ Кафешка пока тихая</strong>Вырасти урожай в корзинку или позови котиков — гости сразу заглянут на угощения и погладить пушистиков 🐾';
+          sign.innerHTML = '<strong>Кафешка пока тихая</strong><span>Вырасти урожай в корзинку или позови котиков — гости сразу заглянут на угощения и погладить пушистиков.</span>';
         }
         roomLayerEl.appendChild(sign);
       } else if (isNightShiftMode()) {
@@ -12581,9 +12583,88 @@
     lastDrawerRenderKey = renderKey;
     try {
       renderDrawerContentInner();
+      distributeJournalSpread();
     } finally {
       drawerBodyEl.scrollTop = preserveScroll ? prevScrollTop : 0;
     }
+  }
+
+  // Distribute drawer children cleanly across Left & Right book pages (preserving all DOM listeners!)
+  function distributeJournalSpread() {
+    if (!drawerBodyEl || activeDrawer === 'layout') return;
+    const rawNodes = Array.from(drawerBodyEl.childNodes).filter((n) => {
+      if (n.nodeType === 3) return n.textContent.trim().length > 0;
+      return n.nodeType === 1;
+    });
+    if (rawNodes.length <= 1) {
+      // Single wrapper container: check if it has multiple cards inside we can balance
+      const single = rawNodes[0];
+      if (single && single.nodeType === 1 && single.children && single.children.length >= 4 && !single.classList.contains('puzzle-board-wrap')) {
+        const leftCol = document.createElement('div');
+        leftCol.className = 'journal-spread-col journal-spread-left';
+        const rightCol = document.createElement('div');
+        rightCol.className = 'journal-spread-col journal-spread-right';
+        const kids = Array.from(single.children);
+        const splitAt = Math.ceil(kids.length / 2);
+        const leftClone = single.cloneNode(false);
+        const rightClone = single.cloneNode(false);
+        kids.forEach((k, idx) => (idx < splitAt ? leftClone : rightClone).appendChild(k));
+        leftCol.appendChild(leftClone);
+        rightCol.appendChild(rightClone);
+        drawerBodyEl.innerHTML = '';
+        drawerBodyEl.appendChild(leftCol);
+        drawerBodyEl.appendChild(rightCol);
+        return;
+      }
+      return;
+    }
+
+    const leftCol = document.createElement('div');
+    leftCol.className = 'journal-spread-col journal-spread-left';
+    const rightCol = document.createElement('div');
+    rightCol.className = 'journal-spread-col journal-spread-right';
+
+    // Pin top nav/tabs/intro to the left page, then balance remaining cards cleanly across both pages
+    const headerSelectors = '.drawer-intro, .shop-tabs, .album-subtabs, .chest-subtabs, .shop-cat-tabs, .squad-banner, .album-summary-bar, .weekly-bonus-card, .basket-summary, .cat-squad-bar';
+    const pinnedLeft = [];
+    const flowNodes = [];
+    rawNodes.forEach((node) => {
+      if (node.nodeType === 1 && flowNodes.length === 0 && node.matches(headerSelectors)) {
+        pinnedLeft.push(node);
+      } else {
+        flowNodes.push(node);
+      }
+    });
+
+    pinnedLeft.forEach((n) => leftCol.appendChild(n));
+
+    if (flowNodes.length === 1) {
+      const only = flowNodes[0];
+      // If single list/grid has multiple items, put first few on left & rest on right
+      if (only.nodeType === 1 && only.children && only.children.length >= 4 && !only.classList.contains('puzzle-board-wrap')) {
+        const kids = Array.from(only.children);
+        const leftShare = Math.max(1, Math.floor(kids.length * 0.42));
+        const leftWrap = only.cloneNode(false);
+        const rightWrap = only.cloneNode(false);
+        kids.forEach((k, idx) => (idx < leftShare ? leftWrap : rightWrap).appendChild(k));
+        leftCol.appendChild(leftWrap);
+        rightCol.appendChild(rightWrap);
+      } else {
+        rightCol.appendChild(only);
+      }
+    } else {
+      // Split flow nodes so left + pinnedLeft roughly match right page height
+      const leftBias = pinnedLeft.length >= 2 ? 0.36 : (pinnedLeft.length === 1 ? 0.44 : 0.5);
+      const splitIdx = Math.max(pinnedLeft.length ? 0 : 1, Math.round(flowNodes.length * leftBias));
+      flowNodes.forEach((n, idx) => {
+        if (idx < splitIdx) leftCol.appendChild(n);
+        else rightCol.appendChild(n);
+      });
+    }
+
+    drawerBodyEl.innerHTML = '';
+    drawerBodyEl.appendChild(leftCol);
+    drawerBodyEl.appendChild(rightCol);
   }
 
   function renderDrawerContentInner() {
@@ -12794,7 +12875,9 @@
     }
 
     if (activeDrawer === 'album') {
-      drawerTitleEl.textContent = '📖 Альбом друзей и коллекций';
+      drawerTitleEl.textContent = activeAlbumTab === 'cats'
+        ? 'Котики и друзья'
+        : (activeAlbumTab === 'guests' ? 'Гости кафешки' : 'Пазлы-диорамы');
       if (!['cats', 'guests', 'puzzles'].includes(activeAlbumTab)) activeAlbumTab = 'cats';
       const albumBar = document.createElement('div');
       albumBar.className = 'shop-tabs';
@@ -17502,6 +17585,20 @@
   }
 
   function initJournalRibbonTabs() {
+    const backpackBtn = document.getElementById('backpackHeroBtn');
+    if (backpackBtn) {
+      backpackBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDrawer('album');
+      });
+    }
+    if (sideDrawerEl) {
+      sideDrawerEl.addEventListener('click', (e) => {
+        if (e.target === sideDrawerEl && activeDrawer && activeDrawer !== 'layout') {
+          closeDrawer();
+        }
+      });
+    }
     document.querySelectorAll('#journalRibbonTabs .journal-ribbon-tab').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();

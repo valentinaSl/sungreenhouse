@@ -6,10 +6,10 @@
   <title>Солнечная оранжерея</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
-  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=162" />
-  <link rel="stylesheet" href="./tokens.css?v=162" />
-  <link rel="stylesheet" href="./style.css?v=162" />
-  <link rel="stylesheet" href="./redesign-bible.css?v=162" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=163" />
+  <link rel="stylesheet" href="./tokens.css?v=163" />
+  <link rel="stylesheet" href="./style.css?v=163" />
+  <link rel="stylesheet" href="./redesign-bible.css?v=163" />
 </head>
 <body>
   <div id="app" class="app-shell" data-season="winter">
@@ -109,14 +109,16 @@
       </div>
     </main>
 
-    <!-- Top Floating Wooden & Die-Cut Paper HUD (Ref 13 + Ref 11) -->
+    <!-- Top Floating Hand-Drawn Wooden PNG HUD (assets/ui/hud-*.png) -->
     <header class="top-hud">
       <div class="hud-group hud-brand">
         <button class="brand-badge brand-badge-btn" id="levelPopoverBtn" type="button" title="Нажми, чтобы увидеть прогресс и награды за уровни">
-          <img src="./assets/ui/ico-sun.png?v=162" alt="" class="brand-icon ui-ico-sticker" draggable="false" />
+          <span class="brand-circle-slot">
+            <img src="./assets/ui/ico-sun.png?v=163" alt="" class="brand-icon ui-ico-sticker" draggable="false" />
+          </span>
           <div class="brand-text">
             <div class="brand-title-line">
-              <h1>Солнечная оранжерея</h1>
+              <h1 class="sr-only-brand">Солнечная оранжерея</h1>
               <span class="hud-season-pill" id="hudSeasonPill">Зима · Утро</span>
             </div>
             <div class="level-row">
@@ -124,13 +126,12 @@
               <div class="xp-track" title="Опыт до следующего уровня">
                 <div class="xp-fill" id="xpFill"></div>
               </div>
-              <span class="xp-text" id="xpText">0/45 XP</span>
-              <span class="level-caret" aria-hidden="true">v</span>
+              <span class="xp-text" id="xpText">0/45</span>
             </div>
           </div>
         </button>
         <button class="urgent-hud-btn" id="urgentHudBtn" type="button" hidden title="Срочный заказ дня">
-          <img class="ui-ico ui-ico-sm urgent-hud-bolt" src="./assets/ui/ico-mail.png?v=162" alt="" draggable="false" />
+          <img class="ui-ico ui-ico-sm urgent-hud-bolt" src="./assets/ui/ico-mail.png?v=163" alt="" draggable="false" />
           <img class="urgent-hud-img" id="urgentHudImg" src="" alt="" />
           <span class="urgent-hud-time" id="urgentHudTime">24ч</span>
           <span class="urgent-hud-dot" id="urgentHudDot" hidden></span>
@@ -139,7 +140,7 @@
 
       <div class="hud-group hud-currencies">
         <div class="currency-pill sunlight-pill" id="sunlightPill" title="Солнечный свет — даётся только за сданные задачи">
-          <img src="./assets/ui/ico-sun.png?v=162" alt="Солнечный свет" class="currency-img ui-ico-sticker" draggable="false" />
+          <img src="./assets/ui/ico-sun.png?v=163" alt="Солнечный свет" class="currency-img ui-ico-sticker" draggable="false" />
           <div class="currency-info">
             <span class="currency-value" id="sunlightVal">0</span>
             <span class="currency-sub" id="sunlightRate">за учёбу</span>
@@ -147,7 +148,7 @@
         </div>
 
         <div class="currency-pill coin-pill" title="Монеты — на магазин, украшения и кафешку">
-          <img src="./assets/ui/ico-coin.png?v=162" alt="Монеты" class="currency-img ui-ico-sticker" draggable="false" />
+          <img src="./assets/ui/ico-coin.png?v=163" alt="Монеты" class="currency-img ui-ico-sticker" draggable="false" />
           <div class="currency-info">
             <span class="currency-value" id="coinsVal">0</span>
             <span class="currency-sub">монеты</span>
@@ -155,7 +156,7 @@
         </div>
 
         <div class="currency-pill water-pill" id="waterPill" title="Заряды полива в лейке — даются за сданные задачи и НЕ сгорают! Кликай по растущему горшку.">
-          <img src="./assets/ui/ico-water.png?v=162" alt="Полив" class="currency-img ui-ico-sticker" draggable="false" />
+          <img src="./assets/ui/ico-water.png?v=163" alt="Полив" class="currency-img ui-ico-sticker" draggable="false" />
           <div class="currency-info">
             <span class="currency-value" id="waterVal">0</span>
             <span class="currency-sub" id="waterSub">лейка · +8%</span>
@@ -166,22 +167,22 @@
           <span class="boost-dot"></span>
           <div class="boost-info">
             <span class="boost-label" id="boostLabel">Рост x1 · Монеты x1</span>
-            <span class="boost-timer" id="boostTimer">учёба -> временно x2</span>
+            <span class="boost-timer" id="boostTimer">учёба -> x2</span>
           </div>
         </div>
 
         <div class="break-pill" id="breakPill" hidden title="Помодоро-перерыв после сдачи: можно ловить капли, монетки и поливать ростки">
-          <img src="./assets/ui/ico-tea.png?v=162" alt="" class="currency-img ui-ico-sticker" draggable="false" />
+          <img src="./assets/ui/ico-tea.png?v=163" alt="" class="currency-img ui-ico-sticker" draggable="false" />
           <div class="boost-info">
             <span class="boost-label" id="breakLabel">Перерыв · 05:00</span>
-            <span class="boost-timer" id="breakSub">Полив: 3/3 · лови капли</span>
+            <span class="boost-timer" id="breakSub">Полив: 3/3</span>
           </div>
         </div>
       </div>
 
       <div class="hud-group hud-actions">
         <button class="btn-primary study-cta" id="openStudyBtn" type="button">
-          <img src="./assets/ui/ico-sun.png?v=162" alt="" class="cta-sun-icon" draggable="false" />
+          <img src="./assets/ui/ico-sun.png?v=163" alt="" class="cta-sun-icon" draggable="false" />
           <span>Сдать учёбу</span>
           <span class="agent-claim-badge" id="agentClaimBadge" hidden>0</span>
         </button>
@@ -189,28 +190,28 @@
           <svg class="ui-close-svg" viewBox="0 0 18 18" fill="none"><path d="M9 3v9m0 0l-3.5-3.5M9 12l3.5-3.5M4 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button class="streak-hud-btn" id="streakPopoverBtn" type="button" title="Серия учёбы, заказ дня, заморозка и каникулы" aria-label="Серия учёбы и защита">
-          <span class="streak-hud-icon" id="streakHudIcon"><img class="ui-ico ui-ico-hud" src="./assets/ui/ico-streak.png?v=162" alt="" draggable="false" /></span>
+          <span class="streak-hud-icon" id="streakHudIcon"><img class="ui-ico ui-ico-hud" src="./assets/ui/ico-streak.png?v=163" alt="" draggable="false" /></span>
           <span class="streak-hud-count" id="streakHudCount">0</span>
         </button>
         <button class="icon-btn light-btn" id="lightPopoverBtn" type="button" title="Свет и время суток во всех комнатах" aria-label="Свет и время суток во всех комнатах">
-          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-light.png?v=162" alt="Свет" draggable="false" />
+          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-light.png?v=163" alt="Свет" draggable="false" />
         </button>
         <button class="icon-btn music-btn" id="musicPopoverBtn" type="button" title="Настройка звука места и мелодии комнаты" aria-label="Настройка звука места и мелодии комнаты">
-          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-music.png?v=162" alt="Музыка" draggable="false" />
+          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-music.png?v=163" alt="Музыка" draggable="false" />
         </button>
         <button class="icon-btn" id="soundToggleBtn" type="button" title="Включить / выключить весь звук" aria-label="Звук">
-          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-sound-on.png?v=162" alt="Звук" draggable="false" />
+          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-sound-on.png?v=163" alt="Звук" draggable="false" />
         </button>
         <button class="icon-btn" id="openSettingsBtn" type="button" title="Настройки и сохранение" aria-label="Настройки">
-          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-settings.png?v=162" alt="Настройки" draggable="false" />
+          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-settings.png?v=163" alt="Настройки" draggable="false" />
         </button>
       </div>
     </header>
 
-    <!-- Left-Edge Collapsible Wooden Task Board (Ref 13!) -->
+    <!-- Left-Edge Collapsible Hand-Drawn Wooden Clipboard Task Board -->
     <aside class="hud-task-board collapsed" id="hudTaskBoard" aria-label="Задания дня">
-      <button type="button" class="hud-task-toggle" id="hudTaskToggleBtn" title="Свернуть или развернуть доску заданий">
-        <img class="ui-ico ui-ico-sm" src="./assets/ui/ico-leaf.png?v=162" alt="" draggable="false" />
+      <button type="button" class="hud-task-toggle" id="hudTaskToggleBtn" title="Свернуть или развернуть планшет заданий">
+        <span class="hud-task-toggle-clip" aria-hidden="true"></span>
         <span class="hud-task-toggle-text">Задания</span>
         <span class="hud-task-badge" id="hudTaskCountBadge">0</span>
       </button>
@@ -222,109 +223,116 @@
 
     <!-- Live Shop Try-On Preview Banner -->
     <div class="preview-banner" id="previewBanner" hidden>
-      <img class="ui-ico ui-ico-sm preview-banner-icon" src="./assets/ui/ico-dress.png?v=162" alt="" draggable="false" />
+      <img class="ui-ico ui-ico-sm preview-banner-icon" src="./assets/ui/ico-dress.png?v=163" alt="" draggable="false" />
       <span class="preview-banner-text" id="previewBannerText">Режим примерки · действия на паузе</span>
       <button type="button" class="btn-soft small preview-exit-btn" id="exitPreviewBtn">Снять примерку</button>
     </div>
 
     <!-- Unseen Cafe Visitor Arrival Banner -->
     <button type="button" class="cafe-visitor-banner" id="cafeVisitorBanner" hidden aria-live="polite" title="Перейти в Кафешку к новому посетителю">
-      <span class="cafe-banner-avatar" id="cafeBannerAvatar"><img class="ui-ico ui-ico-sm" src="./assets/ui/ico-bell.png?v=162" alt="" draggable="false" /></span>
+      <span class="cafe-banner-avatar" id="cafeBannerAvatar"><img class="ui-ico ui-ico-sm" src="./assets/ui/ico-bell.png?v=163" alt="" draggable="false" /></span>
       <span class="cafe-banner-text" id="cafeBannerText">К вам в кафешку зашёл посетитель!</span>
       <span class="cafe-banner-cta">Зайти -></span>
     </button>
 
-    <!-- Slide-In Open Field Journal Drawer with Colored Bookmark Ribbon Tabs (Ref 14!) -->
+    <!-- Centered Open Field Journal Book on Hand-Drawn PNG (assets/ui/field-journal-open.png) -->
     <aside class="side-drawer field-journal-drawer" id="sideDrawer" aria-hidden="true">
-      <nav class="journal-ribbon-tabs" id="journalRibbonTabs" aria-label="Закладки Полевого журнала">
-        <button type="button" class="journal-ribbon-tab tab-basket" data-journal-tab="basket" title="Инвентарь">
-          <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-backpack.png?v=162" alt="" draggable="false" />
-          <span>Запасы</span>
-        </button>
-        <button type="button" class="journal-ribbon-tab tab-cats" data-journal-tab="cats" title="Коты">
-          <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-paw.png?v=162" alt="" draggable="false" />
-          <span>Коты</span>
-        </button>
-        <button type="button" class="journal-ribbon-tab tab-guests" data-journal-tab="guests" title="Гости кафе">
-          <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-guest.png?v=162" alt="" draggable="false" />
-          <span>Гости</span>
-        </button>
-        <button type="button" class="journal-ribbon-tab tab-puzzles" data-journal-tab="puzzles" title="Пазлы-диорамы">
-          <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-puzzle.png?v=162" alt="" draggable="false" />
-          <span>Пазлы</span>
-        </button>
-        <button type="button" class="journal-ribbon-tab tab-chests" data-journal-tab="chests" title="Сундуки">
-          <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-chest.png?v=162" alt="" draggable="false" />
-          <span>Сундуки</span>
-        </button>
-        <button type="button" class="journal-ribbon-tab tab-shop" data-journal-tab="shop" title="Магазин">
-          <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-shop.png?v=162" alt="" draggable="false" />
-          <span>Магазин</span>
-        </button>
-      </nav>
-      <div class="journal-page-shell">
-        <div class="drawer-header">
-          <div class="journal-header-title">
-            <span class="journal-kicker">Полевой журнал</span>
-            <h2 id="drawerTitle">Инвентарь</h2>
-          </div>
-          <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Закрыть">
-            <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div class="field-journal-book" id="fieldJournalBook" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <nav class="journal-ribbon-tabs" id="journalRibbonTabs" aria-label="Закладки Полевого журнала">
+          <button type="button" class="journal-ribbon-tab tab-basket" data-journal-tab="basket" title="Запасы и инвентарь">
+            <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-backpack.png?v=163" alt="" draggable="false" />
+            <span>Запасы</span>
           </button>
+          <button type="button" class="journal-ribbon-tab tab-cats" data-journal-tab="cats" title="Котики">
+            <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-paw.png?v=163" alt="" draggable="false" />
+            <span>Коты</span>
+          </button>
+          <button type="button" class="journal-ribbon-tab tab-guests" data-journal-tab="guests" title="Гости кафе">
+            <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-guest.png?v=163" alt="" draggable="false" />
+            <span>Гости</span>
+          </button>
+          <button type="button" class="journal-ribbon-tab tab-puzzles" data-journal-tab="puzzles" title="Пазлы-диорамы">
+            <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-puzzle.png?v=163" alt="" draggable="false" />
+            <span>Пазлы</span>
+          </button>
+          <button type="button" class="journal-ribbon-tab tab-chests" data-journal-tab="chests" title="Сундуки">
+            <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-chest.png?v=163" alt="" draggable="false" />
+            <span>Сундуки</span>
+          </button>
+          <button type="button" class="journal-ribbon-tab tab-shop" data-journal-tab="shop" title="Магазин">
+            <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-shop.png?v=163" alt="" draggable="false" />
+            <span>Магазин</span>
+          </button>
+        </nav>
+        <div class="journal-page-shell">
+          <div class="drawer-header">
+            <div class="journal-header-title">
+              <span class="journal-kicker">Полевой журнал</span>
+              <h2 id="drawerTitle">Инвентарь</h2>
+            </div>
+            <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Закрыть журнал">
+              <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="drawer-body" id="drawerBody"></div>
         </div>
-        <div class="drawer-body" id="drawerBody"></div>
       </div>
     </aside>
 
-    <!-- Bottom Compact Wooden Hotbar Navigation Dock (Ref 13!) -->
+    <!-- Bottom Hand-Drawn Backpack + Room Plaques + 5-Slot Wooden Hotbar (assets/ui/hud-*.png) -->
     <nav class="bottom-dock">
-      <div class="dock-zones" aria-label="Комнаты мира">
-        <button class="zone-tab active" type="button" data-zone="greenhouse">
-          <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-greenhouse.png?v=162" alt="" draggable="false" />
-          <span>Оранжерея</span>
-          <span class="zone-paws" data-zone-paws="greenhouse" hidden></span>
+      <div class="dock-left-cluster">
+        <button class="backpack-hero-btn" id="backpackHeroBtn" type="button" title="Открыть Полевой журнал и рюкзак" aria-label="Открыть Полевой журнал">
+          <span class="backpack-hero-label">Журнал</span>
         </button>
-        <button class="zone-tab" type="button" data-zone="ogorod">
-          <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-ogorod.png?v=162" alt="" draggable="false" />
-          <span>Огород</span>
-          <span class="zone-paws" data-zone-paws="ogorod" hidden></span>
-        </button>
-        <button class="zone-tab" type="button" data-zone="kitchen">
-          <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-kitchen.png?v=162" alt="" draggable="false" />
-          <span>Кухня</span>
-          <span class="zone-paws" data-zone-paws="kitchen" hidden></span>
-        </button>
-        <button class="zone-tab" type="button" data-zone="cafe">
-          <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-cafe.png?v=162" alt="" draggable="false" />
-          <span>Кафешка</span>
-          <span class="zone-visitor-dot" id="cafeVisitorDot" hidden aria-hidden="true"></span>
-          <span class="zone-paws" data-zone-paws="cafe" hidden></span>
-        </button>
+        <div class="dock-zones" aria-label="Комнаты мира">
+          <button class="zone-tab active" type="button" data-zone="greenhouse">
+            <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-greenhouse.png?v=163" alt="" draggable="false" />
+            <span>Оранжерея</span>
+            <span class="zone-paws" data-zone-paws="greenhouse" hidden></span>
+          </button>
+          <button class="zone-tab" type="button" data-zone="ogorod">
+            <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-ogorod.png?v=163" alt="" draggable="false" />
+            <span>Огород</span>
+            <span class="zone-paws" data-zone-paws="ogorod" hidden></span>
+          </button>
+          <button class="zone-tab" type="button" data-zone="kitchen">
+            <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-kitchen.png?v=163" alt="" draggable="false" />
+            <span>Кухня</span>
+            <span class="zone-paws" data-zone-paws="kitchen" hidden></span>
+          </button>
+          <button class="zone-tab" type="button" data-zone="cafe">
+            <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-cafe.png?v=163" alt="" draggable="false" />
+            <span>Кафешка</span>
+            <span class="zone-visitor-dot" id="cafeVisitorDot" hidden aria-hidden="true"></span>
+            <span class="zone-paws" data-zone-paws="cafe" hidden></span>
+          </button>
+        </div>
       </div>
 
-      <div class="dock-tools">
+      <div class="dock-tools" aria-label="Быстрые инструменты">
         <button class="tool-btn tool-journal-hero" type="button" data-drawer="album" id="albumToolBtn" title="Полевой журнал: коты, гости кафе и пазлы">
-          <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-journal.png?v=162" alt="" draggable="false" />
+          <img class="ui-ico ui-ico-slot" src="./assets/ui/ico-journal.png?v=163" alt="" draggable="false" />
           <span>Журнал</span>
           <span class="mini-badge" id="catsActiveBadge">0/3</span>
         </button>
         <button class="tool-btn" type="button" data-drawer="basket" title="Инвентарь: урожай, готовые блюда и запасы">
-          <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-backpack.png?v=162" alt="" draggable="false" />
-          <span>Инвентарь</span>
+          <img class="ui-ico ui-ico-slot" src="./assets/ui/ico-backpack.png?v=163" alt="" draggable="false" />
+          <span>Запасы</span>
           <span class="mini-badge" id="basketCountBadge">0</span>
         </button>
-        <button class="tool-btn chest-tool-btn" type="button" data-drawer="chests" id="chestsToolBtn">
-          <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-chest.png?v=162" alt="" draggable="false" />
+        <button class="tool-btn chest-tool-btn" type="button" data-drawer="chests" id="chestsToolBtn" title="Сундуки с наградами">
+          <img class="ui-ico ui-ico-slot" src="./assets/ui/ico-chest.png?v=163" alt="" draggable="false" />
           <span>Сундуки</span>
           <span class="mini-badge" id="chestsBadge" hidden>0</span>
         </button>
-        <button class="tool-btn" type="button" data-drawer="shop">
-          <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-shop.png?v=162" alt="" draggable="false" />
+        <button class="tool-btn" type="button" data-drawer="shop" title="Магазин декора, одежды и улучшений">
+          <img class="ui-ico ui-ico-slot" src="./assets/ui/ico-shop.png?v=163" alt="" draggable="false" />
           <span>Магазин</span>
         </button>
         <button class="tool-btn" type="button" data-drawer="layout" id="layoutToolBtn" title="Расстановка мебели и съёмных деталей комнаты">
-          <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-layout.png?v=162" alt="" draggable="false" />
-          <span>Расстановка</span>
+          <img class="ui-ico ui-ico-slot" src="./assets/ui/ico-layout.png?v=163" alt="" draggable="false" />
+          <span>Мебель</span>
         </button>
       </div>
     </nav>
@@ -532,7 +540,7 @@
       <div class="modal-card cafe-board-modal-card gazette-modal-card" role="dialog" aria-modal="true" aria-labelledby="cafeBoardModalTitle">
         <div class="gazette-masthead">
           <div class="gazette-title-row">
-            <span class="gazette-paper-name">ВЕСТНИК ОРАНЖЕРЕИ</span>
+            <span class="gazette-paper-name">Вестник оранжереи</span>
             <span class="gazette-day-stamp" id="gazetteDayStamp">Свежий выпуск</span>
           </div>
           <div class="gazette-sub-bar">Оранжерея · Блюдо дня · Тема кафе · Бродячий торговец</div>
@@ -658,6 +666,6 @@
   </div>
 
   <script src="./music.js?v=146"></script>
-  <script src="./app.js?v=162"></script>
+  <script src="./app.js?v=163"></script>
 </body>
 </html>
