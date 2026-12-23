@@ -1127,40 +1127,39 @@
   // Perspective wooden potting table layouts (4 base pots spanning table + 5 expandable paid slots = full 3×3 grid!)
   // Verified against greenhouse-bg.jpg 5%-grid & pots_10_check.png (all 9 bases strictly inside wooden tabletop!)
   const POT_LAYOUTS = {
-    // Calibrated strictly onto the real diagonal upper surface of the Greenhouse table
-    // (100% inside both bare oak furn-table & all 3 tablecloths, bottom >= 14.2% clear of HUD!)
+    // Calibrated strictly onto the brand-new v164 dry-colored-pencil Greenhouse table (left 56.5%, bottom 2.5%, width 38%)
     diamond: [
-      { left: '47.6%', bottom: '27.4%', width: '5.8%', z: 14, pillTop: true },
-      { left: '57.6%', bottom: '29.0%', width: '5.8%', z: 14, pillTop: true },
-      { left: '59.8%', bottom: '15.0%', width: '6.3%', z: 16 },
-      { left: '75.8%', bottom: '18.2%', width: '6.3%', z: 17 },
-      { left: '53.6%', bottom: '21.2%', width: '6.0%', z: 15, pillTop: true },
-      { left: '67.4%', bottom: '23.6%', width: '6.0%', z: 15, pillTop: true },
-      { left: '52.6%', bottom: '28.2%', width: '5.8%', z: 14, pillTop: true },
-      { left: '60.6%', bottom: '22.4%', width: '6.1%', z: 15, pillTop: true },
-      { left: '67.8%', bottom: '16.6%', width: '6.3%', z: 17 }
+      { left: '48.2%', bottom: '33.6%', width: '5.5%', z: 14, pillTop: true },
+      { left: '56.4%', bottom: '32.8%', width: '5.5%', z: 14, pillTop: true },
+      { left: '51.8%', bottom: '25.8%', width: '5.8%', z: 16 },
+      { left: '64.6%', bottom: '26.6%', width: '5.8%', z: 17 },
+      { left: '46.8%', bottom: '29.2%', width: '5.6%', z: 15, pillTop: true },
+      { left: '61.8%', bottom: '30.2%', width: '5.6%', z: 15, pillTop: true },
+      { left: '52.2%', bottom: '34.2%', width: '5.5%', z: 14, pillTop: true },
+      { left: '56.2%', bottom: '28.5%', width: '5.7%', z: 15, pillTop: true },
+      { left: '58.8%', bottom: '24.8%', width: '5.8%', z: 17 }
     ],
     line: [
-      { left: '47.4%', bottom: '27.4%', width: '5.8%', z: 14, pillTop: true },
-      { left: '52.0%', bottom: '23.2%', width: '6.0%', z: 15, pillTop: true },
-      { left: '56.4%', bottom: '19.0%', width: '6.2%', z: 16, pillTop: true },
-      { left: '60.8%', bottom: '15.0%', width: '6.3%', z: 17 },
-      { left: '57.6%', bottom: '28.8%', width: '5.8%', z: 14, pillTop: true },
-      { left: '66.4%', bottom: '23.4%', width: '6.1%', z: 16 },
-      { left: '52.6%', bottom: '28.2%', width: '5.8%', z: 14, pillTop: true },
-      { left: '71.4%', bottom: '20.8%', width: '6.2%', z: 16 },
-      { left: '76.0%', bottom: '18.0%', width: '6.3%', z: 17 }
+      { left: '44.5%', bottom: '34.2%', width: '5.5%', z: 14, pillTop: true },
+      { left: '51.0%', bottom: '32.0%', width: '5.6%', z: 15, pillTop: true },
+      { left: '57.5%', bottom: '29.8%', width: '5.7%', z: 16, pillTop: true },
+      { left: '64.0%', bottom: '27.6%', width: '5.8%', z: 17 },
+      { left: '49.5%', bottom: '36.2%', width: '5.5%', z: 14, pillTop: true },
+      { left: '56.0%', bottom: '34.0%', width: '5.6%', z: 15, pillTop: true },
+      { left: '62.5%', bottom: '31.8%', width: '5.6%', z: 15, pillTop: true },
+      { left: '50.5%', bottom: '26.2%', width: '5.8%', z: 16 },
+      { left: '58.5%', bottom: '24.4%', width: '5.8%', z: 17 }
     ],
     corners: [
-      { left: '47.2%', bottom: '27.6%', width: '5.8%', z: 14, pillTop: true },
-      { left: '57.8%', bottom: '29.2%', width: '5.8%', z: 14, pillTop: true },
-      { left: '59.6%', bottom: '14.8%', width: '6.3%', z: 16 },
-      { left: '76.6%', bottom: '18.0%', width: '6.3%', z: 17 },
-      { left: '53.2%', bottom: '21.2%', width: '6.0%', z: 15, pillTop: true },
-      { left: '67.6%', bottom: '23.6%', width: '6.0%', z: 15, pillTop: true },
-      { left: '52.5%', bottom: '28.4%', width: '5.8%', z: 14, pillTop: true },
-      { left: '60.6%', bottom: '22.4%', width: '6.1%', z: 15, pillTop: true },
-      { left: '68.0%', bottom: '16.4%', width: '6.3%', z: 17 }
+      { left: '45.5%', bottom: '34.8%', width: '5.5%', z: 14, pillTop: true },
+      { left: '62.8%', bottom: '31.2%', width: '5.5%', z: 14, pillTop: true },
+      { left: '50.8%', bottom: '25.2%', width: '5.8%', z: 16 },
+      { left: '66.4%', bottom: '26.4%', width: '5.8%', z: 17 },
+      { left: '54.2%', bottom: '33.8%', width: '5.6%', z: 15, pillTop: true },
+      { left: '58.8%', bottom: '25.6%', width: '5.8%', z: 16 },
+      { left: '47.5%', bottom: '29.5%', width: '5.6%', z: 15, pillTop: true },
+      { left: '55.8%', bottom: '29.0%', width: '5.7%', z: 15, pillTop: true },
+      { left: '63.0%', bottom: '28.0%', width: '5.8%', z: 16 }
     ]
   };
 
@@ -1190,9 +1189,9 @@
     ],
     pots: [
       { id: 'classic', name: 'Классическая керамика', price: 0, icon: '🪴', swatch: 'linear-gradient(135deg,#e8c6a6,#b8cdb5)', desc: 'Природные терракотовые и шалфейные горшочки.' },
-      { id: 'porcelain', name: 'Розовый фарфор', price: 130, img: './assets/pot-skin-porcelain.png?v=88', desc: 'Нежные пудрово-розовые фарфоровые горшки с розочкой и блюдцем на каждом месте.' },
-      { id: 'gold_mint', name: 'Мята с золотом', price: 180, img: './assets/pot-skin-gold_mint.png?v=88', desc: 'Шалфейно-мятные керамические горшки с золотой каёмкой и блюдцем.' },
-      { id: 'celestial_gold', name: 'Звёздное золото', price: 290, img: './assets/pot-skin-celestial_gold.png?v=88', chestOnly: true, chestTier: 'sun', desc: 'Редчайшая коллекция: крем-лавандовые горшки с золотым полумесяцем и звёздочками.' }
+      { id: 'porcelain', name: 'Розовый фарфор', price: 130, img: './assets/pot-skin-porcelain.png?v=164', desc: 'Нежные пудрово-розовые фарфоровые горшки с розочкой и блюдцем на каждом месте.' },
+      { id: 'gold_mint', name: 'Мята с золотом', price: 180, img: './assets/pot-skin-gold_mint.png?v=164', desc: 'Шалфейно-мятные керамические горшки с золотой каёмкой и блюдцем.' },
+      { id: 'celestial_gold', name: 'Звёздное золото', price: 290, img: './assets/pot-skin-celestial_gold.png?v=164', chestOnly: true, chestTier: 'sun', desc: 'Редчайшая коллекция: крем-лавандовые горшки с золотым полумесяцем и звёздочками.' }
     ],
     wateringCan: [
       { id: 'default', name: 'Жёлтая лейка', price: 0, icon: '🚿', img: './assets/gh2/starter-can-yellow-morning.png?v=151', swatch: 'linear-gradient(135deg,#ffebb3,#f2c86b)', bonusPct: 0, desc: 'Классическая жёлтая лейка на тумбе.' },
@@ -1515,7 +1514,7 @@
 
   // Verified grounded spots for the player's avatar in each of the 4 active rooms
   const HERO_ROOM_SPOTS = {
-    greenhouse: { left: '38.5%', bottom: '21.5%', width: '13.4%' },
+    greenhouse: { left: '35.5%', bottom: '26.5%', width: '12.6%' },
     ogorod:     { left: '27.0%', bottom: '21.5%', width: '13.4%' },
     kitchen:    { left: '84.0%', bottom: '14.0%', width: '15.8%' },
     cafe:       { left: '45.8%', bottom: '21.0%', width: '13.6%' }
@@ -1531,12 +1530,12 @@
 
   const ROOM_CAT_SPOTS = {
     greenhouse: [
-      { left: '70.5%', bottom: '32.0%', width: '7.5%' }, // Cozy plaid window bench (100% clear of heroine & bowls!)
-      { left: '82.0%', bottom: '28.0%', width: '7.5%' }, // Right-center of plaid window bench
-      { left: '44.5%', bottom: '13.5%', width: '7.6%' }, // Sunlit floorboards cleanly right of heroine
-      { left: '90.2%', bottom: '24.5%', width: '7.2%' }, // Far-right end of plaid window bench
-      { left: '29.2%', bottom: '25.5%', width: '7.2%' }, // Back-left sunlit floor by arched window
-      { left: '34.5%', bottom: '12.8%', width: '7.6%' }  // Front sunlit floorboards
+      { left: '78.2%', bottom: '27.0%', width: '7.5%' }, // Cozy new plaid window bench (clear of pillows!)
+      { left: '86.8%', bottom: '21.5%', width: '7.5%' }, // Right half of plaid window bench
+      { left: '38.2%', bottom: '12.5%', width: '7.6%' }, // Sunlit floorboards cleanly right of bowls
+      { left: '70.5%', bottom: '31.5%', width: '7.2%' }, // Left corner of window bench
+      { left: '29.2%', bottom: '25.5%', width: '7.2%' }, // Back-left sunlit floor
+      { left: '24.5%', bottom: '12.5%', width: '7.6%' }  // Front-left floorboards
     ],
     ogorod: [
       { left: '14.5%', bottom: '31.5%', width: '7.6%' }, // Cozy wooden garden bench
@@ -8355,7 +8354,8 @@
   }
 
   function gh2Asset(name, lightMode) {
-    return `./assets/gh2/${name}-${lightMode || 'morning'}.png?v=151`;
+    // v164: Unified dry-colored-pencil master PNGs lit dynamically by our 2-layer warm-vs-cool engine!
+    return `./assets/gh2/${name}-morning.png?v=164`;
   }
 
   function getGreenhouseLayout() {
@@ -8481,7 +8481,7 @@
       // SunGreenhouse v3 Sticker-Book Modular Room: Layer 0 outside view + Layer 0.5 weather + Layer 1 spotless shell!
       sceneStageEl.classList.add('modular-room-v2');
       if (sceneOutsideBgEl) {
-        const outUrl = `./assets/gh2/out-${outSeason}-${lightMode}.jpg?v=151`;
+        const outUrl = `./assets/gh2/out-${outSeason}-morning.jpg?v=164`;
         sceneOutsideBgEl.hidden = false;
         if (sceneOutsideBgEl.getAttribute('src') !== outUrl) sceneOutsideBgEl.src = outUrl;
       }
@@ -8565,7 +8565,7 @@
       } else if (showArch && d.outdoorDecor === 'wisteria') {
         addGh2Layer('decor-garland', 'shop-garland');
         // Pixel-locked glowing paper lanterns ONLY + silky downward room illumination!
-        addLitFixture('decor-prop decor-garland', './assets/gh2/shop-garland-lit.png?v=151');
+        addLitFixture('decor-prop decor-garland', './assets/gh2/shop-garland-lit.png?v=164');
         addWarmPool(50, 0, 96, 86, 'pool-overhead', '-0.2s');
         addLightCarve(50, 44, 58, 52, 0.14);
         [
@@ -8602,7 +8602,7 @@
 
       // --- Floor & Windowsill Shop Decor (5-mode lighting-matched v3 stickers!) ---
       if (activeProps.includes('woven_rug')) {
-        addLitFixture('decor-prop decor-gh-lantern', './assets/gh2/shop-lantern-lit.png?v=151');
+        addLitFixture('decor-prop decor-gh-lantern', './assets/gh2/shop-lantern-lit.png?v=164');
         addWarmPool(24.2, 23.0, 48, 56, 'pool-candle', '-0.3s');
         addRadiantAura(24.2, 25.0, 32, 42, 'aura-lamp', true, '-0.4s');
         addLightCarve(24.2, 73.5, 26, 34, 0.05);
@@ -11032,7 +11032,7 @@
         ? `Меловая доска кафе · Блюдо дня: ${dodObjCafe?.name || 'Чай'} · 🧳 Бродячий торговец сегодня в гостях!`
         : `Меловая доска кафе · Блюдо дня: ${dodObjCafe?.name || 'Чай'} · ${themeCafe.name}`;
       boardBtn.innerHTML = `
-        <img src="./assets/cafe-daily-board.png?v=152" alt="Меловая доска кафе" draggable="false" />
+        <img src="./assets/cafe-daily-board.png?v=164" alt="Меловая доска кафе" draggable="false" />
         <span class="cafe-board-pill">${weekendCafe ? '🧳 Торговец!' : themeCafe.short}</span>
       `;
       boardBtn.addEventListener('click', (e) => {
@@ -11134,7 +11134,7 @@
         chrEl.style.bottom = cfg.chair.bottom;
         chrEl.style.width = cfg.chair.width;
         chrEl.style.zIndex = String(cfg.chair.zIndex);
-        chrEl.innerHTML = '<div class="cafe-furniture-shadow chair-sh" aria-hidden="true"></div><img src="./assets/cafe-chair-turned.png?v=103" alt="" draggable="false" />';
+        chrEl.innerHTML = '<div class="cafe-furniture-shadow chair-sh" aria-hidden="true"></div><img src="./assets/cafe-chair-turned.png?v=164" alt="" draggable="false" />';
         roomLayerEl.appendChild(chrEl);
       });
 
@@ -11162,7 +11162,7 @@
         if (!cfg) continue;
         const occupied = isSeatActivelyRendered(cfg.seatIdx);
         const chrCfg = occupied ? cfg.chairTurned : cfg.chairTucked;
-        const chrSrc = occupied ? './assets/cafe-chair-turned.png?v=103' : './assets/cafe-extra-chair.png?v=102';
+        const chrSrc = occupied ? './assets/cafe-chair-turned.png?v=164' : './assets/cafe-extra-chair.png?v=164';
 
         const tblEl = document.createElement('div');
         tblEl.className = 'cafe-extra-furniture cafe-extra-table';
@@ -11172,8 +11172,8 @@
         tblEl.style.zIndex = String(cfg.table.zIndex);
         tblEl.innerHTML = `
           <div class="cafe-furniture-shadow table-sh" aria-hidden="true"></div>
-          <img src="./assets/cafe-extra-table.png?v=102" alt="" draggable="false" />
-          ${hasCafeTableCandles ? `<div class="cafe-table-candle on-extra-table${(getEffectiveRoomDecor('cafe')?.style === 'lace' || getEffectiveRoomDecor('cafe')?.style === 'porcelain') ? ' with-table-style' : ''}"><span class="cafe-candle-glow" style="animation-delay:-${(ex * 0.9 + 0.5).toFixed(1)}s" aria-hidden="true"></span><img src="./assets/decor-cf-candle.png?v=138" alt="" draggable="false" /></div>` : ''}
+          <img src="./assets/cafe-extra-table.png?v=164" alt="" draggable="false" />
+          ${hasCafeTableCandles ? `<div class="cafe-table-candle on-extra-table${(getEffectiveRoomDecor('cafe')?.style === 'lace' || getEffectiveRoomDecor('cafe')?.style === 'porcelain') ? ' with-table-style' : ''}"><span class="cafe-candle-glow" style="animation-delay:-${(ex * 0.9 + 0.5).toFixed(1)}s" aria-hidden="true"></span><img src="./assets/decor-cf-candle.png?v=164" alt="" draggable="false" /></div>` : ''}
         `;
         roomLayerEl.appendChild(tblEl);
 
@@ -11582,9 +11582,9 @@
     const spots = getActivePotSpots();
     const effPotStyle = getEffectiveDecor().potStyle || 'classic';
     const potSkinMap = {
-      porcelain: './assets/pot-skin-porcelain.png?v=88',
-      gold_mint: './assets/pot-skin-gold_mint.png?v=88',
-      celestial_gold: './assets/pot-skin-celestial_gold.png?v=88'
+      porcelain: './assets/pot-skin-porcelain.png?v=164',
+      gold_mint: './assets/pot-skin-gold_mint.png?v=164',
+      celestial_gold: './assets/pot-skin-celestial_gold.png?v=164'
     };
     const potSkinImg = potSkinMap[effPotStyle] || '';
     plantersLayerEl.innerHTML = '';
@@ -11638,9 +11638,9 @@
           ? `<span class="plant-expire-sub">${isTimeProtected(now) ? '🧊 Заморозка — не завянет' : `⏳ Осталось жить: ${formatCountdownShort(remExpireMs)}`}</span>`
           : '';
         const potSkinFrontMap = {
-          porcelain: './assets/pot-skin-porcelain-front.png?v=146',
-          gold_mint: './assets/pot-skin-gold_mint-front.png?v=146',
-          celestial_gold: './assets/pot-skin-celestial_gold-front.png?v=146'
+          porcelain: './assets/pot-skin-porcelain-front.png?v=164',
+          gold_mint: './assets/pot-skin-gold_mint-front.png?v=164',
+          celestial_gold: './assets/pot-skin-celestial_gold-front.png?v=164'
         };
         const potSkinFrontImg = potSkinFrontMap[effPotStyle] || '';
         const potBackHtml = potSkinImg
