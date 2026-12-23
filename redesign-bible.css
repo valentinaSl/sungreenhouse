@@ -2057,6 +2057,52 @@ input[type="password"] {
   z-index: 6;
 }
 
+.scene-stage.modular-room-v2 .decor-gh-musicbox {
+  left: 15.9% !important;
+  bottom: 59.6% !important;
+  top: auto !important;
+  width: 5.0% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 6;
+  filter: var(--scene-sprite-filter) drop-shadow(0 3px 5px rgba(68, 44, 24, 0.22)) !important;
+}
+
+.scene-stage.modular-room-v2 .decor-gh-birdcage {
+  left: 12.5% !important;
+  top: 7.5% !important;
+  bottom: auto !important;
+  width: 5.6% !important;
+  height: auto !important;
+  transform: none !important;
+  z-index: 7;
+  filter: var(--scene-sprite-filter) drop-shadow(0 4px 7px rgba(68, 44, 24, 0.20)) !important;
+}
+
+.decor-prop.room-kitchen-breadbasket {
+  left: 68.0% !important;
+  top: 47.6% !important;
+  bottom: auto !important;
+  width: 7.8% !important;
+  height: auto !important;
+  transform: none !important;
+  z-index: 10;
+  filter: var(--scene-sprite-filter) drop-shadow(0 3px 6px rgba(68, 44, 24, 0.22));
+}
+
+.decor-prop.room-cafe-flowerbasket {
+  left: 51.8% !important;
+  bottom: 48.2% !important;
+  top: auto !important;
+  width: 5.4% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 8;
+  filter: var(--scene-sprite-filter) drop-shadow(0 3px 5px rgba(68, 44, 24, 0.20));
+}
+
 .scene-stage.modular-room-v2 .decor-xmas-arch-gh,
 .scene-stage.modular-room-v2 .decor-garland,
 .scene-stage.modular-room-v2 .gh2-starter-vines {

@@ -235,6 +235,22 @@
       img: './assets/plant-rainbowrose.png?v=88',
       desc: 'Сказочная пастельно-радужная роза. Растёт 120 мин и даёт +11 ♥ любому коту!'
     },
+    camellia: {
+      id: 'camellia',
+      name: 'Пудровая камелия',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      seedCost: 75,
+      growSec: 75 * 60, // 75 минут
+      harvestYield: 2,
+      harvestCoins: 56,
+      sellCoins: 24,
+      xp: 48,
+      img: './assets/plant-camellia.png?v=165',
+      desc: 'Нежные махровые пудрово-розовые камелии в кремовом горшочке. Растут 75 мин.'
+    },
     // ===== Outdoor Garden Soil Vegetables (grown ONLY on raised earth beds in «🥕 Огород», multi-hour high value!) =====
     radish: {
       id: 'radish',
@@ -646,6 +662,61 @@
         'Бзз-мрр! Я не пчела, но мёд и солнечный свет чую за километр!',
         'Крылышки вязаные, зато энтузиазм совершенно настоящий.',
         'Трудишься как пчёлка — держи двойную порцию уютного мурчания!'
+      ]
+    },
+    clover: {
+      id: 'clover',
+      name: 'Клевер',
+      chestTier: 'wood',
+      title: 'Рыжий счастливчик в берете с клевером',
+      img: './assets/cat-clover.png?v=165',
+      sadImg: './assets/cat-clover-sad.png?v=165',
+      spot: { left: '30.5%', bottom: '11.0%', width: '7.6%' },
+      favPlant: 'camellia',
+      lureSunCost: 58,
+      passiveCoinsPerMin: 1.9,
+      growthBonus: 0.05,
+      quotes: [
+        'Четырёхлистный клевер на берете приносит удачу на каждом тесте!',
+        'Мрр… на этой доске самый тёплый лучик солнца.',
+        'Если подаришь нежную камелию, я поделюсь с тобой удачей!'
+      ]
+    },
+    berry: {
+      id: 'berry',
+      name: 'Ежевичка',
+      female: true,
+      chestTier: 'floral',
+      title: 'Сиреневая кошечка в ягодном чепчике',
+      img: './assets/cat-berry.png?v=165',
+      sadImg: './assets/cat-berry-sad.png?v=165',
+      spot: { left: '46.5%', bottom: '10.8%', width: '7.6%' },
+      favPlant: 'blueberry',
+      lureSunCost: 76,
+      passiveCoinsPerMin: 2.5,
+      growthBonus: 0.08,
+      quotes: [
+        'Я вышила ягодки на чепчике, чтобы не забывать о сладких перерывах.',
+        'Мрр… кружевной воротничок создан для уютного чаепития.',
+        'Голубика в нашей оранжерее пахнет сказкой!'
+      ]
+    },
+    maple: {
+      id: 'maple',
+      name: 'Клёник',
+      chestTier: 'sun',
+      title: 'Пушистый романтик в полосатом шарфе',
+      img: './assets/cat-maple.png?v=165',
+      sadImg: './assets/cat-maple-sad.png?v=165',
+      spot: { left: '61.5%', bottom: '11.5%', width: '7.8%' },
+      favPlant: 'pumpkin',
+      lureSunCost: 92,
+      passiveCoinsPerMin: 3.3,
+      growthBonus: 0.12,
+      quotes: [
+        'Шуршать сухими листочками так же приятно, как листать чистую тетрадь.',
+        'В моём тёплом шарфе никакая контрольная не страшна!',
+        'Тыковки с огорода и тёплый чай — лучший рецепт вечера.'
       ]
     }
   };
@@ -1206,6 +1277,8 @@
       { id: 'cat_scratcher', name: 'Когтеточка с помпоном', price: 240, img: './assets/gh2/shop-scratcher-morning.png?v=151', desc: 'Уютная деревянная когтеточка с джутом, мягкой лежанкой и розовым помпончиком.' },
       { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/gh2/shop-vase-morning.png?v=151', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
       { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/gh2/shop-lantern-morning.png?v=151', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' },
+      { id: 'gh_music_box', name: 'Шкатулка-теплица с розами', price: 215, chestOnly: true, chestTier: 'wood', img: './assets/decor-gh-musicbox.png?v=165', desc: 'Миниатюрная шалфейная шкатулка-оранжерея с розами, ключиком и фарфоровым кроликом на шкаф.' },
+      { id: 'gh_birdcage_planter', name: 'Клетка-фонарик с плющом', price: 285, chestOnly: true, chestTier: 'sun', img: './assets/decor-gh-birdcage.png?v=165', desc: 'Ажурная подвесная клетка-террариум с плющом, розами и тёплым фонариком у верхнего окна.' },
       { id: 'merchant_clock', name: '🕰 Винтажные карманные часики', price: 340, merchantOnly: true, img: './assets/gh2/shop-merchant-clock-morning.png?v=152', desc: 'Редкий антиквариат от Бродячего торговца на полку оранжереи (+5% к монетам за сбор урожая).' }
     ]
   };
@@ -1249,6 +1322,7 @@
         { id: 'kitchen_cat_jar', name: 'Баночка с печеньем для котиков', price: 160, img: './assets/decor-kt-catjar.png?v=138', css: 'room-kitchen-catjar', desc: 'Стеклянная баночка с розовой крышкой-ушками и печеньками-рыбками на столешнице.' },
         { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=146', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
         { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=88', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
+        { id: 'kitchen_bread_basket', name: 'Корзинка с багетами и травами', price: 195, chestOnly: true, chestTier: 'wood', img: './assets/decor-kt-basket.png?v=165', css: 'room-kitchen-breadbasket', desc: 'Плетёная корзинка с хрустящими мини-багетами, розмарином и маслёнкой на край кухонного острова.' },
         { id: 'merchant_suncatcher', name: '🎐 Стеклянный ловец солнца', price: 310, merchantOnly: true, img: './assets/merchant-decor-suncatcher.png?v=152', css: 'room-kitchen-merchant-suncatcher', desc: 'Эксклюзив Бродячего торговца на кухонное окно (+5% к ценности всех блюд).' }
       ]
     },
@@ -1274,6 +1348,7 @@
         { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=88', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
         { id: 'butterflies_cafe', name: 'Бабочки за окнами', price: 160, img: './assets/decor-butterfly-blue.png?v=88', desc: 'Акварельные пастельные бабочки, плавно порхающие у светлых окон кафешки.' },
         { id: 'fairy_lights_cafe', name: 'Огоньки звёздной гирлянды', price: 310, icon: '✨', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#fff4c2,#f2d8ff)', desc: 'Волшебные тёплые огоньки и звёздные блики под потолком.' },
+        { id: 'cafe_flower_basket', name: 'Корзина с пионами на подоконник', price: 225, chestOnly: true, chestTier: 'floral', img: './assets/decor-cf-basket.png?v=165', css: 'room-cafe-flowerbasket', desc: 'Плетёная корзинка с пионами, ромашками, лавандой и розовым бантом на окно кафешки.' },
         { id: 'merchant_teapot', name: '🫖 Фарфоровый чайничек с колокольчиками', price: 320, merchantOnly: true, img: './assets/merchant-decor-teapot.png?v=152', css: 'room-cafe-merchant-teapot', desc: 'Эксклюзив Бродячего торговца на стойку кафе (+5% к чаевым гостей).' }
       ]
     },
@@ -1833,6 +1908,34 @@
       xp: 76,
       desc: 'Пышный сливочный латте с лепестками радужной розы и нежной пенкой.'
     },
+    lavenderScone: {
+      id: 'lavenderScone',
+      name: 'Лавандовые сконы с голубикой',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #f8eeff, #d9baf2 62%, #ab84cf 100%)',
+      forCats: false,
+      chestTier: 'wood',
+      img: './assets/dish-lavenderscone.png?v=165',
+      ingredients: { lavender: 1, blueberry: 1 },
+      cookSec: 28 * 60,
+      sellCoins: 118,
+      xp: 42,
+      desc: 'Тёплые рассыпчатые сконы с нежной лавандовой глазурью и свежими ягодами голубики.'
+    },
+    pumpkinSoup: {
+      id: 'pumpkinSoup',
+      name: 'Тыквенный крем-суп с булочкой',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #ffe8b8, #f2a64c 62%, #cc7224 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-pumpkinsoup.png?v=165',
+      ingredients: { pumpkin: 1, carrot: 1 },
+      cookSec: 36 * 60,
+      sellCoins: 310,
+      xp: 96,
+      desc: 'Бархатный солнечный тыквенный суп со сливками, семечками, шалфеем и румяной булочкой.'
+    },
     borscht: {
       id: 'borscht',
       name: 'Домашний борщ со сметаной',
@@ -1918,7 +2021,7 @@
       img: './assets/guest-student.png?v=90',
       fullImg: './assets/guest-student-full.png?v=90',
       seatedImg: './assets/guest-student-seated.png?v=102',
-      favDishes: ['lavTea', 'berryTart', 'tomatoSoup', 'chamomileTea', 'peonyJam'],
+      favDishes: ['lavTea', 'berryTart', 'tomatoSoup', 'chamomileTea', 'peonyJam', 'lavenderScone', 'pumpkinSoup'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
         'После комплексного анализа мне срочно нужен чай и тишина…',
@@ -1936,7 +2039,7 @@
       img: './assets/guest-artist.png?v=90',
       fullImg: './assets/guest-artist-full.png?v=90',
       seatedImg: './assets/guest-artist-seated.png?v=102',
-      favDishes: ['berryTart', 'lavTea', 'lemonCake', 'peonyJam', 'sakuraMochi', 'rainbowLatte'],
+      favDishes: ['berryTart', 'lavTea', 'lemonCake', 'peonyJam', 'sakuraMochi', 'rainbowLatte', 'lavenderScone'],
       favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
       quotes: [
         'Какой свет у вас в окнах! Можно я зарисую ваши букетики?',
@@ -1954,7 +2057,7 @@
       img: './assets/guest-granny.png?v=90',
       fullImg: './assets/guest-granny-full.png?v=90',
       seatedImg: './assets/guest-granny-seated.png?v=102',
-      favDishes: ['lavTea', 'tomatoSoup', 'peachPie', 'chamomileTea', 'peonyJam', 'lotusPudding'],
+      favDishes: ['lavTea', 'tomatoSoup', 'peachPie', 'chamomileTea', 'peonyJam', 'lotusPudding', 'pumpkinSoup'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
         'Деточка, твои цветы растут от чистого сердца — сразу видно!',
@@ -1971,7 +2074,7 @@
       img: './assets/guest-musician.png?v=90',
       fullImg: './assets/guest-musician-full.png?v=90',
       seatedImg: './assets/guest-musician-seated.png?v=99',
-      favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie', 'sakuraMochi', 'lotusPudding', 'rainbowLatte'],
+      favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie', 'sakuraMochi', 'lotusPudding', 'rainbowLatte', 'lavenderScone'],
       favBouquets: ['summerMeadow', 'sakuraSpark', 'peonyMorning'],
       quotes: [
         'Под вашу музыку и аромат выпечки я написал лучший припев за месяц!',
@@ -1989,7 +2092,7 @@
       img: './assets/guest-astrologer.png?v=90',
       fullImg: './assets/guest-astrologer-full.png?v=90',
       seatedImg: './assets/guest-astrologer-seated.png?v=102',
-      favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup', 'starTart', 'lotusPudding', 'rainbowLatte'],
+      favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup', 'starTart', 'lotusPudding', 'rainbowLatte', 'pumpkinSoup'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
         'Звёзды подсказали, что сегодня здесь подают нечто волшебное ✨',
@@ -2005,7 +2108,9 @@
     { id: 'barista', name: 'Фартук бариста',       badge: '🥐 Бариста',       price: 0,   css: 'outfit-barista', img: './assets/avatar-outfit-barista.png?v=101', desc: 'Полосатый кофейный фартук, шоколадная юбка, туфельки и чашечка латте.' },
     { id: 'bonnet',  name: 'Розовый кардиган и платье', badge: '🎀 Нежное платье', price: 95,  css: 'outfit-florist', img: './assets/avatar-outfit-bonnet.png?v=101',  desc: 'Розовый вязаный кардиган поверх кружевного платья, сердечко и тапочки-зайки.' },
     { id: 'wreath',  name: 'Сарафан с ромашками',  badge: '🌼 Летний сарафан',price: 130, css: 'outfit-cozy',    img: './assets/avatar-outfit-wreath.png?v=101',  desc: 'Солнечный пастельный сарафан с вышитыми ромашками и плетёная корзинка.' },
-    { id: 'star',    name: 'Звёздный кардиган',    badge: '✨ Звёздный образ',price: 175, css: 'outfit-star',    img: './assets/avatar-outfit-star.png?v=101',    desc: 'Сиреневый кардиган со звёздами и луной, лавандовые ботинки и баночка звёздного света.' }
+    { id: 'star',    name: 'Звёздный кардиган',    badge: '✨ Звёздный образ',price: 175, css: 'outfit-star',    img: './assets/avatar-outfit-star.png?v=101',    desc: 'Сиреневый кардиган со звёздами и луной, лавандовые ботинки и баночка звёздного света.' },
+    { id: 'velvet',  name: 'Шалфейный сарафан с клубничкой', badge: '🍓 Шалфейный сарафан', price: 210, chestOnly: true, chestTier: 'floral', css: 'outfit-florist', img: './assets/avatar-outfit-velvet.png?v=165', desc: 'Скрытый образ из сундука: вельветовый шалфейный сарафан с вышитой клубничкой и корзинкой лаванды.' },
+    { id: 'moon',    name: 'Звёздная накидка с фонариком', badge: '🌙 Звёздная накидка', price: 260, chestOnly: true, chestTier: 'sun', css: 'outfit-star', img: './assets/avatar-outfit-moon.png?v=165', desc: 'Скрытый образ из сундука: вязаная голубая накидка со звёздами, плиссированная юбка и тёплый фонарик.' }
   ];
 
   const HERO_HAIRSTYLES = [
@@ -2015,7 +2120,9 @@
     { id: 'bob',         name: 'Пышное каре с заколкой', price: 85,  img: './assets/avatar-hair-bob.png?v=97',         desc: 'Короткое волнистое каре с золотой заколкой-листиком.' },
     { id: 'braids',      name: 'Косички с ромашками',    price: 105, img: './assets/avatar-hair-braids.png?v=97',      desc: 'Две уютные косички с вплетёнными ромашками и бантиками.' },
     { id: 'bonnet_hair', name: 'Пушистый розовый чепчик',price: 120, img: './assets/avatar-hair-bonnet_hair.png?v=97', desc: 'Вязаный розовый чепчик на завязках с мягкими локонами.' },
-    { id: 'beret_hair',  name: 'Звёздный сиреневый берет',price: 150, img: './assets/avatar-hair-beret_hair.png?v=97', desc: 'Сказочный сиреневый берет с золотым полумесяцем и звёздочками.' }
+    { id: 'beret_hair',  name: 'Звёздный сиреневый берет',price: 150, img: './assets/avatar-hair-beret_hair.png?v=97', desc: 'Сказочный сиреневый берет с золотым полумесяцем и звёздочками.' },
+    { id: 'flower_crown', name: 'Веночек из ромашек и роз', price: 185, chestOnly: true, chestTier: 'wood', img: './assets/avatar-hair-flower_crown.png?v=165', desc: 'Скрытая причёска из сундука: воздушные локоны с нежным венком из ромашек и розочек.' },
+    { id: 'ribbon_ponytail', name: 'Хвостик с розовым бантом', price: 215, chestOnly: true, chestTier: 'floral', img: './assets/avatar-hair-ribbon_ponytail.png?v=165', desc: 'Скрытая причёска из сундука: мягкий кудрявый хвостик на плече с бархатным розовым бантом.' }
   ];
 
   function renderAvatarCompositeHtml(outfitId, hairId, extraClass = '') {
@@ -5297,6 +5404,28 @@
         });
       });
     });
+    HERO_OUTFITS.forEach((o) => {
+      if (o.chestOnly) {
+        out.push({
+          unlockKey: `wardrobe:outfit:${o.id}`,
+          room: 'wardrobe',
+          tab: 'outfits',
+          chestTier: o.chestTier || 'floral',
+          item: o
+        });
+      }
+    });
+    HERO_HAIRSTYLES.forEach((h) => {
+      if (h.chestOnly) {
+        out.push({
+          unlockKey: `wardrobe:hair:${h.id}`,
+          room: 'wardrobe',
+          tab: 'hair',
+          chestTier: h.chestTier || 'floral',
+          item: h
+        });
+      }
+    });
     return out;
   }
 
@@ -7655,22 +7784,26 @@
     } else if (reward.kind === 'decor') {
       const dec = reward.item;
       const dItem = dec.item;
-      const z = ZONES[dec.room] || ZONES.greenhouse;
+      const isWardrobe = dec.room === 'wardrobe';
+      const z = isWardrobe ? { icon: '👗', name: 'Гардероб' } : (ZONES[dec.room] || ZONES.greenhouse);
       const visualHtml = dItem.img
         ? `<img class="chest-reveal-sprite" src="${dItem.img}" alt="${dItem.name}" />`
         : `<div class="swatch-thumb" style="width:94px;height:94px;font-size:40px;border-radius:26px;background:${dItem.swatch};box-shadow:0 10px 24px rgba(104,72,44,0.2)">${dItem.icon || '✨'}</div>`;
+      const tagLabel = isWardrobe
+        ? (dec.tab === 'hair' ? `💇‍♀️ Новая причёска в Гардеробе · ${chestDef.rarityLabel}` : `👗 Новый образ в Гардеробе · ${chestDef.rarityLabel}`)
+        : `🛍 Новый декор в магазине · ${chestDef.rarityLabel}`;
       chestModalInnerEl.innerHTML = `
-        <span class="chest-rarity-tag rarity-${tier}">🛍 Новый декор в магазине · ${chestDef.rarityLabel}</span>
+        <span class="chest-rarity-tag rarity-${tier}">${tagLabel}</span>
         <div class="chest-stage-visual">
           <div class="chest-burst-aura"></div>
           ${visualHtml}
         </div>
         <h2 class="chest-reveal-title" id="chestModalTitle">${dItem.name}!</h2>
-        <p class="chest-reveal-sub">${z.icon} Магазин «${z.name}» · цена ${getDecorPrice(dItem.price)} 🪙</p>
-        <p class="chest-reveal-desc">${dItem.desc} Вещь открылась в магазине — можешь примерить её и купить за монетки, если понравится!</p>
+        <p class="chest-reveal-sub">${z.icon} ${isWardrobe ? 'Раздел «Гардероб»' : `Магазин «${z.name}»`} · цена ${getDecorPrice(dItem.price)} 🪙</p>
+        <p class="chest-reveal-desc">${dItem.desc} ${isWardrobe ? 'Скрытый стиль открыт в Гардеробе — можно примерить прямо сейчас!' : 'Вещь открылась в магазине — можешь примерить её и купить за монетки, если понравится!'}</p>
         ${bonusLine}
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-          <button type="button" class="btn-primary" id="openUnlockedDecorShopBtn">🛍 Примерить в магазине</button>
+          <button type="button" class="btn-primary" id="openUnlockedDecorShopBtn">${isWardrobe ? '👗 Примерить в Гардеробе' : '🛍 Примерить в магазине'}</button>
           <button type="button" class="btn-soft" id="closeChestRevealBtn">Потом ✨</button>
         </div>
       `;
@@ -7678,9 +7811,14 @@
       if (goShopBtn) {
         goShopBtn.addEventListener('click', () => {
           closeChestModal();
-          if (state.currentZone !== dec.room) switchZone(dec.room);
-          activeShopRoom = dec.room;
-          if (dec.tab) activeShopTab = dec.tab;
+          if (isWardrobe) {
+            activeShopRoom = 'wardrobe';
+            activeWardrobeTab = dec.tab || 'outfits';
+          } else {
+            if (state.currentZone !== dec.room) switchZone(dec.room);
+            activeShopRoom = dec.room;
+            if (dec.tab) activeShopTab = dec.tab;
+          }
           openDrawer('shop');
         });
       }
@@ -8623,6 +8761,25 @@
       }
       if (activeProps.includes('merchant_clock')) {
         addGh2Layer('decor-gh-merchant-clock', 'shop-merchant-clock');
+      }
+      if (activeProps.includes('gh_music_box')) {
+        const mb = document.createElement('img');
+        mb.className = 'decor-prop decor-gh-musicbox';
+        mb.src = './assets/decor-gh-musicbox.png?v=165';
+        mb.alt = '';
+        mb.draggable = false;
+        decorLayerEl.appendChild(mb);
+      }
+      if (activeProps.includes('gh_birdcage_planter')) {
+        const bc = document.createElement('img');
+        bc.className = 'decor-prop decor-gh-birdcage';
+        bc.src = './assets/decor-gh-birdcage.png?v=165';
+        bc.alt = '';
+        bc.draggable = false;
+        decorLayerEl.appendChild(bc);
+        addWarmPool(15.3, 74.0, 22, 26, 'pool-candle', '-0.5s');
+        addRadiantAura(15.3, 21.0, 14, 20, 'aura-candle', true, '-0.6s');
+        addLightCarve(15.3, 21.0, 14, 20, 0.10);
       }
 
       // --- Completed Collectible Puzzle Frame on Greenhouse Left Wall (v150!) ---
@@ -14156,6 +14313,7 @@
 
           HERO_OUTFITS.forEach((o) => {
             const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
+            if (o.chestOnly && !owned && !isDecorItemUnlocked(o, `wardrobe:outfit:${o.id}`)) return;
             const equipped = (state.home.outfit || 'cozy') === o.id;
             const isPreviewing = isShopPreviewActive() && shopPreview.homeOutfit === o.id;
             const price = getDecorPrice(o.price);
@@ -14165,7 +14323,7 @@
             card.innerHTML = `
               <div class="item-thumb avatar-thumb-box">${renderAvatarCompositeHtml(o.id, curHair, 'thumb-avatar')}</div>
               <div class="item-meta">
-                <div class="item-title">${o.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Надето</span>' : ''}</div>
+                <div class="item-title">${o.name} ${o.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Надето</span>' : ''}</div>
                 <div class="item-desc">${o.desc}</div>
                 <div class="item-actions">
                   ${equipped && !isPreviewing
@@ -14211,6 +14369,7 @@
 
         HERO_HAIRSTYLES.forEach((hr) => {
           const owned = hr.price === 0 || (state.home.ownedHairstyles || []).includes(hr.id);
+          if (hr.chestOnly && !owned && !isDecorItemUnlocked(hr, `wardrobe:hair:${hr.id}`)) return;
           const equipped = (state.home.hairstyle || 'waves') === hr.id;
           const isPreviewing = isShopPreviewActive() && shopPreview.homeHairstyle === hr.id;
           const price = getDecorPrice(hr.price);
@@ -14220,7 +14379,7 @@
           card.innerHTML = `
             <div class="item-thumb avatar-thumb-box avatar-thumb-head">${renderAvatarCompositeHtml(curOutfit, hr.id, 'thumb-avatar')}</div>
             <div class="item-meta">
-              <div class="item-title">${hr.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Выбрано</span>' : ''}</div>
+              <div class="item-title">${hr.name} ${hr.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Выбрано</span>' : ''}</div>
               <div class="item-desc">${hr.desc}</div>
               <div class="item-actions">
                 ${equipped && !isPreviewing
@@ -14959,6 +15118,7 @@
 
       HERO_OUTFITS.forEach((o) => {
         const owned = o.price === 0 || (state.home.ownedOutfits || []).includes(o.id);
+        if (o.chestOnly && !owned && !isDecorItemUnlocked(o, `wardrobe:outfit:${o.id}`)) return;
         const equipped = (state.home.outfit || 'cozy') === o.id;
         const isPreviewing = isShopPreviewActive() && shopPreview.homeOutfit === o.id;
         const price = getDecorPrice(o.price);
@@ -14968,7 +15128,7 @@
         card.innerHTML = `
           <div class="item-thumb avatar-thumb-box">${renderAvatarCompositeHtml(o.id, curHair, 'thumb-avatar')}</div>
           <div class="item-meta">
-            <div class="item-title">${o.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Надето</span>' : ''}</div>
+            <div class="item-title">${o.name} ${o.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Надето</span>' : ''}</div>
             <div class="item-desc">${o.desc}</div>
             <div class="item-actions">
               ${equipped && !isPreviewing
@@ -15021,6 +15181,7 @@
 
       HERO_HAIRSTYLES.forEach((hr) => {
         const owned = hr.price === 0 || (state.home.ownedHairstyles || []).includes(hr.id);
+        if (hr.chestOnly && !owned && !isDecorItemUnlocked(hr, `wardrobe:hair:${hr.id}`)) return;
         const equipped = (state.home.hairstyle || 'waves') === hr.id;
         const isPreviewing = isShopPreviewActive() && shopPreview.homeHairstyle === hr.id;
         const price = getDecorPrice(hr.price);
@@ -15030,7 +15191,7 @@
         card.innerHTML = `
           <div class="item-thumb avatar-thumb-box avatar-thumb-head">${renderAvatarCompositeHtml(curOutfit, hr.id, 'thumb-avatar')}</div>
           <div class="item-meta">
-            <div class="item-title">${hr.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Выбрано</span>' : ''}</div>
+            <div class="item-title">${hr.name} ${hr.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : equipped ? '<span class="tag-chip veg">Выбрано</span>' : ''}</div>
             <div class="item-desc">${hr.desc}</div>
             <div class="item-actions">
               ${equipped && !isPreviewing
