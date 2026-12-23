@@ -247,17 +247,23 @@ button, input, select, textarea {
 }
 
 .currency-pill {
-  min-width: 126px;
+  min-width: 112px;
+  height: 44px;
+  min-height: 44px;
 }
 
 .boost-pill {
-  min-width: 162px;
-  padding: 0 16px;
+  min-width: 148px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 14px;
 }
 
 .urgent-hud-btn {
-  min-width: 96px;
-  padding: 0 14px;
+  min-width: 88px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 12px;
 }
 
 .currency-img {
@@ -617,6 +623,7 @@ button, input, select, textarea {
 
 /* Drawn Leather Backpack Button (hud-backpack-btn.png: 244x232) */
 .backpack-hero-btn {
+  display: none !important;
   width: 78px;
   height: 74px;
   min-width: 60px;
@@ -1385,45 +1392,45 @@ button, input, select, textarea {
 .cafe-empty-sign,
 .cafe-empty-sign.night-closed-sign {
   position: absolute;
-  left: 50% !important;
-  top: 47% !important;
+  left: 72% !important;
+  top: 29% !important;
   transform: translate(-50%, -50%) !important;
-  width: 452px !important;
-  height: 310px !important;
-  max-width: 90% !important;
+  width: 344px !important;
+  height: 224px !important;
+  max-width: 86% !important;
   max-height: none !important;
   box-sizing: border-box !important;
   background: url('./assets/ui/paper-popup-floral.png?v=163') center / 100% 100% no-repeat !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  filter: drop-shadow(0 18px 34px rgba(24, 18, 42, 0.52)) !important;
-  padding: 78px 56px 38px 56px !important;
+  filter: drop-shadow(0 12px 24px rgba(58, 36, 20, 0.26)) !important;
+  padding: 58px 36px 26px 36px !important;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 8px;
   text-align: center;
   color: var(--ink-primary) !important;
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: 12.5px;
+  line-height: 1.42;
   z-index: 25;
 }
 
 .cafe-empty-sign strong,
 .cafe-empty-sign.night-closed-sign strong {
   position: absolute;
-  top: 13px;
-  left: 118px;
-  right: 118px;
-  height: 46px;
+  top: 9px;
+  left: 84px;
+  right: 84px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 !important;
   font-family: var(--font-display);
-  font-size: 27px !important;
+  font-size: 21px !important;
   font-weight: 400 !important;
   line-height: 1;
   color: var(--ink-primary) !important;
@@ -1436,8 +1443,8 @@ button, input, select, textarea {
   width: 100%;
   color: var(--ink-primary) !important;
   font-family: var(--font-ui-bold);
-  font-size: 14px;
-  line-height: 1.48;
+  font-size: 12.5px;
+  line-height: 1.42;
 }
 
 .cafe-empty-sign .night-reopen-btn {
@@ -1837,50 +1844,50 @@ input[type="password"] {
    100% grounded bottom-center in 16:9 stage with soft warm contact shadows!
    ========================================================================== */
 .decor-prop.gh2-furn-cabinet {
-  left: 11.0% !important;
-  bottom: 4.2% !important;
+  left: 11.4% !important;
+  bottom: 11.0% !important;
   top: auto !important;
-  width: 20.2% !important;
+  width: 17.6% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
   z-index: 5;
-  filter: var(--scene-sprite-filter) drop-shadow(0 5px 8px rgba(68, 44, 24, 0.24)) !important;
+  filter: var(--scene-sprite-filter) drop-shadow(0 5px 8px rgba(74, 52, 34, 0.18)) !important;
 }
 
 .decor-prop.gh2-furn-bench {
-  left: 80.2% !important;
-  bottom: 5.5% !important;
+  left: 82.0% !important;
+  bottom: 9.5% !important;
   top: auto !important;
-  width: 31.5% !important;
+  width: 31.0% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
   z-index: 5;
-  filter: var(--scene-sprite-filter) drop-shadow(0 5px 8px rgba(68, 44, 24, 0.24)) !important;
+  filter: var(--scene-sprite-filter) drop-shadow(0 5px 8px rgba(74, 52, 34, 0.18)) !important;
 }
 
-/* Bare Oak Table & ALL 3 Cloth Tables locked 1:1 on the exact same grounded footprint! */
+/* Bare Honey-Wood Table & ALL 3 Cloth Tables locked 1:1 on the exact same grounded footprint! */
 .decor-prop.gh2-furn-table,
 .scene-stage.modular-room-v2 .decor-tablecloth,
 .scene-stage.modular-room-v2 .decor-tablecloth.mint,
 .scene-stage.modular-room-v2 .decor-tablecloth.xmas {
-  left: 56.5% !important;
-  bottom: 2.5% !important;
+  left: 55.5% !important;
+  bottom: 10.5% !important;
   top: auto !important;
-  width: 38.0% !important;
+  width: 31.0% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
   z-index: 8;
-  filter: var(--scene-sprite-filter) drop-shadow(0 6px 10px rgba(68, 44, 24, 0.26)) !important;
+  filter: var(--scene-sprite-filter) drop-shadow(0 5px 9px rgba(74, 52, 34, 0.20)) !important;
 }
 
 .decor-prop.gh2-starter-cab-top {
-  left: 9.4% !important;
-  bottom: 59.4% !important;
+  left: 11.6% !important;
+  bottom: 64.0% !important;
   top: auto !important;
-  width: 7.0% !important;
+  width: 6.4% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -1888,10 +1895,10 @@ input[type="password"] {
 }
 
 .decor-prop.gh2-starter-teacups {
-  left: 11.6% !important;
-  bottom: 47.4% !important;
+  left: 12.2% !important;
+  bottom: 51.8% !important;
   top: auto !important;
-  width: 7.4% !important;
+  width: 6.4% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -1899,10 +1906,10 @@ input[type="password"] {
 }
 
 .decor-prop.decor-xmas-nutcracker-gh {
-  left: 11.8% !important;
-  bottom: 47.4% !important;
+  left: 12.2% !important;
+  bottom: 52.8% !important;
   top: auto !important;
-  width: 2.7% !important;
+  width: 2.9% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -1910,10 +1917,10 @@ input[type="password"] {
 }
 
 .decor-prop.gh2-starter-jars-mid {
-  left: 11.6% !important;
-  bottom: 39.2% !important;
+  left: 12.2% !important;
+  bottom: 40.6% !important;
   top: auto !important;
-  width: 7.2% !important;
+  width: 5.8% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -1921,10 +1928,10 @@ input[type="password"] {
 }
 
 .decor-prop.decor-xmas-figurines-gh {
-  left: 11.6% !important;
-  bottom: 39.2% !important;
+  left: 12.2% !important;
+  bottom: 40.6% !important;
   top: auto !important;
-  width: 7.4% !important;
+  width: 7.2% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -1932,10 +1939,10 @@ input[type="password"] {
 }
 
 .decor-prop.gh2-starter-jars-bot {
-  left: 8.8% !important;
-  bottom: 31.4% !important;
+  left: 9.8% !important;
+  bottom: 34.4% !important;
   top: auto !important;
-  width: 4.8% !important;
+  width: 4.4% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -1945,10 +1952,10 @@ input[type="password"] {
 .decor-prop.gh2-starter-can-yellow,
 .scene-stage.modular-room-v2 .decor-can,
 .scene-stage.modular-room-v2 .decor-can.gold {
-  left: 14.4% !important;
-  bottom: 31.4% !important;
+  left: 15.0% !important;
+  bottom: 34.4% !important;
   top: auto !important;
-  width: 6.1% !important;
+  width: 5.2% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -1956,10 +1963,10 @@ input[type="password"] {
 }
 
 .decor-prop.gh2-starter-cab-bottom {
-  left: 11.6% !important;
-  bottom: 14.6% !important;
+  left: 22.4% !important;
+  bottom: 16.5% !important;
   top: auto !important;
-  width: 7.4% !important;
+  width: 6.4% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -1967,10 +1974,10 @@ input[type="password"] {
 }
 
 .scene-stage.modular-room-v2 .decor-gh-merchant-clock {
-  left: 14.4% !important;
-  bottom: 47.4% !important;
+  left: 15.4% !important;
+  bottom: 52.8% !important;
   top: auto !important;
-  width: 3.3% !important;
+  width: 2.7% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -1978,21 +1985,21 @@ input[type="password"] {
 }
 
 .decor-prop.gh2-starter-side-pots {
-  left: 62.6% !important;
-  bottom: 29.0% !important;
+  left: 72.2% !important;
+  bottom: 17.0% !important;
   top: auto !important;
-  width: 6.8% !important;
+  width: 6.0% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
-  z-index: 5;
+  z-index: 7;
 }
 
 .decor-prop.gh2-starter-pillows {
-  left: 71.8% !important;
-  bottom: 29.2% !important;
+  left: 74.5% !important;
+  bottom: 30.2% !important;
   top: auto !important;
-  width: 11.4% !important;
+  width: 9.6% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -2000,34 +2007,34 @@ input[type="password"] {
 }
 
 .scene-stage.modular-room-v2 .decor-xmas-tree-gh {
-  left: 53.8% !important;
-  bottom: 29.0% !important;
+  left: 60.5% !important;
+  bottom: 35.5% !important;
   top: auto !important;
-  width: 11.4% !important;
+  width: 12.2% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
   z-index: 6;
-  filter: var(--scene-sprite-filter) drop-shadow(0 4px 6px rgba(68, 44, 24, 0.22)) !important;
+  filter: var(--scene-sprite-filter) drop-shadow(0 4px 6px rgba(74, 52, 34, 0.18)) !important;
 }
 
 .scene-stage.modular-room-v2 .decor-gh-lantern {
-  left: 24.4% !important;
-  bottom: 22.0% !important;
+  left: 28.0% !important;
+  bottom: 22.8% !important;
   top: auto !important;
-  width: 9.2% !important;
+  width: 7.4% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
   z-index: 7;
-  filter: var(--scene-sprite-filter) drop-shadow(0 4px 6px rgba(68, 44, 24, 0.24)) !important;
+  filter: var(--scene-sprite-filter) drop-shadow(0 4px 6px rgba(74, 52, 34, 0.18)) !important;
 }
 
 .scene-stage.modular-room-v2 .decor-vase {
-  left: 26.8% !important;
-  bottom: 35.6% !important;
+  left: 27.6% !important;
+  bottom: 36.2% !important;
   top: auto !important;
-  width: 6.0% !important;
+  width: 5.4% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -2035,22 +2042,22 @@ input[type="password"] {
 }
 
 .scene-stage.modular-room-v2 .decor-gh-catbowls {
-  left: 29.2% !important;
-  bottom: 11.4% !important;
+  left: 31.2% !important;
+  bottom: 13.8% !important;
   top: auto !important;
-  width: 10.2% !important;
+  width: 8.6% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
   z-index: 12;
-  filter: var(--scene-sprite-filter) drop-shadow(0 3px 5px rgba(68, 44, 24, 0.22)) !important;
+  filter: var(--scene-sprite-filter) drop-shadow(0 3px 5px rgba(74, 52, 34, 0.18)) !important;
 }
 
 .scene-stage.modular-room-v2 .decor-gh-scratcher {
-  left: 44.5% !important;
-  bottom: 26.8% !important;
+  left: 44.0% !important;
+  bottom: 25.8% !important;
   top: auto !important;
-  width: 7.4% !important;
+  width: 6.8% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -2058,15 +2065,15 @@ input[type="password"] {
 }
 
 .scene-stage.modular-room-v2 .decor-gh-musicbox {
-  left: 15.9% !important;
-  bottom: 59.6% !important;
+  left: 15.8% !important;
+  bottom: 64.0% !important;
   top: auto !important;
-  width: 5.0% !important;
+  width: 4.8% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
   z-index: 6;
-  filter: var(--scene-sprite-filter) drop-shadow(0 3px 5px rgba(68, 44, 24, 0.22)) !important;
+  filter: var(--scene-sprite-filter) drop-shadow(0 3px 5px rgba(74, 52, 34, 0.18)) !important;
 }
 
 .scene-stage.modular-room-v2 .decor-gh-birdcage {
@@ -2077,39 +2084,40 @@ input[type="password"] {
   height: auto !important;
   transform: none !important;
   z-index: 7;
-  filter: var(--scene-sprite-filter) drop-shadow(0 4px 7px rgba(68, 44, 24, 0.20)) !important;
+  filter: var(--scene-sprite-filter) drop-shadow(0 4px 7px rgba(74, 52, 34, 0.18)) !important;
 }
 
 .decor-prop.room-kitchen-breadbasket {
-  left: 68.0% !important;
-  top: 47.6% !important;
-  bottom: auto !important;
-  width: 7.8% !important;
+  left: 68.5% !important;
+  bottom: 36.8% !important;
+  top: auto !important;
+  width: 7.4% !important;
   height: auto !important;
-  transform: none !important;
-  z-index: 10;
-  filter: var(--scene-sprite-filter) drop-shadow(0 3px 6px rgba(68, 44, 24, 0.22));
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 11;
+  filter: var(--scene-sprite-filter) drop-shadow(0 3px 6px rgba(74, 52, 34, 0.18));
 }
 
 .decor-prop.room-cafe-flowerbasket {
-  left: 51.8% !important;
-  bottom: 48.2% !important;
+  left: 31.2% !important;
+  bottom: 50.2% !important;
   top: auto !important;
   width: 5.4% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
   z-index: 8;
-  filter: var(--scene-sprite-filter) drop-shadow(0 3px 5px rgba(68, 44, 24, 0.20));
+  filter: var(--scene-sprite-filter) drop-shadow(0 3px 5px rgba(74, 52, 34, 0.18));
 }
 
 .scene-stage.modular-room-v2 .decor-xmas-arch-gh,
 .scene-stage.modular-room-v2 .decor-garland,
 .scene-stage.modular-room-v2 .gh2-starter-vines {
-  left: 55% !important;
-  top: 2.2% !important;
+  left: 50% !important;
+  top: 7.8% !important;
   bottom: auto !important;
-  width: 76% !important;
+  width: 78% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   z-index: 10;
@@ -2117,10 +2125,10 @@ input[type="password"] {
 
 .fg-decor-layer .gh2-starter-fg-left {
   position: absolute;
-  left: 5.0%;
-  bottom: -0.5%;
+  left: 4.5%;
+  bottom: 7.5%;
   top: auto;
-  width: 12.2%;
+  width: 9.8%;
   height: auto;
   transform: translateX(-50%);
   transform-origin: bottom center;
@@ -2130,15 +2138,188 @@ input[type="password"] {
 
 .fg-decor-layer .gh2-starter-fg-right {
   position: absolute;
-  left: 94.6%;
-  bottom: -0.5%;
+  left: 95.0%;
+  bottom: 8.5%;
   top: auto;
-  width: 10.6%;
+  width: 9.5%;
   height: auto;
   transform: translateX(-50%);
   transform-origin: bottom center;
   z-index: 16;
   pointer-events: none;
+}
+
+/* ==========================================================================
+   v166 Non-Greenhouse Room Removable Decor Grid Anchors (Ogorod / Kitchen / Cafe)
+   Strict bottom-center anchors calibrated pixel-exact on live 1440x900 Chrome QA!
+   ========================================================================== */
+/* --- Ogorod --- */
+.decor-prop.decor-xmas-arch-og {
+  left: 34.5% !important;
+  top: 12.0% !important;
+  bottom: auto !important;
+  width: 42.0% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  z-index: 10;
+}
+.decor-prop.decor-xmas-tree-og {
+  left: 54.5% !important;
+  bottom: 34.5% !important;
+  top: auto !important;
+  width: 11.2% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 9;
+}
+.decor-prop.decor-xmas-snowman-og {
+  left: 18.0% !important;
+  bottom: 21.0% !important;
+  top: auto !important;
+  width: 11.2% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 10;
+}
+.decor-prop.room-ogorod-lamp {
+  left: 23.0% !important;
+  bottom: 28.5% !important;
+  top: auto !important;
+  width: 5.8% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 8;
+}
+
+/* --- Kitchen --- */
+.decor-prop.decor-xmas-arch-kt {
+  left: 52.0% !important;
+  top: 0.0% !important;
+  bottom: auto !important;
+  width: 84.0% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  z-index: 10;
+}
+.decor-prop.room-kitchen-cakestand {
+  left: 62.5% !important;
+  bottom: 36.2% !important;
+  top: auto !important;
+  width: 7.4% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 11;
+}
+.decor-prop.decor-xmas-gingerbread-kt {
+  left: 74.5% !important;
+  bottom: 37.8% !important;
+  top: auto !important;
+  width: 8.4% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 11;
+}
+.decor-prop.style-prop-kt-porcelain,
+.decor-prop.style-prop-kt-copper {
+  left: 38.2% !important;
+  bottom: 43.0% !important;
+  top: auto !important;
+  width: 9.0% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 10;
+}
+.decor-prop.room-kitchen-catjar {
+  left: 57.5% !important;
+  bottom: 46.5% !important;
+  top: auto !important;
+  width: 4.0% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 10;
+}
+.decor-prop.decor-xmas-nutcracker-kt {
+  left: 64.8% !important;
+  bottom: 46.8% !important;
+  top: auto !important;
+  width: 3.1% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 10;
+}
+
+/* --- Cafe --- */
+.decor-prop.decor-xmas-arch-cf {
+  left: 46.0% !important;
+  top: 1.8% !important;
+  bottom: auto !important;
+  width: 74.0% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  z-index: 10;
+}
+.decor-prop.decor-xmas-tree-cf {
+  left: 8.8% !important;
+  bottom: 16.5% !important;
+  top: auto !important;
+  width: 12.2% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 11;
+}
+.decor-prop.decor-xmas-nutcracker-cf {
+  left: 25.4% !important;
+  bottom: 56.2% !important;
+  top: auto !important;
+  width: 3.6% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 10;
+}
+.decor-prop.decor-xmas-figurines-cf {
+  left: 53.5% !important;
+  bottom: 50.5% !important;
+  top: auto !important;
+  width: 5.5% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 9;
+}
+.decor-prop.room-cafe-lamp {
+  left: 15.2% !important;
+  bottom: 41.2% !important;
+  top: auto !important;
+  width: 8.6% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 10;
+}
+.decor-prop.room-cafe-cathouse {
+  left: 34.0% !important;
+  bottom: 13.0% !important;
+  top: auto !important;
+  width: 10.6% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 10;
+}
+
+/* Visitor banner safely tucked beneath top HUD pills */
+.cafe-visitor-banner {
+  top: 66px !important;
 }
 
 /* Deep Cozy Indigo Starry Night Outside Panorama (Warm Indoor Lamps vs Cool Starry Outdoors!) */
