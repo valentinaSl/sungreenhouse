@@ -1387,31 +1387,31 @@
   // Flat straight-on empty rooms + transparent seasonal window views (v168!)
   const ROOM_BACKGROUNDS = {
     greenhouse: [
-      { id: 'sky',     name: 'Чистое голубое небо', icon: '☁️', price: 0, img: './assets/gh2/out-sky-morning.jpg?v=168', desc: 'Мягкое чистое голубое небо за прозрачными стёклами.' },
-      { id: 'default', name: 'Солнечное лето', icon: '☀️', price: 0, img: './assets/gh2/out-summer-morning.jpg?v=168', desc: 'Базовый летний вид на зелёный цветущий сад.' },
-      { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 380, img: './assets/gh2/out-sakura-morning.jpg?v=168', desc: 'За всеми арками пышно цветёт розовая сакура.' },
-      { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 420, img: './assets/gh2/out-rain-morning.jpg?v=168', desc: 'Мягкий дождь и влажный изумрудный сад за окнами.' },
-      { id: 'winter',  name: 'Зимняя сказка',   icon: '❄️', price: 460, img: './assets/gh2/out-winter-morning.jpg?v=168', desc: 'Заснеженные ели и зимнее небо за окнами.' }
+      { id: 'sky',     name: 'Чистое голубое небо', icon: '☁️', price: 0, img: './assets/gh2/out-sky-morning.jpg?v=169', desc: 'Мягкое чистое голубое небо за прозрачными стёклами.' },
+      { id: 'default', name: 'Солнечное лето', icon: '☀️', price: 0, img: './assets/gh2/out-summer-morning.jpg?v=169', desc: 'Базовый летний вид на зелёный цветущий сад.' },
+      { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 0, img: './assets/gh2/out-sakura-morning.jpg?v=169', desc: 'За всеми арками пышно цветёт розовая сакура.' },
+      { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 0, img: './assets/gh2/out-rain-morning.jpg?v=169', desc: 'Мягкий дождь и влажный изумрудный сад за окнами.' },
+      { id: 'winter',  name: 'Зимняя сказка',   icon: '❄️', price: 0, img: './assets/gh2/out-winter-morning.jpg?v=169', desc: 'Заснеженные ели и зимнее небо за окнами.' }
     ],
     cafe: [
-      { id: 'sky',     name: 'Чистое небо',     icon: '☁️', price: 0, img: './assets/gh2/out-sky-morning.jpg?v=168', desc: 'Чистое светлое небо за арочными окнами кафе.' },
-      { id: 'default', name: 'Летнее кафе',     icon: '☀️', price: 0, img: './assets/gh2/out-summer-morning.jpg?v=168', desc: 'Солнечный летний сад за арочными окнами кафе.' },
-      { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 390, img: './assets/gh2/out-sakura-morning.jpg?v=168', desc: 'За всеми арочными окнами цветёт розовая сакура.' },
-      { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 430, img: './assets/gh2/out-rain-morning.jpg?v=168', desc: 'Уютный дождик за арочными окнами кофейни.' },
-      { id: 'winter',  name: 'Зимняя сказка',   icon: '❄️', price: 450, img: './assets/gh2/out-winter-morning.jpg?v=168', desc: 'Заснеженные ели и падающий снег за окнами.' }
+      { id: 'sky',     name: 'Чистое небо',     icon: '☁️', price: 0, img: './assets/gh2/out-sky-morning.jpg?v=169', desc: 'Чистое светлое небо за арочными окнами кафе.' },
+      { id: 'default', name: 'Летнее кафе',     icon: '☀️', price: 0, img: './assets/gh2/out-summer-morning.jpg?v=169', desc: 'Солнечный летний сад за арочными окнами кафе.' },
+      { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 0, img: './assets/gh2/out-sakura-morning.jpg?v=169', desc: 'За всеми арочными окнами цветёт розовая сакура.' },
+      { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 0, img: './assets/gh2/out-rain-morning.jpg?v=169', desc: 'Уютный дождик за арочными окнами кофейни.' },
+      { id: 'winter',  name: 'Зимняя сказка',   icon: '❄️', price: 0, img: './assets/gh2/out-winter-morning.jpg?v=169', desc: 'Заснеженные ели и падающий снег за окнами.' }
     ],
     kitchen: [
-      { id: 'sky',     name: 'Чистое небо',     icon: '☁️', price: 0, img: './assets/gh2/out-sky-morning.jpg?v=168', desc: 'Светлое небо за кухонным окном.' },
-      { id: 'default', name: 'Утренняя кухня',  icon: '☀️', price: 0, img: './assets/gh2/out-summer-morning.jpg?v=168', desc: 'Светлый летний сад за кухонным окном.' },
-      { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 380, img: './assets/gh2/out-sakura-morning.jpg?v=168', desc: 'Розовые ветки сакуры за кухонным окном.' },
-      { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 410, img: './assets/gh2/out-rain-morning.jpg?v=168', desc: 'Тихий дождь за окном кухни.' },
-      { id: 'winter',  name: 'Зимняя пекарня',  icon: '❄️', price: 390, img: './assets/gh2/out-winter-morning.jpg?v=168', desc: 'Живой снегопад и заснеженные ёлки за окном.' }
+      { id: 'sky',     name: 'Чистое небо',     icon: '☁️', price: 0, img: './assets/gh2/out-sky-morning.jpg?v=169', desc: 'Светлое небо за кухонным окном.' },
+      { id: 'default', name: 'Утренняя кухня',  icon: '☀️', price: 0, img: './assets/gh2/out-summer-morning.jpg?v=169', desc: 'Светлый летний сад за кухонным окном.' },
+      { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 0, img: './assets/gh2/out-sakura-morning.jpg?v=169', desc: 'Розовые ветки сакуры за кухонным окном.' },
+      { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 0, img: './assets/gh2/out-rain-morning.jpg?v=169', desc: 'Тихий дождь за окном кухни.' },
+      { id: 'winter',  name: 'Зимняя пекарня',  icon: '❄️', price: 0, img: './assets/gh2/out-winter-morning.jpg?v=169', desc: 'Живой снегопад и заснеженные ёлки за окном.' }
     ],
     ogorod: [
-      { id: 'default', name: 'Солнечный огород', icon: '☀️', price: 0, img: './assets/flat/shell-ogorod-summer.jpg?v=168', desc: 'Тёплый летний пустой двор с оранжереей.' },
-      { id: 'sakura',  name: 'Цветение сакуры',  icon: '🌸', price: 380, img: './assets/flat/shell-ogorod-sakura.jpg?v=168', desc: 'Сад в цветущей розовой сакуре и лепестках.' },
-      { id: 'rain',    name: 'Дождливый уют',    icon: '🌧️', price: 410, img: './assets/flat/shell-ogorod-rain.jpg?v=168', desc: 'Тихий дождик, влажная дорожка и уютная оранжерея.' },
-      { id: 'winter',  name: 'Зимний огород',    icon: '❄️', price: 440, img: './assets/flat/shell-ogorod-winter.jpg?v=168', desc: 'Пушистый снег на крыше оранжереи и чистой лужайке.' }
+      { id: 'default', name: 'Солнечный огород', icon: '☀️', price: 0, img: './assets/flat/shell-ogorod-summer.jpg?v=169', desc: 'Тёплый летний пустой двор с оранжереей.' },
+      { id: 'sakura',  name: 'Цветение сакуры',  icon: '🌸', price: 0, img: './assets/flat/shell-ogorod-sakura.jpg?v=169', desc: 'Сад в цветущей розовой сакуре и лепестках.' },
+      { id: 'rain',    name: 'Дождливый уют',    icon: '🌧️', price: 0, img: './assets/flat/shell-ogorod-rain.jpg?v=169', desc: 'Тихий дождик, влажная дорожка и уютная оранжерея.' },
+      { id: 'winter',  name: 'Зимний огород',    icon: '❄️', price: 0, img: './assets/flat/shell-ogorod-winter.jpg?v=169', desc: 'Пушистый снег на крыше оранжереи и чистой лужайке.' }
     ]
   };
 
@@ -2020,9 +2020,9 @@
       role: 'Сонный студент-инженер',
       minLevel: 1,
       tipBonus: 0,
-      img: './assets/guest-student.png?v=90',
-      fullImg: './assets/guest-student-full.png?v=90',
-      seatedImg: './assets/guest-student-seated.png?v=102',
+      img: './assets/guest-student.png?v=169',
+      fullImg: './assets/guest-student-full.png?v=169',
+      seatedImg: './assets/guest-student-seated.png?v=169',
       favDishes: ['lavTea', 'berryTart', 'tomatoSoup', 'chamomileTea', 'peonyJam', 'lavenderScone', 'pumpkinSoup'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
@@ -2038,9 +2038,9 @@
       role: 'Художница в розовом берете',
       minLevel: 1,
       tipBonus: 0,
-      img: './assets/guest-artist.png?v=90',
-      fullImg: './assets/guest-artist-full.png?v=90',
-      seatedImg: './assets/guest-artist-seated.png?v=102',
+      img: './assets/guest-artist.png?v=169',
+      fullImg: './assets/guest-artist-full.png?v=169',
+      seatedImg: './assets/guest-artist-seated.png?v=169',
       favDishes: ['berryTart', 'lavTea', 'lemonCake', 'peonyJam', 'sakuraMochi', 'rainbowLatte', 'lavenderScone'],
       favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
       quotes: [
@@ -2056,9 +2056,9 @@
       role: 'Бабушка-ботаник (+15% чаевых)',
       minLevel: 2,
       tipBonus: 0.15,
-      img: './assets/guest-granny.png?v=90',
-      fullImg: './assets/guest-granny-full.png?v=90',
-      seatedImg: './assets/guest-granny-seated.png?v=102',
+      img: './assets/guest-granny.png?v=169',
+      fullImg: './assets/guest-granny-full.png?v=169',
+      seatedImg: './assets/guest-granny-seated.png?v=169',
       favDishes: ['lavTea', 'tomatoSoup', 'peachPie', 'chamomileTea', 'peonyJam', 'lotusPudding', 'pumpkinSoup'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
@@ -2073,9 +2073,9 @@
       role: 'VIP-гость · инди-музыкант (+30% чаевых)',
       minLevel: 4,
       tipBonus: 0.30,
-      img: './assets/guest-musician.png?v=90',
-      fullImg: './assets/guest-musician-full.png?v=90',
-      seatedImg: './assets/guest-musician-seated.png?v=99',
+      img: './assets/guest-musician.png?v=169',
+      fullImg: './assets/guest-musician-full.png?v=169',
+      seatedImg: './assets/guest-musician-seated.png?v=169',
       favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie', 'sakuraMochi', 'lotusPudding', 'rainbowLatte', 'lavenderScone'],
       favBouquets: ['summerMeadow', 'sakuraSpark', 'peonyMorning'],
       quotes: [
@@ -2091,9 +2091,9 @@
       role: 'VIP-гость · звёздный астролог (+50% чаевых)',
       minLevel: 6,
       tipBonus: 0.50,
-      img: './assets/guest-astrologer.png?v=90',
-      fullImg: './assets/guest-astrologer-full.png?v=90',
-      seatedImg: './assets/guest-astrologer-seated.png?v=102',
+      img: './assets/guest-astrologer.png?v=169',
+      fullImg: './assets/guest-astrologer-full.png?v=169',
+      seatedImg: './assets/guest-astrologer-seated.png?v=169',
       favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup', 'starTart', 'lotusPudding', 'rainbowLatte', 'pumpkinSoup'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
@@ -8680,7 +8680,7 @@
   function refreshGameplayForMovedKey(zone, key) {
     if (zone === 'greenhouse' && key === 'gh_table') renderPlanters();
     if (zone === 'ogorod' && (key === 'og_bed_1' || key === 'og_bed_2')) renderRoomScene('ogorod');
-    if (zone === 'kitchen' && key === 'kt_stove') renderRoomScene('kitchen');
+    if (zone === 'kitchen' && (key === 'kt_stove' || key === 'kt_kettle' || key === 'kt_pot')) renderRoomScene('kitchen');
     if (zone === 'cafe' && (key === 'cf_display_case' || key === 'cf_chalkboard' || key.startsWith('cf_chair_'))) {
       renderRoomScene('cafe');
     }
@@ -8837,7 +8837,11 @@
     const tr = map[selectedEditKey] || {};
     const rot = tr.rotate || 0;
     const scPct = Math.round((tr.scale || 1) * 100);
-    const canRemove = selectedEditKey !== 'hero_avatar' && !selectedEditKey.startsWith('cat_');
+    const canRemove = selectedEditKey !== 'hero_avatar'
+      && !selectedEditKey.startsWith('cat_')
+      && !selectedEditKey.startsWith('pot_slot_')
+      && !selectedEditKey.startsWith('og_slot_')
+      && !selectedEditKey.startsWith('kt_station_');
     bar.hidden = false;
     bar.innerHTML = `
       <span class="layout-fb-label">${label} · ${scPct}%${rot ? ` · ${rot}°` : ''}</span>
@@ -8946,7 +8950,7 @@
       try { item.setPointerCapture(e.pointerId); } catch (_) {}
     });
 
-    sceneStageEl.addEventListener('pointermove', (e) => {
+    window.addEventListener('pointermove', (e) => {
       if (!drag || e.pointerId !== drag.pointerId) return;
       const dxPct = ((e.clientX - drag.startX) / drag.stRect.width) * 100;
       const dyPct = ((drag.startY - e.clientY) / drag.stRect.height) * 100;
@@ -8969,8 +8973,8 @@
       }
       drag = null;
     };
-    sceneStageEl.addEventListener('pointerup', endDrag);
-    sceneStageEl.addEventListener('pointercancel', endDrag);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
 
     window.addEventListener('keydown', (e) => {
       if (activeDrawer !== 'layout' || !selectedEditKey) return;
@@ -11086,6 +11090,7 @@
           `;
           slot.querySelector('button').addEventListener('click', (e) => {
             e.stopPropagation();
+            if (activeDrawer === 'layout') return;
             openGardenBedPopover(idx, slot);
           });
         } else {
@@ -11112,10 +11117,12 @@
           `;
           slot.addEventListener('click', (e) => {
             e.stopPropagation();
+            if (activeDrawer === 'layout') return;
             if (bed.progress >= 1) harvestGardenBed(idx);
             else inspectGrowingGardenBed(idx, slot);
           });
         }
+        registerEditableProp(slot, 'ogorod', `og_slot_${idx}`, `🌱 Лунка ${idx + 1}`);
         roomLayerEl.appendChild(slot);
       });
       return;
@@ -11291,34 +11298,43 @@
         spot.type = 'button';
         spot.className = `stove-hotspot station-${stId}${busyList.length > 0 ? (done ? ' ready' : ' cooking') : ''}${stirReady ? ' stir-ready' : ''}`;
         spot.dataset.stationId = stId;
-        const hasStove = isSandboxPlaced('kitchen', 'kt_stove');
-        const stoveBox = hasStove ? getSandboxItemBox('kitchen', 'kt_stove') : null;
-        if (stoveBox) {
-          const sw = stoveBox.w * stoveBox.scale;
-          const sh = (sw / 0.724) * 1.778;
-          const topPct = 100 - stoveBox.bottom - sh;
-          if (stId === 'kettle') {
-            spot.style.left = `${(stoveBox.left - sw * 0.48).toFixed(2)}%`;
-            spot.style.top = `${Math.max(12, topPct - 6).toFixed(2)}%`;
-            spot.style.width = `${(sw * 0.5).toFixed(2)}%`;
-            spot.style.height = '11%';
-          } else if (stId === 'pot') {
-            spot.style.left = `${(stoveBox.left + sw * 0.02).toFixed(2)}%`;
-            spot.style.top = `${Math.max(12, topPct - 6).toFixed(2)}%`;
-            spot.style.width = `${(sw * 0.5).toFixed(2)}%`;
-            spot.style.height = '11%';
+        const stoveBox = isSandboxPlaced('kitchen', 'kt_stove') ? getSandboxItemBox('kitchen', 'kt_stove') : null;
+        const kettleBox = isSandboxPlaced('kitchen', 'kt_kettle') ? getSandboxItemBox('kitchen', 'kt_kettle') : null;
+        const potBox = isSandboxPlaced('kitchen', 'kt_pot') ? getSandboxItemBox('kitchen', 'kt_pot') : null;
+        spot.style.top = 'auto';
+        spot.style.width = 'auto';
+        spot.style.height = 'auto';
+        spot.style.transform = 'translateX(-50%)';
+        if (stId === 'kettle') {
+          if (kettleBox) {
+            spot.style.left = `${(kettleBox.left - 1.8).toFixed(2)}%`;
+            spot.style.bottom = `${Math.min(88, kettleBox.bottom + 8.5).toFixed(2)}%`;
+          } else if (stoveBox) {
+            spot.style.left = `${(stoveBox.left - stoveBox.w * stoveBox.scale * 0.36).toFixed(2)}%`;
+            spot.style.bottom = `${Math.min(88, stoveBox.bottom + 27).toFixed(2)}%`;
           } else {
-            spot.style.left = `${(stoveBox.left - sw * 0.44).toFixed(2)}%`;
-            spot.style.top = `${(topPct + sh * 0.46).toFixed(2)}%`;
-            spot.style.width = `${(sw * 0.88).toFixed(2)}%`;
-            spot.style.height = `${(sh * 0.46).toFixed(2)}%`;
+            spot.style.left = '22%';
+            spot.style.bottom = '16%';
+          }
+        } else if (stId === 'pot') {
+          if (potBox) {
+            spot.style.left = `${(potBox.left + 2.2).toFixed(2)}%`;
+            spot.style.bottom = `${Math.min(88, potBox.bottom + 8.5).toFixed(2)}%`;
+          } else if (stoveBox) {
+            spot.style.left = `${(stoveBox.left + stoveBox.w * stoveBox.scale * 0.36).toFixed(2)}%`;
+            spot.style.bottom = `${Math.min(88, stoveBox.bottom + 27).toFixed(2)}%`;
+          } else {
+            spot.style.left = '38%';
+            spot.style.bottom = '16%';
           }
         } else {
-          const idxSt = STOVE_ORDER.indexOf(stId);
-          spot.style.left = `${(12 + idxSt * 13).toFixed(1)}%`;
-          spot.style.top = '78%';
-          spot.style.width = '11.5%';
-          spot.style.height = '7.5%';
+          if (stoveBox) {
+            spot.style.left = `${stoveBox.left.toFixed(2)}%`;
+            spot.style.bottom = `${Math.max(8, stoveBox.bottom + 5).toFixed(2)}%`;
+          } else {
+            spot.style.left = '54%';
+            spot.style.bottom = '16%';
+          }
         }
         spot.title = activeRecipe
           ? (done ? `Забрать: ${activeRecipe.name}${capSuffix}` : (stirReady ? `Помешать: ${activeRecipe.name}${capSuffix}` : `${activeRecipe.name} готовится${capSuffix}`))
@@ -11350,7 +11366,7 @@
         spot.innerHTML = `${steamHtml}${pillHtml}`;
 
         spot.addEventListener('click', () => {
-          if (isShopPreviewActive()) return;
+          if (activeDrawer === 'layout' || isShopPreviewActive()) return;
           if (cap === 1 && activeRecipe && done) {
             collectKitchenSlot(primaryEntry.queueIdx);
           } else if (cap === 1 && activeRecipe && stirReady) {
@@ -11360,6 +11376,7 @@
             openCookingField({ station: stId, mode: 'pick' });
           }
         });
+        registerEditableProp(spot, 'kitchen', `kt_station_${stId}`, `${st.emoji} ${st.name}`);
         roomLayerEl.appendChild(spot);
       });
 
@@ -11370,7 +11387,7 @@
     if (zone === 'cafe') {
       const tableCount = ensureCafeSeatsSynced();
 
-      // Interactive Café Daily Board hotspot (follows cf_chalkboard when placed, or sits neatly top-left when empty!)
+      // Interactive Café Daily Board hotspot: ONLY active as a clean invisible hitbox on placed cf_chalkboard (no ugly floating pill on empty wall — Gazette is also right inside Журнал -> Гости!)
       const nowCafe = Date.now();
       const dodIdCafe = getTodayDishOfDayId(nowCafe);
       const dodObjCafe = KITCHEN_RECIPES[dodIdCafe];
@@ -11378,11 +11395,11 @@
       const weekendCafe = isWeekendNow(nowCafe);
       const hasChalk = isSandboxPlaced('cafe', 'cf_chalkboard');
       const chalkBox = hasChalk ? getSandboxItemBox('cafe', 'cf_chalkboard') : null;
-      const boardBtn = document.createElement('button');
-      boardBtn.type = 'button';
-      boardBtn.className = `cafe-daily-board-hotspot${weekendCafe ? ' has-merchant' : ''}${hasChalk ? ' is-on-chalk' : ' is-floating-pill'}`;
-      boardBtn.id = 'cafeDailyBoardBtn';
       if (chalkBox) {
+        const boardBtn = document.createElement('button');
+        boardBtn.type = 'button';
+        boardBtn.className = `cafe-daily-board-hotspot is-on-chalk${weekendCafe ? ' has-merchant' : ''}`;
+        boardBtn.id = 'cafeDailyBoardBtn';
         const cw = chalkBox.w * chalkBox.scale;
         const ch = (cw / 0.653) * 1.778;
         boardBtn.style.left = `${chalkBox.left.toFixed(2)}%`;
@@ -11391,22 +11408,17 @@
         boardBtn.style.width = `${cw.toFixed(2)}%`;
         boardBtn.style.height = `${ch.toFixed(2)}%`;
         boardBtn.style.transform = 'translateX(-50%)';
-      } else {
-        boardBtn.style.left = '8.5%';
-        boardBtn.style.top = '18.5%';
-        boardBtn.style.width = 'auto';
-        boardBtn.style.height = 'auto';
+        boardBtn.title = weekendCafe
+          ? `Вестник оранжереи · Блюдо дня: ${dodObjCafe?.name || 'Чай'} · 🧳 Бродячий торговец в гостях!`
+          : `Вестник оранжереи · Блюдо дня: ${dodObjCafe?.name || 'Чай'} · ${themeCafe.name}`;
+        boardBtn.innerHTML = weekendCafe ? '<span class="cafe-board-pill">🧳 Торговец!</span>' : '';
+        boardBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (activeDrawer === 'layout') return;
+          openCafeBoardModal(weekendCafe ? 'merchant' : 'today');
+        });
+        roomLayerEl.appendChild(boardBtn);
       }
-      boardBtn.title = weekendCafe
-        ? `Меловая доска кафе · Блюдо дня: ${dodObjCafe?.name || 'Чай'} · 🧳 Бродячий торговец сегодня в гостях!`
-        : `Меловая доска кафе · Блюдо дня: ${dodObjCafe?.name || 'Чай'} · ${themeCafe.name}`;
-      boardBtn.innerHTML = `<span class="cafe-board-pill">${weekendCafe ? '🧳 Торговец!' : `📋 ${themeCafe.short}`}</span>`;
-      boardBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (activeDrawer === 'layout') return;
-        openCafeBoardModal(weekendCafe ? 'merchant' : 'today');
-      });
-      roomLayerEl.appendChild(boardBtn);
 
       // 0. Bakery Display Showcase — follows cf_display_case cleanly whenever placed!
       const showcaseDishes = Object.entries(state.dishes || {})
@@ -11484,14 +11496,16 @@
         wrap.dataset.seatIdx = String(idx);
         if (chairBox) {
           wrap.style.left = `${chairBox.left.toFixed(2)}%`;
-          wrap.style.bottom = `${(chairBox.bottom + 2.2).toFixed(2)}%`;
-          wrap.style.width = `${(9.6 * chairBox.scale).toFixed(2)}%`;
+          wrap.style.bottom = `${(chairBox.bottom + 1.4).toFixed(2)}%`;
+          wrap.style.width = `${(7.3 * chairBox.scale).toFixed(2)}%`;
+          wrap.style.height = 'auto';
           wrap.style.zIndex = String((chairBox.z || 8) + 2);
         } else {
           const fl = fallbackFloorSeats[idx];
           wrap.style.left = `${fl.left}%`;
           wrap.style.bottom = `${fl.bottom}%`;
-          wrap.style.width = '11.4%';
+          wrap.style.width = 'auto';
+          wrap.style.height = '35.2%';
           wrap.style.zIndex = '11';
         }
 
@@ -11809,6 +11823,7 @@
         }
         slot.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (activeDrawer === 'layout') return;
           openPotPopover(idx, slot);
         });
       } else {
@@ -11862,6 +11877,7 @@
 
         slot.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (activeDrawer === 'layout') return;
           closePotPopover();
           if (pot.progress >= 1) {
             harvestPot(idx);
@@ -11871,6 +11887,7 @@
         });
       }
 
+      registerEditableProp(slot, 'greenhouse', `pot_slot_${idx}`, `🪴 Горшок ${idx + 1}`);
       plantersLayerEl.appendChild(slot);
     });
   }
@@ -12667,12 +12684,13 @@
 
     potPopoverEl.hidden = false;
     const rect = slotEl.getBoundingClientRect();
-    const popW = 320;
-    const popH = potPopoverEl.offsetHeight || 260;
+    const popW = potPopoverEl.offsetWidth || 348;
+    const popH = Math.min(potPopoverEl.offsetHeight || 420, Math.round(window.innerHeight * 0.72));
     const left = Math.max(16, Math.min(window.innerWidth - popW - 16, rect.left + rect.width / 2 - popW / 2));
-    const top = Math.max(82, rect.top - popH - 12);
-    potPopoverEl.style.left = `${left}px`;
-    potPopoverEl.style.top = `${top}px`;
+    let top = rect.top - popH - 12;
+    if (top < 108) top = Math.min(window.innerHeight - popH - 18, Math.max(108, rect.bottom + 10));
+    potPopoverEl.style.left = `${Math.round(left)}px`;
+    potPopoverEl.style.top = `${Math.round(top)}px`;
   }
 
   function openPotPopover(potIdx, slotEl) {
@@ -12695,12 +12713,13 @@
 
     potPopoverEl.hidden = false;
     const rect = slotEl.getBoundingClientRect();
-    const popW = 310;
-    const popH = potPopoverEl.offsetHeight || 260;
+    const popW = potPopoverEl.offsetWidth || 348;
+    const popH = Math.min(potPopoverEl.offsetHeight || 420, Math.round(window.innerHeight * 0.72));
     const left = Math.max(16, Math.min(window.innerWidth - popW - 16, rect.left + rect.width / 2 - popW / 2));
-    const top = Math.max(82, rect.top - popH - 12);
-    potPopoverEl.style.left = `${left}px`;
-    potPopoverEl.style.top = `${top}px`;
+    let top = rect.top - popH - 12;
+    if (top < 108) top = Math.min(window.innerHeight - popH - 18, Math.max(108, rect.bottom + 10));
+    potPopoverEl.style.left = `${Math.round(left)}px`;
+    potPopoverEl.style.top = `${Math.round(top)}px`;
   }
 
   function closePotPopover() {
@@ -15041,6 +15060,27 @@
       intro.textContent = `В Кафешке гости заказывают блюда и чай с 🍲 Кухни и заходят погладить котиков 🐾 (кафешка открыта и днём, и в Звёздную ночь!). Обслужено гостей: ${state.cafe.totalServed || 0}.`;
       drawerBodyEl.appendChild(intro);
 
+      // Clean home for «Вестник оранжереи» (Dish of the Day, Theme & Weekend Merchant — no ugly floating wall pill!)
+      const gazetteNow = Date.now();
+      const gazetteTheme = getTodayCafeTheme(gazetteNow);
+      const gazetteDod = KITCHEN_RECIPES[getTodayDishOfDayId(gazetteNow)];
+      const gazetteWknd = isWeekendNow(gazetteNow);
+      const gazetteBtn = document.createElement('button');
+      gazetteBtn.type = 'button';
+      gazetteBtn.className = 'item-card gazette-shortcut-card';
+      gazetteBtn.innerHTML = `
+        <div class="item-thumb" style="font-size:24px">${gazetteWknd ? '🧳' : '📰'}</div>
+        <div class="item-meta" style="text-align:left">
+          <div class="item-title">Вестник оранжереи ${gazetteWknd ? '· Торговец здесь!' : ''}</div>
+          <div class="item-desc">Блюдо дня: ${escapeHtml(gazetteDod?.name || 'Чай')} · ${escapeHtml(gazetteTheme.name)}</div>
+        </div>
+      `;
+      gazetteBtn.addEventListener('click', () => {
+        closeDrawer();
+        openCafeBoardModal(gazetteWknd ? 'merchant' : 'today');
+      });
+      drawerBodyEl.appendChild(gazetteBtn);
+
       // Show live table status (guest or cooldown pause between visits)
       const cafeTableCount = ensureCafeSeatsSynced();
       const hTables = document.createElement('div');
@@ -15391,6 +15431,7 @@
             state.roomBackgrounds[zone] = bg.id;
             SFX.plant();
             renderDecor(zone);
+            renderHud();
             renderDrawerContent();
             saveState();
           });
@@ -15497,8 +15538,21 @@
         });
       }
       if (shopCards.length > 0) {
-        renderSandboxGrid('✨ Купленный декор', shopCards);
+        renderSandboxGrid('✨ Купленный декор и праздники', shopCards);
       }
+      const goShopWrap = document.createElement('div');
+      goShopWrap.style.cssText = 'margin-top:8px;';
+      const goShopBtn = document.createElement('button');
+      goShopBtn.type = 'button';
+      goShopBtn.className = 'btn-soft small';
+      goShopBtn.style.width = '100%';
+      goShopBtn.textContent = '🛍 Открыть Магазин (ёлочки, сезоны и декор)';
+      goShopBtn.addEventListener('click', () => {
+        activeShopRoom = zone;
+        openDrawer('shop');
+      });
+      goShopWrap.appendChild(goShopBtn);
+      drawerBodyEl.appendChild(goShopWrap);
       return;
     }
 

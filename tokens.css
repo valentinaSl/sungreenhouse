@@ -89,8 +89,8 @@
   /* --- Typography --- */
   --font-ui: 'Excalifont', 'Shantell Sans', cursive, sans-serif;
   --font-ui-bold: 'Shantell Sans', 'Excalifont', cursive, sans-serif;
-  --font-display: 'Fet', 'Sacramento Cyrillic', cursive;
-  --font-postcard: 'Sacramento Cyrillic', 'Fet', cursive;
+  --font-display: 'Shantell Sans', 'Excalifont', cursive, sans-serif;
+  --font-postcard: 'Shantell Sans', 'Excalifont', cursive, sans-serif;
 
   /* --- Warm Ink (Never pure #000000) --- */
   --ink-primary: #4A3525;

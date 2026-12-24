@@ -108,21 +108,21 @@ button, input, select, textarea {
   pointer-events: auto;
 }
 
-/* Top-Left Wooden Weather & Level Plaque (hud-weather-plaque.png: 421x199) */
+/* Top-Left Wooden Weather & Level Plaque (hud-weather-plaque.png: 421x199, top ~20% is sprout air!) */
 .brand-badge,
 .brand-badge-btn {
-  background: url('./assets/ui/hud-weather-plaque.png?v=163') center / 100% 100% no-repeat !important;
+  background: url('./assets/ui/hud-weather-plaque.png?v=169') center / 100% 100% no-repeat !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   filter: drop-shadow(0 5px 10px rgba(54, 34, 18, 0.26));
-  width: 262px;
-  height: 98px;
-  min-height: 98px;
-  padding: 12px 20px 12px 10px;
+  width: 288px;
+  height: 104px;
+  min-height: 104px;
+  padding: 25px 24px 10px 14px;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   position: relative;
   transition: transform 0.14s ease, filter 0.15s ease;
 }
@@ -137,14 +137,14 @@ button, input, select, textarea {
 }
 
 .brand-circle-slot {
-  width: 68px;
-  height: 64px;
+  width: 72px;
+  height: 66px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: 2px;
-  margin-left: 2px;
+  margin-left: 4px;
 }
 
 .brand-icon {
@@ -157,7 +157,7 @@ button, input, select, textarea {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  padding: 2px 4px 0 14px;
+  padding: 4px 6px 0 16px;
   flex: 1;
   min-width: 0;
   display: flex;
@@ -176,9 +176,10 @@ button, input, select, textarea {
 
 .hud-season-pill {
   font-family: var(--font-ui-bold);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  color: var(--ink-primary);
+  line-height: 1.15;
+  color: #3E2818;
   background: transparent !important;
   border: none !important;
   padding: 0;
@@ -196,23 +197,24 @@ button, input, select, textarea {
 }
 
 .level-pill {
-  background: rgba(245, 200, 118, 0.55);
+  background: rgba(246, 206, 126, 0.72);
   border: 1.4px solid var(--line-cocoa-mid);
-  color: var(--ink-primary);
+  color: #3E2818;
   font-family: var(--font-ui-bold);
   font-weight: 700;
-  font-size: 10.5px;
+  font-size: 10px;
+  line-height: 1.2;
   border-radius: var(--radius-pill);
-  padding: 0px 6px;
+  padding: 1px 6px;
   white-space: nowrap;
 }
 
 .xp-track {
-  background: rgba(164, 126, 86, 0.28);
+  background: rgba(164, 126, 86, 0.30);
   border: 1.2px solid var(--line-cocoa-mid);
   height: 7px;
   flex: 1;
-  min-width: 36px;
+  min-width: 34px;
   border-radius: var(--radius-pill);
 }
 
@@ -222,8 +224,10 @@ button, input, select, textarea {
 }
 
 .xp-text {
+  font-family: var(--font-ui-bold);
   font-size: 9.5px;
-  color: var(--ink-secondary);
+  font-weight: 700;
+  color: #5C412C;
   white-space: nowrap;
 }
 
@@ -953,10 +957,10 @@ button, input, select, textarea {
 }
 
 .drawer-header h2 {
-  font-family: var(--font-display);
-  font-size: 29px;
-  font-weight: 400;
-  line-height: 1.05;
+  font-family: var(--font-ui-bold);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
   color: var(--ink-primary);
   margin: 0;
   white-space: nowrap;
@@ -1026,11 +1030,11 @@ button, input, select, textarea {
   border-radius: 99px;
 }
 
-/* Single-Column Compact Side Panel ONLY during Furniture Layout Editing (so room stays visible!) */
+/* Single-Column Crisp Unstretched Graph-Paper Wooden Panel ONLY during Furniture Layout Editing */
 .app-shell.layout-editing .side-drawer.field-journal-drawer {
-  inset: 96px 14px 102px auto !important;
+  inset: 104px 14px 108px auto !important;
   left: auto !important;
-  width: 390px !important;
+  width: 392px !important;
   height: auto !important;
   padding: 0 !important;
   background: transparent !important;
@@ -1041,7 +1045,16 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   aspect-ratio: auto;
-  background: url('./assets/ui/paper-popup-floral.png?v=163') center / 100% 100% no-repeat;
+  background-color: #FFFBF2 !important;
+  background-image:
+    linear-gradient(to right, rgba(196, 170, 140, 0.20) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 170, 140, 0.20) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+  border: 3px solid #966B47 !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 3px #EDE0C8, 0 18px 40px rgba(46, 28, 14, 0.34) !important;
+  filter: none !important;
+  overflow: hidden !important;
 }
 
 .app-shell.layout-editing .journal-ribbon-tabs {
@@ -1049,16 +1062,38 @@ button, input, select, textarea {
 }
 
 .app-shell.layout-editing .journal-page-shell {
-  left: 9%;
-  right: 9%;
-  top: 5%;
-  bottom: 9%;
+  inset: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+}
+
+.app-shell.layout-editing .drawer-header {
+  background: linear-gradient(180deg, #FCE3CF 0%, #F7D4BA 100%) !important;
+  border-bottom: 2px dashed rgba(150, 107, 71, 0.42) !important;
+  padding: 11px 14px !important;
+  gap: 8px;
 }
 
 .app-shell.layout-editing .journal-header-title {
   padding-left: 0;
-  max-width: 100%;
-  margin: 0 auto;
+  max-width: calc(100% - 46px);
+  margin: 0;
+}
+
+.app-shell.layout-editing .drawer-header h2 {
+  font-family: var(--font-ui-bold) !important;
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  color: #462D1B;
+}
+
+.app-shell.layout-editing .drawer-close {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
 }
 
 .app-shell.layout-editing .journal-kicker {
@@ -1068,7 +1103,15 @@ button, input, select, textarea {
 .app-shell.layout-editing .drawer-body {
   display: block;
   overflow-y: auto;
-  padding: 28px 6px 10px !important;
+  padding: 12px 14px 16px !important;
+}
+
+.app-shell.layout-editing .drawer-intro {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #5C412C;
 }
 
 /* Colored Sub-Tabs inside Field Journal Pages */
@@ -1197,18 +1240,18 @@ button, input, select, textarea {
   color: var(--ink-primary);
 }
 
-/* Title sits EXACTLY inside the upper peach ribbon banner (top 4%..19%, left 26%..74%) */
+/* Title sits STRICTLY inside the upper peach ribbon banner (top 4.5%..18.5%, left 28%..72%) */
 .modal-card:not(.gazette-modal-card) .modal-head {
   position: absolute;
-  top: 4.0%;
-  left: 26.5%;
-  right: 26.5%;
-  height: 15.2%;
+  top: 4.5%;
+  left: 28%;
+  right: 28%;
+  height: 14.2%;
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
   margin: 0 !important;
-  padding: 0 12px !important;
+  padding: 0 10px !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1221,22 +1264,26 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
+  max-width: 100%;
 }
 
 .modal-card:not(.gazette-modal-card) .modal-head .modal-sun-icon {
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
 }
 
 .modal-card:not(.gazette-modal-card) .modal-head h2 {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 400;
-  line-height: 1.02;
-  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #462D1B;
   margin: 0;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .modal-card:not(.gazette-modal-card) .modal-head .modal-sub,
@@ -1244,20 +1291,19 @@ button, input, select, textarea {
   display: none;
 }
 
-/* Close button sits cleanly at top-right inside the wooden frame */
-.modal-card:not(.gazette-modal-card) .modal-head .drawer-close {
-  position: fixed;
-  pointer-events: auto;
-}
-
+/* Close button sits cleanly at top-right inside the inner safe grid corner */
 .modal-card:not(.gazette-modal-card) > .modal-head .drawer-close {
   position: absolute;
-  right: -36%;
-  top: 98%;
+  right: -31%;
+  top: 112%;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
   pointer-events: auto;
 }
 
-/* Inner scrollable content zone strictly inside the graph-paper grid! */
+/* Inner scrollable content zone STRICTLY inside the painted floral frame! */
 .study-modal-card,
 .settings-modal-card,
 .cooking-modal-card,
@@ -1272,13 +1318,13 @@ button, input, select, textarea {
 .study-modal-card > .study-options,
 .study-modal-card > .study-status,
 .study-modal-card > .modal-footer {
-  margin-left: 10.5%;
-  margin-right: 10.5%;
+  margin-left: 14.5%;
+  margin-right: 14.5%;
 }
 
 .study-modal-card > .study-mode-tabs {
-  margin-top: 22%;
-  margin-bottom: 6px;
+  margin-top: 19.5%;
+  margin-bottom: 4px;
 }
 
 .study-modal-card > .study-panel {
@@ -1288,29 +1334,29 @@ button, input, select, textarea {
 }
 
 .study-modal-card .study-dropzone {
-  min-height: 108px;
-  padding: 10px 14px;
-  background: rgba(255, 253, 247, 0.72);
+  min-height: 88px;
+  padding: 8px 12px;
+  background: rgba(255, 253, 247, 0.85);
   border: 2px dashed var(--line-cocoa-mid);
   border-radius: 16px;
 }
 
 .study-modal-card .drop-art .ui-ico-xl {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
 }
 
 .study-modal-card > .study-options {
-  margin-top: 5px;
-  margin-bottom: 4px;
+  margin-top: 4px;
+  margin-bottom: 3px;
   font-size: 12px;
 }
 
 .study-modal-card > .modal-footer {
   margin-top: 4px;
-  margin-bottom: 10.5%;
-  margin-left: 12%;
-  margin-right: 12%;
+  margin-bottom: 11.5%;
+  margin-left: 14.5%;
+  margin-right: 14.5%;
   padding-bottom: 0;
 }
 
@@ -1319,12 +1365,12 @@ button, input, select, textarea {
 .chest-modal-card > .chest-modal-inner,
 .quiz-modal-card > .quiz-modal-inner {
   position: absolute;
-  top: 22.5%;
-  left: 10.5%;
-  right: 10.5%;
-  bottom: 10.5%;
+  top: 24.5%;
+  left: 14.5%;
+  right: 14.5%;
+  bottom: 13.5%;
   overflow-y: auto;
-  padding: 4px 6px 10px;
+  padding: 4px 8px 10px;
 }
 
 /* Yes/No Dialog on paper-popup-floral.png */
@@ -1335,14 +1381,14 @@ button, input, select, textarea {
 
 .yesno-body {
   position: absolute;
-  top: 27%;
-  left: 12%;
-  right: 12%;
-  bottom: 32%;
+  top: 28%;
+  left: 15%;
+  right: 15%;
+  bottom: 33%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.48;
   color: var(--ink-primary);
   text-align: center;
@@ -1352,9 +1398,9 @@ button, input, select, textarea {
 
 .yesno-split-footer {
   position: absolute;
-  left: 14%;
-  right: 14%;
-  bottom: 13.5%;
+  left: 16%;
+  right: 16%;
+  bottom: 14.5%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
@@ -1388,24 +1434,24 @@ button, input, select, textarea {
   transform: translateY(-2px);
 }
 
-/* "Кафешка закрыта на ночь" & "В кафешке тихо" STRICTLY on paper-popup-floral.png! */
+/* "Кафешка закрыта на ночь" & "В кафешке тихо" STRICTLY inside paper-popup-floral.png safe box */
 .cafe-empty-sign,
 .cafe-empty-sign.night-closed-sign {
   position: absolute;
   left: 72% !important;
-  top: 29% !important;
+  top: 32% !important;
   transform: translate(-50%, -50%) !important;
-  width: 344px !important;
-  height: 224px !important;
+  width: 356px !important;
+  height: 244px !important;
   max-width: 86% !important;
   max-height: none !important;
   box-sizing: border-box !important;
-  background: url('./assets/ui/paper-popup-floral.png?v=163') center / 100% 100% no-repeat !important;
+  background: url('./assets/ui/paper-popup-floral.png?v=169') center / 100% 100% no-repeat !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   filter: drop-shadow(0 12px 24px rgba(58, 36, 20, 0.26)) !important;
-  padding: 58px 36px 26px 36px !important;
+  padding: 64px 52px 32px 52px !important;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1413,28 +1459,30 @@ button, input, select, textarea {
   gap: 8px;
   text-align: center;
   color: var(--ink-primary) !important;
-  font-size: 12.5px;
-  line-height: 1.42;
+  font-size: 12px;
+  line-height: 1.4;
   z-index: 25;
 }
 
 .cafe-empty-sign strong,
 .cafe-empty-sign.night-closed-sign strong {
   position: absolute;
-  top: 9px;
-  left: 84px;
-  right: 84px;
-  height: 36px;
+  top: 11px;
+  left: 96px;
+  right: 96px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 !important;
-  font-family: var(--font-display);
-  font-size: 21px !important;
-  font-weight: 400 !important;
-  line-height: 1;
-  color: var(--ink-primary) !important;
+  font-family: var(--font-ui-bold);
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.1;
+  color: #462D1B !important;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cafe-empty-sign span,
@@ -1511,14 +1559,14 @@ button, input, select, textarea {
 }
 
 .gazette-paper-name {
-  font-family: var(--font-display);
-  font-size: 40px;
-  font-weight: 400;
+  font-family: var(--font-ui-bold);
+  font-size: 26px;
+  font-weight: 800;
   letter-spacing: 0.01em;
   color: var(--ink-primary);
-  line-height: 1;
+  line-height: 1.1;
   white-space: nowrap;
-  padding-top: 6px;
+  padding-top: 4px;
 }
 
 /* Stamp sits inside the hand-drawn rectangle at top-right of newspaper-gazette.png! */
@@ -1532,7 +1580,7 @@ button, input, select, textarea {
   color: var(--ink-primary);
   width: 14%;
   text-align: center;
-  margin-right: 0.4%;
+  margin-right: -2.4%;
   margin-top: 18px;
   line-height: 1.15;
 }
@@ -1543,7 +1591,7 @@ button, input, select, textarea {
 
 .cafe-board-modal-card .modal-head {
   position: absolute;
-  top: 30%;
+  top: 32.5%;
   left: 7%;
   right: 12.5%;
   background: transparent !important;
@@ -1557,7 +1605,7 @@ button, input, select, textarea {
 
 .cafe-board-modal-card .modal-head h2 {
   font-family: var(--font-ui-bold);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   margin: 0;
 }
@@ -1569,7 +1617,7 @@ button, input, select, textarea {
 
 .cafe-board-modal-body {
   position: absolute;
-  top: 40.5%;
+  top: 42.5%;
   left: 7%;
   right: 12.5%;
   bottom: 9%;
@@ -1600,7 +1648,7 @@ input[type="password"] {
 }
 
 /* ==========================================================================
-   8. COZY POPOVERS ON paper-popup-floral.png
+   8. CRISP UNSTRETCHED GRAPH-PAPER WOODEN POPOVERS (with internal scrollbar!)
    ========================================================================== */
 .pot-popover,
 .level-popover,
@@ -1608,44 +1656,132 @@ input[type="password"] {
 .streak-popover,
 .light-popover,
 .music-popover {
-  background: url('./assets/ui/paper-popup-floral.png?v=163') center / 100% 100% no-repeat !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 16px 32px rgba(42, 26, 16, 0.34));
+  background-color: #FFFBF2 !important;
+  background-image:
+    linear-gradient(to right, rgba(196, 170, 140, 0.20) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 170, 140, 0.20) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+  border: 3px solid #966B47 !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 3px #EDE0C8, 0 18px 38px rgba(42, 26, 14, 0.36) !important;
+  filter: none !important;
+  backdrop-filter: none !important;
   color: var(--ink-primary);
-  padding: 52px 34px 30px 34px !important;
-  min-width: 340px;
-  max-width: min(440px, 92vw);
+  padding: 0 !important;
+  width: 356px;
+  min-width: 310px;
+  max-width: min(420px, 92vw);
+  max-height: min(480px, 74vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pot-popover[hidden],
+.level-popover[hidden],
+.urgent-popover[hidden],
+.streak-popover[hidden],
+.light-popover[hidden],
+.music-popover[hidden] {
+  display: none !important;
 }
 
 .popover-head {
-  position: absolute;
-  top: 4.5%;
-  left: 25%;
-  right: 25%;
-  height: 36px;
-  background: transparent !important;
-  border: none !important;
+  position: static !important;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #FCE3CF 0%, #F7D4BA 100%) !important;
+  border-bottom: 2px dashed rgba(150, 107, 71, 0.42) !important;
+  border-radius: 16px 16px 0 0;
   margin: 0 !important;
-  padding: 0 !important;
+  padding: 10px 14px !important;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 8px;
   font-family: var(--font-ui-bold);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: #462D1B;
+}
+
+.popover-head > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 
 .popover-head .popover-close {
-  position: absolute;
-  right: -36%;
-  top: 24px;
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
+  position: static !important;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+}
+
+.pot-popover .popover-list,
+.level-popover-body,
+.urgent-popover-body,
+.streak-popover-body,
+.light-popover-body,
+.music-popover-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 14px 14px;
+}
+
+.pot-popover .popover-list::-webkit-scrollbar,
+.level-popover-body::-webkit-scrollbar,
+.urgent-popover-body::-webkit-scrollbar,
+.streak-popover-body::-webkit-scrollbar,
+.light-popover-body::-webkit-scrollbar,
+.music-popover-body::-webkit-scrollbar {
+  width: 7px;
+}
+
+.pot-popover .popover-list::-webkit-scrollbar-thumb,
+.level-popover-body::-webkit-scrollbar-thumb,
+.urgent-popover-body::-webkit-scrollbar-thumb,
+.streak-popover-body::-webkit-scrollbar-thumb,
+.light-popover-body::-webkit-scrollbar-thumb,
+.music-popover-body::-webkit-scrollbar-thumb {
+  background: rgba(150, 107, 71, 0.45);
+  border-radius: 999px;
+}
+
+.popover-seed-btn {
+  background: rgba(255, 253, 248, 0.94) !important;
+  border: 1.6px solid rgba(150, 107, 71, 0.36) !important;
+  border-radius: 14px !important;
+  padding: 8px 6px !important;
+  gap: 3px !important;
+}
+
+.popover-seed-btn > img {
+  width: 40px !important;
+  height: 40px !important;
+  object-fit: contain;
+}
+
+.popover-seed-btn span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.popover-seed-btn span img,
+.popover-seed-btn .ui-ico {
+  width: 14px !important;
+  height: 14px !important;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -2387,17 +2523,30 @@ input[type="password"] {
   opacity: 1 !important;
 }
 
-/* Visitor banner safely tucked beneath top HUD pills */
-.cafe-visitor-banner {
-  top: 66px !important;
+/* Visitor banner cleanly tucked BELOW the full top HUD bar (104px plaque + padding) */
+.cafe-visitor-banner,
+.preview-banner {
+  top: 112px !important;
+  z-index: 44 !important;
 }
 
 /* ==========================================================================
-   v167 INTERACTIVE DRAG / FLIP / ROTATE / SCALE / LAYER EDITOR (Layout Mode)
+   v169 INTERACTIVE DRAG / FLIP / ROTATE / SCALE / LAYER EDITOR (ALL ITEMS!)
+   Keep wrapper layers pointer-events: none so fg-decor-layer NEVER blocks drag!
    ========================================================================== */
 .scene-stage.layout-edit-mode .decor-layer,
-.scene-stage.layout-edit-mode .fg-decor-layer {
-  pointer-events: auto !important;
+.scene-stage.layout-edit-mode .fg-decor-layer,
+.scene-stage.layout-edit-mode .hero-layer,
+.scene-stage.layout-edit-mode .cats-layer,
+.scene-stage.layout-edit-mode .planters-layer,
+.scene-stage.layout-edit-mode .room-layer {
+  pointer-events: none !important;
+}
+.scene-stage.layout-edit-mode #heroLayer,
+.scene-stage.layout-edit-mode #catsLayer,
+.scene-stage.layout-edit-mode #plantersLayer {
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 .scene-stage.layout-edit-mode [data-edit-key] {
   pointer-events: auto !important;
@@ -2653,17 +2802,18 @@ input[type="password"] {
 
   .brand-badge,
   .brand-badge-btn {
-    width: 168px;
-    height: 70px;
-    min-height: 70px;
-    padding: 13px 12px 6px 6px;
-    gap: 3px;
+    width: 196px;
+    height: 74px;
+    min-height: 74px;
+    padding: 18px 16px 7px 10px;
+    gap: 4px;
   }
 
   .brand-circle-slot {
-    width: 46px;
-    height: 44px;
-    margin-left: 1px;
+    width: 48px;
+    height: 46px;
+    margin-left: 2px;
+    margin-top: 1px;
   }
 
   .brand-icon {
@@ -2672,7 +2822,12 @@ input[type="password"] {
   }
 
   .brand-text {
-    padding: 0 2px 0 6px;
+    padding: 0 2px 0 7px;
+  }
+
+  .cafe-visitor-banner,
+  .preview-banner {
+    top: 84px !important;
   }
 
   .hud-season-pill {
@@ -2833,7 +2988,7 @@ input[type="password"] {
   }
 
   .drawer-header h2 {
-    font-size: 26px;
+    font-size: 18px;
   }
 
   .journal-ribbon-tab {
@@ -2846,11 +3001,11 @@ input[type="password"] {
   }
 
   .modal-card:not(.gazette-modal-card) .modal-head h2 {
-    font-size: 24px;
+    font-size: 15px;
   }
 
   .gazette-paper-name {
-    font-size: 30px;
+    font-size: 21px;
   }
 }
 
@@ -2884,9 +3039,62 @@ input[type="password"] {
 
 .app-shell.layout-editing .decor-layer [data-edit-key],
 .app-shell.layout-editing .hero-layer [data-edit-key],
-.app-shell.layout-editing .cats-layer [data-edit-key] {
+.app-shell.layout-editing .cats-layer [data-edit-key],
+.app-shell.layout-editing .planters-layer [data-edit-key],
+.app-shell.layout-editing .room-layer [data-edit-key] {
   pointer-events: auto !important;
   cursor: grab !important;
+}
+
+.cafe-guest-spot.standing-guest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.cafe-guest-spot.standing-guest .cafe-guest-sprite {
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+
+.scene-stage.flat-sandbox-room .stove-hotspot {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-stage.flat-sandbox-room .stove-hotspot .stove-pill {
+  position: static !important;
+  transform: none !important;
+  opacity: 0.96 !important;
+  visibility: visible !important;
+  pointer-events: auto;
+  flex-direction: row !important;
+  gap: 5px !important;
+  white-space: nowrap;
+  padding: 3px 9px !important;
+  font-size: 11px !important;
+}
+
+.gazette-shortcut-card {
+  width: 100%;
+  cursor: pointer;
+  border: 1.8px solid rgba(150, 107, 71, 0.45) !important;
+  background: linear-gradient(135deg, #FFF8EC 0%, #FCECD8 100%) !important;
+  transition: transform 0.12s ease, border-color 0.14s ease;
+}
+
+.gazette-shortcut-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--line-cocoa) !important;
 }
 
 .app-shell.layout-editing [data-edit-key].layout-dragging {
