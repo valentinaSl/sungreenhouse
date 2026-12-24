@@ -29,7 +29,7 @@
       harvestCoins: 16,
       sellCoins: 8,
       xp: 16,
-      img: './assets/plant-lavender.png?v=88',
+      img: './assets/plant-lavender.png?v=183',
       desc: 'Ароматные сиреневые веточки. Растут 35 мин. Любимый цветок Барона.'
     },
     strawberry: {
@@ -248,7 +248,7 @@
       harvestCoins: 56,
       sellCoins: 24,
       xp: 48,
-      img: './assets/plant-camellia.png?v=165',
+      img: './assets/plant-camellia.png?v=183',
       desc: 'Нежные махровые пудрово-розовые камелии в кремовом горшочке. Растут 75 мин.'
     },
     // ===== Outdoor Garden Soil Vegetables (grown ONLY on raised earth beds in «🥕 Огород», multi-hour high value!) =====
@@ -281,7 +281,7 @@
       harvestCoins: 185,
       sellCoins: 70,
       xp: 95,
-      img: './assets/veg-carrot.png?v=124',
+      img: './assets/veg-carrot.png?v=183',
       desc: 'Хрустящая сладкая морковка с пушистой ботвой в грядке. Растёт 2.5 ч · идёт на морковный торт с корицей!'
     },
     beet: {
@@ -347,7 +347,7 @@
       harvestCoins: 420,
       sellCoins: 180,
       xp: 195,
-      img: './assets/veg-pumpkin.png?v=124',
+      img: './assets/veg-pumpkin.png?v=183',
       desc: 'Пузатая солнечная тыква на вьющихся плетях грядки. Растёт 4.5 ч · настоящая жемчужина огорода!'
     },
     corn: {
@@ -1278,7 +1278,7 @@
       { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/gh2/shop-vase-morning.png?v=181', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
       { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/gh2/shop-lantern-morning.png?v=181', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' },
       { id: 'gh_music_box', name: 'Шкатулка-теплица с розами', price: 215, chestOnly: true, chestTier: 'wood', img: './assets/decor-gh-musicbox.png?v=165', desc: 'Миниатюрная шалфейная шкатулка-оранжерея с розами, ключиком и фарфоровым кроликом на шкаф.' },
-      { id: 'gh_birdcage_planter', name: 'Клетка-фонарик с плющом', price: 285, chestOnly: true, chestTier: 'sun', img: './assets/decor-gh-birdcage.png?v=165', desc: 'Ажурная подвесная клетка-террариум с плющом, розами и тёплым фонариком у верхнего окна.' },
+      { id: 'gh_birdcage_planter', name: 'Клетка-фонарик с плющом', price: 285, chestOnly: true, chestTier: 'sun', img: './assets/decor-gh-birdcage.png?v=183', desc: 'Ажурная подвесная клетка-террариум с плющом, розами и тёплым фонариком у верхнего окна.' },
       { id: 'merchant_clock', name: '🕰 Винтажные карманные часики', price: 340, merchantOnly: true, img: './assets/gh2/shop-merchant-clock-morning.png?v=181', desc: 'Редкий антиквариат от Бродячего торговца на полку оранжереи (+5% к монетам за сбор урожая).' }
     ]
   };
@@ -1297,7 +1297,7 @@
       ],
       props: [
         { id: 'florist_sign', name: 'Штендер «Свежие цветы»', price: 130, img: './assets/decor-bq-easel.png?v=88', css: 'room-bouquets-easel', desc: 'Мятно-кремовый деревянный штендер с акварельным букетом у входа.' },
-        { id: 'ribbon_wreath', name: 'Венок из сухоцветов на дверь', price: 155, img: './assets/decor-bq-wreath.png?v=88', css: 'room-bouquets-wreath', desc: 'Нежный венок из роз, лаванды и шёлкового банта прямо на стеклянной двери.' },
+        { id: 'ribbon_wreath', name: 'Венок из сухоцветов на дверь', price: 155, img: './assets/decor-bq-wreath.png?v=183', css: 'room-bouquets-wreath', desc: 'Нежный венок из роз, лаванды и шёлкового банта прямо на стеклянной двери.' },
         { id: 'petals_shower', name: 'Дождь из лепестков', price: 210, icon: '🌸', chestOnly: true, chestTier: 'floral', swatch: 'linear-gradient(135deg,#ffe4ee,#fff4dd)', desc: 'Парящие розовые лепестки пионов по всей мастерской.' }
       ]
     },
@@ -1341,15 +1341,15 @@
         { id: 'xmas_tree_cf', name: '🎄 Новогодняя ёлочка в уголок кафе', price: 245, img: './assets/decor-xmas-tree-cf.png?v=167', css: 'decor-xmas-tree-cf', desc: 'Высокая пушистая новогодняя ёлочка в корзинке на полу в уголке у окна кафешки.' },
         { id: 'xmas_nutcracker_cf', name: '💂 Щелкунчик на стойку кафе', price: 155, img: './assets/decor-xmas-nutcracker-cf.png?v=167', css: 'decor-xmas-nutcracker-cf', desc: 'Винтажный резной деревянный Щелкунчик на деревянной крышке витрины кафе.' },
         { id: 'xmas_figurines_cf', name: '⛄ Зимние фигурки на подоконник', price: 165, img: './assets/decor-xmas-figurines-cf.png?v=167', css: 'decor-xmas-figurines-cf', desc: 'Уютный снеговичок, мини-ёлочки и подарочек на подоконнике кафешки.' },
-        { id: 'cafe_table_candles', name: 'Свечки на столиках гостей', price: 165, img: './assets/decor-cf-candle.png?v=167', desc: 'Уютные горящие свечки на пастельных блюдцах с лавандой на каждом столике кафешки — мягко освещают зал!' },
+        { id: 'cafe_table_candles', name: 'Свечки на столиках гостей', price: 165, img: './assets/decor-cf-candle.png?v=183', desc: 'Уютные горящие свечки на пастельных блюдцах с лавандой на каждом столике кафешки — мягко освещают зал!' },
         { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=167', css: 'room-cafe-cathouse', fg: true, desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
         { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=146', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
         { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=91', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
         { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=88', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
         { id: 'butterflies_cafe', name: 'Бабочки за окнами', price: 160, img: './assets/decor-butterfly-blue.png?v=88', desc: 'Акварельные пастельные бабочки, плавно порхающие у светлых окон кафешки.' },
         { id: 'fairy_lights_cafe', name: 'Огоньки звёздной гирлянды', price: 310, icon: '✨', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#fff4c2,#f2d8ff)', desc: 'Волшебные тёплые огоньки и звёздные блики под потолком.' },
-        { id: 'cafe_flower_basket', name: 'Корзина с пионами на подоконник', price: 225, chestOnly: true, chestTier: 'floral', img: './assets/decor-cf-basket.png?v=165', css: 'room-cafe-flowerbasket', desc: 'Плетёная корзинка с пионами, ромашками, лавандой и розовым бантом на окно кафешки.' },
-        { id: 'merchant_teapot', name: '🫖 Фарфоровый чайничек с колокольчиками', price: 320, merchantOnly: true, img: './assets/merchant-decor-teapot.png?v=152', css: 'room-cafe-merchant-teapot', desc: 'Эксклюзив Бродячего торговца на стойку кафе (+5% к чаевым гостей).' }
+        { id: 'cafe_flower_basket', name: 'Корзина с пионами на подоконник', price: 225, chestOnly: true, chestTier: 'floral', img: './assets/decor-cf-basket.png?v=183', css: 'room-cafe-flowerbasket', desc: 'Плетёная корзинка с пионами, ромашками, лавандой и розовым бантом на окно кафешки.' },
+        { id: 'merchant_teapot', name: '🫖 Фарфоровый чайничек с колокольчиками', price: 320, merchantOnly: true, img: './assets/merchant-decor-teapot.png?v=183', css: 'room-cafe-merchant-teapot', desc: 'Эксклюзив Бродячего торговца на стойку кафе (+5% к чаевым гостей).' }
       ]
     },
     ogorod: {
@@ -5673,7 +5673,7 @@
       targetId: 'merchant_teapot',
       name: '🫖 Фарфоровый чайничек с колокольчиками',
       price: 320,
-      img: './assets/merchant-decor-teapot.png?v=152',
+      img: './assets/merchant-decor-teapot.png?v=183',
       roomLabel: '☕ Кафешка',
       desc: 'Нежный фарфоровый заварочный чайничек с сиреневыми колокольчиками на стойку кафе (+5% к чаевым гостей).'
     },
@@ -8553,7 +8553,7 @@
 
   function gh2Asset(name, lightMode) {
     // v167: Unified light dry colored-pencil master PNGs (zero white holes, lit dynamically!)
-    return `./assets/gh2/${name}-morning.png?v=182`;
+    return `./assets/gh2/${name}-morning.png?v=183`;
   }
 
   // ===== v168 Flat Straight-On Empty-Room Sandbox Catalog & Layout Engine =====
@@ -9259,7 +9259,7 @@
       if (activeProps.includes('gh_birdcage_planter')) {
         const bc = document.createElement('img');
         bc.className = 'decor-prop decor-gh-birdcage';
-        bc.src = './assets/decor-gh-birdcage.png?v=168';
+        bc.src = './assets/decor-gh-birdcage.png?v=183';
         bc.alt = ''; bc.draggable = false;
         registerEditableProp(bc, 'greenhouse', 'gh_birdcage_planter', '🕊 Клетка-фонарик');
         decorLayerEl.appendChild(bc);
@@ -11727,7 +11727,7 @@
           cEl.style.bottom = `${(tb.bottom + th * 0.80).toFixed(2)}%`;
           cEl.style.width = `${(tw * 0.30).toFixed(2)}%`;
           cEl.style.zIndex = String((tb.z || 9) + 2);
-          cEl.innerHTML = `<span class="cafe-candle-glow" style="animation-delay:-${(ci * 0.7).toFixed(1)}s" aria-hidden="true"></span><img src="./assets/decor-cf-candle.png?v=168" alt="" draggable="false" />`;
+          cEl.innerHTML = `<span class="cafe-candle-glow" style="animation-delay:-${(ci * 0.7).toFixed(1)}s" aria-hidden="true"></span><img src="./assets/decor-cf-candle.png?v=183" alt="" draggable="false" />`;
           roomLayerEl.appendChild(cEl);
         });
       }
