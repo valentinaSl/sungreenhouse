@@ -1244,7 +1244,7 @@
     outdoor: [
       { id: 'none', name: 'Чистые стёкла', price: 0, icon: '🪟', swatch: 'linear-gradient(135deg,#f8f3e8,#e9e2d2)', desc: 'Спокойный вид на летний сад без лишнего.' },
       { id: 'xmas_arch', name: '🎄 Новогодняя хвойная арка', price: 180, img: './assets/gh2/shop-xmas-arch-morning.png?v=167', desc: 'Изящная карандашная хвойная гирлянда с бантиками, шишками и колокольчиками вдоль верхних балок оранжереи.' },
-      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/gh2/shop-garland-morning.png?v=167', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
+      { id: 'wisteria', name: 'Глициния и фонарики', price: 140, img: './assets/gh2/shop-garland-morning.png?v=182', desc: 'Пышные гроздья розово-сиреневой глицинии и мягкие фонарики вдоль верхних арок.' },
       { id: 'butterflies', name: 'Бабочки за окном', price: 165, img: './assets/decor-butterfly-pink.png?v=88', desc: 'Нежные бабочки, плавно порхающие в солнечных лучах у окон.' }
     ],
     table: [
@@ -1312,7 +1312,7 @@
         { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=178', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
       ],
       props: [
-        { id: 'xmas_arch_kt', name: '🎄 Новогодняя хвойная гирлянда', price: 180, img: './assets/decor-xmas-arch-kt.png?v=167', css: 'decor-xmas-arch-kt', desc: 'Тонкая хвойная гирлянда с бантиками вдоль верхних балок и арки кухни — не закрывает полки и посуду.' },
+        { id: 'xmas_arch_kt', name: '🎄 Новогодняя хвойная гирлянда', price: 180, img: './assets/decor-xmas-arch-kt.png?v=182', css: 'decor-xmas-arch-kt', desc: 'Тонкая хвойная гирлянда с бантиками вдоль верхних балок и арки кухни — не закрывает полки и посуду.' },
         { id: 'xmas_runner_kt', name: '🎄 Новогодний раннер на остров', price: 165, img: './assets/decor-xmas-runner-kt.png?v=177', css: 'decor-xmas-runner-kt', desc: 'Уютная клетчатая новогодняя дорожка с кружевным краем и веточками остролиста прямо на кухонном острове.' },
         { id: 'xmas_rug_kt', name: '🎄 Новогодний коврик на пол', price: 155, img: './assets/decor-xmas-rug-kt.png?v=177', css: 'decor-xmas-rug-kt', desc: 'Уютный плетёный клетчатый новогодний коврик со снежинками и кисточками на полу у духовки.' },
         { id: 'xmas_towels_kt', name: '🧣 Новогодние полотенечка на духовку', price: 135, img: './assets/decor-xmas-towels-kt.png?v=177', css: 'decor-xmas-towels-kt', desc: 'Льняные клетчатые новогодние полотенечка с веточкой ели прямо на ручке духовки.' },
@@ -1337,7 +1337,7 @@
         { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=178', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
-        { id: 'xmas_arch_cf', name: '🎄 Новогодние арки и гирлянды кафе', price: 185, img: './assets/decor-xmas-arch-cf.png?v=167', css: 'decor-xmas-arch-cf', desc: 'Изящная хвойная гирлянда с бантиками вдоль потолочных балок кафешки.' },
+        { id: 'xmas_arch_cf', name: '🎄 Новогодние арки и гирлянды кафе', price: 185, img: './assets/decor-xmas-arch-cf.png?v=182', css: 'decor-xmas-arch-cf', desc: 'Изящная хвойная гирлянда с бантиками вдоль потолочных балок кафешки.' },
         { id: 'xmas_tree_cf', name: '🎄 Новогодняя ёлочка в уголок кафе', price: 245, img: './assets/decor-xmas-tree-cf.png?v=167', css: 'decor-xmas-tree-cf', desc: 'Высокая пушистая новогодняя ёлочка в корзинке на полу в уголке у окна кафешки.' },
         { id: 'xmas_nutcracker_cf', name: '💂 Щелкунчик на стойку кафе', price: 155, img: './assets/decor-xmas-nutcracker-cf.png?v=167', css: 'decor-xmas-nutcracker-cf', desc: 'Винтажный резной деревянный Щелкунчик на деревянной крышке витрины кафе.' },
         { id: 'xmas_figurines_cf', name: '⛄ Зимние фигурки на подоконник', price: 165, img: './assets/decor-xmas-figurines-cf.png?v=167', css: 'decor-xmas-figurines-cf', desc: 'Уютный снеговичок, мини-ёлочки и подарочек на подоконнике кафешки.' },
@@ -1357,7 +1357,7 @@
       intro: 'Украшай уютный огород и открывай новые лунки на грядках!',
       themes: [],
       props: [
-        { id: 'xmas_arch_og', name: '🎄 Новогодние гирлянды оранжереи и калитки', price: 165, img: './assets/decor-xmas-arch-og.png?v=167', css: 'decor-xmas-arch-og', desc: 'Хвойные гирлянды с бантиками на крыше входа в оранжерею и на деревянной арке садовой калитки.' },
+        { id: 'xmas_arch_og', name: '🎄 Новогодние гирлянды оранжереи и калитки', price: 165, img: './assets/decor-xmas-arch-og.png?v=182', css: 'decor-xmas-arch-og', desc: 'Хвойные гирлянды с бантиками на крыше входа в оранжерею и на деревянной арке садовой калитки.' },
         { id: 'xmas_tree_og', name: '🎄 Новогодняя ёлочка у входа в оранжерею', price: 220, img: './assets/decor-xmas-tree-og.png?v=167', css: 'decor-xmas-tree-og', desc: 'Нарядная садовая ёлочка со звёздочкой прямо у стеклянных дверей оранжереи.' },
         { id: 'xmas_snowman_og', name: '⛄ Снеговичок и фонарик у лавочки', price: 180, img: './assets/decor-xmas-snowman-og.png?v=167', css: 'decor-xmas-snowman-og', desc: 'Добродушный снеговичок в вязаном шарфе с тёплым фонариком рядом с лавочкой.' }
       ]
@@ -8553,7 +8553,7 @@
 
   function gh2Asset(name, lightMode) {
     // v167: Unified light dry colored-pencil master PNGs (zero white holes, lit dynamically!)
-    return `./assets/gh2/${name}-morning.png?v=181`;
+    return `./assets/gh2/${name}-morning.png?v=182`;
   }
 
   // ===== v168 Flat Straight-On Empty-Room Sandbox Catalog & Layout Engine =====
@@ -9235,7 +9235,7 @@
         addGhShop('decor-xmas-arch-gh', 'shop-xmas-arch', '🎄 Новогодняя арка');
       } else if (d.outdoorDecor === 'wisteria') {
         addGhShop('decor-garland', 'shop-garland', '✨ Глициния и фонарики');
-        addLitFixture('decor-prop decor-garland', './assets/gh2/shop-garland-lit.png?v=168', null, 'shop-garland', 'greenhouse');
+        addLitFixture('decor-prop decor-garland', './assets/gh2/shop-garland-lit.png?v=182', null, 'shop-garland', 'greenhouse');
       }
       if (activeProps.includes('xmas_nutcracker_gh')) addGhShop('decor-xmas-nutcracker-gh', 'shop-nutcracker', '💂 Щелкунчик');
       if (activeProps.includes('xmas_figurines_gh')) addGhShop('decor-xmas-figurines-gh', 'shop-figurines', '⛄ Снеговичок и ёлочки');
