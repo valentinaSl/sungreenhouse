@@ -8574,15 +8574,15 @@
       { id: 'gh_teacups',       group: 'prop', name: 'Чайные чашечки',      img: './assets/flat/cf-teacups.png?v=168',       w: 5.8,  left: 14.0, bottom: 52.0, z: 10, preset: true },
       { id: 'gh_jars_mid',      group: 'prop', name: 'Баночки (полка)',     img: './assets/flat/kt-jam-jars.png?v=168',      w: 6.4,  left: 14.0, bottom: 43.0, z: 10, preset: true },
       { id: 'gh_can_yellow',    group: 'prop', name: 'Жёлтая лейка',        img: './assets/gh2/starter-can-yellow-morning.png?v=168', w: 6.2, left: 17.5, bottom: 35.0, z: 10, preset: true },
-      { id: 'gh_herb_pots',     group: 'prop', name: 'Горшочки с травами',  img: './assets/flat/kt-herb-pots.png?v=168',     w: 6.8,  left: 14.0, bottom: 63.0, z: 10, preset: true },
+      { id: 'gh_herb_pots',     group: 'prop', name: 'Горшочки с травами',  img: './assets/flat/kt-herb-pots.png?v=174',     w: 6.8,  left: 14.0, bottom: 63.0, z: 10, preset: true },
       { id: 'gh_flower_vase',   group: 'prop', name: 'Ваза с цветами',      img: './assets/flat/cf-flower-vase.png?v=168',   w: 4.0,  left: 33.0, bottom: 35.5, z: 10, preset: true },
       { id: 'gh_pillows',       group: 'prop', name: 'Подушки на скамью',   img: './assets/flat/cf-pillows.png?v=168',       w: 7.6,  left: 84.0, bottom: 28.0, z: 10, preset: true },
-      { id: 'gh_floor_plant_1', group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=168',   w: 8.2,  left: 94.0, bottom: 14.0, z: 12, preset: true },
-      { id: 'gh_floor_plant_2', group: 'prop', name: 'Тропическое растение',img: './assets/flat/cf-floor-plant.png?v=168',   w: 8.8,  left: 5.0,  bottom: 14.0, z: 12, preset: false },
-      { id: 'gh_hang_plant_1',  group: 'prop', name: 'Подвесное кашпо 1',   img: './assets/flat/cf-hang-plant.png?v=168',    w: 6.5,  left: 29.0, bottom: 69.0, z: 11, preset: false },
-      { id: 'gh_hang_plant_2',  group: 'prop', name: 'Подвесное кашпо 2',   img: './assets/flat/cf-hang-plant.png?v=168',    w: 6.5,  left: 71.0, bottom: 69.0, z: 11, preset: false },
-      { id: 'gh_ivy_1',         group: 'prop', name: 'Плющ на потолок 1',   img: './assets/flat/cf-ivy-garland.png?v=168',   w: 28.0, left: 26.0, bottom: 75.0, z: 11, preset: true },
-      { id: 'gh_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=168',   w: 28.0, left: 74.0, bottom: 75.0, z: 11, preset: true }
+      { id: 'gh_floor_plant_1', group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=174',   w: 8.2,  left: 94.0, bottom: 14.0, z: 12, preset: true },
+      { id: 'gh_floor_plant_2', group: 'prop', name: 'Тропическое растение',img: './assets/flat/cf-floor-plant.png?v=174',   w: 8.8,  left: 5.0,  bottom: 14.0, z: 12, preset: false },
+      { id: 'gh_hang_plant_1',  group: 'prop', name: 'Подвесное кашпо 1',   img: './assets/flat/cf-hang-plant.png?v=174',    w: 6.5,  left: 29.0, bottom: 69.0, z: 11, preset: false },
+      { id: 'gh_hang_plant_2',  group: 'prop', name: 'Подвесное кашпо 2',   img: './assets/flat/cf-hang-plant.png?v=174',    w: 6.5,  left: 71.0, bottom: 69.0, z: 11, preset: false },
+      { id: 'gh_ivy_1',         group: 'prop', name: 'Плющ на потолок 1',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 28.0, left: 26.0, bottom: 75.0, z: 11, preset: true },
+      { id: 'gh_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 28.0, left: 74.0, bottom: 75.0, z: 11, preset: true }
     ],
     kitchen: [
       // Furniture (exact matching flat orthographic counter height — zero perspective seams!)
@@ -8603,9 +8603,9 @@
       { id: 'kt_bowls_stack',   group: 'prop', name: 'Стопка мисок',        img: './assets/flat/kt-bowls-stack.png?v=168',   w: 5.2,  left: 15.0, bottom: 63.0, z: 10, preset: true },
       { id: 'kt_jam_jars',      group: 'prop', name: 'Баночки с вареньем',  img: './assets/flat/kt-jam-jars.png?v=168',      w: 6.7,  left: 78.0, bottom: 63.0, z: 10, preset: true },
       { id: 'kt_mix_bowl',      group: 'prop', name: 'Розовая миска',       img: './assets/flat/kt-mix-bowl.png?v=168',      w: 3.9,  left: 17.5, bottom: 43.5, z: 10, preset: true },
-      { id: 'kt_herb_pots',     group: 'prop', name: 'Горшочки на окно',    img: './assets/flat/kt-herb-pots.png?v=168',     w: 6.8,  left: 50.0, bottom: 43.5, z: 10, preset: true },
-      { id: 'kt_herb_rail',     group: 'prop', name: 'Вешалка с травами',   img: './assets/flat/kt-herb-rail.png?v=168',     w: 10.2, left: 50.0, bottom: 69.0, z: 10, preset: true },
-      { id: 'kt_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=168',   w: 8.2,  left: 93.0, bottom: 16.0, z: 10, preset: true },
+      { id: 'kt_herb_pots',     group: 'prop', name: 'Горшочки на окно',    img: './assets/flat/kt-herb-pots.png?v=174',     w: 6.8,  left: 50.0, bottom: 43.5, z: 10, preset: true },
+      { id: 'kt_herb_rail',     group: 'prop', name: 'Вешалка с травами',   img: './assets/flat/kt-herb-rail.png?v=174',     w: 10.2, left: 50.0, bottom: 69.0, z: 10, preset: true },
+      { id: 'kt_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=174',   w: 8.2,  left: 93.0, bottom: 16.0, z: 10, preset: true },
       { id: 'kt_towel_bar',     group: 'prop', name: 'Кухонные полотенца',  img: './assets/flat/kt-towel-bar.png?v=168',     w: 7.0,  left: 27.0, bottom: 29.0, z: 10, preset: true }
     ],
     cafe: [
@@ -8620,10 +8620,10 @@
       { id: 'cf_table_2',       group: 'furn', name: 'Столик кафе 2',       img: './assets/flat/cf-round-table.png?v=168',   w: 12.6, left: 78.0, bottom: 12.0, z: 9,  preset: true },
       { id: 'cf_table_3',       group: 'furn', name: 'Столик кафе 3',       img: './assets/flat/cf-round-table.png?v=168',   w: 12.6, left: 39.0, bottom: 10.0, z: 9,  preset: false },
       { id: 'cf_table_4',       group: 'furn', name: 'Столик кафе 4',       img: './assets/flat/cf-round-table.png?v=168',   w: 12.6, left: 91.0, bottom: 10.0, z: 9,  preset: false },
-      { id: 'cf_chair_1',       group: 'furn', name: 'Стул гостя 1',        img: './assets/flat/cf-chair.png?v=168',         w: 7.2,  left: 48.0, bottom: 14.0, z: 8,  preset: true },
-      { id: 'cf_chair_2',       group: 'furn', name: 'Стул гостя 2',        img: './assets/flat/cf-chair.png?v=168',         w: 7.2,  left: 70.0, bottom: 12.0, z: 8,  preset: true },
-      { id: 'cf_chair_3',       group: 'furn', name: 'Стул гостя 3',        img: './assets/flat/cf-chair.png?v=168',         w: 7.2,  left: 31.0, bottom: 10.0, z: 8,  preset: false },
-      { id: 'cf_chair_4',       group: 'furn', name: 'Стул гостя 4',        img: './assets/flat/cf-chair.png?v=168',         w: 7.2,  left: 84.0, bottom: 10.0, z: 8,  preset: false },
+      { id: 'cf_chair_1',       group: 'furn', name: 'Стул гостя 1',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 48.0, bottom: 14.0, z: 8,  preset: true },
+      { id: 'cf_chair_2',       group: 'furn', name: 'Стул гостя 2',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 70.0, bottom: 12.0, z: 8,  preset: true },
+      { id: 'cf_chair_3',       group: 'furn', name: 'Стул гостя 3',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 31.0, bottom: 10.0, z: 8,  preset: false },
+      { id: 'cf_chair_4',       group: 'furn', name: 'Стул гостя 4',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 84.0, bottom: 10.0, z: 8,  preset: false },
       // Caféware, Cups & Small Props
       { id: 'cf_espresso',      group: 'prop', name: 'Кофемашина',          img: './assets/flat/cf-espresso.png?v=168',      w: 6.2,  left: 29.5, bottom: 38.0, z: 10, preset: true },
       { id: 'cf_chalkboard',    group: 'prop', name: 'Меловая доска',       img: './assets/flat/cf-chalkboard.png?v=168',    w: 6.8,  left: 34.5, bottom: 56.0, z: 7,  preset: true },
@@ -8633,19 +8633,19 @@
       { id: 'cf_flower_vase',   group: 'prop', name: 'Вазочка с цветами',   img: './assets/flat/cf-flower-vase.png?v=168',   w: 3.7,  left: 56.0, bottom: 33.5, z: 11, preset: true },
       { id: 'cf_gingham_cloth', group: 'prop', name: 'Скатерть на стойку',  img: './assets/flat/cf-gingham-cloth.png?v=168', w: 12.5, left: 19.0, bottom: 26.0, z: 8,  preset: false },
       { id: 'cf_pillows',       group: 'prop', name: 'Подушки на диван',    img: './assets/flat/cf-pillows.png?v=168',       w: 7.6,  left: 82.0, bottom: 33.0, z: 10, preset: true },
-      { id: 'cf_hang_plant',    group: 'prop', name: 'Подвесной плющ',      img: './assets/flat/cf-hang-plant.png?v=168',    w: 6.7,  left: 65.0, bottom: 69.0, z: 11, preset: true },
-      { id: 'cf_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/cf-floor-plant.png?v=168',   w: 9.2,  left: 93.0, bottom: 18.0, z: 10, preset: true },
-      { id: 'cf_ivy_1',         group: 'prop', name: 'Плющ на потолок 1',   img: './assets/flat/cf-ivy-garland.png?v=168',   w: 26.0, left: 26.0, bottom: 76.0, z: 11, preset: true },
-      { id: 'cf_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=168',   w: 26.0, left: 74.0, bottom: 76.0, z: 11, preset: true }
+      { id: 'cf_hang_plant',    group: 'prop', name: 'Подвесной плющ',      img: './assets/flat/cf-hang-plant.png?v=174',    w: 6.7,  left: 65.0, bottom: 69.0, z: 11, preset: true },
+      { id: 'cf_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/cf-floor-plant.png?v=174',   w: 9.2,  left: 93.0, bottom: 18.0, z: 10, preset: true },
+      { id: 'cf_ivy_1',         group: 'prop', name: 'Плющ на потолок 1',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 26.0, left: 26.0, bottom: 76.0, z: 11, preset: true },
+      { id: 'cf_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 26.0, left: 74.0, bottom: 76.0, z: 11, preset: true }
     ],
     ogorod: [
       // Furniture
       { id: 'og_bed_1',         group: 'furn', name: 'Грядка 1',            img: './assets/flat/og-raised-bed.png?v=168',    w: 22.0, left: 55.0, bottom: 13.0, z: 7,  preset: true },
       { id: 'og_bed_2',         group: 'furn', name: 'Грядка 2',            img: './assets/flat/og-raised-bed.png?v=168',    w: 22.0, left: 82.0, bottom: 13.0, z: 7,  preset: true },
-      { id: 'og_bench',         group: 'furn', name: 'Садовая скамья',      img: './assets/flat/og-bench.png?v=168',         w: 17.7, left: 16.0, bottom: 20.0, z: 6,  preset: true },
-      { id: 'og_pergola',       group: 'furn', name: 'Садовая пергола',     img: './assets/flat/og-pergola-arch.png?v=168',  w: 20.3, left: 87.0, bottom: 30.0, z: 5,  preset: true },
+      { id: 'og_bench',         group: 'furn', name: 'Садовая скамья',      img: './assets/flat/og-bench.png?v=174',         w: 17.7, left: 16.0, bottom: 20.0, z: 6,  preset: true },
+      { id: 'og_pergola',       group: 'furn', name: 'Садовая пергола',     img: './assets/flat/og-pergola-arch.png?v=174',  w: 20.3, left: 87.0, bottom: 30.0, z: 5,  preset: true },
       // Garden Small Props
-      { id: 'og_herb_pots',     group: 'prop', name: 'Горшки с травами',    img: './assets/flat/og-herb-pots.png?v=168',     w: 7.3,  left: 6.0,  bottom: 19.0, z: 8,  preset: true },
+      { id: 'og_herb_pots',     group: 'prop', name: 'Горшки с травами',    img: './assets/flat/og-herb-pots.png?v=174',     w: 7.3,  left: 6.0,  bottom: 19.0, z: 8,  preset: true },
       { id: 'og_lamp',          group: 'prop', name: 'Садовый фонарь',      img: './assets/decor-og-lamp.png?v=168',         litImg: './assets/decor-og-lamp-lit.png?v=168', w: 7.5, left: 28.0, bottom: 25.0, z: 8, preset: true }
     ]
   };
