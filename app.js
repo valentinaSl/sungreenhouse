@@ -4666,7 +4666,7 @@
     const imgRatio = 16 / 9;
     let w, h, left, top;
 
-    if (activeDrawer === 'layout' && vw >= 860) {
+    if ((activeDrawer === 'layout' || isShopPreviewActive() || Boolean(catwearPreview)) && vw >= 860) {
       // Fit 100% of the 16:9 room (left cabinet to right-corner ficus!) cleanly beside the open Layout drawer
       const drawerReserve = 392;
       const padX = 18;
@@ -5230,7 +5230,8 @@
 
   function syncPreviewModeUI() {
     const active = isShopPreviewActive();
-    if (appEl) appEl.classList.toggle('preview-mode-active', active);
+    if (appEl) appEl.classList.toggle('preview-mode-active', active || Boolean(catwearPreview));
+    syncStageRect();
     if (previewBannerEl) {
       previewBannerEl.hidden = !active;
       if (active && previewBannerTextEl) {
@@ -5333,7 +5334,8 @@
     if (!shopPreview) return;
     const returnZone = shopPreview.returnZone || state.currentZone || 'greenhouse';
     shopPreview = null;
-    if (appEl) appEl.classList.remove('preview-mode-active');
+    if (appEl) appEl.classList.toggle('preview-mode-active', Boolean(catwearPreview));
+    syncStageRect();
     if (previewBannerEl) previewBannerEl.hidden = true;
 
     const isGh = returnZone === 'greenhouse';
@@ -12775,6 +12777,8 @@
   function clearCatwearPreview() {
     if (!catwearPreview) return;
     catwearPreview = null;
+    if (appEl) appEl.classList.toggle('preview-mode-active', isShopPreviewActive());
+    syncStageRect();
     renderCats();
   }
 
@@ -12815,7 +12819,7 @@
 
   // Distribute drawer children cleanly across Left & Right book pages (preserving all DOM listeners!)
   function distributeJournalSpread() {
-    if (!drawerBodyEl || activeDrawer === 'layout') return;
+    if (!drawerBodyEl || activeDrawer === 'layout' || isShopPreviewActive() || Boolean(catwearPreview)) return;
     const rawNodes = Array.from(drawerBodyEl.childNodes).filter((n) => {
       if (n.nodeType === 3) return n.textContent.trim().length > 0;
       return n.nodeType === 1;
@@ -14262,6 +14266,8 @@
                   catwearPreview = { catId: selCat.id, accId: acc.id };
                   SFX.pet();
                 }
+                if (appEl) appEl.classList.toggle('preview-mode-active', isShopPreviewActive() || Boolean(catwearPreview));
+                syncStageRect();
                 renderCats();
                 renderDrawerContent();
                 if (drawerBodyEl) drawerBodyEl.scrollTop = prevScroll;
@@ -14276,6 +14282,8 @@
               wearBtn.addEventListener('click', () => {
                 const prevScroll = drawerBodyEl ? drawerBodyEl.scrollTop : 0;
                 catwearPreview = null;
+                if (appEl) appEl.classList.toggle('preview-mode-active', isShopPreviewActive());
+                syncStageRect();
                 if (state.catAccessories[selCat.id] === acc.id) {
                   delete state.catAccessories[selCat.id];
                   SFX.plant();
