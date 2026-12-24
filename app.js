@@ -8565,7 +8565,7 @@
     greenhouse: [
       // Furniture
       { id: 'gh_cabinet',       group: 'furn', name: 'Шкаф с полками',      img: './assets/flat/gh-cabinet.png?v=168',       w: 18.0, left: 14.0, bottom: 19.0, z: 6,  preset: true },
-      { id: 'gh_table',         group: 'furn', name: 'Рабочий стол',        img: './assets/flat/gh-table.png?v=168',         w: 24.0, left: 50.0, bottom: 13.0, z: 8,  preset: true },
+      { id: 'gh_table',         group: 'furn', name: 'Рабочий стол',        img: './assets/flat/gh-table.png?v=173',         w: 21.6, left: 50.0, bottom: 13.0, z: 8,  preset: true },
       { id: 'gh_bench',         group: 'furn', name: 'Скамья с матрасом',   img: './assets/flat/gh-bench.png?v=168',         w: 22.0, left: 84.0, bottom: 19.0, z: 6,  preset: true },
       // Tablecloths, Dishes & Small Props
       { id: 'gh_cloth_gingham', group: 'prop', name: 'Розовая скатерть',    img: './assets/flat/gh-cloth-gingham.png?v=168', w: 25.0, left: 50.0, bottom: 13.0, z: 9,  preset: false },
@@ -8585,12 +8585,12 @@
       { id: 'gh_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=168',   w: 28.0, left: 74.0, bottom: 75.0, z: 11, preset: true }
     ],
     kitchen: [
-      // Furniture (exact matching 24% counter height!)
-      { id: 'kt_drawer_cab',    group: 'furn', name: 'Тумба с ящиками 1',   img: './assets/flat/kt-drawer-cab.png?v=168',    w: 16.1, left: 13.0, bottom: 20.0, z: 6,  preset: true },
-      { id: 'kt_stove',         group: 'furn', name: 'Плита и духовка',     img: './assets/flat/kt-stove.png?v=168',         w: 11.4, left: 27.0, bottom: 20.0, z: 6,  preset: true },
-      { id: 'kt_sink_cab',      group: 'furn', name: 'Тумба с раковиной',   img: './assets/flat/kt-sink-cabinet.png?v=168',  w: 16.1, left: 41.0, bottom: 20.0, z: 6,  preset: true },
-      { id: 'kt_drawer_cab_2',  group: 'furn', name: 'Тумба с ящиками 2',   img: './assets/flat/kt-drawer-cab.png?v=168',    w: 16.1, left: 57.5, bottom: 20.0, z: 6,  preset: true },
-      { id: 'kt_island',        group: 'furn', name: 'Кухонный остров',     img: './assets/flat/kt-island.png?v=168',        w: 19.0, left: 72.0, bottom: 11.0, z: 9,  preset: true },
+      // Furniture (exact matching flat orthographic counter height — zero perspective seams!)
+      { id: 'kt_drawer_cab',    group: 'furn', name: 'Тумба с ящиками 1',   img: './assets/flat/kt-drawer-cab.png?v=173',    w: 15.1, left: 13.5, bottom: 20.0, z: 6,  preset: true },
+      { id: 'kt_stove',         group: 'furn', name: 'Плита и духовка',     img: './assets/flat/kt-stove.png?v=173',         w: 10.8, left: 26.5, bottom: 20.0, z: 6,  preset: true },
+      { id: 'kt_sink_cab',      group: 'furn', name: 'Тумба с раковиной',   img: './assets/flat/kt-sink-cabinet.png?v=173',  w: 15.1, left: 39.5, bottom: 20.0, z: 6,  preset: true },
+      { id: 'kt_drawer_cab_2',  group: 'furn', name: 'Тумба с ящиками 2',   img: './assets/flat/kt-drawer-cab.png?v=173',    w: 15.1, left: 54.6, bottom: 20.0, z: 6,  preset: true },
+      { id: 'kt_island',        group: 'furn', name: 'Кухонный остров',     img: './assets/flat/kt-island.png?v=173',        w: 17.2, left: 72.0, bottom: 11.0, z: 9,  preset: true },
       { id: 'kt_wall_shelf_1',  group: 'furn', name: 'Настенная полка 1',   img: './assets/flat/kt-wall-shelf.png?v=168',    w: 14.6, left: 18.0, bottom: 58.0, z: 6,  preset: true },
       { id: 'kt_wall_shelf_2',  group: 'furn', name: 'Настенная полка 2',   img: './assets/flat/kt-wall-shelf.png?v=168',    w: 14.6, left: 78.0, bottom: 58.0, z: 6,  preset: true },
       { id: 'kt_pendant_lamp',  group: 'furn', name: 'Подвесная лампа',     img: './assets/flat/kt-pendant-lamp.png?v=168',  litImg: './assets/flat/kt-pendant-lamp-lit.png?v=168', w: 9.0, left: 72.0, bottom: 71.0, z: 11, preset: true },
@@ -8610,9 +8610,9 @@
     ],
     cafe: [
       // Furniture
-      { id: 'cf_bar_counter',   group: 'furn', name: 'Барная стойка',       img: './assets/flat/cf-bar-counter.png?v=168',   w: 27.8, left: 20.0, bottom: 15.0, z: 7,  preset: true },
+      { id: 'cf_bar_counter',   group: 'furn', name: 'Барная стойка',       img: './assets/flat/cf-bar-counter.png?v=173',   w: 25.2, left: 20.0, bottom: 15.0, z: 7,  preset: true },
       { id: 'cf_display_case',  group: 'furn', name: 'Стеклянная витрина',  img: './assets/flat/cf-display-case.png?v=168',  w: 12.1, left: 19.0, bottom: 38.0, z: 9,  preset: true },
-      { id: 'cf_sideboard',     group: 'furn', name: 'Буфет у стены',       img: './assets/flat/cf-sideboard.png?v=168',     w: 17.6, left: 14.0, bottom: 22.0, z: 5,  preset: false },
+      { id: 'cf_sideboard',     group: 'furn', name: 'Буфет у стены',       img: './assets/flat/cf-sideboard.png?v=173',     w: 16.3, left: 14.0, bottom: 22.0, z: 5,  preset: false },
       { id: 'cf_banquette',     group: 'furn', name: 'Диванчик кафе',       img: './assets/flat/cf-banquette.png?v=168',     w: 23.9, left: 82.0, bottom: 20.0, z: 6,  preset: true },
       { id: 'cf_mug_shelf',     group: 'furn', name: 'Полка с кружками',    img: './assets/flat/cf-mug-shelf.png?v=168',     w: 12.3, left: 65.5, bottom: 60.0, z: 6,  preset: true },
       { id: 'cf_wall_shelf',    group: 'furn', name: 'Настенная полка',     img: './assets/flat/kt-wall-shelf.png?v=168',    w: 13.5, left: 35.0, bottom: 72.0, z: 6,  preset: false },
@@ -8957,8 +8957,35 @@
       const dxPct = ((e.clientX - drag.startX) / drag.stRect.width) * 100;
       const dyPct = ((drag.startY - e.clientY) / drag.stRect.height) * 100;
       if (Math.abs(dxPct) > 0.15 || Math.abs(dyPct) > 0.15) drag.moved = true;
-      const nextLeft = Math.max(2, Math.min(98, +(drag.startLeftPct + dxPct).toFixed(2)));
-      const nextBottom = Math.max(-4, Math.min(94, +(drag.startBottomPct + dyPct).toFixed(2)));
+      let nextLeft = Math.max(2, Math.min(98, +(drag.startLeftPct + dxPct).toFixed(2)));
+      let nextBottom = Math.max(-4, Math.min(94, +(drag.startBottomPct + dyPct).toFixed(2)));
+      // Gentle magnetic edge & floor snapping for seamless modular cabinets/counters (hold Alt to free-move!)
+      const myDef = getSandboxDef(drag.zone, drag.key);
+      if (myDef && myDef.group === 'furn' && !e.altKey) {
+        const myCur = ensureRoomTransforms(drag.zone)[drag.key] || {};
+        const myW = myDef.w * (typeof myCur.scale === 'number' ? myCur.scale : 1);
+        const others = ensureRoomSandbox(drag.zone).filter((id) => id !== drag.key);
+        let bestSnapX = null, bestDx = 1.15;
+        let bestSnapY = null, bestDy = 0.95;
+        others.forEach((oid) => {
+          const oDef = getSandboxDef(drag.zone, oid);
+          if (!oDef || oDef.group !== 'furn') return;
+          const oBox = getSandboxItemBox(drag.zone, oid);
+          if (!oBox) return;
+          const oW = oBox.w * oBox.scale;
+          if (Math.abs(nextBottom - oBox.bottom) < bestDy) {
+            bestDy = Math.abs(nextBottom - oBox.bottom);
+            bestSnapY = oBox.bottom;
+          }
+          // Snap flush left-to-right or right-to-left (slight 0.08% overlap kills any subpixel hair-line!)
+          const snapRightOf = +(oBox.left + (oW + myW) / 2 - 0.08).toFixed(2);
+          const snapLeftOf  = +(oBox.left - (oW + myW) / 2 + 0.08).toFixed(2);
+          if (Math.abs(nextLeft - snapRightOf) < bestDx) { bestDx = Math.abs(nextLeft - snapRightOf); bestSnapX = snapRightOf; }
+          if (Math.abs(nextLeft - snapLeftOf)  < bestDx) { bestDx = Math.abs(nextLeft - snapLeftOf);  bestSnapX = snapLeftOf; }
+        });
+        if (bestSnapX !== null) nextLeft = bestSnapX;
+        if (bestSnapY !== null) nextBottom = bestSnapY;
+      }
       const map = ensureRoomTransforms(drag.zone);
       map[drag.key] = { ...(map[drag.key] || {}), left: nextLeft, bottom: nextBottom };
       delete map[drag.key].top;
