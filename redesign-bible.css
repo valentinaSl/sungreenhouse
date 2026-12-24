@@ -1068,7 +1068,7 @@ button, input, select, textarea {
 .app-shell.layout-editing .drawer-body {
   display: block;
   overflow-y: auto;
-  padding: 14px 6px 10px;
+  padding: 28px 6px 10px !important;
 }
 
 /* Colored Sub-Tabs inside Field Journal Pages */
@@ -2364,14 +2364,10 @@ input[type="password"] {
   filter: var(--scene-sprite-filter) drop-shadow(0 5px 5px rgba(58, 38, 22, 0.30));
 }
 
-/* Integrated Café Chalkboard Hotspot right on the REAL painted wall frame (L42.5%, top 30.5%)! */
+/* Dynamic Café Chalkboard Hotspot (positioned inline in app.js onto user-placed cf_chalkboard!) */
 .cafe-daily-board-hotspot {
-  left: 42.5% !important;
-  top: 30.8% !important;
-  width: 6.2% !important;
-  height: 13.5% !important;
-  justify-content: flex-end !important;
-  padding-bottom: 0 !important;
+  justify-content: flex-end;
+  padding-bottom: 0;
 }
 .cafe-daily-board-hotspot > img {
   display: none !important;
@@ -2856,4 +2852,160 @@ input[type="password"] {
   .gazette-paper-name {
     font-size: 30px;
   }
+}
+
+/* ==========================================================================
+   v168 FLAT STRAIGHT-ON EMPTY-ROOM SANDBOX ITEMS & VISUAL FURNITURE DRAWER
+   ========================================================================== */
+.scene-stage.flat-sandbox-room .flat-sb-item {
+  position: absolute !important;
+  top: auto !important;
+  right: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 4px 3px rgba(114, 82, 54, 0.20));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.scene-stage.flat-sandbox-room .flat-sb-prop {
+  filter: drop-shadow(0 3px 2px rgba(114, 82, 54, 0.18));
+}
+
+.app-shell.layout-editing .room-layer {
+  pointer-events: none !important;
+}
+
+.app-shell.layout-editing .cafe-empty-sign {
+  display: none !important;
+}
+
+.app-shell.layout-editing .decor-layer [data-edit-key],
+.app-shell.layout-editing .hero-layer [data-edit-key],
+.app-shell.layout-editing .cats-layer [data-edit-key] {
+  pointer-events: auto !important;
+  cursor: grab !important;
+}
+
+.app-shell.layout-editing [data-edit-key].layout-dragging {
+  cursor: grabbing !important;
+}
+
+.cafe-daily-board-hotspot.is-on-chalk {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 12;
+}
+
+.cafe-daily-board-hotspot.is-on-chalk .cafe-board-pill {
+  transform: translateY(108%);
+  white-space: nowrap;
+}
+
+.cafe-daily-board-hotspot.is-floating-pill {
+  position: absolute !important;
+  background: rgba(255, 250, 238, 0.92) !important;
+  border: 1.8px solid var(--line-cocoa) !important;
+  border-radius: 14px !important;
+  padding: 5px 11px !important;
+  box-shadow: 0 3px 0 rgba(108, 76, 52, 0.22);
+  z-index: 16;
+}
+
+.cafe-daily-board-hotspot.is-floating-pill .cafe-board-pill {
+  position: static !important;
+  transform: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  font-size: 11.5px;
+}
+
+.sandbox-item-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sandbox-item-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 8px 6px 7px;
+  border-radius: 13px;
+  background: rgba(255, 252, 244, 0.90);
+  border: 1.8px solid rgba(124, 90, 64, 0.36);
+  box-shadow: 0 2px 0 rgba(124, 90, 64, 0.14);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+  text-align: center;
+}
+
+.sandbox-item-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-cocoa);
+  background: #FFFDF7;
+}
+
+.sandbox-item-card.is-placed {
+  background: linear-gradient(180deg, #F0FAE8 0%, #E2F2D5 100%);
+  border-color: #6B9456;
+  box-shadow: 0 2px 0 rgba(107, 148, 86, 0.28);
+}
+
+.sandbox-card-badge {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 800;
+  background: rgba(236, 222, 200, 0.9);
+  color: var(--ink-primary);
+}
+
+.sandbox-item-card.is-placed .sandbox-card-badge {
+  background: #6B9456;
+  color: #FFFDF8;
+}
+
+.sandbox-card-thumb {
+  width: 100%;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.sandbox-card-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(96, 68, 44, 0.16));
+}
+
+.sandbox-card-name {
+  font-family: var(--font-ui-bold);
+  font-size: 10.5px;
+  line-height: 1.18;
+  color: var(--ink-primary);
+  word-break: break-word;
 }
