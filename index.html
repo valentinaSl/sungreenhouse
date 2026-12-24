@@ -6,10 +6,10 @@
   <title>Солнечная оранжерея</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
-  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=166" />
-  <link rel="stylesheet" href="./tokens.css?v=166" />
-  <link rel="stylesheet" href="./style.css?v=166" />
-  <link rel="stylesheet" href="./redesign-bible.css?v=166" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=167" />
+  <link rel="stylesheet" href="./tokens.css?v=167" />
+  <link rel="stylesheet" href="./style.css?v=167" />
+  <link rel="stylesheet" href="./redesign-bible.css?v=167" />
 </head>
 <body>
   <div id="app" class="app-shell" data-season="winter">
@@ -21,7 +21,7 @@
         <!-- Layer 0.5: Outside Weather Animation (snow / rain / sakura petals BEHIND window frames) -->
         <div class="outside-weather-layer" id="outsideWeatherLayer" aria-hidden="true"></div>
         <!-- Layer 1: Room Shell / Backdrop -->
-        <img class="scene-bg" id="sceneBg" src="./assets/gh2/shell-morning.png?v=166" alt="Уютная оранжерея" draggable="false" />
+        <img class="scene-bg" id="sceneBg" src="./assets/gh2/shell-morning.png?v=167" alt="Уютная оранжерея" draggable="false" />
 
         <!-- Ambient & Boosted Volumetric Sunbeams -->
         <div class="sunbeams-layer" id="sunbeamsLayer" aria-hidden="true">
@@ -57,7 +57,7 @@
         <!-- Real In-Scene Vintage Porcelain & Brass Wall Light Switch -->
         <button type="button" class="room-wall-switch" id="roomWallSwitch" hidden aria-label="Выключатель фонариков в комнате" title="Выключатель фонариков">
           <span class="room-wall-switch-inner">
-            <img id="roomWallSwitchImg" src="./assets/wall-switch-off.png?v=166" alt="" draggable="false" />
+            <img id="roomWallSwitchImg" src="./assets/wall-switch-off.png?v=167" alt="" draggable="false" />
             <span class="room-wall-switch-jewel" aria-hidden="true"></span>
           </span>
         </button>
@@ -71,6 +71,9 @@
         <div class="lamp-lit-layer" id="lampLitLayer" aria-hidden="true"></div>
         <div class="lamp-warm-layer" id="lampWarmLayer" aria-hidden="true"></div>
         <div class="lamp-glow-layer" id="lampGlowLayer" aria-hidden="true"></div>
+
+        <!-- Interactive Floating Drag/Flip/Rotate/Scale Toolbar (Layout Edit Mode only!) -->
+        <div class="layout-floating-bar" id="layoutFloatingBar" hidden></div>
 
         <!-- Floating Reward / Purr Particles -->
         <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
@@ -666,6 +669,6 @@
   </div>
 
   <script src="./music.js?v=146"></script>
-  <script src="./app.js?v=166"></script>
+  <script src="./app.js?v=167"></script>
 </body>
 </html>
