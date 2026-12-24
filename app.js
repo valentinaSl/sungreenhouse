@@ -1308,8 +1308,8 @@
       styleLabel: 'Посуда и подача (повышают цену блюд)',
       styles: [
         { id: 'ceramic', name: 'Домашняя керамика', price: 0, icon: '🍽️', bonus: 0, swatch: 'linear-gradient(135deg,#f8efe4,#e6d4bc)', desc: 'Классические уютные тарелки.' },
-        { id: 'porcelain', name: 'Фарфор с розами', price: 185, img: './assets/style-kt-porcelain.png?v=146', bonus: 0.10, desc: 'Фарфоровый чайник, тарелочки и чашка с розочками прямо на острове (+10% к цене блюд!).' },
-        { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=146', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
+        { id: 'porcelain', name: 'Фарфор с розами', price: 185, img: './assets/style-kt-porcelain.png?v=178', bonus: 0.10, desc: 'Фарфоровый чайник, тарелочки и чашка с розочками прямо на острове (+10% к цене блюд!).' },
+        { id: 'copper', name: 'Медная посуда шефа', price: 290, img: './assets/style-kt-copper.png?v=178', bonus: 0.20, desc: 'Винтажный медный сотейник и половник в керамической подставке (+20% к цене блюд!).' }
       ],
       props: [
         { id: 'xmas_arch_kt', name: '🎄 Новогодняя хвойная гирлянда', price: 180, img: './assets/decor-xmas-arch-kt.png?v=167', css: 'decor-xmas-arch-kt', desc: 'Тонкая хвойная гирлянда с бантиками вдоль верхних балок и арки кухни — не закрывает полки и посуду.' },
@@ -1333,8 +1333,8 @@
       styleLabel: 'Сервировка столиков (повышает чаевые)',
       styles: [
         { id: 'bistro', name: 'Уютное бистро', price: 0, icon: '☕', bonus: 0, swatch: 'linear-gradient(135deg,#f7ead9,#e3ccb0)', desc: 'Классическая сервировка кафе.' },
-        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png?v=138', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
-        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=138', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
+        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png?v=178', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
+        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=178', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
         { id: 'xmas_arch_cf', name: '🎄 Новогодние арки и гирлянды кафе', price: 185, img: './assets/decor-xmas-arch-cf.png?v=167', css: 'decor-xmas-arch-cf', desc: 'Изящная хвойная гирлянда с бантиками вдоль потолочных балок кафешки.' },
@@ -9278,6 +9278,28 @@
       }
     } else {
       const cat = ROOM_SHOP_CATALOG[zone];
+      // Render Kitchen table/cookware style (Фарфор с розами / Медная посуда шефа) cleanly on island or counter (also works in Live Try-On & Layout Drag!)
+      if (zone === 'kitchen' && rd.style && rd.style !== 'ceramic') {
+        const stDef = (cat?.styles || []).find((s) => s.id === rd.style);
+        if (stDef && stDef.img) {
+          const stImg = document.createElement('img');
+          stImg.className = `decor-prop flat-sb-prop room-kitchen-style-${rd.style}`;
+          stImg.src = stDef.img;
+          stImg.alt = stDef.name;
+          stImg.draggable = false;
+          const isl = isSandboxPlaced('kitchen', 'kt_island') ? getSandboxItemBox('kitchen', 'kt_island') : null;
+          stImg.style.position = 'absolute';
+          stImg.style.left = `${isl ? (isl.left - 2.0).toFixed(2) : '70.0'}%`;
+          stImg.style.bottom = `${isl ? (isl.bottom + 18.2 * isl.scale).toFixed(2) : '29.2'}%`;
+          stImg.style.width = rd.style === 'copper' ? '7.8%' : '6.8%';
+          stImg.style.height = 'auto';
+          stImg.style.transform = 'translateX(-50%)';
+          stImg.style.transformOrigin = 'bottom center';
+          stImg.style.zIndex = '11';
+          registerEditableProp(stImg, 'kitchen', `kt_style_${rd.style}`, stDef.name);
+          decorLayerEl.appendChild(stImg);
+        }
+      }
       if (cat && Array.isArray(cat.props)) {
         (rd.activeProps || []).forEach((pid) => {
           const propDef = cat.props.find((x) => x.id === pid);
@@ -11677,8 +11699,8 @@
         .map((tid) => getSandboxItemBox('cafe', tid))
         .filter(Boolean);
       const styleImgMap = {
-        lace: './assets/style-cf-lace.png?v=168',
-        porcelain: './assets/style-cf-porcelain.png?v=168'
+        lace: './assets/style-cf-lace.png?v=178',
+        porcelain: './assets/style-cf-porcelain.png?v=178'
       };
       const styleImg = styleImgMap[cafeRd?.style] || null;
       if (styleImg) {
