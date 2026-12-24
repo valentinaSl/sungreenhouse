@@ -1275,8 +1275,8 @@
       { id: 'xmas_figurines_gh', name: '⛄ Новогодние фигурки и снеговичок', price: 165, img: './assets/gh2/shop-figurines-morning.png?v=167', desc: 'Уютная зимняя композиция со снеговичком, мини-ёлочками и подарочком на шкафчик.' },
       { id: 'cat_bowls', name: 'Керамические мисочки для котиков', price: 165, img: './assets/gh2/shop-catbowls-morning.png?v=167', desc: 'Две пастельные керамические мисочки (корм и водичка с рыбкой) на плетёном коврике.' },
       { id: 'cat_scratcher', name: 'Когтеточка с помпоном', price: 240, img: './assets/gh2/shop-scratcher-morning.png?v=167', desc: 'Уютная деревянная когтеточка с джутом, мягкой лежанкой и розовым помпончиком.' },
-      { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/gh2/shop-vase-morning.png?v=181', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
-      { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/gh2/shop-lantern-morning.png?v=181', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' },
+      { id: 'vase_roses', name: 'Ваза с розовыми розами', price: 110, img: './assets/gh2/shop-vase-morning.png?v=184', desc: 'Поставить фарфоровую вазу с букетом роз на солнечный подоконник оранжереи.' },
+      { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/gh2/shop-lantern-morning.png?v=184', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' },
       { id: 'gh_music_box', name: 'Шкатулка-теплица с розами', price: 215, chestOnly: true, chestTier: 'wood', img: './assets/decor-gh-musicbox.png?v=165', desc: 'Миниатюрная шалфейная шкатулка-оранжерея с розами, ключиком и фарфоровым кроликом на шкаф.' },
       { id: 'gh_birdcage_planter', name: 'Клетка-фонарик с плющом', price: 285, chestOnly: true, chestTier: 'sun', img: './assets/decor-gh-birdcage.png?v=183', desc: 'Ажурная подвесная клетка-террариум с плющом, розами и тёплым фонариком у верхнего окна.' },
       { id: 'merchant_clock', name: '🕰 Винтажные карманные часики', price: 340, merchantOnly: true, img: './assets/gh2/shop-merchant-clock-morning.png?v=181', desc: 'Редкий антиквариат от Бродячего торговца на полку оранжереи (+5% к монетам за сбор урожая).' }
@@ -8553,7 +8553,7 @@
 
   function gh2Asset(name, lightMode) {
     // v167: Unified light dry colored-pencil master PNGs (zero white holes, lit dynamically!)
-    return `./assets/gh2/${name}-morning.png?v=183`;
+    return `./assets/gh2/${name}-morning.png?v=184`;
   }
 
   // ===== v168 Flat Straight-On Empty-Room Sandbox Catalog & Layout Engine =====
@@ -9241,7 +9241,7 @@
       if (activeProps.includes('xmas_figurines_gh')) addGhShop('decor-xmas-figurines-gh', 'shop-figurines', '⛄ Снеговичок и ёлочки');
       if (activeProps.includes('woven_rug')) {
         addGhShop('decor-gh-lantern', 'shop-lantern', '🏮 Садовый фонарик');
-        addLitFixture('decor-prop decor-gh-lantern', './assets/gh2/shop-lantern-lit.png?v=181', null, 'shop-lantern', 'greenhouse');
+        addLitFixture('decor-prop decor-gh-lantern', './assets/gh2/shop-lantern-lit.png?v=184', null, 'shop-lantern', 'greenhouse');
       }
       if (activeProps.includes('xmas_tree_gh')) addGhShop('decor-xmas-tree-gh', 'shop-xmas-tree', '🎄 Новогодняя ёлочка');
       if (activeProps.includes('cat_scratcher')) addGhShop('decor-gh-scratcher', 'shop-scratcher', '🐾 Когтеточка');
