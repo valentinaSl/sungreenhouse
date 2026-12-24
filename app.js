@@ -16701,7 +16701,8 @@
   function tickGame() {
     const now = Date.now();
     const dtMs = Math.max(0, now - (state.lastTickAt || now));
-    const dtSec = Math.min(3600, dtMs / 1000);
+    // Allow up to 24h of real offline catch-up so 2.5h–5h garden vegetables & dishes finish cleanly while away!
+    const dtSec = Math.min(86400, dtMs / 1000);
     state.lastTickAt = now;
     state.lastVisitAt = now;
     let anyRoomProgressFinished = false;
@@ -17924,6 +17925,8 @@
     if (document.hidden) {
       saveState();
       pushCloudSave({ keepalive: true });
+    } else {
+      tickGame();
     }
   });
   window.addEventListener('online', () => {
