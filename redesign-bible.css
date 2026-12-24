@@ -2489,24 +2489,44 @@ input[type="password"] {
   filter: var(--scene-sprite-filter) drop-shadow(0 3px 3px rgba(58, 38, 22, 0.22));
 }
 .decor-prop.decor-xmas-runner-kt {
-  left: 67.8% !important;
-  bottom: 24.5% !important;
+  left: 72.0%;
+  bottom: 16.0%;
   top: auto !important;
-  width: 32.0% !important;
+  width: 11.5% !important;
   height: auto !important;
-  transform: translateX(-50%) !important;
-  transform-origin: bottom center !important;
-  z-index: 9;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 10;
 }
 .decor-prop.decor-xmas-rug-kt {
-  left: 29.0% !important;
-  bottom: 4.5% !important;
+  left: 30.0%;
+  bottom: 9.5%;
   top: auto !important;
-  width: 36.0% !important;
+  width: 19.5% !important;
   height: auto !important;
-  transform: translateX(-50%) !important;
-  transform-origin: bottom center !important;
-  z-index: 7;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 4;
+}
+.decor-prop.decor-xmas-towels-kt {
+  left: 26.5%;
+  bottom: 26.5%;
+  top: auto !important;
+  width: 6.8% !important;
+  height: auto !important;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 10;
+}
+.decor-prop.room-kitchen-herbs {
+  left: 50.0%;
+  bottom: 68.0%;
+  top: auto !important;
+  width: 11.2% !important;
+  height: auto !important;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 10;
 }
 .decor-prop.room-kitchen-cakestand {
   left: 63.5% !important;
