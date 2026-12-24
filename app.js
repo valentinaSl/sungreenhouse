@@ -16735,9 +16735,10 @@
   // ===== Main Tick Loop (Synchronized Plants + Kitchen + Bouquets + Café Dining + Wandering Cats) =====
   function tickGame() {
     const now = Date.now();
-    const dtMs = Math.max(0, now - (state.lastTickAt || now));
-    // Allow up to 24h of real offline catch-up so 2.5h–5h garden vegetables & dishes finish cleanly while away!
-    const dtSec = Math.min(86400, dtMs / 1000);
+    const prevTickAt = state.lastTickAt || now;
+    const dtMs = Math.max(0, now - prevTickAt);
+    // Real wall-clock offline progression (up to 7 days): freshness 24h countdown starts at the EXACT moment growth/cooking finished!
+    const dtSec = Math.min(604800, dtMs / 1000);
     state.lastTickAt = now;
     state.lastVisitAt = now;
     let anyRoomProgressFinished = false;
@@ -16745,15 +16746,22 @@
 
     if (dtSec > 0) {
       const coinsPerSec = getPassiveCoinsPerMin(now) / 60;
-      state.coins += coinsPerSec * dtSec;
+      state.coins += coinsPerSec * Math.min(3600, dtSec);
 
       const speed = getGrowthSpeedMultiplier(now);
-      // 1. Plants in Conservatory (+24h wilt timer once mature!)
+      // 1. Plants in Conservatory (strict real finish time -> immediate 24h wilt timer!)
       state.pots.forEach((pot) => {
         if (pot.plantId && pot.progress < 1) {
           const plant = PLANTS[pot.plantId];
+          const secNeeded = ((1 - pot.progress) * plant.growSec) / speed;
           pot.progress = Math.min(1, pot.progress + (dtSec * speed) / plant.growSec);
-          if (pot.progress >= 1 && !pot.readyAt) pot.readyAt = now;
+          if (pot.progress >= 1) {
+            const exactReadyAt = Math.min(now, prevTickAt + Math.round(secNeeded * 1000));
+            pot.readyAt = protectedNow ? now : (pot.readyAt || exactReadyAt);
+            if (!protectedNow && now - pot.readyAt >= EXPIRY_24H_MS) {
+              pot.wilted = true;
+            }
+          }
         } else if (pot.plantId && pot.progress >= 1 && !pot.wilted) {
           if (!pot.readyAt) pot.readyAt = now;
           if (protectedNow) {
@@ -16763,15 +16771,22 @@
           }
         }
       });
-      // 1b. Outdoor Garden Raised Soil Beds (multi-hour vegetables + 24h wilt timer!)
+      // 1b. Outdoor Garden Raised Soil Beds (strict real finish time -> immediate 24h wilt timer!)
       (state.gardenBeds || []).forEach((bed) => {
         if (bed && bed.plantId && bed.progress < 1) {
           const plant = PLANTS[bed.plantId];
           if (plant) {
             const prevStage = bed.progress < 0.55 ? 0 : 1;
+            const secNeeded = ((1 - bed.progress) * plant.growSec) / speed;
             bed.progress = Math.min(1, bed.progress + (dtSec * speed) / plant.growSec);
+            if (bed.progress >= 1) {
+              const exactReadyAt = Math.min(now, prevTickAt + Math.round(secNeeded * 1000));
+              bed.readyAt = protectedNow ? now : (bed.readyAt || exactReadyAt);
+              if (!protectedNow && now - bed.readyAt >= EXPIRY_24H_MS) {
+                bed.wilted = true;
+              }
+            }
             const nextStage = bed.progress >= 1 ? 2 : (bed.progress < 0.55 ? 0 : 1);
-            if (bed.progress >= 1 && !bed.readyAt) bed.readyAt = now;
             if (nextStage !== prevStage && state.currentZone === 'ogorod') anyRoomProgressFinished = true;
           }
         } else if (bed && bed.plantId && bed.progress >= 1 && !bed.wilted) {
@@ -16784,14 +16799,20 @@
           }
         }
       });
-      // 2. Kitchen Cooking Slots (synced + 24h spoil timer once cooked!)
+      // 2. Kitchen Cooking Slots (strict real finish time -> immediate 24h spoil timer!)
       (state.kitchenQueue || []).forEach((slot) => {
         if (slot.recipeId && slot.progress < 1) {
           const r = KITCHEN_RECIPES[slot.recipeId];
           if (r) {
-            slot.progress = Math.min(1, slot.progress + (dtSec * speed) / getEffectiveCookSec(r));
+            const cookSec = getEffectiveCookSec(r);
+            const secNeeded = ((1 - slot.progress) * cookSec) / speed;
+            slot.progress = Math.min(1, slot.progress + (dtSec * speed) / cookSec);
             if (slot.progress >= 1) {
-              if (!slot.readyAt) slot.readyAt = now;
+              const exactReadyAt = Math.min(now, prevTickAt + Math.round(secNeeded * 1000));
+              slot.readyAt = protectedNow ? now : (slot.readyAt || exactReadyAt);
+              if (!protectedNow && now - slot.readyAt >= EXPIRY_24H_MS) {
+                slot.spoiled = true;
+              }
               if (state.currentZone === 'kitchen') anyRoomProgressFinished = true;
             }
           }
