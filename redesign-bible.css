@@ -3433,3 +3433,900 @@ input[type="password"] {
   color: var(--ink-primary);
   word-break: break-word;
 }
+
+
+/* ==========================================================================
+   13. DEVICE MODE SWITCHER & RESPONSIVE PHONE / IPAD LAYOUTS (v192)
+   ========================================================================== */
+html, body, .app-shell {
+  height: 100%;
+  height: 100dvh;
+}
+
+.conservatory-viewport.pan-x-enabled {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.conservatory-viewport.pan-x-enabled::-webkit-scrollbar {
+  display: none;
+}
+.conservatory-viewport.pan-x-enabled.is-panning {
+  cursor: grabbing;
+}
+
+/* Top-HUD Device Mode Switcher Button */
+.icon-btn.device-mode-btn {
+  width: auto !important;
+  min-width: 54px !important;
+  padding: 0 9px !important;
+  gap: 4px;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #FFFBF2 0%, #F4E4CB 100%) !important;
+  border: 1.8px solid rgba(124, 88, 60, 0.52) !important;
+  box-shadow: 0 3px 0 rgba(114, 78, 52, 0.22), 0 4px 10px rgba(72, 48, 30, 0.14) !important;
+  color: #5C402D;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui-bold);
+  font-size: 11px;
+  line-height: 1;
+  margin: 0 2px !important;
+}
+
+.icon-btn.device-mode-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #FFFDF7 0%, #F8EAD2 100%) !important;
+  border-color: #7D5537 !important;
+}
+
+.device-mode-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.device-svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.device-mode-short {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+/* Device Mode Popover */
+.device-mode-popover {
+  position: fixed;
+  top: 72px;
+  right: 14px;
+  width: min(312px, calc(100vw - 24px));
+  z-index: 1200;
+  padding: 13px 14px 12px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #FFFBF2 0%, #F7ECDA 100%);
+  border: 2px solid rgba(126, 90, 62, 0.55);
+  box-shadow: 0 14px 36px rgba(64, 42, 26, 0.24), 0 3px 0 rgba(126, 90, 62, 0.22);
+  color: var(--ink-primary);
+}
+
+.device-popover-sub {
+  margin: 4px 0 10px;
+  font-size: 11.5px;
+  color: #7C604C;
+}
+
+.device-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.device-choice-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 14px;
+  border: 1.8px solid rgba(152, 114, 84, 0.36);
+  background: rgba(255, 253, 248, 0.92);
+  color: #533827;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.device-choice-card:hover {
+  transform: translateY(-1px);
+  border-color: #9A6E4B;
+  background: #FFFDF8;
+}
+
+.device-choice-card.active {
+  background: linear-gradient(180deg, #FFF0C4 0%, #F7D88A 100%);
+  border-color: #8E6136;
+  box-shadow: 0 2px 0 rgba(124, 82, 42, 0.24);
+}
+
+.device-choice-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(235, 214, 184, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.device-choice-card.active .device-choice-ico {
+  background: rgba(255, 250, 236, 0.85);
+}
+
+.device-choice-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.device-choice-meta strong {
+  font-size: 13px;
+  line-height: 1.15;
+}
+
+.device-choice-meta small {
+  font-size: 11px;
+  line-height: 1.2;
+  color: #775A46;
+}
+
+.device-choice-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  opacity: 0;
+  background: #6B9456;
+  color: #FFFDF8;
+  flex-shrink: 0;
+}
+
+.device-choice-card.active .device-choice-check {
+  opacity: 1;
+}
+
+.device-auto-btn {
+  margin-top: 9px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(138, 102, 74, 0.45);
+  background: rgba(255, 250, 240, 0.72);
+  color: #6B4D39;
+  font-family: var(--font-ui-bold);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.device-auto-btn.is-auto {
+  border-style: solid;
+  border-color: rgba(107, 148, 86, 0.5);
+  background: rgba(234, 246, 224, 0.72);
+  color: #446636;
+}
+
+/* Settings Modal 3-Button Device Grid */
+.settings-device-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.device-choice-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 1.8px solid rgba(152, 114, 84, 0.4);
+  background: #FFFBF2;
+  color: #5C402D;
+  font-family: var(--font-ui-bold);
+  font-size: 12px;
+  cursor: pointer;
+  min-height: 62px;
+  transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.device-choice-pill.active {
+  background: linear-gradient(180deg, #FFEFA8 0%, #F4CE74 100%);
+  border-color: #8A5D33;
+  color: #3F2717;
+  box-shadow: 0 2px 0 rgba(124, 82, 42, 0.24);
+}
+
+/* Subtle Swipe Hint Pill for Phone Portrait */
+.phone-pan-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 122px;
+  transform: translateX(-50%) translateY(6px);
+  z-index: 60;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 238, 0.94);
+  border: 1.5px solid rgba(126, 90, 62, 0.5);
+  box-shadow: 0 6px 18px rgba(56, 36, 20, 0.18);
+  color: #5A3E2C;
+  font-family: var(--font-ui-bold);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.phone-pan-hint.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   iPAD / TABLET MODE (body.device-ipad)
+   ========================================================================== */
+body.device-ipad .top-hud {
+  padding: calc(4px + env(safe-area-inset-top, 0px)) 8px 0;
+  gap: 4px;
+}
+
+body.device-ipad .brand-badge,
+body.device-ipad .brand-badge-btn {
+  width: 204px;
+  height: 74px;
+  min-height: 74px;
+  padding: 18px 14px 7px 10px;
+}
+
+body.device-ipad .brand-circle-slot {
+  width: 46px;
+  height: 44px;
+}
+
+body.device-ipad .brand-icon {
+  width: 28px;
+  height: 28px;
+}
+
+body.device-ipad .currency-pill {
+  min-width: 74px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+}
+
+body.device-ipad .currency-sub,
+body.device-ipad .boost-timer,
+body.device-ipad .xp-text {
+  display: none;
+}
+
+body.device-ipad .boost-pill {
+  min-width: 82px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 9px;
+}
+
+body.device-ipad .btn-primary.study-cta {
+  min-width: 106px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  font-size: 11px;
+}
+
+body.device-ipad .icon-btn,
+body.device-ipad .streak-hud-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+body.device-ipad .bottom-dock {
+  padding: 0 10px calc(6px + env(safe-area-inset-bottom, 0px));
+  gap: 6px;
+}
+
+body.device-ipad .backpack-hero-btn {
+  width: 58px;
+  height: 58px;
+}
+
+body.device-ipad .zone-tab {
+  min-width: 86px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+body.device-ipad .dock-tools {
+  width: 318px;
+  height: 72px;
+  padding: 6px 10px 8px;
+}
+
+body.device-ipad .app-shell.layout-editing .side-drawer {
+  width: min(330px, 44vw);
+}
+
+body.device-ipad .field-journal-book {
+  width: min(94vw, 860px);
+  max-height: 86dvh;
+}
+
+/* ==========================================================================
+   PHONE MODE (body.device-phone) — PORTRAIT + LANDSCAPE
+   ========================================================================== */
+body.device-phone .top-hud {
+  padding: calc(4px + env(safe-area-inset-top, 0px)) 6px 4px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 4px 6px;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(246, 234, 214, 0.94) 0%, rgba(246, 234, 214, 0.72) 78%, rgba(246, 234, 214, 0) 100%);
+  pointer-events: none;
+}
+
+body.device-phone .app-shell.night-ui .top-hud {
+  background: linear-gradient(180deg, rgba(26, 24, 48, 0.92) 0%, rgba(26, 24, 48, 0.68) 78%, rgba(26, 24, 48, 0) 100%);
+}
+
+body.device-phone .hud-brand {
+  grid-column: 1;
+  grid-row: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+body.device-phone .hud-actions {
+  grid-column: 2;
+  grid-row: 1;
+  gap: 3px;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+
+body.device-phone .hud-currencies {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+body.device-phone .hud-currencies::-webkit-scrollbar {
+  display: none;
+}
+
+/* Compact Phone Weather / Level Pill */
+body.device-phone .brand-badge,
+body.device-phone .brand-badge-btn {
+  background: linear-gradient(180deg, #FFFBF2 0%, #F4E3C9 100%) !important;
+  border: 1.8px solid rgba(126, 90, 62, 0.5) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 0 rgba(114, 78, 52, 0.22) !important;
+  filter: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 158px;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 4px 8px 4px 6px !important;
+  gap: 5px;
+}
+
+body.device-phone .brand-circle-slot {
+  width: 26px !important;
+  height: 26px !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+
+body.device-phone .brand-icon {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+body.device-phone .brand-text {
+  padding: 0 !important;
+  min-width: 0;
+}
+
+body.device-phone .hud-season-pill {
+  font-size: 9.5px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.device-phone .level-row {
+  gap: 4px;
+}
+
+body.device-phone .level-pill {
+  font-size: 9px !important;
+  padding: 0 4px !important;
+}
+
+body.device-phone .xp-track {
+  min-width: 28px !important;
+  height: 6px !important;
+}
+
+body.device-phone .xp-text,
+body.device-phone .urgent-hud-bolt,
+body.device-phone .currency-sub,
+body.device-phone .boost-timer,
+body.device-phone .boost-pill .boost-dot {
+  display: none !important;
+}
+
+body.device-phone .urgent-hud-btn {
+  min-width: 40px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 5px !important;
+}
+
+/* Compact Phone Top Actions */
+body.device-phone .btn-primary.study-cta {
+  min-width: 0 !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 9px !important;
+  font-size: 10.5px !important;
+  gap: 3px !important;
+  border-radius: 999px !important;
+}
+
+body.device-phone .cta-sun-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+body.device-phone .icon-btn,
+body.device-phone .streak-hud-btn {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.device-phone .icon-btn.device-mode-btn {
+  width: auto !important;
+  min-width: 44px !important;
+  height: 34px !important;
+  padding: 0 7px !important;
+  font-size: 10px !important;
+}
+
+body.device-phone .icon-btn.device-mode-btn .device-svg {
+  width: 15px;
+  height: 15px;
+}
+
+body.device-phone #musicPopoverBtn,
+body.device-phone #soundToggleBtn {
+  display: none !important;
+}
+
+body.device-phone .ui-ico-hud {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+body.device-phone .streak-hud-count {
+  font-size: 9px !important;
+  min-width: 15px !important;
+  height: 15px !important;
+}
+
+/* Compact Phone Row 2 Currencies */
+body.device-phone .currency-pill,
+body.device-phone .boost-pill,
+body.device-phone .break-pill {
+  background: rgba(255, 250, 240, 0.94) !important;
+  border: 1.5px solid rgba(138, 102, 74, 0.45) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 0 rgba(114, 78, 52, 0.16) !important;
+  filter: none !important;
+  min-width: 0 !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 8px !important;
+  gap: 4px !important;
+  flex-shrink: 0;
+}
+
+body.device-phone .currency-img {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+body.device-phone .currency-value {
+  font-size: 12px !important;
+}
+
+body.device-phone .boost-label {
+  font-size: 10px !important;
+  white-space: nowrap;
+}
+
+/* Phone Floating Banners & Task Board */
+body.device-phone .hud-task-board {
+  left: 6px !important;
+  top: 96px !important;
+  max-width: calc(100vw - 12px);
+}
+
+body.device-phone .hud-task-toggle {
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 0 9px 0 7px !important;
+  font-size: 11px !important;
+}
+
+body.device-phone .hud-task-paper {
+  width: min(296px, calc(100vw - 16px)) !important;
+  max-height: 46dvh;
+  overflow-y: auto;
+}
+
+body.device-phone .cafe-visitor-banner,
+body.device-phone .preview-banner {
+  top: 96px !important;
+  max-width: calc(100vw - 16px) !important;
+  font-size: 11.5px !important;
+  padding: 6px 10px !important;
+}
+
+body.device-phone .cafe-empty-sign {
+  top: 10px !important;
+  max-width: 92% !important;
+  font-size: 11px !important;
+  padding: 5px 10px !important;
+}
+
+body.device-phone .device-mode-popover,
+body.device-phone .light-popover,
+body.device-phone .streak-popover,
+body.device-phone .level-popover,
+body.device-phone .urgent-popover,
+body.device-phone .music-popover {
+  top: 92px !important;
+  right: 8px !important;
+  left: auto !important;
+  width: min(340px, calc(100vw - 16px)) !important;
+  max-height: calc(100dvh - 116px) !important;
+  overflow-y: auto;
+}
+
+/* Phone 2-Tier Compact Bottom Dock (Rooms + 5-Slot Action Bar) */
+body.device-phone .bottom-dock {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 4px 6px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+  background: linear-gradient(0deg, rgba(245, 232, 211, 0.96) 0%, rgba(245, 232, 211, 0.82) 78%, rgba(245, 232, 211, 0) 100%);
+}
+
+body.device-phone .app-shell.night-ui .bottom-dock {
+  background: linear-gradient(0deg, rgba(24, 22, 46, 0.94) 0%, rgba(24, 22, 46, 0.78) 78%, rgba(24, 22, 46, 0) 100%);
+}
+
+body.device-phone .backpack-hero-btn {
+  display: none !important;
+}
+
+body.device-phone .dock-left-cluster {
+  width: 100%;
+  justify-content: center;
+}
+
+body.device-phone .dock-zones {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+body.device-phone .zone-tab {
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 4px !important;
+  gap: 3px !important;
+  font-size: 10px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 250, 240, 0.95) !important;
+  border: 1.6px solid rgba(138, 102, 74, 0.45) !important;
+  box-shadow: 0 2px 0 rgba(114, 78, 52, 0.16) !important;
+  filter: none !important;
+}
+
+body.device-phone .zone-tab.active {
+  background: linear-gradient(180deg, #FFEFA8 0%, #F4CE74 100%) !important;
+  border-color: #8A5D33 !important;
+}
+
+body.device-phone .ui-ico-dock {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0;
+}
+
+body.device-phone .dock-tools {
+  width: 100% !important;
+  height: 58px !important;
+  padding: 4px 6px 5px !important;
+  gap: 4px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, #D5AA7D 0%, #B88659 100%) !important;
+  border: 2px solid #825835 !important;
+  box-shadow: 0 3px 0 rgba(88, 56, 30, 0.28) !important;
+  filter: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+body.device-phone .tool-btn {
+  min-width: 0 !important;
+  height: 100% !important;
+  border-radius: 11px !important;
+  background: rgba(255, 250, 241, 0.93) !important;
+  border: 1.4px solid rgba(138, 100, 68, 0.36) !important;
+  font-size: 9.5px !important;
+  padding: 2px 2px !important;
+  gap: 1px !important;
+}
+
+body.device-phone .ui-ico-slot {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* Phone Full-Screen Field Journal Bottom Sheet */
+body.device-phone .side-drawer.field-journal-drawer {
+  padding: 6px !important;
+  align-items: flex-end;
+}
+
+body.device-phone .field-journal-book {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 88dvh !important;
+  max-height: 88dvh !important;
+  background: linear-gradient(180deg, #FFFBF2 0%, #F7ECDA 100%) !important;
+  border: 2.2px solid #8F6543 !important;
+  border-radius: 22px 22px 14px 14px !important;
+  box-shadow: 0 18px 46px rgba(48, 30, 16, 0.34) !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+body.device-phone .journal-ribbon-tabs {
+  position: static !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 5px;
+  padding: 8px 10px 6px !important;
+  background: rgba(235, 215, 186, 0.65);
+  border-bottom: 1.5px solid rgba(140, 102, 70, 0.28);
+  flex-shrink: 0;
+}
+body.device-phone .journal-ribbon-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+body.device-phone .journal-ribbon-tab {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  flex-direction: row !important;
+  gap: 5px !important;
+  font-size: 11px !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(255, 252, 246, 0.92) !important;
+  border: 1.5px solid rgba(140, 102, 70, 0.38) !important;
+}
+
+body.device-phone .journal-ribbon-tab.active {
+  background: linear-gradient(180deg, #FFEFA8 0%, #F4CE74 100%) !important;
+  border-color: #8A5D33 !important;
+}
+
+body.device-phone .journal-page-shell {
+  padding: 10px 12px 14px !important;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.device-phone .drawer-header {
+  padding: 0 0 8px !important;
+}
+
+body.device-phone .drawer-header h2 {
+  font-size: 18px !important;
+}
+
+body.device-phone .drawer-body {
+  padding: 4px 2px 18px !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Phone Layout / Furniture Drawer as Compact Bottom Sheet (Room visible above!) */
+body.device-phone .app-shell.layout-editing .side-drawer {
+  top: auto !important;
+  left: 6px !important;
+  right: 6px !important;
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+  width: auto !important;
+  height: 41dvh !important;
+  max-height: 42dvh !important;
+  padding: 0 !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+
+body.device-phone .app-shell.layout-editing .side-drawer .field-journal-book {
+  height: 100% !important;
+  max-height: 100% !important;
+  border-radius: 18px !important;
+  pointer-events: auto;
+}
+
+body.device-phone .app-shell.layout-editing .journal-ribbon-tabs {
+  display: none !important;
+}
+
+body.device-phone .app-shell.layout-editing .bottom-dock {
+  display: none !important;
+}
+
+body.device-phone .sandbox-item-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+body.device-phone .sandbox-card-thumb {
+  height: 44px;
+}
+
+/* Phone Pot / Seed Picker & Modals */
+body.device-phone .pot-popover {
+  width: min(352px, calc(100vw - 20px)) !important;
+  max-height: 66dvh !important;
+  background: linear-gradient(180deg, #FFFBF2 0%, #F7ECDA 100%) !important;
+  border: 2px solid #8F6543 !important;
+  border-radius: 20px !important;
+  padding: 12px !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.device-phone .pot-popover .popover-list {
+  overflow-y: auto;
+  max-height: 52dvh;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.device-phone .modal-backdrop {
+  padding: 8px !important;
+}
+
+body.device-phone .modal-card,
+body.device-phone .study-modal-card,
+body.device-phone .settings-modal-card,
+body.device-phone .cooking-modal-card,
+body.device-phone .chest-modal-card,
+body.device-phone .gazette-modal-card {
+  width: 100% !important;
+  max-width: calc(100vw - 16px) !important;
+  max-height: 90dvh !important;
+  border-radius: 20px !important;
+  padding: 14px !important;
+}
+
+body.device-phone .modal-head h2 {
+  font-size: 16px !important;
+}
+
+/* Phone Landscape: Ultra-Slim Single-Row Bars so 16:9 Room Maximizes */
+@media (orientation: landscape) and (max-height: 540px) {
+  body.device-phone .top-hud {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 3px 6px 2px;
+    gap: 4px;
+  }
+  body.device-phone .hud-currencies {
+    flex: 0 1 auto;
+  }
+  body.device-phone .bottom-dock {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 6px calc(3px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.device-phone .dock-left-cluster {
+    width: auto;
+    flex: 1 1 auto;
+  }
+  body.device-phone .dock-zones {
+    display: flex;
+    width: auto;
+  }
+  body.device-phone .zone-tab {
+    width: auto !important;
+    padding: 0 8px !important;
+    height: 34px !important;
+  }
+  body.device-phone .dock-tools {
+    width: 270px !important;
+    height: 44px !important;
+  }
+  body.device-phone .ui-ico-slot {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  body.device-phone .tool-btn span:not(.mini-badge) {
+    font-size: 8.5px;
+  }
+  body.device-phone .hud-task-board {
+    top: 46px !important;
+  }
+  body.device-phone .app-shell.layout-editing .side-drawer {
+    top: 44px !important;
+    left: auto !important;
+    right: 6px !important;
+    bottom: 6px !important;
+    width: min(272px, 36vw) !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+}

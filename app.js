@@ -4658,16 +4658,225 @@
   const settingsModalEl = document.getElementById('settingsModal');
   const geminiKeyInput = document.getElementById('geminiKeyInput');
   const toastStackEl = document.getElementById('toastStack');
+  const deviceModeBtn = document.getElementById('deviceModeBtn');
+  const deviceModeIconEl = document.getElementById('deviceModeIcon');
+  const deviceModeShortEl = document.getElementById('deviceModeShort');
+  const deviceModePopoverEl = document.getElementById('deviceModePopover');
+  const closeDeviceModePopoverBtn = document.getElementById('closeDeviceModePopoverBtn');
+  const deviceAutoResetBtn = document.getElementById('deviceAutoResetBtn');
+  const phonePanHintEl = document.getElementById('phonePanHint');
 
-  // ===== Keep 16:9 Scene Coordinates Locked to Background Cover (or Full-Room Contain during «🛋 Расстановка») =====
-  function syncStageRect() {
+  // ===== Device / Screen Mode (PC / iPad / Phone — stored locally per device) =====
+  const DEVICE_MODE_STORAGE = 'sungreenhouse_device_mode_v1';
+  const DEVICE_MODE_META = {
+    desktop: {
+      short: 'ПК',
+      label: 'Компьютер',
+      svg: '<svg class="device-svg" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 20h7M12 17v3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
+    },
+    ipad: {
+      short: 'iPad',
+      label: 'iPad / Планшет',
+      svg: '<svg class="device-svg" viewBox="0 0 24 24" fill="none"><rect x="4" y="2.8" width="16" height="18.4" rx="2.2" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="18.4" r="1" fill="currentColor"/></svg>'
+    },
+    phone: {
+      short: 'Тел',
+      label: 'Телефон',
+      svg: '<svg class="device-svg" viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
+    }
+  };
+  let deviceMode = 'desktop';
+  let deviceModeIsManual = false;
+  let phonePanHintShown = false;
+  let phonePanHintTimer = null;
+
+  function detectAutoDeviceMode() {
+    const w = window.innerWidth || document.documentElement.clientWidth || 1280;
+    const h = window.innerHeight || document.documentElement.clientHeight || 800;
+    const minSide = Math.min(w, h);
+    const ua = navigator.userAgent || '';
+    const isIpad = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+    const isPhoneUa = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua);
+    if (isPhoneUa || minSide <= 540 || w <= 640) return 'phone';
+    if (isIpad || ((navigator.maxTouchPoints || 0) > 1 && w <= 1366) || w <= 1180) return 'ipad';
+    return 'desktop';
+  }
+
+  function showPhonePanHintOnce() {
+    if (phonePanHintShown || !phonePanHintEl) return;
+    phonePanHintShown = true;
+    phonePanHintEl.hidden = false;
+    phonePanHintEl.classList.add('visible');
+    if (phonePanHintTimer) clearTimeout(phonePanHintTimer);
+    phonePanHintTimer = setTimeout(() => {
+      phonePanHintEl.classList.remove('visible');
+      setTimeout(() => { phonePanHintEl.hidden = true; }, 350);
+    }, 3200);
+  }
+
+  function syncDeviceModeButtons() {
+    const meta = DEVICE_MODE_META[deviceMode] || DEVICE_MODE_META.desktop;
+    if (deviceModeIconEl) deviceModeIconEl.innerHTML = meta.svg;
+    if (deviceModeShortEl) deviceModeShortEl.textContent = meta.short;
+    if (deviceModeBtn) {
+      deviceModeBtn.title = `Режим экрана: ${meta.label} (нажми, чтобы переключить)`;
+      deviceModeBtn.dataset.mode = deviceMode;
+    }
+    document.querySelectorAll('[data-device-choice]').forEach((btn) => {
+      const isAct = btn.getAttribute('data-device-choice') === deviceMode;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
+    if (deviceAutoResetBtn) {
+      deviceAutoResetBtn.classList.toggle('is-auto', !deviceModeIsManual);
+      deviceAutoResetBtn.textContent = deviceModeIsManual
+        ? 'Вернуть автоопределение экрана'
+        : 'Автоопределение активно';
+    }
+  }
+
+  function applyDeviceMode(mode, { persist = false, silent = false } = {}) {
+    let resolved = mode;
+    if (mode === 'auto' || !DEVICE_MODE_META[mode]) {
+      if (persist) {
+        try { localStorage.removeItem(DEVICE_MODE_STORAGE); } catch {}
+      }
+      deviceModeIsManual = false;
+      resolved = detectAutoDeviceMode();
+    } else {
+      deviceModeIsManual = persist || Boolean(localStorage.getItem(DEVICE_MODE_STORAGE));
+      if (persist) {
+        try { localStorage.setItem(DEVICE_MODE_STORAGE, mode); } catch {}
+      }
+    }
+    deviceMode = resolved;
+    const modes = ['desktop', 'ipad', 'phone'];
+    modes.forEach((m) => {
+      document.body.classList.toggle(`device-${m}`, m === deviceMode);
+      if (appEl) appEl.classList.toggle(`device-${m}`, m === deviceMode);
+    });
+    document.body.dataset.device = deviceMode;
+    if (appEl) appEl.dataset.device = deviceMode;
+
+    syncDeviceModeButtons();
+    syncStageRect(true);
+    closePotPopover();
+
+    if (!silent) {
+      const msgMap = {
+        desktop: 'Режим «Компьютер» — полный экран 16:9',
+        ipad: 'Режим «iPad» — крупные кнопки под палец',
+        phone: 'Режим «Телефон» — компактное меню и свайп комнаты'
+      };
+      showToast(msgMap[deviceMode] || 'Режим экрана обновлён');
+    }
+  }
+
+  function initDeviceMode() {
+    let saved = null;
+    try { saved = localStorage.getItem(DEVICE_MODE_STORAGE); } catch {}
+    if (saved && DEVICE_MODE_META[saved]) {
+      deviceModeIsManual = true;
+      applyDeviceMode(saved, { persist: false, silent: true });
+    } else {
+      deviceModeIsManual = false;
+      applyDeviceMode('auto', { persist: false, silent: true });
+    }
+
+    if (viewportEl && !viewportEl.dataset.panBound) {
+      viewportEl.dataset.panBound = '1';
+      let panActive = false;
+      let panStartX = 0;
+      let panStartScroll = 0;
+      viewportEl.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        if (!viewportEl.classList.contains('pan-x-enabled')) return;
+        if (appEl && appEl.classList.contains('layout-editing')) return;
+        if (e.target.closest('button, a, input, [data-edit-key]')) return;
+        panActive = true;
+        panStartX = e.clientX;
+        panStartScroll = viewportEl.scrollLeft;
+        viewportEl.classList.add('is-panning');
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!panActive) return;
+        viewportEl.scrollLeft = panStartScroll - (e.clientX - panStartX);
+      });
+      window.addEventListener('pointerup', () => {
+        if (!panActive) return;
+        panActive = false;
+        viewportEl.classList.remove('is-panning');
+      });
+    }
+  }
+
+  // ===== Keep 16:9 Scene Coordinates Locked to Background Cover (or Full-Room Contain / Mobile Pan) =====
+  function syncStageRect(centerPan = false) {
     const vw = viewportEl.clientWidth;
     const vh = viewportEl.clientHeight;
     const imgRatio = 16 / 9;
+    const isPortrait = vh > vw;
     let w, h, left, top;
+    let enablePanX = false;
 
-    if ((activeDrawer === 'layout' || isShopPreviewActive() || Boolean(catwearPreview)) && vw >= 860) {
-      // Fit 100% of the 16:9 room (left cabinet to right-corner ficus!) cleanly beside the open Layout drawer
+    if (deviceMode === 'phone') {
+      if (isPortrait) {
+        const isLayoutOpen = activeDrawer === 'layout';
+        const topSafe = 94;
+        const botSafe = isLayoutOpen ? Math.round(vh * 0.42) + 8 : 114;
+        const availH = Math.max(220, vh - topSafe - botSafe);
+        h = availH;
+        w = Math.max(vw, Math.round(h * imgRatio));
+        top = topSafe;
+        left = w <= vw ? Math.round((vw - w) * 0.5) : 0;
+        enablePanX = w > vw + 6;
+      } else {
+        const isSideOpen = (activeDrawer === 'layout' || isShopPreviewActive() || Boolean(catwearPreview)) && vw >= 620;
+        const drawerReserve = isSideOpen ? Math.min(280, Math.round(vw * 0.36)) : 0;
+        const topSafe = 46;
+        const botSafe = 54;
+        const availW = Math.max(240, vw - drawerReserve - 8);
+        const availH = Math.max(160, vh - topSafe - botSafe);
+        if (availW / availH > imgRatio) {
+          h = availH;
+          w = h * imgRatio;
+        } else {
+          w = availW;
+          h = w / imgRatio;
+        }
+        left = 4 + (availW - w) * 0.5;
+        top = topSafe + (availH - h) * 0.5;
+      }
+    } else if (deviceMode === 'ipad') {
+      if (isPortrait && vw < 900) {
+        const isLayoutOpen = activeDrawer === 'layout';
+        const topSafe = 82;
+        const botSafe = isLayoutOpen ? Math.round(vh * 0.38) + 8 : 92;
+        const availH = Math.max(280, vh - topSafe - botSafe);
+        h = Math.min(availH, Math.round(vw * 0.88));
+        w = Math.max(vw, Math.round(h * imgRatio));
+        top = topSafe + Math.round((availH - h) * 0.5);
+        left = w <= vw ? Math.round((vw - w) * 0.5) : 0;
+        enablePanX = w > vw + 6;
+      } else {
+        const isSideOpen = (activeDrawer === 'layout' || isShopPreviewActive() || Boolean(catwearPreview)) && vw >= 760;
+        const drawerReserve = isSideOpen ? 332 : 0;
+        const padX = 12;
+        const topSafe = 68;
+        const botSafe = 74;
+        const availW = Math.max(300, vw - drawerReserve - padX * 2);
+        const availH = Math.max(220, vh - topSafe - botSafe);
+        if (availW / availH > imgRatio) {
+          h = availH;
+          w = h * imgRatio;
+        } else {
+          w = availW;
+          h = w / imgRatio;
+        }
+        left = padX + (availW - w) * 0.5;
+        top = topSafe + (availH - h) * 0.5;
+      }
+    } else if ((activeDrawer === 'layout' || isShopPreviewActive() || Boolean(catwearPreview)) && vw >= 860) {
       const drawerReserve = 392;
       const padX = 18;
       const topSafe = 78;
@@ -4684,7 +4893,6 @@
       left = padX + (availW - w) * 0.5;
       top = topSafe + (availH - h) * 0.5;
     } else {
-      // Style Bible v12: Unified 16:9 stage locked inside the viewport (contain on 4:3/narrow so ZERO cropping of cabinet/ficus across 1440x900 & 1024x768!)
       const viewRatio = vw / Math.max(1, vh);
       if (viewRatio >= imgRatio) {
         h = vh;
@@ -4696,10 +4904,23 @@
       left = (vw - w) * 0.5;
       top = (vh - h) * 0.5;
     }
-    sceneStageEl.style.width = `${w}px`;
-    sceneStageEl.style.height = `${h}px`;
-    sceneStageEl.style.left = `${left}px`;
-    sceneStageEl.style.top = `${top}px`;
+
+    viewportEl.classList.toggle('pan-x-enabled', enablePanX);
+    sceneStageEl.style.width = `${Math.round(w)}px`;
+    sceneStageEl.style.height = `${Math.round(h)}px`;
+    sceneStageEl.style.left = `${Math.round(left)}px`;
+    sceneStageEl.style.top = `${Math.round(top)}px`;
+
+    if (enablePanX) {
+      if (centerPan) {
+        requestAnimationFrame(() => {
+          viewportEl.scrollLeft = Math.max(0, Math.round((w - vw) * 0.5));
+        });
+      }
+      if (deviceMode === 'phone') showPhonePanHintOnce();
+    } else if (viewportEl.scrollLeft !== 0) {
+      viewportEl.scrollLeft = 0;
+    }
   }
 
   // ===== Ambient Sunlit Dust Motes (abundant, dainty, luminous golden specks) =====
@@ -9837,6 +10058,9 @@
     }
     renderMusicPopover();
     if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
+    if (viewportEl && viewportEl.classList.contains('pan-x-enabled')) {
+      syncStageRect(true);
+    }
     if (activeDrawer === 'shop') {
       activeShopRoom = zoneId;
       renderDrawerContent();
@@ -12812,14 +13036,21 @@
     });
 
     potPopoverEl.hidden = false;
-    const rect = slotEl.getBoundingClientRect();
-    const popW = potPopoverEl.offsetWidth || 348;
-    const popH = Math.min(potPopoverEl.offsetHeight || 420, Math.round(window.innerHeight * 0.72));
-    const left = Math.max(16, Math.min(window.innerWidth - popW - 16, rect.left + rect.width / 2 - popW / 2));
-    let top = rect.top - popH - 12;
-    if (top < 108) top = Math.min(window.innerHeight - popH - 18, Math.max(108, rect.bottom + 10));
-    potPopoverEl.style.left = `${Math.round(left)}px`;
-    potPopoverEl.style.top = `${Math.round(top)}px`;
+    if (deviceMode === 'phone') {
+      const popW = Math.min(potPopoverEl.offsetWidth || 340, window.innerWidth - 20);
+      const popH = Math.min(potPopoverEl.offsetHeight || 420, Math.round(window.innerHeight * 0.68));
+      potPopoverEl.style.left = `${Math.max(10, Math.round((window.innerWidth - popW) / 2))}px`;
+      potPopoverEl.style.top = `${Math.max(92, Math.round((window.innerHeight - popH) / 2))}px`;
+    } else {
+      const rect = slotEl.getBoundingClientRect();
+      const popW = potPopoverEl.offsetWidth || 348;
+      const popH = Math.min(potPopoverEl.offsetHeight || 420, Math.round(window.innerHeight * 0.72));
+      const left = Math.max(16, Math.min(window.innerWidth - popW - 16, rect.left + rect.width / 2 - popW / 2));
+      let top = rect.top - popH - 12;
+      if (top < 108) top = Math.min(window.innerHeight - popH - 18, Math.max(108, rect.bottom + 10));
+      potPopoverEl.style.left = `${Math.round(left)}px`;
+      potPopoverEl.style.top = `${Math.round(top)}px`;
+    }
   }
 
   function openPotPopover(potIdx, slotEl) {
@@ -12841,14 +13072,21 @@
     });
 
     potPopoverEl.hidden = false;
-    const rect = slotEl.getBoundingClientRect();
-    const popW = potPopoverEl.offsetWidth || 348;
-    const popH = Math.min(potPopoverEl.offsetHeight || 420, Math.round(window.innerHeight * 0.72));
-    const left = Math.max(16, Math.min(window.innerWidth - popW - 16, rect.left + rect.width / 2 - popW / 2));
-    let top = rect.top - popH - 12;
-    if (top < 108) top = Math.min(window.innerHeight - popH - 18, Math.max(108, rect.bottom + 10));
-    potPopoverEl.style.left = `${Math.round(left)}px`;
-    potPopoverEl.style.top = `${Math.round(top)}px`;
+    if (deviceMode === 'phone') {
+      const popW = Math.min(potPopoverEl.offsetWidth || 340, window.innerWidth - 20);
+      const popH = Math.min(potPopoverEl.offsetHeight || 420, Math.round(window.innerHeight * 0.68));
+      potPopoverEl.style.left = `${Math.max(10, Math.round((window.innerWidth - popW) / 2))}px`;
+      potPopoverEl.style.top = `${Math.max(92, Math.round((window.innerHeight - popH) / 2))}px`;
+    } else {
+      const rect = slotEl.getBoundingClientRect();
+      const popW = potPopoverEl.offsetWidth || 348;
+      const popH = Math.min(potPopoverEl.offsetHeight || 420, Math.round(window.innerHeight * 0.72));
+      const left = Math.max(16, Math.min(window.innerWidth - popW - 16, rect.left + rect.width / 2 - popW / 2));
+      let top = rect.top - popH - 12;
+      if (top < 108) top = Math.min(window.innerHeight - popH - 18, Math.max(108, rect.bottom + 10));
+      potPopoverEl.style.left = `${Math.round(left)}px`;
+      potPopoverEl.style.top = `${Math.round(top)}px`;
+    }
   }
 
   function closePotPopover() {
@@ -17148,8 +17386,25 @@
 
   // ===== Wire Up Events =====
   window.addEventListener('resize', () => {
+    if (!deviceModeIsManual) {
+      const nextAuto = detectAutoDeviceMode();
+      if (nextAuto !== deviceMode) {
+        applyDeviceMode('auto', { persist: false, silent: true });
+        return;
+      }
+    }
     syncStageRect();
     closePotPopover();
+  });
+  window.addEventListener('orientationchange', () => {
+    setTimeout(() => {
+      if (!deviceModeIsManual) {
+        applyDeviceMode('auto', { persist: false, silent: true });
+      } else {
+        syncStageRect(true);
+      }
+      closePotPopover();
+    }, 180);
   });
 
   document.addEventListener('click', (e) => {
@@ -17171,7 +17426,55 @@
     if (urgentPopoverEl && !urgentPopoverEl.hidden && !urgentPopoverEl.contains(e.target) && !urgentHudBtn.contains(e.target)) {
       urgentPopoverEl.hidden = true;
     }
+    if (deviceModePopoverEl && !deviceModePopoverEl.hidden && !deviceModePopoverEl.contains(e.target) && !(deviceModeBtn && deviceModeBtn.contains(e.target))) {
+      deviceModePopoverEl.hidden = true;
+      if (deviceModeBtn) deviceModeBtn.setAttribute('aria-expanded', 'false');
+    }
   });
+
+  if (deviceModeBtn && deviceModePopoverEl) {
+    deviceModeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePotPopover();
+      if (lightPopoverEl) lightPopoverEl.hidden = true;
+      if (musicPopoverEl) musicPopoverEl.hidden = true;
+      if (levelPopoverEl) levelPopoverEl.hidden = true;
+      if (urgentPopoverEl) urgentPopoverEl.hidden = true;
+      if (streakPopoverEl) streakPopoverEl.hidden = true;
+      const willOpen = deviceModePopoverEl.hidden;
+      deviceModePopoverEl.hidden = !willOpen;
+      deviceModeBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      syncDeviceModeButtons();
+    });
+  }
+  if (closeDeviceModePopoverBtn && deviceModePopoverEl) {
+    closeDeviceModePopoverBtn.addEventListener('click', () => {
+      deviceModePopoverEl.hidden = true;
+      if (deviceModeBtn) deviceModeBtn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.querySelectorAll('[data-device-choice]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const choice = btn.getAttribute('data-device-choice');
+      if (!choice) return;
+      SFX.click();
+      applyDeviceMode(choice, { persist: true, silent: false });
+      if (deviceModePopoverEl) {
+        deviceModePopoverEl.hidden = true;
+        if (deviceModeBtn) deviceModeBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+  if (deviceAutoResetBtn) {
+    deviceAutoResetBtn.addEventListener('click', () => {
+      SFX.click();
+      applyDeviceMode('auto', { persist: true, silent: false });
+      if (deviceModePopoverEl) {
+        deviceModePopoverEl.hidden = true;
+        if (deviceModeBtn) deviceModeBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 
   if (lightPopoverBtn) {
     lightPopoverBtn.addEventListener('click', (e) => {
@@ -18152,9 +18455,10 @@
   initJournalRibbonTabs();
   initHudTaskBoard();
   initZeroEmojiEngine();
+  initDeviceMode();
   applyAwayConsequences();
   lastNotifiedReadyAch = getReadyAchievementRewardCount();
-  syncStageRect();
+  syncStageRect(true);
   initMotes();
   tickCatWandering();
   switchZone(state.currentZone || 'greenhouse');
