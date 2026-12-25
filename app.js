@@ -8568,7 +8568,7 @@
     greenhouse: [
       // Furniture
       { id: 'gh_cabinet',       group: 'furn', name: 'Шкаф с полками',      img: './assets/flat/gh-cabinet.png?v=168',       w: 18.0, left: 14.0, bottom: 19.0, z: 6,  preset: true },
-      { id: 'gh_table',         group: 'furn', name: 'Рабочий стол',        img: './assets/flat/gh-table.png?v=173',         w: 21.6, left: 50.0, bottom: 13.0, z: 8,  preset: true },
+      { id: 'gh_table',         group: 'furn', name: 'Рабочий стол',        img: './assets/flat/gh-table.png?v=188',         w: 21.6, left: 50.0, bottom: 13.0, z: 8,  preset: true },
       { id: 'gh_bench',         group: 'furn', name: 'Скамья с матрасом',   img: './assets/flat/gh-bench.png?v=168',         w: 22.0, left: 84.0, bottom: 19.0, z: 6,  preset: true },
       // Tablecloths, Dishes & Small Props
       { id: 'gh_cloth_gingham', group: 'prop', name: 'Розовая скатерть',    img: './assets/flat/gh-cloth-gingham.png?v=179', w: 22.8, left: 50.0, bottom: 13.0, z: 9,  preset: false },
@@ -8589,13 +8589,13 @@
     ],
     kitchen: [
       // Furniture (exact matching flat orthographic counter height — zero perspective seams!)
-      { id: 'kt_drawer_cab',    group: 'furn', name: 'Тумба с ящиками 1',   img: './assets/flat/kt-drawer-cab.png?v=173',    w: 15.1, left: 13.5, bottom: 20.0, z: 6,  preset: true },
-      { id: 'kt_stove',         group: 'furn', name: 'Плита и духовка',     img: './assets/flat/kt-stove.png?v=173',         w: 10.8, left: 26.5, bottom: 20.0, z: 6,  preset: true },
-      { id: 'kt_sink_cab',      group: 'furn', name: 'Тумба с раковиной',   img: './assets/flat/kt-sink-cabinet.png?v=173',  w: 15.1, left: 39.5, bottom: 20.0, z: 6,  preset: true },
-      { id: 'kt_drawer_cab_2',  group: 'furn', name: 'Тумба с ящиками 2',   img: './assets/flat/kt-drawer-cab.png?v=173',    w: 15.1, left: 54.6, bottom: 20.0, z: 6,  preset: true },
-      { id: 'kt_island',        group: 'furn', name: 'Кухонный остров',     img: './assets/flat/kt-island.png?v=173',        w: 17.2, left: 72.0, bottom: 11.0, z: 9,  preset: true },
-      { id: 'kt_wall_shelf_1',  group: 'furn', name: 'Настенная полка 1',   img: './assets/flat/kt-wall-shelf.png?v=179',    w: 14.6, left: 18.0, bottom: 58.0, z: 6,  preset: true },
-      { id: 'kt_wall_shelf_2',  group: 'furn', name: 'Настенная полка 2',   img: './assets/flat/kt-wall-shelf.png?v=179',    w: 14.6, left: 78.0, bottom: 58.0, z: 6,  preset: true },
+      { id: 'kt_drawer_cab',    group: 'furn', name: 'Тумба с ящиками 1',   img: './assets/flat/kt-drawer-cab.png?v=188',    w: 15.1, left: 13.5, bottom: 20.0, z: 6,  preset: true },
+      { id: 'kt_stove',         group: 'furn', name: 'Плита и духовка',     img: './assets/flat/kt-stove.png?v=188',         w: 10.8, left: 26.5, bottom: 20.0, z: 6,  preset: true },
+      { id: 'kt_sink_cab',      group: 'furn', name: 'Тумба с раковиной',   img: './assets/flat/kt-sink-cabinet.png?v=188',  w: 15.1, left: 39.5, bottom: 20.0, z: 6,  preset: true },
+      { id: 'kt_drawer_cab_2',  group: 'furn', name: 'Тумба с ящиками 2',   img: './assets/flat/kt-drawer-cab.png?v=188',    w: 15.1, left: 54.6, bottom: 20.0, z: 6,  preset: true },
+      { id: 'kt_island',        group: 'furn', name: 'Кухонный остров',     img: './assets/flat/kt-island.png?v=188',        w: 17.2, left: 72.0, bottom: 11.0, z: 9,  preset: true },
+      { id: 'kt_wall_shelf_1',  group: 'furn', name: 'Настенная полка 1',   img: './assets/flat/kt-wall-shelf.png?v=188',    w: 14.6, left: 18.0, bottom: 58.0, z: 6,  preset: true },
+      { id: 'kt_wall_shelf_2',  group: 'furn', name: 'Настенная полка 2',   img: './assets/flat/kt-wall-shelf.png?v=188',    w: 14.6, left: 78.0, bottom: 58.0, z: 6,  preset: true },
       { id: 'kt_pendant_lamp',  group: 'furn', name: 'Подвесная лампа',     img: './assets/flat/kt-pendant-lamp.png?v=168',  litImg: './assets/flat/kt-pendant-lamp-lit.png?v=168', w: 9.0, left: 72.0, bottom: 71.0, z: 11, preset: true },
       { id: 'kt_pink_rug',      group: 'furn', name: 'Розовый коврик',      img: './assets/flat/kt-pink-rug.png?v=168',      w: 20.0, left: 32.0, bottom: 10.0, z: 4,  preset: true },
       // Kitchenware & Small Props
@@ -8613,12 +8613,12 @@
     ],
     cafe: [
       // Furniture
-      { id: 'cf_bar_counter',   group: 'furn', name: 'Барная стойка',       img: './assets/flat/cf-bar-counter.png?v=173',   w: 25.2, left: 20.0, bottom: 15.0, z: 7,  preset: true },
-      { id: 'cf_display_case',  group: 'furn', name: 'Стеклянная витрина',  img: './assets/flat/cf-display-case.png?v=179',  w: 12.1, left: 19.0, bottom: 38.0, z: 9,  preset: true },
-      { id: 'cf_sideboard',     group: 'furn', name: 'Буфет у стены',       img: './assets/flat/cf-sideboard.png?v=173',     w: 16.3, left: 14.0, bottom: 22.0, z: 5,  preset: false },
+      { id: 'cf_bar_counter',   group: 'furn', name: 'Барная стойка',       img: './assets/flat/cf-bar-counter.png?v=188',   w: 25.2, left: 20.0, bottom: 15.0, z: 7,  preset: true },
+      { id: 'cf_display_case',  group: 'furn', name: 'Стеклянная витрина',  img: './assets/flat/cf-display-case.png?v=188',  w: 12.1, left: 15.5, bottom: 34.4, z: 9,  preset: true },
+      { id: 'cf_sideboard',     group: 'furn', name: 'Буфет у стены',       img: './assets/flat/cf-sideboard.png?v=188',     w: 16.3, left: 14.0, bottom: 22.0, z: 5,  preset: false },
       { id: 'cf_banquette',     group: 'furn', name: 'Диванчик кафе',       img: './assets/flat/cf-banquette.png?v=168',     w: 23.9, left: 82.0, bottom: 20.0, z: 6,  preset: true },
-      { id: 'cf_mug_shelf',     group: 'furn', name: 'Полка с кружками',    img: './assets/flat/cf-mug-shelf.png?v=179',     w: 12.3, left: 65.5, bottom: 60.0, z: 6,  preset: true },
-      { id: 'cf_wall_shelf',    group: 'furn', name: 'Настенная полка',     img: './assets/flat/kt-wall-shelf.png?v=179',    w: 13.5, left: 35.0, bottom: 72.0, z: 6,  preset: false },
+      { id: 'cf_mug_shelf',     group: 'furn', name: 'Полка с кружками',    img: './assets/flat/cf-mug-shelf.png?v=188',     w: 12.3, left: 65.5, bottom: 60.0, z: 6,  preset: true },
+      { id: 'cf_wall_shelf',    group: 'furn', name: 'Настенная полка',     img: './assets/flat/kt-wall-shelf.png?v=188',    w: 13.5, left: 35.0, bottom: 72.0, z: 6,  preset: false },
       { id: 'cf_table_1',       group: 'furn', name: 'Столик кафе 1',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 56.0, bottom: 14.0, z: 9,  preset: true },
       { id: 'cf_table_2',       group: 'furn', name: 'Столик кафе 2',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 78.0, bottom: 12.0, z: 9,  preset: true },
       { id: 'cf_table_3',       group: 'furn', name: 'Столик кафе 3',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 39.0, bottom: 10.0, z: 9,  preset: false },
@@ -8628,7 +8628,7 @@
       { id: 'cf_chair_3',       group: 'furn', name: 'Стул гостя 3',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 31.0, bottom: 10.0, z: 8,  preset: false },
       { id: 'cf_chair_4',       group: 'furn', name: 'Стул гостя 4',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 84.0, bottom: 10.0, z: 8,  preset: false },
       // Caféware, Cups & Small Props
-      { id: 'cf_espresso',      group: 'prop', name: 'Кофемашина',          img: './assets/flat/cf-espresso.png?v=168',      w: 6.2,  left: 29.5, bottom: 38.0, z: 10, preset: true },
+      { id: 'cf_espresso',      group: 'prop', name: 'Кофемашина',          img: './assets/flat/cf-espresso.png?v=168',      w: 6.2,  left: 27.5, bottom: 34.4, z: 10, preset: true },
       { id: 'cf_chalkboard',    group: 'prop', name: 'Меловая доска',       img: './assets/flat/cf-chalkboard.png?v=168',    w: 6.8,  left: 34.5, bottom: 56.0, z: 7,  preset: true },
       { id: 'cf_teacups',       group: 'prop', name: 'Чашечки и блюдца',    img: './assets/flat/cf-teacups.png?v=168',       w: 5.7,  left: 62.5, bottom: 65.5, z: 10, preset: true },
       { id: 'cf_coffee_jars',   group: 'prop', name: 'Банки с кофе',        img: './assets/flat/cf-coffee-jars.png?v=168',   w: 6.8,  left: 68.5, bottom: 65.5, z: 10, preset: true },
@@ -9171,7 +9171,7 @@
         if (sceneOutsideBgEl.getAttribute('src') !== outUrl) sceneOutsideBgEl.src = outUrl;
       }
       if (sceneBgEl) {
-        const shellUrl = `./assets/flat/shell-${zone}.png?v=168`;
+        const shellUrl = `./assets/flat/shell-${zone}.png?v=188`;
         if (sceneBgEl.getAttribute('src') !== shellUrl) sceneBgEl.src = shellUrl;
       }
     } else {
@@ -9340,7 +9340,7 @@
             });
           } else if (propDef.img) {
             if (pid === 'cafe_gramophone') {
-              addLitFixture('decor-prop room-cafe-lamp', './assets/decor-cf-lamp-lit.png?v=168', null, 'cafe_gramophone', 'cafe');
+              addLitFixture('decor-prop room-cafe-lamp', './assets/decor-cf-lamp-lit.png?v=188', null, 'cafe_gramophone', 'cafe');
               const trC = state.roomTransforms?.cafe?.cafe_gramophone;
               const cx = 18 + (trC?.dx || 0);
               const cyTop = 44 + (trC?.dy || 0);
@@ -11544,7 +11544,7 @@
       const dispBox = hasDisplay ? getSandboxItemBox('cafe', 'cf_display_case') : null;
       if (dispBox) {
         const dw = dispBox.w * dispBox.scale;
-        const dh = (dw / 1.271) * 1.778;
+        const dh = (dw / 1.229) * 1.778;
         const showcaseHit = document.createElement('button');
         showcaseHit.type = 'button';
         showcaseHit.className = 'cafe-showcase-hotspot';

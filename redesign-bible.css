@@ -1539,87 +1539,88 @@ button, input, select, textarea {
   transform: translateY(-2px);
 }
 
-/* "Кафешка закрыта на ночь" & "В кафешке тихо" STRICTLY inside paper-popup-floral.png safe box */
+/* Compact non-overlapping "Кафешка закрыта на ночь" / "В кафешке тихо" top ribbon (never covers windows or ivy!) */
 .cafe-empty-sign,
 .cafe-empty-sign.night-closed-sign {
   position: absolute;
-  left: 72% !important;
-  top: 32% !important;
-  transform: translate(-50%, -50%) !important;
-  width: 356px !important;
-  height: 244px !important;
-  max-width: 86% !important;
-  max-height: none !important;
+  left: 50% !important;
+  top: 108px !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  min-width: 310px !important;
+  max-width: min(560px, 86%) !important;
+  height: auto !important;
   box-sizing: border-box !important;
-  background: url('./assets/ui/paper-popup-floral.png?v=169') center / 100% 100% no-repeat !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 12px 24px rgba(58, 36, 20, 0.26)) !important;
-  padding: 64px 52px 32px 52px !important;
+  background:
+    linear-gradient(to right, rgba(188, 162, 134, 0.14) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(to bottom, rgba(188, 162, 134, 0.14) 1px, transparent 1px) 0 0 / 18px 18px,
+    #FFFBF2 !important;
+  border: 2px solid #966B47 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 22px rgba(42, 26, 16, 0.24), inset 0 0 0 2px rgba(255, 252, 244, 0.9) !important;
+  filter: none !important;
+  padding: 10px 16px !important;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 8px 14px;
   text-align: center;
   color: var(--ink-primary) !important;
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 1.35;
   z-index: 25;
 }
 
 .cafe-empty-sign strong,
 .cafe-empty-sign.night-closed-sign strong {
-  position: absolute;
-  top: 11px;
-  left: 96px;
-  right: 96px;
-  height: 32px;
-  display: flex;
+  position: static !important;
+  height: auto !important;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   margin: 0 !important;
   font-family: var(--font-ui-bold);
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  line-height: 1.1;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.2;
   color: #462D1B !important;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .cafe-empty-sign span,
 .cafe-empty-sign.night-closed-sign span {
-  display: block;
-  width: 100%;
-  color: var(--ink-primary) !important;
-  font-family: var(--font-ui-bold);
-  font-size: 12.5px;
-  line-height: 1.42;
+  display: inline;
+  width: auto;
+  max-width: 320px;
+  color: #6B4D38 !important;
+  font-family: var(--font-ui);
+  font-size: 11.8px;
+  line-height: 1.3;
 }
 
 .cafe-empty-sign .night-reopen-btn {
-  margin-top: 4px;
-  background: url('./assets/ui/hud-counter-pill.png?v=163') center / 100% 100% no-repeat !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  filter: sepia(0.22) saturate(1.42) brightness(1.04) drop-shadow(0 4px 8px rgba(54, 34, 18, 0.26));
-  color: var(--ink-primary) !important;
+  margin-top: 0;
+  background: linear-gradient(180deg, #FFE8A8 0%, #F4CA73 100%) !important;
+  border: 1.5px solid #8F6138 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 6px rgba(96, 62, 28, 0.2) !important;
+  filter: none !important;
+  color: #462D1B !important;
   font-family: var(--font-ui-bold);
-  font-weight: 700;
-  font-size: 13px;
-  min-height: 44px;
-  padding: 0 20px;
+  font-weight: 800;
+  font-size: 12.5px;
+  min-height: 34px;
+  padding: 0 14px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  cursor: pointer;
 }
 
 .cafe-empty-sign .night-reopen-btn:hover {
-  transform: translateY(-1.5px);
+  transform: translateY(-1px);
+  filter: brightness(1.04) !important;
 }
 
 /* ==========================================================================
