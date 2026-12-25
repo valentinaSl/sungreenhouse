@@ -3203,17 +3203,51 @@ input[type="password"] {
   cursor: grab !important;
 }
 
-.cafe-guest-spot.standing-guest {
+.cafe-guest-spot.standing-guest,
+.cafe-guest-spot.seated-on-chair {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
 }
 
-.cafe-guest-spot.standing-guest .cafe-guest-sprite {
+.cafe-guest-spot.standing-guest .cafe-guest-sprite,
+.cafe-guest-spot.seated-on-chair .cafe-guest-sprite {
   height: 100%;
   width: auto;
   max-width: none;
+}
+
+.layout-subtabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+
+.layout-subtab-btn {
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1.5px solid #C8A682;
+  background: rgba(255, 250, 240, 0.9);
+  color: #5C402D;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.layout-subtab-btn:hover {
+  background: #FFF6E3;
+  border-color: #A67B52;
+}
+
+.layout-subtab-btn.active {
+  background: linear-gradient(180deg, #FFE8A8 0%, #F4CA73 100%);
+  border-color: #8F6138;
+  color: #462D1C;
+  box-shadow: 0 2px 6px rgba(130, 86, 44, 0.18);
 }
 
 .scene-stage.flat-sandbox-room .stove-hotspot {

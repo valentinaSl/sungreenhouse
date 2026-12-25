@@ -1333,8 +1333,8 @@
       styleLabel: 'Сервировка столиков (повышает чаевые)',
       styles: [
         { id: 'bistro', name: 'Уютное бистро', price: 0, icon: '☕', bonus: 0, swatch: 'linear-gradient(135deg,#f7ead9,#e3ccb0)', desc: 'Классическая сервировка кафе.' },
-        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png?v=178', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
-        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=178', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
+        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png?v=186', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
+        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=186', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
         { id: 'xmas_arch_cf', name: '🎄 Новогодние арки и гирлянды кафе', price: 185, img: './assets/decor-xmas-arch-cf.png?v=182', css: 'decor-xmas-arch-cf', desc: 'Изящная хвойная гирлянда с бантиками вдоль потолочных балок кафешки.' },
@@ -2022,7 +2022,7 @@
       tipBonus: 0,
       img: './assets/guest-student.png?v=169',
       fullImg: './assets/guest-student-full.png?v=169',
-      seatedImg: './assets/guest-student-seated.png?v=169',
+      seatedImg: './assets/guest-student-seated.png?v=186',
       favDishes: ['lavTea', 'berryTart', 'tomatoSoup', 'chamomileTea', 'peonyJam', 'lavenderScone', 'pumpkinSoup'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
@@ -2040,7 +2040,7 @@
       tipBonus: 0,
       img: './assets/guest-artist.png?v=169',
       fullImg: './assets/guest-artist-full.png?v=169',
-      seatedImg: './assets/guest-artist-seated.png?v=169',
+      seatedImg: './assets/guest-artist-seated.png?v=186',
       favDishes: ['berryTart', 'lavTea', 'lemonCake', 'peonyJam', 'sakuraMochi', 'rainbowLatte', 'lavenderScone'],
       favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
       quotes: [
@@ -2058,7 +2058,7 @@
       tipBonus: 0.15,
       img: './assets/guest-granny.png?v=169',
       fullImg: './assets/guest-granny-full.png?v=169',
-      seatedImg: './assets/guest-granny-seated.png?v=169',
+      seatedImg: './assets/guest-granny-seated.png?v=186',
       favDishes: ['lavTea', 'tomatoSoup', 'peachPie', 'chamomileTea', 'peonyJam', 'lotusPudding', 'pumpkinSoup'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
@@ -2075,7 +2075,7 @@
       tipBonus: 0.30,
       img: './assets/guest-musician.png?v=169',
       fullImg: './assets/guest-musician-full.png?v=169',
-      seatedImg: './assets/guest-musician-seated.png?v=169',
+      seatedImg: './assets/guest-musician-seated.png?v=186',
       favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie', 'sakuraMochi', 'lotusPudding', 'rainbowLatte', 'lavenderScone'],
       favBouquets: ['summerMeadow', 'sakuraSpark', 'peonyMorning'],
       quotes: [
@@ -2093,7 +2093,7 @@
       tipBonus: 0.50,
       img: './assets/guest-astrologer.png?v=169',
       fullImg: './assets/guest-astrologer-full.png?v=169',
-      seatedImg: './assets/guest-astrologer-seated.png?v=169',
+      seatedImg: './assets/guest-astrologer-seated.png?v=186',
       favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup', 'starTart', 'lotusPudding', 'rainbowLatte', 'pumpkinSoup'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
@@ -8560,6 +8560,7 @@
   let selectedEditKey = null;
   let selectedEditZone = null;
   let layoutDragBound = false;
+  let layoutDrawerTab = 'furniture';
 
   const FLAT_SANDBOX_CATALOG = {
     greenhouse: [
@@ -8631,7 +8632,7 @@
       { id: 'cf_coffee_jars',   group: 'prop', name: 'Банки с кофе',        img: './assets/flat/cf-coffee-jars.png?v=168',   w: 6.8,  left: 68.5, bottom: 65.5, z: 10, preset: true },
       { id: 'cf_milk_spoons',   group: 'prop', name: 'Молочник и ложки',    img: './assets/flat/cf-milk-spoons.png?v=181',   w: 4.8,  left: 10.0, bottom: 38.0, z: 10, preset: true },
       { id: 'cf_flower_vase',   group: 'prop', name: 'Вазочка с цветами',   img: './assets/flat/cf-flower-vase.png?v=181',   w: 3.7,  left: 56.0, bottom: 33.5, z: 11, preset: true },
-      { id: 'cf_gingham_cloth', group: 'prop', name: 'Скатерть на стойку',  img: './assets/flat/cf-gingham-cloth.png?v=179', w: 12.5, left: 19.0, bottom: 26.0, z: 8,  preset: false },
+      { id: 'cf_gingham_cloth', group: 'prop', name: 'Скатерть на стойку',  img: './assets/flat/cf-gingham-cloth.png?v=186', w: 25.8, left: 20.0, bottom: 21.6, z: 8,  preset: false },
       { id: 'cf_pillows',       group: 'prop', name: 'Подушки на диван',    img: './assets/flat/cf-pillows.png?v=168',       w: 7.6,  left: 82.0, bottom: 33.0, z: 10, preset: true },
       { id: 'cf_hang_plant',    group: 'prop', name: 'Подвесной плющ',      img: './assets/flat/cf-hang-plant.png?v=174',    w: 6.7,  left: 65.0, bottom: 69.0, z: 11, preset: true },
       { id: 'cf_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/cf-floor-plant.png?v=174',   w: 9.2,  left: 93.0, bottom: 18.0, z: 10, preset: true },
@@ -11478,7 +11479,7 @@
       const dispBox = hasDisplay ? getSandboxItemBox('cafe', 'cf_display_case') : null;
       if (dispBox) {
         const dw = dispBox.w * dispBox.scale;
-        const dh = (dw / 1.229) * 1.778;
+        const dh = (dw / 1.271) * 1.778;
         const showcaseHit = document.createElement('button');
         showcaseHit.type = 'button';
         showcaseHit.className = 'cafe-showcase-hotspot';
@@ -11497,9 +11498,11 @@
         });
         roomLayerEl.appendChild(showcaseHit);
 
+        // 3 real shelves inside flat cf-display-case.png (top glass, middle glass, bottom wood)
         const showcaseSpots = [
-          { dx: -0.26, dy: 0.56 }, { dx: 0.0, dy: 0.56 }, { dx: 0.26, dy: 0.56 },
-          { dx: -0.26, dy: 0.24 }, { dx: 0.0, dy: 0.24 }, { dx: 0.26, dy: 0.24 }
+          { dx: -0.25, dy: 0.68 }, { dx: 0.0, dy: 0.68 }, { dx: 0.25, dy: 0.68 },
+          { dx: -0.25, dy: 0.42 }, { dx: 0.0, dy: 0.42 }, { dx: 0.25, dy: 0.42 },
+          { dx: -0.25, dy: 0.165 }, { dx: 0.0, dy: 0.165 }, { dx: 0.25, dy: 0.165 }
         ];
         showcaseDishes.slice(0, showcaseSpots.length).forEach(([id, qty], idx) => {
           const r = KITCHEN_RECIPES[id];
@@ -11509,7 +11512,8 @@
           el.className = 'cafe-showcase-dish';
           el.style.left = `${(dispBox.left + sp.dx * dw).toFixed(2)}%`;
           el.style.bottom = `${(dispBox.bottom + sp.dy * dh).toFixed(2)}%`;
-          el.style.width = `${Math.max(2.6, dw * 0.24).toFixed(2)}%`;
+          el.style.width = `${Math.max(2.2, dw * 0.23).toFixed(2)}%`;
+          el.style.height = `${(dh * 0.22).toFixed(2)}%`;
           el.style.zIndex = String((dispBox.z || 9) + 1);
           el.innerHTML = `
             <div class="showcase-dish-wrap"><img src="${r.img}" alt="${r.name}" draggable="false" /></div>
@@ -11546,10 +11550,11 @@
         wrap.className = `cafe-guest-spot${hasChair ? ' seated-on-chair' : ' standing-guest'}`;
         wrap.dataset.seatIdx = String(idx);
         if (chairBox) {
+          const chairH = (chairBox.w * chairBox.scale / 0.492) * 1.778;
           wrap.style.left = `${chairBox.left.toFixed(2)}%`;
-          wrap.style.bottom = `${(chairBox.bottom + 1.4).toFixed(2)}%`;
-          wrap.style.width = `${(7.3 * chairBox.scale).toFixed(2)}%`;
-          wrap.style.height = 'auto';
+          wrap.style.bottom = `${chairBox.bottom.toFixed(2)}%`;
+          wrap.style.width = 'auto';
+          wrap.style.height = `${(chairH * 1.268).toFixed(2)}%`;
           wrap.style.zIndex = String((chairBox.z || 8) + 2);
         } else {
           const fl = fallbackFloorSeats[idx];
@@ -11699,19 +11704,27 @@
         .map((tid) => getSandboxItemBox('cafe', tid))
         .filter(Boolean);
       const styleImgMap = {
-        lace: './assets/style-cf-lace.png?v=178',
-        porcelain: './assets/style-cf-porcelain.png?v=178'
+        lace: './assets/style-cf-lace.png?v=186',
+        porcelain: './assets/style-cf-porcelain.png?v=186'
       };
       const styleImg = styleImgMap[cafeRd?.style] || null;
       if (styleImg) {
         activeCafeTables.forEach((tb) => {
           const tw = tb.w * tb.scale;
-          const th = (tw / 1.096) * 1.778;
+          const th = (tw / 1.246) * 1.778;
           const holder = document.createElement('div');
           holder.className = `cafe-table-decor-prop style-${cafeRd.style}`;
-          holder.style.left = `${(hasCafeTableCandles ? tb.left - tw * 0.12 : tb.left).toFixed(2)}%`;
-          holder.style.bottom = `${(tb.bottom + th * 0.78).toFixed(2)}%`;
-          holder.style.width = `${(tw * 0.56).toFixed(2)}%`;
+          if (cafeRd.style === 'lace') {
+            const laceW = tw * 0.97;
+            const laceH = laceW * 0.925 * 1.778;
+            holder.style.left = `${tb.left.toFixed(2)}%`;
+            holder.style.bottom = `${(tb.bottom + th * 0.96 - laceH * 0.28).toFixed(2)}%`;
+            holder.style.width = `${laceW.toFixed(2)}%`;
+          } else {
+            holder.style.left = `${(hasCafeTableCandles ? tb.left - tw * 0.10 : tb.left).toFixed(2)}%`;
+            holder.style.bottom = `${(tb.bottom + th * 0.93).toFixed(2)}%`;
+            holder.style.width = `${(tw * 0.66).toFixed(2)}%`;
+          }
           holder.style.zIndex = String((tb.z || 9) + 1);
           holder.innerHTML = `<img src="${styleImg}" alt="" draggable="false" />`;
           roomLayerEl.appendChild(holder);
@@ -11720,12 +11733,12 @@
       if (hasCafeTableCandles) {
         activeCafeTables.forEach((tb, ci) => {
           const tw = tb.w * tb.scale;
-          const th = (tw / 1.096) * 1.778;
+          const th = (tw / 1.246) * 1.778;
           const cEl = document.createElement('div');
           cEl.className = 'cafe-table-candle on-base-table';
-          cEl.style.left = `${(styleImg ? tb.left + tw * 0.16 : tb.left).toFixed(2)}%`;
-          cEl.style.bottom = `${(tb.bottom + th * 0.80).toFixed(2)}%`;
-          cEl.style.width = `${(tw * 0.30).toFixed(2)}%`;
+          cEl.style.left = `${(styleImg ? tb.left + tw * 0.24 : tb.left).toFixed(2)}%`;
+          cEl.style.bottom = `${(tb.bottom + th * 0.94).toFixed(2)}%`;
+          cEl.style.width = `${(tw * 0.26).toFixed(2)}%`;
           cEl.style.zIndex = String((tb.z || 9) + 2);
           cEl.innerHTML = `<span class="cafe-candle-glow" style="animation-delay:-${(ci * 0.7).toFixed(1)}s" aria-hidden="true"></span><img src="./assets/decor-cf-candle.png?v=183" alt="" draggable="false" />`;
           roomLayerEl.appendChild(cEl);
@@ -15463,38 +15476,123 @@
       });
       drawerBodyEl.appendChild(presetsRow);
 
-      // Season / Window view selector for ALL 4 rooms!
-      const bgs = ROOM_BACKGROUNDS[zone] || [];
-      const rawOwnedBgs = state.ownedRoomBackgrounds;
-      const ownsBg = (bgId) => Array.isArray(rawOwnedBgs)
-        ? rawOwnedBgs.includes(`${zone}:${bgId}`) || rawOwnedBgs.includes(bgId)
-        : Array.isArray(rawOwnedBgs?.[zone]) && rawOwnedBgs[zone].includes(bgId);
-      if (bgs.length > 0) {
-        const hBg = document.createElement('div');
-        hBg.className = 'shop-section-title';
-        hBg.textContent = zone === 'ogorod' ? '🌿 Сезон двора' : '🪟 Вид за окнами';
-        drawerBodyEl.appendChild(hBg);
-        const curBg = getEffectiveRoomBgId(zone);
-        const pills = document.createElement('div');
-        pills.className = 'layout-window-pills';
-        bgs.forEach((bg) => {
-          if (bg.price > 0 && !ownsBg(bg.id)) return;
-          const pb = document.createElement('button');
-          pb.type = 'button';
-          pb.className = `layout-window-pill${curBg === bg.id ? ' active' : ''}`;
-          pb.textContent = `${bg.icon || ''} ${bg.name}`.trim();
-          pb.addEventListener('click', () => {
-            if (!state.roomBackgrounds) state.roomBackgrounds = {};
-            state.roomBackgrounds[zone] = bg.id;
-            SFX.plant();
-            renderDecor(zone);
-            renderHud();
-            renderDrawerContent();
-            saveState();
+      // Gather ALL owned servings/styles, tablecloths/cans/pots, and decorations for the «✨ Примерка» tab!
+      const servingCards = [];
+      const ownedDecorCards = [];
+      if (zone === 'greenhouse') {
+        const d = state.decor;
+        const ownedList = Array.isArray(d.owned) ? d.owned : [];
+        const actProps = Array.isArray(d.activeProps) ? d.activeProps : [];
+
+        (SHOP_CATALOG.table || []).filter((t) => t.price === 0 || ownedList.includes(`table:${t.id}`)).forEach((t) => {
+          servingCards.push({
+            name: t.name,
+            img: t.img,
+            icon: t.icon || '🧺',
+            isOn: () => (d.table || 'oak') === t.id,
+            onClick: () => {
+              d.table = t.id;
+              // Sync sandbox table cloth visibility cleanly too
+              const clothIds = { gingham: 'gh_cloth_gingham', mint_lace: 'gh_cloth_mint', xmas_tartan: 'gh_cloth_xmas' };
+              const box = ensureRoomSandbox('greenhouse');
+              ['gh_cloth_gingham', 'gh_cloth_mint', 'gh_cloth_xmas'].forEach((cid) => {
+                const ci = box.indexOf(cid);
+                if (ci >= 0) box.splice(ci, 1);
+              });
+              if (clothIds[t.id] && !box.includes(clothIds[t.id])) box.push(clothIds[t.id]);
+              SFX.plant(); renderDecor('greenhouse'); renderPlanters(); renderDrawerContent(); saveState();
+            }
           });
-          pills.appendChild(pb);
         });
-        drawerBodyEl.appendChild(pills);
+
+        (SHOP_CATALOG.pots || []).filter((p) => p.price === 0 || ownedList.includes(`pots:${p.id}`)).forEach((p) => {
+          servingCards.push({
+            name: p.name,
+            img: p.img,
+            icon: p.icon || '🪴',
+            isOn: () => (d.potSkin || 'classic') === p.id,
+            onClick: () => {
+              d.potSkin = p.id;
+              SFX.plant(); renderDecor('greenhouse'); renderPlanters(); renderDrawerContent(); saveState();
+            }
+          });
+        });
+
+        (SHOP_CATALOG.wateringCan || []).filter((c) => c.price === 0 || ownedList.includes(`can:${c.id}`)).forEach((c) => {
+          servingCards.push({
+            name: c.name,
+            img: c.img,
+            icon: c.icon || '🚿',
+            isOn: () => (d.wateringCanSkin || 'default') === c.id,
+            onClick: () => {
+              d.wateringCanSkin = c.id;
+              SFX.plant(); renderDecor('greenhouse'); renderHud(); renderDrawerContent(); saveState();
+            }
+          });
+        });
+
+        (SHOP_CATALOG.outdoor || []).filter((o) => o.id !== 'none' && ownedList.includes(`outdoor:${o.id}`)).forEach((o) => {
+          ownedDecorCards.push({
+            name: o.name,
+            img: o.img,
+            icon: o.icon,
+            isOn: () => d.outdoorDecor === o.id,
+            onClick: () => {
+              d.outdoorDecor = d.outdoorDecor === o.id ? 'none' : o.id;
+              SFX.plant(); renderDecor('greenhouse'); renderDrawerContent(); saveState();
+            }
+          });
+        });
+        (SHOP_CATALOG.props || []).filter((p) => ownedList.includes(`prop:${p.id}`)).forEach((p) => {
+          ownedDecorCards.push({
+            name: p.name,
+            img: p.img,
+            icon: p.icon,
+            isOn: () => actProps.includes(p.id),
+            onClick: () => {
+              if (!Array.isArray(d.activeProps)) d.activeProps = [];
+              const idx = d.activeProps.indexOf(p.id);
+              if (idx >= 0) d.activeProps.splice(idx, 1);
+              else d.activeProps.push(p.id);
+              SFX.plant(); renderDecor('greenhouse'); renderDrawerContent(); saveState();
+            }
+          });
+        });
+      } else {
+        if (!state.roomDecor) state.roomDecor = { owned: [], bouquets: { theme: 'default', style: 'craft', activeProps: [] }, ogorod: { theme: 'default', style: 'default', activeProps: [] }, kitchen: { theme: 'default', style: 'ceramic', activeProps: [] }, cafe: { theme: 'default', style: 'bistro', activeProps: [] }, home: { activeProps: [] } };
+        if (!state.roomDecor[zone]) state.roomDecor[zone] = { theme: 'default', style: 'default', activeProps: [] };
+        const rd = state.roomDecor[zone];
+        const ownedKeys = Array.isArray(state.roomDecor.owned) ? state.roomDecor.owned : [];
+        const cat = ROOM_SHOP_CATALOG[zone];
+
+        (cat?.styles || []).filter((s) => s.price === 0 || ownedKeys.includes(`${zone}:style:${s.id}`)).forEach((s) => {
+          servingCards.push({
+            name: s.name,
+            img: s.img,
+            icon: s.icon || '🍽️',
+            isOn: () => (rd.style || (cat.styles[0]?.id)) === s.id,
+            onClick: () => {
+              rd.style = s.id;
+              SFX.plant(); renderDecor(zone); renderRoomScene(zone); renderDrawerContent(); saveState();
+            }
+          });
+        });
+
+        (cat?.props || []).filter((p) => ownedKeys.includes(`${zone}:prop:${p.id}`)).forEach((p) => {
+          ownedDecorCards.push({
+            name: p.name,
+            img: p.img,
+            icon: p.icon,
+            isOn: () => (rd.activeProps || []).includes(p.id),
+            onClick: () => {
+              if (!Array.isArray(rd.activeProps)) rd.activeProps = [];
+              const idx = rd.activeProps.indexOf(p.id);
+              if (idx >= 0) rd.activeProps.splice(idx, 1);
+              else rd.activeProps.push(p.id);
+              SFX.plant(); renderDecor(zone); renderRoomScene(zone); renderDrawerContent(); saveState();
+            }
+          });
+        });
       }
 
       // Helper to render visual 3-column PNG card grids
@@ -15524,79 +15622,91 @@
         drawerBodyEl.appendChild(grid);
       };
 
-      const sbList = FLAT_SANDBOX_CATALOG[zone] || [];
-      renderSandboxGrid('🪑 Мебель комнаты', sbList.filter((x) => x.group === 'furn').map((x) => ({
-        name: x.name,
-        img: x.img,
-        isOn: () => isSandboxPlaced(zone, x.id),
-        onClick: () => toggleSandboxItem(zone, x.id)
-      })));
-
-      renderSandboxGrid('🏺 Посуда, стаканы и мелочи', sbList.filter((x) => x.group === 'prop').map((x) => ({
-        name: x.name,
-        img: x.img,
-        isOn: () => isSandboxPlaced(zone, x.id),
-        onClick: () => toggleSandboxItem(zone, x.id)
-      })));
-
-      // Owned shop decor for this room!
-      const shopCards = [];
-      if (zone === 'greenhouse') {
-        const d = state.decor;
-        const ownedList = Array.isArray(d.owned) ? d.owned : [];
-        const actProps = Array.isArray(d.activeProps) ? d.activeProps : [];
-        (SHOP_CATALOG.outdoor || []).filter((o) => o.id !== 'none' && ownedList.includes(`outdoor:${o.id}`)).forEach((o) => {
-          shopCards.push({
-            name: o.name,
-            img: o.img,
-            icon: o.icon,
-            isOn: () => d.outdoorDecor === o.id,
-            onClick: () => {
-              d.outdoorDecor = d.outdoorDecor === o.id ? 'none' : o.id;
-              SFX.plant(); renderDecor('greenhouse'); renderDrawerContent(); saveState();
-            }
-          });
+      const fittingCount = servingCards.length + ownedDecorCards.length;
+      const subTabs = document.createElement('div');
+      subTabs.className = 'layout-subtabs';
+      [
+        { id: 'furniture', label: '🪑 Мебель' },
+        { id: 'fitting',   label: `✨ Примерка (${fittingCount})` }
+      ].forEach((tab) => {
+        const tb = document.createElement('button');
+        tb.type = 'button';
+        tb.className = `layout-subtab-btn${layoutDrawerTab === tab.id ? ' active' : ''}`;
+        tb.textContent = tab.label;
+        tb.addEventListener('click', () => {
+          layoutDrawerTab = tab.id;
+          renderDrawerContent();
         });
-        (SHOP_CATALOG.props || []).filter((p) => ownedList.includes(`prop:${p.id}`)).forEach((p) => {
-          shopCards.push({
-            name: p.name,
-            img: p.img,
-            icon: p.icon,
-            isOn: () => actProps.includes(p.id),
-            onClick: () => {
-              if (!Array.isArray(d.activeProps)) d.activeProps = [];
-              const idx = d.activeProps.indexOf(p.id);
-              if (idx >= 0) d.activeProps.splice(idx, 1);
-              else d.activeProps.push(p.id);
-              SFX.plant(); renderDecor('greenhouse'); renderDrawerContent(); saveState();
-            }
+        subTabs.appendChild(tb);
+      });
+      drawerBodyEl.appendChild(subTabs);
+
+      if (layoutDrawerTab === 'furniture') {
+        // Season / Window view selector for ALL 4 rooms!
+        const bgs = ROOM_BACKGROUNDS[zone] || [];
+        const rawOwnedBgs = state.ownedRoomBackgrounds;
+        const ownsBg = (bgId) => Array.isArray(rawOwnedBgs)
+          ? rawOwnedBgs.includes(`${zone}:${bgId}`) || rawOwnedBgs.includes(bgId)
+          : Array.isArray(rawOwnedBgs?.[zone]) && rawOwnedBgs[zone].includes(bgId);
+        if (bgs.length > 0) {
+          const hBg = document.createElement('div');
+          hBg.className = 'shop-section-title';
+          hBg.textContent = zone === 'ogorod' ? '🌿 Сезон двора' : '🪟 Вид за окнами';
+          drawerBodyEl.appendChild(hBg);
+          const curBg = getEffectiveRoomBgId(zone);
+          const pills = document.createElement('div');
+          pills.className = 'layout-window-pills';
+          bgs.forEach((bg) => {
+            if (bg.price > 0 && !ownsBg(bg.id)) return;
+            const pb = document.createElement('button');
+            pb.type = 'button';
+            pb.className = `layout-window-pill${curBg === bg.id ? ' active' : ''}`;
+            pb.textContent = `${bg.icon || ''} ${bg.name}`.trim();
+            pb.addEventListener('click', () => {
+              if (!state.roomBackgrounds) state.roomBackgrounds = {};
+              state.roomBackgrounds[zone] = bg.id;
+              SFX.plant();
+              renderDecor(zone);
+              renderHud();
+              renderDrawerContent();
+              saveState();
+            });
+            pills.appendChild(pb);
           });
-        });
+          drawerBodyEl.appendChild(pills);
+        }
+
+        const sbList = FLAT_SANDBOX_CATALOG[zone] || [];
+        renderSandboxGrid('🪑 Мебель комнаты', sbList.filter((x) => x.group === 'furn').map((x) => ({
+          name: x.name,
+          img: x.img,
+          isOn: () => isSandboxPlaced(zone, x.id),
+          onClick: () => toggleSandboxItem(zone, x.id)
+        })));
+
+        renderSandboxGrid('🏺 Посуда, стаканы и мелочи', sbList.filter((x) => x.group === 'prop').map((x) => ({
+          name: x.name,
+          img: x.img,
+          isOn: () => isSandboxPlaced(zone, x.id),
+          onClick: () => toggleSandboxItem(zone, x.id)
+        })));
       } else {
-        if (!state.roomDecor) state.roomDecor = { owned: [], bouquets: { theme: 'default', style: 'craft', activeProps: [] }, ogorod: { theme: 'default', style: 'default', activeProps: [] }, kitchen: { theme: 'default', style: 'ceramic', activeProps: [] }, cafe: { theme: 'default', style: 'bistro', activeProps: [] }, home: { activeProps: [] } };
-        if (!state.roomDecor[zone]) state.roomDecor[zone] = { theme: 'default', style: 'default', activeProps: [] };
-        const rd = state.roomDecor[zone];
-        const ownedKeys = Array.isArray(state.roomDecor.owned) ? state.roomDecor.owned : [];
-        const cat = ROOM_SHOP_CATALOG[zone];
-        (cat?.props || []).filter((p) => ownedKeys.includes(`${zone}:prop:${p.id}`)).forEach((p) => {
-          shopCards.push({
-            name: p.name,
-            img: p.img,
-            icon: p.icon,
-            isOn: () => (rd.activeProps || []).includes(p.id),
-            onClick: () => {
-              if (!Array.isArray(rd.activeProps)) rd.activeProps = [];
-              const idx = rd.activeProps.indexOf(p.id);
-              if (idx >= 0) rd.activeProps.splice(idx, 1);
-              else rd.activeProps.push(p.id);
-              SFX.plant(); renderDecor(zone); renderRoomScene(zone); renderDrawerContent(); saveState();
-            }
-          });
-        });
+        if (servingCards.length > 0) {
+          const srvTitle = zone === 'greenhouse'
+            ? '🪴 Скатерти, горшки и лейки'
+            : (zone === 'kitchen' ? '🍳 Сервировка и посуда' : '🎀 Сервировка столиков');
+          renderSandboxGrid(srvTitle, servingCards);
+        }
+        if (ownedDecorCards.length > 0) {
+          renderSandboxGrid('✨ Купленные украшения и декор', ownedDecorCards);
+        } else if (servingCards.length === 0) {
+          const emptyNote = document.createElement('p');
+          emptyNote.className = 'drawer-intro';
+          emptyNote.textContent = 'Пока нет купленных украшений для этой комнаты — загляни в Магазин ниже!';
+          drawerBodyEl.appendChild(emptyNote);
+        }
       }
-      if (shopCards.length > 0) {
-        renderSandboxGrid('✨ Купленный декор и праздники', shopCards);
-      }
+
       const goShopWrap = document.createElement('div');
       goShopWrap.style.cssText = 'margin-top:8px;';
       const goShopBtn = document.createElement('button');
