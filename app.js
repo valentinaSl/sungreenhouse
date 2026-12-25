@@ -8634,7 +8634,7 @@
       { id: 'cf_coffee_jars',   group: 'prop', name: 'Банки с кофе',        img: './assets/flat/cf-coffee-jars.png?v=168',   w: 6.8,  left: 68.5, bottom: 65.5, z: 10, preset: true },
       { id: 'cf_milk_spoons',   group: 'prop', name: 'Молочник и ложки',    img: './assets/flat/cf-milk-spoons.png?v=181',   w: 4.8,  left: 10.0, bottom: 38.0, z: 10, preset: true },
       { id: 'cf_flower_vase',   group: 'prop', name: 'Вазочка с цветами',   img: './assets/flat/cf-flower-vase.png?v=181',   w: 3.7,  left: 56.0, bottom: 33.5, z: 11, preset: true },
-      { id: 'cf_gingham_cloth', group: 'prop', name: 'Скатерть на стойку',  img: './assets/flat/cf-gingham-cloth.png?v=186', w: 25.8, left: 20.0, bottom: 21.6, z: 8,  preset: false },
+      { id: 'cf_gingham_cloth', group: 'prop', name: 'Скатерть на стойку',  img: './assets/flat/cf-gingham-cloth.png?v=189', w: 26.2, left: 20.0, bottom: 22.0, z: 8,  preset: false },
       { id: 'cf_pillows',       group: 'prop', name: 'Подушки на диван',    img: './assets/flat/cf-pillows.png?v=168',       w: 7.6,  left: 82.0, bottom: 33.0, z: 10, preset: true },
       { id: 'cf_hang_plant',    group: 'prop', name: 'Подвесной плющ',      img: './assets/flat/cf-hang-plant.png?v=174',    w: 6.7,  left: 65.0, bottom: 69.0, z: 11, preset: true },
       { id: 'cf_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/cf-floor-plant.png?v=174',   w: 9.2,  left: 93.0, bottom: 18.0, z: 10, preset: true },
