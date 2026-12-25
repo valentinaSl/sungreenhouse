@@ -2835,11 +2835,11 @@ input[type="password"] {
   font-weight: 700;
 }
 
-/* Deep Cozy Indigo Starry Night Outside Panorama (Warm Indoor Lamps vs Cool Starry Outdoors!) */
+/* Deep Cozy Indigo Starry Night Outside Panorama (Warm Indoor Candlelight vs Cool Starry Outdoors!) */
 .scene-stage.home-mood-starry .scene-outside-bg,
 .scene-stage.theme-midnight_fireflies .scene-outside-bg,
 .scene-stage.room-theme-midnight_fireflies .scene-outside-bg {
-  filter: brightness(0.40) saturate(1.32) hue-rotate(18deg) contrast(1.12) !important;
+  filter: brightness(0.36) saturate(1.46) hue-rotate(16deg) contrast(1.16) !important;
 }
 
 .scene-stage.home-mood-sunset .scene-outside-bg {
@@ -2852,18 +2852,23 @@ input[type="password"] {
 }
 
 /* ==========================================================================
-   11. TRUE 2-LAYER NIGHT & RAIN LIGHTING (Ref 18 + Ref 19)
+   11. TRUE 2-LAYER NIGHT & RAIN LIGHTING (Warm Velvet Midnight + Golden Candlelight!)
    ========================================================================== */
 .scene-stage.home-mood-starry,
 .scene-stage.theme-midnight_fireflies,
-.scene-stage.room-theme-midnight_fireflies {
-  --scene-light-filter: brightness(0.84) saturate(1.02) contrast(1.04);
-  --scene-sprite-filter: brightness(0.88) saturate(1.02) contrast(1.02);
+.scene-stage.room-theme-midnight_fireflies,
+.scene-stage.flat-sandbox-room.home-mood-starry,
+.scene-stage.flat-sandbox-room.theme-midnight_fireflies,
+.scene-stage.flat-sandbox-room.room-theme-midnight_fireflies,
+.scene-stage.modular-room-v2.home-mood-starry,
+.scene-stage.modular-room-v2.theme-midnight_fireflies {
+  --scene-light-filter: brightness(0.92) saturate(1.04) contrast(1.03);
+  --scene-sprite-filter: brightness(0.94) saturate(1.05) contrast(1.02);
   --scene-wash-bg: radial-gradient(
     ellipse 86% 80% at 50% 48%,
-    rgba(64, 72, 134, 0.36) 0%,
-    rgba(46, 52, 108, 0.56) 54%,
-    rgba(30, 34, 82, 0.76) 100%
+    rgba(138, 146, 206, 0.28) 0%,
+    rgba(96, 106, 174, 0.44) 56%,
+    rgba(64, 72, 138, 0.60) 100%
   );
 }
 
@@ -2888,19 +2893,29 @@ input[type="password"] {
 .scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-shadow-layer,
 .scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .lamp-shadow-layer {
   background: radial-gradient(
-    ellipse 74% 70% at 50% 48%,
-    rgba(34, 38, 84, 0.04) 24%,
-    rgba(28, 32, 76, 0.30) 64%,
-    rgba(22, 24, 62, 0.52) 100%
+    ellipse 78% 74% at 50% 48%,
+    rgba(42, 46, 98, 0.00) 28%,
+    rgba(36, 40, 88, 0.14) 68%,
+    rgba(28, 32, 76, 0.28) 100%
   );
 }
 
 .scene-stage.cozy-lamps-lit .lamp-warm-layer {
   mix-blend-mode: soft-light;
-  opacity: 1;
+  opacity: 0.92;
 }
 
-.scene-stage.cozy-lamps-lit .lamp-glow-layer {
+.scene-stage.cozy-lamps-lit.home-mood-starry .lamp-warm-layer,
+.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-warm-layer,
+.scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .lamp-warm-layer {
+  mix-blend-mode: screen;
+  opacity: 0.58;
+}
+
+.scene-stage.cozy-lamps-lit .lamp-glow-layer,
+.scene-stage.home-mood-starry .lamp-glow-layer,
+.scene-stage.theme-midnight_fireflies .lamp-glow-layer,
+.scene-stage.room-theme-midnight_fireflies .lamp-glow-layer {
   mix-blend-mode: screen;
   opacity: 1;
 }
@@ -2908,25 +2923,34 @@ input[type="password"] {
 .scene-stage.cozy-lamps-lit.home-mood-starry .lamp-glow-layer,
 .scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-glow-layer,
 .scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .lamp-glow-layer {
-  filter: saturate(1.16) brightness(1.06);
+  filter: saturate(1.22) brightness(1.08);
 }
 
 .scene-stage.cozy-lamps-lit.home-mood-starry .warm-light-pool,
-.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .warm-light-pool {
+.scene-stage.cozy-lamps-lit.theme-midnight_fireflies .warm-light-pool,
+.scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .warm-light-pool {
   background: radial-gradient(ellipse at 50% 50%,
-    rgba(255, 224, 138, 0.96) 0%,
-    rgba(255, 178, 76, 0.80) 26%,
-    rgba(244, 128, 44, 0.46) 50%,
-    rgba(224, 92, 24, 0.18) 68%,
-    rgba(210, 74, 18, 0) 78%
+    rgba(255, 228, 146, 0.92) 0%,
+    rgba(255, 186, 86, 0.68) 28%,
+    rgba(246, 142, 54, 0.34) 54%,
+    rgba(228, 108, 36, 0.12) 72%,
+    rgba(210, 86, 22, 0) 84%
   );
+}
+
+.scene-stage.home-mood-starry .decor-firefly-orb,
+.scene-stage.theme-midnight_fireflies .decor-firefly-orb,
+.scene-stage.room-theme-midnight_fireflies .decor-firefly-orb {
+  z-index: 21;
+  background: radial-gradient(circle, #FFFDF2 0%, #FFE48A 32%, rgba(255, 198, 86, 0.56) 60%, rgba(255, 174, 64, 0) 100%) !important;
+  filter: drop-shadow(0 0 8px rgba(255, 210, 102, 0.85));
 }
 
 .scene-stage.home-mood-starry .mote,
 .scene-stage.theme-midnight_fireflies .mote,
 .scene-stage.room-theme-midnight_fireflies .mote {
-  background: radial-gradient(circle, #FFF6D0 0%, #FFC45E 48%, rgba(255, 168, 56, 0) 100%) !important;
-  box-shadow: 0 0 10px 3px rgba(255, 198, 92, 0.65) !important;
+  background: radial-gradient(circle, #FFF8DA 0%, #FFD070 46%, rgba(255, 176, 62, 0) 100%) !important;
+  box-shadow: 0 0 12px 4px rgba(255, 206, 104, 0.78) !important;
   z-index: 21;
 }
 

@@ -8209,23 +8209,25 @@
       lightClassName === 'room-theme-midnight_fireflies'
     );
 
-    // 1. Magical fireflies inside room ONLY for "Полночь со светлячками"
+    // 1. Magical fireflies inside room ONLY for "Полночь со светлячками" — render ABOVE night darkness (in lampGlowLayerEl) so they genuinely glow!
     if (isMidnightFireflies) {
+      const fireflyHost = lampGlowLayerEl || decorLayerEl;
       const spots = [
         { l: 14, t: 28 }, { l: 22, t: 46 }, { l: 31, t: 22 }, { l: 39, t: 38 }, { l: 47, t: 19 },
         { l: 55, t: 33 }, { l: 64, t: 24 }, { l: 72, t: 42 }, { l: 80, t: 27 }, { l: 88, t: 38 },
-        { l: 27, t: 62 }, { l: 61, t: 58 }, { l: 77, t: 18 }, { l: 44, t: 54 }
+        { l: 27, t: 62 }, { l: 61, t: 58 }, { l: 77, t: 18 }, { l: 44, t: 54 },
+        { l: 18, t: 68 }, { l: 50, t: 70 }, { l: 83, t: 56 }
       ];
       spots.forEach((s, idx) => {
         const orb = document.createElement('span');
         orb.className = 'decor-firefly-orb';
         orb.style.left = `${s.l}%`;
         orb.style.top = `${s.t}%`;
-        orb.style.width = `${16 + (idx % 4) * 2}px`;
-        orb.style.height = `${16 + (idx % 4) * 2}px`;
+        orb.style.width = `${18 + (idx % 4) * 3}px`;
+        orb.style.height = `${18 + (idx % 4) * 3}px`;
         orb.style.animationDelay = `-${(idx * 0.65).toFixed(2)}s`;
         orb.style.animationDuration = `${(4.8 + (idx % 3) * 0.9).toFixed(2)}s`;
-        decorLayerEl.appendChild(orb);
+        fireflyHost.appendChild(orb);
       });
     }
 
@@ -9184,7 +9186,7 @@
 
     appendWindowWeatherEffects(zone, appliedLightClass, curRoomBgId);
     if (zone === 'greenhouse') {
-      updateRoomWallSwitchUI('greenhouse', true, Boolean(state.roomLampSwitches?.greenhouse), lightMode);
+      updateRoomWallSwitchUI('greenhouse', true, lastWallSwitchContext.isLampsOn, lightMode);
       sceneStageEl.classList.add(`pots-${d.potStyle || 'classic'}`);
     }
 
@@ -9237,14 +9239,33 @@
       } else if (d.outdoorDecor === 'wisteria') {
         addGhShop('decor-garland', 'shop-garland', '✨ Глициния и фонарики');
         addLitFixture('decor-prop decor-garland', './assets/gh2/shop-garland-lit.png?v=182', null, 'shop-garland', 'greenhouse');
+        // Warm golden candlelight glow from the 6 wisteria lanterns + soft darkness carve
+        addWarmPool(50, 12, 86, 48, 'pool-overhead', '-0.2s');
+        addLightCarve(50, 22, 48, 28, 0.18);
+        [20, 32, 44, 56, 68, 80].forEach((lx, li) => {
+          addRadiantAura(lx, 18 + (li % 2) * 3, 14, 22, 'aura-lamp', false, `-${(li * 0.4).toFixed(1)}s`);
+        });
       }
       if (activeProps.includes('xmas_nutcracker_gh')) addGhShop('decor-xmas-nutcracker-gh', 'shop-nutcracker', '💂 Щелкунчик');
       if (activeProps.includes('xmas_figurines_gh')) addGhShop('decor-xmas-figurines-gh', 'shop-figurines', '⛄ Снеговичок и ёлочки');
       if (activeProps.includes('woven_rug')) {
         addGhShop('decor-gh-lantern', 'shop-lantern', '🏮 Садовый фонарик');
         addLitFixture('decor-prop decor-gh-lantern', './assets/gh2/shop-lantern-lit.png?v=184', null, 'shop-lantern', 'greenhouse');
+        const trL = state.roomTransforms?.greenhouse?.['shop-lantern'];
+        const lx = 26 + (trL?.dx || 0);
+        const lyBot = 28 - (trL?.dy || 0);
+        addWarmPool(lx, Math.max(8, lyBot), 38, 46, 'pool-candle', '-0.4s');
+        addRadiantAura(lx, Math.max(10, Math.min(82, 100 - lyBot - 6)), 22, 32, 'aura-lamp', false, '-0.5s');
+        addLightCarve(lx, Math.max(12, Math.min(84, 100 - lyBot - 6)), 22, 28, 0.08);
       }
-      if (activeProps.includes('xmas_tree_gh')) addGhShop('decor-xmas-tree-gh', 'shop-xmas-tree', '🎄 Новогодняя ёлочка');
+      if (activeProps.includes('xmas_tree_gh')) {
+        addGhShop('decor-xmas-tree-gh', 'shop-xmas-tree', '🎄 Новогодняя ёлочка');
+        const trT = state.roomTransforms?.greenhouse?.['shop-xmas-tree'];
+        addTreeFairyLights(46 + (trT?.dx || 0), Math.max(12, 22 - (trT?.dy || 0)), 11.5 * (trT?.scale || 1));
+      }
+      // Cozy baseline ambient candlelight in Greenhouse at night so the room feels warmly lived-in, never pitch black!
+      addWarmPool(50, 32, 68, 56, 'pool-candle', '-0.6s');
+      addLightCarve(50, 56, 38, 34, 0.24);
       if (activeProps.includes('cat_scratcher')) addGhShop('decor-gh-scratcher', 'shop-scratcher', '🐾 Когтеточка');
       if (activeProps.includes('cat_bowls')) addGhShop('decor-gh-catbowls', 'shop-catbowls', '🥣 Мисочки котиков');
       if (activeProps.includes('vase_roses')) addGhShop('decor-vase', 'shop-vase', '💐 Ваза с розами');
@@ -9320,8 +9341,26 @@
           } else if (propDef.img) {
             if (pid === 'cafe_gramophone') {
               addLitFixture('decor-prop room-cafe-lamp', './assets/decor-cf-lamp-lit.png?v=168', null, 'cafe_gramophone', 'cafe');
+              const trC = state.roomTransforms?.cafe?.cafe_gramophone;
+              const cx = 18 + (trC?.dx || 0);
+              const cyTop = 44 + (trC?.dy || 0);
+              addWarmPool(cx, Math.max(12, 100 - cyTop), 36, 44, 'pool-candle', '-0.3s');
+              addRadiantAura(cx, cyTop, 22, 30, 'aura-lamp', false, '-0.3s');
+              addLightCarve(cx, cyTop, 22, 26, 0.08);
             } else if (pid === 'xmas_snowman_og') {
               addLitFixture('decor-prop decor-xmas-snowman-og', './assets/decor-xmas-snowman-og-lit.png?v=168', null, 'xmas_snowman_og', 'ogorod');
+              const trS = state.roomTransforms?.ogorod?.xmas_snowman_og;
+              const sx = 24 + (trS?.dx || 0);
+              const syBot = Math.max(10, 20 - (trS?.dy || 0));
+              addWarmPool(sx, syBot + 6, 32, 38, 'pool-candle', '-0.5s');
+              addRadiantAura(sx, 100 - syBot - 10, 18, 24, 'aura-lamp', false, '-0.4s');
+              addLightCarve(sx, 100 - syBot - 10, 18, 24, 0.10);
+            } else if (pid === 'xmas_tree_cf') {
+              const trTc = state.roomTransforms?.cafe?.xmas_tree_cf;
+              addTreeFairyLights(88 + (trTc?.dx || 0), Math.max(12, 18 - (trTc?.dy || 0)), 11.5 * (trTc?.scale || 1));
+            } else if (pid === 'xmas_tree_og') {
+              const trTo = state.roomTransforms?.ogorod?.xmas_tree_og;
+              addTreeFairyLights(52 + (trTo?.dx || 0), Math.max(16, 26 - (trTo?.dy || 0)), 11.0 * (trTo?.scale || 1));
             }
             const img = document.createElement('img');
             img.className = `decor-prop ${propDef.css || ''}`;
@@ -9332,6 +9371,32 @@
             decorLayerEl.appendChild(img);
           }
         });
+      }
+      // Cozy golden room candlelight pools for Ogorod, Kitchen & Cafe at night!
+      if (zone === 'ogorod') {
+        // Warm golden glow spilling from the lit greenhouse windows & garden lamp across the yard!
+        addWarmPool(28, 36, 62, 62, 'pool-candle', '-0.2s');
+        addRadiantAura(27, 46, 36, 42, 'aura-lamp', false, '-0.3s');
+        addLightCarve(30, 50, 34, 36, 0.08);
+      } else if (zone === 'cafe') {
+        // Warm golden cafe chandelier/bar ambient light + tabletop candle pools
+        addWarmPool(48, 36, 76, 58, 'pool-candle', '-0.3s');
+        addLightCarve(48, 52, 42, 34, 0.22);
+        if ((rd.activeProps || []).includes('cafe_table_candles')) {
+          ['cf_table_1', 'cf_table_2', 'cf_table_3', 'cf_table_4'].forEach((tid, ci) => {
+            if (!isSandboxPlaced('cafe', tid)) return;
+            const tb = getSandboxItemBox('cafe', tid);
+            if (!tb) return;
+            const th = (tb.w * tb.scale / 1.246) * 1.778;
+            const cyTop = Math.max(12, 100 - (tb.bottom + th));
+            addWarmPool(tb.left, tb.bottom + th * 0.7, 26, 32, 'pool-candle', `-${(ci * 0.5).toFixed(1)}s`);
+            addRadiantAura(tb.left, cyTop, 16, 22, 'aura-lamp', false, `-${(ci * 0.4).toFixed(1)}s`);
+            addLightCarve(tb.left, cyTop, 16, 20, 0.08);
+          });
+        }
+      } else if (zone === 'kitchen') {
+        addWarmPool(50, 34, 72, 54, 'pool-candle', '-0.4s');
+        addLightCarve(50, 54, 40, 32, 0.22);
       }
     }
 
