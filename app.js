@@ -1249,9 +1249,9 @@
     ],
     table: [
       { id: 'oak', name: 'Тёплый дуб', price: 0, icon: '🪵', swatch: 'linear-gradient(135deg,#e3bd90,#c49464)', desc: 'Натуральный деревянный садовый стол.' },
-      { id: 'xmas_tartan', name: '🎄 Новогодняя скатерть с остролистом', price: 190, img: './assets/gh2/shop-cloth-xmas-morning.png?v=167', desc: 'Уютная клетчатая новогодняя скатерть с кружевом и веточками остролиста на стол оранжереи.' },
-      { id: 'gingham', name: 'Розовая скатерть-клетка', price: 160, img: './assets/gh2/shop-cloth-gingham-morning.png?v=167', desc: 'Уютная розово-кремовая клетчатая скатерть с кружевом.' },
-      { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/gh2/shop-cloth-mint-morning.png?v=167', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
+      { id: 'xmas_tartan', name: '🎄 Новогодняя скатерть с остролистом', price: 190, img: './assets/flat/gh-cloth-xmas.png?v=191', desc: 'Уютная клетчатая новогодняя скатерть с кружевом и веточками остролиста на стол оранжереи.' },
+      { id: 'gingham', name: 'Розовая скатерть-клетка', price: 160, img: './assets/flat/gh-cloth-gingham.png?v=191', desc: 'Уютная розово-кремовая клетчатая скатерть с кружевом.' },
+      { id: 'mint_lace', name: 'Мятная кружевная скатерть', price: 210, img: './assets/flat/gh-cloth-mint.png?v=191', desc: 'Нежная шалфейно-кремовая скатерть с кружевным краем.' }
     ],
     layout: [
       { id: 'diamond', name: 'Классический ромб', price: 0, icon: '💠', swatch: 'linear-gradient(135deg,#faf3e6,#efe0c6)', desc: 'Горшочки аккуратным ромбом на столе (расширяется до сетки 3×3).' },
@@ -1320,7 +1320,7 @@
         { id: 'xmas_nutcracker_kt', name: '💂 Щелкунчик на кухню', price: 150, img: './assets/decor-xmas-nutcracker-kt.png?v=167', css: 'decor-xmas-nutcracker-kt', desc: 'Винтажный резной деревянный Щелкунчик на деревянной столешнице рядом с тостером.' },
         { id: 'kitchen_fairy_lights', name: 'Тёплая гирлянда-фонарики', price: 175, icon: '✨', swatch: 'linear-gradient(135deg,#fff5d6,#f7cf86)', desc: 'Уютная нить тёплых золотых фонариков под балками кухни — мягко освещает комнату в дождь, снег и на закате.' },
         { id: 'kitchen_cat_jar', name: 'Баночка с печеньем для котиков', price: 160, img: './assets/decor-kt-catjar.png?v=167', css: 'room-kitchen-catjar', desc: 'Стеклянная баночка с розовой крышкой-ушками и печеньками-рыбками на столешнице.' },
-        { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=167', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
+        { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=191', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
         { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=177', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
         { id: 'kitchen_bread_basket', name: 'Корзинка с багетами и травами', price: 195, chestOnly: true, chestTier: 'wood', img: './assets/decor-kt-basket.png?v=165', css: 'room-kitchen-breadbasket', desc: 'Плетёная корзинка с хрустящими мини-багетами, розмарином и маслёнкой на край кухонного острова.' },
         { id: 'merchant_suncatcher', name: '🎐 Стеклянный ловец солнца', price: 310, merchantOnly: true, img: './assets/merchant-decor-suncatcher.png?v=152', css: 'room-kitchen-merchant-suncatcher', desc: 'Эксклюзив Бродячего торговца на кухонное окно (+5% к ценности всех блюд).' }
@@ -1333,8 +1333,8 @@
       styleLabel: 'Сервировка столиков (повышает чаевые)',
       styles: [
         { id: 'bistro', name: 'Уютное бистро', price: 0, icon: '☕', bonus: 0, swatch: 'linear-gradient(135deg,#f7ead9,#e3ccb0)', desc: 'Классическая сервировка кафе.' },
-        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png?v=186', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
-        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=186', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
+        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png?v=191', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
+        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=191', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
         { id: 'xmas_arch_cf', name: '🎄 Новогодние арки и гирлянды кафе', price: 185, img: './assets/decor-xmas-arch-cf.png?v=182', css: 'decor-xmas-arch-cf', desc: 'Изящная хвойная гирлянда с бантиками вдоль потолочных балок кафешки.' },
@@ -1359,7 +1359,7 @@
       props: [
         { id: 'xmas_arch_og', name: '🎄 Новогодние гирлянды оранжереи и калитки', price: 165, img: './assets/decor-xmas-arch-og.png?v=182', css: 'decor-xmas-arch-og', desc: 'Хвойные гирлянды с бантиками на крыше входа в оранжерею и на деревянной арке садовой калитки.' },
         { id: 'xmas_tree_og', name: '🎄 Новогодняя ёлочка у входа в оранжерею', price: 220, img: './assets/decor-xmas-tree-og.png?v=167', css: 'decor-xmas-tree-og', desc: 'Нарядная садовая ёлочка со звёздочкой прямо у стеклянных дверей оранжереи.' },
-        { id: 'xmas_snowman_og', name: '⛄ Снеговичок и фонарик у лавочки', price: 180, img: './assets/decor-xmas-snowman-og.png?v=167', css: 'decor-xmas-snowman-og', desc: 'Добродушный снеговичок в вязаном шарфе с тёплым фонариком рядом с лавочкой.' }
+        { id: 'xmas_snowman_og', name: '⛄ Снеговичок и фонарик у лавочки', price: 180, img: './assets/decor-xmas-snowman-og.png?v=191', css: 'decor-xmas-snowman-og', desc: 'Добродушный снеговичок в вязаном шарфе с тёплым фонариком рядом с лавочкой.' }
       ]
     },
     home: {
@@ -8600,8 +8600,8 @@
       { id: 'kt_pink_rug',      group: 'furn', name: 'Розовый коврик',      img: './assets/flat/kt-pink-rug.png?v=190',      w: 20.0, left: 32.0,  bottom: 10.0, z: 4,  preset: true },
       // Kitchenware & Small Props
       { id: 'kt_kettle',        group: 'prop', name: 'Медный чайник',       img: './assets/flat/kt-kettle.png?v=168',        w: 4.4,  left: 24.5, bottom: 44.5, z: 10, preset: true },
-      { id: 'kt_pot',           group: 'prop', name: 'Розовая кастрюля',    img: './assets/flat/kt-pot.png?v=168',           w: 5.7,  left: 29.5, bottom: 44.5, z: 10, preset: true },
-      { id: 'kt_board_crock',   group: 'prop', name: 'Доска и ложки',       img: './assets/flat/kt-board-crock.png?v=168',   w: 4.8,  left: 10.0, bottom: 43.5, z: 10, preset: true },
+      { id: 'kt_pot',           group: 'prop', name: 'Розовая кастрюля',    img: './assets/flat/kt-pot.png?v=191',           w: 5.7,  left: 29.5, bottom: 44.5, z: 10, preset: true },
+      { id: 'kt_board_crock',   group: 'prop', name: 'Доска и ложки',       img: './assets/flat/kt-board-crock.png?v=191',   w: 4.8,  left: 10.0, bottom: 43.5, z: 10, preset: true },
       { id: 'kt_toaster',       group: 'prop', name: 'Ретро-тостер',        img: './assets/flat/kt-toaster.png?v=168',       w: 5.2,  left: 60.5, bottom: 43.5, z: 10, preset: true },
       { id: 'kt_bowls_stack',   group: 'prop', name: 'Стопка мисок',        img: './assets/flat/kt-bowls-stack.png?v=168',   w: 5.2,  left: 15.0, bottom: 63.0, z: 10, preset: true },
       { id: 'kt_jam_jars',      group: 'prop', name: 'Баночки с вареньем',  img: './assets/flat/kt-jam-jars.png?v=168',      w: 6.7,  left: 78.0, bottom: 63.0, z: 10, preset: true },
@@ -8628,11 +8628,11 @@
       { id: 'cf_chair_3',       group: 'furn', name: 'Стул гостя 3',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 31.0, bottom: 10.0, z: 8,  preset: false },
       { id: 'cf_chair_4',       group: 'furn', name: 'Стул гостя 4',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 84.0, bottom: 10.0, z: 8,  preset: false },
       // Caféware, Cups & Small Props
-      { id: 'cf_espresso',      group: 'prop', name: 'Кофемашина',          img: './assets/flat/cf-espresso.png?v=168',      w: 6.2,  left: 27.5, bottom: 34.4, z: 10, preset: true },
+      { id: 'cf_espresso',      group: 'prop', name: 'Кофемашина',          img: './assets/flat/cf-espresso.png?v=191',      w: 6.2,  left: 27.5, bottom: 34.4, z: 10, preset: true },
       { id: 'cf_chalkboard',    group: 'prop', name: 'Меловая доска',       img: './assets/flat/cf-chalkboard.png?v=168',    w: 6.8,  left: 34.5, bottom: 56.0, z: 7,  preset: true },
       { id: 'cf_teacups',       group: 'prop', name: 'Чашечки и блюдца',    img: './assets/flat/cf-teacups.png?v=168',       w: 5.7,  left: 62.5, bottom: 65.5, z: 10, preset: true },
       { id: 'cf_coffee_jars',   group: 'prop', name: 'Банки с кофе',        img: './assets/flat/cf-coffee-jars.png?v=168',   w: 6.8,  left: 68.5, bottom: 65.5, z: 10, preset: true },
-      { id: 'cf_milk_spoons',   group: 'prop', name: 'Молочник и ложки',    img: './assets/flat/cf-milk-spoons.png?v=181',   w: 4.8,  left: 10.0, bottom: 38.0, z: 10, preset: true },
+      { id: 'cf_milk_spoons',   group: 'prop', name: 'Молочник и ложки',    img: './assets/flat/cf-milk-spoons.png?v=191',   w: 4.8,  left: 10.0, bottom: 38.0, z: 10, preset: true },
       { id: 'cf_flower_vase',   group: 'prop', name: 'Вазочка с цветами',   img: './assets/flat/cf-flower-vase.png?v=181',   w: 3.7,  left: 56.0, bottom: 33.5, z: 11, preset: true },
       { id: 'cf_gingham_cloth', group: 'prop', name: 'Скатерть на стойку',  img: './assets/flat/cf-gingham-cloth.png?v=189', w: 26.2, left: 20.0, bottom: 22.0, z: 8,  preset: false },
       { id: 'cf_pillows',       group: 'prop', name: 'Подушки на диван',    img: './assets/flat/cf-pillows.png?v=168',       w: 7.6,  left: 82.0, bottom: 33.0, z: 10, preset: true },
@@ -8649,7 +8649,7 @@
       { id: 'og_pergola',       group: 'furn', name: 'Садовая пергола',     img: './assets/flat/og-pergola-arch.png?v=190',  w: 21.5, left: 87.0, bottom: 30.0, z: 5,  preset: true },
       // Garden Small Props
       { id: 'og_herb_pots',     group: 'prop', name: 'Горшки с травами',    img: './assets/flat/og-herb-pots.png?v=174',     w: 7.3,  left: 6.0,  bottom: 19.0, z: 8,  preset: true },
-      { id: 'og_lamp',          group: 'prop', name: 'Садовый фонарь',      img: './assets/decor-og-lamp.png?v=168',         litImg: './assets/decor-og-lamp-lit.png?v=168', w: 7.5, left: 28.0, bottom: 25.0, z: 8, preset: true }
+      { id: 'og_lamp',          group: 'prop', name: 'Садовый фонарь',      img: './assets/decor-og-lamp.png?v=191',         litImg: './assets/decor-og-lamp-lit.png?v=191', w: 7.5, left: 28.0, bottom: 25.0, z: 8, preset: true }
     ]
   };
 
@@ -9250,7 +9250,7 @@
       if (activeProps.includes('xmas_figurines_gh')) addGhShop('decor-xmas-figurines-gh', 'shop-figurines', '⛄ Снеговичок и ёлочки');
       if (activeProps.includes('woven_rug')) {
         addGhShop('decor-gh-lantern', 'shop-lantern', '🏮 Садовый фонарик');
-        addLitFixture('decor-prop decor-gh-lantern', './assets/gh2/shop-lantern-lit.png?v=184', null, 'shop-lantern', 'greenhouse');
+        addLitFixture('decor-prop decor-gh-lantern', './assets/gh2/shop-lantern-lit.png?v=191', null, 'shop-lantern', 'greenhouse');
         const trL = state.roomTransforms?.greenhouse?.['shop-lantern'];
         const lx = 26 + (trL?.dx || 0);
         const lyBot = 28 - (trL?.dy || 0);
@@ -9348,7 +9348,7 @@
               addRadiantAura(cx, cyTop, 22, 30, 'aura-lamp', false, '-0.3s');
               addLightCarve(cx, cyTop, 22, 26, 0.08);
             } else if (pid === 'xmas_snowman_og') {
-              addLitFixture('decor-prop decor-xmas-snowman-og', './assets/decor-xmas-snowman-og-lit.png?v=168', null, 'xmas_snowman_og', 'ogorod');
+              addLitFixture('decor-prop decor-xmas-snowman-og', './assets/decor-xmas-snowman-og-lit.png?v=191', null, 'xmas_snowman_og', 'ogorod');
               const trS = state.roomTransforms?.ogorod?.xmas_snowman_og;
               const sx = 24 + (trS?.dx || 0);
               const syBot = Math.max(10, 20 - (trS?.dy || 0));
@@ -11769,8 +11769,8 @@
         .map((tid) => getSandboxItemBox('cafe', tid))
         .filter(Boolean);
       const styleImgMap = {
-        lace: './assets/style-cf-lace.png?v=186',
-        porcelain: './assets/style-cf-porcelain.png?v=186'
+        lace: './assets/style-cf-lace.png?v=191',
+        porcelain: './assets/style-cf-porcelain.png?v=191'
       };
       const styleImg = styleImgMap[cafeRd?.style] || null;
       if (styleImg) {
