@@ -2477,6 +2477,17 @@ input[type="password"] {
   z-index: 8;
   filter: var(--scene-sprite-filter) drop-shadow(0 4px 4px rgba(58, 38, 22, 0.26));
 }
+.decor-prop.room-ogorod-merchant-sundial {
+  left: 68.8% !important;
+  bottom: 34.0% !important;
+  top: auto !important;
+  width: 4.8% !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  z-index: 6;
+  filter: var(--scene-sprite-filter) drop-shadow(0 4px 4px rgba(58, 38, 22, 0.26));
+}
 
 /* --- Kitchen (exact B41.5 left counter, B43.5 right counter, B33.8..35.0 wooden island!) --- */
 .decor-prop.decor-xmas-arch-kt {

@@ -251,6 +251,22 @@
       img: './assets/plant-camellia.png?v=183',
       desc: 'Нежные махровые пудрово-розовые камелии в кремовом горшочке. Растут 75 мин.'
     },
+    lilyValley: {
+      id: 'lilyValley',
+      name: 'Жемчужный ландыш',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      seedCost: 72,
+      growSec: 80 * 60, // 80 минут
+      harvestYield: 2,
+      harvestCoins: 58,
+      sellCoins: 25,
+      xp: 50,
+      img: './assets/plant-lily-valley.png?v=196',
+      desc: 'Хрупкие жемчужные колокольчики ландыша в кремовом горшочке. Растёт 80 мин.'
+    },
     // ===== Outdoor Garden Soil Vegetables (grown ONLY on raised earth beds in «🥕 Огород», multi-hour high value!) =====
     radish: {
       id: 'radish',
@@ -1361,7 +1377,8 @@
       props: [
         { id: 'xmas_arch_og', name: '🎄 Новогодние гирлянды оранжереи и калитки', price: 165, img: './assets/decor-xmas-arch-og.png?v=182', css: 'decor-xmas-arch-og', desc: 'Хвойные гирлянды с бантиками на крыше входа в оранжерею и на деревянной арке садовой калитки.' },
         { id: 'xmas_tree_og', name: '🎄 Новогодняя ёлочка у входа в оранжерею', price: 220, img: './assets/decor-xmas-tree-og.png?v=167', css: 'decor-xmas-tree-og', desc: 'Нарядная садовая ёлочка со звёздочкой прямо у стеклянных дверей оранжереи.' },
-        { id: 'xmas_snowman_og', name: '⛄ Снеговичок и фонарик у лавочки', price: 180, img: './assets/decor-xmas-snowman-og.png?v=191', css: 'decor-xmas-snowman-og', desc: 'Добродушный снеговичок в вязаном шарфе с тёплым фонариком рядом с лавочкой.' }
+        { id: 'xmas_snowman_og', name: '⛄ Снеговичок и фонарик у лавочки', price: 180, img: './assets/decor-xmas-snowman-og.png?v=191', css: 'decor-xmas-snowman-og', desc: 'Добродушный снеговичок в вязаном шарфе с тёплым фонариком рядом с лавочкой.' },
+        { id: 'merchant_sundial', name: '🌞 Садовые солнечные часы', price: 1750, merchantOnly: true, img: './assets/merchant-decor-sundial.png?v=196', css: 'room-ogorod-merchant-sundial', desc: 'Эксклюзив Бродячего торговца на садовую дорожку огорода (+5% к монетам за сбор урожая с грядок).' }
       ]
     },
     home: {
@@ -5816,6 +5833,11 @@
     return activeGhProps.includes('merchant_clock') ? 1.05 : 1.0;
   }
 
+  function getOgorodHarvestCoinMult() {
+    const activeOgProps = state.roomDecor?.ogorod?.activeProps || [];
+    return activeOgProps.includes('merchant_sundial') ? 1.05 : 1.0;
+  }
+
   function getRecipeMastery(recipeId, st = state) {
     const count = Math.max(0, Math.floor(Number(st?.recipeMastery?.[recipeId]) || 0));
     if (count >= 100) {
@@ -6020,6 +6042,17 @@
       img: './assets/dish-moon-tart.png?v=162',
       roomLabel: '🍲 Кухня · Духовка',
       desc: 'Секретный рецепт выпечки из лунной орхидеи и дикой голубики (или обычной голубики) — только у Торговца!'
+    },
+    {
+      id: 'ex_sundial',
+      kind: 'room_prop',
+      room: 'ogorod',
+      targetId: 'merchant_sundial',
+      name: '🌞 Садовые солнечные часы',
+      price: 1750,
+      img: './assets/merchant-decor-sundial.png?v=196',
+      roomLabel: '🥕 Огород',
+      desc: 'Изящные каменные солнечные часы с латунным циферблатом и вьющимся плющом для дорожки огорода (+5% к монетам за урожай с грядок).'
     }
   ];
 
@@ -12756,7 +12789,7 @@
     const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
     const shinyChance = 0.03;
     const isShiny = Math.random() < shinyChance;
-    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getGreenhouseHarvestCoinMult() * (isShiny ? 2 : 1));
+    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getGreenhouseHarvestCoinMult() * getOgorodHarvestCoinMult() * (isShiny ? 2 : 1));
 
     state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
     state.totalHarvests = (state.totalHarvests || 0) + 1;
@@ -13729,7 +13762,7 @@
     const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
     const shinyChance = 0.03;
     const isShiny = Math.random() < shinyChance;
-    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getGreenhouseHarvestCoinMult() * (isShiny ? 2 : 1));
+    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getGreenhouseHarvestCoinMult() * getOgorodHarvestCoinMult() * (isShiny ? 2 : 1));
 
     state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
     state.totalHarvests = (state.totalHarvests || 0) + 1;
