@@ -4696,7 +4696,6 @@
   const verifyModeTagEl = document.getElementById('verifyModeTag');
   const studyStatusEl = document.getElementById('studyStatus');
   const submitStudyBtn = document.getElementById('submitStudyBtn');
-  const demoSunlightBtn = document.getElementById('demoSunlightBtn');
 
   const settingsModalEl = document.getElementById('settingsModal');
   const geminiKeyInput = document.getElementById('geminiKeyInput');
@@ -17019,67 +17018,6 @@
   // ===== Interactive 5-Question Bonus Study Quiz (Real AI Notebook Questions + Extra Buffs!) =====
   let activeQuizSession = null;
 
-  const DEMO_STUDY_QUIZ = {
-    topic: 'Демо-пример · Резонанс в RLC-цепи',
-    questions: [
-      {
-        q: 'При каком условии в последовательной RLC-цепи наступает резонанс напряжений?',
-        options: [
-          'Когда мнимая часть импеданса равна нулю: ωL = 1/(ωC)',
-          'Когда активное сопротивление R равно нулю',
-          'Когда частота источника стремится к бесконечности',
-          'Когда напряжение на резисторе равно нулю'
-        ],
-        correct_index: 0,
-        explain: 'В резонансе индуктивное и ёмкостное сопротивления полностью компенсируют друг друга, и Im(Z) = 0.'
-      },
-      {
-        q: 'Каким становится полный импеданс Z(jω₀) последовательной RLC-цепи в точке резонанса?',
-        options: [
-          'Бесконечно большим',
-          'Чисто активным и минимальным: Z(jω₀) = R',
-          'Чисто индуктивным: Z = jω₀L',
-          'Равным нулю при любом R > 0'
-        ],
-        correct_index: 1,
-        explain: 'Реактивная часть исчезает, остаётся только активное сопротивление R — это минимум |Z|.'
-      },
-      {
-        q: 'Что произойдёт с резонансной частотой f₀ = 1/(2π√(LC)), если увеличить ёмкость C в 4 раза?',
-        options: [
-          'Увеличится в 2 раза',
-          'Останется прежней',
-          'Уменьшится в 2 раза',
-          'Уменьшится в 4 раза'
-        ],
-        correct_index: 2,
-        explain: 'Поскольку C стоит под квадратным корнем в знаменателе, рост C в 4 раза делит f₀ на √4 = 2.'
-      },
-      {
-        q: 'Каков сдвиг фаз между током и входным напряжением в последовательной RLC-цепи точно при резонансе?',
-        options: [
-          '0° — ток и напряжение совпадают по фазе',
-          '+90° — ток опережает напряжение',
-          '−90° — ток отстаёт от напряжения',
-          '180° — ток и напряжение в противофазе'
-        ],
-        correct_index: 0,
-        explain: 'Раз импеданс чисто действительный (Z = R), аргумент Z равен 0°, и фазы тока и напряжения совпадают.'
-      },
-      {
-        q: 'Как изменится добротность Q = (ω₀L)/R = (1/R)√(L/C), если увеличить индуктивность L в 2 раза при прежних R и C?',
-        options: [
-          'Уменьшится в 2 раза',
-          'Не изменится, потому что ω₀ уменьшится',
-          'Вырастет ровно в 2 раза',
-          'Вырастет в √2 ≈ 1.41 раза'
-        ],
-        correct_index: 3,
-        explain: 'Хотя ω₀ ~ 1/√L падает, произведение ω₀·L ~ √L всё равно растёт пропорционально √2.'
-      }
-    ]
-  };
-
   function escapeQuizHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -18238,21 +18176,6 @@
   setInterval(pollPendingAgentClaims, 90000);
 
   submitStudyBtn.addEventListener('click', handleSubmitStudy);
-
-  demoSunlightBtn.addEventListener('click', () => {
-    grantStudyReward({
-      tier: 'standard',
-      note: 'Пробный солнечный луч запущен!',
-      isBugHunter: false,
-      isDemo: true
-    });
-    closeStudyModal();
-    openStudyQuizModal({
-      topic: DEMO_STUDY_QUIZ.topic,
-      questions: DEMO_STUDY_QUIZ.questions,
-      isDemo: true
-    });
-  });
 
   // Settings Modal Events
   document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
