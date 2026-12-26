@@ -429,10 +429,10 @@
     peach: {
       id: 'peach',
       name: 'Персик',
-      title: 'Рыжий соня в шапочке-акуле',
-      img: './assets/cat-peach.png?v=180',
-      sadImg: './assets/cat-peach-sad.png?v=98',
-      sleepImg: './assets/cat-peach-sleep.png?v=163',
+      title: 'Рыжий соня в зелёном платочке',
+      img: './assets/cats/peach/sit.webp?v=195',
+      sadImg: './assets/cats/peach/sad.webp?v=195',
+      sleepImg: './assets/cats/peach/sleep.webp?v=195',
       spot: { left: '75.5%', bottom: '30.2%', width: '9.4%' },
       favPlant: 'strawberry',
       lureSunCost: 45,
@@ -449,17 +449,17 @@
       id: 'zefir',
       name: 'Зефирка',
       female: true,
-      title: 'Белоснежка в розовом чепчике',
-      img: './assets/cat-zefir.png?v=180',
-      sadImg: './assets/cat-zefir-sad.png?v=98',
-      sleepImg: './assets/cat-zefir-sleep.png?v=163',
+      title: 'Белоснежка в розовом платочке',
+      img: './assets/cats/zefir/sit.webp?v=195',
+      sadImg: './assets/cats/zefir/sad.webp?v=195',
+      sleepImg: './assets/cats/zefir/sleep.webp?v=195',
       spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
       favPlant: 'peony',
       lureSunCost: 65,
       passiveCoinsPerMin: 1.8,
       growthBonus: 0.05,
       quotes: [
-        'Этот розовый чепчик идеально подходит к пионам.',
+        'Этот розовый платочек идеально подходит к пионам.',
         'Моё сердце не так просто завоевать — приходи чаще с пионами.',
         'Когда откроем кафешку, я буду сидеть на самом красивом стуле.',
         'Я проверила каждый лучик на полу — качество одобрено.'
@@ -468,10 +468,10 @@
     baron: {
       id: 'baron',
       name: 'Барон',
-      title: 'Шоколадный интеллигент в очках',
-      img: './assets/cat-baron.png?v=180',
-      sadImg: './assets/cat-baron-sad.png?v=98',
-      sleepImg: './assets/cat-baron-sleep.png?v=163',
+      title: 'Полосатый интеллигент в зелёной накидке',
+      img: './assets/cats/baron/sit.webp?v=195',
+      sadImg: './assets/cats/baron/sad.webp?v=195',
+      sleepImg: './assets/cats/baron/sleep.webp?v=195',
       spot: { left: '24.8%', bottom: '15.8%', width: '8.0%' },
       favPlant: 'lavender',
       lureSunCost: 90,
@@ -488,10 +488,10 @@
       id: 'muffin',
       name: 'Маффин',
       chestTier: 'wood',
-      title: 'Трёхцветный гурман в берете',
-      img: './assets/cat-muffin.png?v=180',
-      sadImg: './assets/cat-muffin-sad.png?v=98',
-      sleepImg: './assets/cat-muffin-sleep.png?v=163',
+      title: 'Карамельный гурман в клетчатом шарфе',
+      img: './assets/cats/muffin/sit.webp?v=195',
+      sadImg: './assets/cats/muffin/sad.webp?v=195',
+      sleepImg: './assets/cats/muffin/sleep.webp?v=195',
       spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
       favPlant: 'tulip',
       lureSunCost: 50,
@@ -499,7 +499,7 @@
       growthBonus: 0.03,
       quotes: [
         'Бонжур! Я принёс круассан, а ты принесла решённую задачку.',
-        'Мой голубой берет создан для прогулок среди тюльпанов.',
+        'Мой клетчатый шарф создан для прогулок среди тюльпанов.',
         'Шарфик тёплый, но солнце в оранжерее ещё теплее.',
         'Когда откроется кафешка, я стану главным дегустатором!'
       ]
@@ -509,17 +509,17 @@
       name: 'Мятка',
       female: true,
       chestTier: 'wood',
-      title: 'Полосатая садовница в панамке',
-      img: './assets/cat-minty.png?v=180',
-      sadImg: './assets/cat-minty-sad.png?v=98',
-      sleepImg: './assets/cat-minty-sleep.png?v=163',
+      title: 'Садовница с ромашкой за ушком',
+      img: './assets/cats/minty/sit.webp?v=195',
+      sadImg: './assets/cats/minty/sad.webp?v=195',
+      sleepImg: './assets/cats/minty/sleep.webp?v=195',
       spot: { left: '25.5%', bottom: '13.5%', width: '8.6%' },
       favPlant: 'blueberry',
       lureSunCost: 55,
       passiveCoinsPerMin: 1.6,
       growthBonus: 0.06,
       quotes: [
-        'Фартучек надет, панамка на месте — пора ухаживать за кустиками!',
+        'Косынка повязана, ромашка на месте — пора ухаживать за кустиками!',
         'Голубика сегодня особенно пушистая, я проверяла лапкой.',
         'В кармашке фартука у меня запасные семечки на удачу.',
         'Если поливать с любовью, всё вырастет в два раза краше!'
@@ -529,17 +529,17 @@
       id: 'mochi',
       name: 'Моти',
       chestTier: 'floral',
-      title: 'Сиамский принц в клубничном чепчике',
-      img: './assets/cat-mochi.png?v=180',
-      sadImg: './assets/cat-mochi-sad.png?v=98',
-      sleepImg: './assets/cat-mochi-sleep.png?v=163',
+      title: 'Трёхцветный принц с розовым бантиком',
+      img: './assets/cats/mochi/sit.webp?v=195',
+      sadImg: './assets/cats/mochi/sad.webp?v=195',
+      sleepImg: './assets/cats/mochi/sleep.webp?v=195',
       spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
       favPlant: 'hydrangea',
       lureSunCost: 70,
       passiveCoinsPerMin: 2.2,
       growthBonus: 0.06,
       quotes: [
-        'Этот клубничный чепчик связан специально под цвет заката.',
+        'Этот розовый бантик завязан специально под цвет заката.',
         'На подоконнике отличный обзор на облачные гортензии.',
         'Мрр… за такую красивую учёбу я готов мурчать целый час.',
         'Голубые глаза видят каждую золотую пылинку в воздухе.'
@@ -549,10 +549,10 @@
       id: 'noir',
       name: 'Уголёк',
       chestTier: 'floral',
-      title: 'Пушистый сыщик в косынке',
-      img: './assets/cat-noir.png?v=180',
-      sadImg: './assets/cat-noir-sad.png?v=98',
-      sleepImg: './assets/cat-noir-sleep.png?v=163',
+      title: 'Тёмный сыщик в жёлтом шарфике',
+      img: './assets/cats/noir/sit.webp?v=195',
+      sadImg: './assets/cats/noir/sad.webp?v=195',
+      sleepImg: './assets/cats/noir/sleep.webp?v=195',
       spot: { left: '23.0%', bottom: '18.5%', width: '7.6%' },
       favPlant: 'peachTree',
       lureSunCost: 75,
@@ -561,7 +561,7 @@
       quotes: [
         'Дело раскрыто: твоя задача решена блестяще!',
         'Я осмотрел через лупу все персики — они идеальны.',
-        'Бирюзовая косынка отлично маскирует меня среди листьев.',
+        'Жёлтый шарфик — главная примета настоящего сыщика.',
         'Ни один сбежавший знак минуса не скроется от моего взгляда!'
       ]
     },
@@ -569,18 +569,18 @@
       id: 'yuzu',
       name: 'Юзу',
       chestTier: 'sun',
-      title: 'Солнечный король с мандаринкой',
-      img: './assets/cat-yuzu.png?v=180',
-      sadImg: './assets/cat-yuzu-sad.png?v=98',
-      sleepImg: './assets/cat-yuzu-sleep.png?v=163',
+      title: 'Солнечный король в зелёном беретике',
+      img: './assets/cats/yuzu/sit.webp?v=195',
+      sadImg: './assets/cats/yuzu/sad.webp?v=195',
+      sleepImg: './assets/cats/yuzu/sleep.webp?v=195',
       spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
       favPlant: 'starflower',
       lureSunCost: 95,
       passiveCoinsPerMin: 3.4,
       growthBonus: 0.12,
       quotes: [
-        'Держать мандаринку на голове — древнее искусство равновесия.',
-        'Моя мантия согрета лучшими лучами твоей оранжереи.',
+        'Держать беретик на одном ушке — древнее искусство равновесия.',
+        'Моя шёрстка согрета лучшими лучами твоей оранжереи.',
         'Звёздный жасмин пахнет так, будто все экзамены уже сданы на 100!',
         'Улыбайся, хозяйка: ты справляешься просто волшебно.'
       ]
@@ -591,9 +591,9 @@
       female: true,
       chestTier: 'sun',
       title: 'Звёздная чародейка в шляпке',
-      img: './assets/cat-stella.png?v=180',
-      sadImg: './assets/cat-stella-sad.png?v=98',
-      sleepImg: './assets/cat-stella-sleep.png?v=163',
+      img: './assets/cats/stella/sit.webp?v=195',
+      sadImg: './assets/cats/stella/sad.webp?v=195',
+      sleepImg: './assets/cats/stella/sleep.webp?v=195',
       spot: { left: '69.5%', bottom: '31.8%', width: '8.4%' },
       favPlant: 'rainbowRose',
       lureSunCost: 100,
@@ -610,10 +610,10 @@
       id: 'miso',
       name: 'Матча',
       chestTier: 'wood',
-      title: 'Чайный мечтатель в лягушачьем капюшоне',
-      img: './assets/cat-secret1.png?v=180',
-      sadImg: './assets/cat-secret1-sad.png?v=98',
-      sleepImg: './assets/cat-secret1-sleep.png?v=163',
+      title: 'Чайный мечтатель в клетчатом воротничке',
+      img: './assets/cats/miso/sit.webp?v=195',
+      sadImg: './assets/cats/miso/sad.webp?v=195',
+      sleepImg: './assets/cats/miso/sleep.webp?v=195',
       spot: { left: '22.0%', bottom: '6.5%', width: '8.4%' },
       favPlant: 'chamomile',
       lureSunCost: 52,
@@ -621,7 +621,7 @@
       growthBonus: 0.05,
       quotes: [
         'Ква-мрр… горячая чашка матча и тихий сад — лучшее лекарство от усталости.',
-        'Моя вязаная шапочка-лягушка приносит удачу на контрольных!',
+        'Мой клетчатый воротничок приносит удачу на контрольных!',
         'Сначала один глоток чая, потом ещё пара задачек — и ты герой.'
       ]
     },
@@ -631,9 +631,9 @@
       female: true,
       chestTier: 'floral',
       title: 'Пушистая соня в овечьем чепчике',
-      img: './assets/cat-secret2.png?v=180',
-      sadImg: './assets/cat-secret2-sad.png?v=98',
-      sleepImg: './assets/cat-secret2-sleep.png?v=163',
+      img: './assets/cats/cloud/sit.webp?v=195',
+      sadImg: './assets/cats/cloud/sad.webp?v=195',
+      sleepImg: './assets/cats/cloud/sleep.webp?v=195',
       spot: { left: '79.5%', bottom: '27.5%', width: '8.2%' },
       favPlant: 'sakura',
       lureSunCost: 78,
@@ -649,10 +649,10 @@
       id: 'bumble',
       name: 'Шмелик',
       chestTier: 'sun',
-      title: 'Полосатый добряк в пчелином свитере',
-      img: './assets/cat-secret3.png?v=180',
-      sadImg: './assets/cat-secret3-sad.png?v=98',
-      sleepImg: './assets/cat-secret3-sleep.png?v=163',
+      title: 'Полосатый добряк в медовом воротничке',
+      img: './assets/cats/bumble/sit.webp?v=195',
+      sadImg: './assets/cats/bumble/sad.webp?v=195',
+      sleepImg: './assets/cats/bumble/sleep.webp?v=195',
       spot: { left: '38.5%', bottom: '11.5%', width: '8.8%' },
       favPlant: 'lemon',
       lureSunCost: 88,
@@ -669,8 +669,9 @@
       name: 'Клевер',
       chestTier: 'wood',
       title: 'Рыжий счастливчик в берете с клевером',
-      img: './assets/cat-clover.png?v=180',
-      sadImg: './assets/cat-clover-sad.png?v=165',
+      img: './assets/cats/clover/sit.webp?v=195',
+      sadImg: './assets/cats/clover/sad.webp?v=195',
+      sleepImg: './assets/cats/clover/sleep.webp?v=195',
       spot: { left: '30.5%', bottom: '11.0%', width: '7.6%' },
       favPlant: 'camellia',
       lureSunCost: 58,
@@ -688,8 +689,9 @@
       female: true,
       chestTier: 'floral',
       title: 'Сиреневая кошечка в ягодном чепчике',
-      img: './assets/cat-berry.png?v=180',
-      sadImg: './assets/cat-berry-sad.png?v=165',
+      img: './assets/cats/berry/sit.webp?v=195',
+      sadImg: './assets/cats/berry/sad.webp?v=195',
+      sleepImg: './assets/cats/berry/sleep.webp?v=195',
       spot: { left: '46.5%', bottom: '10.8%', width: '7.6%' },
       favPlant: 'blueberry',
       lureSunCost: 76,
@@ -1279,7 +1281,7 @@
       { id: 'woven_rug', name: 'Садовый фонарь и корзинка', price: 150, img: './assets/gh2/shop-lantern-morning.png?v=184', desc: 'Поставить тёплый латунный фонарик со свечой и корзинку лаванды у дверей сада.' },
       { id: 'gh_music_box', name: 'Шкатулка-теплица с розами', price: 215, chestOnly: true, chestTier: 'wood', img: './assets/decor-gh-musicbox.png?v=185', desc: 'Миниатюрная шалфейная шкатулка-оранжерея с розами, ключиком и фарфоровым кроликом на шкаф.' },
       { id: 'gh_birdcage_planter', name: 'Клетка-фонарик с плющом', price: 285, chestOnly: true, chestTier: 'sun', img: './assets/decor-gh-birdcage.png?v=183', desc: 'Ажурная подвесная клетка-террариум с плющом, розами и тёплым фонариком у верхнего окна.' },
-      { id: 'merchant_clock', name: '🕰 Винтажные карманные часики', price: 340, merchantOnly: true, img: './assets/gh2/shop-merchant-clock-morning.png?v=181', desc: 'Редкий антиквариат от Бродячего торговца на полку оранжереи (+5% к монетам за сбор урожая).' }
+      { id: 'merchant_clock', name: '🕰 Винтажные карманные часики', price: 1900, merchantOnly: true, img: './assets/gh2/shop-merchant-clock-morning.png?v=181', desc: 'Редкий антиквариат от Бродячего торговца на полку оранжереи (+5% к монетам за сбор урожая).' }
     ]
   };
 
@@ -1321,9 +1323,9 @@
         { id: 'kitchen_fairy_lights', name: 'Тёплая гирлянда-фонарики', price: 175, icon: '✨', swatch: 'linear-gradient(135deg,#fff5d6,#f7cf86)', desc: 'Уютная нить тёплых золотых фонариков под балками кухни — мягко освещает комнату в дождь, снег и на закате.' },
         { id: 'kitchen_cat_jar', name: 'Баночка с печеньем для котиков', price: 160, img: './assets/decor-kt-catjar.png?v=167', css: 'room-kitchen-catjar', desc: 'Стеклянная баночка с розовой крышкой-ушками и печеньками-рыбками на столешнице.' },
         { id: 'bakery_stand', name: 'Колпак с круассанами на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=191', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом со свежими круассанами и клубникой.' },
-        { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=177', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
+        { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=195', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
         { id: 'kitchen_bread_basket', name: 'Корзинка с багетами и травами', price: 195, chestOnly: true, chestTier: 'wood', img: './assets/decor-kt-basket.png?v=165', css: 'room-kitchen-breadbasket', desc: 'Плетёная корзинка с хрустящими мини-багетами, розмарином и маслёнкой на край кухонного острова.' },
-        { id: 'merchant_suncatcher', name: '🎐 Стеклянный ловец солнца', price: 310, merchantOnly: true, img: './assets/merchant-decor-suncatcher.png?v=152', css: 'room-kitchen-merchant-suncatcher', desc: 'Эксклюзив Бродячего торговца на кухонное окно (+5% к ценности всех блюд).' }
+        { id: 'merchant_suncatcher', name: '🎐 Стеклянный ловец солнца', price: 1700, merchantOnly: true, img: './assets/merchant-decor-suncatcher.png?v=152', css: 'room-kitchen-merchant-suncatcher', desc: 'Эксклюзив Бродячего торговца на кухонное окно (+5% к ценности всех блюд).' }
       ]
     },
     cafe: {
@@ -1349,7 +1351,7 @@
         { id: 'butterflies_cafe', name: 'Бабочки за окнами', price: 160, img: './assets/decor-butterfly-blue.png?v=88', desc: 'Акварельные пастельные бабочки, плавно порхающие у светлых окон кафешки.' },
         { id: 'fairy_lights_cafe', name: 'Огоньки звёздной гирлянды', price: 310, icon: '✨', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#fff4c2,#f2d8ff)', desc: 'Волшебные тёплые огоньки и звёздные блики под потолком.' },
         { id: 'cafe_flower_basket', name: 'Корзина с пионами на подоконник', price: 225, chestOnly: true, chestTier: 'floral', img: './assets/decor-cf-basket.png?v=183', css: 'room-cafe-flowerbasket', desc: 'Плетёная корзинка с пионами, ромашками, лавандой и розовым бантом на окно кафешки.' },
-        { id: 'merchant_teapot', name: '🫖 Фарфоровый чайничек с колокольчиками', price: 320, merchantOnly: true, img: './assets/merchant-decor-teapot.png?v=183', css: 'room-cafe-merchant-teapot', desc: 'Эксклюзив Бродячего торговца на стойку кафе (+5% к чаевым гостей).' }
+        { id: 'merchant_teapot', name: '🫖 Фарфоровый чайничек с колокольчиками', price: 1800, merchantOnly: true, img: './assets/merchant-decor-teapot.png?v=183', css: 'room-cafe-merchant-teapot', desc: 'Эксклюзив Бродячего торговца на стойку кафе (+5% к чаевым гостей).' }
       ]
     },
     ogorod: {
@@ -1484,76 +1486,76 @@
   // Dry colored-pencil baked-in cat looks (v137 — 4 bespoke full-cat redrawn sprites per cat, ZERO floating stickers!)
   const CAT_ACCESSORIES = [
     // --- Персик ---
-    { id: 'peach_wreath',     catId: 'peach',  group: 'signature', name: 'Персиковый веночек',         icon: '🍑', price: 210, img: './assets/cat-look-peach_wreath.png?v=137',     desc: 'Нежный веночек из цветов персика и мини-персика, врисованный прямо в рыжую шёрстку Персика.' },
-    { id: 'peach_starfish',   catId: 'peach',  group: 'signature', name: 'Морская звёздочка на капюшон',icon: '⭐', price: 240, img: './assets/cat-look-peach_starfish.png?v=137',   desc: 'Коралловая морская звёздочка с жемчужинкой, аккуратно пришитая на его вязаную шапочку-акулу.' },
-    { id: 'peach_xmas',       catId: 'peach',  group: 'holiday',   name: 'Новогодний колпачок Персика', icon: '🎄', price: 260, img: './assets/cat-look-peach_xmas.png?v=180',       desc: 'Уютный вязаный красно-кремовый колпачок с помпоном и зимний шарфик для самого сонного котика.' },
-    { id: 'peach_bow',        catId: 'peach',  group: 'classic',   name: 'Нежный розовый бантик',       icon: '🎀', price: 150, img: './assets/cat-look-peach_bow.png?v=137',        desc: 'Пудрово-розовый шёлковый бантик за рыжим ушком Персика.' },
+    { id: 'peach_wreath',     catId: 'peach',  group: 'signature', name: 'Персиковый веночек',         icon: '🍑', price: 210, img: './assets/cats/peach/peach_wreath.webp?v=195',     desc: 'Нежный веночек из цветов персика и мини-персика, врисованный прямо в рыжую шёрстку Персика.' },
+    { id: 'peach_starfish',   catId: 'peach',  group: 'signature', name: 'Морская звёздочка на капюшон',icon: '⭐', price: 240, img: './assets/cats/peach/peach_starfish.webp?v=195',   desc: 'Коралловая морская звёздочка с жемчужинкой, аккуратно пришитая на его вязаную шапочку-акулу.' },
+    { id: 'peach_xmas',       catId: 'peach',  group: 'holiday',   name: 'Новогодний колпачок Персика', icon: '🎄', price: 260, img: './assets/cats/peach/peach_xmas.webp?v=195',       desc: 'Уютный вязаный красно-кремовый колпачок с помпоном и зимний шарфик для самого сонного котика.' },
+    { id: 'peach_bow',        catId: 'peach',  group: 'classic',   name: 'Нежный розовый бантик',       icon: '🎀', price: 150, img: './assets/cats/peach/peach_bow.webp?v=195',        desc: 'Пудрово-розовый шёлковый бантик за рыжим ушком Персика.' },
 
     // --- Зефирка ---
-    { id: 'zefir_peony',      catId: 'zefir',  group: 'signature', name: 'Пионовый бантик Зефирки',     icon: '🌸', price: 220, img: './assets/cat-look-zefir_peony.png?v=137',      desc: 'Пышный пудровый пион с лентами, вшитый в её розовый вязаный чепчик.' },
-    { id: 'zefir_pearls',     catId: 'zefir',  group: 'signature', name: 'Жемчужная диадема',           icon: '🤍', price: 270, img: './assets/cat-look-zefir_pearls.png?v=137',     desc: 'Изящная жемчужная тиара с крошечными розочками и шёлковый бантик на шее.' },
-    { id: 'zefir_xmas',       catId: 'zefir',  group: 'holiday',   name: 'Зимний капюшон с мехом',      icon: '🎄', price: 260, img: './assets/cat-look-zefir_xmas.png?v=180',       desc: 'Мягкий ягодно-красный зимний капюшон с кремовым мехом и веточкой остролиста.' },
-    { id: 'zefir_crown',      catId: 'zefir',  group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 190, img: './assets/cat-look-zefir_crown.png?v=137',      desc: 'Нежный садовый веночек из ромашек с кремовым бантом на шее.' },
+    { id: 'zefir_peony',      catId: 'zefir',  group: 'signature', name: 'Пионовый бантик Зефирки',     icon: '🌸', price: 220, img: './assets/cats/zefir/zefir_peony.webp?v=195',      desc: 'Пышный пудровый пион с лентами, вшитый в её розовый вязаный чепчик.' },
+    { id: 'zefir_pearls',     catId: 'zefir',  group: 'signature', name: 'Жемчужная диадема',           icon: '🤍', price: 270, img: './assets/cats/zefir/zefir_pearls.webp?v=195',     desc: 'Изящная жемчужная тиара между белоснежными ушками.' },
+    { id: 'zefir_xmas',       catId: 'zefir',  group: 'holiday',   name: 'Зимний капюшон с мехом',      icon: '🎄', price: 260, img: './assets/cats/zefir/zefir_xmas.webp?v=195',       desc: 'Мягкий ягодно-красный зимний капюшон с кремовым мехом и веточкой остролиста.' },
+    { id: 'zefir_crown',      catId: 'zefir',  group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 190, img: './assets/cats/zefir/zefir_crown.webp?v=195',      desc: 'Нежный садовый веночек из белых ромашек.' },
 
     // --- Барон ---
-    { id: 'baron_cap',        catId: 'baron',  group: 'signature', name: 'Академическая шапочка',       icon: '🎓', price: 250, img: './assets/cat-look-baron_cap.png?v=137',        desc: 'Шоколадная бархатная конфедератка с золотой кисточкой для главного профессора оранжереи.' },
-    { id: 'baron_tophat',     catId: 'baron',  group: 'signature', name: 'Цилиндр с веточкой лаванды',  icon: '🎩', price: 280, img: './assets/cat-look-baron_tophat.png?v=137',     desc: 'Винтажный фетровый цилиндр джентльмена с любимой лавандой Барона за лентой.' },
-    { id: 'baron_xmas',       catId: 'baron',  group: 'holiday',   name: 'Праздничный берет и шарфик',  icon: '🎄', price: 260, img: './assets/cat-look-baron_xmas.png?v=180',       desc: 'Клетчатый шотландский берет с остролистом и тёплый зимний шарфик под его мантию.' },
-    { id: 'baron_crown',      catId: 'baron',  group: 'classic',   name: 'Ботанический веночек',        icon: '🌼', price: 190, img: './assets/cat-look-baron_crown.png?v=137',      desc: 'Уютный веночек из ромашек и листьев шалфея на ушках интеллигента.' },
+    { id: 'baron_cap',        catId: 'baron',  group: 'signature', name: 'Академическая шапочка',       icon: '🎓', price: 250, img: './assets/cats/baron/baron_cap.webp?v=195',        desc: 'Шоколадная бархатная конфедератка с золотой кисточкой для главного профессора оранжереи.' },
+    { id: 'baron_tophat',     catId: 'baron',  group: 'signature', name: 'Цилиндр с веточкой лаванды',  icon: '🎩', price: 280, img: './assets/cats/baron/baron_tophat.webp?v=195',     desc: 'Винтажный фетровый цилиндр джентльмена с любимой лавандой Барона за лентой.' },
+    { id: 'baron_xmas',       catId: 'baron',  group: 'holiday',   name: 'Праздничный берет и шарфик',  icon: '🎄', price: 260, img: './assets/cats/baron/baron_xmas.webp?v=195',       desc: 'Клетчатый шотландский берет с остролистом и тёплый зимний шарфик под его мантию.' },
+    { id: 'baron_crown',      catId: 'baron',  group: 'classic',   name: 'Ботанический веночек',        icon: '🌼', price: 190, img: './assets/cats/baron/baron_crown.webp?v=195',      desc: 'Уютный веночек из ромашек и листьев шалфея на ушках интеллигента.' },
 
     // --- Маффин ---
-    { id: 'muffin_chef',      catId: 'muffin', group: 'signature', name: 'Колпак шефа-кондитера',       icon: '👨‍🍳', price: 240, img: './assets/cat-look-muffin_chef.png?v=137',      desc: 'Пышный кремовый поварской колпак с золотым круассаном для главного дегустатора Маффина.' },
-    { id: 'muffin_tulip',     catId: 'muffin', group: 'signature', name: 'Брошь-тюльпан на берет',      icon: '🌷', price: 210, img: './assets/cat-look-muffin_tulip.png?v=137',     desc: 'Нежный пастельный тюльпан с бантиком, приколотый прямо к французскому берету Маффина.' },
-    { id: 'muffin_xmas',      catId: 'muffin', group: 'holiday',   name: 'Новогодний берет с омелой',   icon: '🎄', price: 250, img: './assets/cat-look-muffin_xmas.png?v=137',      desc: 'Ягодно-красный вязаный зимний берет с кремовым помпоном и веточкой остролиста.' },
-    { id: 'muffin_straw',     catId: 'muffin', group: 'classic',   name: 'Садовая соломенная шляпка',   icon: '👒', price: 210, img: './assets/cat-look-muffin_straw.png?v=137',     desc: 'Плетёная летняя шляпка с пыльно-розовой лентой для пикника с круассанами.' },
+    { id: 'muffin_chef',      catId: 'muffin', group: 'signature', name: 'Колпак шефа-кондитера',       icon: '👨‍🍳', price: 240, img: './assets/cats/muffin/muffin_chef.webp?v=195',      desc: 'Пышный кремовый поварской колпак с золотым круассаном для главного дегустатора Маффина.' },
+    { id: 'muffin_tulip',     catId: 'muffin', group: 'signature', name: 'Брошь-тюльпан на берет',      icon: '🌷', price: 210, img: './assets/cats/muffin/muffin_tulip.webp?v=195',     desc: 'Нежный пастельный тюльпан с бантиком, приколотый прямо к французскому берету Маффина.' },
+    { id: 'muffin_xmas',      catId: 'muffin', group: 'holiday',   name: 'Новогодний берет с омелой',   icon: '🎄', price: 250, img: './assets/cats/muffin/muffin_xmas.webp?v=195',      desc: 'Ягодно-красный вязаный зимний берет с кремовым помпоном и веточкой остролиста.' },
+    { id: 'muffin_straw',     catId: 'muffin', group: 'classic',   name: 'Садовая соломенная шляпка',   icon: '👒', price: 210, img: './assets/cats/muffin/muffin_straw.webp?v=195',     desc: 'Плетёная летняя шляпка с пыльно-розовой лентой для пикника с круассанами.' },
 
     // --- Мятка ---
-    { id: 'minty_berry',      catId: 'minty',  group: 'signature', name: 'Веточка мяты и голубики',     icon: '🫐', price: 210, img: './assets/cat-look-minty_berry.png?v=137',      desc: 'Свежие мятные листочки и три спелые голубички за лентой панамки садовницы Мятки.' },
-    { id: 'minty_sunflower',  catId: 'minty',  group: 'signature', name: 'Солнечный подсолнух',         icon: '🌻', price: 230, img: './assets/cat-look-minty_sunflower.png?v=137',  desc: 'Тёплый пастельный подсолнух на полях её соломенной шляпки.' },
-    { id: 'minty_xmas',       catId: 'minty',  group: 'holiday',   name: 'Зимняя шапочка садовницы',    icon: '🎄', price: 250, img: './assets/cat-look-minty_xmas.png?v=137',       desc: 'Тёплая хвойно-зелёная вязаная шапочка с красным помпоном и ягодками.' },
-    { id: 'minty_bow',        catId: 'minty',  group: 'classic',   name: 'Розовый садовый бантик',      icon: '🎀', price: 150, img: './assets/cat-look-minty_bow.png?v=137',        desc: 'Пыльно-розовый льняной бантик за полосатым ушком Мятки.' },
+    { id: 'minty_berry',      catId: 'minty',  group: 'signature', name: 'Веточка мяты и голубики',     icon: '🫐', price: 210, img: './assets/cats/minty/minty_berry.webp?v=195',      desc: 'Свежие мятные листочки и три спелые голубички за лентой панамки садовницы Мятки.' },
+    { id: 'minty_sunflower',  catId: 'minty',  group: 'signature', name: 'Солнечный подсолнух',         icon: '🌻', price: 230, img: './assets/cats/minty/minty_sunflower.webp?v=195',  desc: 'Тёплый пастельный подсолнух на полях её соломенной шляпки.' },
+    { id: 'minty_xmas',       catId: 'minty',  group: 'holiday',   name: 'Зимняя шапочка садовницы',    icon: '🎄', price: 250, img: './assets/cats/minty/minty_xmas.webp?v=195',       desc: 'Тёплая хвойно-зелёная вязаная шапочка с красным помпоном и ягодками.' },
+    { id: 'minty_bow',        catId: 'minty',  group: 'classic',   name: 'Розовый садовый бантик',      icon: '🎀', price: 150, img: './assets/cats/minty/minty_bow.webp?v=195',        desc: 'Пыльно-розовый льняной бантик за полосатым ушком Мятки.' },
 
     // --- Моти ---
-    { id: 'mochi_hydrangea',  catId: 'mochi',  group: 'signature', name: 'Облачко гортензии',           icon: '💠', price: 230, img: './assets/cat-look-mochi_hydrangea.png?v=137',  desc: 'Небесно-сиреневая гортензия и голубой шёлковый бантик в тон глазам сиамского принца.' },
-    { id: 'mochi_bow',        catId: 'mochi',  group: 'signature', name: 'Сакуровый бантик-моти',       icon: '🍡', price: 220, img: './assets/cat-look-mochi_bow.png?v=137',        desc: 'Пудровый шёлковый бант с жемчужинкой прямо на его клубничном чепчике.' },
-    { id: 'mochi_xmas',       catId: 'mochi',  group: 'holiday',   name: 'Новогодний чепчик с бубенцом',icon: '🎄', price: 260, img: './assets/cat-look-mochi_xmas.png?v=137',       desc: 'Ягодный зимний чепчик с пушистой кремовой опушкой и золотым колокольчиком на ленте.' },
-    { id: 'mochi_tiara',      catId: 'mochi',  group: 'classic',   name: 'Золотая корона принца',       icon: '👑', price: 240, img: './assets/cat-look-mochi_tiara.png?v=137',      desc: 'Миниатюрная золотая корона с жемчужинами и кремовый шёлковый бант на шее.' },
+    { id: 'mochi_hydrangea',  catId: 'mochi',  group: 'signature', name: 'Облачко гортензии',           icon: '💠', price: 230, img: './assets/cats/mochi/mochi_hydrangea.webp?v=195',  desc: 'Небесно-сиреневая гортензия за ушком трёхцветного принца.' },
+    { id: 'mochi_bow',        catId: 'mochi',  group: 'signature', name: 'Сакуровый бантик-моти',       icon: '🍡', price: 220, img: './assets/cats/mochi/mochi_bow.webp?v=195',        desc: 'Пудровый шёлковый бант с жемчужинкой у его ушка.' },
+    { id: 'mochi_xmas',       catId: 'mochi',  group: 'holiday',   name: 'Новогодний чепчик с бубенцом',icon: '🎄', price: 260, img: './assets/cats/mochi/mochi_xmas.webp?v=195',       desc: 'Ягодный зимний чепчик с пушистой кремовой опушкой и золотым колокольчиком на ленте.' },
+    { id: 'mochi_tiara',      catId: 'mochi',  group: 'classic',   name: 'Золотая корона принца',       icon: '👑', price: 240, img: './assets/cats/mochi/mochi_tiara.webp?v=195',      desc: 'Миниатюрная золотая корона с жемчужинами между трёхцветными ушками.' },
 
     // --- Уголёк ---
-    { id: 'noir_deerstalker', catId: 'noir',   group: 'signature', name: 'Кепи сыщика в клетку',        icon: '🕵️', price: 250, img: './assets/cat-look-noir_deerstalker.png?v=137', desc: 'Уютная клетчатая шляпа детектива, сидящая ровно между ушками Уголька.' },
-    { id: 'noir_badge',       catId: 'noir',   group: 'signature', name: 'Кепка и значок детектива',    icon: '🔍', price: 230, img: './assets/cat-look-noir_badge.png?v=137',       desc: 'Твидовая кепка с эмблемой и латунная звезда сыщика на его бирюзовой косынке.' },
-    { id: 'noir_xmas',        catId: 'noir',   group: 'holiday',   name: 'Зимний колпак и шарф сыщика', icon: '🎄', price: 260, img: './assets/cat-look-noir_xmas.png?v=137',        desc: 'Праздничная ягодная шапочка с кремовой опушкой и полосатый зимний шарф.' },
-    { id: 'noir_beret',       catId: 'noir',   group: 'classic',   name: 'Клубничный беретик',          icon: '🍓', price: 190, img: './assets/cat-look-noir_beret.png?v=137',       desc: 'Уютный вязаный ягодный беретик с зелёным листочком набекрень.' },
+    { id: 'noir_deerstalker', catId: 'noir',   group: 'signature', name: 'Кепи сыщика в клетку',        icon: '🕵️', price: 250, img: './assets/cats/noir/noir_deerstalker.webp?v=195', desc: 'Уютная клетчатая шляпа детектива, сидящая ровно между ушками Уголька.' },
+    { id: 'noir_badge',       catId: 'noir',   group: 'signature', name: 'Кепка и значок детектива',    icon: '🔍', price: 230, img: './assets/cats/noir/noir_badge.webp?v=195',       desc: 'Твидовая кепка с эмблемой и латунная звезда сыщика на его жёлтом шарфике.' },
+    { id: 'noir_xmas',        catId: 'noir',   group: 'holiday',   name: 'Зимний колпак и шарф сыщика', icon: '🎄', price: 260, img: './assets/cats/noir/noir_xmas.webp?v=195',        desc: 'Праздничная ягодная шапочка с кремовой опушкой и полосатый зимний шарф.' },
+    { id: 'noir_beret',       catId: 'noir',   group: 'classic',   name: 'Клубничный беретик',          icon: '🍓', price: 190, img: './assets/cats/noir/noir_beret.webp?v=195',       desc: 'Уютный вязаный ягодный беретик с зелёным листочком набекрень.' },
 
     // --- Юзу ---
-    { id: 'yuzu_crown',       catId: 'yuzu',   group: 'signature', name: 'Корона Солнечного Короля',    icon: '👑', price: 320, img: './assets/cat-look-yuzu_crown.png?v=137',       desc: 'Золотая королевская корона с цветами апельсина, созданная точно под ушки Юзу.' },
-    { id: 'yuzu_halo',        catId: 'yuzu',   group: 'signature', name: 'Солнечные лучики Юзу',        icon: '☀️', price: 280, img: './assets/cat-look-yuzu_halo.png?v=137',        desc: 'Золотистый цветочный ободок-сияние с жасмином вокруг его любимой мандаринки.' },
-    { id: 'yuzu_xmas',        catId: 'yuzu',   group: 'holiday',   name: 'Новогодняя хвойная корона',   icon: '🎄', price: 290, img: './assets/cat-look-yuzu_xmas.png?v=137',        desc: 'Хвойный веночек со звёздочками и красный праздничный бант на кремовой накидке.' },
-    { id: 'yuzu_beret',       catId: 'yuzu',   group: 'classic',   name: 'Ягодный берет короля',        icon: '🍓', price: 200, img: './assets/cat-look-yuzu_beret.png?v=137',       desc: 'Мягкий вязаный ягодный берет с зелёным листочком для самого солнечного кота.' },
+    { id: 'yuzu_crown',       catId: 'yuzu',   group: 'signature', name: 'Корона Солнечного Короля',    icon: '👑', price: 320, img: './assets/cats/yuzu/yuzu_crown.webp?v=195',       desc: 'Золотая королевская корона с цветами апельсина, созданная точно под ушки Юзу.' },
+    { id: 'yuzu_halo',        catId: 'yuzu',   group: 'signature', name: 'Солнечные лучики Юзу',        icon: '☀️', price: 280, img: './assets/cats/yuzu/yuzu_halo.webp?v=195',        desc: 'Золотистый цветочный ободок-сияние с жасмином вокруг его любимой мандаринки.' },
+    { id: 'yuzu_xmas',        catId: 'yuzu',   group: 'holiday',   name: 'Новогодняя хвойная корона',   icon: '🎄', price: 290, img: './assets/cats/yuzu/yuzu_xmas.webp?v=195',        desc: 'Хвойный веночек с золотыми звёздочками и ягодками остролиста.' },
+    { id: 'yuzu_beret',       catId: 'yuzu',   group: 'classic',   name: 'Ягодный берет короля',        icon: '🍓', price: 200, img: './assets/cats/yuzu/yuzu_beret.webp?v=195',       desc: 'Мягкий вязаный ягодный берет с зелёным листочком для самого солнечного кота.' },
 
     // --- Стелла ---
-    { id: 'stella_moon',      catId: 'stella', group: 'signature', name: 'Полумесяц чародейки',         icon: '🌙', price: 260, img: './assets/cat-look-stella_moon.png?v=137',      desc: 'Золотой месяц и подвеска-звёздочка, вплетенные прямо в её лавандовую шляпку.' },
-    { id: 'stella_crystal',   catId: 'stella', group: 'signature', name: 'Лавандовый кристалл звёзд',   icon: '🔮', price: 290, img: './assets/cat-look-stella_crystal.png?v=137',   desc: 'Аметистовая звёздная диадема с золотыми искорками между мягкими ушками Стеллы.' },
-    { id: 'stella_xmas',      catId: 'stella', group: 'holiday',   name: 'Звёздный новогодний колпак',  icon: '🎄', price: 270, img: './assets/cat-look-stella_xmas.png?v=180',      desc: 'Сливовый вязаный колпак волшебницы в золотых звёздах с кремовым помпоном.' },
-    { id: 'stella_bow',       catId: 'stella', group: 'classic',   name: 'Шёлковый звёздный бантик',    icon: '🎀', price: 170, img: './assets/cat-look-stella_bow.png?v=137',       desc: 'Нежный сиренево-розовый шёлковый бант с золотой звёздочкой у ушка.' },
+    { id: 'stella_moon',      catId: 'stella', group: 'signature', name: 'Полумесяц чародейки',         icon: '🌙', price: 260, img: './assets/cats/stella/stella_moon.webp?v=195',      desc: 'Золотой месяц и подвеска-звёздочка, вплетенные прямо в её лавандовую шляпку.' },
+    { id: 'stella_crystal',   catId: 'stella', group: 'signature', name: 'Лавандовый кристалл звёзд',   icon: '🔮', price: 290, img: './assets/cats/stella/stella_crystal.webp?v=195',   desc: 'Аметистовая звёздная диадема с золотыми искорками между мягкими ушками Стеллы.' },
+    { id: 'stella_xmas',      catId: 'stella', group: 'holiday',   name: 'Звёздный новогодний колпак',  icon: '🎄', price: 270, img: './assets/cats/stella/stella_xmas.webp?v=195',      desc: 'Сливовый вязаный колпак волшебницы в золотых звёздах с кремовым помпоном.' },
+    { id: 'stella_bow',       catId: 'stella', group: 'classic',   name: 'Шёлковый звёздный бантик',    icon: '🎀', price: 170, img: './assets/cats/stella/stella_bow.webp?v=195',       desc: 'Нежный сиренево-розовый шёлковый бант с золотой звёздочкой у ушка.' },
 
     // --- Матча (miso) ---
-    { id: 'miso_lily',        catId: 'miso',   group: 'signature', name: 'Кувшинка с ромашкой',         icon: '🪷', price: 220, img: './assets/cat-look-miso_lily.png?v=137',        desc: 'Листочек кувшинки с белой ромашкой прямо на макушке его лягушачьего капюшона.' },
-    { id: 'miso_bow',         catId: 'miso',   group: 'signature', name: 'Чайный бантик матча',         icon: '🍵', price: 210, img: './assets/cat-look-miso_bow.png?v=137',         desc: 'Шалфейно-кремовый бант с золотым чайным листочком сбоку на капюшоне.' },
-    { id: 'miso_xmas',        catId: 'miso',   group: 'holiday',   name: 'Зимний капюшон с бубенцом',   icon: '🎄', price: 250, img: './assets/cat-look-miso_xmas.png?v=137',        desc: 'Хвойно-зелёный вязаный зимний капюшон с ягодками и золотым колокольчиком.' },
-    { id: 'miso_straw',       catId: 'miso',   group: 'classic',   name: 'Чайная соломенная шляпка',    icon: '👒', price: 210, img: './assets/cat-look-miso_straw.png?v=137',       desc: 'Плетёная садовая шляпка с шалфейной лентой для чаепитий на солнышке.' },
+    { id: 'miso_lily',        catId: 'miso',   group: 'signature', name: 'Кувшинка с ромашкой',         icon: '🪷', price: 220, img: './assets/cats/miso/miso_lily.webp?v=195',        desc: 'Листочек кувшинки с белой ромашкой прямо на макушке его лягушачьего капюшона.' },
+    { id: 'miso_bow',         catId: 'miso',   group: 'signature', name: 'Чайный бантик матча',         icon: '🍵', price: 210, img: './assets/cats/miso/miso_bow.webp?v=195',         desc: 'Шалфейно-кремовый бант с золотым чайным листочком у ушка.' },
+    { id: 'miso_xmas',        catId: 'miso',   group: 'holiday',   name: 'Зимний капюшон с бубенцом',   icon: '🎄', price: 250, img: './assets/cats/miso/miso_xmas.webp?v=195',        desc: 'Хвойно-зелёный вязаный зимний капюшон с ягодками и золотым колокольчиком.' },
+    { id: 'miso_straw',       catId: 'miso',   group: 'classic',   name: 'Чайная соломенная шляпка',    icon: '👒', price: 210, img: './assets/cats/miso/miso_straw.webp?v=195',       desc: 'Плетёная садовая шляпка с шалфейной лентой для чаепитий на солнышке.' },
 
     // --- Облачко (cloud) ---
-    { id: 'cloud_nightcap',   catId: 'cloud',  group: 'signature', name: 'Облачный колпачок для сна',   icon: '☁️', price: 240, img: './assets/cat-look-cloud_nightcap.png?v=137',   desc: 'Мягкий голубой вязаный колпачок с пушистым помпоном-облачком для сладкой сони.' },
-    { id: 'cloud_sakura',     catId: 'cloud',  group: 'signature', name: 'Веточка сакуры и звёзд',      icon: '🌸', price: 260, img: './assets/cat-look-cloud_sakura.png?v=137',     desc: 'Хрупкая веточка цветущей сакуры с золотыми звёздочками на её овечьем чепчике.' },
-    { id: 'cloud_xmas',       catId: 'cloud',  group: 'holiday',   name: 'Снежный зимний чепчик',       icon: '🎄', price: 260, img: './assets/cat-look-cloud_xmas.png?v=137',       desc: 'Пушистый бело-голубой зимний чепчик со снежинкой и красной ленточкой.' },
-    { id: 'cloud_tiara',      catId: 'cloud',  group: 'classic',   name: 'Жемчужная мини-корона',       icon: '👑', price: 240, img: './assets/cat-look-cloud_tiara.png?v=137',      desc: 'Миниатюрная золотая корона с жемчужинками между пушистыми ушками.' },
+    { id: 'cloud_nightcap',   catId: 'cloud',  group: 'signature', name: 'Облачный колпачок для сна',   icon: '☁️', price: 240, img: './assets/cats/cloud/cloud_nightcap.webp?v=195',   desc: 'Мягкий голубой вязаный колпачок с пушистым помпоном-облачком для сладкой сони.' },
+    { id: 'cloud_sakura',     catId: 'cloud',  group: 'signature', name: 'Веточка сакуры и звёзд',      icon: '🌸', price: 260, img: './assets/cats/cloud/cloud_sakura.webp?v=195',     desc: 'Хрупкая веточка цветущей сакуры с золотыми звёздочками у её ушка.' },
+    { id: 'cloud_xmas',       catId: 'cloud',  group: 'holiday',   name: 'Снежный зимний чепчик',       icon: '🎄', price: 260, img: './assets/cats/cloud/cloud_xmas.webp?v=195',       desc: 'Пушистый бело-голубой зимний чепчик со снежинкой и красной ленточкой.' },
+    { id: 'cloud_tiara',      catId: 'cloud',  group: 'classic',   name: 'Жемчужная мини-корона',       icon: '👑', price: 240, img: './assets/cats/cloud/cloud_tiara.webp?v=195',      desc: 'Миниатюрная золотая корона с жемчужинками между пушистыми ушками.' },
 
     // --- Шмелик (bumble) ---
-    { id: 'bumble_antennae',  catId: 'bumble', group: 'signature', name: 'Усики весёлого шмелика',      icon: '🐝', price: 250, img: './assets/cat-look-bumble_antennae.png?v=137',  desc: 'Пушистые усики-помпоны на ободке — идеальный апгрейд к пчелиному свитеру.' },
-    { id: 'bumble_bow',       catId: 'bumble', group: 'signature', name: 'Медовый бантик с лимончиком', icon: '🍋', price: 230, img: './assets/cat-look-bumble_bow.png?v=137',       desc: 'Солнечный бантик в медовую клеточку с цветком лимона у ушка.' },
-    { id: 'bumble_xmas',      catId: 'bumble', group: 'holiday',   name: 'Праздничный медовый колпачок',icon: '🎄', price: 260, img: './assets/cat-look-bumble_xmas.png?v=137',      desc: 'Уютный ягодный новогодний колпак с кремовым помпоном набекрень.' },
-    { id: 'bumble_crown',     catId: 'bumble', group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 200, img: './assets/cat-look-bumble_crown.png?v=137',     desc: 'Солнечный веночек из полевых ромашек вокруг рыжих ушек.' }
+    { id: 'bumble_antennae',  catId: 'bumble', group: 'signature', name: 'Усики весёлого шмелика',      icon: '🐝', price: 250, img: './assets/cats/bumble/bumble_antennae.webp?v=195',  desc: 'Пушистые усики-помпоны на ободке — идеальная пара к медовому воротничку.' },
+    { id: 'bumble_bow',       catId: 'bumble', group: 'signature', name: 'Медовый бантик с лимончиком', icon: '🍋', price: 230, img: './assets/cats/bumble/bumble_bow.webp?v=195',       desc: 'Солнечный бантик в медовую клеточку с цветком лимона у ушка.' },
+    { id: 'bumble_xmas',      catId: 'bumble', group: 'holiday',   name: 'Праздничный медовый колпачок',icon: '🎄', price: 260, img: './assets/cats/bumble/bumble_xmas.webp?v=195',      desc: 'Уютный ягодный новогодний колпак с кремовым помпоном набекрень.' },
+    { id: 'bumble_crown',     catId: 'bumble', group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 200, img: './assets/cats/bumble/bumble_crown.webp?v=195',     desc: 'Солнечный веночек из полевых ромашек вокруг рыжих ушек.' }
   ];
 
   function getCatAccessoryById(accId) {
@@ -1561,8 +1563,31 @@
     return CAT_ACCESSORIES.find((a) => a.id === accId) || null;
   }
 
+  // Picture width relative to the cat place, per pose
+  const CAT_ART = {
+    baron: {walk1: 1.488, walk2: 1.467, stretch: 1.424, wash: 1.076, loaf: 1.433, play: 1.565, sit: 1.05, baron_cap: 1.037, baron_crown: 1.042, baron_tophat: 1.05, baron_xmas: 1.046, sad: 1.054, sleep: 1.237},
+    berry: {walk1: 1.486, walk2: 1.507, stretch: 1.437, wash: 1.09, loaf: 1.462, play: 1.557, sit: 1.072, sad: 1.064, sleep: 1.24},
+    bumble: {walk1: 1.511, walk2: 1.481, stretch: 1.468, wash: 1.233, loaf: 1.433, play: 1.638, sit: 0.97, bumble_antennae: 0.97, bumble_bow: 0.975, bumble_crown: 0.995, bumble_xmas: 0.975, sad: 0.995, sleep: 1.22},
+    cloud: {walk1: 1.458, walk2: 1.516, stretch: 1.366, wash: 1.109, loaf: 1.553, play: 1.599, sit: 1.119, cloud_nightcap: 1.078, cloud_sakura: 1.069, cloud_tiara: 1.069, cloud_xmas: 1.057, sad: 1.107, sleep: 1.268},
+    clover: {sit: 1.109, sad: 1.134, sleep: 1.262},
+    duos: {baron_muffin: {together: 1.792, sleep: 1.802}, minty_mochi: {together: 2.057, sleep: 1.891}, peach_zefir: {together: 1.932, sleep: 1.877}, stella_cloud: {together: 1.649, sleep: 1.568}},
+    maple: {walk1: 1.454, walk2: 1.53, stretch: 1.429, wash: 1.132, loaf: 1.441, play: 1.543},
+    minty: {walk1: 1.552, walk2: 1.587, stretch: 1.415, wash: 1.174, loaf: 1.459, play: 1.56, sit: 1.057, minty_berry: 1.082, minty_bow: 1.057, minty_sunflower: 1.073, minty_xmas: 1.057, sad: 1.053, sleep: 1.259},
+    miso: {walk1: 1.449, walk2: 1.466, stretch: 1.4, wash: 1.068, loaf: 1.371, play: 1.47, sit: 1.024, miso_bow: 1.037, miso_lily: 1.045, miso_straw: 1.069, miso_xmas: 1.049, sad: 1.049, sleep: 1.196},
+    mochi: {walk1: 1.481, walk2: 1.521, stretch: 1.468, wash: 1.146, loaf: 1.464, play: 1.649, sit: 1.033, mochi_bow: 1.037, mochi_hydrangea: 1.033, mochi_tiara: 1.037, mochi_xmas: 1.033, sad: 1.037, sleep: 1.17},
+    muffin: {walk1: 1.512, walk2: 1.53, stretch: 1.446, wash: 1.134, loaf: 1.464, play: 1.705, sit: 1.072, muffin_chef: 1.068, muffin_straw: 1.111, muffin_tulip: 1.072, muffin_xmas: 1.072, sad: 1.068, sleep: 1.255},
+    noir: {walk1: 1.458, walk2: 1.458, stretch: 1.399, wash: 1.089, loaf: 1.357, play: 1.607, sit: 1.048, noir_badge: 1.048, noir_beret: 1.048, noir_deerstalker: 1.048, noir_xmas: 1.048, sad: 1.048, sleep: 1.221},
+    peach: {walk1: 1.551, walk2: 1.537, stretch: 1.49, wash: 1.241, loaf: 1.498, play: 1.611, sit: 1.082, peach_bow: 1.143, peach_starfish: 1.139, peach_wreath: 1.152, peach_xmas: 1.134, sad: 1.134, sleep: 1.281},
+    stella: {walk1: 1.47, walk2: 1.491, stretch: 1.374, wash: 1.035, loaf: 1.441, play: 1.567, sit: 0.981, stella_bow: 0.946, stella_crystal: 0.942, stella_moon: 0.977, stella_xmas: 0.942, sad: 0.996, sleep: 1.152},
+    yuzu: {walk1: 1.507, walk2: 1.511, stretch: 1.489, wash: 1.129, loaf: 1.359, play: 1.568, sit: 1.003, yuzu_beret: 0.998, yuzu_crown: 1.003, yuzu_halo: 0.994, yuzu_xmas: 1.003, sad: 1.011, sleep: 1.22},
+    zefir: {walk1: 1.454, walk2: 1.45, stretch: 1.399, wash: 1.122, loaf: 1.424, play: 1.534, sit: 1.095, zefir_crown: 1.095, zefir_pearls: 1.095, zefir_peony: 1.1, zefir_xmas: 1.104, sad: 1.104, sleep: 1.258}
+  };
+
   function getCatDisplayImg(cat, accId, opts = {}) {
     if (!cat) return '';
+    // Every outfit has its own sad and sleeping pictures, so clothes never vanish
+    const dressed = accId && (opts.sulking ? 'sad' : (opts.sleeping ? 'sleep' : ''));
+    if (dressed && CAT_ART[cat.id]?.[`${accId}-${dressed}`]) return catArtUrl(cat.id, `${accId}-${dressed}`);
     if (opts.sulking && cat.sadImg) return cat.sadImg;
     if (opts.sleeping && cat.sleepImg) return cat.sleepImg;
     if (accId) {
@@ -1607,7 +1632,7 @@
 
   const ROOM_CAT_SPOTS = {
     greenhouse: [
-      { left: '22.0%', bottom: '12.5%', width: '7.4%' },
+      { left: '15.0%', bottom: '12.5%', width: '7.4%' },
       { left: '66.0%', bottom: '12.5%', width: '7.4%' },
       { left: '78.0%', bottom: '13.5%', width: '7.4%' },
       { left: '44.0%', bottom: '12.5%', width: '7.4%' },
@@ -1631,10 +1656,10 @@
       { left: '14.0%', bottom: '13.5%', width: '7.4%' }
     ],
     cafe: [
-      { left: '22.0%', bottom: '12.5%', width: '7.4%' },
-      { left: '56.0%', bottom: '12.5%', width: '7.4%' },
-      { left: '70.0%', bottom: '12.5%', width: '7.4%' },
-      { left: '34.0%', bottom: '13.0%', width: '7.4%' },
+      { left: '15.0%', bottom: '12.5%', width: '7.4%' },
+      { left: '62.0%', bottom: '12.5%', width: '7.4%' },
+      { left: '84.0%', bottom: '12.5%', width: '7.4%' },
+      { left: '27.0%', bottom: '13.0%', width: '7.4%' },
       { left: '84.0%', bottom: '13.0%', width: '7.4%' },
       { left: '12.0%', bottom: '13.5%', width: '7.4%' }
     ]
@@ -2290,6 +2315,8 @@
       chestQuizStats: {},
       weeklyGoals: null,
       merchantPurchases: {},
+      merchantStock: null,
+      catPlacePins: {},
       cookFilterCanNow: true,
       recentStudyQuizzes: [],
       likedQuizCards: [],
@@ -2790,6 +2817,8 @@
         masterpieceDishes: (parsed.masterpieceDishes && typeof parsed.masterpieceDishes === 'object') ? { ...parsed.masterpieceDishes } : {},
         chestQuizStats: (parsed.chestQuizStats && typeof parsed.chestQuizStats === 'object') ? { ...parsed.chestQuizStats } : {},
         weeklyGoals: (parsed.weeklyGoals && typeof parsed.weeklyGoals === 'object') ? { ...parsed.weeklyGoals } : null,
+        catPlacePins: (parsed.catPlacePins && typeof parsed.catPlacePins === 'object') ? parsed.catPlacePins : {},
+        merchantStock: (parsed.merchantStock && Array.isArray(parsed.merchantStock.ids)) ? { ...parsed.merchantStock } : null,
         merchantPurchases: (parsed.merchantPurchases && typeof parsed.merchantPurchases === 'object') ? { ...parsed.merchantPurchases } : {},
         cookFilterCanNow: parsed.cookFilterCanNow === undefined ? true : Boolean(parsed.cookFilterCanNow),
         recentStudyQuizzes: Array.isArray(parsed.recentStudyQuizzes)
@@ -4573,7 +4602,6 @@
   const sceneBgEl = document.getElementById('sceneBg');
   const decorLayerEl = document.getElementById('decorLayer');
   const fgDecorLayerEl = document.getElementById('fgDecorLayer');
-  const lampLitLayerEl = document.getElementById('lampLitLayer');
   const lampWarmLayerEl = document.getElementById('lampWarmLayer');
   const lampGlowLayerEl = document.getElementById('lampGlowLayer');
   const roomWallSwitchEl = document.getElementById('roomWallSwitch');
@@ -4982,11 +5010,11 @@
   // ===== Ambient Sunlit Dust Motes (abundant, dainty, luminous golden specks) =====
   function initMotes() {
     motesLayerEl.innerHTML = '';
-    for (let i = 0; i < 32; i++) {
+    for (let i = 0; i < 48; i++) {
       const m = document.createElement('div');
       const isSpark = i % 3 === 0;
       m.className = isSpark ? 'mote spark' : 'mote';
-      const size = isSpark ? (4.0 + Math.random() * 2.4) : (5.0 + Math.random() * 3.0);
+      const size = isSpark ? (3.0 + Math.random() * 1.6) : (3.6 + Math.random() * 1.8);
       m.style.width = `${size.toFixed(1)}px`;
       m.style.height = `${size.toFixed(1)}px`;
       m.style.left = `${3 + Math.random() * 94}%`;
@@ -5454,9 +5482,7 @@
     hero.title = isSleepyPajama ? 'Сонный ночной режим · нажми, чтобы открыть Гардероб' : 'Нажми, чтобы открыть Гардероб';
     const spriteMarkup = isSleepyPajama
       ? `<div class="avatar-composite home-avatar-sprite"><img class="avatar-layer avatar-layer-pajama" src="./assets/avatar-hero-pajama.png?v=163" alt="Хозяйка в пижаме" draggable="false" /></div>`
-      : (!isPreviewingLook
-          ? `<div class="avatar-composite home-avatar-sprite"><img class="avatar-layer avatar-layer-master" src="./assets/avatar-hero.png?v=163" alt="Хозяйка оранжереи" draggable="false" /></div>`
-          : renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite'));
+      : renderAvatarCompositeHtml(outfit.id, hairstyle.id, 'home-avatar-sprite');
     hero.innerHTML = `
       <div class="home-avatar-hover-tip">${isSleepyPajama ? 'В пижамке · Гардероб' : 'Гардероб'}</div>
       <div class="standing-guest-figure home-avatar-figure">
@@ -5938,7 +5964,7 @@
       kind: 'gh_prop',
       targetId: 'merchant_clock',
       name: '🕰 Винтажные карманные часики',
-      price: 340,
+      price: 1900,
       img: './assets/merchant-decor-clock.png?v=152',
       roomLabel: '🌿 Оранжерея',
       desc: 'Антикварные латунные часики на деревянной подставке с розовым бантом. Ставятся на полку оранжереи (+5% к монетам сбора урожая).'
@@ -5949,7 +5975,7 @@
       room: 'cafe',
       targetId: 'merchant_teapot',
       name: '🫖 Фарфоровый чайничек с колокольчиками',
-      price: 320,
+      price: 1800,
       img: './assets/merchant-decor-teapot.png?v=183',
       roomLabel: '☕ Кафешка',
       desc: 'Нежный фарфоровый заварочный чайничек с сиреневыми колокольчиками на стойку кафе (+5% к чаевым гостей).'
@@ -5960,7 +5986,7 @@
       room: 'kitchen',
       targetId: 'merchant_suncatcher',
       name: '🎐 Стеклянный ловец солнца',
-      price: 310,
+      price: 1700,
       img: './assets/merchant-decor-suncatcher.png?v=152',
       roomLabel: '🍲 Кухня',
       desc: 'Латунный полумесяц с витражным листиком и хрустальными подвесками на кухонное окно (+5% к ценности блюд).'
@@ -5970,7 +5996,7 @@
       kind: 'plant',
       targetId: 'moonOrchid',
       name: '🌙 Семена «Лунная орхидея»',
-      price: 290,
+      price: 1500,
       img: './assets/plant-moon-orchid.png?v=152',
       roomLabel: '🌿 Оранжерея',
       desc: 'Редчайший цветок — не выпадает в сундуках и не продаётся в магазине! Растёт 65 мин в Оранжерее.'
@@ -5980,7 +6006,7 @@
       kind: 'plant',
       targetId: 'wildBlueberry',
       name: '🫐 Саженец «Дикая голубика»',
-      price: 310,
+      price: 1600,
       img: './assets/plant-wild-blueberry.png?v=152',
       roomLabel: '🥕 Огород',
       desc: 'Лесной ягодный кустик для грядок Огорода — эксклюзив Тётушки Миры (не бывает в сундуках!). Растёт 2ч 45м.'
@@ -5990,7 +6016,7 @@
       kind: 'recipe',
       targetId: 'moonTart',
       name: '🧁 Рецепт «Тарталетка лунной орхидеи»',
-      price: 280,
+      price: 1400,
       img: './assets/dish-moon-tart.png?v=162',
       roomLabel: '🍲 Кухня · Духовка',
       desc: 'Секретный рецепт выпечки из лунной орхидеи и дикой голубики (или обычной голубики) — только у Торговца!'
@@ -6003,7 +6029,7 @@
       kind: 'water',
       amount: 4,
       name: '💧 Роса странника (+4 полива)',
-      price: 110,
+      price: 350,
       icon: '💧',
       desc: 'Пополняет лейку на +4 капли. Доступно 1 раз за выходные.'
     },
@@ -6012,7 +6038,7 @@
       kind: 'boost',
       minutes: 20,
       name: '⏳ Дорожный эликсир роста (+20 мин)',
-      price: 145,
+      price: 450,
       icon: '⏳',
       desc: 'Мягкий поток роста ×2 на 20 минут. Доступно 1 раз за выходные.'
     }
@@ -6029,14 +6055,26 @@
   function getWeekendMerchantStock(now = Date.now()) {
     const wkKey = getWeekendKey(now);
     const unowned = MERCHANT_EXCLUSIVES.filter((ex) => !isMerchantExclusiveOwned(ex));
+    // The showcase is fixed for the whole weekend: a bought item stays marked as bought, nothing new takes its place
+    const saved = state.merchantStock;
+    if (saved && saved.wkKey === wkKey && Array.isArray(saved.ids)) {
+      const exclusives = saved.ids.map((id) => MERCHANT_EXCLUSIVES.find((ex) => ex.id === id)).filter(Boolean);
+      return { wkKey, exclusives, supplies: MERCHANT_SUPPLIES, remainingExclusives: unowned.length };
+    }
+    // Saves without a stored showcase may already hold purchases of this weekend, so the original pick is restored for them
+    const pool = saved ? unowned : MERCHANT_EXCLUSIVES;
     const seed = simpleDayHash(`merchant:${wkKey}`);
     const pickedExclusives = [];
-    if (unowned.length <= 2) {
-      pickedExclusives.push(...unowned);
+    if (pool.length <= 2) {
+      pickedExclusives.push(...pool);
     } else {
-      const i1 = seed % unowned.length;
-      const i2 = (i1 + 1 + ((seed >> 4) % (unowned.length - 1))) % unowned.length;
-      pickedExclusives.push(unowned[i1], unowned[i2]);
+      const i1 = seed % pool.length;
+      const i2 = (i1 + 1 + ((seed >>> 4) % (pool.length - 1))) % pool.length;
+      pickedExclusives.push(pool[i1], pool[i2]);
+    }
+    if (isWeekendNow(now)) {
+      state.merchantStock = { wkKey, ids: pickedExclusives.map((ex) => ex.id) };
+      saveState();
     }
     return { wkKey, exclusives: pickedExclusives, supplies: MERCHANT_SUPPLIES, remainingExclusives: unowned.length };
   }
@@ -6073,6 +6111,10 @@
       return;
     }
 
+    if (wkKey !== getWeekendKey()) {
+      renderCafeBoardModal();
+      return;
+    }
     if (isMerchantExclusiveOwned(item)) {
       showToast('Этот эксклюзив уже в твоей коллекции!');
       return;
@@ -8489,23 +8531,19 @@
     // 1. Magical fireflies inside room ONLY for "Полночь со светлячками" — render ABOVE night darkness (in lampGlowLayerEl) so they genuinely glow!
     if (isMidnightFireflies) {
       const fireflyHost = lampGlowLayerEl || decorLayerEl;
-      const spots = [
-        { l: 14, t: 28 }, { l: 22, t: 46 }, { l: 31, t: 22 }, { l: 39, t: 38 }, { l: 47, t: 19 },
-        { l: 55, t: 33 }, { l: 64, t: 24 }, { l: 72, t: 42 }, { l: 80, t: 27 }, { l: 88, t: 38 },
-        { l: 27, t: 62 }, { l: 61, t: 58 }, { l: 77, t: 18 }, { l: 44, t: 54 },
-        { l: 18, t: 68 }, { l: 50, t: 70 }, { l: 83, t: 56 }
-      ];
-      spots.forEach((s, idx) => {
+      // Many tiny lights, evenly scattered (golden-ratio steps), no large glowing balls
+      for (let idx = 0; idx < 64; idx += 1) {
         const orb = document.createElement('span');
+        const size = 5 + (idx % 4);
         orb.className = 'decor-firefly-orb';
-        orb.style.left = `${s.l}%`;
-        orb.style.top = `${s.t}%`;
-        orb.style.width = `${18 + (idx % 4) * 3}px`;
-        orb.style.height = `${18 + (idx % 4) * 3}px`;
+        orb.style.left = `${(3 + ((idx * 61.803) % 94)).toFixed(1)}%`;
+        orb.style.top = `${(10 + ((idx * 38.197 + (idx % 7) * 4) % 74)).toFixed(1)}%`;
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
         orb.style.animationDelay = `-${(idx * 0.65).toFixed(2)}s`;
-        orb.style.animationDuration = `${(4.8 + (idx % 3) * 0.9).toFixed(2)}s`;
+        orb.style.animationDuration = `${(4.8 + (idx % 5) * 0.9).toFixed(2)}s`;
         fireflyHost.appendChild(orb);
-      });
+      }
     }
 
     // 2. Outdoor weather (snow / rain / sakura petals) clipped STRICTLY inside window panes!
@@ -8662,10 +8700,12 @@
     sceneStageEl.style.setProperty('--lamp-carve-mask', masks.join(', '));
   }
 
+  const pendingLitFixtures = [];
+
   function addLitFixture(className, src, styleObj = null, editKey = null, zone = null) {
-    if (!lampLitLayerEl) return;
+    if (!decorLayerEl) return;
     const img = document.createElement('img');
-    img.className = className;
+    img.className = `${className} lit-fixture`;
     img.src = src;
     img.alt = '';
     img.draggable = false;
@@ -8677,7 +8717,12 @@
       const tr = zone ? state.roomTransforms?.[zone]?.[editKey] : null;
       if (tr) applyTransformToNode(img, tr);
     }
-    lampLitLayerEl.appendChild(img);
+    // Added after the unlit item, right over it: people and cats in front of a lamp stay in front
+    pendingLitFixtures.push(img);
+  }
+
+  function placeLitFixtures() {
+    pendingLitFixtures.splice(0).forEach((img) => decorLayerEl.appendChild(img));
   }
 
   function addRadiantAura(leftPct, posPct, widthPct, heightPct, variant = '', isBottom = false, delay = '0s') {
@@ -8846,13 +8891,13 @@
       { id: 'gh_teacups',       group: 'prop', name: 'Чайные чашечки',      img: './assets/flat/cf-teacups.png?v=168',       w: 5.8,  left: 14.0, bottom: 52.0, z: 10, preset: true },
       { id: 'gh_jars_mid',      group: 'prop', name: 'Баночки (полка)',     img: './assets/flat/kt-jam-jars.png?v=168',      w: 6.4,  left: 14.0, bottom: 43.0, z: 10, preset: true },
       { id: 'gh_can_yellow',    group: 'prop', name: 'Жёлтая лейка',        img: './assets/gh2/starter-can-yellow-morning.png?v=181', w: 6.2, left: 17.5, bottom: 35.0, z: 10, preset: true },
-      { id: 'gh_herb_pots',     group: 'prop', name: 'Горшочки с травами',  img: './assets/flat/kt-herb-pots.png?v=174',     w: 6.8,  left: 14.0, bottom: 63.0, z: 10, preset: true },
-      { id: 'gh_flower_vase',   group: 'prop', name: 'Ваза с цветами',      img: './assets/flat/cf-flower-vase.png?v=181',   w: 4.0,  left: 33.0, bottom: 35.5, z: 10, preset: true },
+      { id: 'gh_herb_pots',     group: 'prop', name: 'Горшочки с травами',  img: './assets/flat/kt-herb-pots.png?v=195',     w: 6.8,  left: 14.0, bottom: 63.0, z: 10, preset: true },
+      { id: 'gh_flower_vase',   group: 'prop', name: 'Ваза с цветами',      img: './assets/flat/cf-flower-vase.png?v=195',   w: 4.0,  left: 33.0, bottom: 35.5, z: 10, preset: true },
       { id: 'gh_pillows',       group: 'prop', name: 'Подушки на скамью',   img: './assets/flat/cf-pillows.png?v=168',       w: 7.6,  left: 84.0, bottom: 28.0, z: 10, preset: true },
-      { id: 'gh_floor_plant_1', group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=174',   w: 8.2,  left: 94.0, bottom: 14.0, z: 12, preset: true },
-      { id: 'gh_floor_plant_2', group: 'prop', name: 'Тропическое растение',img: './assets/flat/cf-floor-plant.png?v=174',   w: 8.8,  left: 5.0,  bottom: 14.0, z: 12, preset: false },
-      { id: 'gh_hang_plant_1',  group: 'prop', name: 'Подвесное кашпо 1',   img: './assets/flat/cf-hang-plant.png?v=174',    w: 6.5,  left: 29.0, bottom: 69.0, z: 11, preset: false },
-      { id: 'gh_hang_plant_2',  group: 'prop', name: 'Подвесное кашпо 2',   img: './assets/flat/cf-hang-plant.png?v=174',    w: 6.5,  left: 71.0, bottom: 69.0, z: 11, preset: false },
+      { id: 'gh_floor_plant_1', group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=195',   w: 8.2,  left: 94.0, bottom: 14.0, z: 12, preset: true },
+      { id: 'gh_floor_plant_2', group: 'prop', name: 'Тропическое растение',img: './assets/flat/cf-floor-plant.png?v=195',   w: 8.8,  left: 5.0,  bottom: 14.0, z: 12, preset: false },
+      { id: 'gh_hang_plant_1',  group: 'prop', name: 'Подвесное кашпо 1',   img: './assets/flat/cf-hang-plant.png?v=195',    w: 6.5,  left: 29.0, bottom: 69.0, z: 11, preset: false },
+      { id: 'gh_hang_plant_2',  group: 'prop', name: 'Подвесное кашпо 2',   img: './assets/flat/cf-hang-plant.png?v=195',    w: 6.5,  left: 71.0, bottom: 69.0, z: 11, preset: false },
       { id: 'gh_ivy_1',         group: 'prop', name: 'Плющ на потолок 1',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 28.0, left: 26.0, bottom: 75.0, z: 11, preset: true },
       { id: 'gh_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 28.0, left: 74.0, bottom: 75.0, z: 11, preset: true }
     ],
@@ -8875,9 +8920,9 @@
       { id: 'kt_bowls_stack',   group: 'prop', name: 'Стопка мисок',        img: './assets/flat/kt-bowls-stack.png?v=168',   w: 5.2,  left: 15.0, bottom: 63.0, z: 10, preset: true },
       { id: 'kt_jam_jars',      group: 'prop', name: 'Баночки с вареньем',  img: './assets/flat/kt-jam-jars.png?v=168',      w: 6.7,  left: 78.0, bottom: 63.0, z: 10, preset: true },
       { id: 'kt_mix_bowl',      group: 'prop', name: 'Розовая миска',       img: './assets/flat/kt-mix-bowl.png?v=168',      w: 3.9,  left: 17.5, bottom: 43.5, z: 10, preset: true },
-      { id: 'kt_herb_pots',     group: 'prop', name: 'Горшочки на окно',    img: './assets/flat/kt-herb-pots.png?v=174',     w: 6.8,  left: 50.0, bottom: 43.5, z: 10, preset: true },
-      { id: 'kt_herb_rail',     group: 'prop', name: 'Вешалка с травами',   img: './assets/flat/kt-herb-rail.png?v=174',     w: 10.2, left: 50.0, bottom: 69.0, z: 10, preset: true },
-      { id: 'kt_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=174',   w: 8.2,  left: 93.0, bottom: 16.0, z: 10, preset: true },
+      { id: 'kt_herb_pots',     group: 'prop', name: 'Горшочки на окно',    img: './assets/flat/kt-herb-pots.png?v=195',     w: 6.8,  left: 50.0, bottom: 43.5, z: 10, preset: true },
+      { id: 'kt_herb_rail',     group: 'prop', name: 'Вешалка с травами',   img: './assets/flat/kt-herb-rail.png?v=195',     w: 10.2, left: 50.0, bottom: 69.0, z: 10, preset: true },
+      { id: 'kt_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=195',   w: 8.2,  left: 93.0, bottom: 16.0, z: 10, preset: true },
       { id: 'kt_towel_bar',     group: 'prop', name: 'Кухонные полотенца',  img: './assets/flat/kt-towel-bar.png?v=168',     w: 7.0,  left: 27.0, bottom: 29.0, z: 10, preset: true }
     ],
     cafe: [
@@ -8902,11 +8947,11 @@
       { id: 'cf_teacups',       group: 'prop', name: 'Чашечки и блюдца',    img: './assets/flat/cf-teacups.png?v=168',       w: 5.7,  left: 62.5, bottom: 65.5, z: 10, preset: true },
       { id: 'cf_coffee_jars',   group: 'prop', name: 'Банки с кофе',        img: './assets/flat/cf-coffee-jars.png?v=168',   w: 6.8,  left: 68.5, bottom: 65.5, z: 10, preset: true },
       { id: 'cf_milk_spoons',   group: 'prop', name: 'Молочник и ложки',    img: './assets/flat/cf-milk-spoons.png?v=191',   w: 4.8,  left: 10.0, bottom: 38.0, z: 10, preset: true },
-      { id: 'cf_flower_vase',   group: 'prop', name: 'Вазочка с цветами',   img: './assets/flat/cf-flower-vase.png?v=181',   w: 3.7,  left: 56.0, bottom: 31.5, z: 11, preset: true },
+      { id: 'cf_flower_vase',   group: 'prop', name: 'Вазочка с цветами',   img: './assets/flat/cf-flower-vase.png?v=195',   w: 3.7,  left: 56.0, bottom: 31.5, z: 11, preset: true },
       { id: 'cf_gingham_cloth', group: 'prop', name: 'Скатерть на стойку',  img: './assets/flat/cf-gingham-cloth.png?v=189', w: 26.2, left: 20.0, bottom: 22.0, z: 8,  preset: false },
       { id: 'cf_pillows',       group: 'prop', name: 'Подушки на диван',    img: './assets/flat/cf-pillows.png?v=168',       w: 7.6,  left: 82.0, bottom: 33.0, z: 10, preset: true },
-      { id: 'cf_hang_plant',    group: 'prop', name: 'Подвесной плющ',      img: './assets/flat/cf-hang-plant.png?v=174',    w: 6.7,  left: 65.0, bottom: 69.0, z: 11, preset: true },
-      { id: 'cf_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/cf-floor-plant.png?v=174',   w: 9.2,  left: 93.0, bottom: 18.0, z: 10, preset: true },
+      { id: 'cf_hang_plant',    group: 'prop', name: 'Подвесной плющ',      img: './assets/flat/cf-hang-plant.png?v=195',    w: 6.7,  left: 65.0, bottom: 69.0, z: 11, preset: true },
+      { id: 'cf_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/cf-floor-plant.png?v=195',   w: 9.2,  left: 93.0, bottom: 18.0, z: 10, preset: true },
       { id: 'cf_ivy_1',         group: 'prop', name: 'Плющ на потолок 1',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 26.0, left: 26.0, bottom: 76.0, z: 11, preset: true },
       { id: 'cf_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 26.0, left: 74.0, bottom: 76.0, z: 11, preset: true }
     ],
@@ -8917,7 +8962,7 @@
       { id: 'og_bench',         group: 'furn', name: 'Садовая скамья',      img: './assets/flat/og-bench.png?v=174',         w: 17.7, left: 16.0, bottom: 20.0, z: 6,  preset: true },
       { id: 'og_pergola',       group: 'furn', name: 'Садовая пергола',     img: './assets/flat/og-pergola-arch.png?v=190',  w: 21.5, left: 87.0, bottom: 30.0, z: 5,  preset: true },
       // Garden Small Props
-      { id: 'og_herb_pots',     group: 'prop', name: 'Горшки с травами',    img: './assets/flat/og-herb-pots.png?v=174',     w: 7.3,  left: 6.0,  bottom: 19.0, z: 8,  preset: true },
+      { id: 'og_herb_pots',     group: 'prop', name: 'Горшки с травами',    img: './assets/flat/og-herb-pots.png?v=195',     w: 7.3,  left: 6.0,  bottom: 19.0, z: 8,  preset: true },
       { id: 'og_lamp',          group: 'prop', name: 'Садовый фонарь',      img: './assets/decor-og-lamp.png?v=191',         litImg: './assets/decor-og-lamp-lit.png?v=191', w: 7.5, left: 28.0, bottom: 25.0, z: 8, preset: true }
     ]
   };
@@ -8951,7 +8996,29 @@
     };
   }
 
+  // Lights follow the item they belong to; the defaults match its CSS position
+  const LIGHT_SOURCE_POS = {
+    'shop-lantern': { left: 26.8, bottom: 20 },
+    'shop-xmas-tree': { left: 68.5, bottom: 23 },
+    cafe_gramophone: { left: 15.2, bottom: 41.2 },
+    xmas_snowman_og: { left: 18, bottom: 20.5 },
+    xmas_tree_cf: { left: 8.8, bottom: 15 },
+    xmas_tree_og: { left: 54.5, bottom: 34.5 }
+  };
+
+  function getLightSourceBox(zone, key) {
+    const tr = state.roomTransforms?.[zone]?.[key] || {};
+    const def = LIGHT_SOURCE_POS[key];
+    return {
+      left: typeof tr.left === 'number' ? tr.left : def.left,
+      bottom: typeof tr.bottom === 'number' ? tr.bottom : def.bottom,
+      scale: typeof tr.scale === 'number' ? tr.scale : 1,
+      side: tr.flipX ? -1 : 1
+    };
+  }
+
   function refreshGameplayForMovedKey(zone, key) {
+    if (LIGHT_SOURCE_POS[key]) renderDecor(zone);
     if (zone === 'greenhouse' && key === 'gh_table') renderPlanters();
     if (zone === 'ogorod' && (key === 'og_bed_1' || key === 'og_bed_2')) renderRoomScene('ogorod');
     if (zone === 'kitchen' && (key === 'kt_stove' || key === 'kt_kettle' || key === 'kt_pot')) renderRoomScene('kitchen');
@@ -9082,8 +9149,8 @@
   }
 
   function syncPairedLitTransform(zone, editKey, tr) {
-    if (!lampLitLayerEl) return;
-    lampLitLayerEl.querySelectorAll(`[data-edit-lit-key="${editKey}"]`).forEach((litEl) => {
+    if (!decorLayerEl) return;
+    decorLayerEl.querySelectorAll(`[data-edit-lit-key="${editKey}"]`).forEach((litEl) => {
       if (tr) applyTransformToNode(litEl, tr);
       else {
         ['left', 'bottom', 'top', 'transform', 'z-index'].forEach((p) => litEl.style.removeProperty(p));
@@ -9116,6 +9183,7 @@
       && !selectedEditKey.startsWith('pot_slot_')
       && !selectedEditKey.startsWith('og_slot_')
       && !selectedEditKey.startsWith('kt_station_');
+    const catPlace = Number(selectedEditKey.match(/^cat_place_(\d)$/)?.[1] || 0);
     bar.hidden = false;
     bar.innerHTML = `
       <span class="layout-fb-label">${label} · ${scPct}%${rot ? ` · ${rot}°` : ''}</span>
@@ -9127,6 +9195,7 @@
       <button type="button" class="layout-fb-btn" data-fb="zDown" title="На слой назад">↓ Слой</button>
       <button type="button" class="layout-fb-btn" data-fb="zUp" title="На слой вперёд">↑ Слой</button>
       <button type="button" class="layout-fb-btn" data-fb="reset" title="Сбросить сдвиг и размер">Сброс</button>
+      ${catPlace ? `<select class="layout-fb-select" data-fb="cat" title="Кто живёт на этом месте">${getCatPlaceOptionsHtml(zone, catPlace)}</select>` : ''}
       ${canRemove ? '<button type="button" class="layout-fb-btn danger" data-fb="remove" title="Убрать из комнаты">Убрать</button>' : ''}
     `;
     const mutate = (fn) => {
@@ -9161,6 +9230,8 @@
       renderLayoutFloatingBar();
       saveState();
     };
+    const catSelect = bar.querySelector('[data-fb="cat"]');
+    if (catSelect) catSelect.onchange = () => pinCatToPlace(zone, catPlace, catSelect.value || null);
     bar.querySelector('[data-fb="flip"]').onclick = () => mutate((t) => { t.flipX = !t.flipX; });
     bar.querySelector('[data-fb="rotL"]').onclick = () => mutate((t) => { t.rotate = Math.max(-180, (t.rotate || 0) - 5); });
     bar.querySelector('[data-fb="rotR"]').onclick = () => mutate((t) => { t.rotate = Math.min(180, (t.rotate || 0) + 5); });
@@ -9504,7 +9575,7 @@
     );
     decorLayerEl.innerHTML = '<div class="decor-wall-tint"></div>';
     if (fgDecorLayerEl) fgDecorLayerEl.innerHTML = '';
-    if (lampLitLayerEl) lampLitLayerEl.innerHTML = '';
+    pendingLitFixtures.length = 0;
     if (lampWarmLayerEl) lampWarmLayerEl.innerHTML = '';
     if (lampGlowLayerEl) lampGlowLayerEl.innerHTML = '';
     activeLightCarves = [];
@@ -9648,17 +9719,17 @@
       if (activeProps.includes('woven_rug')) {
         addGhShop('decor-gh-lantern', 'shop-lantern', '🏮 Садовый фонарик');
         addLitFixture('decor-prop decor-gh-lantern', './assets/gh2/shop-lantern-lit.png?v=191', null, 'shop-lantern', 'greenhouse');
-        const trL = state.roomTransforms?.greenhouse?.['shop-lantern'];
-        const lx = 26 + (trL?.dx || 0);
-        const lyBot = 28 - (trL?.dy || 0);
-        addWarmPool(lx, Math.max(8, lyBot), 38, 46, 'pool-candle', '-0.4s');
-        addRadiantAura(lx, Math.max(10, Math.min(82, 100 - lyBot - 6)), 22, 32, 'aura-lamp', false, '-0.5s');
-        addLightCarve(lx, Math.max(12, Math.min(84, 100 - lyBot - 6)), 22, 28, 0.08);
+        const boxL = getLightSourceBox('greenhouse', 'shop-lantern');
+        const lx = boxL.left;
+        const lyBot = boxL.bottom + 5 * boxL.scale;
+        addWarmPool(lx, lyBot, 38, 46, 'pool-candle', '-0.4s');
+        addRadiantAura(lx, 100 - lyBot, 22, 32, 'aura-lamp', false, '-0.5s');
+        addLightCarve(lx, 100 - lyBot, 22, 28, 0.08);
       }
       if (activeProps.includes('xmas_tree_gh')) {
         addGhShop('decor-xmas-tree-gh', 'shop-xmas-tree', '🎄 Новогодняя ёлочка');
-        const trT = state.roomTransforms?.greenhouse?.['shop-xmas-tree'];
-        addTreeFairyLights(46 + (trT?.dx || 0), Math.max(12, 22 - (trT?.dy || 0)), 11.5 * (trT?.scale || 1));
+        const boxT = getLightSourceBox('greenhouse', 'shop-xmas-tree');
+        addTreeFairyLights(boxT.left, boxT.bottom, 11.5 * boxT.scale);
       }
       // Cozy baseline ambient candlelight in Greenhouse at night so the room feels warmly lived-in, never pitch black!
       addWarmPool(50, 32, 68, 56, 'pool-candle', '-0.6s');
@@ -9738,26 +9809,27 @@
           } else if (propDef.img) {
             if (pid === 'cafe_gramophone') {
               addLitFixture('decor-prop room-cafe-lamp', './assets/decor-cf-lamp-lit.png?v=188', null, 'cafe_gramophone', 'cafe');
-              const trC = state.roomTransforms?.cafe?.cafe_gramophone;
-              const cx = 18 + (trC?.dx || 0);
-              const cyTop = 44 + (trC?.dy || 0);
-              addWarmPool(cx, Math.max(12, 100 - cyTop), 36, 44, 'pool-candle', '-0.3s');
+              const boxC = getLightSourceBox('cafe', 'cafe_gramophone');
+              const cx = boxC.left;
+              const cyTop = 100 - boxC.bottom - 11 * boxC.scale;
+              addWarmPool(cx, 100 - cyTop, 36, 44, 'pool-candle', '-0.3s');
               addRadiantAura(cx, cyTop, 22, 30, 'aura-lamp', false, '-0.3s');
               addLightCarve(cx, cyTop, 22, 26, 0.08);
             } else if (pid === 'xmas_snowman_og') {
               addLitFixture('decor-prop decor-xmas-snowman-og', './assets/decor-xmas-snowman-og-lit.png?v=191', null, 'xmas_snowman_og', 'ogorod');
-              const trS = state.roomTransforms?.ogorod?.xmas_snowman_og;
-              const sx = 24 + (trS?.dx || 0);
-              const syBot = Math.max(10, 20 - (trS?.dy || 0));
-              addWarmPool(sx, syBot + 6, 32, 38, 'pool-candle', '-0.5s');
-              addRadiantAura(sx, 100 - syBot - 10, 18, 24, 'aura-lamp', false, '-0.4s');
-              addLightCarve(sx, 100 - syBot - 10, 18, 24, 0.10);
+              // The lantern stands at the right edge of the snowman picture
+              const boxS = getLightSourceBox('ogorod', 'xmas_snowman_og');
+              const sx = boxS.left + 3.8 * boxS.scale * boxS.side;
+              const syBot = boxS.bottom + 5.6 * boxS.scale;
+              addWarmPool(sx, syBot, 32, 38, 'pool-candle', '-0.5s');
+              addRadiantAura(sx, 100 - syBot, 18, 24, 'aura-lamp', false, '-0.4s');
+              addLightCarve(sx, 100 - syBot, 18, 24, 0.10);
             } else if (pid === 'xmas_tree_cf') {
-              const trTc = state.roomTransforms?.cafe?.xmas_tree_cf;
-              addTreeFairyLights(88 + (trTc?.dx || 0), Math.max(12, 18 - (trTc?.dy || 0)), 11.5 * (trTc?.scale || 1));
+              const boxT = getLightSourceBox('cafe', 'xmas_tree_cf');
+              addTreeFairyLights(boxT.left, boxT.bottom, 11.5 * boxT.scale);
             } else if (pid === 'xmas_tree_og') {
-              const trTo = state.roomTransforms?.ogorod?.xmas_tree_og;
-              addTreeFairyLights(52 + (trTo?.dx || 0), Math.max(16, 26 - (trTo?.dy || 0)), 11.0 * (trTo?.scale || 1));
+              const boxT = getLightSourceBox('ogorod', 'xmas_tree_og');
+              addTreeFairyLights(boxT.left, boxT.bottom, 11 * boxT.scale);
             }
             const img = document.createElement('img');
             img.className = `decor-prop ${propDef.css || ''}`;
@@ -9797,6 +9869,7 @@
       }
     }
 
+    placeLitFixtures();
     renderDiegeticHotspots(zone);
     applyLampDarknessCarve();
   }
@@ -9863,6 +9936,15 @@
     const mode = state.catDisplayMode === 'custom' ? 'custom' : 'rotate';
     const presentIds = Object.keys(CATS).filter((id) => isCatUnlocked(id) && isCatPresent(id, now));
 
+    // Step 0: a cat with its own place always lives in that room
+    presentIds.forEach((id) => {
+      const pin = getCatPinnedPlace(id);
+      if (pin && state.cats[id] && state.cats[id].room !== pin.zone) {
+        state.cats[id].room = pin.zone;
+        changed = true;
+      }
+    });
+
     // Step 1: In custom mode, send unchecked permanent cats (not currently being petted in cafe) to garden
     if (mode === 'custom') {
       ensureCustomSquadSeeded(now);
@@ -9870,7 +9952,7 @@
         const cState = state.cats[id];
         if (!cState) return;
         if (isCatCafePetting(id, now)) return;
-        const shouldBeInRooms = !cState.permanent || isCatInSquad(id);
+        const shouldBeInRooms = !cState.permanent || isCatInSquad(id) || Boolean(getCatPinnedPlace(id));
         if (!shouldBeInRooms && cState.room !== CAT_GARDEN_ROOM) {
           cState.room = CAT_GARDEN_ROOM;
           changed = true;
@@ -9900,6 +9982,7 @@
         const score = (id) => {
           let s = 0;
           if (isCatCafePetting(id, now)) s += 1000;
+          if (getCatPinnedPlace(id)?.zone === z) s += 800;
           if (isCatFavorite(id)) s += 500;
           if ((state.cats[id]?.pinnedUntil || 0) > now) s += 250;
           if (state.cats[id]?.permanent) s += 50;
@@ -9910,7 +9993,7 @@
       const overflow = ranked.slice(MAX_CATS_PER_ROOM);
       overflow.forEach((id) => {
         const cState = state.cats[id];
-        if (!cState || isCatCafePetting(id, now)) return;
+        if (!cState || isCatCafePetting(id, now) || getCatPinnedPlace(id)) return;
         const counts = getRoomCatCounts(now, id);
         const freeZones = ZONE_IDS.filter((oz) => oz !== z && counts[oz] < MAX_CATS_PER_ROOM)
           .sort((a, b) => counts[a] - counts[b]);
@@ -9947,6 +10030,9 @@
     const cState = state.cats[catId];
     const zone = ZONE_IDS.includes(targetZone) ? targetZone : 'greenhouse';
     if (!cat || !cState) return false;
+    // Calling a cat to another room by hand frees its reserved place
+    const pin = getCatPinnedPlace(catId);
+    if (pin && pin.zone !== zone && !options.silent) delete state.catPlacePins[pin.zone][pin.place];
 
     if (state.catDisplayMode === 'custom' && cState.permanent && !isCatInSquad(catId)) {
       if (!Array.isArray(state.activeSquadCats)) state.activeSquadCats = [];
@@ -9959,7 +10045,7 @@
     );
     if (othersInTarget.length >= MAX_CATS_PER_ROOM) {
       const candidate = [...othersInTarget].sort((a, b) => {
-        const score = (id) => (isCatCafePetting(id, now) ? 1000 : 0) + (isCatFavorite(id) ? 500 : 0) + ((state.cats[id]?.pinnedUntil || 0) > now ? 200 : 0);
+        const score = (id) => (isCatCafePetting(id, now) ? 1000 : 0) + (isCatFavorite(id) ? 500 : 0) + (getCatPinnedPlace(id)?.zone === zone ? 800 : 0) + ((state.cats[id]?.pinnedUntil || 0) > now ? 200 : 0);
         return score(a) - score(b);
       })[0];
       if (candidate && !isCatCafePetting(candidate, now)) {
@@ -10077,7 +10163,7 @@
     Object.keys(CATS).forEach((id) => {
       const cState = state.cats[id];
       if (!cState || !cState.permanent || !isCatUnlocked(id)) return;
-      if (isCatCafePetting(id, now)) return;
+      if (isCatCafePetting(id, now) || getCatPinnedPlace(id)) return;
       if (mode === 'custom' && !isCatInSquad(id)) return;
       if ((cState.pinnedUntil || 0) > now) return;
 
@@ -10176,7 +10262,6 @@
     cafeVisitorBannerEl.hidden = !show;
     if (!show) return;
 
-    cafeVisitorBannerEl.classList.toggle('with-dust-offset', Boolean(state.windowsDusty));
     if (waitingSeats.length === 1) {
       const g = CAFE_GUESTS[waitingSeats[0].guestId];
       if (cafeBannerAvatarEl) {
@@ -10824,7 +10909,7 @@
       </div>
       <div class="cook-heat-wrap">
         <div class="cook-heat-bar" id="cookHeatBar">
-          <div class="cook-heat-sweet">✨ Идеальный жар</div>
+          <div class="cook-heat-sweet">Жар</div>
           <div class="cook-heat-needle" id="cookHeatNeedle" style="left:18%"></div>
         </div>
         <button type="button" class="btn-primary" id="cookLockHeatBtn">🔥 Поставить на плиту!</button>
@@ -11314,8 +11399,8 @@
         SFX.sunburst();
         const doneNow = list.length >= PUZZLE_PIECES;
         showToast(doneNow
-          ? `🧩 ${catName} принёс последнюю деталь пазла «${pz.name}»! Пазл собран — повесь его в рамочку в 📖 Альбоме!`
-          : `🧩 ${catName} принёс деталь пазла «${pz.name}» (${list.length}/${PUZZLE_PIECES})! Смотри в 📖 Альбом → Пазлы.`);
+          ? `🧩 ${catName} ${catBrought(catName)} последнюю деталь пазла «${pz.name}»! Пазл собран — повесь его в рамочку в 📖 Альбоме!`
+          : `🧩 ${catName} ${catBrought(catName)} деталь пазла «${pz.name}» (${list.length}/${PUZZLE_PIECES})! Смотри в 📖 Альбом → Пазлы.`);
         addXp(14);
       }
     } else if (gift.kind === 'dish') {
@@ -11324,7 +11409,7 @@
         state.dishes[dish.id] = (state.dishes[dish.id] || 0) + (gift.qty || 1);
         cg.productsToday = (cg.productsToday || 0) + 1;
         SFX.harvest();
-        showToast(`🎁 ${catName} принёс тебе в подарок: ${dish.name} ×${gift.qty || 1} (убрано в 🎒 Инвентарь)!`);
+        showToast(`🎁 ${catName} ${catBrought(catName)} тебе в подарок: ${dish.name} ×${gift.qty || 1} (убрано в 🎒 Инвентарь)!`);
         addXp(8);
       }
     } else if (gift.kind === 'plant') {
@@ -11333,7 +11418,7 @@
         state.basket[pl.id] = (state.basket[pl.id] || 0) + (gift.qty || 1);
         cg.productsToday = (cg.productsToday || 0) + 1;
         SFX.harvest();
-        showToast(`🎁 ${catName} принёс тебе свежий подарок: ${pl.name} ×${gift.qty || 1} (убрано в 🎒 Инвентарь)!`);
+        showToast(`🎁 ${catName} ${catBrought(catName)} тебе свежий подарок: ${pl.name} ×${gift.qty || 1} (убрано в 🎒 Инвентарь)!`);
         addXp(8);
       }
     }
@@ -12066,22 +12151,24 @@
         });
         roomLayerEl.appendChild(showcaseHit);
 
-        // 3 real shelves inside flat cf-display-case.png (top glass, middle glass, bottom wood)
-        const showcaseSpots = [
-          { dx: -0.25, dy: 0.68 }, { dx: 0.0, dy: 0.68 }, { dx: 0.25, dy: 0.68 },
-          { dx: -0.25, dy: 0.42 }, { dx: 0.0, dy: 0.42 }, { dx: 0.25, dy: 0.42 },
-          { dx: -0.25, dy: 0.165 }, { dx: 0.0, dy: 0.165 }, { dx: 0.25, dy: 0.165 }
-        ];
-        showcaseDishes.slice(0, showcaseSpots.length).forEach(([id, qty], idx) => {
+        // Portions stand on the middle of the 3 shelves; the most visible shelf fills first
+        const showcaseSpots = [0.385, 0.62, 0.13].flatMap((dy) => [0, -0.27, 0.27].map((dx) => ({ dx, dy })));
+        const portions = [];
+        for (let round = 0; round < 3 && portions.length < showcaseSpots.length; round += 1) {
+          showcaseDishes.forEach((dish) => {
+            if (dish[1] > round && portions.length < showcaseSpots.length) portions.push(dish);
+          });
+        }
+        portions.sort((a, b) => showcaseDishes.indexOf(a) - showcaseDishes.indexOf(b));
+        portions.forEach(([id, qty], idx) => {
           const r = KITCHEN_RECIPES[id];
-          if (!r) return;
           const sp = showcaseSpots[idx];
           const el = document.createElement('div');
           el.className = 'cafe-showcase-dish';
           el.style.left = `${(dispBox.left + sp.dx * dw).toFixed(2)}%`;
           el.style.bottom = `${(dispBox.bottom + sp.dy * dh).toFixed(2)}%`;
-          el.style.width = `${Math.max(2.2, dw * 0.23).toFixed(2)}%`;
-          el.style.height = `${(dh * 0.22).toFixed(2)}%`;
+          el.style.width = `${Math.max(2.4, dw * 0.27).toFixed(2)}%`;
+          el.style.height = `${(dh * 0.215).toFixed(2)}%`;
           el.style.zIndex = String((dispBox.z || 9) + 1);
           el.innerHTML = `
             <div class="showcase-dish-wrap"><img src="${r.img}" alt="${r.name}" draggable="false" /></div>
@@ -12703,15 +12790,328 @@
   }
 
   // ===== Render Cats inside Active Room =====
-  function getCatActiveSpot(catId, roomIndex = 0, zoneOverride = null) {
-    const zone = zoneOverride || getPreviewRoom();
-    const list = ROOM_CAT_SPOTS[zone] || ROOM_CAT_SPOTS.greenhouse;
-    return list[roomIndex % list.length];
+  // Every room has MAX_CATS_PER_ROOM movable cat places; a place may be reserved for one cat
+  const catPlaceMemory = {};
+
+  function ensureCatPlacePins(zone) {
+    if (!state.catPlacePins || typeof state.catPlacePins !== 'object') state.catPlacePins = {};
+    if (!state.catPlacePins[zone] || typeof state.catPlacePins[zone] !== 'object') state.catPlacePins[zone] = {};
+    return state.catPlacePins[zone];
+  }
+
+  function getCatPinnedPlace(catId) {
+    for (const zone of ZONE_IDS) {
+      const pins = state.catPlacePins?.[zone];
+      const place = pins && Object.keys(pins).find((n) => pins[n] === catId);
+      if (place) return { zone, place: Number(place) };
+    }
+    return null;
+  }
+
+  // Positions of cats moved by hand in earlier versions become the first places of the room
+  function migrateCatPlaces() {
+    ZONE_IDS.forEach((zone) => {
+      const map = state.roomTransforms?.[zone];
+      if (!map) return;
+      const old = Object.keys(map).filter((k) => k.startsWith('cat_') && !k.startsWith('cat_place_'));
+      if (!old.length) return;
+      let place = 1;
+      old.forEach((k) => {
+        const tr = map[k];
+        const near = Object.keys(map).some((o) => o.startsWith('cat_place_') && Math.abs(map[o].left - tr.left) < 6);
+        while (map[`cat_place_${place}`]) place += 1;
+        if (place <= MAX_CATS_PER_ROOM && typeof tr.left === 'number' && !near) {
+          map[`cat_place_${place}`] = { ...tr, bottom: Math.max(2, tr.bottom || 2) };
+        }
+        delete map[k];
+      });
+    });
+  }
+
+  function assignCatPlaces(zone, cats) {
+    const pins = ensureCatPlacePins(zone);
+    const memory = catPlaceMemory[zone] || (catPlaceMemory[zone] = {});
+    const result = {};
+    const taken = new Set();
+    const put = (catId, place) => { result[catId] = place; taken.add(place); };
+    const places = Array.from({ length: MAX_CATS_PER_ROOM }, (_, i) => i + 1);
+    cats.forEach((cat) => {
+      const own = places.find((n) => pins[n] === cat.id);
+      if (own) put(cat.id, own);
+    });
+    const rest = cats.filter((cat) => !result[cat.id]);
+    rest.forEach((cat) => {
+      const last = memory[cat.id];
+      if (last && !taken.has(last) && !pins[last]) put(cat.id, last);
+    });
+    rest.filter((cat) => !result[cat.id]).forEach((cat) => {
+      const free = places.find((n) => !taken.has(n) && !pins[n]) || places.find((n) => !taken.has(n)) || 1;
+      put(cat.id, free);
+    });
+    catPlaceMemory[zone] = { ...result };
+    return result;
+  }
+
+  function pinCatToPlace(zone, place, catId) {
+    ZONE_IDS.forEach((z) => {
+      const pins = ensureCatPlacePins(z);
+      Object.keys(pins).forEach((n) => { if (catId && pins[n] === catId) delete pins[n]; });
+    });
+    if (catId) ensureCatPlacePins(zone)[place] = catId;
+    else delete ensureCatPlacePins(zone)[place];
+    reconcileCatRooms();
+    renderCats();
+    renderZoneTabs();
+    renderLayoutFloatingBar();
+    if (activeDrawer === 'layout') renderDrawerContent();
+    saveState();
+  }
+
+  function getCatPlaceOptionsHtml(zone, place) {
+    const current = ensureCatPlacePins(zone)[place] || '';
+    return `<option value="">Любой котик</option>${Object.values(CATS).filter((c) => isCatUnlocked(c.id)).map((c) => {
+      const other = getCatPinnedPlace(c.id);
+      const note = other && other.zone !== zone ? ` (сейчас: ${ZONES[other.zone].name})` : '';
+      return `<option value="${c.id}"${current === c.id ? ' selected' : ''}>${c.name}${note}</option>`;
+    }).join('')}`;
+  }
+
+  // ===== Cat poses: naps, washing, walks and scenes for two =====
+  const CAT_DUOS = [
+    { id: 'peach_zefir', cats: ['peach', 'zefir'] },
+    { id: 'baron_muffin', cats: ['baron', 'muffin'] },
+    { id: 'minty_mochi', cats: ['minty', 'mochi'] },
+    { id: 'noir_yuzu', cats: ['noir', 'yuzu'] },
+    { id: 'stella_cloud', cats: ['stella', 'cloud'] },
+    { id: 'miso_bumble', cats: ['miso', 'bumble'] }
+  ];
+  const CAT_POSE_PLAN = [
+    { pose: 'sit', weight: 34, min: 25, max: 60 },
+    { pose: 'sleep', weight: 22, min: 90, max: 240 },
+    { pose: 'loaf', weight: 14, min: 40, max: 90 },
+    { pose: 'walk', weight: 14, min: 8, max: 8 },
+    { pose: 'wash', weight: 7, min: 10, max: 18 },
+    { pose: 'play', weight: 6, min: 15, max: 30 },
+    { pose: 'stretch', weight: 3, min: 5, max: 8 }
+  ];
+  const catActs = {};
+  const catDuoActs = {};
+  // Drawn looking to the left; all other cats look to the right
+  const CAT_LOOKS_LEFT = ['minty', 'noir', 'clover', 'peach', 'zefir', 'miso', 'maple'];
+
+  function catArtUrl(folder, pose) {
+    return `./assets/cats/${folder}/${pose}.webp?v=195`;
+  }
+
+  // Picture name of a pose in the clothes the cat wears now
+  function getCatPoseKey(catId, pose) {
+    const accId = state.catAccessories?.[catId];
+    if (!accId) return pose;
+    return pose === 'sit' ? accId : `${accId}-${pose}`;
+  }
+
+  function getCatArtRatio(catId, key) {
+    const art = CAT_ART[catId] || {};
+    return art[key] || art[String(key).split('-').pop()] || art.sit || 1;
+  }
+
+  function catBrought(name) {
+    return Object.values(CATS).find((c) => c.name === name)?.female ? 'принесла' : 'принёс';
+  }
+
+  function hasCatPose(catId, pose) {
+    return pose === 'sit' || Boolean(CAT_ART[catId]?.[getCatPoseKey(catId, pose)]);
+  }
+
+  function getCatPoseUrl(catId, pose) {
+    return pose === 'sit' ? getCatDisplayImg(CATS[catId], state.catAccessories?.[catId]) : catArtUrl(catId, getCatPoseKey(catId, pose));
+  }
+
+  function isCatFreeToAct(catId) {
+    const cState = state.cats[catId];
+    return Boolean(cState) && !cState.sulking && state.catGifts?.pending?.catId !== catId;
+  }
+
+  function getCatPose(catId, now = Date.now()) {
+    if (activeDrawer === 'layout' || isShopPreviewActive()) return 'sit';
+    const act = catActs[catId];
+    if (!act || act.until < now || act.pose === 'walk') return 'sit';
+    return isCatFreeToAct(catId) && hasCatPose(catId, act.pose) ? act.pose : 'sit';
+  }
+
+  // Scenes for any two cats in any clothes: [pose of the left cat, pose of the right cat]
+  const CAT_DUO_SCENES = {
+    sleep: ['sleep', 'sleep'],
+    together: ['sit', 'sit'],
+    wash: ['wash', 'loaf'],
+    play: ['play', 'loaf'],
+    rest: ['loaf', 'loaf']
+  };
+
+  function pickCatDuo(ids, night) {
+    const free = ids.filter((id) => isCatFreeToAct(id) && (catActs[id]?.pose !== 'walk' || catActs[id].until < Date.now()));
+    if (free.length < 2) return null;
+    const first = free[Math.floor(Math.random() * free.length)];
+    const friend = CAT_DUOS.find((d) => d.cats.includes(first))?.cats.find((id) => id !== first);
+    const others = free.filter((id) => id !== first);
+    const second = others.includes(friend) && Math.random() < 0.7 ? friend : others[Math.floor(Math.random() * others.length)];
+    const painted = CAT_DUOS.find((d) => d.cats.includes(first) && d.cats.includes(second));
+    const cats = painted ? painted.cats : [first, second];
+    const kinds = Object.keys(CAT_DUO_SCENES).filter((k) => (night ? k === 'sleep' : true)
+      && CAT_DUO_SCENES[k].every((pose, i) => hasCatPose(cats[i], pose)));
+    if (!kinds.length) return null;
+    return { cats, scene: kinds[Math.floor(Math.random() * kinds.length)] };
+  }
+
+  // A scene drawn as one picture exists for close friends without accessories
+  function getPaintedDuo(duo) {
+    const painted = CAT_DUOS.find((d) => d.cats[0] === duo.cats[0] && d.cats[1] === duo.cats[1]);
+    return painted && CAT_ART.duos?.[painted.id]?.[duo.scene] && duo.cats.every((id) => !state.catAccessories?.[id])
+      ? painted.id : null;
+  }
+
+  function getActiveDuo(zone, visibleIds, now = Date.now()) {
+    if (activeDrawer === 'layout' || isShopPreviewActive()) return null;
+    const duo = catDuoActs[zone];
+    if (!duo || duo.until < now) return null;
+    return duo.cats.every((id, i) => visibleIds.includes(id) && isCatFreeToAct(id)
+      && !(catActs[id]?.pose === 'walk' && catActs[id].until > now)
+      && hasCatPose(id, CAT_DUO_SCENES[duo.scene][i])) ? duo : null;
+  }
+
+  // Two cats side by side, looking at each other
+  function getCatDuoHtml(duo, delay) {
+    const painted = getPaintedDuo(duo);
+    if (painted) {
+      const ratio = CAT_ART.duos[painted][duo.scene];
+      return `<img class="cat-sprite" style="width:${(ratio * 100).toFixed(1)}%;margin-left:${((1 - ratio) * 50).toFixed(1)}%;animation-delay:${delay}" src="${catArtUrl('duos', `${painted}_${duo.scene}`)}" alt="" draggable="false" />`;
+    }
+    const overlap = 0.14;
+    const parts = duo.cats.map((id, i) => {
+      const pose = CAT_DUO_SCENES[duo.scene][i];
+      const looksLeft = CAT_LOOKS_LEFT.includes(id);
+      return { url: getCatPoseUrl(id, pose), ratio: getCatArtRatio(id, getCatPoseKey(id, pose)), flip: i === 0 ? looksLeft : !looksLeft };
+    });
+    const total = parts[0].ratio + parts[1].ratio - overlap;
+    return parts.map((p, i) => `<img class="cat-sprite${i ? ' cat-sprite-mate' : ''}" style="width:${(p.ratio * 100).toFixed(1)}%;${i ? 'left' : 'margin-left'}:${((1 - total) * 50 + (i ? (parts[0].ratio - overlap) * 100 : 0)).toFixed(1)}%;${p.flip ? 'scale:-1 1;' : ''}animation-delay:${i ? '-1.7s' : delay}" src="${p.url}" alt="" draggable="false" />`).join('');
+  }
+
+  function pickCatPose(catId) {
+    const plan = CAT_POSE_PLAN.filter((p) => hasCatPose(catId, p.pose === 'walk' ? 'walk1' : p.pose));
+    let roll = Math.random() * plan.reduce((sum, p) => sum + p.weight, 0);
+    const chosen = plan.find((p) => { roll -= p.weight; return roll <= 0; }) || plan[0];
+    return { pose: chosen.pose, until: Date.now() + (chosen.min + Math.random() * (chosen.max - chosen.min)) * 1000 };
+  }
+
+  // A short stroll along the floor and back to the cat's own place
+  function startCatWalk(spotEl, catId) {
+    const wrap = spotEl.querySelector('.cat-sprite-wrap');
+    const img = spotEl.querySelector('.cat-sprite');
+    const stage = sceneStageEl?.offsetWidth || 0;
+    if (!wrap || !img || !stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    const left = parseFloat(spotEl.style.left) || 50;
+    const bottom = parseFloat(spotEl.style.bottom) || 12;
+    if (bottom > 17.5) return false;
+    const goRight = left < 20 || (left < 80 && Math.random() < 0.5);
+    const span = 9 + Math.random() * 9;
+    const px = (span / 100) * stage * (goRight ? 1 : -1);
+    const legMs = Math.round(span * 420);
+    const mirrored = Boolean(state.roomTransforms?.[spotEl.dataset.editZone]?.[spotEl.dataset.editKey]?.flipX);
+    const scale = Math.abs(state.roomTransforms?.[spotEl.dataset.editZone]?.[spotEl.dataset.editKey]?.scale || 1);
+    catActs[catId] = { pose: 'walk', until: Date.now() + legMs * 2 + 1600 };
+    spotEl.classList.add('cat-walking');
+    let step = 0;
+    const face = (right) => { img.style.scale = right !== mirrored ? '1 1' : '-1 1'; };
+    const showStep = () => { step = step === 1 ? 2 : 1; setCatSprite(spotEl, catId, `walk${step}`); };
+    const travel = (toPx) => {
+      wrap.style.transition = `transform ${legMs}ms linear`;
+      wrap.style.transform = `translateX(${(mirrored ? -toPx : toPx) / scale}px)`;
+    };
+    showStep();
+    const legs = setInterval(() => {
+      if (!spotEl.isConnected) { clearInterval(legs); return; }
+      if (!spotEl.classList.contains('cat-paused')) showStep();
+    }, 300);
+    face(goRight);
+    requestAnimationFrame(() => travel(px));
+    setTimeout(() => {
+      if (!spotEl.isConnected) return;
+      spotEl.classList.add('cat-paused');
+      setCatSprite(spotEl, catId, 'sit');
+    }, legMs);
+    setTimeout(() => {
+      if (!spotEl.isConnected) return;
+      spotEl.classList.remove('cat-paused');
+      face(!goRight);
+      travel(0);
+    }, legMs + 1200);
+    setTimeout(() => {
+      clearInterval(legs);
+      delete catActs[catId];
+      if (!spotEl.isConnected) return;
+      spotEl.classList.remove('cat-walking');
+      img.style.scale = '';
+      wrap.style.transition = '';
+      wrap.style.transform = '';
+      setCatSprite(spotEl, catId, 'sit');
+    }, legMs * 2 + 1300);
+    return true;
+  }
+
+  function setCatSprite(spotEl, catId, pose) {
+    const img = spotEl.querySelector('.cat-sprite');
+    if (!img) return;
+    const ratio = getCatArtRatio(catId, getCatPoseKey(catId, pose));
+    img.src = getCatPoseUrl(catId, pose);
+    img.style.width = `${(ratio * 100).toFixed(1)}%`;
+    img.style.marginLeft = `${((1 - ratio) * 50).toFixed(1)}%`;
+  }
+
+  function tickCatPoses() {
+    if (document.hidden || activeDrawer === 'layout' || isShopPreviewActive() || catwearPreview) return;
+    const now = Date.now();
+    const zone = getPreviewRoom();
+    const spots = [...catsLayerEl.querySelectorAll('.cat-spot[data-cat-id]')];
+    if (spots.some((el) => el.classList.contains('cat-walking') || el.querySelector('.cat-bubble'))) return;
+    const night = isRoomNightSleep(zone);
+    let changed = false;
+    const ids = Object.keys(CATS).filter((id) => isCatUnlocked(id) && isCatPresent(id, now) && getCatRoom(id, now) === zone);
+    const duo = catDuoActs[zone];
+    if (duo && duo.until < now && !duo.done) {
+      duo.done = true;
+      changed = true;
+    }
+    if ((!duo || duo.nextAt < now) && Math.random() < 0.25) {
+      const next = pickCatDuo(ids, night);
+      if (next) {
+        const length = (50 + Math.random() * 60) * 1000;
+        catDuoActs[zone] = { ...next, until: now + length, nextAt: now + length + 100 * 1000 };
+        changed = true;
+      }
+    }
+    if (!night) {
+      ids.forEach((id) => {
+        const act = catActs[id];
+        if (act && act.until > now) return;
+        const before = act?.pose || 'sit';
+        let next = pickCatPose(id);
+        if (!isCatFreeToAct(id)) next = { pose: 'sit', until: now + 40000 };
+        if (next.pose === 'walk') {
+          const el = spots.find((x) => x.dataset.catId === id && !x.dataset.duoMate);
+          catActs[id] = { pose: 'sit', until: now + 20000 };
+          if (el && before === 'sit' && !changed) startCatWalk(el, id);
+          return;
+        }
+        catActs[id] = next;
+        if (next.pose !== before) changed = true;
+      });
+    }
+    if (changed) renderCats();
   }
 
   function renderCats(zoneOverride = null) {
     const now = Date.now();
-    catsLayerEl.innerHTML = '';
+    migrateCatPlaces();
     const zone = zoneOverride || getPreviewRoom();
     const visibleCats = Object.values(CATS).filter(
       (cat) => isCatUnlocked(cat.id) && isCatPresent(cat.id, now) && getCatRoom(cat.id, now) === zone
@@ -12723,9 +13123,52 @@
     const previewCatId = catwearPreview?.catId || null;
     const renderList = visibleCats.filter((c) => c.id !== previewCatId);
 
+    const placeByCat = assignCatPlaces(zone, renderList);
+    // A cat on a stroll keeps its element, otherwise every redraw would throw it back to its place
+    const strolling = new Set();
+    [...catsLayerEl.children].forEach((el) => {
+      const id = el.dataset.catId;
+      const keep = !previewCatId && activeDrawer !== 'layout' && el.classList.contains('cat-walking')
+        && el.dataset.editZone === zone && el.dataset.editKey === `cat_place_${placeByCat[id]}` && isCatFreeToAct(id);
+      if (keep) strolling.add(id);
+      else el.remove();
+    });
+    const duo = previewCatId ? null : getActiveDuo(zone, renderList.map((c) => c.id), now);
+    if (duo) {
+      // Of the two places the friends take the one with more free floor around
+      const leftOf = (n) => state.roomTransforms?.[zone]?.[`cat_place_${n}`]?.left ?? parseFloat(ROOM_CAT_SPOTS[zone][n - 1].left);
+      const heroLeft = state.roomTransforms?.[zone]?.hero_avatar?.left ?? parseFloat(HERO_ROOM_SPOTS[zone]?.left);
+      const around = [heroLeft, ...Object.keys(placeByCat).filter((id) => !duo.cats.includes(id)).map((id) => leftOf(placeByCat[id]))];
+      const room = (n) => Math.min(...around.map((x) => Math.abs(x - leftOf(n))));
+      const [a, b] = duo.cats.map((id) => placeByCat[id]);
+      if (room(b) > room(a)) {
+        placeByCat[duo.cats[0]] = b;
+        placeByCat[duo.cats[1]] = a;
+      }
+    }
+    const isLayoutMode = activeDrawer === 'layout';
+    if (isLayoutMode) {
+      const busy = new Set(Object.values(placeByCat));
+      ROOM_CAT_SPOTS[zone].slice(0, MAX_CATS_PER_ROOM).forEach((spot, i) => {
+        if (busy.has(i + 1)) return;
+        const marker = document.createElement('div');
+        const pinned = CATS[ensureCatPlacePins(zone)[i + 1]];
+        marker.className = 'cat-place-marker';
+        marker.style.left = spot.left;
+        marker.style.bottom = spot.bottom;
+        marker.style.width = spot.width;
+        marker.innerHTML = `<img src="./assets/ui/ico-paw.png?v=163" alt="" draggable="false" /><span>${pinned ? pinned.name : `Место ${i + 1}`}</span>`;
+        registerEditableProp(marker, zone, `cat_place_${i + 1}`, `Место ${i + 1}`);
+        catsLayerEl.appendChild(marker);
+      });
+    }
+
     renderList.forEach((cat, roomIdx) => {
+      if (strolling.has(cat.id) || (duo && duo.cats[1] === cat.id)) return;
+      const isDuo = Boolean(duo && duo.cats[0] === cat.id);
       const cState = state.cats[cat.id];
-      const spot = getCatActiveSpot(cat.id, roomIdx, zone);
+      const place = placeByCat[cat.id];
+      const spot = ROOM_CAT_SPOTS[zone][place - 1];
       const bottomNum = parseFloat(spot.bottom) || 10;
 
       const spotEl = document.createElement('div');
@@ -12737,7 +13180,8 @@
       spotEl.style.zIndex = String(bottomNum >= 20 ? 12 : (bottomNum >= 12 ? 13 : 14));
       spotEl.dataset.catId = cat.id;
 
-      const isNightAsleep = !cState.sulking && isRoomNightSleep(zone) && Boolean(cat.sleepImg);
+      const pose = isDuo ? duo.scene : getCatPose(cat.id, now);
+      const isNightAsleep = !cState.sulking && Boolean(cat.sleepImg) && (isRoomNightSleep(zone) || pose === 'sleep');
       const canPetGift = !cState.sulking && now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
       const holdsGift = Boolean(pendingGift && pendingGift.catId === cat.id);
       if (canPetGift) spotEl.classList.add('has-gift');
@@ -12746,10 +13190,19 @@
 
       const accId = state.catAccessories?.[cat.id] || null;
       const animDelayStr = `-${((roomIdx + 1) * 0.85).toFixed(2)}s`;
-      const catImgUrl = getCatDisplayImg(cat, accId, {
-        sulking: cState.sulking,
-        sleeping: isNightAsleep
-      });
+      const shownPose = cState.sulking ? 'sad' : (isNightAsleep ? 'sleep' : pose);
+      const duoMate = isDuo ? CATS[duo.cats[1]] : null;
+      if (duoMate) spotEl.dataset.duoMate = duoMate.id;
+      let spriteHtml = '';
+      if (isDuo) {
+        spriteHtml = getCatDuoHtml(duo, animDelayStr);
+      } else {
+        const ratio = getCatArtRatio(cat.id, getCatPoseKey(cat.id, shownPose));
+        const url = ['sit', 'sad', 'sleep'].includes(shownPose)
+          ? getCatDisplayImg(cat, accId, { sulking: cState.sulking, sleeping: isNightAsleep })
+          : getCatPoseUrl(cat.id, shownPose);
+        spriteHtml = `<img class="cat-sprite" style="width:${(ratio * 100).toFixed(1)}%;margin-left:${((1 - ratio) * 50).toFixed(1)}%;animation-delay:${animDelayStr}" src="${url}" alt="${cat.name}" draggable="false" />`;
+      }
 
       const giftBadgeHtml = holdsGift
         ? `<button type="button" class="cat-gift-badge${pendingGift.kind === 'puzzle' ? ' is-puzzle' : ''}" data-collect-cat-gift="1">${pendingGift.kind === 'puzzle' ? '🧩 Пазлик!' : '🎁 Подарок!'}</button>`
@@ -12761,9 +13214,9 @@
         ${isNightAsleep ? `<div class="cat-sleep-zzz" aria-hidden="true"><span class="zzz-1">z</span><span class="zzz-2">z</span><span class="zzz-3">Z</span></div>` : ''}
         <div class="cat-sprite-wrap">
           <div class="cat-ground-shadow" aria-hidden="true"></div>
-          <img class="cat-sprite" style="animation-delay:${animDelayStr}" src="${catImgUrl}" alt="${cat.name}" draggable="false" />
+          ${spriteHtml}
         </div>
-        <div class="cat-tag">${cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : (isNightAsleep ? `${cat.name} 💤` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`)}</div>
+        <div class="cat-tag">${duoMate ? `${cat.name} и ${duoMate.name}${isNightAsleep ? ' 💤' : ''}` : cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : (isNightAsleep ? `${cat.name} 💤` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`)}</div>
       `;
 
       const giftBtn = spotEl.querySelector('[data-collect-cat-gift]');
@@ -12782,9 +13235,10 @@
           return;
         }
         petCat(cat.id, spotEl);
+        if (duoMate) petCat(duoMate.id, spotEl);
       });
 
-      registerEditableProp(spotEl, zone, `cat_${cat.id}`, `🐱 ${cat.name}`);
+      registerEditableProp(spotEl, zone, `cat_place_${place}`, `Место ${place} · ${cat.name}`);
       catsLayerEl.appendChild(spotEl);
     });
 
@@ -12800,7 +13254,7 @@
       pSpotEl.innerHTML = `
         <div class="cat-sprite-wrap">
           <div class="cat-ground-shadow" aria-hidden="true"></div>
-          <img class="cat-sprite" src="${pImgUrl}" alt="${pCat.name}" draggable="false" />
+          <img class="cat-sprite" style="width:${(getCatArtRatio(pCat.id, catwearPreview.accId || 'sit') * 100).toFixed(1)}%;margin-left:${((1 - getCatArtRatio(pCat.id, catwearPreview.accId || 'sit')) * 50).toFixed(1)}%" src="${pImgUrl}" alt="${pCat.name}" draggable="false" />
         </div>
         <div class="cat-tag">👀 Примерка · ${pCat.name}${pAccObj ? ` (${pAccObj.icon})` : ''}</div>
       `;
@@ -13425,6 +13879,7 @@
     });
     syncJournalRibbonTabs();
     renderDrawerContent();
+    if (isLayoutMode) renderCats();
   }
 
   let lastDrawerRenderKey = '';
@@ -13442,6 +13897,7 @@
       clearShopPreview(true);
     }
     clearCatwearPreview();
+    const wasLayoutMode = activeDrawer === 'layout';
     activeDrawer = null;
     lastDrawerRenderKey = '';
     openTreatCatId = null;
@@ -13453,6 +13909,7 @@
     sideDrawerEl.setAttribute('aria-hidden', 'true');
     document.querySelectorAll('.tool-btn').forEach((b) => b.classList.remove('active'));
     syncJournalRibbonTabs();
+    if (wasLayoutMode) renderCats();
   }
 
   function renderDrawerContent() {
@@ -13842,7 +14299,7 @@
           alertEl.innerHTML = `
             <div style="font-size:26px">🧩</div>
             <div style="flex:1">
-              <div style="font-weight:800;font-size:13px;color:#5b2e6e">${escapeHtml(gCat?.name || 'Котик')} принёс тебе деталь пазла!</div>
+              <div style="font-weight:800;font-size:13px;color:#5b2e6e">${escapeHtml(gCat?.name || 'Котик')} ${catBrought(gCat?.name)} тебе деталь пазла!</div>
               <div style="font-size:11.5px;color:#7a5288">Нажми, чтобы вклеить её в коллекцию.</div>
             </div>
             <button type="button" class="btn-soft small chest-open-btn" id="collectPuzzleGiftBtn">Забрать</button>
@@ -13896,7 +14353,7 @@
         gCard.innerHTML = `
           <div style="font-size:26px">${isPz ? '🧩' : '🎁'}</div>
           <div style="flex:1">
-            <div style="font-weight:800;font-size:13px;color:#5a341b">${escapeHtml(gCat?.name || 'Котик')} принёс тебе ${isPz ? 'деталь пазла!' : 'подарок!'}</div>
+            <div style="font-weight:800;font-size:13px;color:#5a341b">${escapeHtml(gCat?.name || 'Котик')} ${catBrought(gCat?.name)} тебе ${isPz ? 'деталь пазла!' : 'подарок!'}</div>
             <div style="font-size:11.5px;color:#7a563c">Забери, чтобы котики смогли принести следующий чуть позже.</div>
           </div>
           <button type="button" class="btn-soft small chest-open-btn" id="collectCatGiftBannerBtn">Забрать</button>
@@ -14018,7 +14475,7 @@
         const treatReady = now - (cState.lastTreatAt || 0) >= CAT_TREAT_COOLDOWN_MS;
         const treatWaitMin = treatReady ? 0 : Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - (cState.lastTreatAt || 0))) / 60000);
         const filledHearts = Math.floor((cState.trust || 0) / 10);
-        const hearts = '♥'.repeat(filledHearts) + '♡'.repeat(10 - filledHearts);
+        const hearts = `${'♥'.repeat(filledHearts)}<span class="hearts-empty">${'♥'.repeat(10 - filledHearts)}</span>`;
         const isSulking = Boolean(cState.permanent && cState.sulking);
         const isPickerOpen = openTreatCatId === cat.id && (isSulking || (treatReady && !cState.permanent));
 
@@ -15478,6 +15935,8 @@
           const key = `${room}:prop:${item.id}`;
           const isOwned = rOwned.has(key);
           if (item.merchantOnly && !isOwned) return;
+          // The same rail is already free among the kitchen furniture
+          if (item.id === 'herb_bundle' && !isOwned) return;
           if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, key)) return;
           const list = state.roomDecor?.[room]?.activeProps || [];
           const isActive = list.includes(item.id);
@@ -15833,7 +16292,7 @@
       Object.values(CAFE_GUESTS).forEach((g) => {
         const unlocked = (state.level || 1) >= (g.minLevel || 1);
         const fl = state.cafe.friendship[g.id] || 0;
-        const hearts = '♥'.repeat(fl) + '♡'.repeat(5 - fl);
+        const hearts = `${'♥'.repeat(fl)}<span class="hearts-empty">${'♥'.repeat(5 - fl)}</span>`;
         const card = document.createElement('div');
         card.className = 'item-card';
         card.innerHTML = `
@@ -16233,13 +16692,17 @@
           card.type = 'button';
           card.className = `sandbox-item-card${on ? ' is-placed' : ''}`;
           card.innerHTML = `
-            <span class="sandbox-card-badge">${on ? 'ОК' : '+'}</span>
+            <span class="sandbox-card-badge">${it.count || (on ? 'ОК' : '+')}</span>
+            ${it.onMinus ? '<span class="sandbox-card-minus" role="button" title="Убрать одну штуку">−</span>' : ''}
             <div class="sandbox-card-thumb">
               ${it.img ? `<img src="${it.img}" alt="" draggable="false" />` : `<span>${it.icon || '✨'}</span>`}
             </div>
             <div class="sandbox-card-name">${it.name}</div>
           `;
-          card.addEventListener('click', () => it.onClick());
+          card.addEventListener('click', (e) => {
+            if (it.onMinus && e.target.closest('.sandbox-card-minus')) it.onMinus();
+            else it.onClick();
+          });
           grid.appendChild(card);
         });
         drawerBodyEl.appendChild(grid);
@@ -16299,20 +16762,46 @@
           drawerBodyEl.appendChild(pills);
         }
 
-        const sbList = FLAT_SANDBOX_CATALOG[zone] || [];
-        renderSandboxGrid('🪑 Мебель комнаты', sbList.filter((x) => x.group === 'furn').map((x) => ({
-          name: x.name,
-          img: x.img,
-          isOn: () => isSandboxPlaced(zone, x.id),
-          onClick: () => toggleSandboxItem(zone, x.id)
-        })));
+        const catTitle = document.createElement('div');
+        catTitle.className = 'shop-section-title';
+        catTitle.textContent = '🐾 Места котиков';
+        drawerBodyEl.appendChild(catTitle);
+        const catPlaces = document.createElement('div');
+        catPlaces.className = 'cat-place-list';
+        for (let place = 1; place <= MAX_CATS_PER_ROOM; place += 1) {
+          const row = document.createElement('label');
+          row.className = 'cat-place-row';
+          row.innerHTML = `<span>Место ${place}</span><select>${getCatPlaceOptionsHtml(zone, place)}</select>`;
+          const select = row.querySelector('select');
+          select.addEventListener('change', () => pinCatToPlace(zone, place, select.value || null));
+          catPlaces.appendChild(row);
+        }
+        drawerBodyEl.appendChild(catPlaces);
 
-        renderSandboxGrid('🏺 Посуда, стаканы и мелочи', sbList.filter((x) => x.group === 'prop').map((x) => ({
-          name: x.name,
-          img: x.img,
-          isOn: () => isSandboxPlaced(zone, x.id),
-          onClick: () => toggleSandboxItem(zone, x.id)
-        })));
+        // Copies of the same piece share one card with a counter; tablecloths live in the second tab only
+        const sbList = (FLAT_SANDBOX_CATALOG[zone] || []).filter((x) => !x.id.startsWith('gh_cloth_'));
+        const toCards = (group) => {
+          const byImg = new Map();
+          sbList.filter((x) => x.group === group).forEach((x) => byImg.set(x.img, [...(byImg.get(x.img) || []), x]));
+          return [...byImg.values()].map((copies) => {
+            const placed = copies.filter((x) => isSandboxPlaced(zone, x.id));
+            const next = copies.find((x) => !isSandboxPlaced(zone, x.id));
+            const single = copies.length === 1;
+            return {
+              name: single ? copies[0].name : copies[0].name.replace(/\s*\d+$/, ''),
+              img: copies[0].img,
+              isOn: () => placed.length > 0,
+              count: single ? null : `${placed.length}/${copies.length}`,
+              onClick: () => {
+                if (single) toggleSandboxItem(zone, copies[0].id);
+                else if (next) toggleSandboxItem(zone, next.id);
+              },
+              onMinus: !single && placed.length > 0 ? () => toggleSandboxItem(zone, placed[placed.length - 1].id) : null
+            };
+          });
+        };
+        renderSandboxGrid('🪑 Мебель комнаты', toCards('furn'));
+        renderSandboxGrid('🏺 Посуда, стаканы и мелочи', toCards('prop'));
       } else {
         if (servingCards.length > 0) {
           const srvTitle = zone === 'greenhouse'
@@ -17994,6 +18483,30 @@
     saveState();
   });
 
+  // Top notices are stacked by their real size, so they never cover the HUD or each other
+  function layoutTopNotices() {
+    const GAP = 6;
+    const placed = [...document.querySelectorAll('.top-hud .hud-group > *')]
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.width > 0 && r.height > 0);
+    [previewBannerEl, dustStatusPillEl, cafeVisitorBannerEl, toastStackEl].forEach((el) => {
+      if (!el || el.hidden) return;
+      const { left, right, height } = el.getBoundingClientRect();
+      if (!height) return;
+      const top = placed
+        .filter((r) => r.left < right && r.right > left)
+        .reduce((max, r) => Math.max(max, r.bottom + GAP), GAP);
+      el.style.setProperty('top', `${Math.round(top)}px`, 'important');
+      placed.push({ left, right, bottom: top + height });
+    });
+  }
+  if (typeof ResizeObserver === 'function') {
+    const noticeObserver = new ResizeObserver(() => layoutTopNotices());
+    [previewBannerEl, dustStatusPillEl, cafeVisitorBannerEl, toastStackEl, document.querySelector('.top-hud')]
+      .forEach((el) => el && noticeObserver.observe(el));
+  }
+  window.addEventListener('resize', layoutTopNotices);
+
   if (cafeVisitorBannerEl) {
     cafeVisitorBannerEl.addEventListener('click', () => {
       switchZone('cafe');
@@ -18712,6 +19225,7 @@
   syncStageRect(true);
   initMotes();
   tickCatWandering();
+  setInterval(tickCatPoses, 6000);
   switchZone(state.currentZone || 'greenhouse');
   tickGame();
   saveState();

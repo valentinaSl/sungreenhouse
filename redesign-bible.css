@@ -4640,3 +4640,414 @@ body.device-phone .cat-tamed-modal-card {
     gap: 2px !important;
   }
 }
+
+/* ===== Top notices and plaque text ===== */
+.dust-status-pill {
+  position: fixed;
+  top: 104px;
+  z-index: 43;
+  max-width: calc(100vw - 16px);
+}
+
+.dust-status-pill[hidden] {
+  display: none !important;
+}
+
+/* The wooden frame is a picture with rounded ends: a blur would show as a pale rectangle behind it */
+.cafe-visitor-banner,
+.preview-banner {
+  backdrop-filter: none !important;
+}
+
+body.device-phone .dust-status-pill {
+  width: max-content;
+  white-space: normal;
+  font-size: 10.5px;
+  line-height: 1.25;
+  text-align: center;
+  padding: 5px 12px;
+  border-radius: 14px;
+}
+
+/* XP number sits on the progress bar, so long values never run over the frame */
+@media (min-width: 1281px) {
+  body:not(.device-phone):not(.device-ipad) .brand-text {
+    padding: 4px 4px 0 38px;
+  }
+
+  body:not(.device-phone):not(.device-ipad) .level-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  body:not(.device-phone):not(.device-ipad) .xp-track,
+  body:not(.device-phone):not(.device-ipad) .xp-text {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body:not(.device-phone):not(.device-ipad) .xp-track {
+    height: 14px;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+  }
+
+  body:not(.device-phone):not(.device-ipad) .xp-text {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .cafe-visitor-banner .cafe-banner-text {
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .cafe-visitor-banner {
+    width: max-content;
+  }
+
+  .cafe-visitor-banner .cafe-banner-cta {
+    flex-shrink: 0;
+    margin-right: 8px;
+  }
+}
+
+/* ===== Cooking field: everything visible inside the floral frame ===== */
+.cook-step-bar,
+.cook-board {
+  flex-shrink: 0;
+}
+
+.cook-board {
+  --cook-size: clamp(132px, 27vh, 200px);
+  border: 2px solid var(--line-cocoa-mid);
+  box-shadow: none;
+}
+
+.cook-board .cook-vessel-stage {
+  width: var(--cook-size);
+  height: var(--cook-size) !important;
+}
+
+.cook-board .cook-progress-ring {
+  width: 100%;
+  height: 100%;
+}
+
+.cook-board .cook-vessel {
+  width: 80%;
+  height: 80%;
+  outline: 2.2px solid var(--line-cocoa);
+}
+
+.cook-board .cook-liquid {
+  width: 82%;
+  height: 82%;
+  border: 2px solid var(--line-cocoa-mid);
+}
+
+@media (min-width: 701px) {
+  body:not(.device-phone) .cooking-modal-card > .cooking-modal-body {
+    top: 23.5%;
+    left: 13%;
+    right: 13%;
+    bottom: 12.5%;
+    padding: 4px 6px 4px;
+    gap: 8px;
+  }
+
+  body:not(.device-phone) .cooking-modal-card .cook-step-bar {
+    margin-right: 48px;
+  }
+
+  body:not(.device-phone) .cook-board {
+    display: grid;
+    grid-template-columns: var(--cook-size) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    justify-items: center;
+    align-items: center;
+    gap: 6px 18px;
+    padding: 12px 16px;
+    flex: 1 0 auto;
+  }
+
+  body:not(.device-phone) .cook-board > .cook-vessel-stage {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  body:not(.device-phone) .cook-board > button,
+  body:not(.device-phone) .cook-board > .cook-ingredients-tray,
+  body:not(.device-phone) .cook-board > .cook-heat-wrap {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  body:not(.device-phone) .cook-board > .cook-instruction {
+    grid-row: 2;
+  }
+
+  body:not(.device-phone) .cook-board > .cook-sub-hint {
+    grid-row: 3;
+    margin: 0;
+  }
+
+  body:not(.device-phone) .cook-board .cook-ingredients-tray {
+    gap: 6px;
+  }
+
+  body:not(.device-phone) .cook-board .cook-ing-chip {
+    padding: 5px 9px;
+  }
+}
+
+body.device-phone #cookingModal .cooking-modal-card {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  max-height: 88dvh !important;
+  overflow-y: auto !important;
+  background: #FFFBF2 !important;
+  border: 3px solid #966B47 !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 3px #EDE0C8 !important;
+  padding: 14px !important;
+}
+
+body.device-phone #cookingModal .cooking-modal-card > .modal-head {
+  position: static !important;
+  height: auto !important;
+  justify-content: flex-start !important;
+  padding: 0 44px 8px 0 !important;
+  text-align: left !important;
+}
+
+body.device-phone #cookingModal .cooking-modal-card > .modal-head h2 {
+  white-space: normal !important;
+}
+
+body.device-phone #cookingModal .cooking-modal-card > .modal-head .drawer-close {
+  top: 10px !important;
+  right: 10px !important;
+}
+
+body.device-phone #cookingModal .cooking-modal-card > .cooking-modal-body {
+  position: static !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+body.device-phone .cook-step-pill {
+  font-size: 10.5px;
+  padding: 5px 4px;
+}
+
+@media (max-width: 700px) {
+  body:not(.device-phone) #cookingModal .cooking-modal-card {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    max-height: 88dvh !important;
+    overflow-y: auto !important;
+    background: #FFFBF2 !important;
+    border: 3px solid #966B47 !important;
+    border-radius: 20px !important;
+    box-shadow: inset 0 0 0 3px #EDE0C8 !important;
+    padding: 14px !important;
+  }
+
+  body:not(.device-phone) #cookingModal .cooking-modal-card > .modal-head {
+    position: static !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+    padding: 0 44px 8px 0 !important;
+    text-align: left !important;
+  }
+
+  body:not(.device-phone) #cookingModal .cooking-modal-card > .modal-head h2 {
+    white-space: normal !important;
+  }
+
+  body:not(.device-phone) #cookingModal .cooking-modal-card > .modal-head .drawer-close {
+    top: 10px !important;
+    right: 10px !important;
+  }
+
+  body:not(.device-phone) #cookingModal .cooking-modal-card > .cooking-modal-body {
+    position: static !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body:not(.device-phone) .cook-step-pill {
+    font-size: 10.5px;
+    padding: 5px 4px;
+  }
+}
+
+/* The dressed hostess has the same height and floor line as in her pajamas */
+.scene-stage .home-avatar-sprite .avatar-layer-outfit,
+.scene-stage .home-avatar-sprite .avatar-layer-hair {
+  transform: translateY(3.4%) scale(1.129);
+  transform-origin: 50% 96.6%;
+}
+
+.toast-stack {
+  width: max-content;
+  max-width: calc(100vw - 24px);
+}
+
+/* ===== Cat places, poses and furniture counters ===== */
+.cat-place-marker {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  cursor: grab;
+  z-index: 14;
+  aspect-ratio: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 2px dashed #966B47;
+  border-radius: 50%;
+  background: rgba(255, 251, 242, 0.82);
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-size: 11px;
+}
+
+.cat-place-marker img {
+  width: 34%;
+  height: auto;
+}
+
+.cat-sprite {
+  max-width: none !important;
+}
+
+.cat-spot.cat-walking .cat-sprite {
+  animation: none;
+}
+
+.cat-place-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+}
+
+.cat-place-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-ui-bold);
+  font-size: 12px;
+  color: var(--ink-primary);
+}
+
+.cat-place-row select,
+.layout-fb-select {
+  min-height: 34px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 2px solid var(--line-cocoa-mid);
+  border-radius: 12px;
+  background: #FFFBF2;
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sandbox-item-card {
+  position: relative;
+}
+
+.sandbox-card-minus {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line-cocoa-mid);
+  border-radius: 50%;
+  background: #FFFBF2;
+  color: var(--ink-primary);
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* Lamps shine on their own layer depth: whoever stands in front covers them */
+.decor-layer .lit-fixture {
+  opacity: 0;
+  pointer-events: none !important;
+  filter: brightness(1.12) saturate(1.06) !important;
+  transition: opacity 0.55s ease;
+}
+
+.scene-stage.cozy-lamps-lit .decor-layer .lit-fixture {
+  opacity: 1;
+}
+
+.scene-stage .decor-firefly-orb {
+  filter: drop-shadow(0 0 3px rgba(255, 210, 102, 0.8)) !important;
+}
+
+.scene-stage .motes-layer .mote {
+  box-shadow: 0 0 5px 1px rgba(255, 206, 104, 0.5) !important;
+}
+
+/* Journal bookmarks: a light round patch makes every icon readable on its colour */
+.journal-ribbon-tab .ui-ico-tab {
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(94, 64, 45, 0.55);
+  border-radius: 50%;
+  background: #FFFBF2;
+  object-fit: contain;
+}
+
+.journal-ribbon-tab {
+  font-size: 10px;
+}
+
+@media (max-width: 1100px) {
+  .journal-ribbon-tab .ui-ico-tab {
+    width: 27px;
+    height: 27px;
+    padding: 2px;
+  }
+}
+
+/* Dishes in the cafe showcase stand on a small paper doily */
+.cafe-showcase-dish::before {
+  width: 104%;
+  height: 20%;
+  bottom: -5%;
+  border: 1px solid rgba(150, 107, 71, 0.5);
+  background: #FFFBF2;
+}
+
+.cat-sprite-wrap .cat-sprite-mate {
+  position: absolute;
+  bottom: 0;
+}
+
+.hearts-empty {
+  opacity: 0.28;
+  filter: grayscale(0.9);
+}
+
+.cat-place-marker span {
+  white-space: nowrap;
+}

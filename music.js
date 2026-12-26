@@ -252,10 +252,15 @@
     if (p && typeof p.then === 'function') {
       p.then(() => {
         pendingPlay = false;
+        // Music may have been switched off while play() was still resolving
+        if (!running) {
+          stop();
+          return;
+        }
         rampVolume(volume, 320);
       }).catch(() => {
         // Browser blocked autoplay until next user gesture
-        pendingPlay = true;
+        pendingPlay = running;
       });
     } else {
       pendingPlay = false;
