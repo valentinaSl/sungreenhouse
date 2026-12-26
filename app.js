@@ -446,9 +446,9 @@
       id: 'peach',
       name: 'Персик',
       title: 'Рыжий соня в зелёном платочке',
-      img: './assets/cats/peach/sit.webp?v=195',
-      sadImg: './assets/cats/peach/sad.webp?v=195',
-      sleepImg: './assets/cats/peach/sleep.webp?v=195',
+      img: './assets/cats/peach/sit.webp?v=197',
+      sadImg: './assets/cats/peach/sad.webp?v=197',
+      sleepImg: './assets/cats/peach/sleep.webp?v=197',
       spot: { left: '75.5%', bottom: '30.2%', width: '9.4%' },
       favPlant: 'strawberry',
       lureSunCost: 45,
@@ -466,9 +466,9 @@
       name: 'Зефирка',
       female: true,
       title: 'Белоснежка в розовом платочке',
-      img: './assets/cats/zefir/sit.webp?v=195',
-      sadImg: './assets/cats/zefir/sad.webp?v=195',
-      sleepImg: './assets/cats/zefir/sleep.webp?v=195',
+      img: './assets/cats/zefir/sit.webp?v=197',
+      sadImg: './assets/cats/zefir/sad.webp?v=197',
+      sleepImg: './assets/cats/zefir/sleep.webp?v=197',
       spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
       favPlant: 'peony',
       lureSunCost: 65,
@@ -485,9 +485,9 @@
       id: 'baron',
       name: 'Барон',
       title: 'Полосатый интеллигент в зелёной накидке',
-      img: './assets/cats/baron/sit.webp?v=195',
-      sadImg: './assets/cats/baron/sad.webp?v=195',
-      sleepImg: './assets/cats/baron/sleep.webp?v=195',
+      img: './assets/cats/baron/sit.webp?v=197',
+      sadImg: './assets/cats/baron/sad.webp?v=197',
+      sleepImg: './assets/cats/baron/sleep.webp?v=197',
       spot: { left: '24.8%', bottom: '15.8%', width: '8.0%' },
       favPlant: 'lavender',
       lureSunCost: 90,
@@ -505,9 +505,9 @@
       name: 'Маффин',
       chestTier: 'wood',
       title: 'Карамельный гурман в клетчатом шарфе',
-      img: './assets/cats/muffin/sit.webp?v=195',
-      sadImg: './assets/cats/muffin/sad.webp?v=195',
-      sleepImg: './assets/cats/muffin/sleep.webp?v=195',
+      img: './assets/cats/muffin/sit.webp?v=197',
+      sadImg: './assets/cats/muffin/sad.webp?v=197',
+      sleepImg: './assets/cats/muffin/sleep.webp?v=197',
       spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
       favPlant: 'tulip',
       lureSunCost: 50,
@@ -526,9 +526,9 @@
       female: true,
       chestTier: 'wood',
       title: 'Садовница с ромашкой за ушком',
-      img: './assets/cats/minty/sit.webp?v=195',
-      sadImg: './assets/cats/minty/sad.webp?v=195',
-      sleepImg: './assets/cats/minty/sleep.webp?v=195',
+      img: './assets/cats/minty/sit.webp?v=197',
+      sadImg: './assets/cats/minty/sad.webp?v=197',
+      sleepImg: './assets/cats/minty/sleep.webp?v=197',
       spot: { left: '25.5%', bottom: '13.5%', width: '8.6%' },
       favPlant: 'blueberry',
       lureSunCost: 55,
@@ -546,9 +546,9 @@
       name: 'Моти',
       chestTier: 'floral',
       title: 'Трёхцветный принц с розовым бантиком',
-      img: './assets/cats/mochi/sit.webp?v=195',
-      sadImg: './assets/cats/mochi/sad.webp?v=195',
-      sleepImg: './assets/cats/mochi/sleep.webp?v=195',
+      img: './assets/cats/mochi/sit.webp?v=197',
+      sadImg: './assets/cats/mochi/sad.webp?v=197',
+      sleepImg: './assets/cats/mochi/sleep.webp?v=197',
       spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
       favPlant: 'hydrangea',
       lureSunCost: 70,
@@ -566,9 +566,9 @@
       name: 'Уголёк',
       chestTier: 'floral',
       title: 'Тёмный сыщик в жёлтом шарфике',
-      img: './assets/cats/noir/sit.webp?v=195',
-      sadImg: './assets/cats/noir/sad.webp?v=195',
-      sleepImg: './assets/cats/noir/sleep.webp?v=195',
+      img: './assets/cats/noir/sit.webp?v=197',
+      sadImg: './assets/cats/noir/sad.webp?v=197',
+      sleepImg: './assets/cats/noir/sleep.webp?v=197',
       spot: { left: '23.0%', bottom: '18.5%', width: '7.6%' },
       favPlant: 'peachTree',
       lureSunCost: 75,
@@ -586,9 +586,9 @@
       name: 'Юзу',
       chestTier: 'sun',
       title: 'Солнечный король в зелёном беретике',
-      img: './assets/cats/yuzu/sit.webp?v=195',
-      sadImg: './assets/cats/yuzu/sad.webp?v=195',
-      sleepImg: './assets/cats/yuzu/sleep.webp?v=195',
+      img: './assets/cats/yuzu/sit.webp?v=197',
+      sadImg: './assets/cats/yuzu/sad.webp?v=197',
+      sleepImg: './assets/cats/yuzu/sleep.webp?v=197',
       spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
       favPlant: 'starflower',
       lureSunCost: 95,
@@ -607,9 +607,9 @@
       female: true,
       chestTier: 'sun',
       title: 'Звёздная чародейка в шляпке',
-      img: './assets/cats/stella/sit.webp?v=195',
-      sadImg: './assets/cats/stella/sad.webp?v=195',
-      sleepImg: './assets/cats/stella/sleep.webp?v=195',
+      img: './assets/cats/stella/sit.webp?v=197',
+      sadImg: './assets/cats/stella/sad.webp?v=197',
+      sleepImg: './assets/cats/stella/sleep.webp?v=197',
       spot: { left: '69.5%', bottom: '31.8%', width: '8.4%' },
       favPlant: 'rainbowRose',
       lureSunCost: 100,
@@ -627,9 +627,9 @@
       name: 'Матча',
       chestTier: 'wood',
       title: 'Чайный мечтатель в клетчатом воротничке',
-      img: './assets/cats/miso/sit.webp?v=195',
-      sadImg: './assets/cats/miso/sad.webp?v=195',
-      sleepImg: './assets/cats/miso/sleep.webp?v=195',
+      img: './assets/cats/miso/sit.webp?v=197',
+      sadImg: './assets/cats/miso/sad.webp?v=197',
+      sleepImg: './assets/cats/miso/sleep.webp?v=197',
       spot: { left: '22.0%', bottom: '6.5%', width: '8.4%' },
       favPlant: 'chamomile',
       lureSunCost: 52,
@@ -647,9 +647,9 @@
       female: true,
       chestTier: 'floral',
       title: 'Пушистая соня в овечьем чепчике',
-      img: './assets/cats/cloud/sit.webp?v=195',
-      sadImg: './assets/cats/cloud/sad.webp?v=195',
-      sleepImg: './assets/cats/cloud/sleep.webp?v=195',
+      img: './assets/cats/cloud/sit.webp?v=197',
+      sadImg: './assets/cats/cloud/sad.webp?v=197',
+      sleepImg: './assets/cats/cloud/sleep.webp?v=197',
       spot: { left: '79.5%', bottom: '27.5%', width: '8.2%' },
       favPlant: 'sakura',
       lureSunCost: 78,
@@ -666,9 +666,9 @@
       name: 'Шмелик',
       chestTier: 'sun',
       title: 'Полосатый добряк в медовом воротничке',
-      img: './assets/cats/bumble/sit.webp?v=195',
-      sadImg: './assets/cats/bumble/sad.webp?v=195',
-      sleepImg: './assets/cats/bumble/sleep.webp?v=195',
+      img: './assets/cats/bumble/sit.webp?v=197',
+      sadImg: './assets/cats/bumble/sad.webp?v=197',
+      sleepImg: './assets/cats/bumble/sleep.webp?v=197',
       spot: { left: '38.5%', bottom: '11.5%', width: '8.8%' },
       favPlant: 'lemon',
       lureSunCost: 88,
@@ -685,9 +685,9 @@
       name: 'Клевер',
       chestTier: 'wood',
       title: 'Рыжий счастливчик в берете с клевером',
-      img: './assets/cats/clover/sit.webp?v=195',
-      sadImg: './assets/cats/clover/sad.webp?v=195',
-      sleepImg: './assets/cats/clover/sleep.webp?v=195',
+      img: './assets/cats/clover/sit.webp?v=197',
+      sadImg: './assets/cats/clover/sad.webp?v=197',
+      sleepImg: './assets/cats/clover/sleep.webp?v=197',
       spot: { left: '30.5%', bottom: '11.0%', width: '7.6%' },
       favPlant: 'camellia',
       lureSunCost: 58,
@@ -705,9 +705,9 @@
       female: true,
       chestTier: 'floral',
       title: 'Сиреневая кошечка в ягодном чепчике',
-      img: './assets/cats/berry/sit.webp?v=195',
-      sadImg: './assets/cats/berry/sad.webp?v=195',
-      sleepImg: './assets/cats/berry/sleep.webp?v=195',
+      img: './assets/cats/berry/sit.webp?v=197',
+      sadImg: './assets/cats/berry/sad.webp?v=197',
+      sleepImg: './assets/cats/berry/sleep.webp?v=197',
       spot: { left: '46.5%', bottom: '10.8%', width: '7.6%' },
       favPlant: 'blueberry',
       lureSunCost: 76,
@@ -724,8 +724,9 @@
       name: 'Клёник',
       chestTier: 'sun',
       title: 'Пушистый романтик в полосатом шарфе',
-      img: './assets/cat-maple.png?v=180',
-      sadImg: './assets/cat-maple-sad.png?v=165',
+      img: './assets/cats/maple/sit.webp?v=197',
+      sadImg: './assets/cats/maple/sad.webp?v=197',
+      sleepImg: './assets/cats/maple/sleep.webp?v=197',
       spot: { left: '61.5%', bottom: '11.5%', width: '7.8%' },
       favPlant: 'pumpkin',
       lureSunCost: 92,
@@ -1503,76 +1504,97 @@
   // Dry colored-pencil baked-in cat looks (v137 — 4 bespoke full-cat redrawn sprites per cat, ZERO floating stickers!)
   const CAT_ACCESSORIES = [
     // --- Персик ---
-    { id: 'peach_wreath',     catId: 'peach',  group: 'signature', name: 'Персиковый веночек',         icon: '🍑', price: 210, img: './assets/cats/peach/peach_wreath.webp?v=195',     desc: 'Нежный веночек из цветов персика и мини-персика, врисованный прямо в рыжую шёрстку Персика.' },
-    { id: 'peach_starfish',   catId: 'peach',  group: 'signature', name: 'Морская звёздочка на капюшон',icon: '⭐', price: 240, img: './assets/cats/peach/peach_starfish.webp?v=195',   desc: 'Коралловая морская звёздочка с жемчужинкой, аккуратно пришитая на его вязаную шапочку-акулу.' },
-    { id: 'peach_xmas',       catId: 'peach',  group: 'holiday',   name: 'Новогодний колпачок Персика', icon: '🎄', price: 260, img: './assets/cats/peach/peach_xmas.webp?v=195',       desc: 'Уютный вязаный красно-кремовый колпачок с помпоном и зимний шарфик для самого сонного котика.' },
-    { id: 'peach_bow',        catId: 'peach',  group: 'classic',   name: 'Нежный розовый бантик',       icon: '🎀', price: 150, img: './assets/cats/peach/peach_bow.webp?v=195',        desc: 'Пудрово-розовый шёлковый бантик за рыжим ушком Персика.' },
+    { id: 'peach_wreath',     catId: 'peach',  group: 'signature', name: 'Персиковый веночек',         icon: '🍑', price: 210, img: './assets/cats/peach/peach_wreath.webp?v=197',     desc: 'Нежный веночек из цветов персика и мини-персика, врисованный прямо в рыжую шёрстку Персика.' },
+    { id: 'peach_starfish',   catId: 'peach',  group: 'signature', name: 'Морская звёздочка на капюшон',icon: '⭐', price: 240, img: './assets/cats/peach/peach_starfish.webp?v=197',   desc: 'Коралловая морская звёздочка с жемчужинкой, аккуратно пришитая на его вязаную шапочку-акулу.' },
+    { id: 'peach_xmas',       catId: 'peach',  group: 'holiday',   name: 'Новогодний колпачок Персика', icon: '🎄', price: 260, img: './assets/cats/peach/peach_xmas.webp?v=197',       desc: 'Уютный вязаный красно-кремовый колпачок с помпоном и зимний шарфик для самого сонного котика.' },
+    { id: 'peach_bow',        catId: 'peach',  group: 'classic',   name: 'Нежный розовый бантик',       icon: '🎀', price: 150, img: './assets/cats/peach/peach_bow.webp?v=197',        desc: 'Пудрово-розовый шёлковый бантик за рыжим ушком Персика.' },
 
     // --- Зефирка ---
-    { id: 'zefir_peony',      catId: 'zefir',  group: 'signature', name: 'Пионовый бантик Зефирки',     icon: '🌸', price: 220, img: './assets/cats/zefir/zefir_peony.webp?v=195',      desc: 'Пышный пудровый пион с лентами, вшитый в её розовый вязаный чепчик.' },
-    { id: 'zefir_pearls',     catId: 'zefir',  group: 'signature', name: 'Жемчужная диадема',           icon: '🤍', price: 270, img: './assets/cats/zefir/zefir_pearls.webp?v=195',     desc: 'Изящная жемчужная тиара между белоснежными ушками.' },
-    { id: 'zefir_xmas',       catId: 'zefir',  group: 'holiday',   name: 'Зимний капюшон с мехом',      icon: '🎄', price: 260, img: './assets/cats/zefir/zefir_xmas.webp?v=195',       desc: 'Мягкий ягодно-красный зимний капюшон с кремовым мехом и веточкой остролиста.' },
-    { id: 'zefir_crown',      catId: 'zefir',  group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 190, img: './assets/cats/zefir/zefir_crown.webp?v=195',      desc: 'Нежный садовый веночек из белых ромашек.' },
+    { id: 'zefir_peony',      catId: 'zefir',  group: 'signature', name: 'Пионовый бантик Зефирки',     icon: '🌸', price: 220, img: './assets/cats/zefir/zefir_peony.webp?v=197',      desc: 'Пышный пудровый пион с лентами, вшитый в её розовый вязаный чепчик.' },
+    { id: 'zefir_pearls',     catId: 'zefir',  group: 'signature', name: 'Жемчужная диадема',           icon: '🤍', price: 270, img: './assets/cats/zefir/zefir_pearls.webp?v=197',     desc: 'Изящная жемчужная тиара между белоснежными ушками.' },
+    { id: 'zefir_xmas',       catId: 'zefir',  group: 'holiday',   name: 'Зимний капюшон с мехом',      icon: '🎄', price: 260, img: './assets/cats/zefir/zefir_xmas.webp?v=197',       desc: 'Мягкий ягодно-красный зимний капюшон с кремовым мехом и веточкой остролиста.' },
+    { id: 'zefir_crown',      catId: 'zefir',  group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 190, img: './assets/cats/zefir/zefir_crown.webp?v=197',      desc: 'Нежный садовый веночек из белых ромашек.' },
 
     // --- Барон ---
-    { id: 'baron_cap',        catId: 'baron',  group: 'signature', name: 'Академическая шапочка',       icon: '🎓', price: 250, img: './assets/cats/baron/baron_cap.webp?v=195',        desc: 'Шоколадная бархатная конфедератка с золотой кисточкой для главного профессора оранжереи.' },
-    { id: 'baron_tophat',     catId: 'baron',  group: 'signature', name: 'Цилиндр с веточкой лаванды',  icon: '🎩', price: 280, img: './assets/cats/baron/baron_tophat.webp?v=195',     desc: 'Винтажный фетровый цилиндр джентльмена с любимой лавандой Барона за лентой.' },
-    { id: 'baron_xmas',       catId: 'baron',  group: 'holiday',   name: 'Праздничный берет и шарфик',  icon: '🎄', price: 260, img: './assets/cats/baron/baron_xmas.webp?v=195',       desc: 'Клетчатый шотландский берет с остролистом и тёплый зимний шарфик под его мантию.' },
-    { id: 'baron_crown',      catId: 'baron',  group: 'classic',   name: 'Ботанический веночек',        icon: '🌼', price: 190, img: './assets/cats/baron/baron_crown.webp?v=195',      desc: 'Уютный веночек из ромашек и листьев шалфея на ушках интеллигента.' },
+    { id: 'baron_cap',        catId: 'baron',  group: 'signature', name: 'Академическая шапочка',       icon: '🎓', price: 250, img: './assets/cats/baron/baron_cap.webp?v=197',        desc: 'Шоколадная бархатная конфедератка с золотой кисточкой для главного профессора оранжереи.' },
+    { id: 'baron_tophat',     catId: 'baron',  group: 'signature', name: 'Цилиндр с веточкой лаванды',  icon: '🎩', price: 280, img: './assets/cats/baron/baron_tophat.webp?v=197',     desc: 'Винтажный фетровый цилиндр джентльмена с любимой лавандой Барона за лентой.' },
+    { id: 'baron_xmas',       catId: 'baron',  group: 'holiday',   name: 'Праздничный берет и шарфик',  icon: '🎄', price: 260, img: './assets/cats/baron/baron_xmas.webp?v=197',       desc: 'Клетчатый шотландский берет с остролистом и тёплый зимний шарфик под его мантию.' },
+    { id: 'baron_crown',      catId: 'baron',  group: 'classic',   name: 'Ботанический веночек',        icon: '🌼', price: 190, img: './assets/cats/baron/baron_crown.webp?v=197',      desc: 'Уютный веночек из ромашек и листьев шалфея на ушках интеллигента.' },
 
     // --- Маффин ---
-    { id: 'muffin_chef',      catId: 'muffin', group: 'signature', name: 'Колпак шефа-кондитера',       icon: '👨‍🍳', price: 240, img: './assets/cats/muffin/muffin_chef.webp?v=195',      desc: 'Пышный кремовый поварской колпак с золотым круассаном для главного дегустатора Маффина.' },
-    { id: 'muffin_tulip',     catId: 'muffin', group: 'signature', name: 'Брошь-тюльпан на берет',      icon: '🌷', price: 210, img: './assets/cats/muffin/muffin_tulip.webp?v=195',     desc: 'Нежный пастельный тюльпан с бантиком, приколотый прямо к французскому берету Маффина.' },
-    { id: 'muffin_xmas',      catId: 'muffin', group: 'holiday',   name: 'Новогодний берет с омелой',   icon: '🎄', price: 250, img: './assets/cats/muffin/muffin_xmas.webp?v=195',      desc: 'Ягодно-красный вязаный зимний берет с кремовым помпоном и веточкой остролиста.' },
-    { id: 'muffin_straw',     catId: 'muffin', group: 'classic',   name: 'Садовая соломенная шляпка',   icon: '👒', price: 210, img: './assets/cats/muffin/muffin_straw.webp?v=195',     desc: 'Плетёная летняя шляпка с пыльно-розовой лентой для пикника с круассанами.' },
+    { id: 'muffin_chef',      catId: 'muffin', group: 'signature', name: 'Колпак шефа-кондитера',       icon: '👨‍🍳', price: 240, img: './assets/cats/muffin/muffin_chef.webp?v=197',      desc: 'Пышный кремовый поварской колпак с золотым круассаном для главного дегустатора Маффина.' },
+    { id: 'muffin_tulip',     catId: 'muffin', group: 'signature', name: 'Брошь-тюльпан на берет',      icon: '🌷', price: 210, img: './assets/cats/muffin/muffin_tulip.webp?v=197',     desc: 'Нежный пастельный тюльпан с бантиком, приколотый прямо к французскому берету Маффина.' },
+    { id: 'muffin_xmas',      catId: 'muffin', group: 'holiday',   name: 'Новогодний берет с омелой',   icon: '🎄', price: 250, img: './assets/cats/muffin/muffin_xmas.webp?v=197',      desc: 'Ягодно-красный вязаный зимний берет с кремовым помпоном и веточкой остролиста.' },
+    { id: 'muffin_straw',     catId: 'muffin', group: 'classic',   name: 'Садовая соломенная шляпка',   icon: '👒', price: 210, img: './assets/cats/muffin/muffin_straw.webp?v=197',     desc: 'Плетёная летняя шляпка с пыльно-розовой лентой для пикника с круассанами.' },
 
     // --- Мятка ---
-    { id: 'minty_berry',      catId: 'minty',  group: 'signature', name: 'Веточка мяты и голубики',     icon: '🫐', price: 210, img: './assets/cats/minty/minty_berry.webp?v=195',      desc: 'Свежие мятные листочки и три спелые голубички за лентой панамки садовницы Мятки.' },
-    { id: 'minty_sunflower',  catId: 'minty',  group: 'signature', name: 'Солнечный подсолнух',         icon: '🌻', price: 230, img: './assets/cats/minty/minty_sunflower.webp?v=195',  desc: 'Тёплый пастельный подсолнух на полях её соломенной шляпки.' },
-    { id: 'minty_xmas',       catId: 'minty',  group: 'holiday',   name: 'Зимняя шапочка садовницы',    icon: '🎄', price: 250, img: './assets/cats/minty/minty_xmas.webp?v=195',       desc: 'Тёплая хвойно-зелёная вязаная шапочка с красным помпоном и ягодками.' },
-    { id: 'minty_bow',        catId: 'minty',  group: 'classic',   name: 'Розовый садовый бантик',      icon: '🎀', price: 150, img: './assets/cats/minty/minty_bow.webp?v=195',        desc: 'Пыльно-розовый льняной бантик за полосатым ушком Мятки.' },
+    { id: 'minty_berry',      catId: 'minty',  group: 'signature', name: 'Веточка мяты и голубики',     icon: '🫐', price: 210, img: './assets/cats/minty/minty_berry.webp?v=197',      desc: 'Свежие мятные листочки и три спелые голубички за лентой панамки садовницы Мятки.' },
+    { id: 'minty_sunflower',  catId: 'minty',  group: 'signature', name: 'Солнечный подсолнух',         icon: '🌻', price: 230, img: './assets/cats/minty/minty_sunflower.webp?v=197',  desc: 'Тёплый пастельный подсолнух на полях её соломенной шляпки.' },
+    { id: 'minty_xmas',       catId: 'minty',  group: 'holiday',   name: 'Зимняя шапочка садовницы',    icon: '🎄', price: 250, img: './assets/cats/minty/minty_xmas.webp?v=197',       desc: 'Тёплая хвойно-зелёная вязаная шапочка с красным помпоном и ягодками.' },
+    { id: 'minty_bow',        catId: 'minty',  group: 'classic',   name: 'Розовый садовый бантик',      icon: '🎀', price: 150, img: './assets/cats/minty/minty_bow.webp?v=197',        desc: 'Пыльно-розовый льняной бантик за полосатым ушком Мятки.' },
 
     // --- Моти ---
-    { id: 'mochi_hydrangea',  catId: 'mochi',  group: 'signature', name: 'Облачко гортензии',           icon: '💠', price: 230, img: './assets/cats/mochi/mochi_hydrangea.webp?v=195',  desc: 'Небесно-сиреневая гортензия за ушком трёхцветного принца.' },
-    { id: 'mochi_bow',        catId: 'mochi',  group: 'signature', name: 'Сакуровый бантик-моти',       icon: '🍡', price: 220, img: './assets/cats/mochi/mochi_bow.webp?v=195',        desc: 'Пудровый шёлковый бант с жемчужинкой у его ушка.' },
-    { id: 'mochi_xmas',       catId: 'mochi',  group: 'holiday',   name: 'Новогодний чепчик с бубенцом',icon: '🎄', price: 260, img: './assets/cats/mochi/mochi_xmas.webp?v=195',       desc: 'Ягодный зимний чепчик с пушистой кремовой опушкой и золотым колокольчиком на ленте.' },
-    { id: 'mochi_tiara',      catId: 'mochi',  group: 'classic',   name: 'Золотая корона принца',       icon: '👑', price: 240, img: './assets/cats/mochi/mochi_tiara.webp?v=195',      desc: 'Миниатюрная золотая корона с жемчужинами между трёхцветными ушками.' },
+    { id: 'mochi_hydrangea',  catId: 'mochi',  group: 'signature', name: 'Облачко гортензии',           icon: '💠', price: 230, img: './assets/cats/mochi/mochi_hydrangea.webp?v=197',  desc: 'Небесно-сиреневая гортензия за ушком трёхцветного принца.' },
+    { id: 'mochi_bow',        catId: 'mochi',  group: 'signature', name: 'Сакуровый бантик-моти',       icon: '🍡', price: 220, img: './assets/cats/mochi/mochi_bow.webp?v=197',        desc: 'Пудровый шёлковый бант с жемчужинкой у его ушка.' },
+    { id: 'mochi_xmas',       catId: 'mochi',  group: 'holiday',   name: 'Новогодний чепчик с бубенцом',icon: '🎄', price: 260, img: './assets/cats/mochi/mochi_xmas.webp?v=197',       desc: 'Ягодный зимний чепчик с пушистой кремовой опушкой и золотым колокольчиком на ленте.' },
+    { id: 'mochi_tiara',      catId: 'mochi',  group: 'classic',   name: 'Золотая корона принца',       icon: '👑', price: 240, img: './assets/cats/mochi/mochi_tiara.webp?v=197',      desc: 'Миниатюрная золотая корона с жемчужинами между трёхцветными ушками.' },
 
     // --- Уголёк ---
-    { id: 'noir_deerstalker', catId: 'noir',   group: 'signature', name: 'Кепи сыщика в клетку',        icon: '🕵️', price: 250, img: './assets/cats/noir/noir_deerstalker.webp?v=195', desc: 'Уютная клетчатая шляпа детектива, сидящая ровно между ушками Уголька.' },
-    { id: 'noir_badge',       catId: 'noir',   group: 'signature', name: 'Кепка и значок детектива',    icon: '🔍', price: 230, img: './assets/cats/noir/noir_badge.webp?v=195',       desc: 'Твидовая кепка с эмблемой и латунная звезда сыщика на его жёлтом шарфике.' },
-    { id: 'noir_xmas',        catId: 'noir',   group: 'holiday',   name: 'Зимний колпак и шарф сыщика', icon: '🎄', price: 260, img: './assets/cats/noir/noir_xmas.webp?v=195',        desc: 'Праздничная ягодная шапочка с кремовой опушкой и полосатый зимний шарф.' },
-    { id: 'noir_beret',       catId: 'noir',   group: 'classic',   name: 'Клубничный беретик',          icon: '🍓', price: 190, img: './assets/cats/noir/noir_beret.webp?v=195',       desc: 'Уютный вязаный ягодный беретик с зелёным листочком набекрень.' },
+    { id: 'noir_deerstalker', catId: 'noir',   group: 'signature', name: 'Кепи сыщика в клетку',        icon: '🕵️', price: 250, img: './assets/cats/noir/noir_deerstalker.webp?v=197', desc: 'Уютная клетчатая шляпа детектива, сидящая ровно между ушками Уголька.' },
+    { id: 'noir_badge',       catId: 'noir',   group: 'signature', name: 'Кепка и значок детектива',    icon: '🔍', price: 230, img: './assets/cats/noir/noir_badge.webp?v=197',       desc: 'Твидовая кепка с эмблемой и латунная звезда сыщика на его жёлтом шарфике.' },
+    { id: 'noir_xmas',        catId: 'noir',   group: 'holiday',   name: 'Зимний колпак и шарф сыщика', icon: '🎄', price: 260, img: './assets/cats/noir/noir_xmas.webp?v=197',        desc: 'Праздничная ягодная шапочка с кремовой опушкой и полосатый зимний шарф.' },
+    { id: 'noir_beret',       catId: 'noir',   group: 'classic',   name: 'Клубничный беретик',          icon: '🍓', price: 190, img: './assets/cats/noir/noir_beret.webp?v=197',       desc: 'Уютный вязаный ягодный беретик с зелёным листочком набекрень.' },
 
     // --- Юзу ---
-    { id: 'yuzu_crown',       catId: 'yuzu',   group: 'signature', name: 'Корона Солнечного Короля',    icon: '👑', price: 320, img: './assets/cats/yuzu/yuzu_crown.webp?v=195',       desc: 'Золотая королевская корона с цветами апельсина, созданная точно под ушки Юзу.' },
-    { id: 'yuzu_halo',        catId: 'yuzu',   group: 'signature', name: 'Солнечные лучики Юзу',        icon: '☀️', price: 280, img: './assets/cats/yuzu/yuzu_halo.webp?v=195',        desc: 'Золотистый цветочный ободок-сияние с жасмином вокруг его любимой мандаринки.' },
-    { id: 'yuzu_xmas',        catId: 'yuzu',   group: 'holiday',   name: 'Новогодняя хвойная корона',   icon: '🎄', price: 290, img: './assets/cats/yuzu/yuzu_xmas.webp?v=195',        desc: 'Хвойный веночек с золотыми звёздочками и ягодками остролиста.' },
-    { id: 'yuzu_beret',       catId: 'yuzu',   group: 'classic',   name: 'Ягодный берет короля',        icon: '🍓', price: 200, img: './assets/cats/yuzu/yuzu_beret.webp?v=195',       desc: 'Мягкий вязаный ягодный берет с зелёным листочком для самого солнечного кота.' },
+    { id: 'yuzu_crown',       catId: 'yuzu',   group: 'signature', name: 'Корона Солнечного Короля',    icon: '👑', price: 320, img: './assets/cats/yuzu/yuzu_crown.webp?v=197',       desc: 'Золотая королевская корона с цветами апельсина, созданная точно под ушки Юзу.' },
+    { id: 'yuzu_halo',        catId: 'yuzu',   group: 'signature', name: 'Солнечные лучики Юзу',        icon: '☀️', price: 280, img: './assets/cats/yuzu/yuzu_halo.webp?v=197',        desc: 'Золотистый цветочный ободок-сияние с жасмином вокруг его любимой мандаринки.' },
+    { id: 'yuzu_xmas',        catId: 'yuzu',   group: 'holiday',   name: 'Новогодняя хвойная корона',   icon: '🎄', price: 290, img: './assets/cats/yuzu/yuzu_xmas.webp?v=197',        desc: 'Хвойный веночек с золотыми звёздочками и ягодками остролиста.' },
+    { id: 'yuzu_beret',       catId: 'yuzu',   group: 'classic',   name: 'Ягодный берет короля',        icon: '🍓', price: 200, img: './assets/cats/yuzu/yuzu_beret.webp?v=197',       desc: 'Мягкий вязаный ягодный берет с зелёным листочком для самого солнечного кота.' },
 
     // --- Стелла ---
-    { id: 'stella_moon',      catId: 'stella', group: 'signature', name: 'Полумесяц чародейки',         icon: '🌙', price: 260, img: './assets/cats/stella/stella_moon.webp?v=195',      desc: 'Золотой месяц и подвеска-звёздочка, вплетенные прямо в её лавандовую шляпку.' },
-    { id: 'stella_crystal',   catId: 'stella', group: 'signature', name: 'Лавандовый кристалл звёзд',   icon: '🔮', price: 290, img: './assets/cats/stella/stella_crystal.webp?v=195',   desc: 'Аметистовая звёздная диадема с золотыми искорками между мягкими ушками Стеллы.' },
-    { id: 'stella_xmas',      catId: 'stella', group: 'holiday',   name: 'Звёздный новогодний колпак',  icon: '🎄', price: 270, img: './assets/cats/stella/stella_xmas.webp?v=195',      desc: 'Сливовый вязаный колпак волшебницы в золотых звёздах с кремовым помпоном.' },
-    { id: 'stella_bow',       catId: 'stella', group: 'classic',   name: 'Шёлковый звёздный бантик',    icon: '🎀', price: 170, img: './assets/cats/stella/stella_bow.webp?v=195',       desc: 'Нежный сиренево-розовый шёлковый бант с золотой звёздочкой у ушка.' },
+    { id: 'stella_moon',      catId: 'stella', group: 'signature', name: 'Полумесяц чародейки',         icon: '🌙', price: 260, img: './assets/cats/stella/stella_moon.webp?v=197',      desc: 'Золотой месяц и подвеска-звёздочка, вплетенные прямо в её лавандовую шляпку.' },
+    { id: 'stella_crystal',   catId: 'stella', group: 'signature', name: 'Лавандовый кристалл звёзд',   icon: '🔮', price: 290, img: './assets/cats/stella/stella_crystal.webp?v=197',   desc: 'Аметистовая звёздная диадема с золотыми искорками между мягкими ушками Стеллы.' },
+    { id: 'stella_xmas',      catId: 'stella', group: 'holiday',   name: 'Звёздный новогодний колпак',  icon: '🎄', price: 270, img: './assets/cats/stella/stella_xmas.webp?v=197',      desc: 'Сливовый вязаный колпак волшебницы в золотых звёздах с кремовым помпоном.' },
+    { id: 'stella_bow',       catId: 'stella', group: 'classic',   name: 'Шёлковый звёздный бантик',    icon: '🎀', price: 170, img: './assets/cats/stella/stella_bow.webp?v=197',       desc: 'Нежный сиренево-розовый шёлковый бант с золотой звёздочкой у ушка.' },
 
     // --- Матча (miso) ---
-    { id: 'miso_lily',        catId: 'miso',   group: 'signature', name: 'Кувшинка с ромашкой',         icon: '🪷', price: 220, img: './assets/cats/miso/miso_lily.webp?v=195',        desc: 'Листочек кувшинки с белой ромашкой прямо на макушке его лягушачьего капюшона.' },
-    { id: 'miso_bow',         catId: 'miso',   group: 'signature', name: 'Чайный бантик матча',         icon: '🍵', price: 210, img: './assets/cats/miso/miso_bow.webp?v=195',         desc: 'Шалфейно-кремовый бант с золотым чайным листочком у ушка.' },
-    { id: 'miso_xmas',        catId: 'miso',   group: 'holiday',   name: 'Зимний капюшон с бубенцом',   icon: '🎄', price: 250, img: './assets/cats/miso/miso_xmas.webp?v=195',        desc: 'Хвойно-зелёный вязаный зимний капюшон с ягодками и золотым колокольчиком.' },
-    { id: 'miso_straw',       catId: 'miso',   group: 'classic',   name: 'Чайная соломенная шляпка',    icon: '👒', price: 210, img: './assets/cats/miso/miso_straw.webp?v=195',       desc: 'Плетёная садовая шляпка с шалфейной лентой для чаепитий на солнышке.' },
+    { id: 'miso_lily',        catId: 'miso',   group: 'signature', name: 'Кувшинка с ромашкой',         icon: '🪷', price: 220, img: './assets/cats/miso/miso_lily.webp?v=197',        desc: 'Листочек кувшинки с белой ромашкой прямо на макушке его лягушачьего капюшона.' },
+    { id: 'miso_bow',         catId: 'miso',   group: 'signature', name: 'Чайный бантик матча',         icon: '🍵', price: 210, img: './assets/cats/miso/miso_bow.webp?v=197',         desc: 'Шалфейно-кремовый бант с золотым чайным листочком у ушка.' },
+    { id: 'miso_xmas',        catId: 'miso',   group: 'holiday',   name: 'Зимний капюшон с бубенцом',   icon: '🎄', price: 250, img: './assets/cats/miso/miso_xmas.webp?v=197',        desc: 'Хвойно-зелёный вязаный зимний капюшон с ягодками и золотым колокольчиком.' },
+    { id: 'miso_straw',       catId: 'miso',   group: 'classic',   name: 'Чайная соломенная шляпка',    icon: '👒', price: 210, img: './assets/cats/miso/miso_straw.webp?v=197',       desc: 'Плетёная садовая шляпка с шалфейной лентой для чаепитий на солнышке.' },
 
     // --- Облачко (cloud) ---
-    { id: 'cloud_nightcap',   catId: 'cloud',  group: 'signature', name: 'Облачный колпачок для сна',   icon: '☁️', price: 240, img: './assets/cats/cloud/cloud_nightcap.webp?v=195',   desc: 'Мягкий голубой вязаный колпачок с пушистым помпоном-облачком для сладкой сони.' },
-    { id: 'cloud_sakura',     catId: 'cloud',  group: 'signature', name: 'Веточка сакуры и звёзд',      icon: '🌸', price: 260, img: './assets/cats/cloud/cloud_sakura.webp?v=195',     desc: 'Хрупкая веточка цветущей сакуры с золотыми звёздочками у её ушка.' },
-    { id: 'cloud_xmas',       catId: 'cloud',  group: 'holiday',   name: 'Снежный зимний чепчик',       icon: '🎄', price: 260, img: './assets/cats/cloud/cloud_xmas.webp?v=195',       desc: 'Пушистый бело-голубой зимний чепчик со снежинкой и красной ленточкой.' },
-    { id: 'cloud_tiara',      catId: 'cloud',  group: 'classic',   name: 'Жемчужная мини-корона',       icon: '👑', price: 240, img: './assets/cats/cloud/cloud_tiara.webp?v=195',      desc: 'Миниатюрная золотая корона с жемчужинками между пушистыми ушками.' },
+    { id: 'cloud_nightcap',   catId: 'cloud',  group: 'signature', name: 'Облачный колпачок для сна',   icon: '☁️', price: 240, img: './assets/cats/cloud/cloud_nightcap.webp?v=197',   desc: 'Мягкий голубой вязаный колпачок с пушистым помпоном-облачком для сладкой сони.' },
+    { id: 'cloud_sakura',     catId: 'cloud',  group: 'signature', name: 'Веточка сакуры и звёзд',      icon: '🌸', price: 260, img: './assets/cats/cloud/cloud_sakura.webp?v=197',     desc: 'Хрупкая веточка цветущей сакуры с золотыми звёздочками у её ушка.' },
+    { id: 'cloud_xmas',       catId: 'cloud',  group: 'holiday',   name: 'Снежный зимний чепчик',       icon: '🎄', price: 260, img: './assets/cats/cloud/cloud_xmas.webp?v=197',       desc: 'Пушистый бело-голубой зимний чепчик со снежинкой и красной ленточкой.' },
+    { id: 'cloud_tiara',      catId: 'cloud',  group: 'classic',   name: 'Жемчужная мини-корона',       icon: '👑', price: 240, img: './assets/cats/cloud/cloud_tiara.webp?v=197',      desc: 'Миниатюрная золотая корона с жемчужинками между пушистыми ушками.' },
 
     // --- Шмелик (bumble) ---
-    { id: 'bumble_antennae',  catId: 'bumble', group: 'signature', name: 'Усики весёлого шмелика',      icon: '🐝', price: 250, img: './assets/cats/bumble/bumble_antennae.webp?v=195',  desc: 'Пушистые усики-помпоны на ободке — идеальная пара к медовому воротничку.' },
-    { id: 'bumble_bow',       catId: 'bumble', group: 'signature', name: 'Медовый бантик с лимончиком', icon: '🍋', price: 230, img: './assets/cats/bumble/bumble_bow.webp?v=195',       desc: 'Солнечный бантик в медовую клеточку с цветком лимона у ушка.' },
-    { id: 'bumble_xmas',      catId: 'bumble', group: 'holiday',   name: 'Праздничный медовый колпачок',icon: '🎄', price: 260, img: './assets/cats/bumble/bumble_xmas.webp?v=195',      desc: 'Уютный ягодный новогодний колпак с кремовым помпоном набекрень.' },
-    { id: 'bumble_crown',     catId: 'bumble', group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 200, img: './assets/cats/bumble/bumble_crown.webp?v=195',     desc: 'Солнечный веночек из полевых ромашек вокруг рыжих ушек.' }
+    { id: 'bumble_antennae',  catId: 'bumble', group: 'signature', name: 'Усики весёлого шмелика',      icon: '🐝', price: 250, img: './assets/cats/bumble/bumble_antennae.webp?v=197',  desc: 'Пушистые усики-помпоны на ободке — идеальная пара к медовому воротничку.' },
+    { id: 'bumble_bow',       catId: 'bumble', group: 'signature', name: 'Медовый бантик с лимончиком', icon: '🍋', price: 230, img: './assets/cats/bumble/bumble_bow.webp?v=197',       desc: 'Солнечный бантик в медовую клеточку с цветком лимона у ушка.' },
+    { id: 'bumble_xmas',      catId: 'bumble', group: 'holiday',   name: 'Праздничный медовый колпачок',icon: '🎄', price: 260, img: './assets/cats/bumble/bumble_xmas.webp?v=197',      desc: 'Уютный ягодный новогодний колпак с кремовым помпоном набекрень.' },
+    { id: 'bumble_crown',     catId: 'bumble', group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 200, img: './assets/cats/bumble/bumble_crown.webp?v=197',     desc: 'Солнечный веночек из полевых ромашек вокруг рыжих ушек.' },
+
+    // --- Клевер ---
+    { id: 'clover_sweater', catId: 'clover', group: 'signature', name: 'Свитер садового везунчика', icon: '🧶', price: 280, img: './assets/cats/clover/clover_sweater.webp?v=197', desc: 'Зелёный вязаный свитер с узором и тёплая шапочка с помпоном, связанные на удачу.' },
+    { id: 'clover_wreath', catId: 'clover', group: 'signature', name: 'Венок из белого клевера', icon: '🍀', price: 220, img: './assets/cats/clover/clover_wreath.webp?v=197', desc: 'Венок из белых цветков клевера, который он собрал сам.' },
+    { id: 'clover_xmas', catId: 'clover', group: 'holiday', name: 'Зелёная шапка с помпоном', icon: '🎄', price: 250, img: './assets/cats/clover/clover_xmas.webp?v=197', desc: 'Вязаная зелёная шапка с кремовым помпоном для зимних прогулок.' },
+    { id: 'clover_straw', catId: 'clover', group: 'classic', name: 'Шляпка для пикника', icon: '👒', price: 210, img: './assets/cats/clover/clover_straw.webp?v=197', desc: 'Лёгкая соломенная шляпка для тёплых полян.' },
+    { id: 'clover_crown', catId: 'clover', group: 'classic', name: 'Корона счастливчика', icon: '👑', price: 240, img: './assets/cats/clover/clover_crown.webp?v=197', desc: 'Маленькая золотая корона для того, кому всегда везёт.' },
+
+    // --- Ежевичка ---
+    { id: 'berry_cape', catId: 'berry', group: 'signature', name: 'Ягодная накидка с бантом', icon: '🧣', price: 290, img: './assets/cats/berry/berry_cape.webp?v=197', desc: 'Бордовая накидка с кремовым мехом, бантом и золотым колокольчиком.' },
+    { id: 'berry_wreath', catId: 'berry', group: 'signature', name: 'Венок из ежевичных листьев', icon: '🌿', price: 220, img: './assets/cats/berry/berry_wreath.webp?v=197', desc: 'Тонкий венок из листьев ежевики с её любимой грядки.' },
+    { id: 'berry_xmas', catId: 'berry', group: 'holiday', name: 'Сиреневая зимняя шапка', icon: '🎄', price: 260, img: './assets/cats/berry/berry_xmas.webp?v=197', desc: 'Сиреневая вязаная шапка с кремовым помпоном в тон шёрстке.' },
+    { id: 'berry_straw', catId: 'berry', group: 'classic', name: 'Шляпка ягодницы', icon: '👒', price: 210, img: './assets/cats/berry/berry_straw.webp?v=197', desc: 'Соломенная шляпка, в которой удобно собирать ягоды.' },
+    { id: 'berry_crown', catId: 'berry', group: 'classic', name: 'Корона ягодной принцессы', icon: '👑', price: 240, img: './assets/cats/berry/berry_crown.webp?v=197', desc: 'Маленькая золотая корона для сиреневой принцессы.' },
+
+    // --- Клёник ---
+    { id: 'maple_sweater', catId: 'maple', group: 'signature', name: 'Свитер со снежинками и рожками', icon: '🦌', price: 290, img: './assets/cats/maple/maple_sweater.webp?v=197', desc: 'Кремовый свитер с красными снежинками и ободок с оленьими рожками.' },
+    { id: 'maple_wreath', catId: 'maple', group: 'signature', name: 'Венок из осенних листьев', icon: '🍁', price: 220, img: './assets/cats/maple/maple_wreath.webp?v=197', desc: 'Венок из рыжих и золотых листьев, собранных в саду.' },
+    { id: 'maple_xmas', catId: 'maple', group: 'holiday', name: 'Рыжая зимняя шапка', icon: '🎄', price: 250, img: './assets/cats/maple/maple_xmas.webp?v=197', desc: 'Тёплая рыжая вязаная шапка с кремовым помпоном.' },
+    { id: 'maple_straw', catId: 'maple', group: 'classic', name: 'Шляпка прогулок по саду', icon: '👒', price: 210, img: './assets/cats/maple/maple_straw.webp?v=197', desc: 'Соломенная шляпка для долгих прогулок по листве.' },
+    { id: 'maple_crown', catId: 'maple', group: 'classic', name: 'Корона осеннего короля', icon: '👑', price: 240, img: './assets/cats/maple/maple_crown.webp?v=197', desc: 'Маленькая золотая корона короля листопада.' }
   ];
 
   function getCatAccessoryById(accId) {
@@ -1582,21 +1604,21 @@
 
   // Picture width relative to the cat place, per pose
   const CAT_ART = {
-    baron: {walk1: 1.488, walk2: 1.467, stretch: 1.424, wash: 1.076, loaf: 1.433, play: 1.565, sit: 1.05, baron_cap: 1.037, baron_crown: 1.042, baron_tophat: 1.05, baron_xmas: 1.046, sad: 1.054, sleep: 1.237},
-    berry: {walk1: 1.486, walk2: 1.507, stretch: 1.437, wash: 1.09, loaf: 1.462, play: 1.557, sit: 1.072, sad: 1.064, sleep: 1.24},
-    bumble: {walk1: 1.511, walk2: 1.481, stretch: 1.468, wash: 1.233, loaf: 1.433, play: 1.638, sit: 0.97, bumble_antennae: 0.97, bumble_bow: 0.975, bumble_crown: 0.995, bumble_xmas: 0.975, sad: 0.995, sleep: 1.22},
-    cloud: {walk1: 1.458, walk2: 1.516, stretch: 1.366, wash: 1.109, loaf: 1.553, play: 1.599, sit: 1.119, cloud_nightcap: 1.078, cloud_sakura: 1.069, cloud_tiara: 1.069, cloud_xmas: 1.057, sad: 1.107, sleep: 1.268},
-    clover: {sit: 1.109, sad: 1.134, sleep: 1.262},
-    duos: {baron_muffin: {together: 1.792, sleep: 1.802}, minty_mochi: {together: 2.057, sleep: 1.891}, peach_zefir: {together: 1.932, sleep: 1.877}, stella_cloud: {together: 1.649, sleep: 1.568}},
-    maple: {walk1: 1.454, walk2: 1.53, stretch: 1.429, wash: 1.132, loaf: 1.441, play: 1.543},
-    minty: {walk1: 1.552, walk2: 1.587, stretch: 1.415, wash: 1.174, loaf: 1.459, play: 1.56, sit: 1.057, minty_berry: 1.082, minty_bow: 1.057, minty_sunflower: 1.073, minty_xmas: 1.057, sad: 1.053, sleep: 1.259},
-    miso: {walk1: 1.449, walk2: 1.466, stretch: 1.4, wash: 1.068, loaf: 1.371, play: 1.47, sit: 1.024, miso_bow: 1.037, miso_lily: 1.045, miso_straw: 1.069, miso_xmas: 1.049, sad: 1.049, sleep: 1.196},
-    mochi: {walk1: 1.481, walk2: 1.521, stretch: 1.468, wash: 1.146, loaf: 1.464, play: 1.649, sit: 1.033, mochi_bow: 1.037, mochi_hydrangea: 1.033, mochi_tiara: 1.037, mochi_xmas: 1.033, sad: 1.037, sleep: 1.17},
-    muffin: {walk1: 1.512, walk2: 1.53, stretch: 1.446, wash: 1.134, loaf: 1.464, play: 1.705, sit: 1.072, muffin_chef: 1.068, muffin_straw: 1.111, muffin_tulip: 1.072, muffin_xmas: 1.072, sad: 1.068, sleep: 1.255},
-    noir: {walk1: 1.458, walk2: 1.458, stretch: 1.399, wash: 1.089, loaf: 1.357, play: 1.607, sit: 1.048, noir_badge: 1.048, noir_beret: 1.048, noir_deerstalker: 1.048, noir_xmas: 1.048, sad: 1.048, sleep: 1.221},
-    peach: {walk1: 1.551, walk2: 1.537, stretch: 1.49, wash: 1.241, loaf: 1.498, play: 1.611, sit: 1.082, peach_bow: 1.143, peach_starfish: 1.139, peach_wreath: 1.152, peach_xmas: 1.134, sad: 1.134, sleep: 1.281},
-    stella: {walk1: 1.47, walk2: 1.491, stretch: 1.374, wash: 1.035, loaf: 1.441, play: 1.567, sit: 0.981, stella_bow: 0.946, stella_crystal: 0.942, stella_moon: 0.977, stella_xmas: 0.942, sad: 0.996, sleep: 1.152},
-    yuzu: {walk1: 1.507, walk2: 1.511, stretch: 1.489, wash: 1.129, loaf: 1.359, play: 1.568, sit: 1.003, yuzu_beret: 0.998, yuzu_crown: 1.003, yuzu_halo: 0.994, yuzu_xmas: 1.003, sad: 1.011, sleep: 1.22},
+    baron: {walk1: 1.488, walk2: 1.467, stretch: 1.424, wash: 1.076, loaf: 1.433, play: 1.565, sit: 1.05, baron_cap: 1.037, baron_crown: 1.042, baron_tophat: 1.05, baron_xmas: 1.046, sad: 1.054, sleep: 1.237, 'baron_cap-walk1':1.843, 'baron_cap-walk2':1.82, 'baron_cap-stretch':1.768, 'baron_cap-wash':1.339, 'baron_cap-loaf':1.786, 'baron_cap-play':1.946, 'baron_cap-sleep':1.814, 'baron_cap-sad':1.202, 'baron_crown-walk1':1.514, 'baron_crown-walk2':1.576, 'baron_crown-stretch':1.436, 'baron_crown-wash':1.176, 'baron_crown-loaf':1.467, 'baron_crown-play':1.758, 'baron_crown-sleep':1.535, 'baron_crown-sad':1.098, 'baron_tophat-walk1':1.871, 'baron_tophat-walk2':1.842, 'baron_tophat-stretch':1.79, 'baron_tophat-wash':1.356, 'baron_tophat-loaf':1.808, 'baron_tophat-play':1.964, 'baron_tophat-sleep':1.825, 'baron_tophat-sad':1.332, 'baron_xmas-walk1':1.601, 'baron_xmas-walk2':1.679, 'baron_xmas-stretch':1.551, 'baron_xmas-wash':1.195, 'baron_xmas-loaf':1.546, 'baron_xmas-play':1.785, 'baron_xmas-sleep':1.529, 'baron_xmas-sad':1.118},
+    berry: {walk1: 1.486, walk2: 1.507, stretch: 1.437, wash: 1.09, loaf: 1.462, play: 1.557, sit: 1.072, sad: 1.064, sleep: 1.24, berry_wreath: 1.08, berry_crown: 1.076, berry_straw: 1.1, berry_xmas: 1.064, 'berry_cape-walk1':1.845, 'berry_cape-walk2':1.879, 'berry_cape-stretch':1.79, 'berry_cape-wash':1.356, 'berry_cape-loaf':1.818, 'berry_cape-play':1.934, 'berry_cape-sleep':1.712, 'berry_cape-sad':1.156, berry_cape: 1.089, 'berry_crown-walk1':1.61, 'berry_crown-walk2':1.688, 'berry_crown-stretch':1.494, 'berry_crown-wash':1.174, 'berry_crown-loaf':1.494, 'berry_crown-play':1.693, 'berry_crown-sleep':1.51, 'berry_crown-sad':0.965, 'berry_straw-walk1':1.721, 'berry_straw-walk2':1.626, 'berry_straw-stretch':1.463, 'berry_straw-wash':1.2, 'berry_straw-loaf':1.537, 'berry_straw-play':1.71, 'berry_straw-sleep':1.526, 'berry_straw-sad':1.147, 'berry_wreath-walk1':1.774, 'berry_wreath-walk2':1.7, 'berry_wreath-stretch':1.705, 'berry_wreath-wash':1.292, 'berry_wreath-loaf':1.748, 'berry_wreath-play':1.891, 'berry_wreath-sleep':1.705, 'berry_wreath-sad':1.149, 'berry_xmas-walk1':1.634, 'berry_xmas-walk2':1.671, 'berry_xmas-stretch':1.511, 'berry_xmas-wash':1.116, 'berry_xmas-loaf':1.474, 'berry_xmas-play':1.693, 'berry_xmas-sleep':1.565, 'berry_xmas-sad':1.164},
+    bumble: {walk1: 1.511, walk2: 1.481, stretch: 1.468, wash: 1.233, loaf: 1.433, play: 1.638, sit: 0.97, bumble_antennae: 0.97, bumble_bow: 0.975, bumble_crown: 0.995, bumble_xmas: 0.975, sad: 0.995, sleep: 1.22, 'bumble_antennae-walk1':1.858, 'bumble_antennae-walk2':1.823, 'bumble_antennae-stretch':1.806, 'bumble_antennae-wash':1.51, 'bumble_antennae-loaf':1.765, 'bumble_antennae-play':2.008, 'bumble_antennae-sleep':1.777, 'bumble_antennae-sad':1.186, 'bumble_bow-walk1':1.563, 'bumble_bow-walk2':1.63, 'bumble_bow-stretch':1.46, 'bumble_bow-wash':1.157, 'bumble_bow-loaf':1.404, 'bumble_bow-play':1.702, 'bumble_bow-sleep':1.471, 'bumble_bow-sad':1.121, 'bumble_crown-walk1':1.79, 'bumble_crown-walk2':1.801, 'bumble_crown-stretch':1.74, 'bumble_crown-wash':1.451, 'bumble_crown-loaf':1.751, 'bumble_crown-play':1.94, 'bumble_crown-sleep':1.734, 'bumble_crown-sad':1.14, 'bumble_xmas-walk1':1.853, 'bumble_xmas-walk2':1.819, 'bumble_xmas-stretch':1.807, 'bumble_xmas-wash':1.517, 'bumble_xmas-loaf':1.767, 'bumble_xmas-play':2.01, 'bumble_xmas-sleep':1.772, 'bumble_xmas-sad':1.21},
+    cloud: {walk1: 1.458, walk2: 1.516, stretch: 1.366, wash: 1.109, loaf: 1.553, play: 1.599, sit: 1.119, cloud_nightcap: 1.078, cloud_sakura: 1.069, cloud_tiara: 1.069, cloud_xmas: 1.057, sad: 1.107, sleep: 1.268, 'cloud_nightcap-walk1':1.69, 'cloud_nightcap-walk2':1.728, 'cloud_nightcap-stretch':1.468, 'cloud_nightcap-wash':1.203, 'cloud_nightcap-loaf':1.506, 'cloud_nightcap-play':1.745, 'cloud_nightcap-sleep':1.512, 'cloud_nightcap-sad':1.219, 'cloud_sakura-walk1':1.559, 'cloud_sakura-walk2':1.626, 'cloud_sakura-stretch':1.44, 'cloud_sakura-wash':1.176, 'cloud_sakura-loaf':1.512, 'cloud_sakura-play':1.647, 'cloud_sakura-sleep':1.471, 'cloud_sakura-sad':1.14, 'cloud_tiara-walk1':1.756, 'cloud_tiara-walk2':1.828, 'cloud_tiara-stretch':1.694, 'cloud_tiara-wash':1.349, 'cloud_tiara-loaf':1.828, 'cloud_tiara-play':1.934, 'cloud_tiara-sleep':1.627, 'cloud_tiara-sad':1.198, 'cloud_xmas-walk1':1.709, 'cloud_xmas-walk2':1.78, 'cloud_xmas-stretch':1.65, 'cloud_xmas-wash':1.308, 'cloud_xmas-loaf':1.775, 'cloud_xmas-play':1.878, 'cloud_xmas-sleep':1.617, 'cloud_xmas-sad':1.123},
+    clover: {sit: 1.109, sad: 1.134, sleep: 1.262, walk1: 1.437, walk2: 1.458, stretch: 1.361, wash: 1.15, loaf: 1.466, play: 1.534, clover_wreath: 1.113, clover_crown: 1.109, clover_straw: 1.143, clover_xmas: 1.109, 'clover_crown-walk1':1.77, 'clover_crown-walk2':1.798, 'clover_crown-stretch':1.675, 'clover_crown-wash':1.416, 'clover_crown-loaf':1.81, 'clover_crown-play':1.86, 'clover_crown-sleep':1.658, 'clover_crown-sad':1.242, 'clover_straw-walk1':1.793, 'clover_straw-walk2':1.81, 'clover_straw-stretch':1.67, 'clover_straw-wash':1.412, 'clover_straw-loaf':1.86, 'clover_straw-play':1.939, 'clover_straw-sleep':1.754, 'clover_straw-sad':1.289, 'clover_sweater-walk1':1.695, 'clover_sweater-walk2':1.729, 'clover_sweater-stretch':1.604, 'clover_sweater-wash':1.331, 'clover_sweater-loaf':1.706, 'clover_sweater-play':1.758, 'clover_sweater-sleep':1.655, 'clover_sweater-sad':1.194, clover_sweater: 1.115, 'clover_wreath-walk1':1.664, 'clover_wreath-walk2':1.696, 'clover_wreath-stretch':1.574, 'clover_wreath-wash':1.331, 'clover_wreath-loaf':1.706, 'clover_wreath-play':1.764, 'clover_wreath-sleep':1.69, 'clover_wreath-sad':1.204, 'clover_xmas-walk1':1.573, 'clover_xmas-walk2':1.562, 'clover_xmas-stretch':1.419, 'clover_xmas-wash':1.122, 'clover_xmas-loaf':1.425, 'clover_xmas-play':1.727, 'clover_xmas-sleep':1.546, 'clover_xmas-sad':1.084},
+    duos: {baron_muffin: {together: 1.792, sleep: 1.802}, minty_mochi: {together: 2.057, sleep: 1.891}, peach_zefir: {together: 1.932, sleep: 1.877}, stella_cloud: {together: 1.649, sleep: 1.568}, maple_muffin: {together: 1.978, sleep: 1.993}, miso_bumble: {together: 1.962, sleep: 1.958}, noir_yuzu: {together: 1.558, sleep: 1.535}, berry_stella: {together: 1.661, sleep: 1.655}, clover_bumble: {together: 1.904, sleep: 1.897}},
+    maple: {walk1: 1.454, walk2: 1.53, stretch: 1.429, wash: 1.132, loaf: 1.441, play: 1.543, sit: 1.054, maple_wreath: 1.054, maple_crown: 1.054, maple_straw: 1.093, maple_xmas: 1.05, sad: 1.071, sleep: 1.246, 'maple_crown-walk1':1.543, 'maple_crown-walk2':1.617, 'maple_crown-stretch':1.512, 'maple_crown-wash':1.197, 'maple_crown-loaf':1.527, 'maple_crown-play':1.638, 'maple_crown-sleep':1.506, 'maple_crown-sad':1.139, 'maple_straw-walk1':1.766, 'maple_straw-walk2':1.859, 'maple_straw-stretch':1.701, 'maple_straw-wash':1.449, 'maple_straw-loaf':1.766, 'maple_straw-play':1.909, 'maple_straw-sleep':1.723, 'maple_straw-sad':1.143, 'maple_sweater-walk1':1.646, 'maple_sweater-walk2':1.726, 'maple_sweater-stretch':1.618, 'maple_sweater-wash':1.28, 'maple_sweater-loaf':1.629, 'maple_sweater-play':1.749, 'maple_sweater-sleep':1.629, 'maple_sweater-sad':1.212, maple_sweater: 1.115, 'maple_wreath-walk1':1.497, 'maple_wreath-walk2':1.569, 'maple_wreath-stretch':1.466, 'maple_wreath-wash':1.179, 'maple_wreath-loaf':1.482, 'maple_wreath-play':1.589, 'maple_wreath-sleep':1.456, 'maple_wreath-sad':1.128, 'maple_xmas-walk1':1.486, 'maple_xmas-walk2':1.549, 'maple_xmas-stretch':1.412, 'maple_xmas-wash':1.123, 'maple_xmas-loaf':1.444, 'maple_xmas-play':1.648, 'maple_xmas-sleep':1.512, 'maple_xmas-sad':1.05},
+    minty: {walk1: 1.552, walk2: 1.587, stretch: 1.415, wash: 1.174, loaf: 1.459, play: 1.56, sit: 1.057, minty_berry: 1.082, minty_bow: 1.057, minty_sunflower: 1.073, minty_xmas: 1.057, sad: 1.053, sleep: 1.259, 'minty_berry-walk1':1.721, 'minty_berry-walk2':1.758, 'minty_berry-stretch':1.568, 'minty_berry-wash':1.325, 'minty_berry-loaf':1.652, 'minty_berry-play':1.758, 'minty_berry-sleep':1.673, 'minty_berry-sad':1.198, 'minty_bow-walk1':1.807, 'minty_bow-walk2':1.851, 'minty_bow-stretch':1.656, 'minty_bow-wash':1.373, 'minty_bow-loaf':1.707, 'minty_bow-play':1.823, 'minty_bow-sleep':1.684, 'minty_bow-sad':1.223, 'minty_sunflower-walk1':1.765, 'minty_sunflower-walk2':1.803, 'minty_sunflower-stretch':1.603, 'minty_sunflower-wash':1.355, 'minty_sunflower-loaf':1.678, 'minty_sunflower-play':1.786, 'minty_sunflower-sleep':1.657, 'minty_sunflower-sad':1.171, 'minty_xmas-walk1':1.624, 'minty_xmas-walk2':1.771, 'minty_xmas-stretch':1.55, 'minty_xmas-wash':1.135, 'minty_xmas-loaf':1.414, 'minty_xmas-play':2.027, 'minty_xmas-sleep':1.561, 'minty_xmas-sad':1.135},
+    miso: {walk1: 1.449, walk2: 1.466, stretch: 1.4, wash: 1.068, loaf: 1.371, play: 1.47, sit: 1.024, miso_bow: 1.037, miso_lily: 1.045, miso_straw: 1.069, miso_xmas: 1.049, sad: 1.049, sleep: 1.196, 'miso_bow-walk1':1.601, 'miso_bow-walk2':1.601, 'miso_bow-stretch':1.429, 'miso_bow-wash':1.19, 'miso_bow-loaf':1.393, 'miso_bow-play':1.677, 'miso_bow-sleep':1.449, 'miso_bow-sad':1.089, 'miso_lily-walk1':1.795, 'miso_lily-walk2':1.79, 'miso_lily-stretch':1.74, 'miso_lily-wash':1.317, 'miso_lily-loaf':1.706, 'miso_lily-play':1.812, 'miso_lily-sleep':1.528, 'miso_lily-sad':1.2, 'miso_straw-walk1':1.859, 'miso_straw-walk2':1.893, 'miso_straw-stretch':1.737, 'miso_straw-wash':1.392, 'miso_straw-loaf':1.743, 'miso_straw-play':1.865, 'miso_straw-sleep':1.665, 'miso_straw-sad':1.18, 'miso_xmas-walk1':1.788, 'miso_xmas-walk2':1.81, 'miso_xmas-stretch':1.733, 'miso_xmas-wash':1.318, 'miso_xmas-loaf':1.694, 'miso_xmas-play':1.81, 'miso_xmas-sleep':1.694, 'miso_xmas-sad':1.268},
+    mochi: {walk1: 1.481, walk2: 1.521, stretch: 1.468, wash: 1.146, loaf: 1.464, play: 1.649, sit: 1.033, mochi_bow: 1.037, mochi_hydrangea: 1.033, mochi_tiara: 1.037, mochi_xmas: 1.033, sad: 1.037, sleep: 1.17, 'mochi_bow-walk1':1.58, 'mochi_bow-walk2':1.59, 'mochi_bow-stretch':1.491, 'mochi_bow-wash':1.142, 'mochi_bow-loaf':1.491, 'mochi_bow-play':1.694, 'mochi_bow-sleep':1.522, 'mochi_bow-sad':1.105, 'mochi_hydrangea-walk1':1.581, 'mochi_hydrangea-walk2':1.618, 'mochi_hydrangea-stretch':1.465, 'mochi_hydrangea-wash':1.145, 'mochi_hydrangea-loaf':1.507, 'mochi_hydrangea-play':1.77, 'mochi_hydrangea-sleep':1.476, 'mochi_hydrangea-sad':1.045, 'mochi_tiara-walk1':1.867, 'mochi_tiara-walk2':1.921, 'mochi_tiara-stretch':1.849, 'mochi_tiara-wash':1.447, 'mochi_tiara-loaf':1.843, 'mochi_tiara-play':2.078, 'mochi_tiara-sleep':1.717, 'mochi_tiara-sad':1.135, 'mochi_xmas-walk1':1.788, 'mochi_xmas-walk2':1.84, 'mochi_xmas-stretch':1.771, 'mochi_xmas-wash':1.38, 'mochi_xmas-loaf':1.771, 'mochi_xmas-play':1.989, 'mochi_xmas-sleep':1.708, 'mochi_xmas-sad':1.138},
+    muffin: {walk1: 1.512, walk2: 1.53, stretch: 1.446, wash: 1.134, loaf: 1.464, play: 1.705, sit: 1.072, muffin_chef: 1.068, muffin_straw: 1.111, muffin_tulip: 1.072, muffin_xmas: 1.072, sad: 1.068, sleep: 1.255, 'muffin_chef-walk1':1.715, 'muffin_chef-walk2':1.751, 'muffin_chef-stretch':1.648, 'muffin_chef-wash':1.265, 'muffin_chef-loaf':1.66, 'muffin_chef-play':1.952, 'muffin_chef-sleep':1.709, 'muffin_chef-sad':0.973, 'muffin_straw-walk1':1.831, 'muffin_straw-walk2':1.859, 'muffin_straw-stretch':1.702, 'muffin_straw-wash':1.383, 'muffin_straw-loaf':1.825, 'muffin_straw-play':2.111, 'muffin_straw-sleep':1.741, 'muffin_straw-sad':1.243, 'muffin_tulip-walk1':1.646, 'muffin_tulip-walk2':1.613, 'muffin_tulip-stretch':1.712, 'muffin_tulip-wash':1.156, 'muffin_tulip-loaf':1.514, 'muffin_tulip-play':1.822, 'muffin_tulip-sleep':1.519, 'muffin_tulip-sad':1.007, 'muffin_xmas-walk1':1.662, 'muffin_xmas-walk2':1.714, 'muffin_xmas-stretch':1.639, 'muffin_xmas-wash':1.179, 'muffin_xmas-loaf':1.478, 'muffin_xmas-play':1.863, 'muffin_xmas-sleep':1.564, 'muffin_xmas-sad':1.139},
+    noir: {walk1: 1.458, walk2: 1.458, stretch: 1.399, wash: 1.089, loaf: 1.357, play: 1.607, sit: 1.048, noir_badge: 1.048, noir_beret: 1.048, noir_deerstalker: 1.048, noir_xmas: 1.048, sad: 1.048, sleep: 1.221, 'noir_beret-walk1':1.832, 'noir_beret-walk2':1.826, 'noir_beret-stretch':1.757, 'noir_beret-wash':1.371, 'noir_beret-loaf':1.699, 'noir_beret-play':2.016, 'noir_beret-sleep':1.705, 'noir_beret-sad':1.118, 'noir_xmas-walk1':1.872, 'noir_xmas-walk2':1.872, 'noir_xmas-stretch':1.795, 'noir_xmas-wash':1.395, 'noir_xmas-loaf':1.736, 'noir_xmas-play':2.06, 'noir_xmas-sleep':1.754, 'noir_xmas-sad':1.224, 'noir_badge-walk1':1.535, 'noir_badge-walk2':1.572, 'noir_badge-stretch':1.446, 'noir_badge-wash':1.215, 'noir_badge-loaf':1.435, 'noir_badge-play':1.588, 'noir_badge-sleep':1.514, 'noir_badge-sad':1.109, 'noir_deerstalker-walk1':1.766, 'noir_deerstalker-walk2':1.766, 'noir_deerstalker-stretch':1.694, 'noir_deerstalker-wash':1.316, 'noir_deerstalker-loaf':1.644, 'noir_deerstalker-play':1.944, 'noir_deerstalker-sleep':1.672, 'noir_deerstalker-sad':1.155},
+    peach: {walk1: 1.551, walk2: 1.537, stretch: 1.49, wash: 1.241, loaf: 1.498, play: 1.611, sit: 1.082, peach_bow: 1.143, peach_starfish: 1.139, peach_wreath: 1.152, peach_xmas: 1.134, sad: 1.134, sleep: 1.281, 'peach_bow-walk1':1.737, 'peach_bow-walk2':1.726, 'peach_bow-stretch':1.673, 'peach_bow-wash':1.398, 'peach_bow-loaf':1.689, 'peach_bow-play':1.79, 'peach_bow-sleep':1.647, 'peach_bow-sad':1.25, 'peach_starfish-walk1':1.974, 'peach_starfish-walk2':1.962, 'peach_starfish-stretch':1.907, 'peach_starfish-wash':1.589, 'peach_starfish-loaf':1.919, 'peach_starfish-play':2.1, 'peach_starfish-sleep':1.715, 'peach_starfish-sad':1.252, 'peach_wreath-walk1':1.77, 'peach_wreath-walk2':1.764, 'peach_wreath-stretch':1.705, 'peach_wreath-wash':1.424, 'peach_wreath-loaf':1.721, 'peach_wreath-play':1.861, 'peach_wreath-sleep':1.581, 'peach_wreath-sad':1.246, 'peach_xmas-walk1':1.882, 'peach_xmas-walk2':1.865, 'peach_xmas-stretch':1.813, 'peach_xmas-wash':1.51, 'peach_xmas-loaf':1.83, 'peach_xmas-play':1.933, 'peach_xmas-sleep':1.722, 'peach_xmas-sad':1.195},
+    stella: {walk1: 1.47, walk2: 1.491, stretch: 1.374, wash: 1.035, loaf: 1.441, play: 1.567, sit: 0.981, stella_bow: 0.946, stella_crystal: 0.942, stella_moon: 0.977, stella_xmas: 0.942, sad: 0.996, sleep: 1.152, 'stella_moon-walk1':1.478, 'stella_moon-walk2':1.463, 'stella_moon-stretch':1.377, 'stella_moon-wash':1.053, 'stella_moon-loaf':1.357, 'stella_moon-play':1.6, 'stella_moon-sleep':1.382, 'stella_moon-sad':1.068, 'stella_xmas-walk1':1.518, 'stella_xmas-walk2':1.543, 'stella_xmas-stretch':1.533, 'stella_xmas-wash':1.139, 'stella_xmas-loaf':1.528, 'stella_xmas-play':1.675, 'stella_xmas-sleep':1.457, 'stella_xmas-sad':1.083},
+    yuzu: {walk1: 1.507, walk2: 1.511, stretch: 1.489, wash: 1.129, loaf: 1.359, play: 1.568, sit: 1.003, yuzu_beret: 0.998, yuzu_crown: 1.003, yuzu_halo: 0.994, yuzu_xmas: 1.003, sad: 1.011, sleep: 1.22, 'yuzu_beret-walk1':1.545, 'yuzu_beret-walk2':1.611, 'yuzu_beret-stretch':1.392, 'yuzu_beret-wash':1.128, 'yuzu_beret-loaf':1.331, 'yuzu_beret-play':1.687, 'yuzu_beret-sleep':1.408, 'yuzu_beret-sad':1.103, 'yuzu_crown-walk1':1.538, 'yuzu_crown-walk2':1.548, 'yuzu_crown-stretch':1.416, 'yuzu_crown-wash':1.091, 'yuzu_crown-loaf':1.386, 'yuzu_crown-play':1.69, 'yuzu_crown-sleep':1.416, 'yuzu_crown-sad':1.076, 'yuzu_halo-walk1':1.752, 'yuzu_halo-walk2':1.757, 'yuzu_halo-stretch':1.735, 'yuzu_halo-wash':1.287, 'yuzu_halo-loaf':1.599, 'yuzu_halo-play':1.823, 'yuzu_halo-sleep':1.571, 'yuzu_halo-sad':1.144},
     zefir: {walk1: 1.454, walk2: 1.45, stretch: 1.399, wash: 1.122, loaf: 1.424, play: 1.534, sit: 1.095, zefir_crown: 1.095, zefir_pearls: 1.095, zefir_peony: 1.1, zefir_xmas: 1.104, sad: 1.104, sleep: 1.258}
   };
 
@@ -2167,8 +2189,8 @@
     { id: 'bonnet',  name: 'Розовый кардиган и платье', badge: '🎀 Нежное платье', price: 95,  css: 'outfit-florist', img: './assets/avatar-outfit-bonnet.png?v=101',  desc: 'Розовый вязаный кардиган поверх кружевного платья, сердечко и тапочки-зайки.' },
     { id: 'wreath',  name: 'Сарафан с ромашками',  badge: '🌼 Летний сарафан',price: 130, css: 'outfit-cozy',    img: './assets/avatar-outfit-wreath.png?v=101',  desc: 'Солнечный пастельный сарафан с вышитыми ромашками и плетёная корзинка.' },
     { id: 'star',    name: 'Звёздный кардиган',    badge: '✨ Звёздный образ',price: 175, css: 'outfit-star',    img: './assets/avatar-outfit-star.png?v=101',    desc: 'Сиреневый кардиган со звёздами и луной, лавандовые ботинки и баночка звёздного света.' },
-    { id: 'velvet',  name: 'Шалфейный сарафан с клубничкой', badge: '🍓 Шалфейный сарафан', price: 210, chestOnly: true, chestTier: 'floral', css: 'outfit-florist', img: './assets/avatar-outfit-velvet.png?v=165', desc: 'Скрытый образ из сундука: вельветовый шалфейный сарафан с вышитой клубничкой и корзинкой лаванды.' },
-    { id: 'moon',    name: 'Звёздная накидка с фонариком', badge: '🌙 Звёздная накидка', price: 260, chestOnly: true, chestTier: 'sun', css: 'outfit-star', img: './assets/avatar-outfit-moon.png?v=165', desc: 'Скрытый образ из сундука: вязаная голубая накидка со звёздами, плиссированная юбка и тёплый фонарик.' }
+    { id: 'velvet',  name: 'Шалфейный сарафан с клубничкой', badge: '🍓 Шалфейный сарафан', price: 210, chestOnly: true, chestTier: 'floral', css: 'outfit-florist', img: './assets/avatar-outfit-velvet.png?v=197', desc: 'Скрытый образ из сундука: вельветовый шалфейный сарафан с вышитой клубничкой и корзинкой лаванды.' },
+    { id: 'moon',    name: 'Звёздная накидка с фонариком', badge: '🌙 Звёздная накидка', price: 260, chestOnly: true, chestTier: 'sun', css: 'outfit-star', img: './assets/avatar-outfit-moon.png?v=197', desc: 'Скрытый образ из сундука: вязаная голубая накидка со звёздами, плиссированная юбка и тёплый фонарик.' }
   ];
 
   const HERO_HAIRSTYLES = [
@@ -2743,6 +2765,7 @@
         upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
         slotUpgrades: {
           pots: Math.max(0, Math.min(SLOT_UPGRADES.pots.prices.length, Math.floor(Number(parsed.slotUpgrades?.pots) || 0))),
+          gardenBeds: Math.max(0, Math.min(SLOT_UPGRADES.gardenBeds.prices.length, Math.floor(Number(parsed.slotUpgrades?.gardenBeds) || 0))),
           cafeTables: Math.max(0, Math.min(SLOT_UPGRADES.cafeTables.prices.length, Math.floor(Number(parsed.slotUpgrades?.cafeTables) || 0))),
           kettle: Math.max(0, Math.min(SLOT_UPGRADES.kettle.prices.length, Math.floor(Number(parsed.slotUpgrades?.kettle) || 0))),
           pot: Math.max(0, Math.min(SLOT_UPGRADES.pot.prices.length, Math.floor(Number(parsed.slotUpgrades?.pot) || 0))),
@@ -3498,6 +3521,21 @@
     }
   }
 
+  // Actions reach the cloud in a few seconds; the idle autosave only refreshes the cloud copy every few minutes
+  const CLOUD_IDLE_PUSH_MS = 3 * 60 * 1000;
+  function autoSaveState() {
+    if (!persistenceEnabled) return;
+    if (cloudSyncState === 'offline' || Date.now() - (Date.parse(cloudLastSavedAt || '') || 0) >= CLOUD_IDLE_PUSH_MS) {
+      saveState();
+      return;
+    }
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
   function saveState() {
     if (!persistenceEnabled) return;
     try {
@@ -4230,6 +4268,51 @@
     return Boolean(getActiveVacation(now) || isFreezeActive(now));
   }
 
+  // How much of the interval was covered by a freeze or a vacation (overlaps are counted once)
+  function getProtectedMs(from, to) {
+    if (!(to > from)) return 0;
+    const spans = VACATION_WINDOWS.map((v) => {
+      const [ey, em, ed] = v.end.split('-').map(Number);
+      return [new Date(`${v.start}T00:00:00`).getTime(), new Date(ey, em - 1, ed + 1).getTime()];
+    });
+    const freezeUntil = Number(state.freezeUntil) || 0;
+    if (freezeUntil > 0) {
+      const freezeFrom = Number(state.freezeFrom) || 0;
+      spans.push([freezeFrom > 0 && freezeFrom < freezeUntil ? freezeFrom : freezeUntil - EXPIRY_24H_MS, freezeUntil]);
+    }
+    let total = 0;
+    let covered = from;
+    spans.sort((a, b) => a[0] - b[0]).forEach(([a, b]) => {
+      const start = Math.max(a, covered);
+      const end = Math.min(b, to);
+      if (end > start) {
+        total += end - start;
+        covered = end;
+      }
+    });
+    return total;
+  }
+
+  // Moves every deadline forward by the protected time since the last tick. Safe to call twice: each moment counts once.
+  function applyProtectedTime(now = Date.now()) {
+    const from = Math.max(Number(state.lastTickAt) || now, Number(state.protectionAppliedAt) || 0);
+    if (now <= from) return;
+    state.protectionAppliedAt = now;
+    const protectedMs = getProtectedMs(from, now);
+    if (protectedMs <= 0) return;
+    [state.pots, state.gardenBeds, state.kitchenQueue, state.bouquetQueue].forEach((list) => {
+      (list || []).forEach((item) => {
+        if (item && item.progress >= 1 && item.readyAt) item.readyAt += getProtectedMs(Math.max(from, item.readyAt), now);
+      });
+    });
+    state.lastCleanedAt = (state.lastCleanedAt || now) + protectedMs;
+    state.lastCatCareAt = (state.lastCatCareAt || now) + protectedMs;
+    if (state.lastDustCoinDrainAt) state.lastDustCoinDrainAt += protectedMs;
+    if (state.lastDustFriendDrainAt) state.lastDustFriendDrainAt += protectedMs;
+    const uo = state.urgentOrder;
+    if (uo && !uo.completed && !uo.expired && uo.expiresAt) uo.expiresAt += getProtectedMs(from, Math.min(now, Math.max(from, uo.expiresAt)));
+  }
+
   function formatCountdownShort(ms) {
     const clamped = Math.max(0, ms);
     const totalMin = Math.ceil(clamped / 60000);
@@ -4277,6 +4360,7 @@
     }
     const now = Date.now();
     state.freezeTokens -= 1;
+    if (!isFreezeActive(now)) state.freezeFrom = now;
     state.freezeUntil = Math.max(now, state.freezeUntil || 0) + EXPIRY_24H_MS;
     SFX.plant();
     showToast(`🧊 Заморозка активирована на 24 часа! Все цветы, плита, коты и серия под защитой.`);
@@ -4291,7 +4375,8 @@
   function ensureUrgentOrder(now = Date.now()) {
     const todayKey = getLocalDayKey(now);
     const cur = state.urgentOrder;
-    if (cur && cur.dayKey === todayKey && cur.kind === 'dish') {
+    const stillWaiting = cur && !cur.completed && !cur.expired && (isTimeProtected(now) || now < (cur.expiresAt || 0));
+    if (cur && cur.kind === 'dish' && (cur.dayKey === todayKey || stillWaiting)) {
       if (!cur.completed && !cur.expired && !isTimeProtected(now) && now >= (cur.expiresAt || 0)) {
         cur.expired = true;
       }
@@ -4374,15 +4459,9 @@
     const rawAwayMs = Math.max(0, now - prevVisit);
     const notes = [];
 
-    // Compute how much of the away interval was protected by Freeze or Auto-Vacation
-    let protectedMs = 0;
-    if (state.freezeUntil && state.freezeUntil > prevVisit) {
-      protectedMs = Math.max(protectedMs, Math.min(now, state.freezeUntil) - prevVisit);
-    }
-    // Check if today or yesterday falls inside fixed Semester Vacation
-    if (getActiveVacation(now) || getActiveVacation(prevVisit)) {
-      protectedMs = rawAwayMs;
-    }
+    // Freeze and vacation time does not count as being away
+    applyProtectedTime(now);
+    const protectedMs = getProtectedMs(prevVisit, now);
     const effectiveAwayMs = Math.max(0, rawAwayMs - protectedMs);
 
     // 1. Streak continuity check across calendar days
@@ -4449,7 +4528,7 @@
     if (!isTimeProtected(now) && (effectiveAwayMs >= DUST_48H_MS || (sinceCleanMs >= DUST_48H_MS && rawAwayMs > 10000))) {
       if (!state.windowsDusty) {
         state.windowsDusty = true;
-        const dustStart = Math.max(prevVisit, (state.lastCleanedAt || prevVisit) + DUST_48H_MS);
+        const dustStart = Math.min(now, Math.max(prevVisit + protectedMs, (state.lastCleanedAt || prevVisit) + DUST_48H_MS));
         state.lastDustCoinDrainAt = dustStart;
         state.lastDustFriendDrainAt = dustStart;
         notes.push('🕸 За 48ч окна запылились (−15 🪙/ч и −1 ♥ гостям/сутки) — сдай учёбу, чтобы протереть!');
@@ -4457,7 +4536,7 @@
     }
     if (state.windowsDusty && !isTimeProtected(now)) {
       const coinAnchor = Number(state.lastDustCoinDrainAt) || prevVisit;
-      const dustyMsForCoins = Math.max(0, (now - coinAnchor) - protectedMs);
+      const dustyMsForCoins = Math.max(0, now - coinAnchor);
       const drainHours = Math.floor(dustyMsForCoins / (3600 * 1000));
       if (drainHours > 0) {
         const beforeCoins = Math.floor(state.coins);
@@ -4469,7 +4548,7 @@
         }
       }
       const friendAnchor = Number(state.lastDustFriendDrainAt) || prevVisit;
-      const dustyMsForFriends = Math.max(0, (now - friendAnchor) - protectedMs);
+      const dustyMsForFriends = Math.max(0, now - friendAnchor);
       const drainDays = Math.floor(dustyMsForFriends / (24 * 3600 * 1000));
       if (drainDays > 0) {
         let affectedGuests = 0;
@@ -6081,7 +6160,7 @@
     if (ex.kind === 'gh_prop') return (state.decor?.owned || []).includes(`prop:${ex.targetId}`);
     if (ex.kind === 'room_prop') return (state.roomDecor?.owned || []).includes(`${ex.room}:prop:${ex.targetId}`);
     if (ex.kind === 'plant') return isPlantUnlocked(ex.targetId);
-    if (ex.kind === 'recipe') return isDishUnlocked(ex.targetId);
+    if (ex.kind === 'recipe') return (state.unlockedDishes || []).includes(ex.targetId);
     return false;
   }
 
@@ -6126,6 +6205,10 @@
       }
       if (state.coins < item.price) {
         showToast('Не хватает монеток 🪙!');
+        return;
+      }
+      if (item.kind === 'boost' && (state.boostUntil || 0) - Date.now() > MAX_GROWTH_BUFF_MS - item.minutes * 60 * 1000) {
+        showToast(`⏳ Поток роста и так почти на максимуме. Возьми эликсир, когда останется меньше ${Math.round(MAX_GROWTH_BUFF_MS / 60000) - item.minutes} мин.`);
         return;
       }
       state.coins -= item.price;
@@ -6176,7 +6259,8 @@
     }
     addXp(18);
     SFX.sunburst();
-    showToast(`🧳 Эксклюзив куплен: ${item.name}! (+18 XP)`);
+    const recipeWaits = item.kind === 'recipe' && !isDishUnlocked(item.targetId);
+    showToast(`🧳 Эксклюзив куплен: ${item.name}! (+18 XP)${recipeWaits ? ' Рецепт появится на кухне, когда откроешь растения для него.' : ''}`);
     syncRoomVisitors();
     renderHud();
     renderRoomScene();
@@ -6462,8 +6546,8 @@
   function claimWeeklyBonusChest() {
     const wg = ensureWeeklyGoals();
     if (wg.bonusClaimed || !wg.goals.every((g) => g.claimed)) return;
+    const [grantedTier] = awardNextRotatingChest(1);
     wg.bonusClaimed = true;
-    const grantedTier = grantNextRotatingChest();
     const chestDef = CHESTS[grantedTier] || CHESTS.dish;
     addXp(25);
     SFX.sunburst();
@@ -9980,7 +10064,6 @@
 
     // Step 1: In custom mode, send unchecked permanent cats (not currently being petted in cafe) to garden
     if (mode === 'custom') {
-      ensureCustomSquadSeeded(now);
       presentIds.forEach((id) => {
         const cState = state.cats[id];
         if (!cState) return;
@@ -10168,6 +10251,8 @@
     const idx = state.activeSquadCats.indexOf(catId);
     if (idx !== -1) {
       state.activeSquadCats.splice(idx, 1);
+      const pin = getCatPinnedPlace(catId);
+      if (pin) delete state.catPlacePins[pin.zone][pin.place];
       if (state.cats[catId]?.permanent && !isCatCafePetting(catId, now)) {
         state.cats[catId].room = CAT_GARDEN_ROOM;
       }
@@ -10494,7 +10579,7 @@
     slot.spoiled = false;
     SFX.plant();
     const speed = getGrowthSpeedMultiplier();
-    const remMin = Math.max(1, Math.round(((1 - slot.progress) * (r.cookSec || 1800)) / (60 * speed)));
+    const remMin = Math.max(1, Math.round(((1 - slot.progress) * getEffectiveCookSec(r)) / (60 * speed)));
     const st = STOVE_STATIONS[stId];
     spawnFx(parseFloat(st.left), parseFloat(st.top), `${perfect ? '✨ Шеф!' : st.emoji} ${r.name} (~${remMin}м)`);
     showToast(
@@ -11478,12 +11563,25 @@
     const presentCats = getPresentCatsList();
     const cafeCats = getPresentCatsList('cafe');
 
+    // Guests who had not been served before nightfall return in the morning with the same order
+    if (!state.cafe.nightSeats || typeof state.cafe.nightSeats !== 'object') state.cafe.nightSeats = {};
+    const nightSeats = state.cafe.nightSeats;
+    if (!nightClosed) {
+      Object.keys(nightSeats).forEach((i) => {
+        if (Number(i) < tableCount && !state.cafe.seats[i]) state.cafe.seats[i] = nightSeats[i];
+        delete nightSeats[i];
+      });
+    }
+
     for (let i = 0; i < tableCount; i++) {
       const seat = state.cafe.seats[i];
       // Keep guests who are actively eating/petting or waiting to pay (even after night falls!)
       if (seat && (seat.phase === 'eating' || seat.phase === 'done')) continue;
       if (nightClosed) {
-        if (seat && seat.phase === 'ordering') state.cafe.seats[i] = null;
+        if (seat && seat.phase === 'ordering') {
+          nightSeats[i] = seat;
+          state.cafe.seats[i] = null;
+        }
         continue;
       }
       // Validate existing ordering seat
@@ -12086,7 +12184,7 @@
           const extraNote = busyList.length > 1 ? ` · всего ${busyList.length}/${cap}` : capSuffix;
           pillHtml = `<span class="stove-pill done-pill${warnExpire ? ' warn-pill' : ''}"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />${warnExpire ? `⚠️ Скорей: ${activeRecipe.name}` : `✨ Забрать: ${activeRecipe.name}`}${extraNote}</span><span class="stove-expire-sub">${expText}</span></span>`;
         } else if (activeRecipe) {
-          const remSec = Math.ceil(((1 - slot.progress) * (activeRecipe.cookSec || 1800)) / speed);
+          const remSec = Math.ceil(((1 - slot.progress) * getEffectiveCookSec(activeRecipe)) / speed);
           const extraNote = busyList.length > 1 ? ` (+${busyList.length - 1})` : (cap > 1 ? ` · ${busyList.length}/${cap}` : '');
           pillHtml = stirReady
             ? `<span class="stove-pill stir-ready"><span class="stove-pill-main"><img src="${activeRecipe.img}" alt="" />🥄 Помешать: ${activeRecipe.name}${extraNote} · ${formatGrowTime(remSec)}</span></span>`
@@ -12525,7 +12623,7 @@
           renderRoomScene('kitchen');
           return;
         }
-        const remSec = Math.ceil(((1 - slot.progress) * (activeRecipe.cookSec || 1800)) / speed);
+        const remSec = Math.ceil(((1 - slot.progress) * getEffectiveCookSec(activeRecipe)) / speed);
         const extraNote = busyList.length > 1 ? ` (+${busyList.length - 1})` : (cap > 1 ? ` · ${busyList.length}/${cap}` : '');
         const mainEl = spot.querySelector('.stove-pill-main');
         if (mainEl) {
@@ -12789,7 +12887,7 @@
     const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
     const shinyChance = 0.03;
     const isShiny = Math.random() < shinyChance;
-    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getGreenhouseHarvestCoinMult() * getOgorodHarvestCoinMult() * (isShiny ? 2 : 1));
+    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getGreenhouseHarvestCoinMult() * (isShiny ? 2 : 1));
 
     state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
     state.totalHarvests = (state.totalHarvests || 0) + 1;
@@ -12916,7 +13014,10 @@
     { id: 'minty_mochi', cats: ['minty', 'mochi'] },
     { id: 'noir_yuzu', cats: ['noir', 'yuzu'] },
     { id: 'stella_cloud', cats: ['stella', 'cloud'] },
-    { id: 'miso_bumble', cats: ['miso', 'bumble'] }
+    { id: 'miso_bumble', cats: ['miso', 'bumble'] },
+    { id: 'clover_bumble', cats: ['clover', 'bumble'] },
+    { id: 'berry_stella', cats: ['berry', 'stella'] },
+    { id: 'maple_muffin', cats: ['maple', 'muffin'] }
   ];
   const CAT_POSE_PLAN = [
     { pose: 'sit', weight: 34, min: 25, max: 60 },
@@ -12933,7 +13034,7 @@
   const CAT_LOOKS_LEFT = ['minty', 'noir', 'clover', 'peach', 'zefir', 'miso', 'maple'];
 
   function catArtUrl(folder, pose) {
-    return `./assets/cats/${folder}/${pose}.webp?v=195`;
+    return `./assets/cats/${folder}/${pose}.webp?v=197`;
   }
 
   // Picture name of a pose in the clothes the cat wears now
@@ -13762,7 +13863,7 @@
     const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
     const shinyChance = 0.03;
     const isShiny = Math.random() < shinyChance;
-    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getGreenhouseHarvestCoinMult() * getOgorodHarvestCoinMult() * (isShiny ? 2 : 1));
+    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getOgorodHarvestCoinMult() * (isShiny ? 2 : 1));
 
     state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
     state.totalHarvests = (state.totalHarvests || 0) + 1;
@@ -16142,7 +16243,7 @@
           const done = s.progress >= 1;
           const spoiled = Boolean(done && s.spoiled);
           const stirReady = isSlotStirReady(s);
-          const rem = Math.ceil(((1 - s.progress) * (r.cookSec || 1800)) / speed);
+          const rem = Math.ceil(((1 - s.progress) * getEffectiveCookSec(r)) / speed);
           const slotLabel = cap > 1 ? ` #${slotNum}` : '';
           const card = document.createElement('div');
           card.className = `item-card${done ? ' equipped-card' : ''}`;
@@ -17172,87 +17273,6 @@
     return `fallback-${(h >>> 0).toString(16)}-${dataUrl.length}`;
   }
 
-  function analyzeImageLocally(dataUrl) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        const w = img.naturalWidth;
-        const h = img.naturalHeight;
-        if (w < 140 || h < 140) {
-          resolve({ ok: false, reason: 'Картинка слишком крошечная — похоже на иконку, а не на решённую задачу.' });
-          return;
-        }
-        const cw = 240;
-        const ch = Math.max(80, Math.round((h / w) * cw));
-        const canvas = document.createElement('canvas');
-        canvas.width = cw;
-        canvas.height = ch;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, cw, ch);
-        const { data } = ctx.getImageData(0, 0, cw, ch);
-
-        let edgePixels = 0;
-        let darkInk = 0;
-        let totalLuma = 0;
-        const count = cw * ch;
-        const luma = new Float32Array(count);
-
-        for (let i = 0, p = 0; i < data.length; i += 4, p++) {
-          const y = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-          luma[p] = y;
-          totalLuma += y;
-        }
-        const meanLuma = totalLuma / count;
-
-        for (let y = 1; y < ch - 1; y++) {
-          for (let x = 1; x < cw - 1; x++) {
-            const idx = y * cw + x;
-            const gx = Math.abs(luma[idx + 1] - luma[idx - 1]);
-            const gy = Math.abs(luma[idx + cw] - luma[idx - cw]);
-            if (gx + gy > 28) edgePixels++;
-            if (Math.abs(luma[idx] - meanLuma) > 36) darkInk++;
-          }
-        }
-
-        const edgeRatio = edgePixels / count;
-        const inkRatio = darkInk / count;
-
-        if (edgeRatio < 0.015 || inkRatio < 0.012) {
-          resolve({ ok: false, reason: 'Лист выглядит почти пустым или однотонным — загрузи фото с реальным решением!' });
-          return;
-        }
-
-        let tier = 'standard';
-        let effortScore = 3;
-        if (edgeRatio >= 0.11 || inkRatio >= 0.18) {
-          tier = 'epic';
-          effortScore = 9;
-        } else if (edgeRatio >= 0.065 || inkRatio >= 0.10) {
-          tier = 'rich';
-          effortScore = 7;
-        } else if (edgeRatio >= 0.032 || inkRatio >= 0.045) {
-          tier = 'medium';
-          effortScore = 5;
-        }
-
-        resolve({
-          ok: true,
-          tier,
-          effort_score: effortScore,
-          note: tier === 'epic'
-            ? 'Огромный плотный лист выкладок — легендарный солнечный сундук!'
-            : tier === 'rich'
-              ? 'Плотный лист с кучей выкладок — щедрый солнечный поток!'
-              : tier === 'medium'
-                ? 'Хорошая проработанная задача — солидный поток света!'
-                : 'Аккуратное решение засчитано — оранжерея заряжена!'
-        });
-      };
-      img.onerror = () => resolve({ ok: false, reason: 'Не удалось прочитать картинку.' });
-      img.src = dataUrl;
-    });
-  }
-
   function compressDataUrl(dataUrl, maxDim = 1280) {
     return new Promise((resolve) => {
       const img = new Image();
@@ -17518,7 +17538,9 @@
       }
     }
     if (!result) {
-      result = await analyzeImageLocally(pendingImageDataUrl);
+      showStudyStatus('warn', 'ИИ-проверка сейчас недоступна, поэтому награду пока не начисляю. Фото осталось здесь: нажми ещё раз чуть позже.');
+      submitStudyBtn.disabled = false;
+      return;
     }
 
     if (!result.ok) {
@@ -17570,7 +17592,7 @@
       const q = String(item.q || '').trim();
       const opts = Array.isArray(item.options) ? item.options.map((o) => String(o || '').trim()).filter(Boolean) : [];
       const idx = Number(item.correct_index);
-      if (!q || opts.length < 4 || !Number.isInteger(idx) || idx < 0 || idx >= opts.length) continue;
+      if (!q || opts.length < 4 || !Number.isInteger(idx) || idx < 0 || idx >= 4) continue;
       out.push({
         q,
         options: opts.slice(0, 4),
@@ -17600,9 +17622,11 @@
         chest: null
       };
     }
-    if (score >= 5) {
+    // The AI may return 3 or 4 questions: rewards are measured on a five-point scale
+    const points = total > 0 && score >= total ? 5 : Math.min(4, Math.round((score / Math.max(1, total)) * 5));
+    if (points >= 5) {
       return {
-        title: '🏆 Идеально! 5 из 5 — мозг в огне!',
+        title: `🏆 Идеально! ${score} из ${total} — мозг в огне!`,
         sun: 95,
         coins: 95,
         water: 4,
@@ -17614,9 +17638,9 @@
         chest: 'next'
       };
     }
-    if (score === 4) {
+    if (points === 4) {
       return {
-        title: '🌟 Сильный результат! 4 из 5',
+        title: `🌟 Сильный результат! ${score} из ${total}`,
         sun: 60,
         coins: 60,
         water: 3,
@@ -17628,9 +17652,9 @@
         chest: 'next'
       };
     }
-    if (score === 3) {
+    if (points === 3) {
       return {
-        title: '✨ Ясная голова! 3 из 5',
+        title: `✨ Ясная голова! ${score} из ${total}`,
         sun: 35,
         coins: 35,
         water: 2,
@@ -17955,6 +17979,7 @@
     const dtMs = Math.max(0, now - prevTickAt);
     // Real wall-clock offline progression (up to 7 days): freshness 24h countdown starts at the EXACT moment growth/cooking finished!
     const dtSec = Math.min(604800, dtMs / 1000);
+    applyProtectedTime(now);
     state.lastTickAt = now;
     state.lastVisitAt = now;
     let anyRoomProgressFinished = false;
@@ -17964,25 +17989,29 @@
       const coinsPerSec = getPassiveCoinsPerMin(now) / 60;
       state.coins += coinsPerSec * Math.min(3600, dtSec);
 
-      const speed = getGrowthSpeedMultiplier(now);
+      // The ×2 boost adds a second of growth for every second it was active since the last tick
+      const boostSec = Math.min(dtSec, Math.max(0, (state.boostUntil || 0) - prevTickAt) / 1000);
+      const grownSec = dtSec + boostSec;
+      const getReadyAt = (needSec) => {
+        const realSec = needSec <= boostSec * 2 ? needSec / 2 : needSec - boostSec;
+        const finishedAt = Math.min(now, prevTickAt + Math.round(realSec * 1000));
+        return finishedAt + getProtectedMs(finishedAt, now);
+      };
       // 1. Plants in Conservatory (strict real finish time -> immediate 24h wilt timer!)
       state.pots.forEach((pot) => {
         if (pot.plantId && pot.progress < 1) {
           const plant = PLANTS[pot.plantId];
-          const secNeeded = ((1 - pot.progress) * plant.growSec) / speed;
-          pot.progress = Math.min(1, pot.progress + (dtSec * speed) / plant.growSec);
+          const secNeeded = (1 - pot.progress) * plant.growSec;
+          pot.progress = Math.min(1, pot.progress + grownSec / plant.growSec);
           if (pot.progress >= 1) {
-            const exactReadyAt = Math.min(now, prevTickAt + Math.round(secNeeded * 1000));
-            pot.readyAt = protectedNow ? now : (pot.readyAt || exactReadyAt);
+            pot.readyAt = pot.readyAt || getReadyAt(secNeeded);
             if (!protectedNow && now - pot.readyAt >= EXPIRY_24H_MS) {
               pot.wilted = true;
             }
           }
         } else if (pot.plantId && pot.progress >= 1 && !pot.wilted) {
           if (!pot.readyAt) pot.readyAt = now;
-          if (protectedNow) {
-            pot.readyAt += dtMs;
-          } else if (now - pot.readyAt >= EXPIRY_24H_MS) {
+          if (!protectedNow && now - pot.readyAt >= EXPIRY_24H_MS) {
             pot.wilted = true;
           }
         }
@@ -17993,11 +18022,10 @@
           const plant = PLANTS[bed.plantId];
           if (plant) {
             const prevStage = bed.progress < 0.55 ? 0 : 1;
-            const secNeeded = ((1 - bed.progress) * plant.growSec) / speed;
-            bed.progress = Math.min(1, bed.progress + (dtSec * speed) / plant.growSec);
+            const secNeeded = (1 - bed.progress) * plant.growSec;
+            bed.progress = Math.min(1, bed.progress + grownSec / plant.growSec);
             if (bed.progress >= 1) {
-              const exactReadyAt = Math.min(now, prevTickAt + Math.round(secNeeded * 1000));
-              bed.readyAt = protectedNow ? now : (bed.readyAt || exactReadyAt);
+              bed.readyAt = bed.readyAt || getReadyAt(secNeeded);
               if (!protectedNow && now - bed.readyAt >= EXPIRY_24H_MS) {
                 bed.wilted = true;
               }
@@ -18007,9 +18035,7 @@
           }
         } else if (bed && bed.plantId && bed.progress >= 1 && !bed.wilted) {
           if (!bed.readyAt) bed.readyAt = now;
-          if (protectedNow) {
-            bed.readyAt += dtMs;
-          } else if (now - bed.readyAt >= EXPIRY_24H_MS) {
+          if (!protectedNow && now - bed.readyAt >= EXPIRY_24H_MS) {
             bed.wilted = true;
             if (state.currentZone === 'ogorod') anyRoomProgressFinished = true;
           }
@@ -18021,11 +18047,10 @@
           const r = KITCHEN_RECIPES[slot.recipeId];
           if (r) {
             const cookSec = getEffectiveCookSec(r);
-            const secNeeded = ((1 - slot.progress) * cookSec) / speed;
-            slot.progress = Math.min(1, slot.progress + (dtSec * speed) / cookSec);
+            const secNeeded = (1 - slot.progress) * cookSec;
+            slot.progress = Math.min(1, slot.progress + grownSec / cookSec);
             if (slot.progress >= 1) {
-              const exactReadyAt = Math.min(now, prevTickAt + Math.round(secNeeded * 1000));
-              slot.readyAt = protectedNow ? now : (slot.readyAt || exactReadyAt);
+              slot.readyAt = slot.readyAt || getReadyAt(secNeeded);
               if (!protectedNow && now - slot.readyAt >= EXPIRY_24H_MS) {
                 slot.spoiled = true;
               }
@@ -18034,9 +18059,7 @@
           }
         } else if (slot.recipeId && slot.progress >= 1 && !slot.spoiled) {
           if (!slot.readyAt) slot.readyAt = now;
-          if (protectedNow) {
-            slot.readyAt += dtMs;
-          } else if (now - slot.readyAt >= EXPIRY_24H_MS) {
+          if (!protectedNow && now - slot.readyAt >= EXPIRY_24H_MS) {
             slot.spoiled = true;
             if (state.currentZone === 'kitchen') anyRoomProgressFinished = true;
           }
@@ -18046,7 +18069,7 @@
       // 4. Café Guests Eating + Arrival Cooldowns (synced!)
       (state.cafe?.seats || []).forEach((seat) => {
         if (seat && seat.phase === 'eating') {
-          seat.progress = Math.min(1, (seat.progress || 0) + (dtSec * speed) / (seat.eatSec || 1500));
+          seat.progress = Math.min(1, (seat.progress || 0) + grownSec / (seat.eatSec || 1500));
           if (seat.progress >= 1) {
             seat.phase = 'done';
             if (state.currentZone === 'cafe') anyRoomProgressFinished = true;
@@ -18072,15 +18095,7 @@
         }
       }
       // 5. Urgent Order & 48h Window Dust Penalty (-15 coins/h down to 0, -1 guest heart/24h; paused under Freeze/Vacation!)
-      if (protectedNow) {
-        state.lastCleanedAt = (state.lastCleanedAt || now) + dtMs;
-        state.lastCatCareAt = (state.lastCatCareAt || now) + dtMs;
-        if (state.lastDustCoinDrainAt) state.lastDustCoinDrainAt += dtMs;
-        if (state.lastDustFriendDrainAt) state.lastDustFriendDrainAt += dtMs;
-        if (state.urgentOrder && !state.urgentOrder.completed && !state.urgentOrder.expired && state.urgentOrder.expiresAt) {
-          state.urgentOrder.expiresAt += dtMs;
-        }
-      } else {
+      if (!protectedNow) {
         if (!state.windowsDusty && now - (state.lastCleanedAt || now) >= DUST_48H_MS) {
           state.windowsDusty = true;
           state.lastDustCoinDrainAt = now;
@@ -18751,7 +18766,7 @@
       showToast('🔑 Ключ Gemini Vision сохранён локально.');
     } else {
       localStorage.removeItem(API_KEY_STORAGE);
-      showToast('Включена локальная проверка фото.');
+      showToast('Ключ убран: фото проверяет встроенная ИИ-проверка.');
     }
   });
 
@@ -19295,7 +19310,7 @@
   });
 
   setInterval(tickGame, 1000);
-  setInterval(saveState, 8000);
+  setInterval(autoSaveState, 8000);
   // Lively drop spawner ONLY during earned Pomodoro break (every ~4.5s)
   setInterval(() => {
     if (document.hidden || !isBreakActive()) return;
