@@ -157,7 +157,7 @@ button, input, select, textarea {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  padding: 4px 6px 0 16px;
+  padding: 4px 6px 0 25px;
   flex: 1;
   min-width: 0;
   display: flex;
@@ -2840,7 +2840,7 @@ input[type="password"] {
 .scene-stage.home-mood-starry .scene-outside-bg,
 .scene-stage.theme-midnight_fireflies .scene-outside-bg,
 .scene-stage.room-theme-midnight_fireflies .scene-outside-bg {
-  filter: brightness(0.36) saturate(1.46) hue-rotate(16deg) contrast(1.16) !important;
+  filter: brightness(1.42) saturate(0.72) !important;
 }
 
 .scene-stage.home-mood-sunset .scene-outside-bg {
@@ -2867,9 +2867,9 @@ input[type="password"] {
   --scene-sprite-filter: brightness(0.94) saturate(1.05) contrast(1.02);
   --scene-wash-bg: radial-gradient(
     ellipse 86% 80% at 50% 48%,
-    rgba(138, 146, 206, 0.28) 0%,
-    rgba(96, 106, 174, 0.44) 56%,
-    rgba(64, 72, 138, 0.60) 100%
+    rgba(142, 130, 180, 0.70) 0%,
+    rgba(118, 108, 166, 0.78) 56%,
+    rgba(86, 80, 142, 0.86) 100%
   );
 }
 
@@ -2909,8 +2909,8 @@ input[type="password"] {
 .scene-stage.cozy-lamps-lit.home-mood-starry .lamp-warm-layer,
 .scene-stage.cozy-lamps-lit.theme-midnight_fireflies .lamp-warm-layer,
 .scene-stage.cozy-lamps-lit.room-theme-midnight_fireflies .lamp-warm-layer {
-  mix-blend-mode: screen;
-  opacity: 0.58;
+  mix-blend-mode: soft-light;
+  opacity: 0.80;
 }
 
 .scene-stage.cozy-lamps-lit .lamp-glow-layer,
@@ -3004,7 +3004,7 @@ input[type="password"] {
   }
 
   .brand-text {
-    padding: 0 2px 0 7px;
+    padding: 0 2px 0 21px;
   }
 
   .cafe-visitor-banner,
@@ -3460,13 +3460,12 @@ html, body, .app-shell {
 /* Top-HUD Device Mode Switcher Button */
 .icon-btn.device-mode-btn {
   width: auto !important;
-  min-width: 54px !important;
-  padding: 0 9px !important;
+  min-width: 62px !important;
+  padding: 0 11px !important;
   gap: 4px;
-  border-radius: 999px !important;
-  background: linear-gradient(180deg, #FFFBF2 0%, #F4E4CB 100%) !important;
-  border: 1.8px solid rgba(124, 88, 60, 0.52) !important;
-  box-shadow: 0 3px 0 rgba(114, 78, 52, 0.22), 0 4px 10px rgba(72, 48, 30, 0.14) !important;
+  border-radius: 0 !important;
+  background: url('./assets/ui/hud-counter-pill.png?v=163') center / 100% 100% no-repeat !important;
+  filter: drop-shadow(0 3px 6px rgba(54, 34, 18, 0.24));
   color: #5C402D;
   display: inline-flex;
   align-items: center;
@@ -3479,8 +3478,6 @@ html, body, .app-shell {
 
 .icon-btn.device-mode-btn:hover {
   transform: translateY(-1px);
-  background: linear-gradient(180deg, #FFFDF7 0%, #F8EAD2 100%) !important;
-  border-color: #7D5537 !important;
 }
 
 .device-mode-icon {
@@ -4328,5 +4325,318 @@ body.device-phone .modal-head h2 {
     width: min(272px, 36vw) !important;
     height: auto !important;
     max-height: none !important;
+  }
+}
+
+/* ==========================================================================
+   v193 STYLE AUDIT: popover padding, sliders, install button, HUD width
+   ========================================================================== */
+.music-popover .music-controls {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 16px 16px;
+}
+
+.light-popover .light-popover-sub {
+  padding: 10px 16px 0;
+  margin: 0;
+}
+
+.music-slider-wrap input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+}
+
+.music-slider-wrap input[type="range"]::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #EAD6B8;
+  border: 1.6px solid #966B47;
+}
+
+.music-slider-wrap input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #EAD6B8;
+  border: 1.6px solid #966B47;
+}
+
+.music-slider-wrap input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #F2B8A8;
+  border: 2px solid #7D5537;
+}
+
+.music-slider-wrap input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #F2B8A8;
+  border: 2px solid #7D5537;
+}
+
+#installPwaBtn {
+  color: #5C402D;
+}
+
+@media (min-width: 1281px) and (max-width: 1560px) {
+  .top-hud {
+    padding: 6px 6px 0;
+    gap: 4px;
+  }
+
+  .hud-group {
+    gap: 3px;
+  }
+
+  .brand-badge,
+  .brand-badge-btn {
+    width: 296px;
+  }
+
+  .boost-pill .boost-dot {
+    display: none;
+  }
+
+  .currency-pill {
+    min-width: 98px;
+    padding: 0 11px 0 9px;
+    gap: 4px;
+  }
+
+  .boost-pill {
+    min-width: 158px;
+    padding: 0 13px;
+  }
+
+  .urgent-hud-btn {
+    min-width: 74px;
+    padding: 0 9px;
+    gap: 3px;
+  }
+
+  .btn-primary.study-cta {
+    min-width: 138px;
+    padding: 0 12px;
+  }
+
+  .hud-actions .icon-btn,
+  .hud-actions .streak-hud-btn {
+    margin: 0 -2px;
+  }
+}
+
+@media (max-width: 1100px) {
+  #installPwaBtn,
+  .icon-btn.device-mode-btn .device-mode-short {
+    display: none !important;
+  }
+
+  .icon-btn.device-mode-btn {
+    min-width: 46px !important;
+    padding: 0 8px !important;
+  }
+
+  .hud-actions .icon-btn,
+  .hud-actions .streak-hud-btn {
+    margin: 0 -3px !important;
+  }
+}
+
+/* Toasts sit below the top panel instead of covering the counters */
+.app-shell:not(.preview-mode-active) .toast-stack {
+  top: 104px;
+}
+
+body.device-phone .app-shell:not(.preview-mode-active) .toast-stack {
+  top: 84px;
+}
+
+.compact-coasters .coaster-word {
+  display: none;
+}
+
+.compact-coasters .empty-coaster {
+  min-width: 44px;
+  font-size: 18px !important;
+}
+
+@media (max-width: 1280px) {
+  .stove-hotspot .stove-pill-main {
+    font-size: 9.5px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+
+/* Phone journal: one readable page instead of two squeezed columns */
+body.device-phone .app-shell:not(.layout-editing) .drawer-body {
+  display: block;
+  overflow-y: auto;
+}
+
+body.device-phone .journal-spread-col {
+  height: auto;
+  overflow: visible;
+  padding: 2px 4px 8px;
+}
+
+body.device-phone .journal-page-shell {
+  width: 100% !important;
+  inset: auto !important;
+  position: relative !important;
+}
+
+body.device-phone .journal-kicker {
+  display: none;
+}
+
+body.device-phone .hud-season-pill {
+  overflow: visible;
+}
+
+body.device-phone .zone-tab {
+  overflow: hidden;
+}
+
+/* Level-up and tamed-cat windows: paper card that grows with its content, so rewards are never cut off */
+.modal-card.levelup-modal-card,
+.modal-card.cat-tamed-modal-card {
+  width: min(460px, 92vw) !important;
+  aspect-ratio: auto;
+  max-height: 88vh;
+  padding: 22px 26px 24px !important;
+  overflow-y: auto !important;
+  background-color: #FFFBF2 !important;
+  background-image:
+    linear-gradient(to right, rgba(196, 170, 140, 0.20) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 170, 140, 0.20) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+  background-repeat: repeat !important;
+  border: 3px solid #966B47 !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 0 0 3px #EDE0C8 !important;
+}
+
+@media (max-width: 1280px) {
+  .scene-stage.flat-sandbox-room .stove-hotspot .stove-pill {
+    padding: 4px 6px !important;
+    font-size: 9px !important;
+    gap: 3px;
+  }
+
+  .scene-stage.flat-sandbox-room .stove-hotspot .stove-pill .stove-pill-main {
+    font-size: 9px !important;
+    padding: 0;
+  }
+}
+
+body.device-phone .hud-season-pill,
+body.device-phone .urgent-hud-time,
+body.device-phone .zone-tab .ui-ico-dock {
+  display: none !important;
+}
+
+body.device-phone .brand-badge-btn {
+  flex-shrink: 0;
+}
+
+body.device-phone .drawer-header h2 {
+  font-size: 16px !important;
+}
+
+.modal-card.levelup-modal-card .levelup-modal-inner,
+.modal-card.cat-tamed-modal-card .cat-tamed-modal-inner {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* The wrapper already carries the scene light: a second pass made the hostess darker than the guests */
+.scene-stage .home-avatar-sprite .avatar-layer {
+  filter: none !important;
+}
+
+body.device-phone .levelup-modal-card,
+body.device-phone .cat-tamed-modal-card {
+  padding: 18px 16px !important;
+}
+
+/* Clipboard: the title starts below the metal clip */
+.hud-task-paper {
+  padding-top: 66px;
+}
+
+.hud-task-head {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+/* Action buttons (plant, kettle, pot, oven) appear only under the mouse while playing.
+   In the layout mode they are always visible so they can be moved; touch screens have no hover and keep them. */
+@media (hover: hover) and (pointer: fine) {
+  .empty-coaster,
+  .empty-pot-plus {
+    pointer-events: none;
+  }
+
+  .planter-slot:has(.empty-coaster)::before {
+    content: '';
+    position: absolute;
+    inset: -14px 0 -6px;
+  }
+
+  .app-shell:not(.layout-editing) .planter-slot:not(:hover) .empty-coaster,
+  .app-shell:not(.layout-editing) .planter-slot:not(:hover) .empty-pot-plus,
+  .app-shell:not(.layout-editing) .garden-bed-slot.is-empty:not(:hover) .garden-bed-empty-mound:not(:focus-visible),
+  .app-shell:not(.layout-editing) .scene-stage.flat-sandbox-room .stove-hotspot:not(.is-near):not(.needs-hand):not(:focus-visible) .stove-pill {
+    opacity: 0 !important;
+  }
+
+  .app-shell:not(.layout-editing) .planter-slot:hover .empty-coaster {
+    width: max-content;
+    min-width: 82px;
+    aspect-ratio: auto;
+    gap: 4px;
+    border-radius: 999px;
+    font-size: 11px !important;
+  }
+
+  .app-shell:not(.layout-editing) .planter-slot:hover .coaster-word {
+    display: inline;
+  }
+
+  .garden-bed-slot.is-empty::before {
+    content: '';
+    position: absolute;
+    inset: -18px 0 -10px;
+  }
+
+  .garden-bed-empty-mound,
+  .scene-stage.flat-sandbox-room .stove-hotspot .stove-pill {
+    transition: opacity 0.16s ease;
+  }
+
+  .scene-stage.station-hovered {
+    cursor: pointer;
+  }
+}
+
+/* The room is scaled down next to the layout panel, so the movable kitchen labels are smaller there */
+@media (max-width: 1100px) {
+  .app-shell.layout-editing .scene-stage.flat-sandbox-room .stove-hotspot .stove-pill {
+    font-size: 8.5px !important;
+    padding: 2px 4px !important;
+    gap: 2px !important;
   }
 }

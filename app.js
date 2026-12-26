@@ -2359,6 +2359,7 @@
         puzzleDayKey: ''
       },
       puzzles: {
+        diorama: true,
         ownedPieces: { sakura_garden: [], winter_pines: [], sunset_meadow: [] },
         framedId: null
       },
@@ -2412,6 +2413,8 @@
 
   let persistenceEnabled = SAVE_ENABLED_BY_DEFAULT;
   let notifyV18HashReset = false;
+  // Declared before loadState() runs, because the save migration needs it.
+  const PUZZLE_PIECES = 20;
   let state = loadState();
   let activeDrawer = null;
   let activeShopRoom = 'greenhouse';
@@ -2970,6 +2973,7 @@
       merged.urgentOrder = parsed.urgentOrder && typeof parsed.urgentOrder === 'object' && parsed.urgentOrder.kind !== 'bouquet'
         ? { ...parsed.urgentOrder }
         : null;
+      merged.cloudRev = Math.max(0, Math.floor(Number(parsed.cloudRev) || 0));
       merged.cloudRestoreId = Math.max(0, Number(parsed.cloudRestoreId) || 0);
       const basketTotal = Object.values(merged.basket).reduce((a, b) => a + (Number(b) || 0), 0);
       merged.totalHarvests = Math.max(Number(parsed.totalHarvests || 0), Math.floor(basketTotal / 2));
@@ -3145,11 +3149,13 @@
         puzzleDayKey: typeof parsed.catGifts?.puzzleDayKey === 'string' ? parsed.catGifts.puzzleDayKey : ''
       };
       const rawPieces = parsed.puzzles?.ownedPieces && typeof parsed.puzzles.ownedPieces === 'object' ? parsed.puzzles.ownedPieces : {};
+      const isDiorama = parsed.puzzles?.diorama === true;
       merged.puzzles = {
+        diorama: true,
         ownedPieces: {
-          sakura_garden: Array.isArray(rawPieces.sakura_garden) ? Array.from(new Set(rawPieces.sakura_garden.filter((n) => n >= 0 && n < 6))) : [],
-          winter_pines:  Array.isArray(rawPieces.winter_pines)  ? Array.from(new Set(rawPieces.winter_pines.filter((n) => n >= 0 && n < 6))) : [],
-          sunset_meadow: Array.isArray(rawPieces.sunset_meadow) ? Array.from(new Set(rawPieces.sunset_meadow.filter((n) => n >= 0 && n < 6))) : []
+          sakura_garden: migratePuzzlePieces(rawPieces.sakura_garden, isDiorama),
+          winter_pines: migratePuzzlePieces(rawPieces.winter_pines, isDiorama),
+          sunset_meadow: migratePuzzlePieces(rawPieces.sunset_meadow, isDiorama)
         },
         framedId: typeof parsed.puzzles?.framedId === 'string' ? parsed.puzzles.framedId : null
       };
@@ -3162,7 +3168,13 @@
         merged.v18HashResetDone = true;
       }
       return merged;
-    } catch {
+    } catch (err) {
+      // Never lose a save silently: keep the raw copy so it can be recovered.
+      console.error('Save could not be read', err);
+      try {
+        const rawSave = localStorage.getItem(SAVE_KEY);
+        if (rawSave) localStorage.setItem(`${SAVE_KEY}__unreadable`, rawSave);
+      } catch {}
       return createInitialState();
     }
   }
@@ -3170,6 +3182,13 @@
   let cloudSyncTimer = null;
   let cloudSyncInFlight = false;
   let cloudInitialSynced = false;
+  // A tab that was in the background may hold an old copy: it must compare itself with the cloud before pushing.
+  let cloudTabStale = false;
+  let cloudHiddenAt = 0;
+  let cloudPullRetryTimer = null;
+  let cloudPullInFlight = false;
+  // Time of the last real play in this copy. lastTickAt is refreshed on every load, so it cannot tell which copy is newer.
+  let localPlayedAt = Number(state.lastTickAt) || 0;
   let cloudLastSavedAt = null;
   let cloudLastPayloadHash = '';
   let cloudSyncState = 'idle'; // 'idle' | 'syncing' | 'ok' | 'offline'
@@ -3261,7 +3280,7 @@
 
   async function pushCloudSave({ forceReset = false, keepalive = false, showFeedback = false } = {}) {
     if (!persistenceEnabled) return false;
-    if (!cloudInitialSynced && !forceReset && !showFeedback) return false;
+    if ((!cloudInitialSynced || cloudTabStale) && !forceReset && !showFeedback) return false;
     if (cloudSyncInFlight && !keepalive) return false;
     if (!navigator.onLine) {
       cloudSyncState = 'offline';
@@ -3270,10 +3289,16 @@
       return false;
     }
 
-    const payloadStr = JSON.stringify(state);
-    if (!forceReset && !showFeedback && payloadStr === cloudLastPayloadHash) {
+    if (!forceReset && !showFeedback && JSON.stringify(state) === cloudLastPayloadHash) {
       return true;
     }
+    // Raise the revision before sending, so this copy is never behind anything it has pushed itself.
+    state.cloudRev = (Number(state.cloudRev) || 0) + 1;
+    localPlayedAt = Number(state.lastTickAt) || Date.now();
+    const payloadStr = JSON.stringify(state);
+    try {
+      localStorage.setItem(SAVE_KEY, payloadStr);
+    } catch {}
 
     cloudSyncInFlight = true;
     if (!keepalive) {
@@ -3332,11 +3357,12 @@
   async function pullCloudSyncOnBoot() {
     if (!persistenceEnabled) return;
     if (!navigator.onLine) {
-      cloudInitialSynced = true;
       cloudSyncState = 'offline';
       updateCloudStatusUI();
       return;
     }
+    if (cloudPullInFlight) return;
+    cloudPullInFlight = true;
     cloudSyncState = 'syncing';
     updateCloudStatusUI();
     try {
@@ -3350,26 +3376,40 @@
       });
       if (to) clearTimeout(to);
       const data = await res.json().catch(() => null);
+      // Without a real answer we cannot know which copy is newer: stay local and ask again later.
+      if (!data?.ok) throw new Error('cloud_load failed');
       cloudInitialSynced = true;
+      cloudTabStale = false;
 
       if (data?.ok && data.found && data.state) {
         const localScore = computeLocalProgressScore(state);
         const cloudScore = Number(data.progress_score) || computeLocalProgressScore(data.state);
-        const localUpdated = Number(state.lastTickAt) || 0;
+        const localUpdated = localPlayedAt;
         const cloudUpdated = Number(data.client_updated_at) || 0;
 
         const localRestoreId = Math.max(0, Number(state.cloudRestoreId) || 0);
         const cloudRestoreId = Math.max(0, Number(data.state?.cloudRestoreId) || 0);
+        const localRev = Math.max(0, Number(state.cloudRev) || 0);
+        const cloudRev = Math.max(0, Number(data.state?.cloudRev) || 0);
+        let cloudIsNewer;
+        if (localRev > 0 && cloudRev > 0 && localRev !== cloudRev) {
+          // Offline play does not raise the revision, so a clearly richer local copy still wins.
+          cloudIsNewer = cloudRev > localRev && localScore <= cloudScore + 20000;
+        } else if (localRev > 0 && localRev === cloudRev) {
+          cloudIsNewer = cloudScore > localScore && cloudUpdated > localUpdated + 10000;
+        } else {
+          cloudIsNewer = cloudScore > localScore || (cloudScore === localScore && cloudUpdated > localUpdated + 10000);
+        }
         const shouldRestoreCloud =
           cloudRestoreId > localRestoreId ||
           (isFreshEmptyState(state) && !isFreshEmptyState(data.state)) ||
-          cloudScore > localScore ||
-          (cloudScore === localScore && cloudUpdated > localUpdated + 10000);
+          cloudIsNewer;
 
         if (shouldRestoreCloud) {
           applyCloudState(data.state, data.updated_at, false);
           return;
         }
+        state.cloudRev = Math.max(localRev, cloudRev);
 
         cloudLastSavedAt = data.updated_at || null;
         if (localScore > cloudScore || localUpdated > cloudUpdated + 5000) {
@@ -3389,9 +3429,12 @@
         updateCloudStatusUI();
       }
     } catch {
-      cloudInitialSynced = true;
       cloudSyncState = 'offline';
       updateCloudStatusUI();
+      clearTimeout(cloudPullRetryTimer);
+      cloudPullRetryTimer = setTimeout(pullCloudSyncOnBoot, 30000);
+    } finally {
+      cloudPullInFlight = false;
     }
   }
 
@@ -8556,17 +8599,9 @@
       lightClassName === 'theme-winter_frost' ||
       lightClassName === 'room-theme-winter_frost'
     );
-    const isNightOrRain = (
-      lightClassName === 'home-mood-starry' ||
-      lightClassName === 'theme-midnight_fireflies' ||
-      lightClassName === 'room-theme-midnight_fireflies' ||
-      lightClassName === 'theme-storm_cozy' ||
-      lightClassName === 'room-theme-storm_cozy' ||
-      roomBgId === 'rain'
-    );
     const canUseWallSwitch = Boolean(ROOM_WALL_SWITCH_POS[zone]);
     const swVal = state.roomLampSwitches?.[zone];
-    const isLampsOn = canUseWallSwitch && (swVal === true || (isNightOrRain && swVal !== 'manual_off'));
+    const isLampsOn = canUseWallSwitch && swVal === true;
 
     lastWallSwitchContext = { zone, canUseWallSwitch, isLampsOn, isMidnightFireflies };
 
@@ -8840,21 +8875,21 @@
       { id: 'cf_banquette',     group: 'furn', name: 'Диванчик кафе',       img: './assets/flat/cf-banquette.png?v=168',     w: 23.9, left: 82.0, bottom: 20.0, z: 6,  preset: true },
       { id: 'cf_mug_shelf',     group: 'furn', name: 'Полка с кружками',    img: './assets/flat/cf-mug-shelf.png?v=188',     w: 12.3, left: 65.5, bottom: 60.0, z: 6,  preset: true },
       { id: 'cf_wall_shelf',    group: 'furn', name: 'Настенная полка',     img: './assets/flat/kt-wall-shelf.png?v=188',    w: 13.5, left: 35.0, bottom: 72.0, z: 6,  preset: false },
-      { id: 'cf_table_1',       group: 'furn', name: 'Столик кафе 1',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 56.0, bottom: 14.0, z: 9,  preset: true },
+      { id: 'cf_table_1',       group: 'furn', name: 'Столик кафе 1',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 56.0, bottom: 12.0, z: 9,  preset: true },
       { id: 'cf_table_2',       group: 'furn', name: 'Столик кафе 2',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 78.0, bottom: 12.0, z: 9,  preset: true },
-      { id: 'cf_table_3',       group: 'furn', name: 'Столик кафе 3',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 39.0, bottom: 10.0, z: 9,  preset: false },
-      { id: 'cf_table_4',       group: 'furn', name: 'Столик кафе 4',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 91.0, bottom: 10.0, z: 9,  preset: false },
-      { id: 'cf_chair_1',       group: 'furn', name: 'Стул гостя 1',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 48.0, bottom: 14.0, z: 8,  preset: true },
+      { id: 'cf_table_3',       group: 'furn', name: 'Столик кафе 3',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 39.0, bottom: 12.0, z: 9,  preset: false },
+      { id: 'cf_table_4',       group: 'furn', name: 'Столик кафе 4',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 91.0, bottom: 12.0, z: 9,  preset: false },
+      { id: 'cf_chair_1',       group: 'furn', name: 'Стул гостя 1',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 48.0, bottom: 12.0, z: 8,  preset: true },
       { id: 'cf_chair_2',       group: 'furn', name: 'Стул гостя 2',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 70.0, bottom: 12.0, z: 8,  preset: true },
-      { id: 'cf_chair_3',       group: 'furn', name: 'Стул гостя 3',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 31.0, bottom: 10.0, z: 8,  preset: false },
-      { id: 'cf_chair_4',       group: 'furn', name: 'Стул гостя 4',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 84.0, bottom: 10.0, z: 8,  preset: false },
+      { id: 'cf_chair_3',       group: 'furn', name: 'Стул гостя 3',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 31.0, bottom: 12.0, z: 8,  preset: false },
+      { id: 'cf_chair_4',       group: 'furn', name: 'Стул гостя 4',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 84.0, bottom: 12.0, z: 8,  preset: false },
       // Caféware, Cups & Small Props
       { id: 'cf_espresso',      group: 'prop', name: 'Кофемашина',          img: './assets/flat/cf-espresso.png?v=191',      w: 6.2,  left: 27.5, bottom: 34.4, z: 10, preset: true },
       { id: 'cf_chalkboard',    group: 'prop', name: 'Меловая доска',       img: './assets/flat/cf-chalkboard.png?v=168',    w: 6.8,  left: 34.5, bottom: 56.0, z: 7,  preset: true },
       { id: 'cf_teacups',       group: 'prop', name: 'Чашечки и блюдца',    img: './assets/flat/cf-teacups.png?v=168',       w: 5.7,  left: 62.5, bottom: 65.5, z: 10, preset: true },
       { id: 'cf_coffee_jars',   group: 'prop', name: 'Банки с кофе',        img: './assets/flat/cf-coffee-jars.png?v=168',   w: 6.8,  left: 68.5, bottom: 65.5, z: 10, preset: true },
       { id: 'cf_milk_spoons',   group: 'prop', name: 'Молочник и ложки',    img: './assets/flat/cf-milk-spoons.png?v=191',   w: 4.8,  left: 10.0, bottom: 38.0, z: 10, preset: true },
-      { id: 'cf_flower_vase',   group: 'prop', name: 'Вазочка с цветами',   img: './assets/flat/cf-flower-vase.png?v=181',   w: 3.7,  left: 56.0, bottom: 33.5, z: 11, preset: true },
+      { id: 'cf_flower_vase',   group: 'prop', name: 'Вазочка с цветами',   img: './assets/flat/cf-flower-vase.png?v=181',   w: 3.7,  left: 56.0, bottom: 31.5, z: 11, preset: true },
       { id: 'cf_gingham_cloth', group: 'prop', name: 'Скатерть на стойку',  img: './assets/flat/cf-gingham-cloth.png?v=189', w: 26.2, left: 20.0, bottom: 22.0, z: 8,  preset: false },
       { id: 'cf_pillows',       group: 'prop', name: 'Подушки на диван',    img: './assets/flat/cf-pillows.png?v=168',       w: 7.6,  left: 82.0, bottom: 33.0, z: 10, preset: true },
       { id: 'cf_hang_plant',    group: 'prop', name: 'Подвесной плющ',      img: './assets/flat/cf-hang-plant.png?v=174',    w: 6.7,  left: 65.0, bottom: 69.0, z: 11, preset: true },
@@ -9083,8 +9118,18 @@
     `;
     const mutate = (fn) => {
       const m = ensureRoomTransforms(zone);
+      const boxBefore = getSandboxItemBox(zone, selectedEditKey);
+      const joinBefore = boxBefore ? snapFurnitureToNeighbour(zone, selectedEditKey, boxBefore.left, boxBefore.bottom) : null;
+      const wasJoined = Boolean(joinBefore?.neighbour) && Math.abs(joinBefore.left - boxBefore.left) < 0.15 && Math.abs(joinBefore.bottom - boxBefore.bottom) < 0.15;
       if (!m[selectedEditKey]) m[selectedEditKey] = {};
+      const scaleBefore = m[selectedEditKey].scale || 1;
       fn(m[selectedEditKey], m);
+      // A resized piece keeps touching the neighbour it was joined to
+      if (wasJoined && m[selectedEditKey] && (m[selectedEditKey].scale || 1) !== scaleBefore) {
+        const joined = snapFurnitureToNeighbour(zone, selectedEditKey, boxBefore.left, boxBefore.bottom);
+        m[selectedEditKey].left = joined.left;
+        m[selectedEditKey].bottom = joined.bottom;
+      }
       const cur = m[selectedEditKey];
       if (cur) {
         applyTransformToNode(targetEl, cur);
@@ -9130,6 +9175,140 @@
       if (el) el.classList.add('layout-selected');
     }
     renderLayoutFloatingBar();
+  }
+
+  // Kitchen buttons stay hidden while playing and appear when the mouse is over the kettle, pot or oven
+  let stagePointer = null;
+
+  function getStationAreas() {
+    const rectOf = (id) => {
+      const node = isSandboxPlaced('kitchen', id) ? sceneStageEl.querySelector(`[data-edit-key="${id}"]`) : null;
+      return node ? node.getBoundingClientRect() : null;
+    };
+    const stove = rectOf('kt_stove');
+    const topPart = (from, to) => stove && {
+      left: stove.left + stove.width * from, right: stove.left + stove.width * to,
+      top: stove.top - stove.height * 0.18, bottom: stove.top + stove.height * 0.2
+    };
+    return {
+      kettle: rectOf('kt_kettle') || topPart(0, 0.5),
+      pot: rectOf('kt_pot') || topPart(0.5, 1),
+      oven: stove && { left: stove.left, right: stove.right, top: stove.top + stove.height * 0.2, bottom: stove.bottom }
+    };
+  }
+
+  function getHoveredStation() {
+    if (!stagePointer || !sceneStageEl) return null;
+    const { x, y } = stagePointer;
+    const inside = (r, pad) => r && x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+    const spots = Array.from(sceneStageEl.querySelectorAll('.stove-hotspot'));
+    const overButton = spots.find((el) => inside(el.getBoundingClientRect(), 0));
+    if (overButton) return overButton.dataset.stationId;
+    const areas = getStationAreas();
+    const overObject = ['kettle', 'pot', 'oven'].find((id) => inside(areas[id], 0));
+    if (overObject) return overObject;
+    return spots.find((el) => inside(el.getBoundingClientRect(), 26))?.dataset.stationId || null;
+  }
+
+  function updateStationHover() {
+    const spots = sceneStageEl?.querySelectorAll('.stove-hotspot');
+    if (!spots?.length) return;
+    const hovered = getHoveredStation();
+    spots.forEach((el) => el.classList.toggle('is-near', el.dataset.stationId === hovered));
+    sceneStageEl.classList.toggle('station-hovered', Boolean(hovered) && activeDrawer !== 'layout');
+  }
+
+  let stationHoverBound = false;
+
+  function initStationHover() {
+    if (stationHoverBound || !sceneStageEl) return;
+    stationHoverBound = true;
+    sceneStageEl.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      stagePointer = { x: e.clientX, y: e.clientY };
+      updateStationHover();
+    });
+    sceneStageEl.addEventListener('pointerleave', () => {
+      stagePointer = null;
+      updateStationHover();
+      sceneStageEl.classList.remove('station-hovered');
+    });
+    // A click on the kettle, pot or oven itself works like a click on its button
+    sceneStageEl.addEventListener('click', (e) => {
+      if (state.currentZone !== 'kitchen' || activeDrawer === 'layout') return;
+      if (e.target.closest('button, a, input, .cats-layer > *, .hero-layer > *')) return;
+      stagePointer = { x: e.clientX, y: e.clientY };
+      const station = getHoveredStation();
+      if (e.pointerType === 'touch') stagePointer = null;
+      if (station) sceneStageEl.querySelector(`.stove-hotspot[data-station-id="${station}"]`)?.click();
+    });
+  }
+
+  // Which pieces may line up with each other: floor pieces with floor pieces, shelves with shelves
+  function getSnapFamily(zone, id) {
+    const def = getSandboxDef(zone, id);
+    if (!def || def.group !== 'furn') return null;
+    if (/_rug$|_lamp$|_display_case$/.test(id)) return null;
+    return /_shelf/.test(id) ? 'wall' : 'floor';
+  }
+
+  // Visible size of a piece in % of the stage; `top` is the height of its worktop
+  function getSnapBox(zone, id, left, bottom) {
+    const node = sceneStageEl?.querySelector(`[data-edit-key="${CSS.escape(id)}"]`);
+    const box = getSandboxItemBox(zone, id);
+    if (!node || !box || !node.offsetWidth || !node.offsetHeight) return null;
+    const rotate = state.roomTransforms?.[zone]?.[id]?.rotate || 0;
+    if (rotate % 360 !== 0) return null;
+    const stage = sceneStageEl.getBoundingClientRect();
+    const w = (node.offsetWidth * box.scale / stage.width) * 100;
+    const h = (node.offsetHeight * box.scale / stage.height) * 100;
+    // The tap and the hob stick out above the worktop; tall and soft pieces line up by the floor only
+    const topShare = /_sink_cab/.test(id) ? 0.775 : /_stove/.test(id) ? 0.85 : 1;
+    return {
+      left: typeof left === 'number' ? left : box.left,
+      bottom: typeof bottom === 'number' ? bottom : box.bottom,
+      half: w / 2,
+      // Round tabletops narrow towards the tip, so they need a slightly deeper joint
+      inset: w * (/cf_table_/.test(id) ? 0.014 : 0.006),
+      top: h * topShare,
+      floorOnly: /_chair_|_cabinet$|_bench$|_banquette$|_pergola$/.test(id)
+    };
+  }
+
+  function snapFurnitureToNeighbour(zone, key, left, bottom) {
+    const free = { left, bottom, neighbour: null };
+    const family = getSnapFamily(zone, key);
+    const me = family ? getSnapBox(zone, key, left, bottom) : null;
+    if (!me) return free;
+    const isChair = /_chair_/.test(key);
+    const JOIN_X = 4.5;
+    const JOIN_Y = 7;
+    const LEVEL_Y = 1.6;
+    let join = null;
+    let level = null;
+    ensureRoomSandbox(zone).forEach((oid) => {
+      if (oid === key || getSnapFamily(zone, oid) !== family) return;
+      const other = getSnapBox(zone, oid);
+      if (!other) return;
+      const levels = [other.bottom];
+      const worktop = other.bottom + other.top - me.top;
+      if (!me.floorOnly && !other.floorOnly && Math.abs(worktop - other.bottom) > 0.6) levels.push(worktop);
+      const y = levels.reduce((best, v) => (Math.abs(v - bottom) < Math.abs(best - bottom) ? v : best));
+      const dy = Math.abs(y - bottom);
+      // The nearest piece decides which floor line to follow
+      const far = Math.abs(other.left - left);
+      if (dy < LEVEL_Y && (!level || far < level.far)) level = { y, far };
+      // Chairs slide under the tables, so they only share the floor line
+      if (isChair || /_chair_/.test(oid) || dy > JOIN_Y) return;
+      const reach = me.half + other.half - me.inset - other.inset;
+      [other.left + reach, other.left - reach].forEach((x) => {
+        const dx = Math.abs(x - left);
+        if (dx <= JOIN_X && (!join || dx + dy * 0.4 < join.cost)) join = { x, y, cost: dx + dy * 0.4, id: oid };
+      });
+    });
+    if (join) return { left: +join.x.toFixed(2), bottom: +join.y.toFixed(2), neighbour: join.id };
+    if (level) return { left, bottom: +level.y.toFixed(2), neighbour: null };
+    return free;
   }
 
   function initLayoutCanvasDrag() {
@@ -9183,32 +9362,11 @@
       if (Math.abs(dxPct) > 0.15 || Math.abs(dyPct) > 0.15) drag.moved = true;
       let nextLeft = Math.max(2, Math.min(98, +(drag.startLeftPct + dxPct).toFixed(2)));
       let nextBottom = Math.max(-4, Math.min(94, +(drag.startBottomPct + dyPct).toFixed(2)));
-      // Gentle magnetic edge & floor snapping for seamless modular cabinets/counters (hold Alt to free-move!)
-      const myDef = getSandboxDef(drag.zone, drag.key);
-      if (myDef && myDef.group === 'furn' && !e.altKey) {
-        const myCur = ensureRoomTransforms(drag.zone)[drag.key] || {};
-        const myW = myDef.w * (typeof myCur.scale === 'number' ? myCur.scale : 1);
-        const others = ensureRoomSandbox(drag.zone).filter((id) => id !== drag.key);
-        let bestSnapX = null, bestDx = 1.15;
-        let bestSnapY = null, bestDy = 0.95;
-        others.forEach((oid) => {
-          const oDef = getSandboxDef(drag.zone, oid);
-          if (!oDef || oDef.group !== 'furn') return;
-          const oBox = getSandboxItemBox(drag.zone, oid);
-          if (!oBox) return;
-          const oW = oBox.w * oBox.scale;
-          if (Math.abs(nextBottom - oBox.bottom) < bestDy) {
-            bestDy = Math.abs(nextBottom - oBox.bottom);
-            bestSnapY = oBox.bottom;
-          }
-          // Snap flush left-to-right or right-to-left (slight 0.08% overlap kills any subpixel hair-line!)
-          const snapRightOf = +(oBox.left + (oW + myW) / 2 - 0.08).toFixed(2);
-          const snapLeftOf  = +(oBox.left - (oW + myW) / 2 + 0.08).toFixed(2);
-          if (Math.abs(nextLeft - snapRightOf) < bestDx) { bestDx = Math.abs(nextLeft - snapRightOf); bestSnapX = snapRightOf; }
-          if (Math.abs(nextLeft - snapLeftOf)  < bestDx) { bestDx = Math.abs(nextLeft - snapLeftOf);  bestSnapX = snapLeftOf; }
-        });
-        if (bestSnapX !== null) nextLeft = bestSnapX;
-        if (bestSnapY !== null) nextBottom = bestSnapY;
+      // Furniture joins its neighbour edge to edge and on the same level (hold Alt to move freely)
+      if (!e.altKey) {
+        const snapped = snapFurnitureToNeighbour(drag.zone, drag.key, nextLeft, nextBottom);
+        nextLeft = snapped.left;
+        nextBottom = snapped.bottom;
       }
       const map = ensureRoomTransforms(drag.zone);
       map[drag.key] = { ...(map[drag.key] || {}), left: nextLeft, bottom: nextBottom };
@@ -9380,14 +9538,19 @@
     }
     const curRoomBgId = getEffectiveRoomBgId(zone);
     const lightMode = getGh2LightMode(appliedLightClass);
-    const outSeason = getGh2OutsideSeason(curRoomBgId);
+    let outSeason = getGh2OutsideSeason(curRoomBgId);
+    // Storm and frost lights promise rain and snow behind the windows; a season she picked on purpose stays
+    if (outSeason === 'summer' || outSeason === 'sky') {
+      if (lightMode === 'storm') outSeason = 'rain';
+      else if (lightMode === 'winter') outSeason = 'winter';
+    }
     appEl?.classList.toggle('night-ui', appliedLightClass === 'home-mood-starry' || appliedLightClass === 'theme-midnight_fireflies' || appliedLightClass === 'room-theme-midnight_fireflies');
 
     sceneStageEl.classList.add('flat-sandbox-room');
     if (isIndoorFlat) {
       sceneStageEl.classList.add('modular-room-v2');
       if (sceneOutsideBgEl) {
-        const outUrl = `./assets/gh2/out-${outSeason}-morning.jpg?v=168`;
+        const outUrl = `./assets/gh2/out-${outSeason}-${lightMode === 'starry' ? 'starry' : 'morning'}.jpg?v=168`;
         sceneOutsideBgEl.hidden = false;
         if (sceneOutsideBgEl.getAttribute('src') !== outUrl) sceneOutsideBgEl.src = outUrl;
       }
@@ -9510,11 +9673,11 @@
       if (state.puzzles?.framedId && CAT_PUZZLES[state.puzzles.framedId]) {
         const pz = CAT_PUZZLES[state.puzzles.framedId];
         const ownedP = state.puzzles?.ownedPieces?.[pz.id] || [];
-        if (ownedP.length >= 6) {
+        if (ownedP.length >= PUZZLE_PIECES) {
           const fr = document.createElement('div');
           fr.className = 'gh2-puzzle-frame';
           fr.title = `🖼 Собранный пазл: ${pz.name}`;
-          fr.innerHTML = `<img src="${pz.img}" alt="${pz.name}" draggable="false" />`;
+          fr.innerHTML = renderPuzzleScene(pz, ownedP);
           registerEditableProp(fr, 'greenhouse', 'gh_puzzle_frame', '🖼 Рамка с пазлом');
           decorLayerEl.appendChild(fr);
         }
@@ -10899,26 +11062,123 @@
   }
 
   // ===== Collectible Daily Cat Puzzles & Non-Stacking Cat Gifts (v150) =====
+  // Item-by-item dioramas: piece 0 is the background, every other piece is one drawn object.
+  // Item layout: [sprite, left center %, bottom %, width %, z, optional height %]
   const CAT_PUZZLES = {
     sakura_garden: {
       id: 'sakura_garden',
-      name: '🌸 Весенний сад сакуры',
-      img: './assets/gh2/out-sakura-morning.jpg?v=148',
-      desc: 'Нежный цветущий сад с каменной тропинкой — 6 кусочков, которые приносят котики (1 раз в день).'
+      name: '🌸 Горячий источник',
+      dir: 'hotspring',
+      paper: '#fdf3e2',
+      desc: 'Капибара греется с юдзу на голове, котёнок спит в кадушке, а чай уже заварен.',
+      items: [
+        ['cherry', 4.08, 11.46, 25.69, 27.66],
+        ['fence', 2.86, 38.08, 19.79, 14.81],
+        ['chime', 23.18, 35.65, 7.2, 19.1],
+        ['pine', 70.75, 12.38, 24.13, 31.71],
+        ['stonelamp', 68.84, 35.42, 10.59, 18.29],
+        ['fountain', 80.82, 37.5, 15.97, 19.79],
+        ['bathhouse', 29.17, 8.45, 41.58, 37.85],
+        ['iris', 20.4, 66.78, 10.07, 15.97],
+        ['bridge', 3.21, 53.13, 23.96, 22.57],
+        ['pool', 28.47, 45.37, 42.88, 32.87],
+        ['umbrella', 73.52, 55.67, 15.45, 18.87],
+        ['rock', 84.11, 70.37, 12.07, 10.19],
+        ['towels', 71.61, 75.46, 11.46, 14.35],
+        ['sandals', 82.55, 84.61, 12.15, 10.42],
+        ['dango', 58.33, 85.3, 11.37, 9.38],
+        ['teatable', 38.8, 78.36, 18.84, 17.36],
+        ['frog', 24.57, 82.41, 11.55, 12.04],
+        ['cattub', 4.86, 77.55, 16.58, 17.59],
+        ['lanterns', 0, 0, 100, 14.58]
+      ]
     },
     winter_pines: {
       id: 'winter_pines',
-      name: '❄️ Тихий зимний лес',
-      img: './assets/gh2/out-winter-morning.jpg?v=148',
-      desc: 'Заснеженные ели в утреннем свете — 6 кусочков пазла для рамки в оранжерее.'
+      name: '❄️ Пряничный каток',
+      dir: 'rink',
+      paper: '#eceef7',
+      desc: 'Пингвин катается у пряничного домика, лисёнок спит под пледом, какао дымится.',
+      items: [
+        ['firtree', 5.56, 10.19, 19.88, 36.11],
+        ['candylamp', 24.22, 24.54, 9.55, 30.79],
+        ['gingerhouse', 34.03, 7.99, 33.25, 38.54],
+        ['mailbox', 67.62, 32.52, 9.29, 20.37],
+        ['birch', 73.44, 9.38, 18.23, 36.11],
+        ['feeder', 83.85, 39.93, 13.72, 23.61],
+        ['cart', 2.78, 46.99, 16.58, 26.74],
+        ['sled', 16.06, 63.19, 17.36, 17.59],
+        ['penguin', 28.65, 50.12, 42.27, 25.12],
+        ['snowman', 71.7, 51.04, 13.54, 22.92],
+        ['logs', 83.33, 65.39, 14.32, 13.89],
+        ['fox', 2.95, 78.82, 19.01, 17.25],
+        ['gingerman', 22.48, 82.18, 9.11, 14.58],
+        ['hedgehog', 33.16, 80.09, 12.07, 15.97],
+        ['cocoa', 47.4, 83.91, 10.07, 11.92],
+        ['snowglobe', 58.68, 77.55, 10.68, 17.94],
+        ['basket', 71.44, 75.69, 10.76, 16.09],
+        ['skates', 82.99, 80.44, 12.41, 15.16],
+        ['lights', 0, 0, 100, 11.69]
+      ]
     },
     sunset_meadow: {
       id: 'sunset_meadow',
-      name: '🌅 Закатная тропинка',
-      img: './assets/gh2/out-summer-sunset.jpg?v=148',
-      desc: 'Тёплый розовый закат над летним садом — 6 кусочков пазла от твоих котиков.'
+      name: '🐚 Подводный садик',
+      dir: 'seabed',
+      paper: '#dcebe8',
+      desc: 'Домик-ракушка, сонный кит в цветочке и осьминожка с чашкой чая.',
+      items: [
+        ['whale', 3.99, 8.1, 27.08, 21.06],
+        ['fishes', 34.03, 9.72, 15.28, 16.09],
+        ['submarine', 57.03, 6.48, 18.49, 20.72],
+        ['jellyfish', 79.17, 6.94, 13.72, 26.39],
+        ['pufferfish', 22.05, 31.6, 14.84, 15.74],
+        ['coral', 3.82, 31.83, 16.75, 22.92],
+        ['shellhouse', 37.59, 22.11, 27.17, 50.81],
+        ['seahorse', 66.84, 29.75, 10.07, 23.73],
+        ['seaweed', 80.3, 33.68, 15.36, 23.61],
+        ['anemone', 3.82, 57.75, 14.32, 18.75],
+        ['turtle', 19.36, 55.9, 17.97, 17.48],
+        ['octopus', 62.67, 57.29, 18.14, 23.26],
+        ['teapot', 81.77, 60.07, 14.58, 14.35],
+        ['anchor', 5.21, 78.59, 10.24, 16.78],
+        ['chest', 17.01, 77.2, 14.84, 19.33],
+        ['crab', 34.29, 77.31, 15.8, 18.17],
+        ['starfish', 54.34, 81.6, 11.28, 14.35],
+        ['bottle', 68.23, 80.67, 10.94, 16.2],
+        ['clam', 81.25, 76.74, 14.15, 19.33]
+      ]
     }
   };
+
+  // Every puzzle is one drawn picture. A missing object is covered by its dashed silhouette,
+  // and until the background piece is found the owned objects lie on plain paper.
+  function renderPuzzleScene(pz, owned) {
+    const dir = `./assets/puzzle/${pz.dir}`;
+    const full = `${dir}/full.webp?v=193`;
+    const hasBackground = owned.includes(0);
+    const pieces = pz.items.map(([name, x, y, w, h], i) => {
+      const has = owned.includes(i + 1);
+      const shape = `${dir}/${name}.webp?v=193`;
+      const box = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;`;
+      if (!has) return `<img class="puzzle-piece missing" src="${shape}" alt="" draggable="false" style="${box}" />`;
+      if (hasBackground) return '';
+      const cut = `background-image:url('${full}');background-size:${(10000 / w).toFixed(2)}% ${(10000 / h).toFixed(2)}%;`
+        + `background-position:${w < 100 ? ((x / (100 - w)) * 100).toFixed(2) : 0}% ${((y / (100 - h)) * 100).toFixed(2)}%;`
+        + `-webkit-mask-image:url('${shape}');mask-image:url('${shape}');`;
+      return `<span class="puzzle-piece" style="${box}${cut}"></span>`;
+    }).join('');
+    const bg = hasBackground ? `<img class="puzzle-bg" src="${full}" alt="" draggable="false" />` : '';
+    return `<div class="puzzle-scene" style="background-color:${pz.paper}">${bg}${pieces}</div>`;
+  }
+
+  function migratePuzzlePieces(raw, isDiorama) {
+    const limit = isDiorama ? PUZZLE_PIECES : 6;
+    const list = Array.isArray(raw) ? Array.from(new Set(raw.filter((n) => Number.isInteger(n) && n >= 0 && n < limit))) : [];
+    if (isDiorama) return list;
+    return Array.from({ length: Math.round((list.length * PUZZLE_PIECES) / 6) }, (_, i) => i);
+  }
+
   const CAT_GIFT_MIN_GAP_MS = 2.5 * 60 * 60 * 1000; // 2.5ч минимум после сбора подарка (не сразу!)
   const CAT_GIFT_MAX_GAP_MS = 4.5 * 60 * 60 * 1000; // 4.5ч максимум → 1–3 раза в день в разное время
   const CAT_GIFTS_MAX_PRODUCTS_PER_DAY = 3;
@@ -10928,7 +11188,7 @@
       state.catGifts = { pending: null, nextGiftAt: 0, dayKey: '', productsToday: 0, puzzleDayKey: '' };
     }
     if (!state.puzzles || typeof state.puzzles !== 'object') {
-      state.puzzles = { ownedPieces: { sakura_garden: [], winter_pines: [], sunset_meadow: [] }, framedId: null };
+      state.puzzles = { diorama: true, ownedPieces: { sakura_garden: [], winter_pines: [], sunset_meadow: [] }, framedId: null };
     }
     if (!state.puzzles.ownedPieces || typeof state.puzzles.ownedPieces !== 'object') {
       state.puzzles.ownedPieces = { sakura_garden: [], winter_pines: [], sunset_meadow: [] };
@@ -10943,7 +11203,7 @@
     ensureCatGiftsState();
     for (const pid of Object.keys(CAT_PUZZLES)) {
       const owned = state.puzzles.ownedPieces[pid] || [];
-      for (let idx = 0; idx < 6; idx++) {
+      for (let idx = 0; idx < PUZZLE_PIECES; idx++) {
         if (!owned.includes(idx)) return { puzzleId: pid, pieceIdx: idx };
       }
     }
@@ -11033,13 +11293,16 @@
       const pz = CAT_PUZZLES[gift.puzzleId];
       if (pz) {
         const list = state.puzzles.ownedPieces[pz.id];
-        if (!list.includes(gift.pieceIdx)) list.push(gift.pieceIdx);
+        // A gift queued before a save migration may point at a piece she already owns
+        const freeIdx = Array.from({ length: PUZZLE_PIECES }, (_, i) => i).find((i) => !list.includes(i));
+        const pieceIdx = list.includes(gift.pieceIdx) ? freeIdx : gift.pieceIdx;
+        if (pieceIdx !== undefined) list.push(pieceIdx);
         cg.puzzleDayKey = today;
         SFX.sunburst();
-        const doneNow = list.length >= 6;
+        const doneNow = list.length >= PUZZLE_PIECES;
         showToast(doneNow
-          ? `🧩 ${catName} принёс последний кусочек пазла «${pz.name}»! Пазл собран — повесь его в рамочку в 📖 Альбоме!`
-          : `🧩 ${catName} принёс кусочек пазла «${pz.name}» (${list.length}/6)! Смотри в 📖 Альбом → Пазлы.`);
+          ? `🧩 ${catName} принёс последнюю деталь пазла «${pz.name}»! Пазл собран — повесь его в рамочку в 📖 Альбоме!`
+          : `🧩 ${catName} принёс деталь пазла «${pz.name}» (${list.length}/${PUZZLE_PIECES})! Смотри в 📖 Альбом → Пазлы.`);
         addXp(14);
       }
     } else if (gift.kind === 'dish') {
@@ -11637,7 +11900,7 @@
 
         const spot = document.createElement('button');
         spot.type = 'button';
-        spot.className = `stove-hotspot station-${stId}${busyList.length > 0 ? (done ? ' ready' : ' cooking') : ''}${stirReady ? ' stir-ready' : ''}`;
+        spot.className = `stove-hotspot station-${stId}${done || stirReady ? ' needs-hand' : ''}${busyList.length > 0 ? (done ? ' ready' : ' cooking') : ''}${stirReady ? ' stir-ready' : ''}`;
         spot.dataset.stationId = stId;
         const stoveBox = isSandboxPlaced('kitchen', 'kt_stove') ? getSandboxItemBox('kitchen', 'kt_stove') : null;
         const kettleBox = isSandboxPlaced('kitchen', 'kt_kettle') ? getSandboxItemBox('kitchen', 'kt_kettle') : null;
@@ -11648,7 +11911,7 @@
         spot.style.transform = 'translateX(-50%)';
         if (stId === 'kettle') {
           if (kettleBox) {
-            spot.style.left = `${(kettleBox.left - 1.8).toFixed(2)}%`;
+            spot.style.left = `${(kettleBox.left - 3).toFixed(2)}%`;
             spot.style.bottom = `${Math.min(88, kettleBox.bottom + 8.5).toFixed(2)}%`;
           } else if (stoveBox) {
             spot.style.left = `${(stoveBox.left - stoveBox.w * stoveBox.scale * 0.36).toFixed(2)}%`;
@@ -11659,7 +11922,7 @@
           }
         } else if (stId === 'pot') {
           if (potBox) {
-            spot.style.left = `${(potBox.left + 2.2).toFixed(2)}%`;
+            spot.style.left = `${(potBox.left + 3.2).toFixed(2)}%`;
             spot.style.bottom = `${Math.min(88, potBox.bottom + 8.5).toFixed(2)}%`;
           } else if (stoveBox) {
             spot.style.left = `${(stoveBox.left + stoveBox.w * stoveBox.scale * 0.36).toFixed(2)}%`;
@@ -11720,6 +11983,9 @@
         registerEditableProp(spot, 'kitchen', `kt_station_${stId}`, `${st.emoji} ${st.name}`);
         roomLayerEl.appendChild(spot);
       });
+
+      initStationHover();
+      updateStationHover();
 
       // Finished dishes now live inside the glass bakery display showcase on the Café counter!
       return;
@@ -12172,7 +12438,7 @@
             </div>
           `;
         } else {
-          slot.innerHTML = `<div class="empty-coaster">+ Посадить</div>`;
+          slot.innerHTML = `<div class="empty-coaster" title="Посадить">+<span class="coaster-word"> Посадить</span></div>`;
         }
         slot.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -12243,6 +12509,12 @@
       registerEditableProp(slot, 'greenhouse', `pot_slot_${idx}`, `🪴 Горшок ${idx + 1}`);
       plantersLayerEl.appendChild(slot);
     });
+
+    // Pots standing close together (on the table, tablet, phone): keep only «+» so the labels do not overlap
+    plantersLayerEl.classList.remove('compact-coasters');
+    const boxes = Array.from(plantersLayerEl.querySelectorAll('.empty-coaster')).map((el) => el.getBoundingClientRect());
+    const overlaps = boxes.some((a, i) => boxes.some((b, j) => j > i && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
+    plantersLayerEl.classList.toggle('compact-coasters', overlaps);
   }
 
   function updatePlanterTimersOnly() {
@@ -12779,7 +13051,12 @@
       starflower:  { trust: 16, stayMin: 55, xp: 18 },
       rainbowRose: { trust: 18, stayMin: 60, xp: 20 }
     };
-    const cfg = isFav ? (favBonus[plantId] || { trust: 12, stayMin: 45, xp: 12 }) : (baseByPlant[plantId] || { trust: 2, stayMin: 20, xp: 4 });
+    // Plants without a hand-tuned entry scale with growing time: the longer it grows, the more a cat values it.
+    const growMin = (PLANTS[plantId]?.growSec || 0) / 60;
+    const growTrust = Math.max(2, Math.round(growMin <= 120 ? growMin / 11 : 11 + (growMin - 120) / 40));
+    const growBase = { trust: growTrust, stayMin: Math.min(60, Math.round(20 + growTrust * 2.4)), xp: Math.min(20, Math.round(growTrust * 1.15) + 2) };
+    const growFav = { trust: Math.max(12, growTrust + 6), stayMin: Math.max(45, growBase.stayMin), xp: Math.max(12, growBase.xp) };
+    const cfg = isFav ? (favBonus[plantId] || growFav) : (baseByPlant[plantId] || growBase);
     return { ...cfg, isFav };
   }
 
@@ -13173,12 +13450,19 @@
     const renderKey = `${activeDrawer}:${subKey}`;
     const preserveScroll = renderKey === lastDrawerRenderKey;
     const prevScrollTop = preserveScroll ? drawerBodyEl.scrollTop : 0;
+    // On wide screens each book page scrolls on its own
+    const prevPageScroll = preserveScroll
+      ? Array.from(drawerBodyEl.querySelectorAll(':scope > .journal-spread-col')).map((c) => c.scrollTop)
+      : [];
     lastDrawerRenderKey = renderKey;
     try {
       renderDrawerContentInner();
       distributeJournalSpread();
     } finally {
       drawerBodyEl.scrollTop = preserveScroll ? prevScrollTop : 0;
+      drawerBodyEl.querySelectorAll(':scope > .journal-spread-col').forEach((c, i) => {
+        if (prevPageScroll[i]) c.scrollTop = prevPageScroll[i];
+      });
     }
   }
 
@@ -13231,33 +13515,67 @@
 
     pinnedLeft.forEach((n) => leftCol.appendChild(n));
 
-    if (flowNodes.length === 1) {
-      const only = flowNodes[0];
-      // If single list/grid has multiple items, put first few on left & rest on right
-      if (only.nodeType === 1 && only.children && only.children.length >= 4 && !only.classList.contains('puzzle-board-wrap')) {
-        const kids = Array.from(only.children);
-        const leftShare = Math.max(1, Math.floor(kids.length * 0.42));
-        const leftWrap = only.cloneNode(false);
-        const rightWrap = only.cloneNode(false);
-        kids.forEach((k, idx) => (idx < leftShare ? leftWrap : rightWrap).appendChild(k));
-        leftCol.appendChild(leftWrap);
-        rightCol.appendChild(rightWrap);
-      } else {
-        rightCol.appendChild(only);
-      }
-    } else {
-      // Split flow nodes so left + pinnedLeft roughly match right page height
-      const leftBias = pinnedLeft.length >= 2 ? 0.36 : (pinnedLeft.length === 1 ? 0.44 : 0.5);
-      const splitIdx = Math.max(pinnedLeft.length ? 0 : 1, Math.round(flowNodes.length * leftBias));
-      flowNodes.forEach((n, idx) => {
-        if (idx < splitIdx) leftCol.appendChild(n);
-        else rightCol.appendChild(n);
-      });
-    }
-
+    // Lay everything out once to get real heights, then split where the two pages come out most even.
     drawerBodyEl.innerHTML = '';
     drawerBodyEl.appendChild(leftCol);
     drawerBodyEl.appendChild(rightCol);
+    flowNodes.forEach((n) => rightCol.appendChild(n));
+
+    // Plain list wrappers may continue on the next page, so each of their cards is a separate unit
+    const units = [];
+    flowNodes.forEach((node) => {
+      const kids = node.nodeType === 1 ? Array.from(node.children) : [];
+      const isList = kids.length >= 2
+        && !node.matches(headerSelectors)
+        && !node.classList.contains('puzzle-board-wrap')
+        && parseFloat(getComputedStyle(node).borderTopWidth) === 0
+        && kids.every((k) => k.offsetHeight >= 60 && k.offsetWidth > node.clientWidth * 0.8);
+      if (isList) kids.forEach((k) => units.push({ el: k, wrap: node, h: k.offsetHeight + 8 }));
+      else units.push({ el: node, wrap: null, h: (node.offsetHeight || 0) + 8 });
+    });
+
+    const pinnedH = leftCol.offsetHeight ? pinnedLeft.reduce((sum, n) => sum + (n.offsetHeight || 0) + 8, 0) : 0;
+    const totalH = units.reduce((sum, u) => sum + u.h, 0);
+    // Tabs that belong to the page header stay on the left page
+    let minSplit = pinnedLeft.length ? 0 : 1;
+    const isTabs = (u) => u.el.nodeType === 1 && (u.el.matches(headerSelectors) || /tabs/.test(u.el.className));
+    units.slice(0, 3).forEach((u, i) => {
+      if (isTabs(u)) minSplit = i + 1;
+    });
+    let splitIdx = minSplit;
+    let bestDiff = Infinity;
+    let leftH = pinnedH;
+    for (let i = 0; i <= units.length; i++) {
+      const endsWithHeading = i > 0 && units[i - 1].h < 48 && !isTabs(units[i - 1]);
+      // Tabs further down belong to the card right above them
+      const cutsTabs = i > 3 && i < units.length && isTabs(units[i]);
+      if (i >= minSplit && !(endsWithHeading && i < units.length) && !cutsTabs) {
+        const diff = Math.abs(leftH - (totalH - (leftH - pinnedH)));
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          splitIdx = i;
+        }
+      }
+      if (i < units.length) leftH += units[i].h;
+    }
+
+    // Move units to the left page; a list that crosses the fold gets a second wrapper there
+    const leftWraps = new Map();
+    units.slice(0, splitIdx).forEach((u) => {
+      if (!u.wrap) {
+        leftCol.appendChild(u.el);
+        return;
+      }
+      if (!leftWraps.has(u.wrap)) {
+        const clone = u.wrap.cloneNode(false);
+        leftWraps.set(u.wrap, clone);
+        leftCol.appendChild(clone);
+      }
+      leftWraps.get(u.wrap).appendChild(u.el);
+    });
+    leftWraps.forEach((clone, wrap) => {
+      if (wrap.children.length === 0) wrap.remove();
+    });
   }
 
   function renderDrawerContentInner() {
@@ -13479,7 +13797,7 @@
       [
         { id: 'cats', label: `🐱 Коты${pendingGift ? ' 🎁' : ''}` },
         { id: 'guests', label: '☕ Гости' },
-        { id: 'puzzles', label: `🧩 Пазлы (${totalPuzzlePieces}/${Object.keys(CAT_PUZZLES).length * 6})` }
+        { id: 'puzzles', label: `🧩 Пазлы (${totalPuzzlePieces}/${Object.keys(CAT_PUZZLES).length * PUZZLE_PIECES})` }
       ].forEach((t) => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -13500,8 +13818,8 @@
         const pIntro = document.createElement('p');
         pIntro.className = 'drawer-intro';
         pIntro.textContent = gotToday
-          ? '✅ Сегодняшний кусочек пазла уже получен! Завтра котики принесут следующий. Собранный пазл (6/6) можно повесить в рамочку в Оранжерее!'
-          : '🧩 Раз в день кто-то из котиков приносит тебе 1 кусочек пазла. Собери все 6 кусочков — и повесь готовую картину в рамочку прямо в Оранжерее!';
+          ? '✅ Сегодняшняя деталь пазла уже получена! Завтра котики принесут следующую. Собранный пазл (20/20) можно повесить в рамочку в Оранжерее!'
+          : '🧩 Раз в день кто-то из котиков приносит тебе 1 деталь пазла. Собери все 20 деталей — и повесь готовую картину в рамочку прямо в Оранжерее!';
         drawerBodyEl.appendChild(pIntro);
 
         if (pendingGift && pendingGift.kind === 'puzzle') {
@@ -13511,8 +13829,8 @@
           alertEl.innerHTML = `
             <div style="font-size:26px">🧩</div>
             <div style="flex:1">
-              <div style="font-weight:800;font-size:13px;color:#5b2e6e">${escapeHtml(gCat?.name || 'Котик')} принёс тебе кусочек пазла!</div>
-              <div style="font-size:11.5px;color:#7a5288">Нажми, чтобы вклеить его в коллекцию.</div>
+              <div style="font-weight:800;font-size:13px;color:#5b2e6e">${escapeHtml(gCat?.name || 'Котик')} принёс тебе деталь пазла!</div>
+              <div style="font-size:11.5px;color:#7a5288">Нажми, чтобы вклеить её в коллекцию.</div>
             </div>
             <button type="button" class="btn-soft small chest-open-btn" id="collectPuzzleGiftBtn">Забрать</button>
           `;
@@ -13522,27 +13840,16 @@
 
         Object.values(CAT_PUZZLES).forEach((pz) => {
           const owned = state.puzzles?.ownedPieces?.[pz.id] || [];
-          const complete = owned.length >= 6;
+          const complete = owned.length >= PUZZLE_PIECES;
           const isFramed = state.puzzles?.framedId === pz.id;
           const card = document.createElement('div');
           card.className = 'puzzle-card';
-          let tilesHtml = '';
-          for (let i = 0; i < 6; i++) {
-            const col = i % 3;
-            const row = Math.floor(i / 3);
-            const has = owned.includes(i);
-            const posX = col === 0 ? '0%' : (col === 1 ? '50%' : '100%');
-            const posY = row === 0 ? '0%' : '100%';
-            tilesHtml += has
-              ? `<div class="puzzle-tile" style="background-image:url('${pz.img}');background-position:${posX} ${posY};"></div>`
-              : `<div class="puzzle-tile locked">🧩</div>`;
-          }
           card.innerHTML = `
             <div class="puzzle-card-head">
               <div class="puzzle-card-title">${pz.name}</div>
-              <span class="mini-badge">${owned.length}/6</span>
+              <span class="mini-badge">${owned.length}/${PUZZLE_PIECES}</span>
             </div>
-            <div class="puzzle-grid">${tilesHtml}</div>
+            ${renderPuzzleScene(pz, owned)}
             <div class="puzzle-card-actions">
               <span class="item-desc">${complete ? '✨ Пазл полностью собран!' : pz.desc}</span>
               ${complete ? `
@@ -13576,7 +13883,7 @@
         gCard.innerHTML = `
           <div style="font-size:26px">${isPz ? '🧩' : '🎁'}</div>
           <div style="flex:1">
-            <div style="font-weight:800;font-size:13px;color:#5a341b">${escapeHtml(gCat?.name || 'Котик')} принёс тебе ${isPz ? 'кусочек пазла!' : 'подарок!'}</div>
+            <div style="font-weight:800;font-size:13px;color:#5a341b">${escapeHtml(gCat?.name || 'Котик')} принёс тебе ${isPz ? 'деталь пазла!' : 'подарок!'}</div>
             <div style="font-size:11.5px;color:#7a563c">Забери, чтобы котики смогли принести следующий чуть позже.</div>
           </div>
           <button type="button" class="btn-soft small chest-open-btn" id="collectCatGiftBannerBtn">Забрать</button>
@@ -13961,7 +14268,7 @@
     }
 
     if (activeDrawer === 'chests') {
-      drawerTitleEl.textContent = '🎁 Сундуки, цели и награды';
+      drawerTitleEl.textContent = '🎁 Сундуки и цели';
       if (!['chests', 'achievements', 'weekly'].includes(activeChestsTab)) activeChestsTab = 'chests';
 
       const unopenedChestsCount = CHEST_ROTATION.reduce((sum, t) => sum + (state.chests?.[t] || 0), 0);
@@ -14213,7 +14520,7 @@
       drawerTitleEl.textContent = room === 'greenhouse'
         ? '🛍 Магазин оранжереи'
         : room === 'catwear'
-          ? '🎀 Украшения для котиков'
+          ? '🎀 Образы котиков'
           : room === 'wardrobe'
             ? '👗 Гардероб хозяйки'
             : room === 'upgrades'
@@ -18451,6 +18758,13 @@
     modal.hidden = false;
   }
 
+  // Warm up the big paper backgrounds, so windows never open transparent
+  setTimeout(() => {
+    ['newspaper-gazette.png?v=163', 'field-journal-open.png?v=163', 'paper-popup-floral.png?v=163'].forEach((f) => {
+      new Image().src = `./assets/ui/${f}`;
+    });
+  }, 2500);
+
   // ===== Boot =====
   initJournalRibbonTabs();
   initHudTaskBoard();
@@ -18482,12 +18796,18 @@
     if (document.hidden) {
       saveState();
       pushCloudSave({ keepalive: true });
+      cloudHiddenAt = Date.now();
+      if (!cloudTabStale) localPlayedAt = cloudHiddenAt;
+      cloudTabStale = true;
     } else {
       tickGame();
+      if (cloudInitialSynced && Date.now() - cloudHiddenAt < 60000) cloudTabStale = false;
+      else pullCloudSyncOnBoot();
     }
   });
   window.addEventListener('online', () => {
-    pushCloudSave();
+    if (cloudInitialSynced && !cloudTabStale) pushCloudSave();
+    else if (!document.hidden) pullCloudSyncOnBoot();
   });
 
   setInterval(tickGame, 1000);

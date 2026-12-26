@@ -2135,7 +2135,7 @@ html, body {
   top: 6%;
   pointer-events: none;
   z-index: 6;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-ui-bold);
   font-style: italic;
   font-weight: 700;
   color: rgba(255, 246, 224, 0.92);
@@ -2850,7 +2850,7 @@ html, body {
 
 .brand-text h1 {
   margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-ui-bold);
   font-size: 18.5px;
   font-weight: 700;
   line-height: 1.05;
@@ -3519,7 +3519,7 @@ html, body {
 
 .drawer-header h2 {
   margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-ui-bold);
   font-size: 24px;
   font-weight: 700;
   color: var(--wood);
@@ -3961,7 +3961,7 @@ html, body {
 
 .modal-head h2 {
   margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-ui-bold);
   font-size: 27px;
   font-weight: 700;
   line-height: 1.1;
@@ -4942,7 +4942,7 @@ html, body {
 }
 
 .levelup-medal-num {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-ui-bold);
   font-size: 34px;
   font-weight: 700;
   margin-top: -1px;
@@ -4967,7 +4967,7 @@ html, body {
 
 .levelup-title {
   margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-ui-bold);
   font-size: 25px;
   font-weight: 700;
   color: var(--wood);
@@ -5367,7 +5367,7 @@ html, body {
 
 .chest-reveal-title {
   margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-ui-bold);
   font-size: 30px;
   font-weight: 700;
   color: var(--wood);
@@ -8412,7 +8412,7 @@ html, body {
 
 .cat-tamed-title {
   margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-ui-bold);
   font-size: 25px;
   font-weight: 700;
   color: #5b312e;
@@ -8841,37 +8841,30 @@ html, body {
   color: #4f3327;
 }
 
-.puzzle-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: 3px;
+.puzzle-scene {
+  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   border-radius: 10px;
   overflow: hidden;
-  background: #e9dfd2;
-  padding: 3px;
+  background-color: #f3e9da;
   border: 2px solid #c69f78;
 }
 
-.puzzle-tile {
-  position: relative;
-  border-radius: 4px;
-  background-size: 300% 200%;
-  background-repeat: no-repeat;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+.puzzle-scene .puzzle-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.puzzle-tile.locked {
-  background-image: none !important;
-  background: linear-gradient(135deg, #efe6da, #e2d5c4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(128, 98, 78, 0.55);
-  font-size: 15px;
-  font-weight: 800;
+.puzzle-scene .puzzle-piece {
+  position: absolute;
+  background-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  user-select: none;
 }
 
 .puzzle-card-actions {
@@ -8882,27 +8875,27 @@ html, body {
   margin-top: 9px;
 }
 
-/* Completed Puzzle Hanging Picture Frame on Greenhouse Left Wall */
+/* Completed Puzzle Hanging Picture Frame: hangs flat between the window arches */
 .gh2-puzzle-frame {
   position: absolute;
-  left: 2.0%;
-  top: 2.2%;
-  width: 9.2%;
-  aspect-ratio: 16 / 10;
+  left: 21.3%;
+  top: 17.2%;
+  width: 6.4%;
+  aspect-ratio: 4 / 3;
   z-index: 6;
   padding: 4px;
   border-radius: 5px;
   background: linear-gradient(135deg, #c99b6d, #a5774b);
   border: 1.5px solid #7d5734;
   box-shadow: 0 4px 10px rgba(72, 46, 26, 0.26);
-  transform: perspective(260px) rotateY(22deg) skewY(6deg);
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
-.gh2-puzzle-frame img {
-  width: 100%;
+.gh2-puzzle-frame .puzzle-scene {
   height: 100%;
-  object-fit: cover;
+  aspect-ratio: auto;
+  border: none;
   border-radius: 2px;
   display: block;
 }
@@ -9064,7 +9057,7 @@ html, body {
 }
 
 .board-special-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-ui-bold);
   font-size: 21px;
   font-weight: 700;
   color: #4b3122;
@@ -9107,7 +9100,7 @@ html, body {
 
 .merchant-hero-meta h3 {
   margin: 0 0 3px;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-ui-bold);
   font-size: 21px;
   color: #4b3122;
 }
