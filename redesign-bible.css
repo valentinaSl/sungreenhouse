@@ -2365,10 +2365,10 @@ input[type="password"] {
 }
 
 .decor-prop.room-kitchen-breadbasket {
-  left: 69.5% !important;
-  bottom: 34.4% !important;
+  left: 71.6% !important;
+  bottom: 31.2% !important;
   top: auto !important;
-  width: 7.2% !important;
+  width: 6.0% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -2377,14 +2377,14 @@ input[type="password"] {
 }
 
 .decor-prop.room-cafe-flowerbasket {
-  left: 31.2% !important;
-  bottom: 50.2% !important;
+  left: 86.0% !important;
+  bottom: 13.0% !important;
   top: auto !important;
   width: 5.4% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
-  z-index: 8;
+  z-index: 10;
   filter: var(--scene-sprite-filter) drop-shadow(0 3px 3px rgba(58, 38, 22, 0.24));
 }
 
@@ -2541,10 +2541,10 @@ input[type="password"] {
   z-index: 10;
 }
 .decor-prop.room-kitchen-cakestand {
-  left: 63.5% !important;
-  bottom: 33.8% !important;
+  left: 66.4% !important;
+  bottom: 31.2% !important;
   top: auto !important;
-  width: 7.2% !important;
+  width: 5.6% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -2552,10 +2552,10 @@ input[type="password"] {
   filter: var(--scene-sprite-filter) drop-shadow(0 4px 3px rgba(58, 38, 22, 0.30));
 }
 .decor-prop.decor-xmas-gingerbread-kt {
-  left: 75.5% !important;
-  bottom: 35.0% !important;
+  left: 77.4% !important;
+  bottom: 31.2% !important;
   top: auto !important;
-  width: 8.2% !important;
+  width: 6.8% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -2575,8 +2575,8 @@ input[type="password"] {
   filter: var(--scene-sprite-filter) drop-shadow(0 3px 3px rgba(58, 38, 22, 0.30));
 }
 .decor-prop.room-kitchen-catjar {
-  left: 56.5% !important;
-  bottom: 43.2% !important;
+  left: 54.9% !important;
+  bottom: 42.0% !important;
   top: auto !important;
   width: 4.0% !important;
   height: auto !important;
@@ -2586,8 +2586,8 @@ input[type="password"] {
   filter: var(--scene-sprite-filter) drop-shadow(0 3px 3px rgba(58, 38, 22, 0.30));
 }
 .decor-prop.decor-xmas-nutcracker-kt {
-  left: 64.5% !important;
-  bottom: 43.4% !important;
+  left: 4.0% !important;
+  bottom: 17.5% !important;
   top: auto !important;
   width: 3.0% !important;
   height: auto !important;
@@ -2620,10 +2620,10 @@ input[type="password"] {
   filter: var(--scene-sprite-filter) drop-shadow(0 5px 5px rgba(58, 38, 22, 0.32));
 }
 .decor-prop.decor-xmas-nutcracker-cf {
-  left: 27.5% !important;
-  bottom: 58.8% !important;
+  left: 22.9% !important;
+  bottom: 34.6% !important;
   top: auto !important;
-  width: 3.4% !important;
+  width: 3.0% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
@@ -2631,19 +2631,19 @@ input[type="password"] {
   filter: var(--scene-sprite-filter) drop-shadow(0 3px 2px rgba(58, 38, 22, 0.32));
 }
 .decor-prop.decor-xmas-figurines-cf {
-  left: 53.5% !important;
-  bottom: 49.5% !important;
+  left: 52.4% !important;
+  bottom: 37.6% !important;
   top: auto !important;
   width: 5.4% !important;
   height: auto !important;
   transform: translateX(-50%) !important;
   transform-origin: bottom center !important;
-  z-index: 9;
+  z-index: 6;
   filter: var(--scene-sprite-filter) drop-shadow(0 3px 3px rgba(58, 38, 22, 0.28));
 }
 .decor-prop.room-cafe-lamp {
   left: 15.2% !important;
-  bottom: 41.2% !important;
+  bottom: 51.0% !important;
   top: auto !important;
   width: 8.0% !important;
   height: auto !important;
@@ -5062,3 +5062,119 @@ body.device-phone .cook-step-pill {
 .cat-place-marker span {
   white-space: nowrap;
 }
+
+/* ===== v198: default places, so optional decor never overlaps or floats ===== */
+.decor-prop.decor-xmas-nutcracker-gh { left: 8.4% !important; bottom: 52.2% !important; }
+.scene-stage.modular-room-v2 .decor-gh-merchant-clock { left: 19.2% !important; bottom: 52.2% !important; }
+.decor-prop.decor-xmas-figurines-gh { left: 9.6% !important; bottom: 35.4% !important; }
+.scene-stage.modular-room-v2 .decor-gh-musicbox { left: 8.0% !important; bottom: 63.0% !important; }
+.scene-stage.modular-room-v2 .decor-gh-birdcage { left: 18.9% !important; }
+.scene-stage.modular-room-v2 .decor-gh-lantern { left: 64.0% !important; bottom: 12.0% !important; z-index: 12; }
+.scene-stage.modular-room-v2 .decor-vase { left: 71.0% !important; }
+.scene-stage.modular-room-v2 .decor-gh-scratcher { left: 35.4% !important; bottom: 15.0% !important; }
+
+/* v198: the x2 boost warms the room without hiding it */
+.app-shell.sunboost-active .sunbeam { opacity: 0.5; }
+.app-shell.sunboost-active .golden-wash { opacity: 0.42; }
+.app-shell.sunboost-active.night-ui .sunbeam,
+.app-shell.sunboost-active.night-ui .golden-wash,
+.app-shell.sunboost-active .scene-stage.theme-storm_cozy .sunbeam,
+.app-shell.sunboost-active .scene-stage.theme-storm_cozy .golden-wash,
+.app-shell.sunboost-active .scene-stage.theme-winter_frost .sunbeam,
+.app-shell.sunboost-active .scene-stage.theme-winter_frost .golden-wash { opacity: 0.12; }
+
+/* v198: readable under the night tint */
+.night-last-guest-pill { background: #3d2f4f; color: #fff6dc; border-color: #ffe3a6; font-weight: 700; }
+
+/* v198: soft steam-grey smoke above the label instead of dark blots over the text */
+.burnt-smoke i { background: radial-gradient(circle, rgba(150, 140, 136, 0.55) 0%, rgba(170, 160, 154, 0.28) 45%, rgba(180, 170, 164, 0) 72%); }
+.scene-stage.modular-room-v2 .decor-vase { z-index: 5; }
+
+/* ===== v198: buttons ===== */
+/* A closed journal must never catch taps meant for the room under it */
+.side-drawer:not(.open),
+.side-drawer:not(.open) * { pointer-events: none !important; }
+
+/* Kitchen labels and garden buttons: comfortable tap area around a small pill */
+.scene-stage.flat-sandbox-room .stove-hotspot { overflow: visible; }
+.scene-stage.flat-sandbox-room .stove-hotspot::after { content: ''; position: absolute; inset: -9px -3px; }
+.scene-stage.flat-sandbox-room .stove-hotspot .stove-pill { position: relative !important; z-index: 1; }
+
+/* Phone: music lives in the top row, the screen mode stays in Settings */
+body.device-phone #musicPopoverBtn { display: inline-flex !important; }
+body.device-phone #deviceModeBtn { display: none !important; }
+
+/* Phone: the cat counter is a corner badge, so the room name fits */
+body.device-phone .zone-tab { flex-direction: column !important; justify-content: center !important; align-items: center !important; gap: 1px !important; font-size: 10.5px !important; line-height: 1.1; }
+body.device-phone .zone-tab .zone-paws { padding: 0 5px; font-size: 9.5px; line-height: 1.15; border-width: 1px; }
+body.device-phone .zone-tab .zone-paws .ui-ico { width: 9px !important; height: 9px !important; }
+body.device-phone .journal-header-title { max-width: calc(100% - 56px); padding-left: 6px; }
+
+/* Phone: study and settings use the same growing paper card as cooking, so nothing is cut off */
+body.device-phone #studyModal .study-modal-card,
+body.device-phone #settingsModal .settings-modal-card {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  max-height: 88dvh !important;
+  overflow-y: auto !important;
+  background: #FFFBF2 !important;
+  border: 3px solid #966B47 !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 3px #EDE0C8 !important;
+  padding: 14px !important;
+}
+body.device-phone #studyModal .study-modal-card > .modal-head,
+body.device-phone #settingsModal .settings-modal-card > .modal-head {
+  position: static !important;
+  height: auto !important;
+  flex-shrink: 0;
+  justify-content: flex-start !important;
+  padding: 4px 48px 12px 0 !important;
+  text-align: left !important;
+}
+body.device-phone #studyModal .study-modal-card > .modal-head h2,
+body.device-phone #settingsModal .settings-modal-card > .modal-head h2 { white-space: normal !important; }
+body.device-phone #studyModal .study-modal-card > .modal-head .drawer-close,
+body.device-phone #settingsModal .settings-modal-card > .modal-head .drawer-close { top: 10px !important; right: 10px !important; }
+body.device-phone #studyModal .study-modal-card > .study-mode-tabs,
+body.device-phone #studyModal .study-modal-card > .study-panel,
+body.device-phone #studyModal .study-modal-card > .study-options,
+body.device-phone #studyModal .study-modal-card > .study-status,
+body.device-phone #studyModal .study-modal-card > .modal-footer { margin: 0 0 10px !important; flex: none !important; }
+body.device-phone #settingsModal .settings-modal-card > .settings-body {
+  position: static !important; margin: 0 !important; padding: 0 !important; inset: auto !important; overflow: visible !important; max-height: none !important; height: auto !important;
+}
+
+/* Dock captions: a size that can be read on a laptop and a phone */
+.dock-tools .tool-btn,
+body.device-phone .dock-tools .tool-btn { font-size: 10.5px !important; }
+.settings-body code { overflow-wrap: anywhere; white-space: normal; }
+
+/* Burnt dish label must be noticed at night too */
+.scene-stage.flat-sandbox-room .stove-hotspot .stove-pill.spoiled-pill { background: #4a2f3a !important; color: #fff6dc !important; border-color: #ffd9a0 !important; opacity: 1 !important; text-shadow: none !important; }
+
+/* Phone: the cafe board and the merchant open in a growing paper card, the landscape newspaper is too short there */
+body.device-phone #cafeBoardModal .cafe-board-modal-card {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  max-height: 88dvh !important;
+  overflow-y: auto !important;
+  background: #FFFBF2 !important;
+  border: 3px solid #966B47 !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 3px #EDE0C8 !important;
+  padding: 14px !important;
+}
+body.device-phone #cafeBoardModal .gazette-masthead { display: none; }
+body.device-phone #cafeBoardModal .modal-head { position: static !important; align-items: flex-start !important; flex-shrink: 0; padding: 4px 52px 10px 0 !important; }
+body.device-phone #cafeBoardModal .modal-head .drawer-close { position: absolute !important; top: 10px !important; right: 10px !important; }
+body.device-phone #cafeBoardModal .cafe-board-modal-body { position: static !important; overflow: visible !important; max-height: none !important; padding: 0 !important; }
+
+/* Phone: title and close button stay in view while a long card scrolls */
+body.device-phone #cafeBoardModal .cafe-board-modal-card > .modal-head,
+body.device-phone #settingsModal .settings-modal-card > .modal-head {
+  position: sticky !important; top: -14px !important; left: auto !important; right: auto !important; z-index: 5; background: #FFFBF2 !important;
+  margin: -14px 0 0 !important; padding-top: 14px !important; min-height: 58px; flex-shrink: 0;
+}
+body.device-phone #cafeBoardModal .cafe-board-modal-card > .modal-head .drawer-close,
+body.device-phone #settingsModal .settings-modal-card > .modal-head .drawer-close { position: absolute !important; top: 10px !important; right: 0 !important; }

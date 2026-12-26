@@ -9,9 +9,9 @@
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
   <link rel="icon" type="image/png" href="./assets/icon-192.png?v=192" />
-  <link rel="stylesheet" href="./tokens.css?v=194" />
-  <link rel="stylesheet" href="./style.css?v=197" />
-  <link rel="stylesheet" href="./redesign-bible.css?v=197" />
+  <link rel="stylesheet" href="./tokens.css?v=198" />
+  <link rel="stylesheet" href="./style.css?v=198" />
+  <link rel="stylesheet" href="./redesign-bible.css?v=198" />
 </head>
 <body>
   <div id="app" class="app-shell" data-season="winter">
@@ -425,7 +425,7 @@
 
         <div class="study-options" id="studyOptionsRow">
           <label class="checkbox-pill">
-            <input type="checkbox" id="bugHunterCheck" />
+            <input type="checkbox" id="bugHunterCheck" aria-label="Разобралась со сложным затыком" />
             <span>Разобралась со сложным затыком / нашла ошибку (+бонус)</span>
           </label>
           <span class="verify-mode-tag" id="verifyModeTag">
@@ -479,7 +479,7 @@
           <section class="settings-section">
             <h3>Проверка фото задач</h3>
             <p class="settings-note">
-              Встроена <strong>настоящая бесплатная ИИ-проверка Gemini Vision</strong> через твой Supabase — она реально смотрит на фото и отличает решённые задачи от пустых листов и мемов. При отсутствии интернета включается локальный резерв.
+              Встроена <strong>настоящая бесплатная ИИ-проверка Gemini Vision</strong> через твой Supabase — она реально смотрит на фото и отличает решённые задачи от пустых листов и мемов. Если проверка недоступна, фото останется на месте, и его можно отправить ещё раз.
             </p>
             <label class="field-label" for="geminiKeyInput">Свой запасной Gemini API Key (необязательно)</label>
             <div class="key-row">
@@ -669,7 +669,7 @@
             <span class="music-label" id="melodyVolLabel"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-sound-on.png?v=162" alt="" draggable="false" /> Громкость музыки</span>
             <span class="music-pct" id="pianoVolPct">56%</span>
           </div>
-          <input type="range" id="pianoVolSlider" min="0" max="100" value="56" />
+          <input type="range" id="pianoVolSlider" aria-label="Громкость музыки" min="0" max="100" value="56" />
         </div>
         <div class="music-row">
           <span class="music-label"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-bell.png?v=162" alt="" draggable="false" /> Звуки кликов</span>
@@ -741,6 +741,6 @@
   </div>
 
   <script src="./music.js?v=197"></script>
-  <script src="./app.js?v=197"></script>
+  <script src="./app.js?v=198"></script>
 </body>
 </html>

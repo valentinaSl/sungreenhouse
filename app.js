@@ -1289,7 +1289,7 @@
       { id: 'vintage_gold', name: 'Золотая лейка с бантом', price: 250, img: './assets/gh2/shop-can-gold-morning.png?v=181', bonusPct: 2, desc: 'Винтажная медово-золотая лейка (+2% к каждому поливу в перерыве).' }
     ],
     props: [
-      { id: 'xmas_tree_gh', name: '🎄 Нарядная новогодняя ёлочка', price: 240, img: './assets/gh2/shop-xmas-tree-morning.png?v=167', desc: 'Пушистая новогодняя ёлочка в корзинке с бантиками, шарами, золотой звёздочкой и тёплыми огоньками.' },
+      { id: 'xmas_tree_gh', name: '🎄 Нарядная новогодняя ёлочка', price: 240, img: './assets/gh2/shop-xmas-tree-morning.png?v=198', desc: 'Пушистая новогодняя ёлочка в корзинке с бантиками, шарами, золотой звёздочкой и тёплыми огоньками.' },
       { id: 'xmas_nutcracker_gh', name: '💂 Щелкунчик на полочку', price: 155, img: './assets/gh2/shop-nutcracker-morning.png?v=167', desc: 'Сказочный расписной деревянный Щелкунчик на верхнюю полку шкафа.' },
       { id: 'xmas_figurines_gh', name: '⛄ Новогодние фигурки и снеговичок', price: 165, img: './assets/gh2/shop-figurines-morning.png?v=167', desc: 'Уютная зимняя композиция со снеговичком, мини-ёлочками и подарочком на шкафчик.' },
       { id: 'cat_bowls', name: 'Керамические мисочки для котиков', price: 165, img: './assets/gh2/shop-catbowls-morning.png?v=167', desc: 'Две пастельные керамические мисочки (корм и водичка с рыбкой) на плетёном коврике.' },
@@ -1333,7 +1333,7 @@
       props: [
         { id: 'xmas_arch_kt', name: '🎄 Новогодняя хвойная гирлянда', price: 180, img: './assets/decor-xmas-arch-kt.png?v=182', css: 'decor-xmas-arch-kt', desc: 'Тонкая хвойная гирлянда с бантиками вдоль верхних балок и арки кухни — не закрывает полки и посуду.' },
         { id: 'xmas_runner_kt', name: '🎄 Новогодний раннер на остров', price: 165, img: './assets/decor-xmas-runner-kt.png?v=177', css: 'decor-xmas-runner-kt', desc: 'Уютная клетчатая новогодняя дорожка с кружевным краем и веточками остролиста прямо на кухонном острове.' },
-        { id: 'xmas_rug_kt', name: '🎄 Новогодний коврик на пол', price: 155, img: './assets/decor-xmas-rug-kt.png?v=177', css: 'decor-xmas-rug-kt', desc: 'Уютный плетёный клетчатый новогодний коврик со снежинками и кисточками на полу у духовки.' },
+        { id: 'xmas_rug_kt', name: '🎄 Новогодний коврик на пол', price: 155, img: './assets/decor-xmas-rug-kt.png?v=198', css: 'decor-xmas-rug-kt', desc: 'Уютный плетёный клетчатый новогодний коврик со снежинками и кисточками на полу у духовки.' },
         { id: 'xmas_towels_kt', name: '🧣 Новогодние полотенечка на духовку', price: 135, img: './assets/decor-xmas-towels-kt.png?v=177', css: 'decor-xmas-towels-kt', desc: 'Льняные клетчатые новогодние полотенечка с веточкой ели прямо на ручке духовки.' },
         { id: 'xmas_gingerbread_kt', name: '🍪 Пряничный домик на остров', price: 190, img: './assets/decor-xmas-gingerbread-kt.png?v=185', css: 'decor-xmas-gingerbread-kt', desc: 'Уютный имбирный пряничный домик в глазури на деревянном острове кухни.' },
         { id: 'xmas_nutcracker_kt', name: '💂 Щелкунчик на кухню', price: 150, img: './assets/decor-xmas-nutcracker-kt.png?v=167', css: 'decor-xmas-nutcracker-kt', desc: 'Винтажный резной деревянный Щелкунчик на деревянной столешнице рядом с тостером.' },
@@ -1352,23 +1352,23 @@
       styleLabel: 'Сервировка столиков (повышает чаевые)',
       styles: [
         { id: 'bistro', name: 'Уютное бистро', price: 0, icon: '☕', bonus: 0, swatch: 'linear-gradient(135deg,#f7ead9,#e3ccb0)', desc: 'Классическая сервировка кафе.' },
-        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png?v=191', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
-        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=191', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
+        { id: 'lace', name: 'Кружевные салфетки', price: 195, img: './assets/style-cf-lace.png?v=198', bonus: 0.12, desc: 'Вязаные салфетки, розовые бантики и вазочки с розами на столиках кафе (+12% к чаевым!).' },
+        { id: 'porcelain', name: 'Фарфоровый сервиз', price: 320, img: './assets/style-cf-porcelain.png?v=198', bonus: 0.22, desc: 'Деревянные подносы с цветочным фарфоровым сервизом на столиках кафе (+22% к чаевым!).' }
       ],
       props: [
         { id: 'xmas_arch_cf', name: '🎄 Новогодние арки и гирлянды кафе', price: 185, img: './assets/decor-xmas-arch-cf.png?v=182', css: 'decor-xmas-arch-cf', desc: 'Изящная хвойная гирлянда с бантиками вдоль потолочных балок кафешки.' },
-        { id: 'xmas_tree_cf', name: '🎄 Новогодняя ёлочка в уголок кафе', price: 245, img: './assets/decor-xmas-tree-cf.png?v=167', css: 'decor-xmas-tree-cf', desc: 'Высокая пушистая новогодняя ёлочка в корзинке на полу в уголке у окна кафешки.' },
+        { id: 'xmas_tree_cf', name: '🎄 Новогодняя ёлочка в уголок кафе', price: 245, img: './assets/decor-xmas-tree-cf.png?v=198', css: 'decor-xmas-tree-cf', desc: 'Высокая пушистая новогодняя ёлочка в корзинке на полу в уголке у окна кафешки.' },
         { id: 'xmas_nutcracker_cf', name: '💂 Щелкунчик на стойку кафе', price: 155, img: './assets/decor-xmas-nutcracker-cf.png?v=167', css: 'decor-xmas-nutcracker-cf', desc: 'Винтажный резной деревянный Щелкунчик на деревянной крышке витрины кафе.' },
         { id: 'xmas_figurines_cf', name: '⛄ Зимние фигурки на подоконник', price: 165, img: './assets/decor-xmas-figurines-cf.png?v=167', css: 'decor-xmas-figurines-cf', desc: 'Уютный снеговичок, мини-ёлочки и подарочек на подоконнике кафешки.' },
         { id: 'cafe_table_candles', name: 'Свечки на столиках гостей', price: 165, img: './assets/decor-cf-candle.png?v=183', desc: 'Уютные горящие свечки на пастельных блюдцах с лавандой на каждом столике кафешки — мягко освещают зал!' },
         { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=167', css: 'room-cafe-cathouse', fg: true, desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
         { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=146', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
         { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=190', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
-        { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=88', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
+        { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=198', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
         { id: 'butterflies_cafe', name: 'Бабочки за окнами', price: 160, img: './assets/decor-butterfly-blue.png?v=88', desc: 'Акварельные пастельные бабочки, плавно порхающие у светлых окон кафешки.' },
         { id: 'fairy_lights_cafe', name: 'Огоньки звёздной гирлянды', price: 310, icon: '✨', chestOnly: true, chestTier: 'sun', swatch: 'linear-gradient(135deg,#fff4c2,#f2d8ff)', desc: 'Волшебные тёплые огоньки и звёздные блики под потолком.' },
         { id: 'cafe_flower_basket', name: 'Корзина с пионами на подоконник', price: 225, chestOnly: true, chestTier: 'floral', img: './assets/decor-cf-basket.png?v=183', css: 'room-cafe-flowerbasket', desc: 'Плетёная корзинка с пионами, ромашками, лавандой и розовым бантом на окно кафешки.' },
-        { id: 'merchant_teapot', name: '🫖 Фарфоровый чайничек с колокольчиками', price: 1800, merchantOnly: true, img: './assets/merchant-decor-teapot.png?v=183', css: 'room-cafe-merchant-teapot', desc: 'Эксклюзив Бродячего торговца на стойку кафе (+5% к чаевым гостей).' }
+        { id: 'merchant_teapot', name: '🫖 Фарфоровый чайничек с колокольчиками', price: 1800, merchantOnly: true, img: './assets/merchant-decor-teapot.png?v=198', css: 'room-cafe-merchant-teapot', desc: 'Эксклюзив Бродячего торговца на стойку кафе (+5% к чаевым гостей).' }
       ]
     },
     ogorod: {
@@ -1377,7 +1377,7 @@
       themes: [],
       props: [
         { id: 'xmas_arch_og', name: '🎄 Новогодние гирлянды оранжереи и калитки', price: 165, img: './assets/decor-xmas-arch-og.png?v=182', css: 'decor-xmas-arch-og', desc: 'Хвойные гирлянды с бантиками на крыше входа в оранжерею и на деревянной арке садовой калитки.' },
-        { id: 'xmas_tree_og', name: '🎄 Новогодняя ёлочка у входа в оранжерею', price: 220, img: './assets/decor-xmas-tree-og.png?v=167', css: 'decor-xmas-tree-og', desc: 'Нарядная садовая ёлочка со звёздочкой прямо у стеклянных дверей оранжереи.' },
+        { id: 'xmas_tree_og', name: '🎄 Новогодняя ёлочка у входа в оранжерею', price: 220, img: './assets/decor-xmas-tree-og.png?v=198', css: 'decor-xmas-tree-og', desc: 'Нарядная садовая ёлочка со звёздочкой прямо у стеклянных дверей оранжереи.' },
         { id: 'xmas_snowman_og', name: '⛄ Снеговичок и фонарик у лавочки', price: 180, img: './assets/decor-xmas-snowman-og.png?v=191', css: 'decor-xmas-snowman-og', desc: 'Добродушный снеговичок в вязаном шарфе с тёплым фонариком рядом с лавочкой.' },
         { id: 'merchant_sundial', name: '🌞 Садовые солнечные часы', price: 1750, merchantOnly: true, img: './assets/merchant-decor-sundial.png?v=196', css: 'room-ogorod-merchant-sundial', desc: 'Эксклюзив Бродячего торговца на садовую дорожку огорода (+5% к монетам за сбор урожая с грядок).' }
       ]
@@ -1389,7 +1389,7 @@
       props: [
         { id: 'home_plush', name: 'Плюшевый мишка на диванчике', price: 145, img: './assets/decor-hm-plush.png?v=88', css: 'room-home-plush', desc: 'Вязаный карамельный мишка в розовом шарфике со звёздочкой на диване.' },
         { id: 'home_books', name: 'Стопка книг со свечкой', price: 135, img: './assets/decor-hm-books.png?v=88', css: 'room-home-books', desc: 'Три пастельные книжки с закладкой и тёплой свечой на круглом столике.' },
-        { id: 'home_dreamcatcher', name: 'Ловец снов со звёздочками', price: 175, img: './assets/decor-hm-mobile.png?v=88', css: 'room-home-mobile', desc: 'Фетровый полумесяц с подвесными звёздочками и помпонами над окном.' }
+        { id: 'home_dreamcatcher', name: 'Ловец снов со звёздочками', price: 175, img: './assets/decor-hm-mobile.png?v=198', css: 'room-home-mobile', desc: 'Фетровый полумесяц с подвесными звёздочками и помпонами над окном.' }
       ]
     }
   };
@@ -1995,7 +1995,7 @@
       liquidColor: 'radial-gradient(circle at 38% 34%, #ffe8b8, #f2a64c 62%, #cc7224 100%)',
       forCats: false,
       chestTier: 'floral',
-      img: './assets/dish-pumpkinsoup.png?v=165',
+      img: './assets/dish-pumpkinsoup.png?v=198',
       ingredients: { pumpkin: 1, carrot: 1 },
       cookSec: 36 * 60,
       sellCoins: 310,
@@ -2116,7 +2116,7 @@
       role: 'Художница в розовом берете',
       minLevel: 1,
       tipBonus: 0,
-      img: './assets/guest-artist.png?v=169',
+      img: './assets/guest-artist.png?v=198',
       fullImg: './assets/guest-artist-full.png?v=169',
       seatedImg: './assets/guest-artist-seated.png?v=186',
       favDishes: ['berryTart', 'lavTea', 'lemonCake', 'peonyJam', 'sakuraMochi', 'rainbowLatte', 'lavenderScone'],
@@ -2194,15 +2194,15 @@
   ];
 
   const HERO_HAIRSTYLES = [
-    { id: 'waves',       name: 'Длинные кудряшки',       price: 0,   img: './assets/avatar-hair-waves.png?v=97',       desc: 'Пышные тёмно-каштановые волны и мягкая чёлка.' },
-    { id: 'high_bun',    name: 'Уютный высокий пучок',   price: 0,   img: './assets/avatar-hair-high_bun.png?v=97',    desc: 'Аккуратный пучок на макушке с лёгкими прядками у лица.' },
-    { id: 'buns',        name: 'Два пучка с бантиками',  price: 0,   img: './assets/avatar-hair-buns.png?v=97',        desc: 'Милые двойные пучки, перевязанные розовыми шёлковыми лентами.' },
-    { id: 'bob',         name: 'Пышное каре с заколкой', price: 85,  img: './assets/avatar-hair-bob.png?v=97',         desc: 'Короткое волнистое каре с золотой заколкой-листиком.' },
-    { id: 'braids',      name: 'Косички с ромашками',    price: 105, img: './assets/avatar-hair-braids.png?v=97',      desc: 'Две уютные косички с вплетёнными ромашками и бантиками.' },
-    { id: 'bonnet_hair', name: 'Пушистый розовый чепчик',price: 120, img: './assets/avatar-hair-bonnet_hair.png?v=97', desc: 'Вязаный розовый чепчик на завязках с мягкими локонами.' },
-    { id: 'beret_hair',  name: 'Звёздный сиреневый берет',price: 150, img: './assets/avatar-hair-beret_hair.png?v=97', desc: 'Сказочный сиреневый берет с золотым полумесяцем и звёздочками.' },
-    { id: 'flower_crown', name: 'Веночек из ромашек и роз', price: 185, chestOnly: true, chestTier: 'wood', img: './assets/avatar-hair-flower_crown.png?v=165', desc: 'Скрытая причёска из сундука: воздушные локоны с нежным венком из ромашек и розочек.' },
-    { id: 'ribbon_ponytail', name: 'Хвостик с розовым бантом', price: 215, chestOnly: true, chestTier: 'floral', img: './assets/avatar-hair-ribbon_ponytail.png?v=165', desc: 'Скрытая причёска из сундука: мягкий кудрявый хвостик на плече с бархатным розовым бантом.' }
+    { id: 'waves',       name: 'Длинные кудряшки',       price: 0,   img: './assets/avatar-hair-waves.png?v=198',       desc: 'Пышные тёмно-каштановые волны и мягкая чёлка.' },
+    { id: 'high_bun',    name: 'Уютный высокий пучок',   price: 0,   img: './assets/avatar-hair-high_bun.png?v=198',    desc: 'Аккуратный пучок на макушке с лёгкими прядками у лица.' },
+    { id: 'buns',        name: 'Два пучка с бантиками',  price: 0,   img: './assets/avatar-hair-buns.png?v=198',        desc: 'Милые двойные пучки, перевязанные розовыми шёлковыми лентами.' },
+    { id: 'bob',         name: 'Пышное каре с заколкой', price: 85,  img: './assets/avatar-hair-bob.png?v=198',         desc: 'Короткое волнистое каре с золотой заколкой-листиком.' },
+    { id: 'braids',      name: 'Косички с ромашками',    price: 105, img: './assets/avatar-hair-braids.png?v=198',      desc: 'Две уютные косички с вплетёнными ромашками и бантиками.' },
+    { id: 'bonnet_hair', name: 'Пушистый розовый чепчик',price: 120, img: './assets/avatar-hair-bonnet_hair.png?v=198', desc: 'Вязаный розовый чепчик на завязках с мягкими локонами.' },
+    { id: 'beret_hair',  name: 'Звёздный сиреневый берет',price: 150, img: './assets/avatar-hair-beret_hair.png?v=198', desc: 'Сказочный сиреневый берет с золотым полумесяцем и звёздочками.' },
+    { id: 'flower_crown', name: 'Веночек из ромашек и роз', price: 185, chestOnly: true, chestTier: 'wood', img: './assets/avatar-hair-flower_crown.png?v=198', desc: 'Скрытая причёска из сундука: воздушные локоны с нежным венком из ромашек и розочек.' },
+    { id: 'ribbon_ponytail', name: 'Хвостик с розовым бантом', price: 215, chestOnly: true, chestTier: 'floral', img: './assets/avatar-hair-ribbon_ponytail.png?v=198', desc: 'Скрытая причёска из сундука: мягкий кудрявый хвостик на плече с бархатным розовым бантом.' }
   ];
 
   function renderAvatarCompositeHtml(outfitId, hairId, extraClass = '') {
@@ -4017,7 +4017,7 @@
     if (totalSun > 0) {
       rewardItemsHtml.push(`
         <div class="levelup-reward-row reward-sun">
-          <div class="levelup-reward-thumb"><img src="./assets/sunlight-icon.png?v=95" alt="Солнечный свет" /></div>
+          <div class="levelup-reward-thumb"><img src="./assets/sunlight-icon.png?v=198" alt="Солнечный свет" /></div>
           <div class="levelup-reward-meta">
             <div class="levelup-reward-title">☀️ +${totalSun} солнечного света</div>
             <div class="levelup-reward-sub">Разовая премия за новый уровень — уже на твоём счёте</div>
@@ -5141,7 +5141,7 @@
     btn.style.top = `${topPct}%`;
     btn.innerHTML = isCoin
       ? '<span class="coin-drop-glyph">🪙</span>'
-      : '<img src="./assets/sunlight-icon.png?v=88" alt="Солнечный свет" draggable="false" />';
+      : '<img src="./assets/sunlight-icon.png?v=198" alt="Солнечный свет" draggable="false" />';
 
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -6077,7 +6077,7 @@
       targetId: 'merchant_teapot',
       name: '🫖 Фарфоровый чайничек с колокольчиками',
       price: 1800,
-      img: './assets/merchant-decor-teapot.png?v=183',
+      img: './assets/merchant-decor-teapot.png?v=198',
       roomLabel: '☕ Кафешка',
       desc: 'Нежный фарфоровый заварочный чайничек с сиреневыми колокольчиками на стойку кафе (+5% к чаевым гостей).'
     },
@@ -8986,7 +8986,7 @@
 
   function gh2Asset(name, lightMode) {
     // v167: Unified light dry colored-pencil master PNGs (zero white holes, lit dynamically!)
-    return `./assets/gh2/${name}-morning.png?v=184`;
+    return `./assets/gh2/${name}-morning.png?v=198`;
   }
 
   // ===== v168 Flat Straight-On Empty-Room Sandbox Catalog & Layout Engine =====
@@ -9028,16 +9028,16 @@
       { id: 'kt_wall_shelf_1',  group: 'furn', name: 'Настенная полка 1',   img: './assets/flat/kt-wall-shelf.png?v=190',    w: 14.6, left: 18.0,  bottom: 58.0, z: 6,  preset: true },
       { id: 'kt_wall_shelf_2',  group: 'furn', name: 'Настенная полка 2',   img: './assets/flat/kt-wall-shelf.png?v=190',    w: 14.6, left: 78.0,  bottom: 58.0, z: 6,  preset: true },
       { id: 'kt_pendant_lamp',  group: 'furn', name: 'Подвесная лампа',     img: './assets/flat/kt-pendant-lamp.png?v=168',  litImg: './assets/flat/kt-pendant-lamp-lit.png?v=190', w: 9.0, left: 72.0, bottom: 71.0, z: 11, preset: true },
-      { id: 'kt_pink_rug',      group: 'furn', name: 'Розовый коврик',      img: './assets/flat/kt-pink-rug.png?v=190',      w: 20.0, left: 32.0,  bottom: 10.0, z: 4,  preset: true },
+      { id: 'kt_pink_rug',      group: 'furn', name: 'Розовый коврик',      img: './assets/flat/kt-pink-rug.png?v=190',      w: 20.0, left: 32.0,  bottom: 9.5, z: 4,  ratio: 3, preset: true },
       // Kitchenware & Small Props
       { id: 'kt_kettle',        group: 'prop', name: 'Медный чайник',       img: './assets/flat/kt-kettle.png?v=168',        w: 4.4,  left: 24.5, bottom: 44.5, z: 10, preset: true },
       { id: 'kt_pot',           group: 'prop', name: 'Розовая кастрюля',    img: './assets/flat/kt-pot.png?v=191',           w: 5.7,  left: 29.5, bottom: 44.5, z: 10, preset: true },
-      { id: 'kt_board_crock',   group: 'prop', name: 'Доска и ложки',       img: './assets/flat/kt-board-crock.png?v=191',   w: 4.8,  left: 10.0, bottom: 43.5, z: 10, preset: true },
-      { id: 'kt_toaster',       group: 'prop', name: 'Ретро-тостер',        img: './assets/flat/kt-toaster.png?v=168',       w: 5.2,  left: 60.5, bottom: 43.5, z: 10, preset: true },
+      { id: 'kt_board_crock',   group: 'prop', name: 'Доска и ложки',       img: './assets/flat/kt-board-crock.png?v=191',   w: 4.8,  left: 10.0, bottom: 42.1, z: 10, preset: true },
+      { id: 'kt_toaster',       group: 'prop', name: 'Ретро-тостер',        img: './assets/flat/kt-toaster.png?v=168',       w: 5.2,  left: 59.3, bottom: 42.1, z: 10, preset: true },
       { id: 'kt_bowls_stack',   group: 'prop', name: 'Стопка мисок',        img: './assets/flat/kt-bowls-stack.png?v=168',   w: 5.2,  left: 15.0, bottom: 63.0, z: 10, preset: true },
       { id: 'kt_jam_jars',      group: 'prop', name: 'Баночки с вареньем',  img: './assets/flat/kt-jam-jars.png?v=168',      w: 6.7,  left: 78.0, bottom: 63.0, z: 10, preset: true },
-      { id: 'kt_mix_bowl',      group: 'prop', name: 'Розовая миска',       img: './assets/flat/kt-mix-bowl.png?v=168',      w: 3.9,  left: 17.5, bottom: 43.5, z: 10, preset: true },
-      { id: 'kt_herb_pots',     group: 'prop', name: 'Горшочки на окно',    img: './assets/flat/kt-herb-pots.png?v=195',     w: 6.8,  left: 50.0, bottom: 43.5, z: 10, preset: true },
+      { id: 'kt_mix_bowl',      group: 'prop', name: 'Розовая миска',       img: './assets/flat/kt-mix-bowl.png?v=168',      w: 3.9,  left: 17.5, bottom: 42.1, z: 10, preset: true },
+      { id: 'kt_herb_pots',     group: 'prop', name: 'Горшочки на окно',    img: './assets/flat/kt-herb-pots.png?v=195',     w: 6.8,  left: 49.5, bottom: 42.1, z: 10, preset: true },
       { id: 'kt_herb_rail',     group: 'prop', name: 'Вешалка с травами',   img: './assets/flat/kt-herb-rail.png?v=195',     w: 10.2, left: 50.0, bottom: 69.0, z: 10, preset: true },
       { id: 'kt_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=195',   w: 8.2,  left: 93.0, bottom: 16.0, z: 10, preset: true },
       { id: 'kt_towel_bar',     group: 'prop', name: 'Кухонные полотенца',  img: './assets/flat/kt-towel-bar.png?v=168',     w: 7.0,  left: 27.0, bottom: 29.0, z: 10, preset: true }
@@ -9049,7 +9049,7 @@
       { id: 'cf_sideboard',     group: 'furn', name: 'Буфет у стены',       img: './assets/flat/cf-sideboard.png?v=188',     w: 16.3, left: 14.0, bottom: 22.0, z: 5,  preset: false },
       { id: 'cf_banquette',     group: 'furn', name: 'Диванчик кафе',       img: './assets/flat/cf-banquette.png?v=168',     w: 23.9, left: 82.0, bottom: 20.0, z: 6,  preset: true },
       { id: 'cf_mug_shelf',     group: 'furn', name: 'Полка с кружками',    img: './assets/flat/cf-mug-shelf.png?v=188',     w: 12.3, left: 65.5, bottom: 60.0, z: 6,  preset: true },
-      { id: 'cf_wall_shelf',    group: 'furn', name: 'Настенная полка',     img: './assets/flat/kt-wall-shelf.png?v=188',    w: 13.5, left: 35.0, bottom: 72.0, z: 6,  preset: false },
+      { id: 'cf_wall_shelf',    group: 'furn', name: 'Настенная полка',     img: './assets/flat/kt-wall-shelf.png?v=188',    w: 13.5, left: 35.0, bottom: 44.0, z: 6,  preset: false },
       { id: 'cf_table_1',       group: 'furn', name: 'Столик кафе 1',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 56.0, bottom: 12.0, z: 9,  preset: true },
       { id: 'cf_table_2',       group: 'furn', name: 'Столик кафе 2',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 78.0, bottom: 12.0, z: 9,  preset: true },
       { id: 'cf_table_3',       group: 'furn', name: 'Столик кафе 3',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 39.0, bottom: 12.0, z: 9,  preset: false },
@@ -9060,7 +9060,7 @@
       { id: 'cf_chair_4',       group: 'furn', name: 'Стул гостя 4',        img: './assets/flat/cf-chair.png?v=174',         w: 7.2,  left: 84.0, bottom: 12.0, z: 8,  preset: false },
       // Caféware, Cups & Small Props
       { id: 'cf_espresso',      group: 'prop', name: 'Кофемашина',          img: './assets/flat/cf-espresso.png?v=191',      w: 6.2,  left: 27.5, bottom: 34.4, z: 10, preset: true },
-      { id: 'cf_chalkboard',    group: 'prop', name: 'Меловая доска',       img: './assets/flat/cf-chalkboard.png?v=168',    w: 6.8,  left: 34.5, bottom: 56.0, z: 7,  preset: true },
+      { id: 'cf_chalkboard',    group: 'prop', name: 'Меловая доска',       img: './assets/flat/cf-chalkboard.png?v=168',    w: 6.8,  left: 33.0, bottom: 56.0, z: 7,  preset: true },
       { id: 'cf_teacups',       group: 'prop', name: 'Чашечки и блюдца',    img: './assets/flat/cf-teacups.png?v=168',       w: 5.7,  left: 62.5, bottom: 65.5, z: 10, preset: true },
       { id: 'cf_coffee_jars',   group: 'prop', name: 'Банки с кофе',        img: './assets/flat/cf-coffee-jars.png?v=168',   w: 6.8,  left: 68.5, bottom: 65.5, z: 10, preset: true },
       { id: 'cf_milk_spoons',   group: 'prop', name: 'Молочник и ложки',    img: './assets/flat/cf-milk-spoons.png?v=191',   w: 4.8,  left: 10.0, bottom: 38.0, z: 10, preset: true },
@@ -9115,7 +9115,7 @@
 
   // Lights follow the item they belong to; the defaults match its CSS position
   const LIGHT_SOURCE_POS = {
-    'shop-lantern': { left: 26.8, bottom: 20 },
+    'shop-lantern': { left: 64, bottom: 12 },
     'shop-xmas-tree': { left: 68.5, bottom: 23 },
     cafe_gramophone: { left: 15.2, bottom: 41.2 },
     xmas_snowman_og: { left: 18, bottom: 20.5 },
@@ -9788,6 +9788,7 @@
       img.style.width = `${def.w}%`;
       img.style.left = `${def.left}%`;
       img.style.bottom = `${def.bottom}%`;
+      if (def.ratio && !state.roomTransforms?.[zone]?.[itemId]) img.style.aspectRatio = String(def.ratio);
       img.style.zIndex = String(def.z || 8);
       registerEditableProp(img, zone, def.id, def.name);
       decorLayerEl.appendChild(img);
@@ -9894,11 +9895,13 @@
           stImg.src = stDef.img;
           stImg.alt = stDef.name;
           stImg.draggable = false;
+          // The left wall shelf keeps the set clear of the treats on the island
+          const shelf = isSandboxPlaced('kitchen', 'kt_wall_shelf_1') ? getSandboxItemBox('kitchen', 'kt_wall_shelf_1') : null;
           const isl = isSandboxPlaced('kitchen', 'kt_island') ? getSandboxItemBox('kitchen', 'kt_island') : null;
           stImg.style.position = 'absolute';
-          stImg.style.left = `${isl ? (isl.left - 2.0).toFixed(2) : '70.0'}%`;
-          stImg.style.bottom = `${isl ? (isl.bottom + 18.2 * isl.scale).toFixed(2) : '29.2'}%`;
-          stImg.style.width = rd.style === 'copper' ? '7.8%' : '6.8%';
+          stImg.style.left = `${shelf ? (shelf.left + 3.6 * shelf.scale).toFixed(2) : isl ? (isl.left - 2.0).toFixed(2) : '70.0'}%`;
+          stImg.style.bottom = `${shelf ? (shelf.bottom + 5.0 * shelf.scale).toFixed(2) : isl ? (isl.bottom + 18.2 * isl.scale).toFixed(2) : '29.2'}%`;
+          stImg.style.width = shelf ? '5.6%' : rd.style === 'copper' ? '7.8%' : '6.8%';
           stImg.style.height = 'auto';
           stImg.style.transform = 'translateX(-50%)';
           stImg.style.transformOrigin = 'bottom center';
@@ -9911,6 +9914,8 @@
         (rd.activeProps || []).forEach((pid) => {
           const propDef = cat.props.find((x) => x.id === pid);
           if (!propDef) return;
+          // Table candles are drawn on the guest tables by renderRoomScene
+          if (pid === 'cafe_table_candles') return;
           if (pid === 'butterflies_cafe') {
             [
               { left: '29.2%', top: '28.5%', delay: '0s',    img: './assets/decor-butterfly-blue.png?v=88', size: '30px', flip: false },
@@ -9925,7 +9930,7 @@
             });
           } else if (propDef.img) {
             if (pid === 'cafe_gramophone') {
-              addLitFixture('decor-prop room-cafe-lamp', './assets/decor-cf-lamp-lit.png?v=188', null, 'cafe_gramophone', 'cafe');
+              addLitFixture('decor-prop room-cafe-lamp', './assets/decor-cf-lamp-lit.png?v=198', null, 'cafe_gramophone', 'cafe');
               const boxC = getLightSourceBox('cafe', 'cafe_gramophone');
               const cx = boxC.left;
               const cyTop = 100 - boxC.bottom - 11 * boxC.scale;
@@ -9950,6 +9955,8 @@
             }
             const img = document.createElement('img');
             img.className = `decor-prop ${propDef.css || ''}`;
+            // A rug she has already moved keeps the look it had there
+            if (pid === 'xmas_rug_kt' && !state.roomTransforms?.[zone]?.[pid]) img.style.aspectRatio = '3';
             img.src = propDef.img;
             img.alt = '';
             img.draggable = false;
@@ -12490,8 +12497,8 @@
         .map((tid) => getSandboxItemBox('cafe', tid))
         .filter(Boolean);
       const styleImgMap = {
-        lace: './assets/style-cf-lace.png?v=191',
-        porcelain: './assets/style-cf-porcelain.png?v=191'
+        lace: './assets/style-cf-lace.png?v=198',
+        porcelain: './assets/style-cf-porcelain.png?v=198'
       };
       const styleImg = styleImgMap[cafeRd?.style] || null;
       if (styleImg) {
@@ -15138,13 +15145,18 @@
         ...ZONE_IDS.map((zid) => ({ id: zid, label: `${ZONES[zid].icon} ${ZONES[zid].name}` })),
         { id: 'catwear', label: '🎀 Котикам' },
         { id: 'wardrobe', label: '👗 Гардероб' },
-        { id: 'upgrades', label: '✨ Улучшения' }
+        { id: 'upgrades', label: '✨ Улучшения' },
+        { id: 'merchant', label: '🧳 Торговец' }
       ].forEach(({ id: zid, label }) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `shop-room-pill ${room === zid ? 'active' : ''}`;
         b.textContent = label;
         b.addEventListener('click', () => {
+          if (zid === 'merchant') {
+            openCafeBoardModal('merchant');
+            return;
+          }
           if (zid === 'wardrobe' || zid === 'catwear' || zid === 'upgrades') {
             if (zid !== 'catwear') clearCatwearPreview();
             activeShopRoom = zid;
@@ -19126,6 +19138,15 @@
       label: studiedToday ? 'Учёба сдана сегодня' : 'Сдать учёбу за свет',
       act: () => openStudyModal()
     });
+    if (isWeekendNow(now)) {
+      tasks.push({
+        id: 'merchant',
+        done: false,
+        ico: 'shop',
+        label: 'Торговец в гостях',
+        act: () => openCafeBoardModal('merchant')
+      });
+    }
     if (waitingGuests > 0) {
       tasks.push({
         id: 'cafe',
@@ -19179,7 +19200,7 @@
     lastHudTaskSignature = sig;
 
     listEl.innerHTML = '';
-    tasks.slice(0, 4).forEach((t) => {
+    tasks.slice(0, 5).forEach((t) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `hud-task-row${t.done ? ' done' : ''}`;
