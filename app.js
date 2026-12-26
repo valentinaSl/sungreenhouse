@@ -1938,6 +1938,20 @@
       xp: 96,
       desc: 'Бархатный солнечный тыквенный суп со сливками, семечками, шалфеем и румяной булочкой.'
     },
+    cornChowder: {
+      id: 'cornChowder',
+      name: 'Кукурузный суп в хлебном горшочке',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff3c4, #f2c864 62%, #cc9430 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-cornchowder.png?v=194',
+      ingredients: { corn: 1, potato: 1 },
+      cookSec: 40 * 60,
+      sellCoins: 345,
+      xp: 105,
+      desc: 'Нежный сливочный суп со сладкой золотой кукурузой и картошечкой в хрустящем хлебном горшочке.'
+    },
     borscht: {
       id: 'borscht',
       name: 'Домашний борщ со сметаной',
@@ -2023,7 +2037,7 @@
       img: './assets/guest-student.png?v=169',
       fullImg: './assets/guest-student-full.png?v=169',
       seatedImg: './assets/guest-student-seated.png?v=186',
-      favDishes: ['lavTea', 'berryTart', 'tomatoSoup', 'chamomileTea', 'peonyJam', 'lavenderScone', 'pumpkinSoup'],
+      favDishes: ['lavTea', 'berryTart', 'tomatoSoup', 'chamomileTea', 'peonyJam', 'lavenderScone', 'pumpkinSoup', 'cornChowder'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
         'После комплексного анализа мне срочно нужен чай и тишина…',
@@ -2059,7 +2073,7 @@
       img: './assets/guest-granny.png?v=169',
       fullImg: './assets/guest-granny-full.png?v=169',
       seatedImg: './assets/guest-granny-seated.png?v=186',
-      favDishes: ['lavTea', 'tomatoSoup', 'peachPie', 'chamomileTea', 'peonyJam', 'lotusPudding', 'pumpkinSoup'],
+      favDishes: ['lavTea', 'tomatoSoup', 'peachPie', 'chamomileTea', 'peonyJam', 'lotusPudding', 'pumpkinSoup', 'cornChowder'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
         'Деточка, твои цветы растут от чистого сердца — сразу видно!',
@@ -2094,7 +2108,7 @@
       img: './assets/guest-astrologer.png?v=169',
       fullImg: './assets/guest-astrologer-full.png?v=169',
       seatedImg: './assets/guest-astrologer-seated.png?v=186',
-      favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup', 'starTart', 'lotusPudding', 'rainbowLatte', 'pumpkinSoup'],
+      favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup', 'starTart', 'lotusPudding', 'rainbowLatte', 'pumpkinSoup', 'cornChowder'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
         'Звёзды подсказали, что сегодня здесь подают нечто волшебное ✨',
