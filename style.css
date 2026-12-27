@@ -5395,16 +5395,6 @@ html, body {
   max-width: 360px;
 }
 
-.chest-reveal-bonus {
-  padding: 7px 14px;
-  border-radius: 99px;
-  background: rgba(255, 243, 210, 0.92);
-  border: 1px solid rgba(227, 167, 72, 0.45);
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--wood);
-}
-
 /* ===== Multi-Room World (Bouquets, Kitchen, Cafe, Home) & Wandering Cats ===== */
 .zone-paws {
   display: inline-flex;

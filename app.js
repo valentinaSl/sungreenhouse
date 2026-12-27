@@ -791,14 +791,8 @@
       shortLabel: '🍰 Рецепты',
       rarityLabel: 'Рецепты 🍰',
       img: './assets/chest-dish.png?v=88',
-      desc: 'Внутри — новый секретный рецепт для кухни + приятные бонусы!',
-      bonusCoins: 65,
-      bonusSun: 20,
-      bonusXp: 25,
-      bonusWaters: 1,
-      bonusBoostMin: 0,
-      revealMs: 950,
-      fallbackLoot: { sun: 35, coins: 110, xp: 35, waters: 2, label: 'Щедрый набор пекаря (все текущие рецепты уже открыты!)' }
+      desc: 'Внутри — новый секретный рецепт для кухни!',
+      revealMs: 950
     },
     decor: {
       id: 'decor',
@@ -806,14 +800,8 @@
       shortLabel: '🎀 Декор',
       rarityLabel: 'Декор 🎀',
       img: './assets/chest-decor.png?v=88',
-      desc: 'Внутри — новое редкое украшение, мебель или свет для твоих комнат + бонусы!',
-      bonusCoins: 75,
-      bonusSun: 20,
-      bonusXp: 25,
-      bonusWaters: 1,
-      bonusBoostMin: 0,
-      revealMs: 950,
-      fallbackLoot: { sun: 35, coins: 130, xp: 35, waters: 1, label: 'Копилка декоратора (весь текущий декор уже открыт!)' }
+      desc: 'Внутри — новое редкое украшение, мебель или свет для твоих комнат!',
+      revealMs: 950
     },
     seed: {
       id: 'seed',
@@ -821,14 +809,8 @@
       shortLabel: '🌱 Семена',
       rarityLabel: 'Семена 🌱',
       img: './assets/chest-seed.png?v=88',
-      desc: 'Внутри — новое редкое семя для оранжереи + свет и поливы!',
-      bonusCoins: 65,
-      bonusSun: 25,
-      bonusXp: 25,
-      bonusWaters: 2,
-      bonusBoostMin: 0,
-      revealMs: 950,
-      fallbackLoot: { sun: 45, coins: 110, xp: 35, waters: 3, label: 'Ботанический набор (все текущие семена уже открыты!)' }
+      desc: 'Внутри — новое редкое семя для оранжереи!',
+      revealMs: 950
     },
     cat: {
       id: 'cat',
@@ -836,14 +818,8 @@
       shortLabel: '🐾 Котики',
       rarityLabel: 'Котики 🐾',
       img: './assets/chest-cat.png?v=88',
-      desc: 'Внутри — новый тайный пушистый котик, который сразу прибежит в гости + бонусы!',
-      bonusCoins: 80,
-      bonusSun: 25,
-      bonusXp: 30,
-      bonusWaters: 1,
-      bonusBoostMin: 10,
-      revealMs: 1050,
-      fallbackLoot: { sun: 40, coins: 130, xp: 40, waters: 2, boostMin: 15, label: 'Кошачий ларец сокровищ (все текущие котики уже открыты!)' }
+      desc: 'Внутри — новый тайный пушистый котик, который сразу прибежит в гости!',
+      revealMs: 1050
     }
   };
 
@@ -7043,12 +7019,14 @@
     { id: 'water_17',       weight: 2.800,  icon: '💧', label: 'Дождевой кувшин · +17 поливов!',        waters: 17 },
     { id: 'water_25',       weight: 1.200,  icon: '💦', label: 'Хрустальный родник · +25 поливов!',     waters: 25, rare: true },
     { id: 'water_50',       weight: 0.200,  icon: '🌊', label: 'Водопад оранжереи · +50 поливов!',      waters: 50, rare: true },
-    { id: 'combo_1',        weight: 3.000,  icon: '🎁', label: 'Уютный набор хозяйки!',                 coins: 100, sun: 25, waters: 10 },
-    { id: 'combo_2',        weight: 0.800,  icon: '✨', label: 'Большой набор оранжереи!',              coins: 200, sun: 60, waters: 13, rare: true },
-    { id: 'combo_3',        weight: 0.500,  icon: '🌟', label: 'Королевский набор хозяйки!',            coins: 300, sun: 100, waters: 20, rare: true },
+    { id: 'combo_1',        weight: 3.000,  icon: '🎁', label: 'Уютный набор хозяйки!',                 coins: 100, sun: 25, waters: 10, desc: '100 монет, 25 солнышек и 10 поливов.' },
+    { id: 'combo_2',        weight: 0.800,  icon: '✨', label: 'Большой набор оранжереи!',              coins: 200, sun: 60, waters: 13, rare: true, desc: '200 монет, 60 солнышек и 13 поливов.' },
+    { id: 'combo_3',        weight: 0.500,  icon: '🌟', label: 'Королевский набор хозяйки!',            coins: 300, sun: 100, waters: 20, rare: true, desc: '300 монет, 100 солнышек и 20 поливов.' },
     { id: 'free_freeze',    weight: 0.499,  icon: '🧊', label: 'Халявная заморозка на 1 день!',         freezeTokens: 1, rare: true, desc: 'Бесплатный жетон заморозки — хранится в «🔥 Серия и защита» и бережёт цветы, котов и серию!' },
     { id: 'mega_jackpot',   weight: 0.001,  icon: '👑', label: 'МЕГА-ДЖЕКПОТИЩЕ!! 5 000 🪙 + 1 000 ☀️ + 100 💧!', coins: 5000, sun: 1000, waters: 100, jackpot: 'mega_jackpot', desc: 'Шанс 0.001% — легендарный выигрыш один на сто тысяч сундуков!!' }
   ];
+
+  const MELODY_PRIZE_SLOT = 'water_5';
 
   function rollChestTreasure() {
     const totalW = CHEST_TREASURE_TABLE.reduce((sum, e) => sum + e.weight, 0);
@@ -7118,7 +7096,13 @@
       }
     }
 
-    return rollChestTreasure();
+    const treasure = rollChestTreasure();
+    // A new melody is a prize of its own: it takes the place of the most common drop
+    if (treasure.loot.id === MELODY_PRIZE_SLOT) {
+      const track = tryUnlockBonusMelody(1);
+      if (track) return { kind: 'treasure', loot: { icon: '🎵', label: `Мелодия «${track.name}»!`, desc: 'Новая мелодия уже ждёт в музыкальной комнате.' } };
+    }
+    return treasure;
   }
 
   function recordSurpriseKind(kind) {
@@ -8219,7 +8203,7 @@
     const bucket = dueWrong.length > 0 ? dueWrong : (dueAged.length > 0 ? dueAged : anyPastWrong);
     if (bucket.length === 0) return null;
     const hit = bucket[Math.floor(Math.random() * bucket.length)];
-    return { ...hit.card, isReviewBonus: true, reviewReason: hit.reason };
+    return { ...hit.card, isReview: true, reviewReason: hit.reason };
   }
 
   function pickNextChestQuestion(usedQuestions = [], avoidSubjectId = null) {
@@ -8327,7 +8311,6 @@
     if (isRight) {
       sess.phase = 'bursting';
       sess.wrongAnswered = false;
-      sess.earnedReviewBonus = Boolean(sess.question.isReviewBonus && sess.attempts === 1);
       SFX.cipherUnlock();
       renderInteractiveChestModal();
       const stageEl = document.getElementById('chestInteractiveStage');
@@ -8425,8 +8408,8 @@
       ? `<span class="chest-subj-pill ${subjInfo.accent}">${subjInfo.icon} ${escapeHtml(subjInfo.label)}</span><span class="chest-topic-sub">${escapeHtml(question?.topic || subjInfo.he)}</span>`
       : `<span class="chest-subj-pill subj-code">📚 Карточка</span><span class="chest-topic-sub">${escapeHtml(question?.topic || 'Учёба')}</span>`;
 
-    const srBannerHtml = question?.isReviewBonus
-      ? `<div class="chest-sr-badge">🔁 Умное повторение · ${escapeHtml(question.reviewReason || 'Закрепление')} (+15 🪙 · +15 XP · +1 ☀️)</div>`
+    const srBannerHtml = question?.isReview
+      ? `<div class="chest-sr-badge">🔁 Умное повторение · ${escapeHtml(question.reviewReason || 'Закрепление')}</div>`
       : '';
 
     const rateLabel = sess.cardRating === 'like'
@@ -8538,15 +8521,6 @@
     }
     const reward = owedCatId ? { kind: 'cat', item: CATS[owedCatId] } : pickChestReward(tier);
     const now = Date.now();
-    const bonusParts = [];
-    if (activeChestSession?.earnedReviewBonus) {
-      state.coins += 15;
-      addEarnedCoinsStat(15);
-      state.sunlight = (state.sunlight || 0) + 1;
-      addXp(15);
-      bonusParts.push('🔁 Повтор: +15 🪙 · +15 XP · +1 ☀️');
-    }
-
     if (reward.kind === 'cat' || reward.kind === 'seed' || reward.kind === 'dish' || reward.kind === 'bouquet' || reward.kind === 'decor') {
       if (reward.kind === 'cat') {
         const cat = reward.item;
@@ -8576,40 +8550,21 @@
         recordSurpriseKind('decor');
       }
 
-      if (chestDef.bonusCoins > 0) { state.coins += chestDef.bonusCoins; addEarnedCoinsStat(chestDef.bonusCoins); bonusParts.push(`+${chestDef.bonusCoins} 🪙`); }
-      if (chestDef.bonusSun > 0) { state.sunlight += chestDef.bonusSun; bonusParts.push(`+${chestDef.bonusSun} ☀️`); }
-      if (chestDef.bonusWaters > 0) {
-        state.breakWatersLeft = (state.breakWatersLeft || 0) + chestDef.bonusWaters;
-        bonusParts.push(`+${chestDef.bonusWaters} 💧`);
-      }
-      if (chestDef.bonusBoostMin > 0) {
-        grantTemporaryGrowthBuff(chestDef.bonusBoostMin, now);
-        bonusParts.push(`+${chestDef.bonusBoostMin}м поток ×2`);
-      }
-      if (chestDef.bonusXp > 0) { addXp(chestDef.bonusXp); bonusParts.push(`+${chestDef.bonusXp} XP`); }
     } else {
       const l = reward.loot;
-      if (l.coins) { state.coins += l.coins; addEarnedCoinsStat(l.coins); bonusParts.push(`+${l.coins.toLocaleString('ru-RU')} 🪙`); }
-      if (l.sun) { state.sunlight += l.sun; bonusParts.push(`+${l.sun.toLocaleString('ru-RU')} ☀️`); }
-      if (l.waters) { state.breakWatersLeft = (state.breakWatersLeft || 0) + l.waters; bonusParts.push(`+${l.waters} 💧`); }
+      if (l.coins) { state.coins += l.coins; addEarnedCoinsStat(l.coins); }
+      if (l.sun) { state.sunlight += l.sun; }
+      if (l.waters) { state.breakWatersLeft = (state.breakWatersLeft || 0) + l.waters; }
       if (l.boostMin) {
         grantTemporaryGrowthBuff(l.boostMin, now);
-        bonusParts.push(`🌱 Рост ×2 (${l.boostMin} мин)`);
       }
       if (l.coinBuffPct && l.coinBuffMin) {
         grantTemporaryCoinBuff(l.coinBuffPct, l.coinBuffMin, now);
-        bonusParts.push(`🪙 Монеты ×2 (${l.coinBuffMin} мин)`);
       }
       if (l.freezeTokens) {
         state.freezeTokens = Math.min(99, (state.freezeTokens || 0) + l.freezeTokens);
-        bonusParts.push(`🧊 +${l.freezeTokens} заморозка на 1 день`);
       }
-      if (l.xp) { addXp(l.xp); bonusParts.push(`+${l.xp} XP`); }
-    }
-
-    const chestMelodyBonus = tryUnlockBonusMelody(0.45);
-    if (chestMelodyBonus) {
-      bonusParts.push(`🎵 Мелодия «${chestMelodyBonus.name}»`);
+      if (l.xp) { addXp(l.xp); }
     }
 
     if (activeChestSession) activeChestSession.phase = 'revealed';
@@ -8622,7 +8577,6 @@
 
     if (!chestModalEl || !chestModalInnerEl) return;
     SFX.sunburst();
-    const bonusLine = bonusParts.length > 0 ? `<div class="chest-reveal-bonus">Бонус сундука: ${bonusParts.join(' · ')}</div>` : '';
     if (reward.kind === 'cat') {
       const cat = reward.item;
       const fav = PLANTS[cat.favPlant];
@@ -8639,7 +8593,6 @@
           Уже прибежал${cat.female ? 'а' : ''} в оранжерею на 45 минут!
           🐾 Привлекает гостей в кафешку · +🪙 за поглаживание${favKnown ? ` · ❤️ любит: ${fav.name}` : ' · ❤️ любит редкое лакомство'}
         </p>
-        ${bonusLine}
         <button type="button" class="btn-primary" id="closeChestRevealBtn">Познакомиться ✨</button>
       `;
     } else if (reward.kind === 'seed') {
@@ -8653,7 +8606,6 @@
         <h2 class="chest-reveal-title" id="chestModalTitle">${plant.name}!</h2>
         <p class="chest-reveal-sub">${plant.category} · ${Math.round(plant.growSec / 60)} мин · +${plant.harvestCoins} 🪙 за урожай</p>
         <p class="chest-reveal-desc">${plant.desc}</p>
-        ${bonusLine}
         <button type="button" class="btn-primary" id="closeChestRevealBtn">Ура, в семена ✨</button>
       `;
     } else if (reward.kind === 'dish') {
@@ -8667,7 +8619,6 @@
         <h2 class="chest-reveal-title" id="chestModalTitle">${dish.name}!</h2>
         <p class="chest-reveal-sub">Кухня · готовится ${Math.round((dish.cookSec || 1800) / 60)} мин · ~${dish.sellCoins} 🪙</p>
         <p class="chest-reveal-desc">${dish.desc}</p>
-        ${bonusLine}
         <button type="button" class="btn-primary" id="closeChestRevealBtn">Открыть на Кухне ✨</button>
       `;
     } else if (reward.kind === 'bouquet') {
@@ -8681,7 +8632,6 @@
         <h2 class="chest-reveal-title" id="chestModalTitle">${bq.name}!</h2>
         <p class="chest-reveal-sub">Мастерская букетов · ${Math.round((bq.craftSec || 1800) / 60)} мин · ~${bq.sellCoins} 🪙</p>
         <p class="chest-reveal-desc">${bq.desc}</p>
-        ${bonusLine}
         <button type="button" class="btn-primary" id="closeChestRevealBtn">Ура, в Букеты ✨</button>
       `;
     } else if (reward.kind === 'decor') {
@@ -8704,7 +8654,6 @@
         <h2 class="chest-reveal-title" id="chestModalTitle">${dItem.name}!</h2>
         <p class="chest-reveal-sub">${z.icon} ${isWardrobe ? 'Раздел «Гардероб»' : `Магазин «${z.name}»`} · цена ${getDecorPrice(dItem.price)} 🪙</p>
         <p class="chest-reveal-desc">${dItem.desc} ${isWardrobe ? 'Скрытый стиль открыт в Гардеробе — можно примерить прямо сейчас!' : 'Вещь открылась в магазине — можешь примерить её и купить за монетки, если понравится!'}</p>
-        ${bonusLine}
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
           <button type="button" class="btn-primary" id="openUnlockedDecorShopBtn">${isWardrobe ? '👗 Примерить в Гардеробе' : '🛍 Примерить в магазине'}</button>
           <button type="button" class="btn-soft" id="closeChestRevealBtn">Потом ✨</button>
@@ -8744,7 +8693,6 @@
         </div>
         <h2 class="chest-reveal-title" id="chestModalTitle">${escapeHtml(l.label || 'Подарок оранжереи!')}</h2>
         <p class="chest-reveal-desc">${escapeHtml(l.desc || 'Приятный дроп из сундука — главный приз (25%) обязательно ждёт в следующих сундуках ✨')}</p>
-        ${bonusLine}
         <button type="button" class="btn-primary" id="closeChestRevealBtn">${isJackpot ? 'УРА, ЗАБИРАЮ!! 🏆' : 'Забрать ✨'}</button>
       `;
     }
@@ -15662,7 +15610,7 @@
             <summary>🎲 Посмотреть все шансы выпадения (100%)</summary>
             <div class="chest-odds-grid">
               <span>🎁 Главный приз сундука</span><strong>25%</strong>
-              <span>💧 +5 поливов в лейку</span><strong>11%</strong>
+              <span>🎵 Новая мелодия (когда все открыты: 💧 +5 поливов)</span><strong>11%</strong>
               <span>🪙 50 монет / ☀️ 15 солнц</span><strong>по 10%</strong>
               <span>🪙 150 монет / ☀️ 30 солнц</span><strong>по 5.5%</strong>
               <span>🌱 Рост ×2 / 🪙 Монеты ×2 (30м)</span><strong>по 5%</strong>
