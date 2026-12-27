@@ -2172,7 +2172,13 @@ html, body {
 
 @keyframes catBreathe {
   from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(0, -1.6px, 0) scale(1.008); }
+  to   { transform: translate3d(0, 0, 0) scale(1.006, 1.022); }
+}
+
+/* People are taller, so the same breath needs a smaller stretch; the feet stay on the floor */
+@keyframes guestBreathe {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(0, 0, 0) scale(1.003, 1.012); }
 }
 
 @keyframes catBounce {
@@ -5583,7 +5589,7 @@ html, body {
   display: block;
   cursor: pointer;
   filter: var(--scene-sprite-filter) drop-shadow(0 2px 3px rgba(74, 52, 36, 0.24));
-  animation: catBreathe 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  animation: guestBreathe 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
   transform-origin: bottom center;
   will-change: transform;
   backface-visibility: hidden;
@@ -5639,7 +5645,7 @@ html, body {
 
 @keyframes heroIdleBreathe {
   from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(0, -1.8px, 0) scale(1.007); }
+  to   { transform: translate3d(0, 0, 0) scale(1.003, 1.012); }
 }
 
 .home-avatar-sprite {
@@ -6075,7 +6081,7 @@ html, body {
   position: relative;
   z-index: 1;
   filter: drop-shadow(0 8px 14px rgba(74, 52, 36, 0.2));
-  animation: catBreathe 2.9s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  animation: guestBreathe 2.9s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
   transform-origin: bottom center;
   will-change: transform;
   backface-visibility: hidden;

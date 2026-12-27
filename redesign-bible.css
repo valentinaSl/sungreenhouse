@@ -3226,6 +3226,11 @@ input[type="password"] {
   pointer-events: none !important;
 }
 
+/* Play buttons, guests and tableware lie above the furniture: while arranging they let the mouse through */
+.app-shell.layout-editing :is(.room-layer, .planters-layer, .decor-layer, .fg-decor-layer) :not([data-edit-key]):not([data-edit-key] *) {
+  pointer-events: none !important;
+}
+
 .app-shell.layout-editing .cafe-empty-sign {
   display: none !important;
 }
@@ -3256,13 +3261,13 @@ input[type="password"] {
 
 .layout-subtabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   margin: 8px 0 6px;
 }
 
 .layout-subtab-btn {
-  padding: 7px 10px;
+  padding: 7px 4px;
   border-radius: 12px;
   border: 1.5px solid #C8A682;
   background: rgba(255, 250, 240, 0.9);
@@ -5210,3 +5215,23 @@ body.device-phone .brand-badge-btn .brand-text { display: block !important; flex
 body.device-phone .brand-badge-btn .brand-title-line, body.device-phone .brand-badge-btn .xp-track { display: none !important; }
 body.device-phone .brand-badge-btn .level-row { display: block !important; line-height: 1; }
 body.device-phone .brand-badge-btn .level-pill { display: block !important; background: none; border: 0; padding: 0 !important; font-size: 10.5px !important; line-height: 1.1; }
+
+/* ===== v201: side panel for everything that can be tried on ===== */
+.app-shell.layout-editing .shop-room-bar {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.journal-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Shortcut line on the task board: no box to tick */
+.hud-task-row.info .hud-task-check { visibility: hidden; }
+
+/* The gazette opens from any room, next to the task board */
+.hud-task-bar { display: flex; align-items: center; gap: 6px; }
+.hud-gazette-dish { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
+body.device-phone .hud-gazette-dish { width: 20px; height: 20px; }
