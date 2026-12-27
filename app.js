@@ -1565,12 +1565,14 @@
     { id: 'peach_wreath',     catId: 'peach',  group: 'signature', name: 'Персиковый веночек',         icon: '🍑', price: 210, img: './assets/cats/peach/peach_wreath.webp?v=197',     desc: 'Нежный веночек из цветов персика и мини-персика, врисованный прямо в рыжую шёрстку Персика.' },
     { id: 'peach_starfish',   catId: 'peach',  group: 'signature', name: 'Морская звёздочка на капюшон',icon: '⭐', price: 240, img: './assets/cats/peach/peach_starfish.webp?v=197',   desc: 'Коралловая морская звёздочка с жемчужинкой, аккуратно пришитая на его вязаную шапочку-акулу.' },
     { id: 'peach_xmas',       catId: 'peach',  group: 'holiday',   name: 'Новогодний колпачок Персика', icon: '🎄', price: 260, img: './assets/cats/peach/peach_xmas.webp?v=197',       desc: 'Уютный вязаный красно-кремовый колпачок с помпоном и зимний шарфик для самого сонного котика.' },
+    { id: 'peach_ny_sweater', catId: 'peach', group: 'holiday', name: 'Снежный свитер Персика', icon: '🎄', price: 270, img: './assets/cats/peach/peach_ny_sweater.webp?v=203', desc: 'Мятный вязаный свитер со снежинками: в таком спят до самой весны.' },
     { id: 'peach_bow',        catId: 'peach',  group: 'classic',   name: 'Нежный розовый бантик',       icon: '🎀', price: 150, img: './assets/cats/peach/peach_bow.webp?v=197',        desc: 'Пудрово-розовый шёлковый бантик за рыжим ушком Персика.' },
 
     // --- Зефирка ---
     { id: 'zefir_peony',      catId: 'zefir',  group: 'signature', name: 'Пионовый бантик Зефирки',     icon: '🌸', price: 220, img: './assets/cats/zefir/zefir_peony.webp?v=197',      desc: 'Пышный пудровый пион с лентами, вшитый в её розовый вязаный чепчик.' },
     { id: 'zefir_pearls',     catId: 'zefir',  group: 'signature', name: 'Жемчужная диадема',           icon: '🤍', price: 270, img: './assets/cats/zefir/zefir_pearls.webp?v=197',     desc: 'Изящная жемчужная тиара между белоснежными ушками.' },
     { id: 'zefir_xmas',       catId: 'zefir',  group: 'holiday',   name: 'Зимний капюшон с мехом',      icon: '🎄', price: 260, img: './assets/cats/zefir/zefir_xmas.webp?v=197',       desc: 'Мягкий ягодно-красный зимний капюшон с кремовым мехом и веточкой остролиста.' },
+    { id: 'zefir_ny_coat', catId: 'zefir', group: 'holiday', name: 'Зимняя шубка Зефирки', icon: '🎄', price: 280, img: './assets/cats/zefir/zefir_ny_coat.webp?v=203', desc: 'Розовая шубка с мягкой опушкой и берет с золотой звёздочкой.' },
     { id: 'zefir_crown',      catId: 'zefir',  group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 190, img: './assets/cats/zefir/zefir_crown.webp?v=197',      desc: 'Нежный садовый веночек из белых ромашек.' },
 
     // --- Барон ---
@@ -1688,10 +1690,10 @@
     mochi: {walk1: 1.481, walk2: 1.521, stretch: 1.468, wash: 1.146, loaf: 1.464, play: 1.649, sit: 1.033, mochi_bow: 1.037, mochi_hydrangea: 1.033, mochi_tiara: 1.037, mochi_xmas: 1.033, sad: 1.037, sleep: 1.17, 'mochi_bow-walk1':1.58, 'mochi_bow-walk2':1.59, 'mochi_bow-stretch':1.491, 'mochi_bow-wash':1.142, 'mochi_bow-loaf':1.491, 'mochi_bow-play':1.694, 'mochi_bow-sleep':1.522, 'mochi_bow-sad':1.105, 'mochi_hydrangea-walk1':1.581, 'mochi_hydrangea-walk2':1.618, 'mochi_hydrangea-stretch':1.465, 'mochi_hydrangea-wash':1.145, 'mochi_hydrangea-loaf':1.507, 'mochi_hydrangea-play':1.77, 'mochi_hydrangea-sleep':1.476, 'mochi_hydrangea-sad':1.045, 'mochi_tiara-walk1':1.867, 'mochi_tiara-walk2':1.921, 'mochi_tiara-stretch':1.849, 'mochi_tiara-wash':1.447, 'mochi_tiara-loaf':1.843, 'mochi_tiara-play':2.078, 'mochi_tiara-sleep':1.717, 'mochi_tiara-sad':1.135, 'mochi_xmas-walk1':1.788, 'mochi_xmas-walk2':1.84, 'mochi_xmas-stretch':1.771, 'mochi_xmas-wash':1.38, 'mochi_xmas-loaf':1.771, 'mochi_xmas-play':1.989, 'mochi_xmas-sleep':1.708, 'mochi_xmas-sad':1.138},
     muffin: {walk1: 1.512, walk2: 1.53, stretch: 1.446, wash: 1.134, loaf: 1.464, play: 1.705, sit: 1.072, muffin_chef: 1.068, muffin_straw: 1.111, muffin_tulip: 1.072, muffin_xmas: 1.072, sad: 1.068, sleep: 1.255, 'muffin_chef-walk1':1.715, 'muffin_chef-walk2':1.751, 'muffin_chef-stretch':1.648, 'muffin_chef-wash':1.265, 'muffin_chef-loaf':1.66, 'muffin_chef-play':1.952, 'muffin_chef-sleep':1.709, 'muffin_chef-sad':0.973, 'muffin_straw-walk1':1.831, 'muffin_straw-walk2':1.859, 'muffin_straw-stretch':1.702, 'muffin_straw-wash':1.383, 'muffin_straw-loaf':1.825, 'muffin_straw-play':2.111, 'muffin_straw-sleep':1.741, 'muffin_straw-sad':1.243, 'muffin_tulip-walk1':1.646, 'muffin_tulip-walk2':1.613, 'muffin_tulip-stretch':1.712, 'muffin_tulip-wash':1.156, 'muffin_tulip-loaf':1.514, 'muffin_tulip-play':1.822, 'muffin_tulip-sleep':1.519, 'muffin_tulip-sad':1.007, 'muffin_xmas-walk1':1.662, 'muffin_xmas-walk2':1.714, 'muffin_xmas-stretch':1.639, 'muffin_xmas-wash':1.179, 'muffin_xmas-loaf':1.478, 'muffin_xmas-play':1.863, 'muffin_xmas-sleep':1.564, 'muffin_xmas-sad':1.139},
     noir: {walk1: 1.458, walk2: 1.458, stretch: 1.399, wash: 1.089, loaf: 1.357, play: 1.607, sit: 1.048, noir_badge: 1.048, noir_beret: 1.048, noir_deerstalker: 1.048, noir_xmas: 1.048, sad: 1.048, sleep: 1.221, 'noir_beret-walk1':1.832, 'noir_beret-walk2':1.826, 'noir_beret-stretch':1.757, 'noir_beret-wash':1.371, 'noir_beret-loaf':1.699, 'noir_beret-play':2.016, 'noir_beret-sleep':1.705, 'noir_beret-sad':1.118, 'noir_xmas-walk1':1.872, 'noir_xmas-walk2':1.872, 'noir_xmas-stretch':1.795, 'noir_xmas-wash':1.395, 'noir_xmas-loaf':1.736, 'noir_xmas-play':2.06, 'noir_xmas-sleep':1.754, 'noir_xmas-sad':1.224, 'noir_badge-walk1':1.535, 'noir_badge-walk2':1.572, 'noir_badge-stretch':1.446, 'noir_badge-wash':1.215, 'noir_badge-loaf':1.435, 'noir_badge-play':1.588, 'noir_badge-sleep':1.514, 'noir_badge-sad':1.109, 'noir_deerstalker-walk1':1.766, 'noir_deerstalker-walk2':1.766, 'noir_deerstalker-stretch':1.694, 'noir_deerstalker-wash':1.316, 'noir_deerstalker-loaf':1.644, 'noir_deerstalker-play':1.944, 'noir_deerstalker-sleep':1.672, 'noir_deerstalker-sad':1.155},
-    peach: {walk1: 1.551, walk2: 1.537, stretch: 1.49, wash: 1.241, loaf: 1.498, play: 1.611, sit: 1.082, peach_bow: 1.143, peach_starfish: 1.139, peach_wreath: 1.152, peach_xmas: 1.134, sad: 1.134, sleep: 1.281, 'peach_bow-walk1':1.737, 'peach_bow-walk2':1.726, 'peach_bow-stretch':1.673, 'peach_bow-wash':1.398, 'peach_bow-loaf':1.689, 'peach_bow-play':1.79, 'peach_bow-sleep':1.647, 'peach_bow-sad':1.25, 'peach_starfish-walk1':1.974, 'peach_starfish-walk2':1.962, 'peach_starfish-stretch':1.907, 'peach_starfish-wash':1.589, 'peach_starfish-loaf':1.919, 'peach_starfish-play':2.1, 'peach_starfish-sleep':1.715, 'peach_starfish-sad':1.252, 'peach_wreath-walk1':1.77, 'peach_wreath-walk2':1.764, 'peach_wreath-stretch':1.705, 'peach_wreath-wash':1.424, 'peach_wreath-loaf':1.721, 'peach_wreath-play':1.861, 'peach_wreath-sleep':1.581, 'peach_wreath-sad':1.246, 'peach_xmas-walk1':1.882, 'peach_xmas-walk2':1.865, 'peach_xmas-stretch':1.813, 'peach_xmas-wash':1.51, 'peach_xmas-loaf':1.83, 'peach_xmas-play':1.933, 'peach_xmas-sleep':1.722, 'peach_xmas-sad':1.195},
+    peach: {'peach_ny_sweater-walk1': 1.712, 'peach_ny_sweater-walk2': 1.692, 'peach_ny_sweater-stretch': 1.516, 'peach_ny_sweater-wash': 1.3, 'peach_ny_sweater-loaf': 1.552, 'peach_ny_sweater-play': 1.666, 'peach_ny_sweater-sleep': 1.547, 'peach_ny_sweater-sad': 1.14, 'peach_ny_sweater': 1.073, walk1: 1.551, walk2: 1.537, stretch: 1.49, wash: 1.241, loaf: 1.498, play: 1.611, sit: 1.082, peach_bow: 1.143, peach_starfish: 1.139, peach_wreath: 1.152, peach_xmas: 1.134, sad: 1.134, sleep: 1.281, 'peach_bow-walk1':1.737, 'peach_bow-walk2':1.726, 'peach_bow-stretch':1.673, 'peach_bow-wash':1.398, 'peach_bow-loaf':1.689, 'peach_bow-play':1.79, 'peach_bow-sleep':1.647, 'peach_bow-sad':1.25, 'peach_starfish-walk1':1.974, 'peach_starfish-walk2':1.962, 'peach_starfish-stretch':1.907, 'peach_starfish-wash':1.589, 'peach_starfish-loaf':1.919, 'peach_starfish-play':2.1, 'peach_starfish-sleep':1.715, 'peach_starfish-sad':1.252, 'peach_wreath-walk1':1.77, 'peach_wreath-walk2':1.764, 'peach_wreath-stretch':1.705, 'peach_wreath-wash':1.424, 'peach_wreath-loaf':1.721, 'peach_wreath-play':1.861, 'peach_wreath-sleep':1.581, 'peach_wreath-sad':1.246, 'peach_xmas-walk1':1.882, 'peach_xmas-walk2':1.865, 'peach_xmas-stretch':1.813, 'peach_xmas-wash':1.51, 'peach_xmas-loaf':1.83, 'peach_xmas-play':1.933, 'peach_xmas-sleep':1.722, 'peach_xmas-sad':1.195},
     stella: {walk1: 1.47, walk2: 1.491, stretch: 1.374, wash: 1.035, loaf: 1.441, play: 1.567, sit: 0.981, stella_bow: 0.946, stella_crystal: 0.942, stella_moon: 0.977, stella_xmas: 0.942, sad: 0.996, sleep: 1.152, 'stella_moon-walk1':1.478, 'stella_moon-walk2':1.463, 'stella_moon-stretch':1.377, 'stella_moon-wash':1.053, 'stella_moon-loaf':1.357, 'stella_moon-play':1.6, 'stella_moon-sleep':1.382, 'stella_moon-sad':1.068, 'stella_xmas-walk1':1.518, 'stella_xmas-walk2':1.543, 'stella_xmas-stretch':1.533, 'stella_xmas-wash':1.139, 'stella_xmas-loaf':1.528, 'stella_xmas-play':1.675, 'stella_xmas-sleep':1.457, 'stella_xmas-sad':1.083, 'stella_bow-walk1':1.445, 'stella_bow-walk2':1.474, 'stella_bow-stretch':1.46, 'stella_bow-wash':1.079, 'stella_bow-loaf':1.455, 'stella_bow-play':1.595, 'stella_bow-sleep':1.378, 'stella_bow-sad':0.988, 'stella_crystal-walk1':1.433, 'stella_crystal-walk2':1.462, 'stella_crystal-stretch':1.448, 'stella_crystal-wash':1.07, 'stella_crystal-loaf':1.443, 'stella_crystal-play':1.581, 'stella_crystal-sleep':1.328, 'stella_crystal-sad':0.97},
     yuzu: {walk1: 1.507, walk2: 1.511, stretch: 1.489, wash: 1.129, loaf: 1.359, play: 1.568, sit: 1.003, yuzu_beret: 0.998, yuzu_crown: 1.003, yuzu_halo: 0.994, yuzu_xmas: 1.003, sad: 1.011, sleep: 1.22, 'yuzu_beret-walk1':1.545, 'yuzu_beret-walk2':1.611, 'yuzu_beret-stretch':1.392, 'yuzu_beret-wash':1.128, 'yuzu_beret-loaf':1.331, 'yuzu_beret-play':1.687, 'yuzu_beret-sleep':1.408, 'yuzu_beret-sad':1.103, 'yuzu_crown-walk1':1.538, 'yuzu_crown-walk2':1.548, 'yuzu_crown-stretch':1.416, 'yuzu_crown-wash':1.091, 'yuzu_crown-loaf':1.386, 'yuzu_crown-play':1.69, 'yuzu_crown-sleep':1.416, 'yuzu_crown-sad':1.076, 'yuzu_halo-walk1':1.752, 'yuzu_halo-walk2':1.757, 'yuzu_halo-stretch':1.735, 'yuzu_halo-wash':1.287, 'yuzu_halo-loaf':1.599, 'yuzu_halo-play':1.823, 'yuzu_halo-sleep':1.571, 'yuzu_halo-sad':1.144, 'yuzu_xmas-walk1':1.687, 'yuzu_xmas-walk2':1.693, 'yuzu_xmas-stretch':1.677, 'yuzu_xmas-wash':1.276, 'yuzu_xmas-loaf':1.54, 'yuzu_xmas-play':1.782, 'yuzu_xmas-sleep':1.587, 'yuzu_xmas-sad':1.213},
-    zefir: {walk1: 1.454, walk2: 1.45, stretch: 1.399, wash: 1.122, loaf: 1.424, play: 1.534, sit: 1.095, zefir_crown: 1.095, zefir_pearls: 1.095, zefir_peony: 1.1, zefir_xmas: 1.104, sad: 1.104, sleep: 1.258, 'zefir_crown-walk1':1.563, 'zefir_crown-walk2':1.542, 'zefir_crown-stretch':1.466, 'zefir_crown-wash':1.191, 'zefir_crown-loaf':1.482, 'zefir_crown-play':1.677, 'zefir_crown-sleep':1.493, 'zefir_crown-sad':1.17, 'zefir_pearls-walk1':1.765, 'zefir_pearls-walk2':1.76, 'zefir_pearls-stretch':1.699, 'zefir_pearls-wash':1.368, 'zefir_pearls-loaf':1.732, 'zefir_pearls-play':1.859, 'zefir_pearls-sleep':1.649, 'zefir_pearls-sad':1.208, 'zefir_peony-walk1':1.805, 'zefir_peony-walk2':1.794, 'zefir_peony-stretch':1.732, 'zefir_peony-wash':1.399, 'zefir_peony-loaf':1.766, 'zefir_peony-play':1.895, 'zefir_peony-sleep':1.743, 'zefir_peony-sad':1.252, 'zefir_xmas-walk1':1.823, 'zefir_xmas-walk2':1.811, 'zefir_xmas-stretch':1.754, 'zefir_xmas-wash':1.413, 'zefir_xmas-loaf':1.783, 'zefir_xmas-play':1.92, 'zefir_xmas-sleep':1.726, 'zefir_xmas-sad':1.287}
+    zefir: {'zefir_ny_coat-walk1': 1.687, 'zefir_ny_coat-walk2': 1.676, 'zefir_ny_coat-stretch': 1.613, 'zefir_ny_coat-wash': 1.307, 'zefir_ny_coat-loaf': 1.655, 'zefir_ny_coat-play': 1.771, 'zefir_ny_coat-sleep': 1.645, 'zefir_ny_coat-sad': 1.197, 'zefir_ny_coat': 1.128, walk1: 1.454, walk2: 1.45, stretch: 1.399, wash: 1.122, loaf: 1.424, play: 1.534, sit: 1.095, zefir_crown: 1.095, zefir_pearls: 1.095, zefir_peony: 1.1, zefir_xmas: 1.104, sad: 1.104, sleep: 1.258, 'zefir_crown-walk1':1.563, 'zefir_crown-walk2':1.542, 'zefir_crown-stretch':1.466, 'zefir_crown-wash':1.191, 'zefir_crown-loaf':1.482, 'zefir_crown-play':1.677, 'zefir_crown-sleep':1.493, 'zefir_crown-sad':1.17, 'zefir_pearls-walk1':1.765, 'zefir_pearls-walk2':1.76, 'zefir_pearls-stretch':1.699, 'zefir_pearls-wash':1.368, 'zefir_pearls-loaf':1.732, 'zefir_pearls-play':1.859, 'zefir_pearls-sleep':1.649, 'zefir_pearls-sad':1.208, 'zefir_peony-walk1':1.805, 'zefir_peony-walk2':1.794, 'zefir_peony-stretch':1.732, 'zefir_peony-wash':1.399, 'zefir_peony-loaf':1.766, 'zefir_peony-play':1.895, 'zefir_peony-sleep':1.743, 'zefir_peony-sad':1.252, 'zefir_xmas-walk1':1.823, 'zefir_xmas-walk2':1.811, 'zefir_xmas-stretch':1.754, 'zefir_xmas-wash':1.413, 'zefir_xmas-loaf':1.783, 'zefir_xmas-play':1.92, 'zefir_xmas-sleep':1.726, 'zefir_xmas-sad':1.287}
   };
 
   function getCatDisplayImg(cat, accId, opts = {}) {
@@ -2632,6 +2634,7 @@
       masterpieceDishes: {},
       chestQuizStats: {},
       weeklyGoals: null,
+      dailyTasks: null,
       merchantPurchases: {},
       merchantStock: null,
       catPlacePins: {},
@@ -3128,6 +3131,7 @@
         recipeMastery: (parsed.recipeMastery && typeof parsed.recipeMastery === 'object') ? { ...parsed.recipeMastery } : {},
         masterpieceDishes: (parsed.masterpieceDishes && typeof parsed.masterpieceDishes === 'object') ? { ...parsed.masterpieceDishes } : {},
         chestQuizStats: (parsed.chestQuizStats && typeof parsed.chestQuizStats === 'object') ? { ...parsed.chestQuizStats } : {},
+        dailyTasks: (parsed.dailyTasks && typeof parsed.dailyTasks === 'object') ? { ...parsed.dailyTasks } : null,
         weeklyGoals: (parsed.weeklyGoals && typeof parsed.weeklyGoals === 'object') ? { ...parsed.weeklyGoals } : null,
         catPlacePins: (parsed.catPlacePins && typeof parsed.catPlacePins === 'object') ? parsed.catPlacePins : {},
         merchantStock: (parsed.merchantStock && Array.isArray(parsed.merchantStock.ids)) ? { ...parsed.merchantStock } : null,
@@ -6824,6 +6828,67 @@
     }
   }
 
+  // ===== Daily tasks: three different ones every day, a chest for all three =====
+  const DAILY_TASKS = {
+    pots:  { group: 'garden', ico: 'leaf', target: 2, label: 'Собрать цветы', hint: 'Собери созревшие растения в оранжерее.', act: () => switchZone('greenhouse') },
+    beds:  { group: 'garden', ico: 'room-ogorod', target: 2, label: 'Собрать урожай', hint: 'Собери созревшие овощи с грядок в огороде.', act: () => switchZone('ogorod') },
+    plant: { group: 'garden', ico: 'room-greenhouse', target: 2, label: 'Посадить растения', hint: 'Посади что-нибудь в горшок или на грядку.', act: () => switchZone('greenhouse') },
+    water: { group: 'garden', ico: 'water', target: 2, label: 'Полить растения', hint: 'Нажми на растущее растение, пока в лейке есть вода.', ok: () => (state.breakWatersLeft || 0) >= 2, act: () => switchZone('greenhouse') },
+    cook:  { group: 'food', ico: 'room-kitchen', target: 2, label: 'Приготовить блюда', hint: 'Приготовь на кухне и забери готовое.', act: () => switchZone('kitchen') },
+    serve: { group: 'food', ico: 'room-cafe', target: 2, label: 'Накормить гостей', hint: 'Подай гостям в кафешке то, что они просят, и забери оплату.', act: () => switchZone('cafe') },
+    dod:   { group: 'food', ico: 'tea', target: 1, label: 'Подать блюдо дня', hint: 'Какое блюдо сегодня главное, написано в «Вестнике».', act: () => switchZone('cafe') },
+    pet:   { group: 'cats', ico: 'paw', target: 3, label: 'Погладить котиков', hint: 'Нажми на котика в любой комнате.', act: () => switchZone('greenhouse') },
+    feed:  { group: 'cats', ico: 'heart', target: 1, label: 'Угостить котика', hint: 'Журнал, вкладка «Коты», кнопка «Угостить».', act: () => { activeAlbumTab = 'cats'; openDrawer('album'); } },
+    study: { group: 'other', ico: 'sun', target: 1, label: 'Сдать учёбу', hint: 'Кнопка «Сдать учёбу» наверху.', act: () => openStudyModal() },
+    decor: { group: 'other', ico: 'layout', target: 1, label: 'Переставить мебель', hint: 'Открой «Мебель» и передвинь любую вещь.', act: () => openDrawer('layout') }
+  };
+
+  // The choice depends only on the date, so a reload never changes the tasks
+  function rollDailyTasks(dayKey, previous) {
+    const pick = (list, salt) => list[simpleDayHash(`task:${dayKey}:${salt}`) % list.length];
+    const groups = ['garden', 'food', 'cats', 'other'];
+    // One of the four kinds rests today
+    const resting = pick(groups, 'rest');
+    return groups.filter((g) => g !== resting).map((g) => {
+      const all = Object.keys(DAILY_TASKS).filter((id) => DAILY_TASKS[id].group === g && (!DAILY_TASKS[id].ok || DAILY_TASKS[id].ok()));
+      const fresh = all.filter((id) => !previous.includes(id));
+      const id = pick(fresh.length > 0 ? fresh : all, g);
+      return { id, progress: id === 'study' && state.streak?.lastStudyDay === dayKey ? 1 : 0 };
+    });
+  }
+
+  function ensureDailyTasks(now = Date.now()) {
+    const dayKey = getLocalDayKey(now);
+    const cur = state.dailyTasks;
+    const valid = cur && Array.isArray(cur.list) && cur.list.length === 3 && cur.list.every((t) => t && DAILY_TASKS[t.id]);
+    if (!valid || cur.dayKey !== dayKey) {
+      const previous = valid ? cur.list.map((t) => t.id) : [];
+      state.dailyTasks = { dayKey, list: rollDailyTasks(dayKey, previous), chest: null };
+    }
+    return state.dailyTasks;
+  }
+
+  function advanceDailyTask(id, delta = 1) {
+    const day = ensureDailyTasks();
+    const t = day.list.find((x) => x.id === id);
+    if (!t || t.progress >= DAILY_TASKS[id].target) return;
+    t.progress = Math.min(DAILY_TASKS[id].target, t.progress + delta);
+    if (t.progress >= DAILY_TASKS[id].target) {
+      const left = day.list.filter((x) => x.progress < DAILY_TASKS[x.id].target).length;
+      if (left > 0) {
+        showToast(`✅ Задание дня выполнено: «${DAILY_TASKS[id].label}». Осталось ${left}, и получишь сундук!`);
+      } else if (!day.chest) {
+        const [granted] = awardNextRotatingChest(1);
+        day.chest = granted;
+        SFX.sunburst();
+        showToast(`🎁 Все три задания дня выполнены! Получен ${CHESTS[granted]?.name || 'сундук'}!`);
+        renderHud();
+      }
+      saveState();
+    }
+    refreshHudTaskBoard();
+  }
+
   function getReadyWeeklyGoalCount() {
     const wg = ensureWeeklyGoals();
     let ready = wg.goals.filter((g) => !g.claimed && (g.progress || 0) >= g.target).length;
@@ -10027,6 +10092,7 @@
       drag.item.classList.remove('layout-dragging');
       if (drag.moved) {
         refreshGameplayForMovedKey(drag.zone, drag.key);
+        advanceDailyTask('decor');
         saveState();
       }
       drag = null;
@@ -11620,6 +11686,7 @@
       cookStats.masterpieceDishes = (cookStats.masterpieceDishes || 0) + 1;
     }
     advanceWeeklyGoal('wk_cook', 1);
+    advanceDailyTask('cook');
 
     slot.recipeId = null;
     slot.progress = 0;
@@ -12181,6 +12248,7 @@
     if (servedMasterpiece) SFX.sunburst(); else SFX.plant();
     const extraTags = [];
     if (servedMasterpiece) extraTags.push('🌟 шедевр ×1.5');
+    if (isDod) advanceDailyTask('dod');
     if (isDod) extraTags.push(`📌 блюдо дня +${Math.round((dodMult - 1) * 100)}%`);
     if (themeStationMult > 1) extraTags.push(`${themeNow.icon} +${Math.round((themeStationMult - 1) * 100)}%`);
     const tagStr = extraTags.length > 0 ? ` (${extraTags.join(' · ')})` : '';
@@ -12205,6 +12273,7 @@
     }
     state.cafe.totalServed = (state.cafe.totalServed || 0) + 1;
     advanceWeeklyGoal('wk_cafe', 1);
+    advanceDailyTask('serve');
     addXp(24);
     SFX.sunburst();
 
@@ -13246,6 +13315,7 @@
     state.sunlight -= plant.seedCost;
     state.pots[potIdx] = { plantId, progress: 0.01, readyAt: 0, wilted: false };
     SFX.plant();
+    advanceDailyTask('plant');
     const spot = getActivePotSpots()[potIdx];
     spawnFx(parseFloat(spot.left), 72, `🌱 ${plant.name}`);
     closePotPopover();
@@ -13273,6 +13343,7 @@
       state.breakWatersLeft -= 1;
       const waterStats = ensureStateStats();
       waterStats.totalWaters = (waterStats.totalWaters || 0) + 1;
+      advanceDailyTask('water');
       const waterPct = 8 + getWateringCanBonus();
       pot.progress = Math.min(1, pot.progress + waterPct / 100);
       addXp(2);
@@ -13331,6 +13402,7 @@
       hStats.shinyHarvests = (hStats.shinyHarvests || 0) + 1;
     }
     advanceWeeklyGoal('wk_harvest', 1);
+    advanceDailyTask('pots');
     state.coins += coinGain;
     addEarnedCoinsStat(coinGain);
     state.pots[potIdx] = { plantId: null, progress: 0, readyAt: 0, wilted: false };
@@ -13889,6 +13961,7 @@
       const petStats = ensureStateStats();
       petStats.catCareActions = (petStats.catCareActions || 0) + 1;
       advanceWeeklyGoal('wk_cats', 1);
+      advanceDailyTask('pet');
       let sunGift = 0;
       if (cState.trust < CAT_MAX_TRUST) {
         cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + trustGain);
@@ -13960,6 +14033,7 @@
     }
     state.holidayTreats[tr.id] = Math.max(0, (state.holidayTreats[tr.id] || 1) - 1);
     cState.lastTreatAt = now;
+    advanceDailyTask('feed');
     state.lastCatCareAt = now;
     const hStats = ensureStateStats();
     hStats.catCareActions = (hStats.catCareActions || 0) + 1;
@@ -14018,6 +14092,7 @@
     }
     state.dishes.catTreat -= 1;
     cState.lastTreatAt = now;
+    advanceDailyTask('feed');
     state.lastCatCareAt = now;
     const gourmetStats = ensureStateStats();
     gourmetStats.catCareActions = (gourmetStats.catCareActions || 0) + 1;
@@ -14118,6 +14193,7 @@
     const eff = getTreatEffect(catId, plantId);
     state.basket[plantId] -= CAT_TREAT_COST_QTY;
     cState.lastTreatAt = now;
+    advanceDailyTask('feed');
     state.lastCatCareAt = now;
     const treatStats = ensureStateStats();
     treatStats.catCareActions = (treatStats.catCareActions || 0) + 1;
@@ -14228,6 +14304,7 @@
     state.gardenBeds[bedIdx] = { plantId, progress: 0.02, readyAt: 0, wilted: false };
     closePotPopover();
     SFX.plant();
+    advanceDailyTask('plant');
     showToast(`🥕 Посажено в грядку: «${plant.name}» (${formatGrowHoursOrMins(plant.growSec)})!`);
     renderHud();
     if (state.currentZone === 'ogorod') renderRoomScene('ogorod');
@@ -14252,6 +14329,7 @@
       state.breakWatersLeft -= 1;
       const waterStats = ensureStateStats();
       waterStats.totalWaters = (waterStats.totalWaters || 0) + 1;
+      advanceDailyTask('water');
       const waterPct = 8 + getWateringCanBonus();
       bed.progress = Math.min(1, bed.progress + waterPct / 100);
       addXp(3);
@@ -14308,6 +14386,7 @@
     gStats.gardenHarvests = (gStats.gardenHarvests || 0) + 1;
     if (isShiny) gStats.shinyHarvests = (gStats.shinyHarvests || 0) + 1;
     advanceWeeklyGoal('wk_harvest', 1);
+    advanceDailyTask('beds');
     state.coins += coinGain;
     addEarnedCoinsStat(coinGain);
     state.gardenBeds[bedIdx] = { plantId: null, progress: 0, readyAt: 0, wilted: false };
@@ -17866,6 +17945,7 @@
     state.breakDropsLeft = 0;
     state.breakChores = [];
     const prevWatersStudy = state.breakWatersLeft || 0;
+    advanceDailyTask('study');
     state.breakWatersLeft = Math.max(prevWatersStudy, Math.min(WATER_MAX_CHARGES, prevWatersStudy + totalWaters));
     state.breakWatersMax = WATER_MAX_CHARGES;
 
@@ -19596,78 +19676,18 @@
     const badgeEl = document.getElementById('hudTaskCountBadge');
     if (!listEl) return;
 
-    const tasks = [];
-    const readyPots = (state.pots || []).filter((p) => p && p.plantId && p.progress >= 1 && !p.wilted).length;
-    const readyBeds = (state.gardenBeds || []).filter((b) => b && b.plantId && b.progress >= 1 && !b.wilted).length;
-    const waitingGuests = (state.cafe?.seats || []).filter((s) => s && s.phase === 'ordering').length;
-    const studiedToday = state.streak?.lastStudyDay === getLocalDayKey(now);
-    const chestsAvail = getTotalChestNotifications();
-
-    tasks.push({
-      id: 'study',
-      done: studiedToday,
-      ico: 'sun',
-      label: studiedToday ? 'Учёба сдана сегодня' : 'Сдать учёбу за свет',
-      act: () => openStudyModal()
+    const day = ensureDailyTasks(now);
+    const tasks = day.list.map((t) => {
+      const def = DAILY_TASKS[t.id];
+      return {
+        id: t.id,
+        done: t.progress >= def.target,
+        ico: def.ico,
+        label: def.target > 1 ? `${def.label} ${t.progress}/${def.target}` : def.label,
+        hint: def.hint,
+        act: def.act
+      };
     });
-    if (isWeekendNow(now)) {
-      tasks.push({
-        id: 'merchant',
-        done: false,
-        ico: 'shop',
-        label: 'Торговец в гостях',
-        act: () => openCafeBoardModal('merchant')
-      });
-    }
-    if (waitingGuests > 0) {
-      tasks.push({
-        id: 'cafe',
-        done: false,
-        ico: 'room-cafe',
-        label: `Подать заказ гостям (${waitingGuests})`,
-        hint: 'Гости в кафе ждут еду. Открой кафешку и нажми на гостя.',
-        act: () => switchZone('cafe')
-      });
-    }
-    if (readyPots > 0) {
-      tasks.push({
-        id: 'pots',
-        done: false,
-        ico: 'room-greenhouse',
-        label: `Собрать цветы (${readyPots})`,
-        act: () => switchZone('greenhouse')
-      });
-    }
-    if (readyBeds > 0) {
-      tasks.push({
-        id: 'beds',
-        done: false,
-        ico: 'room-ogorod',
-        label: `Урожай в огороде (${readyBeds})`,
-        act: () => switchZone('ogorod')
-      });
-    }
-    if (chestsAvail > 0) {
-      tasks.push({
-        id: 'chests',
-        done: false,
-        ico: 'chest',
-        label: `Открыть сундуки (${chestsAvail})`,
-        act: () => openDrawer('chests')
-      });
-    }
-    if (tasks.length < 3) {
-      // Not a task to tick off, only a shortcut: pieces are brought by the cats
-      const pieces = Object.values(state.puzzles?.ownedPieces || {}).reduce((n, list) => n + (list?.length || 0), 0);
-      tasks.push({
-        id: 'puzzles',
-        info: true,
-        ico: 'puzzle',
-        label: `Пазлы: ${pieces} из ${Object.keys(CAT_PUZZLES).length * PUZZLE_PIECES}`,
-        hint: 'Детали пазлов приносят котики. Нажми, чтобы посмотреть, что уже собрано.',
-        act: () => { activeAlbumTab = 'puzzles'; openDrawer('album'); }
-      });
-    }
 
     const gazetteImg = document.getElementById('hudGazetteDish');
     const gazetteDish = KITCHEN_RECIPES[getTodayDishOfDayId(now)];
@@ -19677,17 +19697,17 @@
       gazetteImg.closest('button').title = `Вестник оранжереи. Блюдо дня: ${gazetteDish.name}, +20% к цене`;
     }
 
-    const pendingCount = tasks.filter((t) => !t.done && !t.info).length;
-    if (badgeEl) badgeEl.textContent = String(pendingCount);
+    const pendingCount = tasks.filter((t) => !t.done).length;
+    if (badgeEl) badgeEl.textContent = pendingCount > 0 ? String(pendingCount) : '✓';
     const sig = tasks.map((t) => `${t.id}:${t.done ? 1 : 0}:${t.label}`).join('|');
     if (sig === lastHudTaskSignature) return;
     lastHudTaskSignature = sig;
 
     listEl.innerHTML = '';
-    tasks.slice(0, 5).forEach((t) => {
+    tasks.forEach((t) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `hud-task-row${t.done ? ' done' : ''}${t.info ? ' info' : ''}`;
+      btn.className = `hud-task-row${t.done ? ' done' : ''}`;
       if (t.hint) btn.title = t.hint;
       btn.innerHTML = `
         <span class="hud-task-check">${t.done ? 'v' : ''}</span>
@@ -19700,6 +19720,10 @@
       });
       listEl.appendChild(btn);
     });
+    const prize = document.createElement('div');
+    prize.className = `hud-task-prize${day.chest ? ' got' : ''}`;
+    prize.innerHTML = `<img class="ui-ico ui-ico-xs" src="./assets/ui/ico-chest.png?v=162" alt="" draggable="false" /><span>${day.chest ? 'Сундук уже у тебя!' : 'За все три: сундук'}</span>`;
+    listEl.appendChild(prize);
   }
 
   function initHudTaskBoard() {

@@ -5228,10 +5228,12 @@ body.device-phone .brand-badge-btn .level-pill { display: block !important; back
   gap: 6px;
 }
 
-/* Shortcut line on the task board: no box to tick */
-.hud-task-row.info .hud-task-check { visibility: hidden; }
 
 /* The gazette opens from any room, next to the task board */
 .hud-task-bar { display: flex; align-items: center; gap: 6px; }
 .hud-gazette-dish { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
 body.device-phone .hud-gazette-dish { width: 20px; height: 20px; }
+
+/* Prize line under the three daily tasks */
+.hud-task-prize { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; font-size: 11.5px; font-weight: 700; color: var(--accent-rose-deep); }
+.hud-task-prize.got { color: var(--accent-sage-deep); }
