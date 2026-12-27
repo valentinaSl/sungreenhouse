@@ -267,6 +267,22 @@
       img: './assets/plant-lily-valley.png?v=196',
       desc: 'Хрупкие жемчужные колокольчики ландыша в кремовом горшочке. Растёт 80 мин.'
     },
+    forgetMeNot: {
+      id: 'forgetMeNot',
+      name: 'Небесная незабудка',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      seedCost: 76,
+      growSec: 85 * 60, // 85 минут
+      harvestYield: 2,
+      harvestCoins: 62,
+      sellCoins: 26,
+      xp: 54,
+      img: './assets/plant-forget-me-not.png?v=206',
+      desc: 'Воздушные небесно-голубые соцветия с золотистым глазком. Растёт 85 мин.'
+    },
     // ===== Outdoor Garden Soil Vegetables (grown ONLY on raised earth beds in «🥕 Огород», multi-hour high value!) =====
     radish: {
       id: 'radish',
