@@ -5178,3 +5178,35 @@ body.device-phone #settingsModal .settings-modal-card > .modal-head {
 }
 body.device-phone #cafeBoardModal .cafe-board-modal-card > .modal-head .drawer-close,
 body.device-phone #settingsModal .settings-modal-card > .modal-head .drawer-close { position: absolute !important; top: 10px !important; right: 0 !important; }
+
+/* ===== v199: light engine (style bible 6.1): honey light on surfaces, cool shadows far away ===== */
+.lamp-amber-layer { position: absolute; inset: 0; pointer-events: none; z-index: 19; mix-blend-mode: multiply; overflow: hidden; opacity: 0; transition: opacity 0.55s ease; }
+.scene-stage.cozy-lamps-lit .lamp-amber-layer { opacity: 0.9; }
+.scene-stage.cozy-lamps-lit.home-mood-sunset .lamp-amber-layer { opacity: 0.6; }
+.scene-stage.cozy-lamps-lit.home-mood-morning .lamp-amber-layer { opacity: 0.3; }
+.scene-stage.cozy-lamps-lit:is(.theme-storm_cozy, .room-theme-storm_cozy) .lamp-amber-layer { opacity: 0.68; }
+.scene-stage.cozy-lamps-lit:is(.theme-winter_frost, .room-theme-winter_frost) .lamp-amber-layer { opacity: 0.5; }
+.scene-stage.cozy-lamps-lit.home-mood-morning .lamp-glow-layer { opacity: 0.55; }
+.light-shape { position: absolute; transform: translate(-50%, -50%); pointer-events: none; opacity: var(--p, 1); }
+.light-amber { background: radial-gradient(closest-side, rgba(255, 192, 116, 0.9) 0%, rgba(255, 182, 108, 0.74) 30%, rgba(255, 180, 116, 0.44) 58%, rgba(255, 190, 130, 0.14) 82%, rgba(255, 200, 150, 0) 100%); }
+.light-floor { background: radial-gradient(closest-side, rgba(255, 190, 96, 0.72) 0%, rgba(255, 186, 100, 0.4) 50%, rgba(255, 196, 130, 0) 100%); }
+.light-halo { background: radial-gradient(closest-side, rgba(255, 220, 146, 0.72) 0%, rgba(255, 184, 96, 0.38) 26%, rgba(250, 156, 62, 0.16) 56%, rgba(240, 130, 50, 0) 100%); animation: lightBreathe 4.4s ease-in-out infinite alternate; }
+.light-halo.is-candle { animation-duration: 2.1s; }
+.light-cone { transform: translate(-50%, 0); background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(255, 200, 104, 0.4) 0%, rgba(255, 178, 82, 0.2) 45%, rgba(250, 156, 62, 0) 100%);
+  -webkit-mask-image: conic-gradient(from 135deg at 50% 0%, transparent 0deg, #000 26deg, #000 64deg, transparent 90deg); mask-image: conic-gradient(from 135deg at 50% 0%, transparent 0deg, #000 26deg, #000 64deg, transparent 90deg); }
+@keyframes lightBreathe { from { opacity: calc(var(--p, 1) * 0.84); } to { opacity: var(--p, 1); } }
+.scene-stage.cozy-lamps-lit .decor-layer .light-rim:not(.layout-selected) { filter: var(--rim-filter) !important; }
+.decor-prop.room-fairy-lights { left: 50%; top: 11.5%; bottom: auto; width: 84%; height: auto; transform: translateX(-50%); z-index: 6; filter: var(--scene-light-filter); }
+@media (prefers-reduced-motion: reduce) { .light-halo { animation: none; } }
+
+/* ===== v199: level plaque. The sun sits in the centre of the painted oval, the text inside the painted window ===== */
+body:not(.device-phone) .brand-badge-btn { padding: 0 !important; }
+body:not(.device-phone) .brand-badge-btn .brand-circle-slot { position: absolute; left: 22%; top: 56%; width: auto; height: auto; margin: 0; transform: translate(-50%, -50%); }
+body:not(.device-phone) .brand-badge-btn .brand-text { position: absolute; left: 45%; right: 7%; top: 38%; height: 35%; padding: 0 !important; gap: 2px; justify-content: center; }
+body:not(.device-phone) .brand-badge-btn .level-pill { padding-left: 5px; padding-right: 5px; }
+body.device-phone .brand-badge-btn { width: 50px !important; padding: 2px 3px !important; flex-direction: column; justify-content: center; gap: 0 !important; }
+body.device-phone .brand-badge-btn .brand-circle-slot, body.device-phone .brand-badge-btn .brand-icon { width: 20px !important; height: 20px !important; }
+body.device-phone .brand-badge-btn .brand-text { display: block !important; flex: none; width: auto; }
+body.device-phone .brand-badge-btn .brand-title-line, body.device-phone .brand-badge-btn .xp-track { display: none !important; }
+body.device-phone .brand-badge-btn .level-row { display: block !important; line-height: 1; }
+body.device-phone .brand-badge-btn .level-pill { display: block !important; background: none; border: 0; padding: 0 !important; font-size: 10.5px !important; line-height: 1.1; }
