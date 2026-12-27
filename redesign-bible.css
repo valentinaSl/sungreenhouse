@@ -5237,3 +5237,47 @@ body.device-phone .hud-gazette-dish { width: 20px; height: 20px; }
 /* Prize line under the three daily tasks */
 .hud-task-prize { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; font-size: 11.5px; font-weight: 700; color: var(--accent-rose-deep); }
 .hud-task-prize.got { color: var(--accent-sage-deep); }
+
+/* ==========================================================================
+   v205 MUSIC POPOVER: the whole list of melodies is visible, the body scrolls
+   ========================================================================== */
+.music-popover {
+  max-height: min(680px, calc(100dvh - 96px));
+}
+
+.music-popover .music-controls > * {
+  flex-shrink: 0;
+}
+
+.music-popover .music-track-list {
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+}
+
+.music-popover .music-track-item {
+  min-height: 36px;
+  border: 1.6px solid var(--line-cocoa-mid);
+  background: #FFFBF2;
+  color: var(--ink-primary);
+  font-size: 12.5px;
+}
+
+.music-popover .music-track-item.active {
+  background: linear-gradient(180deg, #FFE8A8 0%, #F4C46A 100%);
+  border-color: var(--line-cocoa);
+}
+
+.music-popover .music-track-sub {
+  font-size: 11px;
+  color: var(--ink-primary);
+  opacity: 0.75;
+}
+
+/* The journal badge shows how many cats are here now */
+.mini-badge .badge-paw {
+  width: 12px;
+  height: 12px;
+  margin-right: 3px;
+  vertical-align: -1px;
+}
