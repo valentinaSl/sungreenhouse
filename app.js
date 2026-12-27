@@ -1356,9 +1356,9 @@
         { id: 'bakery_stand', name: 'Клубничный торт под колпаком на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=200', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом с клубничным тортом.' },
         { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=195', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
         { id: 'kitchen_bread_basket', name: 'Корзинка с багетами и травами', price: 195, chestOnly: true, chestTier: 'wood', img: './assets/decor-kt-basket.png?v=165', css: 'room-kitchen-breadbasket', desc: 'Плетёная корзинка с хрустящими мини-багетами, розмарином и маслёнкой на край кухонного острова.' },
-        { id: 'xmas_candles', name: '🎄 Свечи на срезе дерева', price: 220, chestOnly: true, chestTier: 'wood', season: 'ny', img: './assets/ny/candles-lit.png?v=201', place: [7.6, 72, 42, 11], desc: 'Три свечи, корица, апельсин и веточки ели.' },
+        { id: 'xmas_candles', name: '🎄 Свечи на срезе дерева', price: 220, img: './assets/ny/candles-lit.png?v=201', place: [7.6, 72, 42, 11], desc: 'Три свечи, корица, апельсин и веточки ели.' },
         { id: 'xmas_wreath', name: '🎄 Хвойный венок с апельсинами', price: 240, chestOnly: true, chestTier: 'floral', season: 'ny', img: './assets/ny/wreath.png?v=201', place: [8, 63.5, 65, 7], desc: 'Пышный венок с дольками апельсина, шишками и бантом.' },
-        { id: 'xmas_stockings', name: '🎄 Носочки для подарков', price: 230, chestOnly: true, chestTier: 'wood', season: 'ny', img: './assets/ny/stockings.png?v=201', place: [14, 32, 56, 7], desc: 'Три вязаных носочка на полочке с хвоей.' },
+        { id: 'xmas_stockings', name: '🎄 Носочки для подарков', price: 230, img: './assets/ny/stockings.png?v=201', place: [14, 32, 56, 7], desc: 'Три вязаных носочка на полочке с хвоей.' },
         { id: 'xmas_advent', name: '🎄 Домик-календарь', price: 300, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/advent.png?v=201', place: [10.5, 88, 20, 8], desc: 'Деревянный домик с ящичками, по одному на каждый день декабря.' },
         { id: 'merchant_suncatcher', name: '🎐 Стеклянный ловец солнца', price: 1700, merchantOnly: true, img: './assets/merchant-decor-suncatcher.png?v=152', css: 'room-kitchen-merchant-suncatcher', desc: 'Эксклюзив Бродячего торговца на кухонное окно (+5% к ценности всех блюд).' }
       ]
@@ -1387,7 +1387,7 @@
         { id: 'cafe_flower_basket', name: 'Корзина с пионами на подоконник', price: 225, chestOnly: true, chestTier: 'floral', img: './assets/decor-cf-basket.png?v=183', css: 'room-cafe-flowerbasket', desc: 'Плетёная корзинка с пионами, ромашками, лавандой и розовым бантом на окно кафешки.' },
         { id: 'xmas_fireplace', name: '🎄 Камин с гирляндой', price: 380, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/fireplace-mini.png?v=201', place: [18, 50, 21, 5], desc: 'Настоящий живой огонь, хвойная гирлянда и носочки.' },
         { id: 'xmas_tree_tall', name: '🎄 Высокая ёлка с бантами', price: 360, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/tree-tall-lit.png?v=201', place: [14.5, 67, 18, 6], desc: 'Ёлка до самых балок: банты, шары и дольки апельсина.' },
-        { id: 'xmas_gifts', name: '🎄 Горка подарков', price: 210, chestOnly: true, chestTier: 'wood', season: 'ny', img: './assets/ny/gifts-pile.png?v=201', place: [9.5, 42, 8, 12], desc: 'Коробки в клетку и крафтовой бумаге, перевязанные лентами.' },
+        { id: 'xmas_gifts', name: '🎄 Горка подарков', price: 210, img: './assets/ny/gifts-pile.png?v=201', place: [9.5, 42, 8, 12], desc: 'Коробки в клетку и крафтовой бумаге, перевязанные лентами.' },
         { id: 'xmas_cushions', name: '🎄 Зимние подушки и плед', price: 200, chestOnly: true, chestTier: 'floral', season: 'ny', img: './assets/ny/cushions.png?v=201', place: [11, 82, 31.5, 10], desc: 'Вязаная подушка с ёлочкой, подушка в клетку и тёплый плед.' },
         { id: 'xmas_garland_lights', name: '🎄 Гирлянда со звёздами', price: 260, chestOnly: true, chestTier: 'floral', season: 'ny', img: './assets/ny/lights-garland-lit.png?v=201', place: [34, 50, 70, 11], desc: 'Длинная нить со звёздами, снежинками и тёплыми лампочками.' },
         { id: 'merchant_teapot', name: '🫖 Фарфоровый чайничек с колокольчиками', price: 1800, merchantOnly: true, img: './assets/merchant-decor-teapot.png?v=198', css: 'room-cafe-merchant-teapot', desc: 'Эксклюзив Бродячего торговца на стойку кафе (+5% к чаевым гостей).' }
@@ -1401,8 +1401,8 @@
         { id: 'xmas_arch_og', name: '🎄 Новогодние гирлянды оранжереи и калитки', price: 165, img: './assets/decor-xmas-arch-og.png?v=182', css: 'decor-xmas-arch-og', desc: 'Хвойные гирлянды с бантиками на крыше входа в оранжерею и на деревянной арке садовой калитки.' },
         { id: 'xmas_tree_og', name: '🎄 Новогодняя ёлочка у входа в оранжерею', price: 220, img: './assets/decor-xmas-tree-og.png?v=198', css: 'decor-xmas-tree-og', desc: 'Нарядная садовая ёлочка со звёздочкой прямо у стеклянных дверей оранжереи.' },
         { id: 'xmas_snowman_og', name: '⛄ Снеговичок и фонарик у лавочки', price: 180, img: './assets/decor-xmas-snowman-og.png?v=191', css: 'decor-xmas-snowman-og', desc: 'Добродушный снеговичок в вязаном шарфе с тёплым фонариком рядом с лавочкой.' },
-        { id: 'xmas_lamppost', name: '🎄 Фонарный столб в снегу', price: 320, chestOnly: true, chestTier: 'floral', season: 'ny', img: './assets/ny/og-lamppost-lit.png?v=201', place: [8, 39, 20, 7], desc: 'Чугунный фонарь с хвойной гирляндой и красным бантом.' },
-        { id: 'xmas_mailbox', name: '🎄 Почтовый ящик для писем', price: 230, chestOnly: true, chestTier: 'wood', season: 'ny', img: './assets/ny/og-mailbox.png?v=201', place: [8, 85, 19, 6], desc: 'Ящик со снежной шапкой, полный новогодних писем.' },
+        { id: 'xmas_lamppost', name: '🎄 Фонарный столб в снегу', price: 320, img: './assets/ny/og-lamppost-lit.png?v=201', place: [8, 39, 20, 7], desc: 'Чугунный фонарь с хвойной гирляндой и красным бантом.' },
+        { id: 'xmas_mailbox', name: '🎄 Почтовый ящик для писем', price: 230, img: './assets/ny/og-mailbox.png?v=201', place: [8, 85, 19, 6], desc: 'Ящик со снежной шапкой, полный новогодних писем.' },
         { id: 'xmas_reindeer', name: '🎄 Плетёный олень с огоньками', price: 340, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/og-reindeer.png?v=201', place: [13, 22, 9, 12], desc: 'Олень из лозы в тёплом шарфе и с гирляндой на рогах.' },
         { id: 'xmas_sleigh', name: '🎄 Сани с подарками', price: 330, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/og-sleigh.png?v=201', place: [19, 52, 10, 13], desc: 'Деревянные сани с подарками, пледом и веточками ели.' },
         { id: 'xmas_tree_snow', name: '🎄 Заснеженная ёлка', price: 300, chestOnly: true, chestTier: 'floral', season: 'ny', img: './assets/ny/tree-outdoor-snow.png?v=201', place: [17, 70, 24, 5], desc: 'Высокая садовая ёлка под снегом, в шишках и огоньках.' },
@@ -3271,14 +3271,16 @@
           vases: Array.isArray(parsed.home?.vases) && parsed.home.vases.length === 2 ? parsed.home.vases : [null, null]
         },
         cats: Object.keys(base.cats).reduce((acc, id) => {
-          acc[id] = { sulking: false, ...base.cats[id], ...(parsed.cats?.[id] || {}) };
+          acc[id] = { sulking: false, ...base.cats[id], ...(parsed.cats?.[id] || parsed.catsCopy?.[id] || {}) };
           if (!ZONE_IDS.includes(acc[id].room)) acc[id].room = 'greenhouse';
           return acc;
         }, {}),
         // Cats that came out of a chest whose opening was cut short (no record in the save): their reveal is still owed
         owedCatReveals: Array.from(new Set([
           ...(Array.isArray(parsed.owedCatReveals) ? parsed.owedCatReveals : []),
-          ...(parsed.cats && Array.isArray(parsed.unlockedCats) ? parsed.unlockedCats.filter((id) => !parsed.cats[id]) : [])
+          // A tab with a game older than v202 drops the records of new cats when it saves: those are in catsCopy
+          ...(parsed.cats && Array.isArray(parsed.unlockedCats) && (parsed.catsCopy || !Array.isArray(parsed.owedCatReveals))
+            ? parsed.unlockedCats.filter((id) => !parsed.cats[id] && !parsed.catsCopy?.[id]) : [])
         ])).filter((id) => CATS[id])
       };
       const nowInit = Date.now();
@@ -3809,8 +3811,14 @@
     }
   }
 
+  // Second copy of the cat records under a name that older versions keep untouched
+  function copyCatRecords() {
+    state.catsCopy = JSON.parse(JSON.stringify(Object.fromEntries((state.unlockedCats || []).filter((id) => state.cats[id]).map((id) => [id, state.cats[id]]))));
+  }
+
   function saveState() {
     if (!persistenceEnabled) return;
+    copyCatRecords();
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify(state));
     } catch {
@@ -6174,6 +6182,26 @@
     return out;
   }
 
+  // A thing already bought is never a prize again
+  function isChestDecorLocked(d) {
+    if ((state.unlockedDecor || []).includes(d.unlockKey)) return false;
+    if (d.room === 'wardrobe') return !(state.home[d.tab === 'hair' ? 'ownedHairstyles' : 'ownedOutfits'] || []).includes(d.item.id);
+    if (d.room === 'greenhouse') return !(state.decor.owned || []).includes(d.unlockKey.replace('greenhouse:', '').replace(/^pot:/, 'pots:'));
+    return !(state.roomDecor?.owned || []).includes(d.unlockKey);
+  }
+
+  // The shop sells one part of the holiday decor, the other part comes only from chests
+  function appendHolidayChestNote(room) {
+    const left = getAllChestDecorEntries().filter((d) => d.room === room && d.item.season === 'ny' && isChestDecorLocked(d)).length;
+    if (!left) return;
+    const note = document.createElement('p');
+    note.className = 'drawer-intro';
+    note.textContent = isNewYearSeason()
+      ? `🎁 Ещё новогодних вещей для этой комнаты в сундуках: ${left}. Они выпадают из «Сундука уюта и декора» до 20 января.`
+      : `🎁 Ещё новогодних вещей для этой комнаты: ${left}. Они выпадают из сундуков с 10 декабря по 20 января.`;
+    drawerBodyEl.appendChild(note);
+  }
+
   function isDecorItemUnlocked(item, unlockKey) {
     if (!item || !item.chestOnly) return true;
     return Array.isArray(state.unlockedDecor) && state.unlockedDecor.includes(unlockKey);
@@ -7087,7 +7115,7 @@
         const item = itemUnused || pickByProgression(Object.values(KITCHEN_RECIPES), isEligibleDish);
         if (item) return { kind: 'dish', item };
       } else if (chestType === 'decor') {
-        const isLockedDecor = (d) => !(state.unlockedDecor || []).includes(d.unlockKey);
+        const isLockedDecor = isChestDecorLocked;
         // Clothes are few among the decor, so every third decor prize is reserved for the wardrobe
         const clothes = Math.random() < 1 / 3 ? pickByProgression(getAllChestDecorEntries(), (d) => d.room === 'wardrobe' && isLockedDecor(d)) : null;
         const item = clothes || pickSeasonal(getAllChestDecorEntries(), isLockedDecor) || pickByProgression(getAllChestDecorEntries(), isLockedDecor);
@@ -16480,6 +16508,7 @@
             const key = `prop:${item.id}`;
             const isOwned = ownedSet.has(key);
             if (item.merchantOnly && !isOwned) return;
+            if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, `greenhouse:prop:${item.id}`)) return;
             const isActive = (state.decor.activeProps || []).includes(item.id);
             const isPreviewing = isShopPreviewActive() && shopPreview.room === 'greenhouse' && (
               (shopPreview.propsAdd || []).includes(item.id) || (shopPreview.propsRemove || []).includes(item.id)
@@ -16491,7 +16520,7 @@
             card.innerHTML = `
               <div class="item-thumb"><img src="${item.img}" alt="${item.name}" /></div>
               <div class="item-meta">
-                <div class="item-title">${item.name} ${item.merchantOnly ? '<span class="merchant-exclusive-tag">🧳 Торговец</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isActive ? '<span class="tag-chip veg">Стоит</span>' : ''}</div>
+                <div class="item-title">${item.name} ${item.merchantOnly ? '<span class="merchant-exclusive-tag">🧳 Торговец</span>' : ''} ${item.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isActive ? '<span class="tag-chip veg">Стоит</span>' : ''}</div>
                 <div class="item-desc">${item.desc}</div>
                 <div class="item-actions">
                   <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
@@ -16540,6 +16569,7 @@
           renderSingleSelectSection('🎄 Новогодняя арка под крышу', SHOP_CATALOG.outdoor.filter((it) => isXmasItem(it) || it.id === 'none'), 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
           renderSingleSelectSection('🎄 Новогодняя скатерть', SHOP_CATALOG.table.filter((it) => isXmasItem(it) || it.id === 'oak'), 'table', 'tableStyle', state.decor.tableStyle, (id) => { state.decor.tableStyle = id; });
           renderGhPropsList('🎄 Новогодние украшения оранжереи', SHOP_CATALOG.props.filter((it) => isXmasItem(it)));
+          appendHolidayChestNote('greenhouse');
         }
         return;
       }
@@ -16700,6 +16730,7 @@
           drawerBodyEl.appendChild(card);
         });
       }
+      if (curSub === 'xmas') appendHolidayChestNote(room);
       return;
     }
 
@@ -19796,6 +19827,23 @@
     saveState();
     pushCloudSave({ keepalive: true });
   });
+  // A tab left open for days must not play and save with an old version of the game
+  const GAME_VERSION = Number(new URL(document.querySelector('script[src*="app.js"]')?.src || location.href).searchParams.get('v')) || 0;
+  async function reloadIfOutdated() {
+    if (!GAME_VERSION || !navigator.onLine) return false;
+    try {
+      const html = await (await fetch('./index.html', { cache: 'no-store', signal: AbortSignal.timeout(5000) })).text();
+      const latest = Number(html.match(/app\.js\?v=(\d+)/)?.[1]) || 0;
+      const isBusy = [...document.querySelectorAll('.modal-backdrop')].some((el) => el.getClientRects().length > 0)
+        || Boolean(studyChatInputEl?.value.trim());
+      if (latest <= GAME_VERSION || isBusy) return false;
+      location.reload();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   window.addEventListener('pagehide', () => {
     saveState();
     pushCloudSave({ keepalive: true });
@@ -19810,7 +19858,7 @@
     } else {
       tickGame();
       if (cloudInitialSynced && Date.now() - cloudHiddenAt < 60000) cloudTabStale = false;
-      else pullCloudSyncOnBoot();
+      else reloadIfOutdated().then((reloading) => { if (!reloading) pullCloudSyncOnBoot(); });
     }
   });
   window.addEventListener('online', () => {
