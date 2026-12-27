@@ -737,6 +737,45 @@
         'В моём тёплом шарфе никакая контрольная не страшна!',
         'Тыковки с огорода и тёплый чай — лучший рецепт вечера.'
       ]
+    },
+    hazel: {
+      id: 'hazel',
+      name: 'Хейзел',
+      female: true,
+      chestTier: 'wood',
+      title: 'Уютная кофейная малышка с колокольчиком-жёлудем',
+      img: './assets/cats/hazel/sit.webp?v=201',
+      sadImg: './assets/cats/hazel/sad.webp?v=201',
+      sleepImg: './assets/cats/hazel/sleep.webp?v=201',
+      spot: { left: '53.0%', bottom: '11.2%', width: '7.6%' },
+      favPlant: 'lotus',
+      lureSunCost: 62,
+      passiveCoinsPerMin: 2.0,
+      growthBonus: 0.06,
+      quotes: [
+        'Дзынь-мрр… мой золотой жёлудь звенит, когда ты рядом с цветами.',
+        'У пруда с нежными лотосами так спокойно повторять конспекты!',
+        'Вязаный бантик согревает даже в самый дождливый день.'
+      ]
+    },
+    biscuit: {
+      id: 'biscuit',
+      name: 'Бисквит',
+      chestTier: 'floral',
+      title: 'Дымчатый джентльмен в сливочном бантике',
+      img: './assets/cats/biscuit/sit.webp?v=201',
+      sadImg: './assets/cats/biscuit/sad.webp?v=201',
+      sleepImg: './assets/cats/biscuit/sleep.webp?v=201',
+      spot: { left: '57.0%', bottom: '12.0%', width: '7.6%' },
+      favPlant: 'moonOrchid',
+      lureSunCost: 80,
+      passiveCoinsPerMin: 2.7,
+      growthBonus: 0.09,
+      quotes: [
+        'Сливочный бантик поправлен — пора проверять, как цветут орхидеи.',
+        'Я всегда знаю, в какой чашке остыл самый вкусный вечерний чай.',
+        'Спокойный шаг и мягкие лапки помогают в любой сложной задаче!'
+      ]
     }
   };
 
@@ -1594,7 +1633,19 @@
     { id: 'maple_wreath', catId: 'maple', group: 'signature', name: 'Венок из осенних листьев', icon: '🍁', price: 220, img: './assets/cats/maple/maple_wreath.webp?v=197', desc: 'Венок из рыжих и золотых листьев, собранных в саду.' },
     { id: 'maple_xmas', catId: 'maple', group: 'holiday', name: 'Рыжая зимняя шапка', icon: '🎄', price: 250, img: './assets/cats/maple/maple_xmas.webp?v=197', desc: 'Тёплая рыжая вязаная шапка с кремовым помпоном.' },
     { id: 'maple_straw', catId: 'maple', group: 'classic', name: 'Шляпка прогулок по саду', icon: '👒', price: 210, img: './assets/cats/maple/maple_straw.webp?v=197', desc: 'Соломенная шляпка для долгих прогулок по листве.' },
-    { id: 'maple_crown', catId: 'maple', group: 'classic', name: 'Корона осеннего короля', icon: '👑', price: 240, img: './assets/cats/maple/maple_crown.webp?v=197', desc: 'Маленькая золотая корона короля листопада.' }
+    { id: 'maple_crown', catId: 'maple', group: 'classic', name: 'Корона осеннего короля', icon: '👑', price: 240, img: './assets/cats/maple/maple_crown.webp?v=197', desc: 'Маленькая золотая корона короля листопада.' },
+
+    // --- Хейзел ---
+    { id: 'hazel_acorn',  catId: 'hazel', group: 'signature', name: 'Берет с золотыми желудями',   icon: '🌰', price: 230, img: './assets/cats/hazel/hazel_acorn.webp?v=201',  desc: 'Мягкий мшистый вязаный беретик с дубовым листочком и парой золотых желудей.' },
+    { id: 'hazel_basket', catId: 'hazel', group: 'signature', name: 'Садовая шляпка с орешком',    icon: '👒', price: 260, img: './assets/cats/hazel/hazel_basket.webp?v=201', desc: 'Плетёная кремовая шляпка с пыльно-розовой лентой и лесным орешком на полях.' },
+    { id: 'hazel_xmas',   catId: 'hazel', group: 'holiday',   name: 'Ягодный зимний капюшон',      icon: '🎄', price: 260, img: './assets/cats/hazel/hazel_xmas.webp?v=201',   desc: 'Бордовый вязаный капюшон-накидка с пушистым кремовым мехом и шишечкой у застёжки.' },
+    { id: 'hazel_bow',    catId: 'hazel', group: 'classic',   name: 'Персиковый шёлковый бантик',  icon: '🎀', price: 170, img: './assets/cats/hazel/hazel_bow.webp?v=201',    desc: 'Нежный персиково-розовый шёлковый бантик с жемчужинкой за ушком.' },
+
+    // --- Бисквит ---
+    { id: 'biscuit_chef',  catId: 'biscuit', group: 'signature', name: 'Колпачок пекаря с лавандой', icon: '🥐', price: 250, img: './assets/cats/biscuit/biscuit_chef.webp?v=201',  desc: 'Пышный сливочный колпачок кондитера с веточкой душистой лаванды на ленте.' },
+    { id: 'biscuit_vest',  catId: 'biscuit', group: 'signature', name: 'Шалфейный вязаный жилет',    icon: '🧶', price: 280, img: './assets/cats/biscuit/biscuit_vest.webp?v=201',  desc: 'Уютный жилет крупной вязки с латунными пуговками и брошкой-чайничком.' },
+    { id: 'biscuit_xmas',  catId: 'biscuit', group: 'holiday',   name: 'Зимняя шапка со снежинками', icon: '🎄', price: 260, img: './assets/cats/biscuit/biscuit_xmas.webp?v=201',  desc: 'Тёмно-синяя вязаная шапочка с белыми снежинками, помпоном и полосатым шарфиком.' },
+    { id: 'biscuit_crown', catId: 'biscuit', group: 'classic',   name: 'Корона дымчатого лорда',     icon: '👑', price: 240, img: './assets/cats/biscuit/biscuit_crown.webp?v=201', desc: 'Изящная ажурная золотая корона с жемчужинками между бархатных ушек.' }
   ];
 
   function getCatAccessoryById(accId) {
@@ -1609,7 +1660,9 @@
     bumble: {walk1: 1.511, walk2: 1.481, stretch: 1.468, wash: 1.233, loaf: 1.433, play: 1.638, sit: 0.97, bumble_antennae: 0.97, bumble_bow: 0.975, bumble_crown: 0.995, bumble_xmas: 0.975, sad: 0.995, sleep: 1.22, 'bumble_antennae-walk1':1.858, 'bumble_antennae-walk2':1.823, 'bumble_antennae-stretch':1.806, 'bumble_antennae-wash':1.51, 'bumble_antennae-loaf':1.765, 'bumble_antennae-play':2.008, 'bumble_antennae-sleep':1.777, 'bumble_antennae-sad':1.186, 'bumble_bow-walk1':1.563, 'bumble_bow-walk2':1.63, 'bumble_bow-stretch':1.46, 'bumble_bow-wash':1.157, 'bumble_bow-loaf':1.404, 'bumble_bow-play':1.702, 'bumble_bow-sleep':1.471, 'bumble_bow-sad':1.121, 'bumble_crown-walk1':1.79, 'bumble_crown-walk2':1.801, 'bumble_crown-stretch':1.74, 'bumble_crown-wash':1.451, 'bumble_crown-loaf':1.751, 'bumble_crown-play':1.94, 'bumble_crown-sleep':1.734, 'bumble_crown-sad':1.14, 'bumble_xmas-walk1':1.853, 'bumble_xmas-walk2':1.819, 'bumble_xmas-stretch':1.807, 'bumble_xmas-wash':1.517, 'bumble_xmas-loaf':1.767, 'bumble_xmas-play':2.01, 'bumble_xmas-sleep':1.772, 'bumble_xmas-sad':1.21},
     cloud: {walk1: 1.458, walk2: 1.516, stretch: 1.366, wash: 1.109, loaf: 1.553, play: 1.599, sit: 1.119, cloud_nightcap: 1.078, cloud_sakura: 1.069, cloud_tiara: 1.069, cloud_xmas: 1.057, sad: 1.107, sleep: 1.268, 'cloud_nightcap-walk1':1.69, 'cloud_nightcap-walk2':1.728, 'cloud_nightcap-stretch':1.468, 'cloud_nightcap-wash':1.203, 'cloud_nightcap-loaf':1.506, 'cloud_nightcap-play':1.745, 'cloud_nightcap-sleep':1.512, 'cloud_nightcap-sad':1.219, 'cloud_sakura-walk1':1.559, 'cloud_sakura-walk2':1.626, 'cloud_sakura-stretch':1.44, 'cloud_sakura-wash':1.176, 'cloud_sakura-loaf':1.512, 'cloud_sakura-play':1.647, 'cloud_sakura-sleep':1.471, 'cloud_sakura-sad':1.14, 'cloud_tiara-walk1':1.756, 'cloud_tiara-walk2':1.828, 'cloud_tiara-stretch':1.694, 'cloud_tiara-wash':1.349, 'cloud_tiara-loaf':1.828, 'cloud_tiara-play':1.934, 'cloud_tiara-sleep':1.627, 'cloud_tiara-sad':1.198, 'cloud_xmas-walk1':1.709, 'cloud_xmas-walk2':1.78, 'cloud_xmas-stretch':1.65, 'cloud_xmas-wash':1.308, 'cloud_xmas-loaf':1.775, 'cloud_xmas-play':1.878, 'cloud_xmas-sleep':1.617, 'cloud_xmas-sad':1.123},
     clover: {sit: 1.109, sad: 1.134, sleep: 1.262, walk1: 1.437, walk2: 1.458, stretch: 1.361, wash: 1.15, loaf: 1.466, play: 1.534, clover_wreath: 1.113, clover_crown: 1.109, clover_straw: 1.143, clover_xmas: 1.109, 'clover_crown-walk1':1.77, 'clover_crown-walk2':1.798, 'clover_crown-stretch':1.675, 'clover_crown-wash':1.416, 'clover_crown-loaf':1.81, 'clover_crown-play':1.86, 'clover_crown-sleep':1.658, 'clover_crown-sad':1.242, 'clover_straw-walk1':1.793, 'clover_straw-walk2':1.81, 'clover_straw-stretch':1.67, 'clover_straw-wash':1.412, 'clover_straw-loaf':1.86, 'clover_straw-play':1.939, 'clover_straw-sleep':1.754, 'clover_straw-sad':1.289, 'clover_sweater-walk1':1.695, 'clover_sweater-walk2':1.729, 'clover_sweater-stretch':1.604, 'clover_sweater-wash':1.331, 'clover_sweater-loaf':1.706, 'clover_sweater-play':1.758, 'clover_sweater-sleep':1.655, 'clover_sweater-sad':1.194, clover_sweater: 1.115, 'clover_wreath-walk1':1.664, 'clover_wreath-walk2':1.696, 'clover_wreath-stretch':1.574, 'clover_wreath-wash':1.331, 'clover_wreath-loaf':1.706, 'clover_wreath-play':1.764, 'clover_wreath-sleep':1.69, 'clover_wreath-sad':1.204, 'clover_xmas-walk1':1.573, 'clover_xmas-walk2':1.562, 'clover_xmas-stretch':1.419, 'clover_xmas-wash':1.122, 'clover_xmas-loaf':1.425, 'clover_xmas-play':1.727, 'clover_xmas-sleep':1.546, 'clover_xmas-sad':1.084},
-    duos: {baron_muffin: {together: 1.792, sleep: 1.802}, minty_mochi: {together: 2.057, sleep: 1.891}, peach_zefir: {together: 1.932, sleep: 1.877}, stella_cloud: {together: 1.649, sleep: 1.568}, maple_muffin: {together: 1.978, sleep: 1.993}, miso_bumble: {together: 1.962, sleep: 1.958}, noir_yuzu: {together: 1.558, sleep: 1.535}, berry_stella: {together: 1.661, sleep: 1.655}, clover_bumble: {together: 1.904, sleep: 1.897}},
+    duos: {baron_muffin: {together: 1.792, sleep: 1.802}, minty_mochi: {together: 2.057, sleep: 1.891}, peach_zefir: {together: 1.932, sleep: 1.877}, stella_cloud: {together: 1.649, sleep: 1.568}, maple_muffin: {together: 1.978, sleep: 1.993}, miso_bumble: {together: 1.962, sleep: 1.958}, noir_yuzu: {together: 1.558, sleep: 1.535}, berry_stella: {together: 1.661, sleep: 1.655}, clover_bumble: {together: 1.904, sleep: 1.897}, hazel_minty: {together: 2.036, sleep: 2.132}, biscuit_mochi: {together: 1.8, sleep: 1.907}},
+    biscuit: {sit: 1.016, sad: 1.059, sleep: 1.378, walk1: 1.322, walk2: 1.318, stretch: 1.233, wash: 1.037, loaf: 1.356, play: 1.301, biscuit_chef: 1.029, biscuit_crown: 1.037, biscuit_vest: 1.016, biscuit_xmas: 1.042, 'biscuit_chef-loaf': 1.454, 'biscuit_chef-play': 1.395, 'biscuit_chef-sad': 1.135, 'biscuit_chef-sleep': 1.48, 'biscuit_chef-stretch': 1.314, 'biscuit_chef-walk1': 1.424, 'biscuit_chef-walk2': 1.416, 'biscuit_chef-wash': 1.114, 'biscuit_crown-loaf': 1.454, 'biscuit_crown-play': 1.395, 'biscuit_crown-sad': 1.135, 'biscuit_crown-sleep': 1.48, 'biscuit_crown-stretch': 1.314, 'biscuit_crown-walk1': 1.424, 'biscuit_crown-walk2': 1.416, 'biscuit_crown-wash': 1.114, 'biscuit_vest-loaf': 1.458, 'biscuit_vest-play': 1.395, 'biscuit_vest-sad': 1.135, 'biscuit_vest-sleep': 1.48, 'biscuit_vest-stretch': 1.314, 'biscuit_vest-walk1': 1.429, 'biscuit_vest-walk2': 1.416, 'biscuit_vest-wash': 1.114, 'biscuit_xmas-loaf': 1.454, 'biscuit_xmas-play': 1.395, 'biscuit_xmas-sad': 1.135, 'biscuit_xmas-sleep': 1.48, 'biscuit_xmas-stretch': 1.314, 'biscuit_xmas-walk1': 1.424, 'biscuit_xmas-walk2': 1.42, 'biscuit_xmas-wash': 1.114},
+    hazel: {sit: 1.199, sad: 1.25, sleep: 1.463, walk1: 1.403, walk2: 1.424, stretch: 1.293, wash: 1.237, loaf: 1.437, play: 1.382, hazel_acorn: 1.212, hazel_basket: 1.241, hazel_bow: 1.203, hazel_xmas: 1.237, 'hazel_acorn-loaf': 1.484, 'hazel_acorn-play': 1.412, 'hazel_acorn-sad': 1.288, 'hazel_acorn-sleep': 1.569, 'hazel_acorn-stretch': 1.556, 'hazel_acorn-walk1': 1.454, 'hazel_acorn-walk2': 1.378, 'hazel_acorn-wash': 1.28, 'hazel_basket-loaf': 1.488, 'hazel_basket-play': 1.437, 'hazel_basket-sad': 1.305, 'hazel_basket-sleep': 1.539, 'hazel_basket-stretch': 1.335, 'hazel_basket-walk1': 1.454, 'hazel_basket-walk2': 1.471, 'hazel_basket-wash': 1.28, 'hazel_bow-loaf': 1.488, 'hazel_bow-play': 1.463, 'hazel_bow-sad': 1.288, 'hazel_bow-sleep': 1.518, 'hazel_bow-stretch': 1.339, 'hazel_bow-walk1': 1.45, 'hazel_bow-walk2': 1.505, 'hazel_bow-wash': 1.28, 'hazel_xmas-loaf': 1.488, 'hazel_xmas-play': 1.424, 'hazel_xmas-sad': 1.288, 'hazel_xmas-sleep': 1.518, 'hazel_xmas-stretch': 1.335, 'hazel_xmas-walk1': 1.45, 'hazel_xmas-walk2': 1.471, 'hazel_xmas-wash': 1.284},
     maple: {walk1: 1.454, walk2: 1.53, stretch: 1.429, wash: 1.132, loaf: 1.441, play: 1.543, sit: 1.054, maple_wreath: 1.054, maple_crown: 1.054, maple_straw: 1.093, maple_xmas: 1.05, sad: 1.071, sleep: 1.246, 'maple_crown-walk1':1.543, 'maple_crown-walk2':1.617, 'maple_crown-stretch':1.512, 'maple_crown-wash':1.197, 'maple_crown-loaf':1.527, 'maple_crown-play':1.638, 'maple_crown-sleep':1.506, 'maple_crown-sad':1.139, 'maple_straw-walk1':1.766, 'maple_straw-walk2':1.859, 'maple_straw-stretch':1.701, 'maple_straw-wash':1.449, 'maple_straw-loaf':1.766, 'maple_straw-play':1.909, 'maple_straw-sleep':1.723, 'maple_straw-sad':1.143, 'maple_sweater-walk1':1.646, 'maple_sweater-walk2':1.726, 'maple_sweater-stretch':1.618, 'maple_sweater-wash':1.28, 'maple_sweater-loaf':1.629, 'maple_sweater-play':1.749, 'maple_sweater-sleep':1.629, 'maple_sweater-sad':1.212, maple_sweater: 1.115, 'maple_wreath-walk1':1.497, 'maple_wreath-walk2':1.569, 'maple_wreath-stretch':1.466, 'maple_wreath-wash':1.179, 'maple_wreath-loaf':1.482, 'maple_wreath-play':1.589, 'maple_wreath-sleep':1.456, 'maple_wreath-sad':1.128, 'maple_xmas-walk1':1.486, 'maple_xmas-walk2':1.549, 'maple_xmas-stretch':1.412, 'maple_xmas-wash':1.123, 'maple_xmas-loaf':1.444, 'maple_xmas-play':1.648, 'maple_xmas-sleep':1.512, 'maple_xmas-sad':1.05},
     minty: {walk1: 1.552, walk2: 1.587, stretch: 1.415, wash: 1.174, loaf: 1.459, play: 1.56, sit: 1.057, minty_berry: 1.082, minty_bow: 1.057, minty_sunflower: 1.073, minty_xmas: 1.057, sad: 1.053, sleep: 1.259, 'minty_berry-walk1':1.721, 'minty_berry-walk2':1.758, 'minty_berry-stretch':1.568, 'minty_berry-wash':1.325, 'minty_berry-loaf':1.652, 'minty_berry-play':1.758, 'minty_berry-sleep':1.673, 'minty_berry-sad':1.198, 'minty_bow-walk1':1.807, 'minty_bow-walk2':1.851, 'minty_bow-stretch':1.656, 'minty_bow-wash':1.373, 'minty_bow-loaf':1.707, 'minty_bow-play':1.823, 'minty_bow-sleep':1.684, 'minty_bow-sad':1.223, 'minty_sunflower-walk1':1.765, 'minty_sunflower-walk2':1.803, 'minty_sunflower-stretch':1.603, 'minty_sunflower-wash':1.355, 'minty_sunflower-loaf':1.678, 'minty_sunflower-play':1.786, 'minty_sunflower-sleep':1.657, 'minty_sunflower-sad':1.171, 'minty_xmas-walk1':1.624, 'minty_xmas-walk2':1.771, 'minty_xmas-stretch':1.55, 'minty_xmas-wash':1.135, 'minty_xmas-loaf':1.414, 'minty_xmas-play':2.027, 'minty_xmas-sleep':1.561, 'minty_xmas-sad':1.135},
     miso: {walk1: 1.449, walk2: 1.466, stretch: 1.4, wash: 1.068, loaf: 1.371, play: 1.47, sit: 1.024, miso_bow: 1.037, miso_lily: 1.045, miso_straw: 1.069, miso_xmas: 1.049, sad: 1.049, sleep: 1.196, 'miso_bow-walk1':1.601, 'miso_bow-walk2':1.601, 'miso_bow-stretch':1.429, 'miso_bow-wash':1.19, 'miso_bow-loaf':1.393, 'miso_bow-play':1.677, 'miso_bow-sleep':1.449, 'miso_bow-sad':1.089, 'miso_lily-walk1':1.795, 'miso_lily-walk2':1.79, 'miso_lily-stretch':1.74, 'miso_lily-wash':1.317, 'miso_lily-loaf':1.706, 'miso_lily-play':1.812, 'miso_lily-sleep':1.528, 'miso_lily-sad':1.2, 'miso_straw-walk1':1.859, 'miso_straw-walk2':1.893, 'miso_straw-stretch':1.737, 'miso_straw-wash':1.392, 'miso_straw-loaf':1.743, 'miso_straw-play':1.865, 'miso_straw-sleep':1.665, 'miso_straw-sad':1.18, 'miso_xmas-walk1':1.788, 'miso_xmas-walk2':1.81, 'miso_xmas-stretch':1.733, 'miso_xmas-wash':1.318, 'miso_xmas-loaf':1.694, 'miso_xmas-play':1.81, 'miso_xmas-sleep':1.694, 'miso_xmas-sad':1.268},
@@ -12976,7 +13029,9 @@
     { id: 'miso_bumble', cats: ['miso', 'bumble'] },
     { id: 'clover_bumble', cats: ['clover', 'bumble'] },
     { id: 'berry_stella', cats: ['berry', 'stella'] },
-    { id: 'maple_muffin', cats: ['maple', 'muffin'] }
+    { id: 'maple_muffin', cats: ['maple', 'muffin'] },
+    { id: 'hazel_minty', cats: ['hazel', 'minty'] },
+    { id: 'biscuit_mochi', cats: ['biscuit', 'mochi'] }
   ];
   const CAT_POSE_PLAN = [
     { pose: 'sit', weight: 34, min: 25, max: 60 },
