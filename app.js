@@ -1656,21 +1656,21 @@
     { id: 'bumble_crown',     catId: 'bumble', group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 200, img: './assets/cats/bumble/bumble_crown.webp?v=197',     desc: 'Солнечный веночек из полевых ромашек вокруг рыжих ушек.' },
 
     // --- Клевер ---
-    { id: 'clover_sweater', catId: 'clover', group: 'signature', name: 'Свитер садового везунчика', icon: '🧶', price: 280, img: './assets/cats/clover/clover_sweater.webp?v=197', desc: 'Зелёный вязаный свитер с узором и тёплая шапочка с помпоном, связанные на удачу.' },
+    { id: 'clover_sweater', catId: 'clover', group: 'holiday', name: 'Свитер садового везунчика', icon: '🎄', price: 280, img: './assets/cats/clover/clover_sweater.webp?v=197', desc: 'Зелёно-красный вязаный свитер со снежинками и тёплая красная шапочка с помпоном.' },
     { id: 'clover_wreath', catId: 'clover', group: 'signature', name: 'Венок из белого клевера', icon: '🍀', price: 220, img: './assets/cats/clover/clover_wreath.webp?v=197', desc: 'Венок из белых цветков клевера, который он собрал сам.' },
     { id: 'clover_xmas', catId: 'clover', group: 'holiday', name: 'Зелёная шапка с помпоном', icon: '🎄', price: 250, img: './assets/cats/clover/clover_xmas.webp?v=197', desc: 'Вязаная зелёная шапка с кремовым помпоном для зимних прогулок.' },
     { id: 'clover_straw', catId: 'clover', group: 'classic', name: 'Шляпка для пикника', icon: '👒', price: 210, img: './assets/cats/clover/clover_straw.webp?v=197', desc: 'Лёгкая соломенная шляпка для тёплых полян.' },
     { id: 'clover_crown', catId: 'clover', group: 'classic', name: 'Корона счастливчика', icon: '👑', price: 240, img: './assets/cats/clover/clover_crown.webp?v=197', desc: 'Маленькая золотая корона для того, кому всегда везёт.' },
 
     // --- Ежевичка ---
-    { id: 'berry_cape', catId: 'berry', group: 'signature', name: 'Ягодная накидка с бантом', icon: '🧣', price: 290, img: './assets/cats/berry/berry_cape.webp?v=197', desc: 'Бордовая накидка с кремовым мехом, бантом и золотым колокольчиком.' },
+    { id: 'berry_cape', catId: 'berry', group: 'holiday', name: 'Ягодная накидка с бантом', icon: '🎄', price: 290, img: './assets/cats/berry/berry_cape.webp?v=197', desc: 'Бордовая накидка с кремовым мехом, бантом и золотым колокольчиком.' },
     { id: 'berry_wreath', catId: 'berry', group: 'signature', name: 'Венок из ежевичных листьев', icon: '🌿', price: 220, img: './assets/cats/berry/berry_wreath.webp?v=197', desc: 'Тонкий венок из листьев ежевики с её любимой грядки.' },
     { id: 'berry_xmas', catId: 'berry', group: 'holiday', name: 'Сиреневая зимняя шапка', icon: '🎄', price: 260, img: './assets/cats/berry/berry_xmas.webp?v=197', desc: 'Сиреневая вязаная шапка с кремовым помпоном в тон шёрстке.' },
     { id: 'berry_straw', catId: 'berry', group: 'classic', name: 'Шляпка ягодницы', icon: '👒', price: 210, img: './assets/cats/berry/berry_straw.webp?v=197', desc: 'Соломенная шляпка, в которой удобно собирать ягоды.' },
     { id: 'berry_crown', catId: 'berry', group: 'classic', name: 'Корона ягодной принцессы', icon: '👑', price: 240, img: './assets/cats/berry/berry_crown.webp?v=197', desc: 'Маленькая золотая корона для сиреневой принцессы.' },
 
     // --- Клёник ---
-    { id: 'maple_sweater', catId: 'maple', group: 'signature', name: 'Свитер со снежинками и рожками', icon: '🦌', price: 290, img: './assets/cats/maple/maple_sweater.webp?v=197', desc: 'Кремовый свитер с красными снежинками и ободок с оленьими рожками.' },
+    { id: 'maple_sweater', catId: 'maple', group: 'holiday', name: 'Свитер со снежинками и рожками', icon: '🎄', price: 290, img: './assets/cats/maple/maple_sweater.webp?v=197', desc: 'Кремовый свитер с красными снежинками и ободок с оленьими рожками.' },
     { id: 'maple_wreath', catId: 'maple', group: 'signature', name: 'Венок из осенних листьев', icon: '🍁', price: 220, img: './assets/cats/maple/maple_wreath.webp?v=197', desc: 'Венок из рыжих и золотых листьев, собранных в саду.' },
     { id: 'maple_xmas', catId: 'maple', group: 'holiday', name: 'Рыжая зимняя шапка', icon: '🎄', price: 250, img: './assets/cats/maple/maple_xmas.webp?v=197', desc: 'Тёплая рыжая вязаная шапка с кремовым помпоном.' },
     { id: 'maple_straw', catId: 'maple', group: 'classic', name: 'Шляпка прогулок по саду', icon: '👒', price: 210, img: './assets/cats/maple/maple_straw.webp?v=197', desc: 'Соломенная шляпка для долгих прогулок по листве.' },
@@ -4607,12 +4607,23 @@
     { id: 'sem_a_2027', label: 'Каникулы после сессии (Моэд А)', start: '2027-02-12', end: '2027-02-18' }
   ];
 
+  const STUDY_DAY_ROLLOVER_MS = 4 * 3600 * 1000; // Study day rolls over at 04:00 local time so late-night work counts for that day
+
   function getLocalDayKey(ms = Date.now()) {
     const d = new Date(ms);
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
+  }
+
+  function getStudyDayKey(ms = Date.now()) {
+    return getLocalDayKey(ms - STUDY_DAY_ROLLOVER_MS);
+  }
+
+  function getStudyDayEndMs(dayKey) {
+    const [y, m, d] = dayKey.split('-').map(Number);
+    return new Date(y, m - 1, d + 1, 4, 0, 0).getTime();
   }
 
   function shiftDayKey(dayKey, deltaDays) {
@@ -4834,17 +4845,17 @@
     const protectedMs = getProtectedMs(prevVisit, now);
     const effectiveAwayMs = Math.max(0, rawAwayMs - protectedMs);
 
-    // 1. Streak continuity check across calendar days
-    const todayKey = getLocalDayKey(now);
+    // 1. Streak continuity check across study days (04:00–04:00 local time)
+    const todayKey = getStudyDayKey(now);
     const yesterdayKey = shiftDayKey(todayKey, -1);
     if (state.streak?.days > 0 && state.streak.lastStudyDay && state.streak.lastStudyDay < yesterdayKey) {
-      // Missed at least 1 full day — check if every missed day was covered by vacation or freeze
+      // Missed at least 1 full study day — check if every missed day was covered by vacation or freeze
       let allCovered = true;
       let cursor = shiftDayKey(state.streak.lastStudyDay, 1);
       let guard = 0;
       while (cursor < todayKey && guard < 40) {
         guard++;
-        const dayEndMs = new Date(`${cursor}T23:59:59`).getTime();
+        const dayEndMs = getStudyDayEndMs(cursor);
         const coveredByFreeze = (state.freezeUntil || 0) >= dayEndMs - 12 * 3600 * 1000;
         if (!isDayKeyInVacation(cursor) && !coveredByFreeze) {
           allCovered = false;
@@ -4983,12 +4994,12 @@
     state.lastCatCareAt = now;
     state.lastVisitAt = now;
 
-    const todayKey = getLocalDayKey(now);
+    const todayKey = getStudyDayKey(now);
     const yesterdayKey = shiftDayKey(todayKey, -1);
     if (!state.streak) state.streak = { days: 0, best: 0, lastStudyDay: null, lastRewardDay: null };
 
     let streakChest = null;
-    if (state.streak.lastStudyDay !== todayKey) {
+    if (!state.streak.lastStudyDay || state.streak.lastStudyDay < todayKey) {
       // Continue streak if studied yesterday OR protected yesterday
       const prev = state.streak.lastStudyDay;
       let canContinue = prev === yesterdayKey;
@@ -4998,7 +5009,7 @@
         let g = 0;
         while (cur < todayKey && g < 40) {
           g++;
-          const dayEnd = new Date(`${cur}T23:59:59`).getTime();
+          const dayEnd = getStudyDayEndMs(cur);
           if (!isDayKeyInVacation(cur) && (state.freezeUntil || 0) < dayEnd - 12 * 3600 * 1000) {
             allCov = false;
             break;
@@ -5012,7 +5023,7 @@
       state.streak.lastStudyDay = todayKey;
 
       // Daily rotating chest schedule: 1 chest daily, 2 every 7d, 3 every 14d (strictly alternating!)
-      if (state.streak.lastRewardDay !== todayKey) {
+      if (!state.streak.lastRewardDay || state.streak.lastRewardDay < todayKey) {
         const d = state.streak.days;
         const count = d % 14 === 0 ? 3 : (d % 7 === 0 ? 2 : 1);
         streakChest = awardNextRotatingChest(count);
@@ -5739,7 +5750,7 @@
       const vac = getActiveVacation(now);
       const frz = isFreezeActive(now);
       const stDays = state.streak?.days || 0;
-      const doneToday = state.streak?.lastStudyDay === getLocalDayKey(now);
+      const doneToday = Boolean(state.streak?.lastStudyDay && state.streak.lastStudyDay >= getStudyDayKey(now));
       const streakIconKey = (vac || frz) ? 'snowflake' : 'streak';
       if (streakHudIconEl.dataset.icoKey !== streakIconKey) {
         streakHudIconEl.dataset.icoKey = streakIconKey;
@@ -8973,9 +8984,9 @@
   function renderStreakPopover() {
     if (!streakPopoverBodyEl) return;
     const now = Date.now();
-    const todayKey = getLocalDayKey(now);
+    const todayKey = getStudyDayKey(now);
     const st = state.streak || { days: 0, best: 0, lastStudyDay: null };
-    const doneToday = st.lastStudyDay === todayKey;
+    const doneToday = Boolean(st.lastStudyDay && st.lastStudyDay >= todayKey);
     const mile = getNextStreakMilestone(st.days);
     const pct = Math.min(100, Math.round(((st.days % 7 || (st.days > 0 && st.days % 7 === 0 ? 7 : 0)) / 7) * 100));
     const vac = getActiveVacation(now);
@@ -9057,7 +9068,7 @@
         <div class="streak-status-tag">${doneToday ? '✅ Зачтено сегодня!' : '⏳ Сдай учёбу сегодня, чтобы не погас!'}</div>
         <div class="streak-best">Рекорд: ${st.best || 0} дн. · До ${mile.isLegendary ? '🎁 ×3 сундуков' : '🎁 ×2 сундуков'}: ещё <strong>${mile.left} дн.</strong></div>
         <div class="streak-bar"><div class="streak-bar-fill" style="width:${pct}%"></div></div>
-        <div class="streak-ladder">Каждый день: +1 сундук по очереди · 7 дн.: ×2 сундука · 14 дн.: ×3 сундука</div>
+        <div class="streak-ladder">День считается до 04:00 · +1 сундук в день · 7 дн.: ×2 · 14 дн.: ×3</div>
       </div>
       ${urgentHtml}
       ${dustHtml}
