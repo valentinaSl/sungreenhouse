@@ -1372,6 +1372,7 @@
         { id: 'bakery_stand', name: 'Клубничный торт под колпаком на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=200', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом с клубничным тортом.' },
         { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=195', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
         { id: 'kitchen_bread_basket', name: 'Корзинка с багетами и травами', price: 195, chestOnly: true, chestTier: 'wood', img: './assets/decor-kt-basket.png?v=165', css: 'room-kitchen-breadbasket', desc: 'Плетёная корзинка с хрустящими мини-багетами, розмарином и маслёнкой на край кухонного острова.' },
+        { id: 'kitchen_herb_clock', name: 'Винтажные часы с ромашками', price: 210, chestOnly: true, chestTier: 'wood', img: './assets/decor-kt-clock.png?v=208', place: [6.4, 33.0, 58.0, 7], desc: 'Уютные настенные часики с венком из ромашек и лаванды на кухонную стену.' },
         { id: 'xmas_candles', name: '🎄 Свечи на срезе дерева', price: 220, img: './assets/ny/candles-lit.png?v=201', place: [7.6, 72, 42, 11], desc: 'Три свечи, корица, апельсин и веточки ели.' },
         { id: 'xmas_wreath', name: '🎄 Хвойный венок с апельсинами', price: 240, chestOnly: true, chestTier: 'floral', season: 'ny', img: './assets/ny/wreath.png?v=201', place: [8, 63.5, 65, 7], desc: 'Пышный венок с дольками апельсина, шишками и бантом.' },
         { id: 'xmas_stockings', name: '🎄 Носочки для подарков', price: 230, img: './assets/ny/stockings.png?v=201', place: [14, 32, 56, 7], desc: 'Три вязаных носочка на полочке с хвоей.' },
@@ -2077,6 +2078,34 @@
       sellCoins: 345,
       xp: 105,
       desc: 'Нежный сливочный суп со сладкой золотой кукурузой и картошечкой в хрустящем хлебном горшочке.'
+    },
+    camelliaTea: {
+      id: 'camelliaTea',
+      name: 'Цветочный улун с камелией',
+      station: 'kettle',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff3ec, #f2b7a8 62%, #d48278 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-camelliatea.png?v=208',
+      ingredients: { camellia: 1, peachTree: 1 },
+      cookSec: 30 * 60,
+      sellCoins: 158,
+      xp: 56,
+      desc: 'Нежный сливочный улун с лепестками пудровой камелии, садовым персиком и песочным печеньем.'
+    },
+    eggplantGratin: {
+      id: 'eggplantGratin',
+      name: 'Рататуй с баклажаном и томатами',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #ffdcb8, #d86c4e 62%, #9a3e2e 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-eggplantgratin.png?v=208',
+      ingredients: { eggplant: 1, tomato: 1 },
+      cookSec: 38 * 60,
+      sellCoins: 365,
+      xp: 112,
+      desc: 'Запечённые кружочки бархатного баклажана, солнечных томатов и цуккини с базиликом и тёплой булочкой.'
     },
     borscht: {
       id: 'borscht',
