@@ -1262,6 +1262,33 @@ html, body {
 
 .garden-bed-slot:hover {
   transform: translateX(-50%) translateY(-2px);
+  z-index: 16 !important;
+}
+
+.garden-bed-hover-tip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 251, 244, 0.97);
+  border: 1.5px solid rgba(150, 107, 71, 0.55);
+  box-shadow: 0 6px 16px rgba(94, 68, 53, 0.22);
+  color: var(--wood);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 38;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.garden-bed-slot:hover .garden-bed-hover-tip,
+.garden-bed-slot:focus-visible .garden-bed-hover-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .garden-bed-empty-mound {
@@ -2414,6 +2441,10 @@ html, body {
 .planter-slot:hover .plant-status-pill {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+.planter-slot:hover {
+  z-index: 16 !important;
 }
 
 .plant-expire-sub {
@@ -3869,6 +3900,35 @@ html, body {
   font-size: 11px;
   font-weight: 700;
   color: var(--wood-soft);
+}
+
+.popover-seed-btn .seed-stock-badge {
+  margin-top: 1px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #3f6a45;
+  background: rgba(223, 242, 224, 0.92);
+  border: 1px solid rgba(132, 176, 134, 0.55);
+}
+
+.popover-seed-btn .seed-stock-badge.is-empty {
+  color: #7c6958;
+  background: rgba(242, 236, 228, 0.92);
+  border-color: rgba(188, 168, 148, 0.5);
+}
+
+.tag-chip.seed-stock-chip {
+  color: #3f6a45;
+  background: rgba(223, 242, 224, 0.92);
+  border-color: rgba(132, 176, 134, 0.55);
+}
+
+.tag-chip.seed-stock-chip.is-empty {
+  color: #7c6958;
+  background: rgba(242, 236, 228, 0.92);
+  border-color: rgba(188, 168, 148, 0.5);
 }
 
 /* ===== Modals ===== */

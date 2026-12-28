@@ -283,6 +283,22 @@
       img: './assets/plant-forget-me-not.png?v=206',
       desc: 'Воздушные небесно-голубые соцветия с золотистым глазком. Растёт 85 мин.'
     },
+    cosmos: {
+      id: 'cosmos',
+      name: 'Нежная космея',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      seedCost: 26,
+      growSec: 80 * 60, // 80 минут
+      harvestYield: 2,
+      harvestCoins: 60,
+      sellCoins: 25,
+      xp: 52,
+      img: './assets/plant-cosmos.png?v=209',
+      desc: 'Воздушные розовые и кремовые ромашки космеи на тонких стеблях. Растёт 80 мин.'
+    },
     // ===== Outdoor Garden Soil Vegetables (grown ONLY on raised earth beds in «🥕 Огород», multi-hour high value!) =====
     radish: {
       id: 'radish',
@@ -415,6 +431,23 @@
       xp: 280,
       img: './assets/veg-artichoke.png?v=124',
       desc: 'Редкий садовый деликатес для самых терпеливых. Растёт 6 ч · рекордные монеты и опыт с одной грядки!'
+    },
+    peas: {
+      id: 'peas',
+      name: 'Сахарный горошек',
+      category: 'Грядка',
+      isVeg: true,
+      gardenOnly: true,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      seedCost: 50,
+      growSec: 255 * 60, // 4 ч 15 мин
+      harvestYield: 4,
+      harvestCoins: 390,
+      sellCoins: 115,
+      xp: 180,
+      img: './assets/veg-peas.png?v=209',
+      desc: 'Сладкие хрустящие стручки на деревянных опорах прямо на грядке. Растёт 4 ч 15 мин · богатый урожай ×4!'
     },
     // ===== Weekend Wandering Merchant Exclusives (NEVER in regular shop or chests! — v152) =====
     moonOrchid: {
@@ -1423,6 +1456,7 @@
         { id: 'xmas_reindeer', name: '🎄 Плетёный олень с огоньками', price: 340, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/og-reindeer.png?v=201', place: [13, 22, 9, 12], desc: 'Олень из лозы в тёплом шарфе и с гирляндой на рогах.' },
         { id: 'xmas_sleigh', name: '🎄 Сани с подарками', price: 330, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/og-sleigh.png?v=201', place: [19, 52, 10, 13], desc: 'Деревянные сани с подарками, пледом и веточками ели.' },
         { id: 'xmas_tree_snow', name: '🎄 Заснеженная ёлка', price: 300, chestOnly: true, chestTier: 'floral', season: 'ny', img: './assets/ny/tree-outdoor-snow.png?v=201', place: [17, 70, 24, 5], desc: 'Высокая садовая ёлка под снегом, в шишках и огоньках.' },
+        { id: 'ogorod_birdhouse', name: 'Садовый скворечник с розой', price: 220, chestOnly: true, chestTier: 'floral', img: './assets/decor-og-birdhouse.png?v=209', place: [5.5, 79.0, 34.2, 6], desc: 'Уютный шалфейный скворечник на деревянном столбике с вьющейся розочкой у забора.' },
         { id: 'merchant_sundial', name: '🌞 Садовые солнечные часы', price: 1750, merchantOnly: true, img: './assets/merchant-decor-sundial.png?v=196', css: 'room-ogorod-merchant-sundial', desc: 'Эксклюзив Бродячего торговца на садовую дорожку огорода (+5% к монетам за сбор урожая с грядок).' }
       ]
     },
@@ -12451,8 +12485,16 @@
               ? '✨ Собрать'
               : ((state.breakWatersLeft || 0) > 0 ? `💧 ${formatGrowTime(remainingSec)}` : formatGrowTime(remainingSec));
 
+          const hoverText = isWilted
+            ? `${plant.name} · завяло`
+            : isReady
+              ? `${plant.name} · готово!`
+              : `${plant.name} · ${formatGrowTime(remainingSec)}`;
+
           slot.classList.add(stageClass);
+          slot.title = hoverText;
           slot.innerHTML = `
+            <div class="garden-bed-hover-tip">${escapeHtml(hoverText)}</div>
             <img class="garden-bed-sprite" src="${stageImg}" alt="${escapeHtml(plant.name)}" draggable="false" />
             <div class="garden-bed-pill${isReady && !isWilted ? ' ready' : ''}${isWilted ? ' wilted' : ''}">${pillText}</div>
           `;
@@ -13235,6 +13277,7 @@
           ? `<img class="pot-skin-cover" src="${potSkinFrontImg}" alt="" draggable="false" />`
           : '';
 
+        slot.title = statusText;
         slot.innerHTML = `
           ${canWaterNow ? `<div class="pot-water-badge" title="Нажми на горшок, чтобы полить (+${waterPct}%)">💧 +${waterPct}%</div>` : ''}
           <div class="plant-sprite-wrap">
@@ -14463,6 +14506,7 @@
     popoverListEl.innerHTML = '';
 
     Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id) && p.gardenOnly).forEach((plant) => {
+      const stockQty = state.basket?.[plant.id] || 0;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'popover-seed-btn';
@@ -14471,6 +14515,7 @@
         <img src="${plant.img}" alt="${escapeHtml(plant.name)}" />
         <strong>${escapeHtml(plant.name)}</strong>
         <span>${plant.seedCost} ☀️ · ${formatGrowHoursOrMins(plant.growSec)} · +${plant.harvestCoins} 🪙</span>
+        <span class="seed-stock-badge${stockQty === 0 ? ' is-empty' : ''}">🧺 В запасе: ${stockQty}</span>
       `;
       btn.addEventListener('click', () => plantInGardenBed(bedIdx, plant.id));
       popoverListEl.appendChild(btn);
@@ -14499,6 +14544,7 @@
     popoverListEl.innerHTML = '';
 
     Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id) && !p.gardenOnly).forEach((plant) => {
+      const stockQty = state.basket?.[plant.id] || 0;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'popover-seed-btn';
@@ -14507,6 +14553,7 @@
         <img src="${plant.img}" alt="${plant.name}" />
         <strong>${plant.name}</strong>
         <span>${plant.seedCost} ☀️ · ${Math.round(plant.growSec / 60)} мин</span>
+        <span class="seed-stock-badge${stockQty === 0 ? ' is-empty' : ''}">🧺 В запасе: ${stockQty}</span>
       `;
       btn.addEventListener('click', () => plantInPot(potIdx, plant.id));
       popoverListEl.appendChild(btn);
@@ -14926,6 +14973,7 @@
       drawerBodyEl.appendChild(hOgorodSeeds);
 
       Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id) && p.gardenOnly).forEach((plant) => {
+        const stockQty = state.basket?.[plant.id] || 0;
         const card = document.createElement('div');
         card.className = 'item-card';
         const canAfford = state.sunlight >= plant.seedCost && freeBedIdx >= 0;
@@ -14935,6 +14983,7 @@
             <div class="item-title">
               ${escapeHtml(plant.name)}
               <span class="tag-chip veg">🥕 ${formatGrowHoursOrMins(plant.growSec)}</span>
+              <span class="tag-chip seed-stock-chip${stockQty === 0 ? ' is-empty' : ''}">🧺 В запасе: ${stockQty}</span>
             </div>
             <div class="item-desc">${escapeHtml(plant.desc)}</div>
             <div class="item-actions">
@@ -14963,6 +15012,7 @@
       drawerBodyEl.appendChild(hGhSeeds);
 
       Object.values(PLANTS).filter((p) => isPlantUnlocked(p.id) && !p.gardenOnly).forEach((plant) => {
+        const stockQty = state.basket?.[plant.id] || 0;
         const card = document.createElement('div');
         card.className = `item-card${plant.unlockType === 'rare' ? ' rare-card' : ''}`;
         const canAfford = state.sunlight >= plant.seedCost && freePotIdx >= 0;
@@ -14972,6 +15022,7 @@
             <div class="item-title">
               ${plant.name}
               <span class="tag-chip ${plant.isVeg ? 'veg' : ''}">${plant.category}</span>
+              <span class="tag-chip seed-stock-chip${stockQty === 0 ? ' is-empty' : ''}">🧺 В запасе: ${stockQty}</span>
             </div>
             <div class="item-desc">${plant.desc}</div>
             <div class="item-actions">
