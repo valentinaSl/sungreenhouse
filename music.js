@@ -130,6 +130,128 @@
       src: './assets/audio/piano_touching.mp3?v=131',
       credit: 'Kevin MacLeod — Touching Moments',
       starter: false
+    },
+
+    // === 11 Seasonal & Multi-Theme Bonus Tracks (v223 — chests & level-ups, weighted by active season!) ===
+    {
+      id: 'ny_jingle_calm',
+      name: 'Тихие зимние колокольчики',
+      icon: '🔔',
+      category: 'holiday',
+      season: 'ny',
+      styleLabel: 'Новый год · челеста',
+      src: './assets/audio/ny_jingle_calm.mp3?v=224',
+      credit: 'Kevin MacLeod — Jingle Bells (Calm)',
+      starter: false
+    },
+    {
+      id: 'ny_winter_chimes',
+      name: 'Морозный перезвон',
+      icon: '❄️',
+      category: 'holiday',
+      season: ['ny', 'winter'],
+      styleLabel: 'Новый год · зима',
+      src: './assets/audio/ny_winter_chimes.mp3?v=224',
+      credit: 'Kevin MacLeod — Winter Chimes',
+      starter: false
+    },
+    {
+      id: 'winter_reflections',
+      name: 'Снежные отражения',
+      icon: '🌨️',
+      category: 'piano',
+      season: 'winter',
+      styleLabel: 'Зимнее пианино',
+      src: './assets/audio/winter_reflections.mp3?v=224',
+      credit: 'Kevin MacLeod — Winter Reflections',
+      starter: false
+    },
+    {
+      id: 'valentine_heartwarming',
+      name: 'Тёплое признание',
+      icon: '💗',
+      category: 'piano',
+      season: 'valentine',
+      styleLabel: 'Романтичное пианино',
+      src: './assets/audio/valentine_heartwarming.mp3?v=224',
+      credit: 'Kevin MacLeod — Heartwarming',
+      starter: false
+    },
+    {
+      id: 'sakura_cherry',
+      name: 'Лепестки сакуры',
+      icon: '🌸',
+      category: 'piano',
+      season: ['sakura', 'spring'],
+      styleLabel: 'Весна · сакура',
+      src: './assets/audio/sakura_cherry.mp3?v=224',
+      credit: 'Kevin MacLeod — Cherry Blossom',
+      starter: false
+    },
+    {
+      id: 'sakura_ishikari',
+      name: 'Сад у ручья',
+      icon: '🎐',
+      category: 'piano',
+      season: ['sakura', 'spring'],
+      styleLabel: 'Весна · кото и флейта',
+      src: './assets/audio/sakura_ishikari.mp3?v=224',
+      credit: 'Kevin MacLeod — Ishikari Lore',
+      starter: false
+    },
+    {
+      id: 'summer_midsummer',
+      name: 'Летнее небо',
+      icon: '☀️',
+      category: 'piano',
+      season: ['summer', 'summer_fest'],
+      styleLabel: 'Лето · пианино',
+      src: './assets/audio/summer_midsummer.mp3?v=224',
+      credit: 'Kevin MacLeod — Midsummer Sky',
+      starter: false
+    },
+    {
+      id: 'summer_day',
+      name: 'Солнечный день в саду',
+      icon: '🌻',
+      category: 'jazz',
+      season: ['summer', 'summer_fest'],
+      styleLabel: 'Лето · лёгкий джаз',
+      src: './assets/audio/summer_day.mp3?v=224',
+      credit: 'Kevin MacLeod — Summer Day',
+      starter: false
+    },
+    {
+      id: 'autumn_day',
+      name: 'Осенний чай и книга',
+      icon: '🍁',
+      category: 'piano',
+      season: 'autumn',
+      styleLabel: 'Осень · акустика',
+      src: './assets/audio/autumn_day.mp3?v=224',
+      credit: 'Kevin MacLeod — Autumn Day',
+      starter: false
+    },
+    {
+      id: 'halloween_goblin',
+      name: 'Озорная осенняя сказка',
+      icon: '🎃',
+      category: 'holiday',
+      season: ['halloween', 'autumn'],
+      styleLabel: 'Хэллоуин · сказка',
+      src: './assets/audio/halloween_goblin.mp3?v=224',
+      credit: 'Kevin MacLeod — The Path of the Goblin King',
+      starter: false
+    },
+    {
+      id: 'piano_morning',
+      name: 'Тихое утро с арфой',
+      icon: '🌿',
+      category: 'piano',
+      styleLabel: 'Утро · гитара и арфа',
+      src: './assets/audio/piano_morning.mp3?v=224',
+      credit: 'Kevin MacLeod — Morning',
+      starter: false
     }
   ];
 
