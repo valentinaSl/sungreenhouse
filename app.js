@@ -1494,6 +1494,7 @@
   const ZONE_IDS = ['greenhouse', 'ogorod', 'kitchen', 'cafe', 'study'];
   // Cats live everywhere except the study room
   const CAT_ZONE_IDS = ZONE_IDS.filter((z) => z !== 'study');
+  const STUDY_CHEST_MS = 30 * 60 * 1000; // One chest for every 30 minutes without distractions
   const STUDY_DEFAULT_ITEMS = ['st_desk', 'st_bookcase', 'st_books', 'st_lamp', 'st_plant'];
 
   const ZONES = {
@@ -3600,7 +3601,7 @@
       // Closed in the middle of studying: a quick reload is fine, a longer absence is an interruption
       const savedStudy = merged.studyRoom.session;
       if (savedStudy?.phase === 'run' && Date.now() - savedStudy.lastSeenAt > 10000) {
-        merged.studyRoom.session = { ...savedStudy, phase: 'pause', pausedAt: savedStudy.lastSeenAt, stretchMs: 0, breaks: savedStudy.breaks + 1 };
+        merged.studyRoom.session = { ...savedStudy, phase: 'pause', pausedAt: savedStudy.lastSeenAt, focusMs: keepStudyBlocks(savedStudy.focusMs) };
       }
       const rawSb = parsed.roomSandbox && typeof parsed.roomSandbox === 'object' ? parsed.roomSandbox : {};
       if (!parsed.roomSandboxV168Done) {
@@ -18113,16 +18114,10 @@
   }
 
   // ===== Study room: the hostess studies at her desk while the player studies too =====
-  const STUDY_GOALS = [25, 50, 90];
   const STUDY_MIN_MINUTES = 10;
-  const STUDY_MAX_MINUTES = 180;
-  const STUDY_CLEAN_CHEST_MINUTES = 50;
-  const STUDY_BREAK_PENALTY = 0.15;
-  const STUDY_MIN_QUALITY = 0.4;
   const STUDY_HIDDEN_GRACE_MS = 10 * 1000;
   const STUDY_PAUSE_LIMIT_MS = 15 * 60 * 1000;
   const STUDY_PENDING_TTL_MS = 48 * 60 * 60 * 1000;
-  let studyGoalChoice = 50;
   let studyHiddenAt = 0;
   let studyWakeLock = null;
   let studyLeaveTarget = null;
@@ -18151,18 +18146,19 @@
     return pending;
   }
 
-  function getStudyQuality(breaks) {
-    return Math.max(STUDY_MIN_QUALITY, 1 - STUDY_BREAK_PENALTY * breaks);
+  // A distraction keeps only the finished 30-minute blocks: 26 min -> 0, 1:44 -> 1:30
+  function keepStudyBlocks(ms) {
+    return Math.floor((ms || 0) / STUDY_CHEST_MS) * STUDY_CHEST_MS;
   }
 
-  function getStudyRoomBonus({ minutes, breaks, bestStretchMin }) {
-    const m = Math.min(STUDY_MAX_MINUTES, Math.max(0, minutes));
-    const q = getStudyQuality(breaks);
+  function getStudyRoomBonus({ minutes, chests, bestStretchMin }) {
+    const m = Math.max(0, minutes);
     return {
-      sun: Math.round(m * 1.2 * q),
-      coins: Math.round(m * q),
-      xp: Math.round(m * q),
-      chest: bestStretchMin >= STUDY_CLEAN_CHEST_MINUTES
+      sun: Math.round(m * 1.2),
+      coins: m,
+      xp: m,
+      // Results saved before v213 have no chest count
+      chests: chests ?? Math.floor((bestStretchMin || 0) * 60000 / STUDY_CHEST_MS)
     };
   }
 
@@ -18202,8 +18198,7 @@
     const items = ensureRoomSandbox('study');
     if (!items.includes('st_desk')) items.push('st_desk');
     state.studyRoom.session = {
-      phase: 'run', goalMin: studyGoalChoice, startedAt: now, lastSeenAt: now,
-      focusMs: 0, stretchMs: 0, bestStretchMs: 0, breaks: 0, pausedAt: 0, goalReached: false
+      phase: 'run', startedAt: now, lastSeenAt: now, focusMs: 0, pausedAt: 0
     };
     closeDrawer();
     SFX.plant();
@@ -18213,17 +18208,16 @@
     saveState();
   }
 
-  // Leaving the room, hiding the game or closing it: she stands up and the reward gets smaller
+  // Leaving the room, hiding the game or closing it: she stands up and the timer goes back to the last full 30 minutes
   function interruptStudySession(message, now = Date.now()) {
     const s = getStudySession();
     if (!s || s.phase !== 'run') return;
     s.phase = 'pause';
     s.pausedAt = now;
-    s.stretchMs = 0;
-    s.breaks += 1;
+    s.focusMs = keepStudyBlocks(s.focusMs);
     releaseStudyScreen();
     refreshStudyRoomView();
-    showToast(message);
+    showToast(`${message} Таймер вернулся на ${formatStudyClock(s.focusMs)}.`);
     saveState();
   }
 
@@ -18244,15 +18238,14 @@
     if (!s) return;
     const now = Date.now();
     const minutes = Math.floor(s.focusMs / 60000);
-    const bestStretchMin = Math.floor(s.bestStretchMs / 60000);
+    const chests = Math.floor(s.focusMs / STUDY_CHEST_MS);
     state.studyRoom.session = null;
     releaseStudyScreen();
     if (minutes >= STUDY_MIN_MINUTES) {
       const prev = getStudyPending(now);
       state.studyRoom.pending = {
-        minutes: Math.min(STUDY_MAX_MINUTES, minutes + (prev?.minutes || 0)),
-        breaks: s.breaks + (prev?.breaks || 0),
-        bestStretchMin: Math.max(bestStretchMin, prev?.bestStretchMin || 0),
+        minutes: minutes + (prev?.minutes || 0),
+        chests: chests + (prev ? getStudyRoomBonus(prev).chests : 0),
         finishedAt: now
       };
       state.studyRoom.totalMinutes = (state.studyRoom.totalMinutes || 0) + minutes;
@@ -18277,7 +18270,7 @@
     const bonus = getStudyRoomBonus(pending);
     state.studyRoom.pending = null;
     renderStudyPanel(true);
-    return { ...bonus, minutes: pending.minutes, chests: bonus.chest ? awardNextRotatingChest(1) : [] };
+    return { ...bonus, minutes: pending.minutes, chests: bonus.chests ? awardNextRotatingChest(bonus.chests) : [] };
   }
 
   function tickStudySession(now = Date.now()) {
@@ -18289,18 +18282,17 @@
       } else if (delta > STUDY_HIDDEN_GRACE_MS + 5000) {
         // The computer slept or the page was frozen
         s.lastSeenAt = now;
-        interruptStudySession('😴 Игра была закрыта или спала, и хозяйка отвлеклась. Можно продолжить.', now);
+        interruptStudySession('😴 Игра была закрыта или спала, и хозяйка отвлеклась.', now);
       } else {
         s.lastSeenAt = now;
+        const chestsBefore = Math.floor(s.focusMs / STUDY_CHEST_MS);
         s.focusMs += delta;
-        s.stretchMs += delta;
-        s.bestStretchMs = Math.max(s.bestStretchMs, s.stretchMs);
-        if (!s.goalReached && s.focusMs >= s.goalMin * 60000) {
-          s.goalReached = true;
+        const chests = Math.floor(s.focusMs / STUDY_CHEST_MS);
+        if (chests > chestsBefore) {
           SFX.sunburst();
-          showToast(`🎉 Цель ${s.goalMin} мин выполнена! Можно закончить или учиться дальше.`);
+          showToast(`🎉 ${chests * 30} минут без отвлечений! Заработано: ${formatStudyChests(chests)}.`);
+          saveState();
         }
-        if (s.focusMs >= STUDY_MAX_MINUTES * 60000) finishStudySession();
       }
     } else if (s?.phase === 'pause' && now - s.pausedAt >= STUDY_PAUSE_LIMIT_MS) {
       finishStudySession();
@@ -18319,7 +18311,7 @@
       const away = now - studyHiddenAt;
       s.lastSeenAt = now;
       if (away > STUDY_HIDDEN_GRACE_MS) {
-        interruptStudySession('🙈 Ты свернула оранжерею, и хозяйка отвлеклась. Награда стала меньше, но можно продолжить.', now);
+        interruptStudySession('🙈 Ты свернула оранжерею, и хозяйка отвлеклась.', now);
       }
     }
     studyHiddenAt = 0;
@@ -18328,6 +18320,9 @@
 
   function askLeaveStudy(zoneId) {
     studyLeaveTarget = zoneId;
+    const note = document.getElementById('studyLeaveNote');
+    const ms = getStudySession()?.focusMs || 0;
+    if (note) note.textContent = `Хозяйка встанет из-за стола, и таймер вернётся с ${formatStudyClock(ms)} на ${formatStudyClock(keepStudyBlocks(ms))}.`;
     const modal = document.getElementById('studyLeaveModal');
     if (modal) modal.hidden = false;
   }
@@ -18338,7 +18333,7 @@
     const target = studyLeaveTarget;
     studyLeaveTarget = null;
     if (!leave || !target) return;
-    interruptStudySession('🚪 Ты вышла из учебной, и хозяйка отвлеклась. Награда стала меньше.');
+    interruptStudySession('🚪 Ты вышла из учебной, и хозяйка отвлеклась.');
     switchZone(target);
   }
 
@@ -18350,8 +18345,14 @@
     return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
   }
 
+  function formatStudyChests(n) {
+    const d = n % 10;
+    const teen = n % 100 >= 11 && n % 100 <= 14;
+    return `${n} ${!teen && d === 1 ? 'сундук' : !teen && d >= 2 && d <= 4 ? 'сундука' : 'сундуков'}`;
+  }
+
   function formatStudyBonus(bonus) {
-    return `+${bonus.sun} ☀️ · +${bonus.coins} 🪙 · +${bonus.xp} XP${bonus.chest ? ' · сундук' : ''}`;
+    return `+${bonus.sun} ☀️ · +${bonus.coins} 🪙 · +${bonus.xp} XP${bonus.chests ? ` · ${formatStudyChests(bonus.chests)}` : ''}`;
   }
 
   // The panel is rebuilt only when its content changes; every second just updates the clock
@@ -18364,17 +18365,17 @@
     const s = getStudySession();
     const pending = s ? null : getStudyPending();
     const minutes = s ? Math.floor(s.focusMs / 60000) : 0;
-    const key = JSON.stringify([s?.phase, s?.breaks, s?.goalReached, minutes, pending, studyGoalChoice]);
+    const key = JSON.stringify([s?.phase, minutes, pending]);
     if (force || key !== studyPanelKey) {
       studyPanelKey = key;
       if (s) {
         const running = s.phase === 'run';
-        const bonus = getStudyRoomBonus({ minutes, breaks: s.breaks, bestStretchMin: Math.floor(s.bestStretchMs / 60000) });
+        const bonus = getStudyRoomBonus({ minutes, chests: Math.floor(s.focusMs / STUDY_CHEST_MS) });
         el.innerHTML = `
           <div class="study-panel-title">${running ? 'Учимся вместе' : 'Хозяйка отвлеклась'}</div>
           <div class="study-panel-clock" data-study-clock></div>
           <div class="study-panel-bar"><span data-study-bar></span></div>
-          <div class="study-panel-note">Цель ${s.goalMin} мин · отвлечений: ${s.breaks}</div>
+          <div class="study-panel-note">До следующего сундука: ${30 - (minutes % 30)} мин</div>
           <div class="study-panel-note">${minutes >= STUDY_MIN_MINUTES ? formatStudyBonus(bonus) : `Награда считается с ${STUDY_MIN_MINUTES} минут`}</div>
           <div class="study-panel-note">В кафе перерыв, новые гости не приходят.</div>
           <div class="study-panel-actions">
@@ -18390,10 +18391,7 @@
               <span>${formatStudyBonus(getStudyRoomBonus(pending))}</span>
               <button type="button" class="btn-primary small" data-study-act="submit">Сдать домашку</button>
             </div>` : '<div class="study-panel-note">Посади хозяйку за стол и учись вместе с ней.</div>'}
-          <div class="study-panel-goals">
-            ${STUDY_GOALS.map((g) => `<button type="button" class="study-goal${g === studyGoalChoice ? ' active' : ''}" data-study-goal="${g}">${g} мин</button>`).join('')}
-          </div>
-          <div class="study-panel-note">Не выходи из комнаты и не сворачивай игру: каждое отвлечение уменьшает награду. За ${STUDY_CLEAN_CHEST_MINUTES} минут подряд дают сундук.</div>
+          <div class="study-panel-note">Каждые 30 минут без отвлечений дают сундук. Если выйти из комнаты или свернуть игру, таймер вернётся к последним полным 30 минутам.</div>
           <div class="study-panel-actions">
             <button type="button" class="${pending ? 'btn-soft' : 'btn-primary'} small" data-study-act="start">Сесть за стол</button>
           </div>`;
@@ -18403,18 +18401,12 @@
       const clock = el.querySelector('[data-study-clock]');
       const bar = el.querySelector('[data-study-bar]');
       if (clock) clock.textContent = formatStudyClock(s.focusMs);
-      if (bar) bar.style.width = `${Math.min(100, (s.focusMs / (s.goalMin * 60000)) * 100).toFixed(1)}%`;
+      if (bar) bar.style.width = `${Math.min(100, ((s.focusMs % STUDY_CHEST_MS) / STUDY_CHEST_MS) * 100).toFixed(1)}%`;
     }
   }
 
   function initStudyRoom() {
     document.getElementById('studyRoomPanel')?.addEventListener('click', (e) => {
-      const goal = e.target.closest('[data-study-goal]');
-      if (goal) {
-        studyGoalChoice = Number(goal.dataset.studyGoal);
-        renderStudyPanel(true);
-        return;
-      }
       const act = e.target.closest('[data-study-act]')?.dataset.studyAct;
       if (act === 'start') startStudySession();
       else if (act === 'resume') resumeStudySession();

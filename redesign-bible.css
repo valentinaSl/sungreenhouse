@@ -5312,9 +5312,7 @@ body.device-phone .hud-gazette-dish { width: 20px; height: 20px; }
 .study-panel-bar span { display: block; height: 100%; width: 0; border-radius: 6px; background: #8FAE84; transition: width 0.6s linear; }
 .study-panel-note { margin: 6px 0; }
 .study-panel-pending { display: flex; flex-direction: column; gap: 6px; align-items: center; margin: 6px 0 12px; padding: 10px; border-radius: 14px; background: #F3E9CF; }
-.study-panel-goals, .study-panel-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
-.study-goal { padding: 6px 10px; border: 2px solid #C9AE8C; border-radius: 12px; background: #FFFBF2; color: inherit; font: inherit; cursor: pointer; }
-.study-goal.active { background: #F4CE74; border-color: #8A5D33; }
+.study-panel-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
 .study-leave-card { text-align: center; }
 .home-avatar-spot.is-studying { pointer-events: none; }
 .home-avatar-spot.is-studying .standing-guest-shadow,
