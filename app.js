@@ -1475,7 +1475,11 @@
         { id: 'study_herbarium', name: 'Полка с гербарием', price: 240, chestOnly: true, chestTier: 'floral', img: './assets/study/item-b.png?v=211', place: [13, 38, 66, 7], desc: 'Полка с цветами в рамках и книжками.' },
         { id: 'study_ladder', name: 'Библиотечная лесенка', price: 250, chestOnly: true, chestTier: 'floral', img: './assets/study/item-c.png?v=211', place: [7.4, 46, 17, 7], desc: 'Лесенка на колёсиках для верхних полок.' },
         { id: 'study_gramophone', name: 'Граммофон на столике', price: 340, chestOnly: true, chestTier: 'sun', img: './assets/study/item-d.png?v=211', place: [9.6, 74.5, 14.5, 9], desc: 'Граммофон и стопка пластинок.' },
-        { id: 'study_book_garden', name: 'Книга с бумажным садом', price: 290, chestOnly: true, chestTier: 'sun', img: './assets/study/item-e.png?v=211', place: [6.2, 20, 37.6, 7], desc: 'Раскрытая книга, внутри которой растёт сад.' }
+        { id: 'study_book_garden', name: 'Книга с бумажным садом', price: 290, chestOnly: true, chestTier: 'sun', img: './assets/study/item-e.png?v=211', place: [6.2, 20, 37.6, 7], desc: 'Раскрытая книга, внутри которой растёт сад.' },
+        { id: 'study_xmas_garland', name: '🎄 Хвойная гирлянда с огоньками', price: 185, season: 'ny', img: './assets/study/xmas-garland.png?v=219', place: [37, 50.0, 72.5, 6], desc: 'Пушистая еловая гирлянда с пыльно-розовыми бантиками, шишками и тёплыми огоньками под потолком учебной.' },
+        { id: 'study_xmas_tree', name: '🎄 Новогодняя ёлочка в корзинке', price: 255, season: 'ny', img: './assets/study/xmas-tree.png?v=219', place: [14.2, 91.5, 16.0, 8], desc: 'Уютная новогодняя ёлочка в плетёной корзинке с бантиками, огоньками и маленькими подарками.' },
+        { id: 'study_xmas_wreath', name: '🎄 Хвойный венок с апельсинами', price: 210, chestOnly: true, chestTier: 'wood', season: 'ny', img: './assets/study/xmas-wreath.png?v=219', place: [10.0, 50.0, 50.5, 6], desc: 'Ароматный венок из веточек ели, сушёных апельсинов, корицы и кремового банта на стену учебной.' },
+        { id: 'study_xmas_snowglobe', name: '🎄 Снежный шар с книгами и лампой', price: 260, chestOnly: true, chestTier: 'floral', season: 'ny', img: './assets/study/xmas-snowglobe.png?v=219', place: [5.2, 23.0, 36.2, 8], desc: 'Волшебный снежный шар со стопкой книг, уютной лампой и заснеженной ёлочкой.' }
       ]
     },
     home: {
@@ -10227,6 +10231,7 @@
     let moved = reconcileCatRooms(now);
     const mode = state.catDisplayMode === 'custom' ? 'custom' : 'rotate';
 
+    const eligibleReady = [];
     Object.keys(CATS).forEach((id) => {
       const cState = state.cats[id];
       if (!cState || !cState.permanent || !isCatUnlocked(id)) return;
@@ -10238,37 +10243,46 @@
         cState.nextMoveAt = now + CAT_ROTATE_MIN_MS + Math.random() * (CAT_ROTATE_MAX_MS - CAT_ROTATE_MIN_MS);
         return;
       }
-      if (now < cState.nextMoveAt || now < catNextTripAt) return;
+      if (now < cState.nextMoveAt) return;
+      eligibleReady.push(id);
+    });
 
+    // Pick the most overdue ready cat so early keys in CATS never starve later ones (e.g. noir)
+    if (now >= catNextTripAt && eligibleReady.length > 0) {
+      eligibleReady.sort((a, b) => (state.cats[a].nextMoveAt || 0) - (state.cats[b].nextMoveAt || 0));
+      const id = eligibleReady[0];
+      const cState = state.cats[id];
       cState.nextMoveAt = now + CAT_ROTATE_MIN_MS + Math.random() * (CAT_ROTATE_MAX_MS - CAT_ROTATE_MIN_MS);
       const curCatRoom = getCatRoom(id, now);
-      if (curCatRoom === CAT_GARDEN_ROOM) return;
-
-      // In rotation mode, if there are permanent cats resting in garden and this cat is NOT a favorite, swap one in!
-      if (mode === 'rotate' && !isCatFavorite(id)) {
-        const resting = Object.keys(CATS).filter(
-          (oid) => oid !== id && isCatUnlocked(oid) && state.cats[oid]?.permanent && getCatRoom(oid, now) === CAT_GARDEN_ROOM
-        );
-        if (resting.length > 0 && Math.random() < 0.55) {
-          const incoming = resting[Math.floor(Math.random() * resting.length)];
-          state.cats[incoming].room = curCatRoom;
-          state.cats[incoming].nextMoveAt = now + CAT_ROTATE_MIN_MS + Math.random() * (CAT_ROTATE_MAX_MS - CAT_ROTATE_MIN_MS);
-          cState.room = CAT_GARDEN_ROOM;
-          catNextTripAt = now + CAT_CALM_MS;
-          moved = true;
-          return;
+      if (curCatRoom !== CAT_GARDEN_ROOM) {
+        let handled = false;
+        // In rotation mode, if there are permanent cats resting in garden and this cat is NOT a favorite, swap one in!
+        if (mode === 'rotate' && !isCatFavorite(id)) {
+          const resting = Object.keys(CATS).filter(
+            (oid) => oid !== id && isCatUnlocked(oid) && state.cats[oid]?.permanent && getCatRoom(oid, now) === CAT_GARDEN_ROOM
+          );
+          if (resting.length > 0 && Math.random() < 0.55) {
+            const incoming = resting[Math.floor(Math.random() * resting.length)];
+            state.cats[incoming].room = curCatRoom;
+            state.cats[incoming].nextMoveAt = now + CAT_ROTATE_MIN_MS + Math.random() * (CAT_ROTATE_MAX_MS - CAT_ROTATE_MIN_MS);
+            cState.room = CAT_GARDEN_ROOM;
+            catNextTripAt = now + CAT_CALM_MS;
+            moved = true;
+            handled = true;
+          }
+        }
+        if (!handled) {
+          // Otherwise stroll into another room that has free capacity (< MAX_CATS_PER_ROOM)
+          const counts = getRoomCatCounts(now, id);
+          const openOthers = CAT_ZONE_IDS.filter((z) => z !== curCatRoom && counts[z] < MAX_CATS_PER_ROOM);
+          if (openOthers.length > 0) {
+            cState.room = openOthers[Math.floor(Math.random() * openOthers.length)];
+            catNextTripAt = now + CAT_CALM_MS;
+            moved = true;
+          }
         }
       }
-
-      // Otherwise stroll into another room that has free capacity (< MAX_CATS_PER_ROOM)
-      const counts = getRoomCatCounts(now, id);
-      const openOthers = CAT_ZONE_IDS.filter((z) => z !== curCatRoom && counts[z] < MAX_CATS_PER_ROOM);
-      if (openOthers.length > 0) {
-        cState.room = openOthers[Math.floor(Math.random() * openOthers.length)];
-        catNextTripAt = now + CAT_CALM_MS;
-        moved = true;
-      }
-    });
+    }
 
     if (moved) {
       reconcileCatRooms(now);
@@ -17481,6 +17495,7 @@
 
   // ===== Study room: the hostess studies at her desk while the player studies too =====
   const STUDY_MIN_MINUTES = 10;
+  const STUDY_STREAK_MINUTES = 15;
   const STUDY_HIDDEN_GRACE_MS = 10 * 1000;
   const STUDY_PAUSE_LIMIT_MS = 15 * 60 * 1000;
   let studyHiddenAt = 0;
@@ -17599,9 +17614,20 @@
     state.coins += bonus.coins;
     addEarnedCoinsStat(bonus.coins);
     if (bonus.chests) awardNextRotatingChest(bonus.chests);
+    let streakNote = '';
+    if (result.minutes >= STUDY_STREAK_MINUTES) {
+      advanceDailyTask('study');
+      const streakRes = recordDailyStudyStreak(Date.now());
+      if (streakRes.cleanedWindows) streakNote += ' · ✨ Окна сияют!';
+      if (Array.isArray(streakRes.streakChest) && streakRes.streakChest.length > 0) {
+        streakNote += ` · 🔥 Серия ${streakRes.streakDays} дн.! Награда: ${formatGrantedChests(streakRes.streakChest)}`;
+      } else if (streakRes.streakDays > 0) {
+        streakNote += ` · 🔥 Серия: ${streakRes.streakDays} дн.`;
+      }
+    }
     addXp(bonus.xp);
     SFX.harvest();
-    showToast(`📖 Вы отучились ${result.minutes} мин! Награда: ${formatStudyBonus(bonus)}`);
+    showToast(`📖 Вы отучились ${result.minutes} мин! Награда: ${formatStudyBonus(bonus)}${streakNote}`);
   }
 
   // The reward is paid at once; homework is rewarded separately and does not touch the timer
@@ -17736,7 +17762,7 @@
           <div class="study-panel-clock" data-study-clock></div>
           <div class="study-panel-bar"><span data-study-bar></span></div>
           <div class="study-panel-note">До следующего сундука: ${30 - (minutes % 30)} мин</div>
-          <div class="study-panel-note">${minutes >= STUDY_MIN_MINUTES ? formatStudyBonus(bonus) : `Награда считается с ${STUDY_MIN_MINUTES} минут`}</div>
+          <div class="study-panel-note">${minutes >= STUDY_MIN_MINUTES ? formatStudyBonus(bonus) : `Награда считается с ${STUDY_MIN_MINUTES} минут`}${minutes >= STUDY_STREAK_MINUTES ? ' · 🔥 в серию!' : ` · от ${STUDY_STREAK_MINUTES} мин в серию`}</div>
           <div class="study-panel-note">В кафе перерыв, новые гости не приходят.</div>
           <div class="study-panel-actions">
             ${running ? '' : '<button type="button" class="btn-primary small" data-study-act="resume">Продолжить</button>'}
@@ -17751,7 +17777,7 @@
               <span>${formatStudyBonus(getStudyRoomBonus(pending))}</span>
               <button type="button" class="btn-primary small" data-study-act="claim">Забрать награду</button>
             </div>` : '<div class="study-panel-note">Посади хозяйку за стол и учись вместе с ней.</div>'}
-          <div class="study-panel-note">Каждые 30 минут без отвлечений дают сундук. Если выйти из комнаты или свернуть игру, таймер вернётся к последним полным 30 минутам.</div>
+          <div class="study-panel-note">От ${STUDY_STREAK_MINUTES} минут — засчитывается в серию дней 🔥. Каждые 30 минут без отвлечений дают сундук. Если выйти из комнаты или свернуть игру, таймер вернётся к последним полным 30 минутам.</div>
           <div class="study-panel-actions">
             <button type="button" class="${pending ? 'btn-soft' : 'btn-primary'} small" data-study-act="start">Сесть за стол</button>
           </div>`;
