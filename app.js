@@ -2349,6 +2349,20 @@
       sellCoins: 380,
       xp: 118,
       desc: 'Нежные половинки запечённого артишока с травами, сливочным маслом и дольками солнечного лимона.'
+    },
+    peaSoup: {
+      id: 'peaSoup',
+      name: 'Крем-суп из зелёного горошка',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #eef6dc, #a8c98a 62%, #6d9458 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-peasoup.png?v=218',
+      ingredients: { peas: 1, potato: 1 },
+      cookSec: 34 * 60,
+      sellCoins: 325,
+      xp: 100,
+      desc: 'Нежный бархатный крем-суп из сахарного горошка со сливками, хрустящими гренками и веточкой зелени.'
     }
   };
 
@@ -2565,6 +2579,7 @@
     { id: 'star',    name: 'Звёздный кардиган',    badge: '✨ Звёздный образ',price: 175, css: 'outfit-star',    img: './assets/avatar-outfit-star.png?v=101',    desc: 'Сиреневый кардиган со звёздами и луной, лавандовые ботинки и баночка звёздного света.' },
     { id: 'velvet',  name: 'Шалфейный сарафан с клубничкой', badge: '🍓 Шалфейный сарафан', price: 210, chestOnly: true, chestTier: 'floral', css: 'outfit-florist', img: './assets/avatar-outfit-velvet.png?v=197', desc: 'Скрытый образ из сундука: вельветовый шалфейный сарафан с вышитой клубничкой и корзинкой лаванды.' },
     { id: 'moon',    name: 'Звёздная накидка с фонариком', badge: '🌙 Звёздная накидка', price: 260, chestOnly: true, chestTier: 'sun', css: 'outfit-star', img: './assets/avatar-outfit-moon.png?v=197', desc: 'Скрытый образ из сундука: вязаная голубая накидка со звёздами, плиссированная юбка и тёплый фонарик.' },
+    { id: 'chamomile_dress', name: 'Ромашковое платье с передником', badge: '🌼 Ромашковое платье', price: 235, chestOnly: true, chestTier: 'floral', css: 'outfit-cozy', img: './assets/avatar-outfit-chamomile_dress.png?v=218', desc: 'Скрытый образ из сундука: пудрово-розовый сарафан с вышитыми ромашками, кремовая блуза и корзинка цветов.' },
     { id: 'ny_dress', name: 'Красный сарафан со снежинками', badge: '🎄 Новогодний сарафан', price: 280, css: 'outfit-florist', img: './assets/avatar-outfit-ny_dress.png?v=201', desc: 'Тёплый сарафан с меховой оторочкой, вязаный свитер, сапожки и корзинка с подарками.' }
   ];
 
