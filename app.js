@@ -3589,6 +3589,14 @@
       }
       merged.clothArt201 = true;
       merged.studyRoom = { ...base.studyRoom, ...(parsed.studyRoom || {}) };
+      // 2026-12-29 only: a recipe found that day replaced the pumpkin soup before the dish was fixed for the day
+      const wrongDish = merged.cafe.dishOfDay;
+      if (wrongDish?.dayKey === '2026-12-29' && wrongDish.id !== 'pumpkinSoup' && merged.unlockedDishes.includes('pumpkinSoup')) {
+        merged.cafe.seats.forEach((seat) => {
+          if (seat?.phase === 'ordering' && seat.orderKind === 'dish' && seat.orderId === wrongDish.id) seat.orderId = 'pumpkinSoup';
+        });
+        merged.cafe.dishOfDay = { dayKey: wrongDish.dayKey, id: 'pumpkinSoup', served: false };
+      }
       // Closed in the middle of studying: a quick reload is fine, a longer absence is an interruption
       const savedStudy = merged.studyRoom.session;
       if (savedStudy?.phase === 'run' && Date.now() - savedStudy.lastSeenAt > 10000) {
