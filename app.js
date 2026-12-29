@@ -2335,6 +2335,20 @@
       sellCoins: 215,
       xp: 66,
       desc: 'Эксклюзивный рецепт Бродячего торговца: хрустящая тарталетка с лавандовым кремом, дикой голубикой и лепестком лунной орхидеи.'
+    },
+    artichokeBake: {
+      id: 'artichokeBake',
+      name: 'Запечённый артишок с лимоном',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #f4f7d8, #c2cf8a 62%, #869e56 100%)',
+      forCats: false,
+      chestTier: 'sun',
+      img: './assets/dish-artichokebake.png?v=214',
+      ingredients: { artichoke: 1, lemon: 1 },
+      cookSec: 38 * 60,
+      sellCoins: 380,
+      xp: 118,
+      desc: 'Нежные половинки запечённого артишока с травами, сливочным маслом и дольками солнечного лимона.'
     }
   };
 
@@ -2564,6 +2578,7 @@
     { id: 'beret_hair',  name: 'Звёздный сиреневый берет',price: 150, img: './assets/avatar-hair-beret_hair.png?v=198', desc: 'Сказочный сиреневый берет с золотым полумесяцем и звёздочками.' },
     { id: 'flower_crown', name: 'Веночек из ромашек и роз', price: 185, chestOnly: true, chestTier: 'wood', img: './assets/avatar-hair-flower_crown.png?v=198', desc: 'Скрытая причёска из сундука: воздушные локоны с нежным венком из ромашек и розочек.' },
     { id: 'ribbon_ponytail', name: 'Хвостик с розовым бантом', price: 215, chestOnly: true, chestTier: 'floral', img: './assets/avatar-hair-ribbon_ponytail.png?v=198', desc: 'Скрытая причёска из сундука: мягкий кудрявый хвостик на плече с бархатным розовым бантом.' },
+    { id: 'lavender_braid', name: 'Коса-ободок с лавандой', price: 230, chestOnly: true, chestTier: 'floral', img: './assets/avatar-hair-lavender_braid.png?v=214', desc: 'Скрытая причёска из сундука: мягкие локоны с аккуратной косой-ободком, веточками лаванды и сиреневым бантиком.' },
     { id: 'ny_buns', name: 'Пучки с остролистом', price: 220, img: './assets/avatar-hair-ny_buns.png?v=201', desc: 'Два пучка с зелёными лентами и веточками остролиста.' }
   ];
 
