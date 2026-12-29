@@ -5344,3 +5344,5 @@ body.device-phone .study-panel-clock { font-size: 26px; }
 }
 .study-leave-card p { max-width: 300px; margin: 0 auto 8px; }
 .view-all-rooms { display: flex; justify-content: center; margin: 4px 0 10px; }
+.chest-quiz-q[dir="rtl"], .chest-quiz-opt[dir="rtl"], .card-explain[dir="rtl"],
+.quiz-question-text[dir="rtl"], .quiz-opt-btn[dir="rtl"], .quiz-feedback-explain[dir="rtl"] { text-align: right; font-family: 'Excalifont', 'Segoe UI', 'Arial Hebrew', Arial, sans-serif !important; }
