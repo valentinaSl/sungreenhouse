@@ -18164,7 +18164,6 @@
   const STUDY_MIN_MINUTES = 10;
   const STUDY_HIDDEN_GRACE_MS = 10 * 1000;
   const STUDY_PAUSE_LIMIT_MS = 15 * 60 * 1000;
-  const STUDY_PENDING_TTL_MS = 48 * 60 * 60 * 1000;
   let studyHiddenAt = 0;
   let studyWakeLock = null;
   let studyLeaveTarget = null;
@@ -18183,14 +18182,9 @@
     return Boolean(getStudySession());
   }
 
-  function getStudyPending(now = Date.now()) {
-    const pending = state.studyRoom?.pending;
-    if (!pending) return null;
-    if (now - pending.finishedAt > STUDY_PENDING_TTL_MS) {
-      state.studyRoom.pending = null;
-      return null;
-    }
-    return pending;
+  // Results saved before v216, when the reward still waited for homework
+  function getStudyPending() {
+    return state.studyRoom?.pending || null;
   }
 
   // A distraction keeps only the finished 30-minute blocks: 26 min -> 0, 1:44 -> 1:30
@@ -18280,44 +18274,44 @@
     saveState();
   }
 
-  function finishStudySession({ quiet = false } = {}) {
+  function payStudyReward(result) {
+    const bonus = getStudyRoomBonus(result);
+    state.sunlight += bonus.sun;
+    state.coins += bonus.coins;
+    addEarnedCoinsStat(bonus.coins);
+    if (bonus.chests) awardNextRotatingChest(bonus.chests);
+    addXp(bonus.xp);
+    SFX.harvest();
+    showToast(`📖 Вы отучились ${result.minutes} мин! Награда: ${formatStudyBonus(bonus)}`);
+  }
+
+  // The reward is paid at once; homework is rewarded separately and does not touch the timer
+  function finishStudySession() {
     const s = getStudySession();
     if (!s) return;
-    const now = Date.now();
     const minutes = Math.floor(s.focusMs / 60000);
-    const chests = Math.floor(s.focusMs / STUDY_CHEST_MS);
     state.studyRoom.session = null;
     releaseStudyScreen();
     if (minutes >= STUDY_MIN_MINUTES) {
-      const prev = getStudyPending(now);
-      state.studyRoom.pending = {
-        minutes: minutes + (prev?.minutes || 0),
-        chests: chests + (prev ? getStudyRoomBonus(prev).chests : 0),
-        finishedAt: now
-      };
       state.studyRoom.totalMinutes = (state.studyRoom.totalMinutes || 0) + minutes;
-      if (!quiet) {
-        SFX.harvest();
-        showToast(`📖 Вы отучились ${minutes} мин! Сдай домашку, и награда за учёбу вместе добавится к обычной.`);
-      }
-    } else if (!quiet) {
+      payStudyReward({ minutes, chests: Math.floor(s.focusMs / STUDY_CHEST_MS) });
+    } else {
       showToast(`Получилось меньше ${STUDY_MIN_MINUTES} минут, за это награды нет. Попробуйте ещё раз!`);
     }
-    syncRoomVisitors(now);
+    syncRoomVisitors();
     refreshStudyRoomView();
     renderHud();
     saveState();
   }
 
-  // Called by every verified homework reward, from the game or from an agent
-  function claimStudyRoomBonus() {
-    finishStudySession({ quiet: true });
+  function claimSavedStudyReward() {
     const pending = getStudyPending();
-    if (!pending) return null;
-    const bonus = getStudyRoomBonus(pending);
+    if (!pending) return;
     state.studyRoom.pending = null;
-    renderStudyPanel(true);
-    return { ...bonus, minutes: pending.minutes, chests: bonus.chests ? awardNextRotatingChest(bonus.chests) : [] };
+    payStudyReward(pending);
+    refreshStudyRoomView();
+    renderHud();
+    saveState();
   }
 
   function tickStudySession(now = Date.now()) {
@@ -18436,7 +18430,7 @@
             <div class="study-panel-pending">
               <strong>Вы отучились ${pending.minutes} мин</strong>
               <span>${formatStudyBonus(getStudyRoomBonus(pending))}</span>
-              <button type="button" class="btn-primary small" data-study-act="submit">Сдать домашку</button>
+              <button type="button" class="btn-primary small" data-study-act="claim">Забрать награду</button>
             </div>` : '<div class="study-panel-note">Посади хозяйку за стол и учись вместе с ней.</div>'}
           <div class="study-panel-note">Каждые 30 минут без отвлечений дают сундук. Если выйти из комнаты или свернуть игру, таймер вернётся к последним полным 30 минутам.</div>
           <div class="study-panel-actions">
@@ -18458,7 +18452,7 @@
       if (act === 'start') startStudySession();
       else if (act === 'resume') resumeStudySession();
       else if (act === 'finish') finishStudySession();
-      else if (act === 'submit') openStudyModal();
+      else if (act === 'claim') claimSavedStudyReward();
     });
     document.getElementById('studyStayBtn')?.addEventListener('click', () => closeStudyLeaveModal(false));
     document.getElementById('studyLeaveBtn')?.addEventListener('click', () => closeStudyLeaveModal(true));
@@ -18495,14 +18489,6 @@
       coinBuffMin = 10;
     } else {
       state.totalSubmissions += 1;
-    }
-
-    const together = isDemo ? null : claimStudyRoomBonus();
-    if (together) {
-      sunGain += together.sun;
-      coinGain += together.coins;
-      xpGain += together.xp;
-      note = `Учёба вместе с хозяйкой, ${together.minutes} мин: +${together.sun} ☀️, +${together.coins} 🪙. ${note}`;
     }
 
     state.sunlight += sunGain;
@@ -18542,7 +18528,6 @@
       state.lastCleanedAt = now;
       streakRes.cleanedWindows = true;
     }
-    if (together) droppedChests = [...droppedChests, ...together.chests];
 
     addXp(xpGain);
     SFX.sunburst();
