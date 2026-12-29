@@ -299,6 +299,22 @@
       img: './assets/plant-cosmos.png?v=209',
       desc: 'Воздушные розовые и кремовые ромашки космеи на тонких стеблях. Растёт 80 мин.'
     },
+    freesia: {
+      id: 'freesia',
+      name: 'Солнечная фрезия',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'sun',
+      seedCost: 28,
+      growSec: 90 * 60, // 90 минут
+      harvestYield: 2,
+      harvestCoins: 64,
+      sellCoins: 28,
+      xp: 56,
+      img: './assets/plant-freesia.png?v=221',
+      desc: 'Ароматные медово-кремовые колокольчики фрезии на изящных стеблях. Растёт 90 мин.'
+    },
     // ===== Outdoor Garden Soil Vegetables (grown ONLY on raised earth beds in «🥕 Огород», multi-hour high value!) =====
     radish: {
       id: 'radish',
