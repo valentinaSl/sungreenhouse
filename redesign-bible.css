@@ -5343,3 +5343,4 @@ body.device-phone .study-panel-clock { font-size: 26px; }
   body:not(.device-phone) .zone-tab { min-width: 0; padding: 0 10px; }
 }
 .study-leave-card p { max-width: 300px; margin: 0 auto 8px; }
+.view-all-rooms { display: flex; justify-content: center; margin: 4px 0 10px; }

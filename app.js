@@ -14773,6 +14773,26 @@
     syncStageRect();
   }
 
+  // A room without this view (the garden has no plain sky) gets its default one
+  function getRoomViewFor(zoneId, bgId) {
+    return ROOM_BACKGROUNDS[zoneId].some((b) => b.id === bgId) ? bgId : 'default';
+  }
+
+  function applyViewToAllRooms(bgId) {
+    ZONE_IDS.forEach((zid) => {
+      const next = getRoomViewFor(zid, bgId);
+      if ((state.roomBackgrounds[zid] || 'default') === next) return;
+      state.roomBackgrounds[zid] = next;
+      resetRoomLampSwitches(zid);
+    });
+    SFX.plant();
+    showToast('🪟 Теперь за окнами во всех комнатах одна погода!');
+    renderDecor(getPreviewRoom());
+    renderHud();
+    renderDrawerContent();
+    saveState();
+  }
+
   function renderRoomBackgroundSection(targetRoom) {
     const bgList = ROOM_BACKGROUNDS[targetRoom];
     if (!Array.isArray(bgList) || bgList.length <= 1) return;
@@ -14786,6 +14806,18 @@
     }
     if (!Array.isArray(state.ownedRoomBackgrounds)) state.ownedRoomBackgrounds = [];
     const curBgId = state.roomBackgrounds[targetRoom] || 'default';
+
+    const sameEverywhere = ZONE_IDS.every((zid) => (state.roomBackgrounds[zid] || 'default') === getRoomViewFor(zid, curBgId));
+    const allRow = document.createElement('div');
+    allRow.className = 'view-all-rooms';
+    if (sameEverywhere) {
+      allRow.innerHTML = '<span class="item-desc">✨ Во всех комнатах одна погода</span>';
+    } else {
+      const curView = bgList.find((b) => b.id === curBgId) || bgList[0];
+      allRow.innerHTML = `<button type="button" class="btn-primary small" data-view-all>${curView.icon} Такая погода во всех комнатах</button>`;
+      allRow.querySelector('button').addEventListener('click', () => applyViewToAllRooms(curBgId));
+    }
+    drawerBodyEl.appendChild(allRow);
 
     bgList.forEach((bgItem) => {
       const bgKey = `${targetRoom}:${bgItem.id}`;
