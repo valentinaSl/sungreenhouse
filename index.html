@@ -8,11 +8,11 @@
   <title>Солнечная оранжерея</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
-  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=210" />
-  <link rel="apple-touch-icon" href="./assets/icon-192.png?v=210" />
-  <link rel="stylesheet" href="./tokens.css?v=210" />
-  <link rel="stylesheet" href="./style.css?v=210" />
-  <link rel="stylesheet" href="./redesign-bible.css?v=210" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png?v=211" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png?v=211" />
+  <link rel="stylesheet" href="./tokens.css?v=211" />
+  <link rel="stylesheet" href="./style.css?v=211" />
+  <link rel="stylesheet" href="./redesign-bible.css?v=211" />
 </head>
 <body>
   <div id="app" class="app-shell" data-season="winter">
@@ -326,6 +326,10 @@
             <span class="zone-visitor-dot" id="cafeVisitorDot" hidden aria-hidden="true"></span>
             <span class="zone-paws" data-zone-paws="cafe" hidden></span>
           </button>
+          <button class="zone-tab" type="button" data-zone="study">
+            <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-study.png?v=211" alt="" draggable="false" />
+            <span>Учебная</span>
+          </button>
         </div>
       </div>
 
@@ -453,6 +457,19 @@
     </div>
 
     <!-- Modal: Settings & Save -->
+    <section class="study-room-panel" id="studyRoomPanel" aria-label="Учебная комната" hidden></section>
+
+    <div class="modal-backdrop" id="studyLeaveModal" hidden>
+      <div class="modal-card levelup-modal-card study-leave-card" role="dialog" aria-modal="true" aria-labelledby="studyLeaveTitle">
+        <h2 id="studyLeaveTitle">Прервать учёбу?</h2>
+        <p>Хозяйка встанет из-за стола, и награда станет меньше на 15%.</p>
+        <div class="study-panel-actions">
+          <button type="button" class="btn-primary" id="studyStayBtn">Учимся дальше</button>
+          <button type="button" class="btn-soft" id="studyLeaveBtn">Выйти</button>
+        </div>
+      </div>
+    </div>
+
     <div class="modal-backdrop" id="settingsModal" hidden>
       <div class="modal-card settings-modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
         <div class="modal-head">
@@ -749,6 +766,6 @@
   </div>
 
   <script src="./music.js?v=197"></script>
-  <script src="./app.js?v=210"></script>
+  <script src="./app.js?v=211"></script>
 </body>
 </html>

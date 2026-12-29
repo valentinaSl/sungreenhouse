@@ -1460,6 +1460,24 @@
         { id: 'merchant_sundial', name: '🌞 Садовые солнечные часы', price: 1750, merchantOnly: true, img: './assets/merchant-decor-sundial.png?v=196', css: 'room-ogorod-merchant-sundial', desc: 'Эксклюзив Бродячего торговца на садовую дорожку огорода (+5% к монетам за сбор урожая с грядок).' }
       ]
     },
+    study: {
+      title: '🛍 Магазин учебной',
+      intro: 'Обставь учебную комнату, чтобы за стол хотелось садиться.',
+      themes: [],
+      props: [
+        { id: 'study_globe', name: 'Глобус на подставке', price: 160, img: './assets/study/globe.png?v=211', place: [4.6, 49.5, 34, 11], desc: 'Старый глобус в тёплой латунной дуге для стола.' },
+        { id: 'study_clock', name: 'Круглые настенные часы', price: 130, img: './assets/study/clock.png?v=211', place: [5.2, 48.6, 62, 6], desc: 'Деревянные часы над столом.' },
+        { id: 'study_pinboard', name: 'Пробковая доска с цветами', price: 190, img: './assets/study/pinboard.png?v=211', place: [12.5, 58.5, 57, 6], desc: 'Сухоцветы, ленточки и карточки для заметок.' },
+        { id: 'study_armchair', name: 'Розовое кресло с пледом', price: 260, img: './assets/study/armchair.png?v=211', place: [14.5, 21, 15, 9], desc: 'Мягкое кресло для чтения у окна.' },
+        { id: 'study_ficus', name: 'Фикус в кремовом горшке', price: 150, img: './assets/study/ficus.png?v=211', place: [8.4, 9, 16, 8], desc: 'Высокий фикус для светлого угла.' },
+        { id: 'study_rug', name: 'Плетёный зелёный ковёр', price: 210, img: './assets/study/rug.png?v=211', place: [30, 57, 6, 4], desc: 'Овальный ковёр под письменный стол.' },
+        { id: 'study_telescope', name: 'Латунный телескоп', price: 330, chestOnly: true, chestTier: 'sun', img: './assets/study/item-a.png?v=211', place: [11, 86.6, 14, 9], desc: 'Телескоп на деревянной треноге.' },
+        { id: 'study_herbarium', name: 'Полка с гербарием', price: 240, chestOnly: true, chestTier: 'floral', img: './assets/study/item-b.png?v=211', place: [13, 38, 66, 7], desc: 'Полка с цветами в рамках и книжками.' },
+        { id: 'study_ladder', name: 'Библиотечная лесенка', price: 250, chestOnly: true, chestTier: 'floral', img: './assets/study/item-c.png?v=211', place: [7.4, 46, 17, 7], desc: 'Лесенка на колёсиках для верхних полок.' },
+        { id: 'study_gramophone', name: 'Граммофон на столике', price: 340, chestOnly: true, chestTier: 'sun', img: './assets/study/item-d.png?v=211', place: [9.6, 74.5, 14.5, 9], desc: 'Граммофон и стопка пластинок.' },
+        { id: 'study_book_garden', name: 'Книга с бумажным садом', price: 290, chestOnly: true, chestTier: 'sun', img: './assets/study/item-e.png?v=211', place: [6.2, 20, 37.6, 7], desc: 'Раскрытая книга, внутри которой растёт сад.' }
+      ]
+    },
     home: {
       title: '🛍 Магазин домика',
       intro: 'Выбирай наряды, причёски и уютный декор — всё можно примерить!',
@@ -1473,13 +1491,17 @@
   };
 
   // ===== Multi-Room World Catalogs (Greenhouse, Ogorod, Kitchen, Cafe — v124) =====
-  const ZONE_IDS = ['greenhouse', 'ogorod', 'kitchen', 'cafe'];
+  const ZONE_IDS = ['greenhouse', 'ogorod', 'kitchen', 'cafe', 'study'];
+  // Cats live everywhere except the study room
+  const CAT_ZONE_IDS = ZONE_IDS.filter((z) => z !== 'study');
+  const STUDY_DEFAULT_ITEMS = ['st_desk', 'st_bookcase', 'st_books', 'st_lamp', 'st_plant'];
 
   const ZONES = {
     greenhouse: { id: 'greenhouse', name: 'Оранжерея', icon: '🌿', bg: './assets/flat/shell-greenhouse.png?v=168' },
     ogorod:     { id: 'ogorod',     name: 'Огород',    icon: '🥕', bg: './assets/flat/shell-ogorod-summer.jpg?v=168' },
     kitchen:    { id: 'kitchen',    name: 'Кухня',     icon: '🍲', bg: './assets/flat/shell-kitchen.png?v=168' },
-    cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/flat/shell-cafe.png?v=168' }
+    cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/flat/shell-cafe.png?v=168' },
+    study:      { id: 'study',      name: 'Учебная',   icon: '📖', bg: './assets/flat/shell-study.png?v=211' }
   };
 
   // Flat straight-on empty rooms + transparent seasonal window views (v168!)
@@ -1504,6 +1526,13 @@
       { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 0, img: './assets/gh2/out-sakura-morning.jpg?v=169', desc: 'Розовые ветки сакуры за кухонным окном.' },
       { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 0, img: './assets/gh2/out-rain-morning.jpg?v=169', desc: 'Тихий дождь за окном кухни.' },
       { id: 'winter',  name: 'Зимняя пекарня',  icon: '❄️', price: 0, img: './assets/gh2/out-winter-morning.jpg?v=169', desc: 'Живой снегопад и заснеженные ёлки за окном.' }
+    ],
+    study: [
+      { id: 'sky',     name: 'Чистое небо',     icon: '☁️', price: 0, img: './assets/gh2/out-sky-morning.jpg?v=169', desc: 'Спокойное светлое небо за окнами учебной.' },
+      { id: 'default', name: 'Летний сад',      icon: '☀️', price: 0, img: './assets/gh2/out-summer-morning.jpg?v=169', desc: 'Зелёный сад за окнами учебной.' },
+      { id: 'sakura',  name: 'Цветение сакуры', icon: '🌸', price: 0, img: './assets/gh2/out-sakura-morning.jpg?v=169', desc: 'Розовая сакура за окнами учебной.' },
+      { id: 'rain',    name: 'Дождливый уют',   icon: '🌧️', price: 0, img: './assets/gh2/out-rain-morning.jpg?v=169', desc: 'Тихий дождь, под который хорошо учиться.' },
+      { id: 'winter',  name: 'Зимний сад',      icon: '❄️', price: 0, img: './assets/gh2/out-winter-morning.jpg?v=169', desc: 'Заснеженные ели за окнами учебной.' }
     ],
     ogorod: [
       { id: 'default', name: 'Солнечный огород', icon: '☀️', price: 0, img: './assets/flat/shell-ogorod-summer.jpg?v=169', desc: 'Тёплый летний пустой двор с оранжереей.' },
@@ -1748,11 +1777,14 @@
   }
 
   // Verified grounded spots on the flat straight-on floor strip (v168 — also draggable in «Расстановка»!)
+  // Height of the study desk picture on the stage, in % of the stage height
+  const STUDY_DESK_HEIGHT = 22.9;
   const HERO_ROOM_SPOTS = {
     greenhouse: { left: '27.0%', bottom: '15.0%', width: '11.8%' },
     ogorod:     { left: '34.0%', bottom: '17.0%', width: '11.8%' },
     kitchen:    { left: '84.0%', bottom: '15.0%', width: '11.8%' },
-    cafe:       { left: '39.0%', bottom: '15.0%', width: '11.8%' }
+    cafe:       { left: '39.0%', bottom: '15.0%', width: '11.8%' },
+    study:      { left: '70.0%', bottom: '15.0%', width: '11.8%' }
   };
 
   // Distinct cozy floor/furniture spots in each room so cats sit naturally, uniformly sized,
@@ -2725,7 +2757,8 @@
         ogorod:   { theme: 'default', style: 'classic', activeProps: [] },
         kitchen:  { theme: 'default', style: 'ceramic', activeProps: [] },
         cafe:     { theme: 'default', style: 'bistro', activeProps: [] },
-        home:     { activeProps: [] }
+        home:     { activeProps: [] },
+        study:    { theme: 'default', style: 'default', activeProps: [] }
       },
       home: {
         avatarName: 'Хозяйка',
@@ -2737,9 +2770,9 @@
         vases: [null, null]
       },
       globalLight: 'home:morning',
-      roomLights: { greenhouse: null, ogorod: null, kitchen: null, cafe: null },
-      roomLampSwitches: { greenhouse: false, ogorod: false, kitchen: false, cafe: false },
-      roomBackgrounds: { greenhouse: 'default', ogorod: 'default', kitchen: 'default', cafe: 'default' },
+      roomLights: { greenhouse: null, ogorod: null, kitchen: null, cafe: null, study: null },
+      roomLampSwitches: { greenhouse: false, ogorod: false, kitchen: false, cafe: false, study: false },
+      roomBackgrounds: { greenhouse: 'default', ogorod: 'default', kitchen: 'default', cafe: 'default', study: 'default' },
       roomLayout: {
         greenhouse: {
           furn_cabinet: true,
@@ -2758,9 +2791,10 @@
           starter_fg_right: true
         }
       },
+      studyRoom: { session: null, pending: null, totalMinutes: 0 },
       clothArt201: true,
-      roomTransforms: { greenhouse: {}, ogorod: {}, kitchen: {}, cafe: {} },
-      roomSandbox: { greenhouse: [], ogorod: [], kitchen: [], cafe: [] },
+      roomTransforms: { greenhouse: {}, ogorod: {}, kitchen: {}, cafe: {}, study: {} },
+      roomSandbox: { greenhouse: [], ogorod: [], kitchen: [], cafe: [], study: [...STUDY_DEFAULT_ITEMS] },
       roomSandboxV168Done: true,
       catGifts: {
         pending: null,
@@ -2827,7 +2861,7 @@
   let activeWardrobeTab = 'outfits';  // 'outfits' | 'hair' | 'profile'
   let activeCatwearTab = 'signature'; // 'signature' | 'classic' | 'holiday'
   let activeUpgradesTab = 'slots';    // 'slots' | 'tools'
-  let activeRoomSubTab = { ogorod: 'bg', kitchen: 'bg', cafe: 'bg' };
+  let activeRoomSubTab = { ogorod: 'bg', kitchen: 'bg', cafe: 'bg', study: 'bg' };
   let shopPreview = null; // Live try-on overrides while Shop drawer is open (blocks gameplay until exited)
   let activeCatShopId = null; // Selected cat in the «🎀 Котикам» personal boutique
   let catwearPreview = null;  // Live try-on preview { catId, accId } in Cat Boutique & room scene
@@ -3283,13 +3317,15 @@
           ogorod: { ...base.roomDecor.ogorod, ...(parsed.roomDecor?.ogorod || {}), activeProps: Array.isArray(parsed.roomDecor?.ogorod?.activeProps) ? parsed.roomDecor.ogorod.activeProps : [] },
           kitchen: { ...base.roomDecor.kitchen, ...(parsed.roomDecor?.kitchen || {}), activeProps: Array.isArray(parsed.roomDecor?.kitchen?.activeProps) ? parsed.roomDecor.kitchen.activeProps : [] },
           cafe: { ...base.roomDecor.cafe, ...(parsed.roomDecor?.cafe || {}), activeProps: Array.isArray(parsed.roomDecor?.cafe?.activeProps) ? parsed.roomDecor.cafe.activeProps : [] },
-          home: { activeProps: Array.isArray(parsed.roomDecor?.home?.activeProps) ? parsed.roomDecor.home.activeProps : [] }
+          home: { activeProps: Array.isArray(parsed.roomDecor?.home?.activeProps) ? parsed.roomDecor.home.activeProps : [] },
+          study: { ...base.roomDecor.study, activeProps: Array.isArray(parsed.roomDecor?.study?.activeProps) ? parsed.roomDecor.study.activeProps : [] }
         },
         roomBackgrounds: {
           greenhouse: typeof parsed.roomBackgrounds?.greenhouse === 'string' ? parsed.roomBackgrounds.greenhouse : 'default',
           ogorod: typeof parsed.roomBackgrounds?.ogorod === 'string' ? parsed.roomBackgrounds.ogorod : 'default',
           kitchen: typeof parsed.roomBackgrounds?.kitchen === 'string' ? parsed.roomBackgrounds.kitchen : 'default',
-          cafe: typeof parsed.roomBackgrounds?.cafe === 'string' ? parsed.roomBackgrounds.cafe : 'default'
+          cafe: typeof parsed.roomBackgrounds?.cafe === 'string' ? parsed.roomBackgrounds.cafe : 'default',
+          study: typeof parsed.roomBackgrounds?.study === 'string' ? parsed.roomBackgrounds.study : 'default'
         },
         roomLampSwitches: (() => {
           const out = {};
@@ -3351,7 +3387,7 @@
         },
         cats: Object.keys(base.cats).reduce((acc, id) => {
           acc[id] = { sulking: false, ...base.cats[id], ...(parsed.cats?.[id] || parsed.catsCopy?.[id] || {}) };
-          if (!ZONE_IDS.includes(acc[id].room)) acc[id].room = 'greenhouse';
+          if (!CAT_ZONE_IDS.includes(acc[id].room)) acc[id].room = 'greenhouse';
           return acc;
         }, {}),
         // Cats that came out of a chest whose opening was cut short (no record in the save): their reveal is still owed
@@ -3489,7 +3525,7 @@
         const m = merged.home?.mood || 'morning';
         merged.globalLight = (m === 'sunset' || m === 'starry') ? `home:${m}` : 'home:morning';
       }
-      merged.roomLights = { greenhouse: null, ogorod: null, kitchen: null, cafe: null };
+      merged.roomLights = { greenhouse: null, ogorod: null, kitchen: null, cafe: null, study: null };
       if (!['honey', 'storm_cozy', 'winter_frost'].includes(merged.decor.wallTheme)) {
         merged.decor.wallTheme = 'honey';
       }
@@ -3552,11 +3588,17 @@
         });
       }
       merged.clothArt201 = true;
+      merged.studyRoom = { ...base.studyRoom, ...(parsed.studyRoom || {}) };
+      // Closed in the middle of studying: a quick reload is fine, a longer absence is an interruption
+      const savedStudy = merged.studyRoom.session;
+      if (savedStudy?.phase === 'run' && Date.now() - savedStudy.lastSeenAt > 10000) {
+        merged.studyRoom.session = { ...savedStudy, phase: 'pause', pausedAt: savedStudy.lastSeenAt, stretchMs: 0, breaks: savedStudy.breaks + 1 };
+      }
       const rawSb = parsed.roomSandbox && typeof parsed.roomSandbox === 'object' ? parsed.roomSandbox : {};
       if (!parsed.roomSandboxV168Done) {
         // One-time v168 migration: start all 4 rooms completely bare & clear old diagonal transforms (keeps 100% of owned items & coins!)
-        merged.roomSandbox = { greenhouse: [], ogorod: [], kitchen: [], cafe: [] };
-        merged.roomTransforms = { greenhouse: {}, ogorod: {}, kitchen: {}, cafe: {} };
+        merged.roomSandbox = { greenhouse: [], ogorod: [], kitchen: [], cafe: [], study: [] };
+        merged.roomTransforms = { greenhouse: {}, ogorod: {}, kitchen: {}, cafe: {}, study: {} };
         merged.decor.activeProps = [];
         ['ogorod', 'kitchen', 'cafe'].forEach((z) => {
           if (merged.roomDecor?.[z]) merged.roomDecor[z].activeProps = [];
@@ -3567,13 +3609,15 @@
           greenhouse: rawT.greenhouse && typeof rawT.greenhouse === 'object' ? { ...rawT.greenhouse } : {},
           ogorod: rawT.ogorod && typeof rawT.ogorod === 'object' ? { ...rawT.ogorod } : {},
           kitchen: rawT.kitchen && typeof rawT.kitchen === 'object' ? { ...rawT.kitchen } : {},
-          cafe: rawT.cafe && typeof rawT.cafe === 'object' ? { ...rawT.cafe } : {}
+          cafe: rawT.cafe && typeof rawT.cafe === 'object' ? { ...rawT.cafe } : {},
+          study: rawT.study && typeof rawT.study === 'object' ? { ...rawT.study } : {}
         };
         merged.roomSandbox = {
           greenhouse: Array.isArray(rawSb.greenhouse) ? [...rawSb.greenhouse] : [],
           ogorod: Array.isArray(rawSb.ogorod) ? [...rawSb.ogorod] : [],
           kitchen: Array.isArray(rawSb.kitchen) ? [...rawSb.kitchen] : [],
-          cafe: Array.isArray(rawSb.cafe) ? [...rawSb.cafe] : []
+          cafe: Array.isArray(rawSb.cafe) ? [...rawSb.cafe] : [],
+          study: Array.isArray(rawSb.study) ? [...rawSb.study] : [...STUDY_DEFAULT_ITEMS]
         };
         merged.roomSandboxV168Done = true;
       }
@@ -5944,13 +5988,15 @@
   function renderHeroAvatar(zoneOverride = null) {
     if (!heroLayerEl) return;
     const zone = zoneOverride || getPreviewRoom();
-    const spot = HERO_ROOM_SPOTS[zone] || HERO_ROOM_SPOTS.greenhouse;
+    const seated = zone === 'study' && isStudyRunning() && !isShopPreviewActive() && isSandboxPlaced('study', 'st_desk');
+    const spot = seated ? getStudySeatSpot() : (HERO_ROOM_SPOTS[zone] || HERO_ROOM_SPOTS.greenhouse);
     const look = getEffectiveHeroLook();
     const outfit = HERO_OUTFITS.find((o) => o.id === look.outfit) || HERO_OUTFITS[0];
     const hairstyle = HERO_HAIRSTYLES.find((h) => h.id === look.hairstyle) || HERO_HAIRSTYLES[0];
     const isPreviewingLook = isShopPreviewActive() && (shopPreview.homeOutfit !== undefined || shopPreview.homeHairstyle !== undefined);
-    const isSleepyPajama = !isPreviewingLook && isRoomNightSleep(zone);
+    const isSleepyPajama = !isPreviewingLook && !seated && isRoomNightSleep(zone);
     heroLayerEl.innerHTML = '';
+    decorLayerEl?.querySelectorAll('.home-avatar-spot').forEach((el) => el.remove());
     const hero = document.createElement('div');
     hero.className = `home-avatar-spot ${outfit.css}${isSleepyPajama ? ' is-sleepy-night' : ''}`;
     hero.style.left = spot.left;
@@ -5972,8 +6018,22 @@
       if (isArranging() || isShopPreviewActive()) return;
       openDrawer('wardrobe');
     });
+    if (seated) {
+      // She sits behind the desk, so she belongs to the furniture layer right under it
+      hero.classList.add('is-studying');
+      hero.style.zIndex = String(spot.z);
+      decorLayerEl.appendChild(hero);
+      return;
+    }
     registerEditableProp(hero, zone, 'hero_avatar', '👧 Хозяйка');
     heroLayerEl.appendChild(hero);
+  }
+
+  // Any outfit works: the closed front of the desk hides everything below the waist
+  function getStudySeatSpot() {
+    const desk = getSandboxItemBox('study', 'st_desk');
+    const deskTop = desk.bottom + STUDY_DESK_HEIGHT * desk.scale;
+    return { left: `${desk.left}%`, bottom: `${(deskTop - 17.5).toFixed(2)}%`, width: '11.8%', z: Math.max(1, desk.z - 1) };
   }
 
   function getPreviewSummaryNames() {
@@ -6373,8 +6433,12 @@
       .sort();
     if (unlocked.length === 0) return 'lavTea';
     const dayKey = getLocalDayKey(now);
-    const idx = simpleDayHash(`dod:${dayKey}`) % unlocked.length;
-    return unlocked[idx];
+    // Chosen once a day: a recipe unlocked later the same day does not change it
+    const today = state.cafe?.dishOfDay;
+    if (today?.dayKey === dayKey && unlocked.includes(today.id)) return today.id;
+    const id = unlocked[simpleDayHash(`dod:${dayKey}`) % unlocked.length];
+    if (state.cafe) state.cafe.dishOfDay = { dayKey, id, served: false };
+    return id;
   }
 
   function isWeekendMerchantForced() {
@@ -8861,7 +8925,7 @@
   }
 
   function ensureRoomLightsMap() {
-    state.roomLights = { greenhouse: null, ogorod: null, kitchen: null, cafe: null };
+    state.roomLights = { greenhouse: null, ogorod: null, kitchen: null, cafe: null, study: null };
     return state.roomLights;
   }
 
@@ -8910,7 +8974,7 @@
     state.globalLight = meta.key;
     if (meta.key.startsWith('home:')) state.home.mood = meta.key.slice(5);
     else state.home.mood = 'morning';
-    state.roomLights = { greenhouse: null, ogorod: null, kitchen: null, cafe: null };
+    state.roomLights = { greenhouse: null, ogorod: null, kitchen: null, cafe: null, study: null };
     resetRoomLampSwitches();
     if (shopPreview && (shopPreview.wallTheme !== undefined || shopPreview.roomTheme !== undefined)) {
       delete shopPreview.wallTheme;
@@ -9122,6 +9186,10 @@
       { left: 11.5, top: 17.0, width: 17.5, height: 46.0, arch: true },
       { left: 41.2, top: 17.0, width: 17.5, height: 46.0, arch: true },
       { left: 71.0, top: 17.0, width: 17.5, height: 46.0, arch: true }
+    ],
+    study: [
+      { left: 13.4, top: 20.3, width: 14.0, height: 40.3, arch: true },
+      { left: 72.6, top: 20.3, width: 14.0, height: 40.3, arch: true }
     ],
     ogorod: [
       { left: 0, top: 0, width: 100, height: 100, arch: false, fullOutdoor: true }
@@ -9367,6 +9435,7 @@
   const TREE_LIGHTS = [[0.5, 0.09], [0.52, 0.33], [0.4, 0.42], [0.56, 0.5], [0.36, 0.62], [0.6, 0.62], [0.48, 0.66], [0.3, 0.72], [0.7, 0.7], [0.55, 0.76]];
   const FAIRY_LIGHTS = [[0.044,0.501],[0.087,0.671],[0.133,0.671],[0.176,0.501],[0.239,0.542],[0.282,0.743],[0.328,0.743],[0.371,0.542],[0.434,0.486],[0.477,0.644],[0.523,0.644],[0.566,0.486],[0.629,0.532],[0.672,0.725],[0.718,0.725],[0.761,0.532],[0.824,0.512],[0.867,0.689],[0.913,0.689],[0.956,0.512]];
   const LIGHT_SPECS = {
+    st_lamp: { kind: 'lamp', at: [[0.5, 0.3]] },
     kt_pendant_lamp: { kind: 'pendant', at: [[0.5, 0.88]] },
     og_lamp: { kind: 'post', at: [[0.5, 0.22]] },
     'shop-lantern': { kind: 'lantern', at: [[0.3, 0.64]] },
@@ -9512,7 +9581,8 @@
     greenhouse: { left: '39.6%', top: '48.2%', width: '1.65%' },
     ogorod:     { left: '20.6%', top: '48.5%', width: '1.65%' },
     kitchen:    { left: '65.8%', top: '42.5%', width: '1.90%' },
-    cafe:       { left: '36.2%', top: '46.0%', width: '1.85%' }
+    cafe:       { left: '36.2%', top: '46.0%', width: '1.85%' },
+    study:      { left: '68.6%', top: '46.0%', width: '1.85%' }
   };
 
   let lastWallSwitchContext = {
@@ -9623,6 +9693,13 @@
       { id: 'cf_ivy_1',         group: 'prop', name: 'Плющ на потолок 1',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 26.0, left: 26.0, bottom: 76.0, z: 11, preset: true },
       { id: 'cf_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 26.0, left: 74.0, bottom: 76.0, z: 11, preset: true }
     ],
+    study: [
+      { id: 'st_desk',     group: 'furn', name: 'Письменный стол',    img: './assets/study/desk.png?v=211',     w: 21.0, left: 57.0, bottom: 13.0, z: 9,  preset: true },
+      { id: 'st_bookcase', group: 'furn', name: 'Книжный шкаф',       img: './assets/study/bookcase.png?v=211', w: 14.5, left: 38.0, bottom: 20.0, z: 6,  preset: true },
+      { id: 'st_books',    group: 'prop', name: 'Тетрадь и учебники', img: './assets/study/books.png?v=211',    w: 8.4,  left: 56.5, bottom: 33.4, z: 11, preset: true },
+      { id: 'st_lamp',     group: 'prop', name: 'Настольная лампа',   img: './assets/study/lamp.png?v=211',     litImg: './assets/study/lamp-lit.png?v=211', w: 4.8, left: 64.5, bottom: 33.8, z: 11, preset: true },
+      { id: 'st_plant',    group: 'prop', name: 'Растение в горшке',  img: './assets/flat/cf-floor-plant.png?v=195', w: 8.8, left: 94.0, bottom: 15.0, z: 10, preset: true }
+    ],
     ogorod: [
       // Furniture
       { id: 'og_bed_1',         group: 'furn', name: 'Грядка 1',            img: './assets/flat/og-raised-bed.png?v=190',    w: 22.0, left: 55.0, bottom: 13.0, z: 7,  preset: true },
@@ -9637,7 +9714,7 @@
 
   function ensureRoomSandbox(zone) {
     if (!state.roomSandbox || typeof state.roomSandbox !== 'object') {
-      state.roomSandbox = { greenhouse: [], ogorod: [], kitchen: [], cafe: [] };
+      state.roomSandbox = { greenhouse: [], ogorod: [], kitchen: [], cafe: [], study: [] };
     }
     if (!Array.isArray(state.roomSandbox[zone])) state.roomSandbox[zone] = [];
     return state.roomSandbox[zone];
@@ -9799,7 +9876,7 @@
 
   function ensureRoomTransforms(zone) {
     if (!state.roomTransforms || typeof state.roomTransforms !== 'object') {
-      state.roomTransforms = { greenhouse: {}, ogorod: {}, kitchen: {}, cafe: {} };
+      state.roomTransforms = { greenhouse: {}, ogorod: {}, kitchen: {}, cafe: {}, study: {} };
     }
     if (!state.roomTransforms[zone] || typeof state.roomTransforms[zone] !== 'object') {
       state.roomTransforms[zone] = {};
@@ -10307,7 +10384,7 @@
     };
 
     // ===== v168 Unified Flat Straight-On Empty-Room Sandbox Renderer (ALL 4 rooms!) =====
-    const isIndoorFlat = zone === 'greenhouse' || zone === 'kitchen' || zone === 'cafe';
+    const isIndoorFlat = zone === 'greenhouse' || zone === 'kitchen' || zone === 'cafe' || zone === 'study';
     const d = getEffectiveDecor();
     const rd = zone === 'greenhouse' ? d : getEffectiveRoomDecor(zone);
     if (isPreviewingRoomOwnTheme) {
@@ -10515,6 +10592,7 @@
     }
 
     placeLitFixtures();
+    if (zone === 'study') renderHeroAvatar('study');
     renderDiegeticHotspots(zone);
     rebuildLights();
   }
@@ -10536,10 +10614,10 @@
     if (!cState) return 'greenhouse';
     if (isCatCafePetting(catId, now)) return 'cafe';
     if (!cState.permanent) {
-      if (ZONE_IDS.includes(cState.room)) return cState.room;
+      if (CAT_ZONE_IDS.includes(cState.room)) return cState.room;
       return 'greenhouse';
     }
-    if (ZONE_IDS.includes(cState.room) || cState.room === CAT_GARDEN_ROOM) return cState.room;
+    if (CAT_ZONE_IDS.includes(cState.room) || cState.room === CAT_GARDEN_ROOM) return cState.room;
     cState.room = 'greenhouse';
     return cState.room;
   }
@@ -10550,17 +10628,17 @@
       if (id === excludeCatId) return;
       if (!isCatUnlocked(id) || !isCatPresent(id, now)) return;
       const r = getCatRoom(id, now);
-      if (ZONE_IDS.includes(r)) counts[r] = (counts[r] || 0) + 1;
+      if (CAT_ZONE_IDS.includes(r)) counts[r] = (counts[r] || 0) + 1;
     });
     return counts;
   }
 
   function pickRoomWithSpace(preferredZone = null, excludeCatId = null, now = Date.now(), allowGarden = true) {
     const counts = getRoomCatCounts(now, excludeCatId);
-    if (preferredZone && ZONE_IDS.includes(preferredZone) && counts[preferredZone] < MAX_CATS_PER_ROOM) {
+    if (preferredZone && CAT_ZONE_IDS.includes(preferredZone) && counts[preferredZone] < MAX_CATS_PER_ROOM) {
       return preferredZone;
     }
-    const ordered = [...ZONE_IDS].sort((a, b) => counts[a] - counts[b]);
+    const ordered = [...CAT_ZONE_IDS].sort((a, b) => counts[a] - counts[b]);
     if (counts[ordered[0]] < MAX_CATS_PER_ROOM) return ordered[0];
     return allowGarden ? CAT_GARDEN_ROOM : ordered[0];
   }
@@ -10600,7 +10678,7 @@
         if (!shouldBeInRooms && cState.room !== CAT_GARDEN_ROOM) {
           cState.room = CAT_GARDEN_ROOM;
           changed = true;
-        } else if (shouldBeInRooms && !ZONE_IDS.includes(cState.room)) {
+        } else if (shouldBeInRooms && !CAT_ZONE_IDS.includes(cState.room)) {
           cState.room = pickRoomWithSpace(state.currentZone, id, now, false);
           changed = true;
         }
@@ -10610,7 +10688,7 @@
       presentIds.forEach((id) => {
         const cState = state.cats[id];
         if (!cState) return;
-        if (isCatFavorite(id) && !ZONE_IDS.includes(cState.room)) {
+        if (isCatFavorite(id) && !CAT_ZONE_IDS.includes(cState.room)) {
           cState.room = pickRoomWithSpace(state.currentZone, id, now, false);
           changed = true;
         }
@@ -10618,7 +10696,7 @@
     }
 
     // Step 2: Enforce MAX_CATS_PER_ROOM = 4 in every room (zero stacking!)
-    ZONE_IDS.forEach((z) => {
+    CAT_ZONE_IDS.forEach((z) => {
       const inRoom = presentIds.filter((id) => getCatRoom(id, now) === z);
       if (inRoom.length <= MAX_CATS_PER_ROOM) return;
       // Keep priority order: cafe-petting > pinned favorites > recently summoned/permanent > others
@@ -10639,7 +10717,7 @@
         const cState = state.cats[id];
         if (!cState || isCatCafePetting(id, now) || getCatPinnedPlace(id)) return;
         const counts = getRoomCatCounts(now, id);
-        const freeZones = ZONE_IDS.filter((oz) => oz !== z && counts[oz] < MAX_CATS_PER_ROOM)
+        const freeZones = CAT_ZONE_IDS.filter((oz) => oz !== z && counts[oz] < MAX_CATS_PER_ROOM)
           .sort((a, b) => counts[a] - counts[b]);
         if (freeZones.length > 0) {
           cState.room = freeZones[0];
@@ -10656,7 +10734,7 @@
       const gardenCats = presentIds.filter((id) => state.cats[id]?.permanent && getCatRoom(id, now) === CAT_GARDEN_ROOM);
       gardenCats.forEach((id) => {
         const counts = getRoomCatCounts(now, id);
-        const freeZones = ZONE_IDS.filter((z) => counts[z] < MAX_CATS_PER_ROOM)
+        const freeZones = CAT_ZONE_IDS.filter((z) => counts[z] < MAX_CATS_PER_ROOM)
           .sort((a, b) => counts[a] - counts[b]);
         if (freeZones.length > 0) {
           state.cats[id].room = freeZones[0];
@@ -10672,7 +10750,7 @@
     const now = Date.now();
     const cat = CATS[catId];
     const cState = state.cats[catId];
-    const zone = ZONE_IDS.includes(targetZone) ? targetZone : 'greenhouse';
+    const zone = CAT_ZONE_IDS.includes(targetZone) ? targetZone : 'greenhouse';
     if (!cat || !cState) return false;
     // Calling a cat to another room by hand frees its reserved place
     const pin = getCatPinnedPlace(catId);
@@ -10694,7 +10772,7 @@
       })[0];
       if (candidate && !isCatCafePetting(candidate, now)) {
         const counts = getRoomCatCounts(now, candidate);
-        const freeOthers = ZONE_IDS.filter((oz) => oz !== zone && counts[oz] < MAX_CATS_PER_ROOM)
+        const freeOthers = CAT_ZONE_IDS.filter((oz) => oz !== zone && counts[oz] < MAX_CATS_PER_ROOM)
           .sort((a, b) => counts[a] - counts[b]);
         if (freeOthers.length > 0) {
           state.cats[candidate].room = freeOthers[0];
@@ -10841,7 +10919,7 @@
 
       // Otherwise stroll into another room that has free capacity (< MAX_CATS_PER_ROOM)
       const counts = getRoomCatCounts(now, id);
-      const openOthers = ZONE_IDS.filter((z) => z !== curCatRoom && counts[z] < MAX_CATS_PER_ROOM);
+      const openOthers = CAT_ZONE_IDS.filter((z) => z !== curCatRoom && counts[z] < MAX_CATS_PER_ROOM);
       if (openOthers.length > 0) {
         cState.room = openOthers[Math.floor(Math.random() * openOthers.length)];
         catNextTripAt = now + CAT_CALM_MS;
@@ -10931,6 +11009,10 @@
   function switchZone(zoneId) {
     if (isShopPreviewActive()) return;
     if (!ZONES[zoneId]) zoneId = 'greenhouse';
+    if (zoneId !== 'study' && isStudyRunning()) {
+      askLeaveStudy(zoneId);
+      return;
+    }
     state.currentZone = zoneId;
     if (zoneId === 'cafe' && state.cafe) {
       state.cafe.unseenArrival = false;
@@ -10966,6 +11048,7 @@
       window.ConservatoryMusic.setRoom(zoneId);
     }
     renderMusicPopover();
+    renderStudyPanel(true);
     if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
     if (viewportEl && viewportEl.classList.contains('pan-x-enabled')) {
       syncStageRect(true);
@@ -12107,6 +12190,7 @@
     const notifyLive = Boolean(opts && opts.notifyLive);
     // Starry Night is peaceful sleep/quiet mode: no new guests arrive until daytime!
     const nightClosed = isNightShiftMode();
+    const studyBreak = isCafeOnStudyBreak();
     const tableCount = ensureCafeSeatsSynced();
     // 1. Sync Café Guests (ONLY food/drinks from Kitchen, OR cat-visit if no dish orders possible & cats exist!)
     const unlockedGuests = getUnlockedGuests();
@@ -12139,7 +12223,7 @@
       }
       // Validate existing ordering seat
       if (seat && seat.orderKind === 'dish') {
-        if (!isDishUnlocked(seat.orderId) || !canServeFood) {
+        if (!isDishUnlocked(seat.orderId) || (!canServeFood && !studyBreak)) {
           state.cafe.seats[i] = null;
         }
       } else if (seat && seat.orderKind === 'catVisit') {
@@ -12151,7 +12235,9 @@
 
     let spawnedCount = 0;
 
-    if (!nightClosed && canServeFood) {
+    if (studyBreak && !nightClosed) {
+      // Guests who are already seated stay, nobody new comes in
+    } else if (!nightClosed && canServeFood) {
       const wantCount = (hasAnyReadyDishes() || presentCats.length > 0 || availDishes.length >= 2) ? tableCount : Math.min(tableCount, 1);
       for (let i = 0; i < wantCount; i++) {
         if (state.cafe.seats[i]) continue;
@@ -12174,7 +12260,8 @@
         // Dish of the Day is ordered often, even when its ingredients still have to be grown;
         // only one guest at a time waits for it, so the other tables stay varied
         const dodWaiting = state.cafe.seats.some((s) => s && s.phase === 'ordering' && s.orderId === dodToday);
-        const dodChance = dodWaiting ? 0 : (state.dishes[dodToday] || 0) > 0 ? 0.6 : 0.4;
+        // Until it has been served today, the next free guest always asks for it
+        const dodChance = dodWaiting ? 0 : !state.cafe.dishOfDay?.served ? 1 : (state.dishes[dodToday] || 0) > 0 ? 0.6 : 0.4;
         const plainPool = basePool.filter((id) => id !== dodToday);
         const dishId = isDishUnlocked(dodToday) && (Math.random() < dodChance || plainPool.length === 0)
           ? dodToday
@@ -12313,6 +12400,7 @@
     if (servedMasterpiece) SFX.sunburst(); else SFX.plant();
     const extraTags = [];
     if (servedMasterpiece) extraTags.push('🌟 шедевр ×1.5');
+    if (isDod && state.cafe.dishOfDay) state.cafe.dishOfDay.served = true;
     if (isDod) advanceDailyTask('dod');
     if (isDod) extraTags.push(`📌 блюдо дня +${Math.round((dodMult - 1) * 100)}%`);
     if (themeStationMult > 1) extraTags.push(`${themeNow.icon} +${Math.round((themeStationMult - 1) * 100)}%`);
@@ -12783,6 +12871,13 @@
 
     if (zone === 'cafe') {
       const tableCount = ensureCafeSeatsSynced();
+      // An empty café shows the same message on its own card further down
+      if (isCafeOnStudyBreak() && !isNightShiftMode() && state.cafe.seats.some(Boolean)) {
+        const sign = document.createElement('div');
+        sign.className = 'cafe-study-break';
+        sign.innerHTML = '<strong>Перерыв в кафе</strong><span>Хозяйка учится, новые гости придут позже</span>';
+        roomLayerEl.appendChild(sign);
+      }
 
       // Interactive Café Daily Board hotspot: ONLY active as a clean invisible hitbox on placed cf_chalkboard (no ugly floating pill on empty wall — Gazette is also right inside Журнал -> Гости!)
       const nowCafe = Date.now();
@@ -13121,6 +13216,9 @@
             <button type="button" class="btn-soft small night-reopen-btn"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-sun.png?v=163" alt="" draggable="false" /> Открыть с рассветом</button>
           `;
           sign.querySelector('.night-reopen-btn').addEventListener('click', () => selectGlobalLight('home:morning'));
+        } else if (isCafeOnStudyBreak()) {
+          sign.className = 'cafe-empty-sign';
+          sign.innerHTML = '<strong>Перерыв в кафе</strong><span>Хозяйка учится, новые гости придут после учёбы.</span>';
         } else if (nextArrivalMs > 0) {
           sign.className = 'cafe-empty-sign';
           sign.innerHTML = '<strong>В кафешке тихо</strong><span>Столики свободны — новые гости заглянут в любой момент.</span>';
@@ -13512,7 +13610,7 @@
   }
 
   function getCatPinnedPlace(catId) {
-    for (const zone of ZONE_IDS) {
+    for (const zone of CAT_ZONE_IDS) {
       const pins = state.catPlacePins?.[zone];
       const place = pins && Object.keys(pins).find((n) => pins[n] === catId);
       if (place) return { zone, place: Number(place) };
@@ -14660,7 +14758,7 @@
     drawerBodyEl.appendChild(hBg);
 
     if (!state.roomBackgrounds || typeof state.roomBackgrounds !== 'object') {
-      state.roomBackgrounds = { greenhouse: 'default', ogorod: 'default', kitchen: 'default', cafe: 'default' };
+      state.roomBackgrounds = { greenhouse: 'default', ogorod: 'default', kitchen: 'default', cafe: 'default', study: 'default' };
     }
     if (!Array.isArray(state.ownedRoomBackgrounds)) state.ownedRoomBackgrounds = [];
     const curBgId = state.roomBackgrounds[targetRoom] || 'default';
@@ -15329,7 +15427,7 @@
       reconcileCatRooms(now);
       const catMode = state.catDisplayMode === 'custom' ? 'custom' : 'rotate';
       const unlockedCatsList = Object.values(CATS).filter((cat) => isCatUnlocked(cat.id));
-      const inRoomsCount = unlockedCatsList.filter((c) => isCatPresent(c.id, now) && ZONE_IDS.includes(getCatRoom(c.id, now))).length;
+      const inRoomsCount = unlockedCatsList.filter((c) => isCatPresent(c.id, now) && CAT_ZONE_IDS.includes(getCatRoom(c.id, now))).length;
       const inGardenCount = unlockedCatsList.filter((c) => state.cats[c.id]?.permanent && getCatRoom(c.id, now) === CAT_GARDEN_ROOM).length;
       const favCount = (state.favoriteCats || []).filter((id) => isCatUnlocked(id)).length;
 
@@ -17363,7 +17461,7 @@
 
     if (activeDrawer === 'layout') {
       const zone = state.currentZone || 'greenhouse';
-      const zoneNames = { greenhouse: 'Оранжерея', ogorod: 'Огород', kitchen: 'Кухня', cafe: 'Кафешка' };
+      const zoneNames = { greenhouse: 'Оранжерея', ogorod: 'Огород', kitchen: 'Кухня', cafe: 'Кафешка', study: 'Учебная' };
       drawerTitleEl.textContent = `🛋 Расстановка · ${zoneNames[zone] || zone}`;
 
       renderSidePanelTabs(layoutDrawerTab);
@@ -18006,6 +18104,319 @@
     return JSON.parse(jsonMatch[0]);
   }
 
+  // ===== Study room: the hostess studies at her desk while the player studies too =====
+  const STUDY_GOALS = [25, 50, 90];
+  const STUDY_MIN_MINUTES = 10;
+  const STUDY_MAX_MINUTES = 180;
+  const STUDY_CLEAN_CHEST_MINUTES = 50;
+  const STUDY_BREAK_PENALTY = 0.15;
+  const STUDY_MIN_QUALITY = 0.4;
+  const STUDY_HIDDEN_GRACE_MS = 10 * 1000;
+  const STUDY_PAUSE_LIMIT_MS = 15 * 60 * 1000;
+  const STUDY_PENDING_TTL_MS = 48 * 60 * 60 * 1000;
+  let studyGoalChoice = 50;
+  let studyHiddenAt = 0;
+  let studyWakeLock = null;
+  let studyLeaveTarget = null;
+  let studyPanelKey = '';
+
+  function getStudySession() {
+    return state.studyRoom?.session || null;
+  }
+
+  function isStudyRunning() {
+    return getStudySession()?.phase === 'run';
+  }
+
+  // The café stays closed for new guests until the session is finished, including a short pause
+  function isCafeOnStudyBreak() {
+    return Boolean(getStudySession());
+  }
+
+  function getStudyPending(now = Date.now()) {
+    const pending = state.studyRoom?.pending;
+    if (!pending) return null;
+    if (now - pending.finishedAt > STUDY_PENDING_TTL_MS) {
+      state.studyRoom.pending = null;
+      return null;
+    }
+    return pending;
+  }
+
+  function getStudyQuality(breaks) {
+    return Math.max(STUDY_MIN_QUALITY, 1 - STUDY_BREAK_PENALTY * breaks);
+  }
+
+  function getStudyRoomBonus({ minutes, breaks, bestStretchMin }) {
+    const m = Math.min(STUDY_MAX_MINUTES, Math.max(0, minutes));
+    const q = getStudyQuality(breaks);
+    return {
+      sun: Math.round(m * 1.2 * q),
+      coins: Math.round(m * q),
+      xp: Math.round(m * q),
+      chest: bestStretchMin >= STUDY_CLEAN_CHEST_MINUTES
+    };
+  }
+
+  async function holdStudyScreen() {
+    if (!isStudyRunning() || studyWakeLock || document.hidden || !navigator.wakeLock) return;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      if (!isStudyRunning()) {
+        lock.release().catch(() => {});
+        return;
+      }
+      studyWakeLock = lock;
+      lock.addEventListener('release', () => { if (studyWakeLock === lock) studyWakeLock = null; });
+    } catch {
+      // The browser may refuse (low battery); studying works without it
+    }
+  }
+
+  function releaseStudyScreen() {
+    const lock = studyWakeLock;
+    studyWakeLock = null;
+    if (lock) lock.release().catch(() => {});
+  }
+
+  function refreshStudyRoomView() {
+    if (getPreviewRoom() === 'study') renderDecor('study');
+    renderStudyPanel(true);
+  }
+
+  function startStudySession() {
+    if (state.currentZone !== 'study' || isShopPreviewActive() || getStudySession()) return;
+    if (isArranging()) {
+      showToast('Сначала закончи расстановку мебели, потом садимся учиться.');
+      return;
+    }
+    const now = Date.now();
+    const items = ensureRoomSandbox('study');
+    if (!items.includes('st_desk')) items.push('st_desk');
+    state.studyRoom.session = {
+      phase: 'run', goalMin: studyGoalChoice, startedAt: now, lastSeenAt: now,
+      focusMs: 0, stretchMs: 0, bestStretchMs: 0, breaks: 0, pausedAt: 0, goalReached: false
+    };
+    closeDrawer();
+    SFX.plant();
+    holdStudyScreen();
+    refreshStudyRoomView();
+    showToast('📖 Хозяйка села за учёбу. Теперь твоя очередь!');
+    saveState();
+  }
+
+  // Leaving the room, hiding the game or closing it: she stands up and the reward gets smaller
+  function interruptStudySession(message, now = Date.now()) {
+    const s = getStudySession();
+    if (!s || s.phase !== 'run') return;
+    s.phase = 'pause';
+    s.pausedAt = now;
+    s.stretchMs = 0;
+    s.breaks += 1;
+    releaseStudyScreen();
+    refreshStudyRoomView();
+    showToast(message);
+    saveState();
+  }
+
+  function resumeStudySession() {
+    const s = getStudySession();
+    if (!s || s.phase !== 'pause' || state.currentZone !== 'study') return;
+    s.phase = 'run';
+    s.pausedAt = 0;
+    s.lastSeenAt = Date.now();
+    SFX.plant();
+    holdStudyScreen();
+    refreshStudyRoomView();
+    saveState();
+  }
+
+  function finishStudySession({ quiet = false } = {}) {
+    const s = getStudySession();
+    if (!s) return;
+    const now = Date.now();
+    const minutes = Math.floor(s.focusMs / 60000);
+    const bestStretchMin = Math.floor(s.bestStretchMs / 60000);
+    state.studyRoom.session = null;
+    releaseStudyScreen();
+    if (minutes >= STUDY_MIN_MINUTES) {
+      const prev = getStudyPending(now);
+      state.studyRoom.pending = {
+        minutes: Math.min(STUDY_MAX_MINUTES, minutes + (prev?.minutes || 0)),
+        breaks: s.breaks + (prev?.breaks || 0),
+        bestStretchMin: Math.max(bestStretchMin, prev?.bestStretchMin || 0),
+        finishedAt: now
+      };
+      state.studyRoom.totalMinutes = (state.studyRoom.totalMinutes || 0) + minutes;
+      if (!quiet) {
+        SFX.harvest();
+        showToast(`📖 Вы отучились ${minutes} мин! Сдай домашку, и награда за учёбу вместе добавится к обычной.`);
+      }
+    } else if (!quiet) {
+      showToast(`Получилось меньше ${STUDY_MIN_MINUTES} минут, за это награды нет. Попробуйте ещё раз!`);
+    }
+    syncRoomVisitors(now);
+    refreshStudyRoomView();
+    renderHud();
+    saveState();
+  }
+
+  // Called by every verified homework reward, from the game or from an agent
+  function claimStudyRoomBonus() {
+    finishStudySession({ quiet: true });
+    const pending = getStudyPending();
+    if (!pending) return null;
+    const bonus = getStudyRoomBonus(pending);
+    state.studyRoom.pending = null;
+    renderStudyPanel(true);
+    return { ...bonus, minutes: pending.minutes, chests: bonus.chest ? awardNextRotatingChest(1) : [] };
+  }
+
+  function tickStudySession(now = Date.now()) {
+    const s = getStudySession();
+    if (s?.phase === 'run') {
+      const delta = Math.max(0, now - s.lastSeenAt);
+      if (document.hidden) {
+        // Timers may still run in a hidden tab; the time is judged when she comes back
+      } else if (delta > STUDY_HIDDEN_GRACE_MS + 5000) {
+        // The computer slept or the page was frozen
+        s.lastSeenAt = now;
+        interruptStudySession('😴 Игра была закрыта или спала, и хозяйка отвлеклась. Можно продолжить.', now);
+      } else {
+        s.lastSeenAt = now;
+        s.focusMs += delta;
+        s.stretchMs += delta;
+        s.bestStretchMs = Math.max(s.bestStretchMs, s.stretchMs);
+        if (!s.goalReached && s.focusMs >= s.goalMin * 60000) {
+          s.goalReached = true;
+          SFX.sunburst();
+          showToast(`🎉 Цель ${s.goalMin} мин выполнена! Можно закончить или учиться дальше.`);
+        }
+        if (s.focusMs >= STUDY_MAX_MINUTES * 60000) finishStudySession();
+      }
+    } else if (s?.phase === 'pause' && now - s.pausedAt >= STUDY_PAUSE_LIMIT_MS) {
+      finishStudySession();
+    }
+    renderStudyPanel();
+  }
+
+  function handleStudyVisibility() {
+    if (document.hidden) {
+      studyHiddenAt = Date.now();
+      return;
+    }
+    const s = getStudySession();
+    if (s?.phase === 'run' && studyHiddenAt) {
+      const now = Date.now();
+      const away = now - studyHiddenAt;
+      s.lastSeenAt = now;
+      if (away > STUDY_HIDDEN_GRACE_MS) {
+        interruptStudySession('🙈 Ты свернула оранжерею, и хозяйка отвлеклась. Награда стала меньше, но можно продолжить.', now);
+      }
+    }
+    studyHiddenAt = 0;
+    holdStudyScreen();
+  }
+
+  function askLeaveStudy(zoneId) {
+    studyLeaveTarget = zoneId;
+    const modal = document.getElementById('studyLeaveModal');
+    if (modal) modal.hidden = false;
+  }
+
+  function closeStudyLeaveModal(leave) {
+    const modal = document.getElementById('studyLeaveModal');
+    if (modal) modal.hidden = true;
+    const target = studyLeaveTarget;
+    studyLeaveTarget = null;
+    if (!leave || !target) return;
+    interruptStudySession('🚪 Ты вышла из учебной, и хозяйка отвлеклась. Награда стала меньше.');
+    switchZone(target);
+  }
+
+  function formatStudyClock(ms) {
+    const sec = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(sec / 3600);
+    const mm = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+    const ss = String(sec % 60).padStart(2, '0');
+    return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+  }
+
+  function formatStudyBonus(bonus) {
+    return `+${bonus.sun} ☀️ · +${bonus.coins} 🪙 · +${bonus.xp} XP${bonus.chest ? ' · сундук' : ''}`;
+  }
+
+  // The panel is rebuilt only when its content changes; every second just updates the clock
+  function renderStudyPanel(force = false) {
+    const el = document.getElementById('studyRoomPanel');
+    if (!el) return;
+    const visible = state.currentZone === 'study' && !isShopPreviewActive() && !activeDrawer && !isArranging();
+    el.hidden = !visible;
+    if (!visible) return;
+    const s = getStudySession();
+    const pending = s ? null : getStudyPending();
+    const minutes = s ? Math.floor(s.focusMs / 60000) : 0;
+    const key = JSON.stringify([s?.phase, s?.breaks, s?.goalReached, minutes, pending, studyGoalChoice]);
+    if (force || key !== studyPanelKey) {
+      studyPanelKey = key;
+      if (s) {
+        const running = s.phase === 'run';
+        const bonus = getStudyRoomBonus({ minutes, breaks: s.breaks, bestStretchMin: Math.floor(s.bestStretchMs / 60000) });
+        el.innerHTML = `
+          <div class="study-panel-title">${running ? 'Учимся вместе' : 'Хозяйка отвлеклась'}</div>
+          <div class="study-panel-clock" data-study-clock></div>
+          <div class="study-panel-bar"><span data-study-bar></span></div>
+          <div class="study-panel-note">Цель ${s.goalMin} мин · отвлечений: ${s.breaks}</div>
+          <div class="study-panel-note">${minutes >= STUDY_MIN_MINUTES ? formatStudyBonus(bonus) : `Награда считается с ${STUDY_MIN_MINUTES} минут`}</div>
+          <div class="study-panel-note">В кафе перерыв, новые гости не приходят.</div>
+          <div class="study-panel-actions">
+            ${running ? '' : '<button type="button" class="btn-primary small" data-study-act="resume">Продолжить</button>'}
+            <button type="button" class="btn-soft small" data-study-act="finish">Закончить</button>
+          </div>`;
+      } else {
+        el.innerHTML = `
+          <div class="study-panel-title">Учебная комната</div>
+          ${pending ? `
+            <div class="study-panel-pending">
+              <strong>Вы отучились ${pending.minutes} мин</strong>
+              <span>${formatStudyBonus(getStudyRoomBonus(pending))}</span>
+              <button type="button" class="btn-primary small" data-study-act="submit">Сдать домашку</button>
+            </div>` : '<div class="study-panel-note">Посади хозяйку за стол и учись вместе с ней.</div>'}
+          <div class="study-panel-goals">
+            ${STUDY_GOALS.map((g) => `<button type="button" class="study-goal${g === studyGoalChoice ? ' active' : ''}" data-study-goal="${g}">${g} мин</button>`).join('')}
+          </div>
+          <div class="study-panel-note">Не выходи из комнаты и не сворачивай игру: каждое отвлечение уменьшает награду. За ${STUDY_CLEAN_CHEST_MINUTES} минут подряд дают сундук.</div>
+          <div class="study-panel-actions">
+            <button type="button" class="${pending ? 'btn-soft' : 'btn-primary'} small" data-study-act="start">Сесть за стол</button>
+          </div>`;
+      }
+    }
+    if (s) {
+      const clock = el.querySelector('[data-study-clock]');
+      const bar = el.querySelector('[data-study-bar]');
+      if (clock) clock.textContent = formatStudyClock(s.focusMs);
+      if (bar) bar.style.width = `${Math.min(100, (s.focusMs / (s.goalMin * 60000)) * 100).toFixed(1)}%`;
+    }
+  }
+
+  function initStudyRoom() {
+    document.getElementById('studyRoomPanel')?.addEventListener('click', (e) => {
+      const goal = e.target.closest('[data-study-goal]');
+      if (goal) {
+        studyGoalChoice = Number(goal.dataset.studyGoal);
+        renderStudyPanel(true);
+        return;
+      }
+      const act = e.target.closest('[data-study-act]')?.dataset.studyAct;
+      if (act === 'start') startStudySession();
+      else if (act === 'resume') resumeStudySession();
+      else if (act === 'finish') finishStudySession();
+      else if (act === 'submit') openStudyModal();
+    });
+    document.getElementById('studyStayBtn')?.addEventListener('click', () => closeStudyLeaveModal(false));
+    document.getElementById('studyLeaveBtn')?.addEventListener('click', () => closeStudyLeaveModal(true));
+  }
+
   function grantStudyReward({ tier = 'medium', effortScore = null, note = 'Солнечный поток открыт!', isBugHunter = false, isDemo = false }) {
     const now = Date.now();
     const tierTable = {
@@ -18037,6 +18448,14 @@
       coinBuffMin = 10;
     } else {
       state.totalSubmissions += 1;
+    }
+
+    const together = isDemo ? null : claimStudyRoomBonus();
+    if (together) {
+      sunGain += together.sun;
+      coinGain += together.coins;
+      xpGain += together.xp;
+      note = `Учёба вместе с хозяйкой, ${together.minutes} мин: +${together.sun} ☀️, +${together.coins} 🪙. ${note}`;
     }
 
     state.sunlight += sunGain;
@@ -18076,6 +18495,7 @@
       state.lastCleanedAt = now;
       streakRes.cleanedWindows = true;
     }
+    if (together) droppedChests = [...droppedChests, ...together.chests];
 
     addXp(xpGain);
     SFX.sunburst();
@@ -18791,6 +19211,7 @@
         updateRoomTimersOnly(state.currentZone);
       }
     }
+    tickStudySession(now);
     tickCatWandering(now);
     tickCatGifts(now);
 
@@ -19916,6 +20337,7 @@
   applyAwayConsequences();
   lastNotifiedReadyAch = getReadyAchievementRewardCount();
   syncStageRect(true);
+  initStudyRoom();
   initMotes();
   tickCatWandering();
   setInterval(tickCatPoses, 6000);
@@ -19956,6 +20378,7 @@
     pushCloudSave({ keepalive: true });
   });
   document.addEventListener('visibilitychange', () => {
+    handleStudyVisibility();
     if (document.hidden) {
       saveState();
       pushCloudSave({ keepalive: true });
