@@ -4611,7 +4611,9 @@
     const locked = allTracks.filter((t) => !t.starter && !state.unlockedTracks.includes(t.id));
     if (locked.length === 0) return null;
     if (Math.random() > chance) return null;
-    const picked = locked[Math.floor(Math.random() * locked.length)];
+    // Same overall melody chance, but tracks matching the current holiday/season drop with higher weight
+    const picked = pickWeighted(locked, (t) => getSeasonalWeight(t.season || (t.category === 'holiday' ? 'ny' : null)));
+    if (!picked) return null;
     state.unlockedTracks.push(picked.id);
     if (typeof window.ConservatoryMusic.setUnlockedTracks === 'function') {
       window.ConservatoryMusic.setUnlockedTracks(state.unlockedTracks);
@@ -6318,10 +6320,112 @@
     return recipeKnown && isRecipeUnlocked(r);
   }
 
-  // New Year things (season: 'ny') drop from chests only around the holidays; what is already found stays forever
-  function isNewYearSeason(now = Date.now()) {
+  // Year-round multi-theme & holiday calendar (v222).
+  // All themes remain in the chest/melody pools year-round; active holidays/seasons simply get higher weight.
+  const SEASON_WEIGHTS = { holiday: 4.0, season: 2.5, universal: 1.2, offSeason: 0.45 };
+  const TIER_WEIGHTS = { wood: 1.8, floral: 1.2, sun: 0.85 };
+  const ALWAYS_ON_THEMES = new Set(['everyday', 'tea_party', 'celestial', 'rainy_day', 'botanical', 'cozy_vintage']);
+  const SEASONS_CALENDAR = [
+    // Fixed annual holidays / seasonal events (MM-DD ranges, may wrap past Dec 31)
+    { id: 'ny',          kind: 'holiday', label: 'Новый год',            ranges: [['12-10', '01-20']] },
+    { id: 'valentine',   kind: 'holiday', label: 'День влюблённых',      ranges: [['02-07', '02-16']] },
+    { id: 'sakura',      kind: 'holiday', label: 'Цветение сакуры',      ranges: [['03-20', '04-15']] },
+    { id: 'summer_fest', kind: 'holiday', label: 'Летний праздник',      ranges: [['06-18', '07-02']] },
+    { id: 'halloween',   kind: 'holiday', label: 'Хэллоуин',             ranges: [['10-20', '11-03']] },
+    // Moving Jewish/Israeli holidays (exact Hebcal dates + cozy lead-in days, YYYY-MM-DD)
+    { id: 'hanukkah',      kind: 'holiday', label: 'Ханука',        exact: [['2026-12-01', '2026-12-13'], ['2027-12-20', '2028-01-02']] },
+    { id: 'tu_bishvat',    kind: 'holiday', label: 'Ту би-Шват',    exact: [['2027-01-19', '2027-01-25']] },
+    { id: 'purim',         kind: 'holiday', label: 'Пурим',         exact: [['2027-03-16', '2027-03-25']] },
+    { id: 'pesach',        kind: 'holiday', label: 'Песах',         exact: [['2027-04-15', '2027-04-29']] },
+    { id: 'shavuot',       kind: 'holiday', label: 'Шавуот',        exact: [['2027-06-04', '2027-06-13']] },
+    { id: 'rosh_hashanah', kind: 'holiday', label: 'Рош ха-Шана',   exact: [['2027-09-25', '2027-10-04']] },
+    { id: 'sukkot',        kind: 'holiday', label: 'Суккот',        exact: [['2027-10-10', '2027-10-23']] },
+    // Ambient seasons covering all 12 months
+    { id: 'winter', kind: 'season', label: 'Зима',  months: [11, 0, 1] },
+    { id: 'spring', kind: 'season', label: 'Весна', months: [2, 3, 4] },
+    { id: 'summer', kind: 'season', label: 'Лето',  months: [5, 6, 7] },
+    { id: 'autumn', kind: 'season', label: 'Осень', months: [8, 9, 10] }
+  ];
+
+  function toIsoDay(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function toMmDd(d) {
+    return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function matchesCalendarEntry(entry, d) {
+    const mmdd = toMmDd(d);
+    const iso = toIsoDay(d);
+    if (Array.isArray(entry.ranges)) {
+      for (const [start, end] of entry.ranges) {
+        if (start <= end ? (mmdd >= start && mmdd <= end) : (mmdd >= start || mmdd <= end)) return true;
+      }
+    }
+    if (Array.isArray(entry.exact)) {
+      for (const [start, end] of entry.exact) {
+        if (iso >= start && iso <= end) return true;
+      }
+    }
+    if (Array.isArray(entry.months) && entry.months.includes(d.getMonth())) return true;
+    return false;
+  }
+
+  function getActiveSeasonalContext(now = Date.now()) {
     const d = new Date(now);
-    return (d.getMonth() === 11 && d.getDate() >= 10) || (d.getMonth() === 0 && d.getDate() <= 20);
+    const holidays = new Set();
+    let primaryHoliday = null;
+    let season = 'summer';
+    for (const entry of SEASONS_CALENDAR) {
+      if (!matchesCalendarEntry(entry, d)) continue;
+      if (entry.kind === 'holiday') {
+        holidays.add(entry.id);
+        if (!primaryHoliday) primaryHoliday = entry;
+      } else if (entry.kind === 'season') {
+        season = entry.id;
+      }
+    }
+    return { holidays, season, primaryHoliday };
+  }
+
+  function isSeasonActive(seasonId, now = Date.now()) {
+    if (!seasonId || ALWAYS_ON_THEMES.has(seasonId)) return true;
+    const ctx = getActiveSeasonalContext(now);
+    return ctx.holidays.has(seasonId) || ctx.season === seasonId;
+  }
+
+  function getSeasonalWeight(seasonTag, now = Date.now()) {
+    if (!seasonTag) return SEASON_WEIGHTS.universal;
+    const tags = Array.isArray(seasonTag) ? seasonTag.filter(Boolean) : [seasonTag];
+    if (tags.length === 0) return SEASON_WEIGHTS.universal;
+    const ctx = getActiveSeasonalContext(now);
+    let best = 0;
+    for (const tag of tags) {
+      if (ALWAYS_ON_THEMES.has(tag)) best = Math.max(best, SEASON_WEIGHTS.universal);
+      else if (ctx.holidays.has(tag)) best = Math.max(best, SEASON_WEIGHTS.holiday);
+      else if (ctx.season === tag) best = Math.max(best, SEASON_WEIGHTS.season);
+      else best = Math.max(best, SEASON_WEIGHTS.offSeason);
+    }
+    return best || SEASON_WEIGHTS.offSeason;
+  }
+
+  function pickWeighted(items, weightFn) {
+    if (!Array.isArray(items) || items.length === 0) return null;
+    const weights = items.map((x) => Math.max(0, Number(weightFn(x)) || 0));
+    const total = weights.reduce((a, b) => a + b, 0);
+    if (total <= 0) return items[Math.floor(Math.random() * items.length)];
+    let r = Math.random() * total;
+    for (let i = 0; i < items.length; i += 1) {
+      r -= weights[i];
+      if (r <= 0) return items[i];
+    }
+    return items[items.length - 1];
+  }
+
+  // Kept for compatibility with holiday UI, winter guest sprites and existing callers
+  function isNewYearSeason(now = Date.now()) {
+    return isSeasonActive('ny', now);
   }
 
   function getAllChestDecorEntries() {
@@ -6399,15 +6503,21 @@
     return !(state.roomDecor?.owned || []).includes(d.unlockKey);
   }
 
-  // The shop sells one part of the holiday decor, the other part comes only from chests
+  // Shows how many seasonal/themed chest items remain in this room (active holiday prioritized, off-season still possible)
   function appendHolidayChestNote(room) {
-    const left = getAllChestDecorEntries().filter((d) => d.room === room && d.item.season === 'ny' && isChestDecorLocked(d)).length;
-    if (!left) return;
+    const ctx = getActiveSeasonalContext();
+    const lockedInRoom = getAllChestDecorEntries().filter((d) => d.room === room && d.item.season && isChestDecorLocked(d));
+    if (!lockedInRoom.length) return;
+    const activeLeft = lockedInRoom.filter((d) => isSeasonActive(d.item.season)).length;
+    const otherLeft = lockedInRoom.length - activeLeft;
     const note = document.createElement('p');
     note.className = 'drawer-intro';
-    note.textContent = isNewYearSeason()
-      ? `🎁 Ещё новогодних вещей для этой комнаты в сундуках: ${left}. Они выпадают из «Сундука уюта и декора» до 20 января.`
-      : `🎁 Ещё новогодних вещей для этой комнаты: ${left}. Они выпадают из сундуков с 10 декабря по 20 января.`;
+    if (activeLeft > 0) {
+      const label = ctx.primaryHoliday ? ctx.primaryHoliday.label : 'текущего сезона';
+      note.textContent = `🎁 Сезонных вещей в сундуках для этой комнаты (${label}): ${activeLeft} — сейчас они выпадают чаще.${otherLeft > 0 ? ` Ещё тематических вещей других праздников: ${otherLeft} (тоже могут выпасть реже).` : ''}`;
+    } else {
+      note.textContent = `🎁 Тематических вещей других праздников и сезонов для этой комнаты в сундуках: ${otherLeft}. Они могут выпасть реже, а в свой сезон — с повышенным шансом.`;
+    }
     drawerBodyEl.appendChild(note);
   }
 
@@ -7292,23 +7402,14 @@
   // - 25% chance: Chest's signature Main Prize (locked dish / decor / seed / cat)
   // - 75% chance (or fallback if category complete): Weighted Treasure/Buffs/Water/Freeze/Jackpots table!
   function pickChestReward(chestType = 'dish') {
-    const tierOrder = ['wood', 'floral', 'sun'];
-
-    const newYear = isNewYearSeason();
     const seasonOf = (x) => x.season || x.item?.season || null;
-    // Holiday things take about two prizes of three; the usual ones keep coming in between
-    const pickSeasonal = (allItems, filterFn, chance = 0.65) => {
-      if (!newYear || Math.random() >= chance) return null;
-      const list = allItems.filter((x) => seasonOf(x) === 'ny' && filterFn(x));
-      return list.length > 0 ? list[Math.floor(Math.random() * list.length)] : null;
-    };
-    const pickByProgression = (everything, filterFn) => {
-      const allItems = everything.filter((x) => seasonOf(x) !== 'ny');
-      for (const t of tierOrder) {
-        const matched = allItems.filter((x) => (x.chestTier || 'floral') === t && filterFn(x));
-        if (matched.length > 0) return matched[Math.floor(Math.random() * matched.length)];
-      }
-      return pickSeasonal(everything, filterFn, 1);
+    const tierOf = (x) => x.chestTier || x.item?.chestTier || 'floral';
+    // Keep main-prize probability (25%) unchanged; inside each pool weight by active holiday/season + gentle tier progression.
+    // Off-season and future-holiday items NEVER drop to 0% — they just drop less often than the active season!
+    const pickWeightedBySeasonAndTier = (everything, filterFn) => {
+      const matched = everything.filter(filterFn);
+      if (!matched.length) return null;
+      return pickWeighted(matched, (x) => getSeasonalWeight(seasonOf(x)) * (TIER_WEIGHTS[tierOf(x)] || 1.0));
     };
 
     if (Math.random() < CHEST_MAIN_PRIZE_PROB) {
@@ -7321,26 +7422,28 @@
           }
         });
         const isEligibleDish = (d) => !d.merchantOnly && !unlockedRecipeIds.has(d.id) && !d.starter && isRecipeUnlocked(d);
-        const itemUnused = pickSeasonal(Object.values(KITCHEN_RECIPES), isEligibleDish) || pickByProgression(
-          Object.values(KITCHEN_RECIPES).filter((d) => d.season !== 'ny'),
+        const allDishes = Object.values(KITCHEN_RECIPES);
+        const itemUnused = pickWeightedBySeasonAndTier(
+          allDishes,
           (d) => isEligibleDish(d) && Object.keys(d.ingredients || {}).some((pid) => !coveredPlants.has(pid))
         );
-        const item = itemUnused || pickByProgression(Object.values(KITCHEN_RECIPES), isEligibleDish);
+        const item = itemUnused || pickWeightedBySeasonAndTier(allDishes, isEligibleDish);
         if (item) return { kind: 'dish', item };
       } else if (chestType === 'decor') {
         const isLockedDecor = isChestDecorLocked;
+        const allDecor = getAllChestDecorEntries();
         // Clothes are few among the decor, so every third decor prize is reserved for the wardrobe
-        const clothes = Math.random() < 1 / 3 ? pickByProgression(getAllChestDecorEntries(), (d) => d.room === 'wardrobe' && isLockedDecor(d)) : null;
-        const item = clothes || pickSeasonal(getAllChestDecorEntries(), isLockedDecor) || pickByProgression(getAllChestDecorEntries(), isLockedDecor);
+        const clothes = Math.random() < 1 / 3 ? pickWeightedBySeasonAndTier(allDecor, (d) => d.room === 'wardrobe' && isLockedDecor(d)) : null;
+        const item = clothes || pickWeightedBySeasonAndTier(allDecor, isLockedDecor);
         if (item) return { kind: 'decor', item };
       } else if (chestType === 'seed') {
-        const item = pickByProgression(
+        const item = pickWeightedBySeasonAndTier(
           Object.values(PLANTS),
           (p) => !p.merchantOnly && p.unlockType !== 'starter' && !isPlantUnlocked(p.id)
         );
         if (item) return { kind: 'seed', item };
       } else if (chestType === 'cat') {
-        const item = pickByProgression(
+        const item = pickWeightedBySeasonAndTier(
           Object.values(CATS),
           (c) => !isCatUnlocked(c.id)
         );
