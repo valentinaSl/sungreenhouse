@@ -2232,6 +2232,35 @@ html, body {
   margin-left: 0;
 }
 
+.cat-spot .cat-bubble.cat-bubble-left,
+.cat-spot[data-cat-id="peach"] .cat-bubble.cat-bubble-left {
+  left: 12%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+.cat-spot .cat-bubble.cat-bubble-left::after,
+.cat-spot[data-cat-id="peach"] .cat-bubble.cat-bubble-left::after {
+  left: 50%;
+  right: auto;
+  margin-left: -6px;
+}
+
+.cat-spot .cat-bubble.cat-bubble-right,
+.cat-spot[data-cat-id="peach"] .cat-bubble.cat-bubble-right {
+  left: 88%;
+  right: auto;
+  transform: translateX(-50%);
+  bottom: calc(100% + 42px);
+}
+
+.cat-spot .cat-bubble.cat-bubble-right::after,
+.cat-spot[data-cat-id="peach"] .cat-bubble.cat-bubble-right::after {
+  left: 50%;
+  right: auto;
+  margin-left: -6px;
+}
+
 @keyframes bubblePop {
   from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.92); }
   to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }

@@ -13379,9 +13379,13 @@
       spotEl.dataset.catId = cat.id;
 
       const pose = isDuo ? duo.scene : getCatPose(cat.id);
+      const duoMate = isDuo ? CATS[duo.cats[1]] : null;
+      const duoMateState = duoMate ? state.cats[duoMate.id] : null;
       const isNightAsleep = !cState.sulking && Boolean(cat.sleepImg) && (isRoomNightSleep(zone) || pose === 'sleep');
-      const canPetGift = !cState.sulking && now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
-      const holdsGift = Boolean(pendingGift && pendingGift.catId === cat.id);
+      const canPetGiftMain = !cState.sulking && now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
+      const canPetGiftMate = Boolean(duoMateState && !duoMateState.sulking && now - (duoMateState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS);
+      const canPetGift = canPetGiftMain || canPetGiftMate;
+      const holdsGift = Boolean(pendingGift && (pendingGift.catId === cat.id || (duoMate && pendingGift.catId === duoMate.id)));
       if (canPetGift) spotEl.classList.add('has-gift');
       if (cState.sulking) spotEl.classList.add('cat-sulking');
       if (isNightAsleep) spotEl.classList.add('cat-sleeping');
@@ -13390,8 +13394,10 @@
       // Tied to the clock: a redraw continues the breath instead of starting it again
       const animDelayStr = `-${(performance.now() / 1000 + catIds.indexOf(cat.id) * 0.85).toFixed(2)}s`;
       const shownPose = cState.sulking ? 'sad' : (isNightAsleep ? 'sleep' : pose);
-      const duoMate = isDuo ? CATS[duo.cats[1]] : null;
-      if (duoMate) spotEl.dataset.duoMate = duoMate.id;
+      if (duoMate) {
+        spotEl.dataset.duoMate = duoMate.id;
+        spotEl.title = `Нажми слева (${cat.name}) или справа (${duoMate.name}), чтобы погладить каждого`;
+      }
       let spriteHtml = '';
       if (isDuo) {
         spriteHtml = getCatDuoHtml(duo, animDelayStr);
@@ -13433,8 +13439,18 @@
           collectCatGift();
           return;
         }
+        if (duoMate) {
+          const rect = spotEl.getBoundingClientRect();
+          const hasMateSprite = Boolean(spotEl.querySelector('.cat-sprite-mate'));
+          const isMateClick = e.target?.classList?.contains('cat-sprite-mate')
+            ? true
+            : (hasMateSprite && e.target?.classList?.contains('cat-sprite')
+              ? false
+              : (e.clientX - rect.left) >= rect.width / 2);
+          petCat(isMateClick ? duoMate.id : cat.id, spotEl, isMateClick ? 'right' : 'left');
+          return;
+        }
         petCat(cat.id, spotEl);
-        if (duoMate) petCat(duoMate.id, spotEl);
       });
 
       registerEditableProp(spotEl, zone, `cat_place_${place}`, `Место ${place} · ${cat.name}`);
@@ -13461,7 +13477,7 @@
     }
   }
 
-  function petCat(catId, spotEl) {
+  function petCat(catId, spotEl, duoSide = null) {
     if (isShopPreviewActive()) return;
     const cat = CATS[catId];
     const cState = state.cats[catId];
@@ -13479,13 +13495,17 @@
       spotEl.classList.remove('petted');
     }, 580);
 
-    // Speech bubble
-    const existingBubble = spotEl.querySelector('.cat-bubble');
+    // Speech bubble (in a duo, each cat keeps its own bubble on its own side)
+    const existingBubble = duoSide
+      ? spotEl.querySelector(`.cat-bubble[data-duo-side="${duoSide}"]`)
+      : spotEl.querySelector('.cat-bubble');
     if (existingBubble) existingBubble.remove();
     const bubble = document.createElement('div');
-    bubble.className = 'cat-bubble';
+    bubble.className = `cat-bubble${duoSide ? ` cat-bubble-${duoSide}` : ''}`;
+    if (duoSide) bubble.dataset.duoSide = duoSide;
+    const namePrefix = duoSide ? `${cat.name}: ` : '';
     if (cState.sulking) {
-      bubble.textContent = `Фырк… меня 48ч не гладили! Дай вкусняшку в «🐱 Коты», и я сразу растаю…`;
+      bubble.textContent = `${namePrefix}Фырк… меня 48ч не гладили! Дай вкусняшку в «🐱 Коты», и я сразу растаю…`;
       spotEl.appendChild(bubble);
       setTimeout(() => bubble.remove(), 3800);
       return;
@@ -13496,12 +13516,16 @@
         'Сквозь сон потягивает лапки и улыбается… 💤',
         'Мр-р-р… снится тёплая оранжерея и вкусняшки ✨'
       ];
-      bubble.textContent = sleepyQuotes[Math.floor(Math.random() * sleepyQuotes.length)];
+      bubble.textContent = namePrefix + sleepyQuotes[Math.floor(Math.random() * sleepyQuotes.length)];
     } else {
-      bubble.textContent = cat.quotes[Math.floor(Math.random() * cat.quotes.length)];
+      bubble.textContent = namePrefix + cat.quotes[Math.floor(Math.random() * cat.quotes.length)];
     }
     spotEl.appendChild(bubble);
     setTimeout(() => bubble.remove(), 3600);
+
+    const fxOffsetX = duoSide === 'left' ? -4.5 : (duoSide === 'right' ? 4.5 : 0);
+    const fxTopPct = 100 - (parseFloat(spotEl.style.bottom) || parseFloat(cat.spot.bottom)) - 14;
+    const fxLeftPct = (parseFloat(spotEl.style.left) || parseFloat(cat.spot.left)) + fxOffsetX;
 
     if (now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS) {
       cState.lastPetAt = now;
@@ -13532,13 +13556,18 @@
         state.sunlight = (state.sunlight || 0) + sunGift;
       }
       addXp(8);
-      spotEl.classList.remove('has-gift');
+      const duoIds = [spotEl.dataset.catId, spotEl.dataset.duoMate].filter(Boolean);
+      const stillReady = duoIds.some((id) => {
+        const st = state.cats[id];
+        return st && !st.sulking && now - (st.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
+      });
+      if (!stillReady) spotEl.classList.remove('has-gift');
       spawnFx(
-        parseFloat(spotEl.style.left) || parseFloat(cat.spot.left),
-        100 - (parseFloat(spotEl.style.bottom) || parseFloat(cat.spot.bottom)) - 14,
+        fxLeftPct,
+        fxTopPct,
         sunGift > 0
-          ? `+${bonusCoins} 🪙 · +${sunGift} ☀️ · 💖`
-          : `♥ +${trustGain} доверия · +${bonusCoins} 🪙`
+          ? `${namePrefix}+${bonusCoins} 🪙 · +${sunGift} ☀️ · 💖`
+          : `${namePrefix}♥ +${trustGain} доверия · +${bonusCoins} 🪙`
       );
       renderHud();
       renderZoneTabs();
@@ -13548,9 +13577,9 @@
     } else {
       const waitMin = Math.ceil((CAT_PET_COOLDOWN_MS - (now - (cState.lastPetAt || 0))) / 60000);
       spawnFx(
-        parseFloat(spotEl.style.left) || parseFloat(cat.spot.left),
-        100 - (parseFloat(spotEl.style.bottom) || parseFloat(cat.spot.bottom)) - 14,
-        `♥ мрр… (доверие через ${waitMin}м)`
+        fxLeftPct,
+        fxTopPct,
+        `${namePrefix}♥ мрр… (доверие через ${waitMin}м)`
       );
     }
   }
@@ -14258,12 +14287,42 @@
     });
   }
 
+  function syncGreenhouseTableclothSandbox(tableId) {
+    const clothIds = { gingham: 'gh_cloth_gingham', mint_lace: 'gh_cloth_mint', xmas_tartan: 'gh_cloth_xmas' };
+    const box = ensureRoomSandbox('greenhouse');
+    ['gh_cloth_gingham', 'gh_cloth_mint', 'gh_cloth_xmas'].forEach((cid) => {
+      const ci = box.indexOf(cid);
+      if (ci >= 0) box.splice(ci, 1);
+    });
+    if (clothIds[tableId] && !box.includes(clothIds[tableId])) box.push(clothIds[tableId]);
+  }
+
+  function appendShopAllOwnedNote() {
+    const box = document.createElement('div');
+    box.className = 'drawer-intro';
+    box.style.cssText = 'display:flex;flex-direction:column;gap:8px;align-items:flex-start;';
+    const msg = document.createElement('div');
+    msg.textContent = '✨ Всё из этого раздела уже куплено и лежит во вкладке «🪑 Мебель»!';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-soft small';
+    btn.textContent = '🪑 Открыть «Мебель»';
+    btn.addEventListener('click', () => {
+      if (isShopPreviewActive()) clearShopPreview(true);
+      clearCatwearPreview();
+      layoutDrawerTab = 'furniture';
+      openDrawer('layout');
+    });
+    box.appendChild(msg);
+    box.appendChild(btn);
+    drawerBodyEl.appendChild(box);
+  }
+
   function renderSidePanelTabs(activeId) {
     const bar = document.createElement('div');
     bar.className = 'layout-subtabs';
     [
       { id: 'furniture', label: '🪑 Мебель' },
-      { id: 'fitting', label: '✨ Куплено' },
       { id: 'shop', label: '🛍 Магазин' }
     ].forEach((tab) => {
       const b = document.createElement('button');
@@ -14276,7 +14335,7 @@
           openDrawer('shop');
           return;
         }
-        layoutDrawerTab = tab.id;
+        layoutDrawerTab = 'furniture';
         if (activeDrawer === 'layout') {
           renderDrawerContent();
           return;
@@ -15448,14 +15507,14 @@
       intro.textContent = isShopPreviewActive()
         ? '👁 Примеренную вещь можно двигать, поворачивать и менять её размер прямо в комнате. Если купишь, она останется там, куда ты её поставила.'
         : (room === 'greenhouse'
-            ? 'Примеряй вещи и сразу двигай их по оранжерее!'
+            ? 'Здесь только то, чего ещё нет: после покупки вещь сама переносится во вкладку «Мебель»!'
             : room === 'catwear'
               ? 'Выбери котика и нажми «👀 Примерить» — он сразу появится прямо перед глазами в комнате, а после закрытия вернётся на своё место!'
               : room === 'wardrobe'
                 ? 'Выбирай наряды и укладки для хозяйки — примерка сразу видна на тебе в текущей комнате!'
                 : room === 'upgrades'
                   ? 'Новые горшки, грядки, столики и плита, инструменты, вид за окнами и музыка.'
-                  : (ROOM_SHOP_CATALOG[room]?.intro || 'Украшай эту комнату за монетки 🪙!'));
+                  : `${ROOM_SHOP_CATALOG[room]?.intro || 'Украшай эту комнату за монетки 🪙!'} После покупки всё само переносится в «Мебель».`);
       drawerBodyEl.appendChild(intro);
 
       if ((state.level || 1) > 1 && room !== 'upgrades') {
@@ -16008,24 +16067,28 @@
         const ownedSet = new Set(state.decor.owned || []);
         const isXmasItem = (it) => String(it.id || '').includes('xmas') || String(it.name || '').includes('🎄') || String(it.name || '').includes('⛄') || String(it.name || '').includes('💂');
         const renderSingleSelectSection = (title, items, prefix, decorField, currentId, onEquip) => {
-          if (!items || items.length === 0) return;
+          const visibleItems = (items || []).filter((item) => {
+            const key = `${prefix}:${item.id}`;
+            const unlockKey = `greenhouse:${prefix}:${item.id}`;
+            const isOwned = item.price === 0 || ownedSet.has(key);
+            if (isOwned) return false;
+            if (item.chestOnly && !isDecorItemUnlocked(item, unlockKey)) return false;
+            return true;
+          });
+          if (visibleItems.length === 0) return 0;
           const h = document.createElement('div');
           h.className = 'shop-section-title';
           h.textContent = title;
           drawerBodyEl.appendChild(h);
 
-          items.forEach((item) => {
+          visibleItems.forEach((item) => {
             const key = `${prefix}:${item.id}`;
-            const unlockKey = `greenhouse:${prefix}:${item.id}`;
-            const isOwned = item.price === 0 || ownedSet.has(key);
-            if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, unlockKey)) return;
-            const isEquipped = currentId === item.id;
             const isPreviewing = isShopPreviewActive() && shopPreview.room === 'greenhouse' && shopPreview[decorField] === item.id;
             const price = getDecorPrice(item.price);
-            const canBuy = !isOwned && state.coins >= price;
+            const canBuy = state.coins >= price;
 
             const card = document.createElement('div');
-            card.className = `item-card${isPreviewing ? ' previewing-card' : isEquipped ? ' equipped-card' : ''}`;
+            card.className = `item-card${isPreviewing ? ' previewing-card' : ''}`;
             const thumbHtml = item.img
               ? `<div class="item-thumb"><img src="${item.img}" alt="${item.name}" /></div>`
               : `<div class="swatch-thumb" style="background:${item.swatch}">${item.icon}</div>`;
@@ -16035,22 +16098,14 @@
                 <div class="item-title">
                   ${item.name}
                   ${item.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''}
-                  ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isEquipped ? '<span class="tag-chip veg">Выбрано</span>' : ''}
+                  ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : ''}
                 </div>
                 <div class="item-desc">${item.desc}</div>
                 <div class="item-actions">
-                  ${isEquipped && !isPreviewing
-                    ? '<span class="item-desc">✨ Уже стоит в оранжерее</span>'
-                    : `
-                      <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">
-                        ${isPreviewing ? '✕ Снять' : '👁 Примерить'}
-                      </button>
-                      ${isOwned
-                        ? '<button type="button" class="btn-soft small" data-act="buy">Применить</button>'
-                        : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`
-                      }
-                    `
-                  }
+                  <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">
+                    ${isPreviewing ? '✕ Снять' : '👁 Примерить'}
+                  </button>
+                  <button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>
                 </div>
               </div>
             `;
@@ -16059,21 +16114,17 @@
             const buyBtn = card.querySelector('[data-act="buy"]');
             if (buyBtn) {
               buyBtn.addEventListener('click', () => {
-                if (!isOwned) {
-                  const curPrice = getDecorPrice(item.price);
-                  if (state.coins < curPrice) return;
-                  state.coins -= curPrice;
-                  if (!state.decor.owned.includes(key)) state.decor.owned.push(key);
-                  addXp(12);
-                  SFX.sunburst();
-                  showToast(decorField === 'wallTheme'
-                    ? `🛍 Куплено: ${item.name}! Перенесено в меню света сверху ☀️ (+12 XP)`
-                    : `🛍 Куплено и установлено: ${item.name}! (+12 XP)`);
-                } else {
-                  SFX.plant();
-                  showToast(`✨ Применено: ${item.name}`);
-                }
+                const curPrice = getDecorPrice(item.price);
+                if (state.coins < curPrice) return;
+                state.coins -= curPrice;
+                if (!state.decor.owned.includes(key)) state.decor.owned.push(key);
+                addXp(12);
+                SFX.sunburst();
+                showToast(decorField === 'wallTheme'
+                  ? `🛍 Куплено: ${item.name}! Перенесено в меню света сверху ☀️ (+12 XP)`
+                  : `🛍 Куплено и установлено: ${item.name}! Перенесено в «Мебель» (+12 XP)`);
                 onEquip(item.id);
+                if (decorField === 'tableStyle') syncGreenhouseTableclothSandbox(item.id);
                 if (decorField === 'wallTheme') syncRoomVisitors();
                 if (shopPreview && shopPreview.room === 'greenhouse' && shopPreview[decorField] !== undefined) {
                   delete shopPreview[decorField];
@@ -16090,56 +16141,51 @@
             }
             drawerBodyEl.appendChild(card);
           });
+          return visibleItems.length;
         };
 
         const renderGhPropsList = (title, list) => {
-          if (!list || list.length === 0) return;
+          const visibleItems = (list || []).filter((item) => {
+            const key = `prop:${item.id}`;
+            const isOwned = ownedSet.has(key);
+            if (isOwned) return false;
+            if (item.merchantOnly) return false;
+            if (item.chestOnly && !isDecorItemUnlocked(item, `greenhouse:prop:${item.id}`)) return false;
+            return true;
+          });
+          if (visibleItems.length === 0) return 0;
           const h = document.createElement('div');
           h.className = 'shop-section-title';
           h.textContent = title;
           drawerBodyEl.appendChild(h);
-          list.forEach((item) => {
+          visibleItems.forEach((item) => {
             const key = `prop:${item.id}`;
-            const isOwned = ownedSet.has(key);
-            if (item.merchantOnly && !isOwned) return;
-            if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, `greenhouse:prop:${item.id}`)) return;
-            const isActive = (state.decor.activeProps || []).includes(item.id);
             const isPreviewing = isShopPreviewActive() && shopPreview.room === 'greenhouse' && (
               (shopPreview.propsAdd || []).includes(item.id) || (shopPreview.propsRemove || []).includes(item.id)
             );
             const price = getDecorPrice(item.price);
-            const canBuy = !isOwned && state.coins >= price;
+            const canBuy = state.coins >= price;
             const card = document.createElement('div');
-            card.className = `item-card${isPreviewing ? ' previewing-card' : isActive ? ' equipped-card' : ''}`;
+            card.className = `item-card${isPreviewing ? ' previewing-card' : ''}`;
             card.innerHTML = `
               <div class="item-thumb"><img src="${item.img}" alt="${item.name}" /></div>
               <div class="item-meta">
-                <div class="item-title">${item.name} ${item.merchantOnly ? '<span class="merchant-exclusive-tag">🧳 Торговец</span>' : ''} ${item.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isActive ? '<span class="tag-chip veg">Стоит</span>' : ''}</div>
+                <div class="item-title">${item.name} ${item.merchantOnly ? '<span class="merchant-exclusive-tag">🧳 Торговец</span>' : ''} ${item.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : ''}</div>
                 <div class="item-desc">${item.desc}</div>
                 <div class="item-actions">
                   <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
-                  ${isOwned
-                    ? `<button type="button" class="btn-soft small" data-act="buy">${isActive ? 'Убрать' : 'Поставить'}</button>`
-                    : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
+                  <button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>
                 </div>
               </div>
             `;
             card.querySelector('[data-act="preview"]').addEventListener('click', () => toggleShopPreviewProp(item.id, 'greenhouse'));
             card.querySelector('[data-act="buy"]').addEventListener('click', () => {
-              if (!isOwned) {
-                const curPrice = getDecorPrice(item.price);
-                if (state.coins < curPrice) return;
-                state.coins -= curPrice;
-                if (!state.decor.owned.includes(key)) state.decor.owned.push(key);
-                if (!state.decor.activeProps.includes(item.id)) state.decor.activeProps.push(item.id);
-                addXp(12); SFX.sunburst(); showToast(`🌷 Поставлено: ${item.name}! (+12 XP)`);
-              } else if (isActive) {
-                state.decor.activeProps = state.decor.activeProps.filter((x) => x !== item.id);
-                SFX.plant();
-              } else {
-                state.decor.activeProps.push(item.id);
-                SFX.plant();
-              }
+              const curPrice = getDecorPrice(item.price);
+              if (state.coins < curPrice) return;
+              state.coins -= curPrice;
+              if (!state.decor.owned.includes(key)) state.decor.owned.push(key);
+              if (!state.decor.activeProps.includes(item.id)) state.decor.activeProps.push(item.id);
+              addXp(12); SFX.sunburst(); showToast(`🌷 Поставлено: ${item.name}! Перенесено в «Мебель» (+12 XP)`);
               if (shopPreview && shopPreview.room === 'greenhouse') {
                 shopPreview.propsAdd = (shopPreview.propsAdd || []).filter((x) => x !== item.id);
                 shopPreview.propsRemove = (shopPreview.propsRemove || []).filter((x) => x !== item.id);
@@ -16149,22 +16195,27 @@
             });
             drawerBodyEl.appendChild(card);
           });
+          return visibleItems.length;
         };
 
+        let shownCount = 0;
         if (activeShopTab === 'walls') {
-          renderSingleSelectSection('Декор под крышей и у окон', SHOP_CATALOG.outdoor.filter((it) => !isXmasItem(it)), 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
+          shownCount += renderSingleSelectSection('Декор под крышей и у окон', SHOP_CATALOG.outdoor.filter((it) => !isXmasItem(it)), 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
         } else if (activeShopTab === 'table') {
-          renderSingleSelectSection('Скатерть на стол', SHOP_CATALOG.table.filter((it) => !isXmasItem(it)), 'table', 'tableStyle', state.decor.tableStyle, (id) => { state.decor.tableStyle = id; });
-          renderSingleSelectSection('Стиль горшков и блюдец', SHOP_CATALOG.pots, 'pots', 'potStyle', state.decor.potStyle, (id) => { state.decor.potStyle = id; });
+          shownCount += renderSingleSelectSection('Скатерть на стол', SHOP_CATALOG.table.filter((it) => !isXmasItem(it)), 'table', 'tableStyle', state.decor.tableStyle, (id) => { state.decor.tableStyle = id; });
+          shownCount += renderSingleSelectSection('Стиль горшков и блюдец', SHOP_CATALOG.pots, 'pots', 'potStyle', state.decor.potStyle, (id) => { state.decor.potStyle = id; });
         } else if (activeShopTab === 'decor') {
-          renderSingleSelectSection('Лейка на тумбе', SHOP_CATALOG.wateringCan, 'can', 'wateringCanSkin', state.decor.wateringCanSkin, (id) => { state.decor.wateringCanSkin = id; });
-          renderGhPropsList('Уютные вещи и кошачий декор', SHOP_CATALOG.props.filter((it) => !isXmasItem(it)));
+          shownCount += renderSingleSelectSection('Лейка на тумбе', SHOP_CATALOG.wateringCan, 'can', 'wateringCanSkin', state.decor.wateringCanSkin, (id) => { state.decor.wateringCanSkin = id; });
+          shownCount += renderGhPropsList('Уютные вещи и кошачий декор', SHOP_CATALOG.props.filter((it) => !isXmasItem(it)));
         } else if (activeShopTab === 'xmas') {
-          renderSingleSelectSection('🎄 Новогодняя арка под крышу', SHOP_CATALOG.outdoor.filter((it) => isXmasItem(it) || it.id === 'none'), 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
-          renderSingleSelectSection('🎄 Новогодняя скатерть', SHOP_CATALOG.table.filter((it) => isXmasItem(it) || it.id === 'oak'), 'table', 'tableStyle', state.decor.tableStyle, (id) => { state.decor.tableStyle = id; });
-          renderGhPropsList('🎄 Новогодние украшения оранжереи', SHOP_CATALOG.props.filter((it) => isXmasItem(it)));
+          shownCount += renderSingleSelectSection('🎄 Новогодняя арка под крышу', SHOP_CATALOG.outdoor.filter((it) => isXmasItem(it) || it.id === 'none'), 'outdoor', 'outdoorDecor', state.decor.outdoorDecor, (id) => { state.decor.outdoorDecor = id; });
+          shownCount += renderSingleSelectSection('🎄 Новогодняя скатерть', SHOP_CATALOG.table.filter((it) => isXmasItem(it) || it.id === 'oak'), 'table', 'tableStyle', state.decor.tableStyle, (id) => { state.decor.tableStyle = id; });
+          shownCount += renderGhPropsList('🎄 Новогодние украшения оранжереи', SHOP_CATALOG.props.filter((it) => isXmasItem(it)));
+          if (shownCount === 0) appendShopAllOwnedNote();
           appendHolidayChestNote('greenhouse');
+          return;
         }
+        if (shownCount === 0) appendShopAllOwnedNote();
         return;
       }
 
@@ -16199,37 +16250,37 @@
       drawerBodyEl.appendChild(rTabBar);
 
       if (curSub === 'styles' && rCat.styles) {
+        const unownedStyles = rCat.styles.filter((item) => {
+          const key = `${room}:style:${item.id}`;
+          return !(item.price === 0 || rOwned.has(key));
+        });
+        if (unownedStyles.length === 0) {
+          appendShopAllOwnedNote();
+          return;
+        }
         const hSt = document.createElement('div');
         hSt.className = 'shop-section-title';
         hSt.textContent = `✨ ${rCat.styleLabel} (можно примерять!)`;
         drawerBodyEl.appendChild(hSt);
 
-        rCat.styles.forEach((item) => {
+        unownedStyles.forEach((item) => {
           const key = `${room}:style:${item.id}`;
-          const isOwned = item.price === 0 || rOwned.has(key);
-          const isEquipped = (rState.style || rCat.styles[0].id) === item.id;
           const isPreviewing = isShopPreviewActive() && shopPreview.room === room && shopPreview.roomStyle === item.id;
           const price = getDecorPrice(item.price);
-          const canBuy = !isOwned && state.coins >= price;
+          const canBuy = state.coins >= price;
           const card = document.createElement('div');
-          card.className = `item-card${isPreviewing ? ' previewing-card' : isEquipped ? ' equipped-card' : ''}`;
+          card.className = `item-card${isPreviewing ? ' previewing-card' : ''}`;
           const thumbHtml = item.img
             ? `<div class="item-thumb"><img src="${item.img}" alt="${item.name}" /></div>`
             : `<div class="swatch-thumb" style="background:${item.swatch}">${item.icon}</div>`;
           card.innerHTML = `
             ${thumbHtml}
             <div class="item-meta">
-              <div class="item-title">${item.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isEquipped ? '<span class="tag-chip veg">Активно</span>' : ''}</div>
+              <div class="item-title">${item.name} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : ''}</div>
               <div class="item-desc">${item.desc}</div>
               <div class="item-actions">
-                ${isEquipped && !isPreviewing
-                  ? '<span class="item-desc">✨ Уже используется</span>'
-                  : `
-                    <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
-                    ${isOwned
-                      ? '<button type="button" class="btn-soft small" data-act="buy">Выбрать</button>'
-                      : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
-                  `}
+                <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
+                <button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>
               </div>
             </div>
           `;
@@ -16238,13 +16289,11 @@
           const bBtn = card.querySelector('[data-act="buy"]');
           if (bBtn) {
             bBtn.addEventListener('click', () => {
-              if (!isOwned) {
-                const curPrice = getDecorPrice(item.price);
-                if (state.coins < curPrice) return;
-                state.coins -= curPrice;
-                state.roomDecor.owned.push(key);
-                addXp(14); SFX.sunburst(); showToast(`🛍 Куплено: ${item.name}!`);
-              } else { SFX.plant(); }
+              const curPrice = getDecorPrice(item.price);
+              if (state.coins < curPrice) return;
+              state.coins -= curPrice;
+              if (!state.roomDecor.owned.includes(key)) state.roomDecor.owned.push(key);
+              addXp(14); SFX.sunburst(); showToast(`🛍 Куплено: ${item.name}! Перенесено в «Мебель» (+14 XP)`);
               state.roomDecor[room].style = item.id;
               if (shopPreview && shopPreview.room === room && shopPreview.roomStyle !== undefined) {
                 delete shopPreview.roomStyle;
@@ -16258,8 +16307,16 @@
         return;
       }
 
-      // Render either regular Decor props OR New Year Holiday props
-      const showProps = curSub === 'xmas' ? xmasProps : regularProps;
+      // Render only unowned regular Decor props OR New Year Holiday props
+      const showProps = (curSub === 'xmas' ? xmasProps : regularProps).filter((item) => {
+        const key = `${room}:prop:${item.id}`;
+        if (rOwned.has(key)) return false;
+        if (item.merchantOnly) return false;
+        // The same rail is already free among the kitchen furniture
+        if (item.id === 'herb_bundle') return false;
+        if (item.chestOnly && !isDecorItemUnlocked(item, key)) return false;
+        return true;
+      });
       if (showProps.length > 0) {
         const hPr = document.createElement('div');
         hPr.className = 'shop-section-title';
@@ -16268,52 +16325,35 @@
 
         showProps.forEach((item) => {
           const key = `${room}:prop:${item.id}`;
-          const isOwned = rOwned.has(key);
-          if (item.merchantOnly && !isOwned) return;
-          // The same rail is already free among the kitchen furniture
-          if (item.id === 'herb_bundle' && !isOwned) return;
-          if (item.chestOnly && !isOwned && !isDecorItemUnlocked(item, key)) return;
-          const list = state.roomDecor?.[room]?.activeProps || [];
-          const isActive = list.includes(item.id);
           const isPreviewing = isShopPreviewActive() && shopPreview.room === room && (
             (shopPreview.propsAdd || []).includes(item.id) || (shopPreview.propsRemove || []).includes(item.id)
           );
           const price = getDecorPrice(item.price);
-          const canBuy = !isOwned && state.coins >= price;
+          const canBuy = state.coins >= price;
           const thumbHtml = item.img
             ? `<div class="item-thumb"><img src="${item.img}" alt="${item.name}" /></div>`
             : `<div class="swatch-thumb" style="background:${item.swatch}">${item.icon}</div>`;
           const card = document.createElement('div');
-          card.className = `item-card${isPreviewing ? ' previewing-card' : isActive ? ' equipped-card' : ''}`;
+          card.className = `item-card${isPreviewing ? ' previewing-card' : ''}`;
           card.innerHTML = `
             ${thumbHtml}
             <div class="item-meta">
-              <div class="item-title">${item.name} ${item.merchantOnly ? '<span class="merchant-exclusive-tag">🧳 Торговец</span>' : ''} ${item.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : isActive ? '<span class="tag-chip veg">Стоит</span>' : ''}</div>
+              <div class="item-title">${item.name} ${item.merchantOnly ? '<span class="merchant-exclusive-tag">🧳 Торговец</span>' : ''} ${item.chestOnly ? '<span class="tag-chip">Из сундука ✨</span>' : ''} ${isPreviewing ? '<span class="tag-chip">Примерка 👁</span>' : ''}</div>
               <div class="item-desc">${item.desc}</div>
               <div class="item-actions">
                 <button type="button" class="btn-soft small btn-preview ${isPreviewing ? 'active' : ''}" data-act="preview">${isPreviewing ? '✕ Снять' : '👁 Примерить'}</button>
-                ${isOwned
-                  ? `<button type="button" class="btn-soft small" data-act="buy">${isActive ? 'Убрать' : 'Поставить'}</button>`
-                  : `<button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>`}
+                <button type="button" class="btn-soft small" data-act="buy" ${canBuy ? '' : 'disabled'}>Купить · ${price} 🪙</button>
               </div>
             </div>
           `;
           card.querySelector('[data-act="preview"]').addEventListener('click', () => toggleShopPreviewProp(item.id, room));
           card.querySelector('[data-act="buy"]').addEventListener('click', () => {
-            if (!isOwned) {
-              const curPrice = getDecorPrice(item.price);
-              if (state.coins < curPrice) return;
-              state.coins -= curPrice;
-              state.roomDecor.owned.push(key);
-              if (!state.roomDecor[room].activeProps.includes(item.id)) state.roomDecor[room].activeProps.push(item.id);
-              addXp(12); SFX.sunburst(); showToast(`🌷 Поставлено: ${item.name}!`);
-            } else if (isActive) {
-              state.roomDecor[room].activeProps = state.roomDecor[room].activeProps.filter((x) => x !== item.id);
-              SFX.plant();
-            } else {
-              state.roomDecor[room].activeProps.push(item.id);
-              SFX.plant();
-            }
+            const curPrice = getDecorPrice(item.price);
+            if (state.coins < curPrice) return;
+            state.coins -= curPrice;
+            if (!state.roomDecor.owned.includes(key)) state.roomDecor.owned.push(key);
+            if (!state.roomDecor[room].activeProps.includes(item.id)) state.roomDecor[room].activeProps.push(item.id);
+            addXp(12); SFX.sunburst(); showToast(`🌷 Поставлено: ${item.name}! Перенесено в «Мебель» (+12 XP)`);
             if (shopPreview && shopPreview.room === room) {
               shopPreview.propsAdd = (shopPreview.propsAdd || []).filter((x) => x !== item.id);
               shopPreview.propsRemove = (shopPreview.propsRemove || []).filter((x) => x !== item.id);
@@ -16323,6 +16363,8 @@
           });
           drawerBodyEl.appendChild(card);
         });
+      } else {
+        appendShopAllOwnedNote();
       }
       if (curSub === 'xmas') appendHolidayChestNote(room);
       return;
@@ -16853,13 +16895,13 @@
       const zoneNames = { greenhouse: 'Оранжерея', ogorod: 'Огород', kitchen: 'Кухня', cafe: 'Кафешка', study: 'Учебная' };
       drawerTitleEl.textContent = `🛋 Расстановка · ${zoneNames[zone] || zone}`;
 
-      renderSidePanelTabs(layoutDrawerTab);
+      renderSidePanelTabs('furniture');
       const placedIds = ensureRoomSandbox(zone);
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
       intro.textContent = placedIds.length === 0
-        ? 'Комната сейчас абсолютно пустая — нажимай на мебель, посуду и декор ниже, чтобы ставить их и перетаскивать куда угодно!'
-        : 'Нажимай на карточки ниже, чтобы поставить или убрать вещь. Любую вещь (и даже героиню с котиками!) тяни прямо по комнате, отражай, поворачивай и меняй размер!';
+        ? 'Здесь всё твоё и купленное! Комната сейчас пустая — нажимай на карточки ниже, чтобы ставить вещи и двигать куда угодно!'
+        : 'Здесь всё твоё и купленное. Нажимай, чтобы поставить или убрать, а двигать, поворачивать и менять размер можно прямо в комнате!';
       drawerBodyEl.appendChild(intro);
 
       // Quick actions bar: Empty Bare Room / Starter Preset / Reset Positions
@@ -16908,17 +16950,10 @@
             name: t.name,
             img: t.img,
             icon: t.icon || '🧺',
-            isOn: () => (d.table || 'oak') === t.id,
+            isOn: () => (d.tableStyle || 'oak') === t.id,
             onClick: () => {
-              d.table = t.id;
-              // Sync sandbox table cloth visibility cleanly too
-              const clothIds = { gingham: 'gh_cloth_gingham', mint_lace: 'gh_cloth_mint', xmas_tartan: 'gh_cloth_xmas' };
-              const box = ensureRoomSandbox('greenhouse');
-              ['gh_cloth_gingham', 'gh_cloth_mint', 'gh_cloth_xmas'].forEach((cid) => {
-                const ci = box.indexOf(cid);
-                if (ci >= 0) box.splice(ci, 1);
-              });
-              if (clothIds[t.id] && !box.includes(clothIds[t.id])) box.push(clothIds[t.id]);
+              d.tableStyle = t.id;
+              syncGreenhouseTableclothSandbox(t.id);
               SFX.plant(); renderDecor('greenhouse'); renderPlanters(); renderDrawerContent(); saveState();
             }
           });
@@ -16929,9 +16964,9 @@
             name: p.name,
             img: p.img,
             icon: p.icon || '🪴',
-            isOn: () => (d.potSkin || 'classic') === p.id,
+            isOn: () => (d.potStyle || 'classic') === p.id,
             onClick: () => {
-              d.potSkin = p.id;
+              d.potStyle = p.id;
               SFX.plant(); renderDecor('greenhouse'); renderPlanters(); renderDrawerContent(); saveState();
             }
           });
@@ -17045,62 +17080,55 @@
         drawerBodyEl.appendChild(grid);
       };
 
-      if (layoutDrawerTab === 'furniture') {
-        const catTitle = document.createElement('div');
-        catTitle.className = 'shop-section-title';
-        catTitle.textContent = '🐾 Места котиков';
-        drawerBodyEl.appendChild(catTitle);
-        const catPlaces = document.createElement('div');
-        catPlaces.className = 'cat-place-list';
-        for (let place = 1; place <= MAX_CATS_PER_ROOM; place += 1) {
-          const row = document.createElement('label');
-          row.className = 'cat-place-row';
-          row.innerHTML = `<span>Место ${place}</span><select>${getCatPlaceOptionsHtml(zone, place)}</select>`;
-          const select = row.querySelector('select');
-          select.addEventListener('change', () => pinCatToPlace(zone, place, select.value || null));
-          catPlaces.appendChild(row);
-        }
-        drawerBodyEl.appendChild(catPlaces);
+      // Unified «Мебель» view: ALL free furniture/props + ALL owned servings & shop decor in one place
+      const catTitle = document.createElement('div');
+      catTitle.className = 'shop-section-title';
+      catTitle.textContent = '🐾 Места котиков';
+      drawerBodyEl.appendChild(catTitle);
+      const catPlaces = document.createElement('div');
+      catPlaces.className = 'cat-place-list';
+      for (let place = 1; place <= MAX_CATS_PER_ROOM; place += 1) {
+        const row = document.createElement('label');
+        row.className = 'cat-place-row';
+        row.innerHTML = `<span>Место ${place}</span><select>${getCatPlaceOptionsHtml(zone, place)}</select>`;
+        const select = row.querySelector('select');
+        select.addEventListener('change', () => pinCatToPlace(zone, place, select.value || null));
+        catPlaces.appendChild(row);
+      }
+      drawerBodyEl.appendChild(catPlaces);
 
-        // Copies of the same piece share one card with a counter; tablecloths live in the second tab only
-        const sbList = (FLAT_SANDBOX_CATALOG[zone] || []).filter((x) => !x.id.startsWith('gh_cloth_'));
-        const toCards = (group) => {
-          const byImg = new Map();
-          sbList.filter((x) => x.group === group).forEach((x) => byImg.set(x.img, [...(byImg.get(x.img) || []), x]));
-          return [...byImg.values()].map((copies) => {
-            const placed = copies.filter((x) => isSandboxPlaced(zone, x.id));
-            const next = copies.find((x) => !isSandboxPlaced(zone, x.id));
-            const single = copies.length === 1;
-            return {
-              name: single ? copies[0].name : copies[0].name.replace(/\s*\d+$/, ''),
-              img: copies[0].img,
-              isOn: () => placed.length > 0,
-              count: single ? null : `${placed.length}/${getSandboxCopyLimit(copies[0].id, copies.length)}`,
-              onClick: () => {
-                if (single) toggleSandboxItem(zone, copies[0].id);
-                else if (next) toggleSandboxItem(zone, next.id);
-              },
-              onMinus: !single && placed.length > 0 ? () => toggleSandboxItem(zone, placed[placed.length - 1].id) : null
-            };
-          });
-        };
-        renderSandboxGrid('🪑 Мебель комнаты', toCards('furn'));
-        renderSandboxGrid('🏺 Посуда, стаканы и мелочи', toCards('prop'));
-      } else {
-        if (servingCards.length > 0) {
-          const srvTitle = zone === 'greenhouse'
-            ? '🪴 Скатерти, горшки и лейки'
-            : (zone === 'kitchen' ? '🍳 Сервировка и посуда' : '🎀 Сервировка столиков');
-          renderSandboxGrid(srvTitle, servingCards);
-        }
-        if (ownedDecorCards.length > 0) {
-          renderSandboxGrid('✨ Купленные украшения и декор', ownedDecorCards);
-        } else if (servingCards.length === 0) {
-          const emptyNote = document.createElement('p');
-          emptyNote.className = 'drawer-intro';
-          emptyNote.textContent = 'Пока нет купленных украшений для этой комнаты — загляни во вкладку «Магазин»!';
-          drawerBodyEl.appendChild(emptyNote);
-        }
+      // Copies of the same piece share one card with a counter; tablecloths live with the rest of serving styles
+      const sbList = (FLAT_SANDBOX_CATALOG[zone] || []).filter((x) => !x.id.startsWith('gh_cloth_'));
+      const toCards = (group) => {
+        const byImg = new Map();
+        sbList.filter((x) => x.group === group).forEach((x) => byImg.set(x.img, [...(byImg.get(x.img) || []), x]));
+        return [...byImg.values()].map((copies) => {
+          const placed = copies.filter((x) => isSandboxPlaced(zone, x.id));
+          const next = copies.find((x) => !isSandboxPlaced(zone, x.id));
+          const single = copies.length === 1;
+          return {
+            name: single ? copies[0].name : copies[0].name.replace(/\s*\d+$/, ''),
+            img: copies[0].img,
+            isOn: () => placed.length > 0,
+            count: single ? null : `${placed.length}/${getSandboxCopyLimit(copies[0].id, copies.length)}`,
+            onClick: () => {
+              if (single) toggleSandboxItem(zone, copies[0].id);
+              else if (next) toggleSandboxItem(zone, next.id);
+            },
+            onMinus: !single && placed.length > 0 ? () => toggleSandboxItem(zone, placed[placed.length - 1].id) : null
+          };
+        });
+      };
+      renderSandboxGrid('🪑 Мебель комнаты', toCards('furn'));
+      renderSandboxGrid('🏺 Посуда, стаканы и мелочи', toCards('prop'));
+      if (servingCards.length > 0) {
+        const srvTitle = zone === 'greenhouse'
+          ? '🪴 Скатерти, горшки и лейки'
+          : (zone === 'kitchen' ? '🍳 Сервировка и посуда' : '🎀 Сервировка столиков');
+        renderSandboxGrid(srvTitle, servingCards);
+      }
+      if (ownedDecorCards.length > 0) {
+        renderSandboxGrid('✨ Купленные украшения и декор', ownedDecorCards);
       }
 
       return;
