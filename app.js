@@ -2870,6 +2870,7 @@
       minLevel: 15,
       tipBonus: 0,
       size: 0.8,
+      standSize: 0.7,
       img: './assets/guest-yuna.png?v=201',
       fullImg: './assets/guest-yuna-full.png?v=201',
       seatedImg: './assets/guest-yuna-seated.png?v=201',
@@ -12482,66 +12483,16 @@
         { key: 'meat',  wing: 'right', label: 'Мясо',         sub: 'фермерское',     style: 'left:87%;bottom:16%;width:12.5%;height:25%;' }
       ];
 
-      // Kind resident vendors standing cleanly BEHIND the illustrated counters (real foreground mask, zero ghost fade!)
-      const VENDORS = [
-        {
-          id: 'granny',
-          name: 'Бабушка Нина',
-          wing: 'left',
-          img: './assets/market/vendor-granny.png?v=239',
-          style: 'left:13.2%;bottom:28.0%;height:39.0%;',
-          quotes: [
-            'Свеженькое утреннее молочко, милая! Бери для пудинга котикам и омлета!',
-            'Курочки сегодня порадовали — яйца ещё тёплые, с самой фермы!',
-            'Заглядывай почаще, солнышко — я всегда приберегу для тебя самое нежное!'
-          ]
-        },
-        {
-          id: 'grandpa',
-          name: 'Дедушка Фёдор',
-          wing: 'right',
-          img: './assets/market/vendor-grandpa.png?v=239',
-          style: 'left:85.8%;bottom:30.0%;height:38.0%;',
-          quotes: [
-            'Свежайший лосось со льда — котики в твоём кафе от него без ума!',
-            'Заглядывай за лучшим мясом, заверну аккуратно с веточкой розмарина!',
-            'Рад тебя видеть, хозяйка! Приходи за уловом и добрым словом!'
-          ]
-        }
-      ];
-      VENDORS.forEach((v) => {
-        const el = document.createElement('button');
-        el.type = 'button';
-        el.className = `market-vendor-sprite wing-${v.wing}`;
-        el.style.cssText = v.style;
-        el.title = `${v.name} — нажми, чтобы поздороваться`;
-        el.innerHTML = `<img src="${v.img}" alt="${escapeHtml(v.name)}" draggable="false" />`;
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (isArranging()) return;
-          const q = v.quotes[Math.floor(Math.random() * v.quotes.length)];
-          SFX.plant();
-          showToast(`💬 ${v.name}: «${q}»`);
-        });
-        roomLayerEl.appendChild(el);
-      });
-      // Pixel-exact foreground counter overlays from shell-market.jpg so vendors truly stand behind the goods & wood!
-      ['left', 'right'].forEach((side) => {
-        const mask = document.createElement('div');
-        mask.className = `market-counter-mask is-${side}`;
-        mask.setAttribute('aria-hidden', 'true');
-        roomLayerEl.appendChild(mask);
-      });
-
       // Occasional strolling Café guests shopping on the market square (STRICTLY already-unlocked guests — zero spoilers!)
       const seatedNowIds = new Set((state.cafe?.seats || []).filter(Boolean).map((s) => s.guestId));
       const freeShoppers = getUnlockedGuests().filter((g) => g.fullImg && !seatedNowIds.has(g.id));
       if (freeShoppers.length > 0) {
         const rotBucket = Math.floor(Date.now() / (20 * 60 * 1000));
         const pickCount = Math.min(2, freeShoppers.length);
+        const MARKET_ADULT_HEIGHT = 40;
         const shopperSlots = [
-          { style: 'left:36.5%;bottom:11.5%;height:43.0%;' },
-          { style: 'left:63.0%;bottom:12.0%;height:42.0%;' }
+          { left: 36.5, bottom: 13 },
+          { left: 62.5, bottom: 13.5 }
         ];
         const chosen = [];
         for (let i = 0; i < pickCount; i += 1) {
@@ -12552,14 +12503,15 @@
           'Выбираю свежее молоко и ягоды — потом обязательно загляну в твоё кафе!',
           'Какой сегодня чудесный утренний рынок! Пахнет травами и выпечкой.',
           'Беру немного продуктов домой. Надеюсь, скоро увидимся за столиком!',
-          'Какая добрая бабулька за молочным прилавком — и рыба у дедушки свежая!'
+          'Сыр сегодня особенно хорош — возьму кусочек к чаю!'
         ];
         chosen.forEach((g, idx) => {
           const sp = shopperSlots[idx];
           if (!sp) return;
           const gEl = document.createElement('div');
           gEl.className = 'market-shopper-guest';
-          gEl.style.cssText = sp.style;
+          // Per-guest standing scale, so children stay child-sized next to adults
+          gEl.style.cssText = `left:${sp.left}%;bottom:${sp.bottom}%;height:${(MARKET_ADULT_HEIGHT * (g.standSize || g.size || 1)).toFixed(2)}%;`;
           gEl.title = `${g.name} за покупками`;
           gEl.innerHTML = `
             <div class="standing-guest-shadow" aria-hidden="true"></div>
@@ -12798,7 +12750,7 @@
         wrap.className = 'cafe-guest-spot bouquet-standing-guest';
         wrap.style.left = '38.5%';
         wrap.style.bottom = '11.5%';
-        wrap.style.width = '13.2%';
+        wrap.style.width = `${(13.2 * (guest.standSize || guest.size || 1)).toFixed(2)}%`;
         wrap.innerHTML = `
           <div class="cafe-order-bubble ${hasB ? 'ready-order' : ''}">
             <div class="cafe-order-top">
