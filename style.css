@@ -3596,6 +3596,8 @@ html, body {
   border-radius: 14px;
   background: linear-gradient(135deg, #fbf4e9, #f9e9ea);
   display: grid;
+  /* A fixed row keeps tall pictures inside the tile instead of cropping their bottom */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   flex-shrink: 0;
   overflow: hidden;

@@ -1320,21 +1320,21 @@
     {
       id: 'wateringCan',
       name: 'Латунная лейка',
-      icon: '🚿',
+      img: './assets/upgrades/can.png?v=248',
       desc: 'Каждый полив из лейки ускоряет рост ещё на 2% за уровень.',
       effect: (lvl) => `+${8 + lvl * 2}% роста за полив`
     },
     {
       id: 'sunGlass',
       name: 'Солнечное стекло',
-      icon: '🪟',
+      img: './assets/upgrades/sunglass.png?v=248',
       desc: 'Продлевает «Темп ×2» после задачи на 4 мин и даёт +6% света за сданную учёбу за каждый уровень.',
       effect: (lvl) => `+${lvl * 4} мин · +${lvl * 6}% света`
     },
     {
       id: 'richSoil',
       name: 'Плодородная почва',
-      icon: '🪴',
+      img: './assets/upgrades/soil.png?v=248',
       desc: 'Шанс собрать двойной урожай с горшков и грядок: +8% за уровень.',
       effect: (lvl) => `шанс ${lvl * 8}%`
     },
