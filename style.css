@@ -9355,6 +9355,11 @@ html, body {
   border: 1px solid rgba(214, 118, 96, 0.45);
 }
 
+.cafe-order-dod-tag.is-fav {
+  background: #ffe3ea;
+  color: #9c3553;
+}
+
 /* v159: Chest Odds Collapsible Table & Jackpot Reveal Emblems */
 .chest-odds-details {
   margin-top: 8px;

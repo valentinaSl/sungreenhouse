@@ -11945,6 +11945,18 @@
       .map((r) => r.id);
   }
 
+  const FAV_DISH_COIN_BONUS = 0.20;
+
+  function isFavDish(guest, dishId) {
+    return (guest.favDishes || []).includes(dishId);
+  }
+
+  // Any available dish can be ordered; the guest's favourites are twice as likely
+  function pickGuestDish(guest, dishIds) {
+    const weighted = dishIds.flatMap((id) => (isFavDish(guest, id) ? [id, id] : [id]));
+    return weighted[Math.floor(Math.random() * weighted.length)];
+  }
+
   function getAvailableBouquetIdsForGuests() {
     return Object.values(BOUQUET_RECIPES)
       .filter((r) => isBouquetUnlocked(r.id))
@@ -12294,18 +12306,16 @@
         );
         const gPool = unlockedGuests.filter((g) => !seatedIds.has(g.id));
         const chosen = pickCafeGuest(gPool.length > 0 ? gPool : unlockedGuests);
-        const favAvail = (chosen.favDishes || []).filter((id) => availDishes.includes(id));
-        const basePool = favAvail.length > 0 ? favAvail : availDishes;
         const dodToday = getTodayDishOfDayId(now);
         // Dish of the Day is ordered often, even when its ingredients still have to be grown;
         // only one guest at a time waits for it, so the other tables stay varied
         const dodWaiting = state.cafe.seats.some((s) => s && s.phase === 'ordering' && s.orderId === dodToday);
         // Until it has been served today, the next free guest always asks for it
         const dodChance = dodWaiting ? 0 : !state.cafe.dishOfDay?.served ? 1 : (state.dishes[dodToday] || 0) > 0 ? 0.6 : 0.4;
-        const plainPool = basePool.filter((id) => id !== dodToday);
+        const plainPool = availDishes.filter((id) => id !== dodToday);
         const dishId = isDishUnlocked(dodToday) && (Math.random() < dodChance || plainPool.length === 0)
           ? dodToday
-          : (plainPool.length > 0 ? plainPool : basePool)[Math.floor(Math.random() * (plainPool.length || basePool.length))];
+          : pickGuestDish(chosen, plainPool.length > 0 ? plainPool : availDishes);
         state.cafe.seats[i] = { guestId: chosen.id, orderKind: 'dish', orderId: dishId, phase: 'ordering', progress: 0, payout: 0 };
         spawnedCount += 1;
       }
@@ -12423,13 +12433,15 @@
         ? (1 + themeNow.teaBonus)
         : 1.0;
     const mpMult = servedMasterpiece ? 1.50 : 1.0;
+    const isFav = isFavDish(guest, seat.orderId);
+    const favMult = isFav ? 1 + FAV_DISH_COIN_BONUS : 1.0;
 
     const friendLvl = state.cafe.friendship[guest.id] || 0;
     const friendMult = 1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0);
     const vaseMult = getCafeTipMultiplier();
     const perks = getLevelPerks(state.level);
     const quizMult = getQuizCoinMultiplier();
-    const payout = Math.round(info.baseCoins * 1.25 * friendMult * vaseMult * (1 + perks.coinBonus) * quizMult * dodMult * themeStationMult * mpMult);
+    const payout = Math.round(info.baseCoins * 1.25 * friendMult * vaseMult * (1 + perks.coinBonus) * quizMult * dodMult * themeStationMult * mpMult * favMult);
 
     // Guest now sits and enjoys eating (25 min, less with better silverware)
     seat.phase = 'eating';
@@ -12440,6 +12452,7 @@
     if (servedMasterpiece) SFX.sunburst(); else SFX.plant();
     const extraTags = [];
     if (servedMasterpiece) extraTags.push('🌟 шедевр ×1.5');
+    if (isFav) extraTags.push(`♥ любимое блюдо +${Math.round(FAV_DISH_COIN_BONUS * 100)}%`);
     if (isDod && state.cafe.dishOfDay) state.cafe.dishOfDay.served = true;
     if (isDod) advanceDailyTask('dod');
     if (isDod) extraTags.push(`📌 блюдо дня +${Math.round((dodMult - 1) * 100)}%`);
@@ -12482,13 +12495,11 @@
       return;
     }
     const availDishes = getAvailableDishIdsForGuests();
-    const favAvail = (guest.favDishes || []).filter((id) => availDishes.includes(id));
-    const pool = favAvail.length > 0 ? favAvail : availDishes;
-    if (pool.length === 0) {
+    if (availDishes.length === 0) {
       showToast('Пока нет доступных блюд для заказа — загляни на Кухню.');
       return;
     }
-    const orderId = pool[Math.floor(Math.random() * pool.length)];
+    const orderId = pickGuestDish(guest, availDishes);
     state.cafe.seats[freeIdx] = { guestId, orderKind: 'dish', orderId, phase: 'ordering', progress: 0, payout: 0, eatSec: 0 };
     state.cafe.seatCooldowns[freeIdx] = 0;
     state.cafe.invitedDayByGuest[guestId] = today;
@@ -13414,13 +13425,16 @@
                 : 1.0;
             const hasMpEst = getMasterpieceCount(seat.orderId) > 0;
             const mpMultEst = hasMpEst ? 1.50 : 1.0;
-            const estPayout = Math.round(info.baseCoins * 1.25 * (1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0)) * getCafeTipMultiplier() * (1 + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier() * dodMultEst * stMultEst * mpMultEst);
+            const isFavEst = isFavDish(guest, seat.orderId);
+            const favMultEst = isFavEst ? 1 + FAV_DISH_COIN_BONUS : 1.0;
+            const estPayout = Math.round(info.baseCoins * 1.25 * (1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0)) * getCafeTipMultiplier() * (1 + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier() * dodMultEst * stMultEst * mpMultEst * favMultEst);
             const hasItem = info.have > 0;
             if (hasItem) wrap.classList.add('guest-action-ready');
             wrap.innerHTML = `
               <div class="cafe-order-bubble ${hasItem ? 'ready-order' : ''}">
                 <div class="cafe-order-top"><img src="${info.img}" alt="${info.name}" /><span>${info.name}</span></div>
                 ${isDodEst ? '<div class="cafe-order-dod-tag">📌 Блюдо дня +20%</div>' : ''}
+                ${isFavEst ? `<div class="cafe-order-dod-tag is-fav">♥ Любимое блюдо +${Math.round(FAV_DISH_COIN_BONUS * 100)}%</div>` : ''}
                 ${hasMpEst ? '<div class="cafe-order-dod-tag" style="background:#fff2cc;color:#7d480a;">🌟 Подадим шедевр ×1.5</div>' : ''}
                 <div class="cafe-order-reward">+${estPayout} 🪙 · готово: ${info.have}</div>
                 <button type="button" class="btn-soft small ${hasItem ? 'chest-open-btn' : ''}" data-guest-act="${hasItem ? 'serve' : 'go'}">
