@@ -2453,6 +2453,21 @@
       sellCoins: 325,
       xp: 100,
       desc: 'Нежный бархатный крем-суп из сахарного горошка со сливками, хрустящими гренками и веточкой зелени.'
+    },
+    lilyPavlova: {
+      id: 'lilyPavlova',
+      name: 'Павлова с клубникой и ландышем',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff8fa, #f6c4d0 62%, #d87a92 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      season: ['spring', 'tea_party'],
+      img: './assets/dish-lilypavlova.png?v=227',
+      ingredients: { lilyValley: 1, strawberry: 1 },
+      cookSec: 34 * 60,
+      sellCoins: 148,
+      xp: 52,
+      desc: 'Воздушная хрустящая меренга со взбитыми сливками, спелой клубникой и жемчужными цветочками ландыша.'
     }
   };
 
