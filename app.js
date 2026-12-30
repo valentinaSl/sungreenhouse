@@ -12476,20 +12476,20 @@
       }
 
       const STALLS = [
-        { key: 'dairy', wing: 'left',  label: 'Молочная',     sub: 'молоко и сыр',   style: 'left:1%;bottom:24%;width:15%;height:26%;' },
-        { key: 'eggs',  wing: 'left',  label: 'Яйца',         sub: 'свежие с фермы', style: 'left:16%;bottom:28%;width:14%;height:22%;' },
-        { key: 'fish',  wing: 'right', label: 'Рыба',         sub: 'свежий улов',    style: 'left:70%;bottom:24%;width:17%;height:25%;' },
-        { key: 'meat',  wing: 'right', label: 'Мясо',         sub: 'фермерское',     style: 'left:87%;bottom:22%;width:12.5%;height:26%;' }
+        { key: 'dairy', wing: 'left',  label: 'Молочная',     sub: 'молоко и сыр',   style: 'left:1%;bottom:16%;width:15%;height:26%;' },
+        { key: 'eggs',  wing: 'left',  label: 'Яйца',         sub: 'свежие с фермы', style: 'left:16%;bottom:20%;width:14%;height:22%;' },
+        { key: 'fish',  wing: 'right', label: 'Рыба',         sub: 'свежий улов',    style: 'left:70%;bottom:16%;width:17%;height:25%;' },
+        { key: 'meat',  wing: 'right', label: 'Мясо',         sub: 'фермерское',     style: 'left:87%;bottom:16%;width:12.5%;height:25%;' }
       ];
 
-      // Kind resident vendors standing behind the counters (always present in daytime!)
+      // Kind resident vendors standing cleanly BEHIND the illustrated counters (real foreground mask, zero ghost fade!)
       const VENDORS = [
         {
           id: 'granny',
           name: 'Бабушка Нина',
           wing: 'left',
           img: './assets/market/vendor-granny.png?v=239',
-          style: 'left:11.5%;bottom:43.5%;height:27.5%;',
+          style: 'left:13.2%;bottom:28.0%;height:39.0%;',
           quotes: [
             'Свеженькое утреннее молочко, милая! Бери для пудинга котикам и омлета!',
             'Курочки сегодня порадовали — яйца ещё тёплые, с самой фермы!',
@@ -12501,7 +12501,7 @@
           name: 'Дедушка Фёдор',
           wing: 'right',
           img: './assets/market/vendor-grandpa.png?v=239',
-          style: 'left:88.0%;bottom:42.5%;height:28.5%;',
+          style: 'left:85.8%;bottom:30.0%;height:38.0%;',
           quotes: [
             'Свежайший лосось со льда — котики в твоём кафе от него без ума!',
             'Заглядывай за лучшим мясом, заверну аккуратно с веточкой розмарина!',
@@ -12525,6 +12525,13 @@
         });
         roomLayerEl.appendChild(el);
       });
+      // Pixel-exact foreground counter overlays from shell-market.jpg so vendors truly stand behind the goods & wood!
+      ['left', 'right'].forEach((side) => {
+        const mask = document.createElement('div');
+        mask.className = `market-counter-mask is-${side}`;
+        mask.setAttribute('aria-hidden', 'true');
+        roomLayerEl.appendChild(mask);
+      });
 
       // Occasional strolling Café guests shopping on the market square (STRICTLY already-unlocked guests — zero spoilers!)
       const seatedNowIds = new Set((state.cafe?.seats || []).filter(Boolean).map((s) => s.guestId));
@@ -12533,8 +12540,8 @@
         const rotBucket = Math.floor(Date.now() / (20 * 60 * 1000));
         const pickCount = Math.min(2, freeShoppers.length);
         const shopperSlots = [
-          { style: 'left:34.5%;bottom:16.5%;height:31.5%;' },
-          { style: 'left:63.5%;bottom:17.0%;height:30.5%;' }
+          { style: 'left:36.5%;bottom:11.5%;height:43.0%;' },
+          { style: 'left:63.0%;bottom:12.0%;height:42.0%;' }
         ];
         const chosen = [];
         for (let i = 0; i < pickCount; i += 1) {
