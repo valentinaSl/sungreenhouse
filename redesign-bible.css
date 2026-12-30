@@ -5480,7 +5480,7 @@ body.device-phone .study-panel-clock { font-size: 26px; }
   left: 7.5%;
   right: 7.5%;
   bottom: 8.5%;
-  overflow-y: auto;
+  overflow: hidden;
   padding: 4px 8px 8px;
   display: flex;
   flex-direction: column;
@@ -5529,7 +5529,31 @@ body.device-phone .study-panel-clock { font-size: 26px; }
 .market-booklet-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  align-content: start;
   gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(146, 102, 74, 0.45) transparent;
+}
+
+/* Price and buttons share one line, so two rows of goods fit without scrolling */
+.market-sticker-card .item-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.market-sticker-card .item-title,
+.market-sticker-card .item-desc {
+  grid-column: 1 / -1;
+}
+
+.market-sticker-card .market-price-row,
+.market-sticker-card .market-sticker-actions {
+  margin: 4px 0 0;
 }
 
 .market-sticker-card {
