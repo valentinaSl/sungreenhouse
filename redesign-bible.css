@@ -4636,6 +4636,12 @@ body.device-phone .cat-tamed-modal-card {
     content: '';
     position: absolute;
     inset: -18px 0 -10px;
+    z-index: 0;
+  }
+
+  .garden-bed-empty-mound {
+    position: relative;
+    z-index: 1;
   }
 
   .garden-bed-empty-mound,

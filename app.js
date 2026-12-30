@@ -12108,7 +12108,7 @@
               <span>+ Посадить</span>
             </button>
           `;
-          slot.querySelector('button').addEventListener('click', (e) => {
+          slot.addEventListener('click', (e) => {
             e.stopPropagation();
             if (isArranging()) return;
             openGardenBedPopover(idx, slot);
