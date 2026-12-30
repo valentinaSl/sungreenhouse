@@ -581,7 +581,6 @@
       sleepImg: './assets/cats/peach/sleep.webp?v=197',
       spot: { left: '75.5%', bottom: '30.2%', width: '9.4%' },
       favPlant: 'strawberry',
-      lureSunCost: 45,
       passiveCoinsPerMin: 1.2,
       growthBonus: 0,
       quotes: [
@@ -601,7 +600,6 @@
       sleepImg: './assets/cats/zefir/sleep.webp?v=197',
       spot: { left: '34.5%', bottom: '9.5%', width: '9.8%' },
       favPlant: 'peony',
-      lureSunCost: 65,
       passiveCoinsPerMin: 1.8,
       growthBonus: 0.05,
       quotes: [
@@ -620,7 +618,6 @@
       sleepImg: './assets/cats/baron/sleep.webp?v=197',
       spot: { left: '24.8%', bottom: '15.8%', width: '8.0%' },
       favPlant: 'lavender',
-      lureSunCost: 90,
       passiveCoinsPerMin: 2.5,
       growthBonus: 0.1,
       quotes: [
@@ -640,7 +637,6 @@
       sleepImg: './assets/cats/muffin/sleep.webp?v=197',
       spot: { left: '19.5%', bottom: '8.8%', width: '9.4%' },
       favPlant: 'tulip',
-      lureSunCost: 50,
       passiveCoinsPerMin: 1.5,
       growthBonus: 0.03,
       quotes: [
@@ -661,7 +657,6 @@
       sleepImg: './assets/cats/minty/sleep.webp?v=197',
       spot: { left: '25.5%', bottom: '13.5%', width: '8.6%' },
       favPlant: 'blueberry',
-      lureSunCost: 55,
       passiveCoinsPerMin: 1.6,
       growthBonus: 0.06,
       quotes: [
@@ -681,7 +676,6 @@
       sleepImg: './assets/cats/mochi/sleep.webp?v=197',
       spot: { left: '84.5%', bottom: '24.8%', width: '9.2%' },
       favPlant: 'hydrangea',
-      lureSunCost: 70,
       passiveCoinsPerMin: 2.2,
       growthBonus: 0.06,
       quotes: [
@@ -701,7 +695,6 @@
       sleepImg: './assets/cats/noir/sleep.webp?v=197',
       spot: { left: '23.0%', bottom: '18.5%', width: '7.6%' },
       favPlant: 'peachTree',
-      lureSunCost: 75,
       passiveCoinsPerMin: 2.4,
       growthBonus: 0.08,
       quotes: [
@@ -721,7 +714,6 @@
       sleepImg: './assets/cats/yuzu/sleep.webp?v=197',
       spot: { left: '85.5%', bottom: '8.5%', width: '9.6%' },
       favPlant: 'starflower',
-      lureSunCost: 95,
       passiveCoinsPerMin: 3.4,
       growthBonus: 0.12,
       quotes: [
@@ -742,7 +734,6 @@
       sleepImg: './assets/cats/stella/sleep.webp?v=197',
       spot: { left: '69.5%', bottom: '31.8%', width: '8.4%' },
       favPlant: 'rainbowRose',
-      lureSunCost: 100,
       passiveCoinsPerMin: 3.8,
       growthBonus: 0.14,
       quotes: [
@@ -762,7 +753,6 @@
       sleepImg: './assets/cats/miso/sleep.webp?v=197',
       spot: { left: '22.0%', bottom: '6.5%', width: '8.4%' },
       favPlant: 'chamomile',
-      lureSunCost: 52,
       passiveCoinsPerMin: 1.7,
       growthBonus: 0.05,
       quotes: [
@@ -782,7 +772,6 @@
       sleepImg: './assets/cats/cloud/sleep.webp?v=197',
       spot: { left: '79.5%', bottom: '27.5%', width: '8.2%' },
       favPlant: 'sakura',
-      lureSunCost: 78,
       passiveCoinsPerMin: 2.6,
       growthBonus: 0.09,
       quotes: [
@@ -801,7 +790,6 @@
       sleepImg: './assets/cats/bumble/sleep.webp?v=197',
       spot: { left: '38.5%', bottom: '11.5%', width: '8.8%' },
       favPlant: 'lemon',
-      lureSunCost: 88,
       passiveCoinsPerMin: 3.1,
       growthBonus: 0.11,
       quotes: [
@@ -820,7 +808,6 @@
       sleepImg: './assets/cats/clover/sleep.webp?v=197',
       spot: { left: '30.5%', bottom: '11.0%', width: '7.6%' },
       favPlant: 'camellia',
-      lureSunCost: 58,
       passiveCoinsPerMin: 1.9,
       growthBonus: 0.05,
       quotes: [
@@ -840,7 +827,6 @@
       sleepImg: './assets/cats/berry/sleep.webp?v=197',
       spot: { left: '46.5%', bottom: '10.8%', width: '7.6%' },
       favPlant: 'blueberry',
-      lureSunCost: 76,
       passiveCoinsPerMin: 2.5,
       growthBonus: 0.08,
       quotes: [
@@ -859,7 +845,6 @@
       sleepImg: './assets/cats/maple/sleep.webp?v=197',
       spot: { left: '61.5%', bottom: '11.5%', width: '7.8%' },
       favPlant: 'pumpkin',
-      lureSunCost: 92,
       passiveCoinsPerMin: 3.3,
       growthBonus: 0.12,
       quotes: [
@@ -879,7 +864,6 @@
       sleepImg: './assets/cats/hazel/sleep.webp?v=201',
       spot: { left: '53.0%', bottom: '11.2%', width: '7.6%' },
       favPlant: 'lotus',
-      lureSunCost: 62,
       passiveCoinsPerMin: 2.0,
       growthBonus: 0.06,
       quotes: [
@@ -898,7 +882,6 @@
       sleepImg: './assets/cats/biscuit/sleep.webp?v=201',
       spot: { left: '57.0%', bottom: '12.0%', width: '7.6%' },
       favPlant: 'moonOrchid',
-      lureSunCost: 80,
       passiveCoinsPerMin: 2.7,
       growthBonus: 0.09,
       quotes: [
@@ -918,7 +901,6 @@
       sleepImg: './assets/cats/poppy/sleep.webp?v=223',
       spot: { left: '72.5%', bottom: '11.2%', width: '7.6%' },
       favPlant: 'hydrangea',
-      lureSunCost: 76,
       passiveCoinsPerMin: 2.6,
       growthBonus: 0.08,
       quotes: [
@@ -938,7 +920,6 @@
       sleepImg: './assets/cats/pearl/sleep.webp?v=225',
       spot: { left: '67.0%', bottom: '11.4%', width: '7.6%' },
       favPlant: 'lilyValley',
-      lureSunCost: 78,
       passiveCoinsPerMin: 2.7,
       growthBonus: 0.08,
       quotes: [
@@ -1367,7 +1348,7 @@
       maxLevel: 5,
       baseSun: 50,
       baseCoins: 35,
-      desc: 'Коты гостят на 10 мин дольше и быстрее привыкают к тебе при поглаживании.'
+      desc: 'Неприручённые коты гостят на 10 мин дольше за каждый уровень. На постоянных котов не влияет.'
     }
   ];
 
@@ -1909,6 +1890,10 @@
   const MAX_CATS_PER_ROOM = 4;
   const MAX_FAV_CATS = 4;
   const CAT_GARDEN_ROOM = 'garden';
+  // Cats that are not tamed yet drop in by themselves, but not every time and not on a schedule
+  const CAT_VISIT_ZONES = ['market', 'ogorod', 'cafe', 'greenhouse'];
+  const CAT_VISIT_CHANCE = 0.6;
+  const CAT_VISITORS_PER_ROOM = 2;
   const CAT_ROTATE_MIN_MS = 10 * 60 * 1000;
   const CAT_ROTATE_MAX_MS = 15 * 60 * 1000;
   // Poses and trips between rooms change at most once in this time
@@ -1939,6 +1924,12 @@
       { left: '36.0%', bottom: '13.5%', width: '7.4%' },
       { left: '74.0%', bottom: '13.5%', width: '7.4%' },
       { left: '14.0%', bottom: '13.5%', width: '7.4%' }
+    ],
+    market: [
+      { left: '68.5%', bottom: '11.0%', width: '7.0%' },
+      { left: '54.5%', bottom: '11.0%', width: '7.0%' },
+      { left: '41.5%', bottom: '11.0%', width: '7.0%' },
+      { left: '28.5%', bottom: '11.5%', width: '7.0%' }
     ],
     cafe: [
       { left: '15.0%', bottom: '12.5%', width: '7.4%' },
@@ -3767,7 +3758,8 @@
         },
         cats: Object.keys(base.cats).reduce((acc, id) => {
           acc[id] = { sulking: false, ...base.cats[id], ...(parsed.cats?.[id] || parsed.catsCopy?.[id] || {}) };
-          if (!CAT_ZONE_IDS.includes(acc[id].room)) acc[id].room = 'greenhouse';
+          const visitsMarket = acc[id].room === 'market' && !acc[id].permanent;
+          if (!CAT_ZONE_IDS.includes(acc[id].room) && !visitsMarket) acc[id].room = 'greenhouse';
           return acc;
         }, {}),
         // Cats that came out of a chest whose opening was cut short (no record in the save): their reveal is still owed
@@ -5248,7 +5240,7 @@
         ? `Сначала приготовь «${info.name}» на 🍲 Кухне!`
         : `Сначала собери «${info.name}» на стойке 💐 Букетов!`);
       switchZone(targetZone);
-      openDrawer(targetZone);
+      if (targetZone !== 'kitchen') openDrawer(targetZone);
       return;
     }
     if (uo.kind === 'dish') state.dishes[uo.itemId] -= 1;
@@ -6378,7 +6370,7 @@
         e.stopPropagation();
         if (urgentPopoverEl) urgentPopoverEl.hidden = true;
         if (ready) fulfillUrgentOrder();
-        else { switchZone('kitchen'); openDrawer('kitchen'); }
+        else { switchZone('kitchen'); }
       });
     }
   }
@@ -10446,7 +10438,7 @@
     if (!cState) return 'greenhouse';
     if (isCatCafePetting(catId, now)) return 'cafe';
     if (!cState.permanent) {
-      if (CAT_ZONE_IDS.includes(cState.room)) return cState.room;
+      if (CAT_ZONE_IDS.includes(cState.room) || cState.room === 'market') return cState.room;
       return 'greenhouse';
     }
     if (CAT_ZONE_IDS.includes(cState.room) || cState.room === CAT_GARDEN_ROOM) return cState.room;
@@ -10510,7 +10502,7 @@
         if (!shouldBeInRooms && cState.room !== CAT_GARDEN_ROOM) {
           cState.room = CAT_GARDEN_ROOM;
           changed = true;
-        } else if (shouldBeInRooms && !CAT_ZONE_IDS.includes(cState.room)) {
+        } else if (shouldBeInRooms && !CAT_ZONE_IDS.includes(getCatRoom(id, now)) && getCatRoom(id, now) !== 'market') {
           cState.room = pickRoomWithSpace(state.currentZone, id, now, false);
           changed = true;
         }
@@ -10520,7 +10512,7 @@
       presentIds.forEach((id) => {
         const cState = state.cats[id];
         if (!cState) return;
-        if (isCatFavorite(id) && !CAT_ZONE_IDS.includes(cState.room)) {
+        if (isCatFavorite(id) && !CAT_ZONE_IDS.includes(cState.room) && getCatRoom(id, now) !== 'market') {
           cState.room = pickRoomWithSpace(state.currentZone, id, now, false);
           changed = true;
         }
@@ -10710,6 +10702,41 @@
     renderHud();
     if (activeDrawer === 'cats') renderDrawerContent();
     saveState();
+  }
+
+  function tickCatVisits(now = Date.now()) {
+    const minutes = (from, to) => (from + Math.random() * (to - from)) * 60 * 1000;
+    let arrived = false;
+    let planned = false;
+    Object.keys(CATS).forEach((id) => {
+      const cState = state.cats[id];
+      if (!cState || cState.permanent || cState.sulking || !isCatUnlocked(id) || isCatPresent(id, now)) return;
+      if (!cState.nextVisitAt) {
+        cState.nextVisitAt = now + minutes(2, 20);
+        planned = true;
+        return;
+      }
+      if (now < cState.nextVisitAt) return;
+      planned = true;
+      cState.nextVisitAt = now + minutes(30, 90);
+      if (Math.random() >= CAT_VISIT_CHANCE) return;
+      const zones = CAT_VISIT_ZONES.filter((z) => {
+        if (z === 'market' && isNightShiftMode()) return false;
+        const inRoom = Object.keys(CATS).filter((o) => isCatUnlocked(o) && isCatPresent(o, now) && getCatRoom(o, now) === z);
+        return inRoom.length < MAX_CATS_PER_ROOM && inRoom.filter((o) => !state.cats[o].permanent).length < CAT_VISITORS_PER_ROOM;
+      });
+      if (zones.length === 0) return;
+      cState.room = zones[Math.floor(Math.random() * zones.length)];
+      cState.presentUntil = now + minutes(15, 30) + (state.upgrades.cozyCushions || 0) * 10 * 60 * 1000;
+      cState.nextVisitAt = cState.presentUntil + minutes(30, 90);
+      arrived = true;
+    });
+    // The tick redraws the current room by itself when its cats change
+    if (arrived) {
+      renderZoneTabs();
+      renderHud();
+    }
+    if (planned) saveState();
   }
 
   function tickCatWandering(now = Date.now()) {
@@ -11158,25 +11185,6 @@
     renderRoomScene();
     if (activeDrawer) renderDrawerContent();
     saveState();
-  }
-
-  function startCookingDish(recipeId) {
-    const r = KITCHEN_RECIPES[recipeId];
-    if (!r || !isDishUnlocked(recipeId)) return;
-    const stId = r.station || 'oven';
-    const freeEntry = getFreeKitchenStationSlot(stId);
-    if (!freeEntry) {
-      const cap = getStationCapacity(stId);
-      showToast(`${STOVE_STATIONS[stId].emoji} ${STOVE_STATIONS[stId].name} занята (${cap}/${cap}) — дождись готовности или докупи ещё слот!`);
-      return;
-    }
-    if (!getMatchingIngredients(r)) {
-      showToast('Не хватает урожая в корзинке — вырасти его в Оранжерее!');
-      return;
-    }
-    if (!requireActiveSession('приготовить блюдо')) return;
-    if (activeDrawer) closeDrawer();
-    openCookingField({ station: stId, recipeId, mode: 'cook' });
   }
 
   function spawnCookBoardSpark(boardEl, xPct, yPct, text) {
@@ -12241,7 +12249,7 @@
       const catObj = CATS[catId];
       const cState = state.cats?.[catId];
       if (!catObj || !cState || !isCatPresent(catId, now)) {
-        showToast('Котик уже убежал — позови пушистика в Оранжерею!');
+        showToast('Котик уже убежал, гость погладит его в другой раз.');
         state.cafe.seats[seatIdx] = null;
         syncRoomVisitors(now);
         renderRoomScene();
@@ -12496,6 +12504,46 @@
         { key: 'fish',  wing: 'right', label: 'Рыба',         sub: 'свежий улов',    style: 'left:70%;bottom:16%;width:17%;height:25%;' },
         { key: 'meat',  wing: 'right', label: 'Мясо',         sub: 'фермерское',     style: 'left:87%;bottom:16%;width:12.5%;height:25%;' }
       ];
+
+      // Vendors behind the counters. The pictures already have the goods and the counter cut out of them,
+      // so position and width must match shell-market.jpg exactly
+      const VENDORS = [
+        {
+          name: 'Бабушка Нина',
+          img: './assets/market/vendor-granny.png?v=243',
+          style: 'left:8.073%;top:38.558%;width:8.891%;',
+          quotes: [
+            'Свеженькое утреннее молочко, милая! Бери для пудинга котикам и омлета!',
+            'Курочки сегодня порадовали — яйца ещё тёплые, с самой фермы!',
+            'Заглядывай почаще, солнышко — я всегда приберегу для тебя самое нежное!'
+          ]
+        },
+        {
+          name: 'Дедушка Фёдор',
+          img: './assets/market/vendor-grandpa.png?v=243',
+          style: 'left:86.421%;top:37.698%;width:8.891%;',
+          quotes: [
+            'Свежайший лосось со льда — котики в твоём кафе от него без ума!',
+            'Заглядывай за лучшим мясом, заверну аккуратно с веточкой розмарина!',
+            'Рад тебя видеть, хозяйка! Приходи за уловом и добрым словом!'
+          ]
+        }
+      ];
+      VENDORS.forEach((v) => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'market-vendor';
+        el.style.cssText = v.style;
+        el.title = v.name;
+        el.innerHTML = `<img src="${v.img}" alt="${escapeHtml(v.name)}" draggable="false" />`;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (isArranging()) return;
+          SFX.plant();
+          showToast(`💬 ${v.name}: «${v.quotes[Math.floor(Math.random() * v.quotes.length)]}»`);
+        });
+        roomLayerEl.appendChild(el);
+      });
 
       // Occasional strolling Café guests shopping on the market square (STRICTLY already-unlocked guests — zero spoilers!)
       const seatedNowIds = new Set((state.cafe?.seats || []).filter(Boolean).map((s) => s.guestId));
@@ -13262,7 +13310,7 @@
             wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
               e.stopPropagation();
               if (hasItem) serveCafeGuest(idx);
-              else { switchZone('kitchen'); openDrawer('kitchen'); }
+              else { switchZone('kitchen'); }
             });
             wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
               if (hasItem) {
@@ -13365,7 +13413,7 @@
           sign.innerHTML = '<strong>В кафешке тихо</strong><span>Столики свободны — новые гости заглянут в любой момент.</span>';
         } else {
           sign.className = 'cafe-empty-sign';
-          sign.innerHTML = '<strong>Кафешка пока тихая</strong><span>Вырасти урожай в корзинку или позови котиков — гости сразу заглянут на угощения и погладить пушистиков.</span>';
+          sign.innerHTML = '<strong>Кафешка пока тихая</strong><span>Вырасти урожай в корзинку, и гости заглянут на угощения.</span>';
         }
         roomLayerEl.appendChild(sign);
       } else if (isNightShiftMode()) {
@@ -14132,7 +14180,7 @@
       }
     }
     const isLayoutMode = activeDrawer === 'layout';
-    if (isLayoutMode) {
+    if (isLayoutMode && CAT_ZONE_IDS.includes(zone)) {
       const busy = new Set(Object.values(placeByCat));
       ROOM_CAT_SPOTS[zone].slice(0, MAX_CATS_PER_ROOM).forEach((spot, i) => {
         if (busy.has(i + 1)) return;
@@ -14627,48 +14675,6 @@
 
     renderHud();
     renderCats();
-    checkAchievementToast();
-    renderDrawerContent();
-    saveState();
-  }
-
-  function lureCatWithSun(catId) {
-    const cat = CATS[catId];
-    const cState = state.cats[catId];
-    const now = Date.now();
-
-    if (state.sunlight < cat.lureSunCost) {
-      showToast(`Нужно ${cat.lureSunCost} ☀️ — сдай задачу, чтобы получить свет.`);
-      return;
-    }
-    state.sunlight -= cat.lureSunCost;
-    const lureStats = ensureStateStats();
-    lureStats.catCareActions = (lureStats.catCareActions || 0) + 1;
-    const wasPermanentLure = Boolean(cState.permanent);
-    if (cState.trust < CAT_MAX_TRUST) {
-      cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + 3);
-      if (cState.trust >= CAT_MAX_TRUST) cState.permanent = true;
-    }
-    if (cState.permanent && !wasPermanentLure) {
-      enqueueCatTamedCelebration(cat.id);
-    }
-
-    const stayMinutes = 35 + state.upgrades.cozyCushions * 10;
-    cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
-    summonCatToRoom(catId, state.currentZone, { silent: true });
-    const landedZone = getCatRoom(catId, now);
-    SFX.pet();
-    if (window.ConservatoryMusic && state.musicOn) {
-      if (typeof window.ConservatoryMusic.playCatArrival === 'function') {
-        window.ConservatoryMusic.playCatArrival();
-      } else {
-        window.ConservatoryMusic.playCozyPurr(true);
-      }
-    }
-    showToast(`🐱 ${cat.name} приш${cat.female ? 'ла' : 'ёл'} в «${ZONES[landedZone]?.name || 'Оранжерею'}» на ${stayMinutes} мин!`);
-    renderHud();
-    renderCats();
-    renderZoneTabs();
     checkAchievementToast();
     renderDrawerContent();
     saveState();
@@ -15808,7 +15814,7 @@
                       : `<span class="cat-room-chip">📍 Сейчас в: ${zoneObj ? `${zoneObj.icon} ${zoneObj.name}` : '🌿 Оранжерея'}</span> · ${isSulking ? 'приходит часто, но грустит до 100/100 ♥' : '🏡 живёт навсегда (+0.5% к чаевым)'}`)
                   : present
                     ? `<span class="cat-room-chip">📍 В: ${zoneObj ? `${zoneObj.icon} ${zoneObj.name}` : '🌿 Оранжерея'}</span> · ещё ${formatDuration(cState.presentUntil - now)}`
-                    : `Готовь лакомства для котиков на 🍲 Кухне!`}
+                    : `Гуляет где-то рядом: иногда сам заглядывает на Рынок, в Огород, Кафе или Оранжерею.`}
               </div>
               ${catAccBarHtml}
               ${cState.permanent ? `
@@ -15833,9 +15839,6 @@
                 <div class="item-actions">
                   <button type="button" class="btn-soft small" data-action="toggle-treat" ${treatReady ? '' : 'disabled'}>
                     ${treatReady ? (isPickerOpen ? '✕ Закрыть выбор' : '🍽 Угостить') : `Сыт${cat.female ? 'а' : ''} · ${treatWaitMin}м`}
-                  </button>
-                  <button type="button" class="btn-soft small" data-action="lure-sun" ${state.sunlight >= cat.lureSunCost ? '' : 'disabled'}>
-                    Позвать · ${cat.lureSunCost} ☀️
                   </button>
                   ${present && catRoom !== state.currentZone ? `
                     <button type="button" class="btn-soft small" data-action="summon-here">
@@ -15878,7 +15881,6 @@
         }
 
         const toggleBtn = card.querySelector('[data-action="toggle-treat"]');
-        const sunBtn = card.querySelector('[data-action="lure-sun"]');
         const visitRoomBtn = card.querySelector('[data-action="visit-cat-room"]');
         const summonBtn = card.querySelector('[data-action="summon-here"]');
         const favBtn = card.querySelector('[data-action="toggle-fav"]');
@@ -15905,9 +15907,6 @@
             openTreatCatId = openTreatCatId === cat.id ? null : cat.id;
             renderDrawerContent();
           });
-        }
-        if (sunBtn) {
-          sunBtn.addEventListener('click', () => lureCatWithSun(cat.id));
         }
 
         const pickerEl = card.querySelector('[data-treat-picker]');
@@ -17298,131 +17297,6 @@
         const note = document.createElement('div');
         note.className = 'mystery-note-card';
         note.innerHTML = '<strong>✨ Новые букеты</strong><br/>Выпадают из сундуков (как только открыты нужные цветы)!';
-        drawerBodyEl.appendChild(note);
-      }
-      return;
-    }
-
-    if (activeDrawer === 'kitchen') {
-      drawerTitleEl.textContent = '🍲 Уютная кухня';
-      const speed = getGrowthSpeedMultiplier();
-      const intro = document.createElement('p');
-      intro.className = 'drawer-intro';
-      intro.textContent = 'Кликай прямо на 🫖 Чайничек, 🍲 Кастрюльку или 🧁 Духовку на плите (или выбирай рецепт ниже) — откроется интерактивное «Поле готовки»! Во время готовки блюдо можно помешать каждые 3 мин (+10%).';
-      drawerBodyEl.appendChild(intro);
-
-      // Show active cooking stove stations (all busy slots across all stations!)
-      ensureKitchenQueueSynced();
-      const activeStove = [];
-      STOVE_ORDER.forEach((sid) => {
-        const list = getKitchenStationSlots(sid);
-        list.forEach(({ slot, queueIdx, slotNum }) => {
-          if (slot.recipeId) activeStove.push({ s: slot, queueIdx, slotNum, cap: list.length });
-        });
-      });
-      if (activeStove.length > 0) {
-        const hS = document.createElement('div');
-        hS.className = 'shop-section-title';
-        hS.textContent = '🔥 Сейчас на плите';
-        drawerBodyEl.appendChild(hS);
-        activeStove.forEach(({ s, queueIdx, slotNum, cap }) => {
-          const r = KITCHEN_RECIPES[s.recipeId];
-          if (!r) return;
-          const st = STOVE_STATIONS[s.station || r.station || 'oven'];
-          const done = s.progress >= 1;
-          const spoiled = Boolean(done && s.spoiled);
-          const stirReady = isSlotStirReady(s);
-          const rem = Math.ceil(((1 - s.progress) * getEffectiveCookSec(r)) / speed);
-          const slotLabel = cap > 1 ? ` #${slotNum}` : '';
-          const card = document.createElement('div');
-          card.className = `item-card${done ? ' equipped-card' : ''}`;
-          card.innerHTML = `
-            <div class="item-thumb"><img src="${r.img}" alt="${r.name}" /></div>
-            <div class="item-meta">
-              <div class="item-title">${r.name}${slotLabel} <span class="tag-chip ${done ? 'veg' : ''}">${st.emoji} ${spoiled ? '💨 Подгорело' : (done ? 'Готово ✨' : formatGrowTime(rem))}</span></div>
-              <div class="item-actions">
-                ${done ? `<button type="button" class="btn-soft small chest-open-btn" data-act="collect">${spoiled ? '💨 Убрать' : '🍽 Забрать с плиты'}</button>` : (stirReady ? '<button type="button" class="btn-soft small chest-open-btn" data-act="stir">🥄 Помешать (+10%)</button>' : '<span class="item-desc">Ароматно томится на плите…</span>')}
-              </div>
-            </div>
-          `;
-          const colBtn = card.querySelector('[data-act="collect"]');
-          if (colBtn) colBtn.addEventListener('click', () => collectKitchenSlot(queueIdx));
-          const stirBtn = card.querySelector('[data-act="stir"]');
-          if (stirBtn) {
-            stirBtn.addEventListener('click', () => {
-              if (!requireActiveSession('помешать блюдо')) return;
-              closeDrawer();
-              openCookingField({ station: s.station, recipeId: r.id, mode: 'stir', slotIdx: queueIdx });
-            });
-          }
-          drawerBodyEl.appendChild(card);
-        });
-      }
-
-      const hRec = document.createElement('div');
-      hRec.className = 'shop-section-title';
-      hRec.textContent = '📖 Открытые рецепты';
-      drawerBodyEl.appendChild(hRec);
-
-      const allDishes = Object.values(KITCHEN_RECIPES);
-      const visibleDishes = allDishes.filter((r) => isDishUnlocked(r.id) || (state.dishes[r.id] || 0) > 0);
-      visibleDishes.forEach((r) => {
-        const have = state.dishes[r.id] || 0;
-        const cookingNow = (state.kitchenQueue || []).filter((s) => s && s.recipeId === r.id).length;
-        const stockLabel = cookingNow > 0
-          ? `🧺 В корзинке: ${have} шт. (+${cookingNow} на плите)`
-          : `🧺 В корзинке: ${have} шт.`;
-        const st = STOVE_STATIONS[r.station || 'oven'];
-        const stList = getKitchenStationSlots(st.id);
-        const cap = stList.length;
-        const freeCount = stList.filter((x) => !x.slot.recipeId).length;
-        const stationFree = freeCount > 0;
-        const canCraft = stationFree && isDishUnlocked(r.id) && Boolean(getMatchingIngredients(r));
-        const mainUnlocked = Object.keys(r.ingredients || {}).every((pid) => isPlantUnlocked(pid));
-        const altUnlocked = r.altIngredients && Object.keys(r.altIngredients).every((pid) => isPlantUnlocked(pid));
-        const ingText = mainUnlocked && altUnlocked
-          ? `${formatIngredientList(r.ingredients)}  ИЛИ  ${formatIngredientList(r.altIngredients)}`
-          : mainUnlocked
-            ? formatIngredientList(r.ingredients)
-            : formatIngredientList(r.altIngredients || r.ingredients);
-        const priceWithCookware = Math.round(r.sellCoins * (1 + getRoomStyleBonus('kitchen')));
-
-        const card = document.createElement('div');
-        card.className = `item-card${r.forCats ? ' rare-card' : ''}`;
-        card.innerHTML = `
-          <div class="item-thumb"><img src="${r.img}" alt="${r.name}" /></div>
-          <div class="item-meta">
-            <div class="item-title">
-              <span>${r.name}</span>
-              <span class="tag-chip ${r.forCats ? '' : 'veg'}">${st.emoji} ${r.forCats ? 'Котам 🐱' : st.name}</span>
-              <span class="tag-chip dish-stock-chip${have > 0 ? ' has-stock' : ''}">${stockLabel}</span>
-            </div>
-            <div class="item-desc">${r.desc}</div>
-            <div class="item-desc"><strong>Нужно:</strong> ${ingText} · ⏱ ${Math.round((r.cookSec || 1800) / 60)} мин</div>
-            <div class="item-actions">
-              <button type="button" class="btn-soft small ${canCraft ? 'chest-open-btn' : ''}" data-act="cook" ${canCraft ? '' : 'disabled'}>
-                ${stationFree ? `👩‍🍳 Готовить (${st.name.toLowerCase()}${cap > 1 ? ` · своб. ${freeCount}/${cap}` : ''})` : `${st.name} занята (${cap}/${cap})`}
-              </button>
-              ${!r.forCats ? `<span class="item-desc">~${priceWithCookware} 🪙 в ☕ Кафе</span>` : ''}
-            </div>
-          </div>
-        `;
-        card.querySelector('[data-act="cook"]').addEventListener('click', () => startCookingDish(r.id));
-        drawerBodyEl.appendChild(card);
-      });
-
-      const hSlots = document.createElement('div');
-      hSlots.className = 'shop-section-title';
-      hSlots.textContent = '🔓 Дополнительные слоты кухни';
-      drawerBodyEl.appendChild(hSlots);
-      ['kettle', 'pot', 'oven'].forEach((k) => {
-        drawerBodyEl.appendChild(createSlotUpgradeCard(k));
-      });
-
-      if (visibleDishes.length < allDishes.length) {
-        const note = document.createElement('div');
-        note.className = 'mystery-note-card';
-        note.innerHTML = '<strong>🎁 Новые рецепты блюд</strong><br/>Выпадают из Кулинарного сундука — и открываются только после того, как ты найдёшь нужные для них растения!';
         drawerBodyEl.appendChild(note);
       }
       return;
@@ -19506,6 +19380,7 @@
       }
     }
     tickStudySession(now);
+    tickCatVisits(now);
     tickCatWandering(now);
     tickCatGifts(now);
 

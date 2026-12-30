@@ -5721,7 +5721,25 @@ body.device-phone .study-panel-clock { font-size: 26px; }
   line-height: 1.15;
 }
 
-/* ===== Market: strolling guests ===== */
+/* ===== Market: vendors and strolling guests ===== */
+.market-vendor {
+  position: absolute;
+  z-index: 8;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* No movement on hover: the picture is cut along the counter and must not slide away from it */
+.market-vendor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  filter: var(--scene-light-filter);
+}
+
 .market-stall-sticker {
   margin-top: auto;
   margin-bottom: 6px;
