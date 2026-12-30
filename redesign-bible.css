@@ -5720,3 +5720,78 @@ body.device-phone .study-panel-clock { font-size: 26px; }
   color: var(--ink-secondary);
   line-height: 1.15;
 }
+
+/* ===== Market Vendors Behind Stalls & Strolling Guests (v239) ===== */
+.market-vendor-sprite {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 9;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  transform-origin: center bottom;
+}
+
+.market-vendor-sprite img {
+  height: 100%;
+  width: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  filter: var(--scene-light-filter) drop-shadow(0 3px 6px rgba(62, 42, 26, 0.22));
+  transition: transform 0.16s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+
+.market-vendor-sprite:hover img {
+  transform: scale(1.04) translateY(-2px);
+}
+
+.market-shopper-guest {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.market-shopper-guest .cafe-guest-sprite {
+  height: 100%;
+  width: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.market-shopper-tag {
+  margin-top: -6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 251, 241, 0.94);
+  border: 1.6px solid var(--line-cocoa);
+  color: var(--ink-primary);
+  font-family: var(--font-ui-bold);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.market-shopper-guest:hover .market-shopper-tag {
+  opacity: 0.98;
+  transform: translateY(0);
+}

@@ -12481,6 +12481,94 @@
         { key: 'fish',  wing: 'right', label: 'Рыба',         sub: 'свежий улов',    style: 'left:70%;bottom:24%;width:17%;height:25%;' },
         { key: 'meat',  wing: 'right', label: 'Мясо',         sub: 'фермерское',     style: 'left:87%;bottom:22%;width:12.5%;height:26%;' }
       ];
+
+      // Kind resident vendors standing behind the counters (always present in daytime!)
+      const VENDORS = [
+        {
+          id: 'granny',
+          name: 'Бабушка Нина',
+          wing: 'left',
+          img: './assets/market/vendor-granny.png?v=239',
+          style: 'left:11.5%;bottom:43.5%;height:27.5%;',
+          quotes: [
+            'Свеженькое утреннее молочко, милая! Бери для пудинга котикам и омлета!',
+            'Курочки сегодня порадовали — яйца ещё тёплые, с самой фермы!',
+            'Заглядывай почаще, солнышко — я всегда приберегу для тебя самое нежное!'
+          ]
+        },
+        {
+          id: 'grandpa',
+          name: 'Дедушка Фёдор',
+          wing: 'right',
+          img: './assets/market/vendor-grandpa.png?v=239',
+          style: 'left:88.0%;bottom:42.5%;height:28.5%;',
+          quotes: [
+            'Свежайший лосось со льда — котики в твоём кафе от него без ума!',
+            'Заглядывай за лучшим мясом, заверну аккуратно с веточкой розмарина!',
+            'Рад тебя видеть, хозяйка! Приходи за уловом и добрым словом!'
+          ]
+        }
+      ];
+      VENDORS.forEach((v) => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = `market-vendor-sprite wing-${v.wing}`;
+        el.style.cssText = v.style;
+        el.title = `${v.name} — нажми, чтобы поздороваться`;
+        el.innerHTML = `<img src="${v.img}" alt="${escapeHtml(v.name)}" draggable="false" />`;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (isArranging()) return;
+          const q = v.quotes[Math.floor(Math.random() * v.quotes.length)];
+          SFX.plant();
+          showToast(`💬 ${v.name}: «${q}»`);
+        });
+        roomLayerEl.appendChild(el);
+      });
+
+      // Occasional strolling Café guests shopping on the market square (STRICTLY already-unlocked guests — zero spoilers!)
+      const seatedNowIds = new Set((state.cafe?.seats || []).filter(Boolean).map((s) => s.guestId));
+      const freeShoppers = getUnlockedGuests().filter((g) => g.fullImg && !seatedNowIds.has(g.id));
+      if (freeShoppers.length > 0) {
+        const rotBucket = Math.floor(Date.now() / (20 * 60 * 1000));
+        const pickCount = Math.min(2, freeShoppers.length);
+        const shopperSlots = [
+          { style: 'left:34.5%;bottom:16.5%;height:31.5%;' },
+          { style: 'left:63.5%;bottom:17.0%;height:30.5%;' }
+        ];
+        const chosen = [];
+        for (let i = 0; i < pickCount; i += 1) {
+          const g = freeShoppers[(rotBucket + i * 3) % freeShoppers.length];
+          if (!chosen.some((x) => x.id === g.id)) chosen.push(g);
+        }
+        const marketQuotes = [
+          'Выбираю свежее молоко и ягоды — потом обязательно загляну в твоё кафе!',
+          'Какой сегодня чудесный утренний рынок! Пахнет травами и выпечкой.',
+          'Беру немного продуктов домой. Надеюсь, скоро увидимся за столиком!',
+          'Какая добрая бабулька за молочным прилавком — и рыба у дедушки свежая!'
+        ];
+        chosen.forEach((g, idx) => {
+          const sp = shopperSlots[idx];
+          if (!sp) return;
+          const gEl = document.createElement('div');
+          gEl.className = 'market-shopper-guest';
+          gEl.style.cssText = sp.style;
+          gEl.title = `${g.name} за покупками`;
+          gEl.innerHTML = `
+            <div class="standing-guest-shadow" aria-hidden="true"></div>
+            <img class="cafe-guest-sprite standing-guest-sprite" src="${g.fullImg}" alt="${escapeHtml(g.name)}" draggable="false" />
+            <div class="market-shopper-tag">${escapeHtml(g.name)}</div>
+          `;
+          gEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isArranging()) return;
+            const q = marketQuotes[Math.floor(Math.random() * marketQuotes.length)];
+            SFX.plant();
+            showToast(`💬 ${g.name} на рынке: «${q}»`);
+          });
+          roomLayerEl.appendChild(gEl);
+        });
+      }
       const WINGS = {
         left:  { title: 'Молоко и яйца', tabs: [{ key: 'dairy', label: 'Молочное' }, { key: 'eggs', label: 'Яйца' }] },
         right: { title: 'Рыба и мясо',   tabs: [{ key: 'fish', label: 'Рыба и морепродукты' }, { key: 'meat', label: 'Мясо' }] }
