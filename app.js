@@ -960,7 +960,7 @@
       name: 'Волшебный сундук',
       shortLabel: '🎁 Сундук',
       rarityLabel: 'Единый 🎁',
-      img: './assets/chest-decor.png?v=88',
+      img: './assets/ui/ico-chest.png?v=163',
       desc: '6 редких пулов по 5%: семена, котик, декор/одежда, рецепт/лакомство, гость/продукт с рынка, мелодия (итого 30%) + 70% обычных наград!',
       revealMs: 950
     }
@@ -4807,8 +4807,8 @@
         <div class="levelup-reward-row reward-chest">
           <div class="levelup-reward-thumb"><img src="${cDef.img}" alt="${escapeHtml(cDef.name)}" /></div>
           <div class="levelup-reward-meta">
-            <div class="levelup-reward-title">🎁 ${escapeHtml(cDef.name)}${qty > 1 ? ` ×${qty}` : ''}</div>
-            <div class="levelup-reward-sub">Ждёт в разделе «Сундуки» внизу — ответь на карточку и забирай лут!</div>
+            <div class="levelup-reward-title">${escapeHtml(cDef.name)}${qty > 1 ? ` ×${qty}` : ''}</div>
+            <div class="levelup-reward-sub">Лежит в «Сундуках» внизу. Ответь верно на учебную карточку, и замок откроется. Внутри один приз, шанс на редкий — 30%.</div>
           </div>
         </div>
       `);
@@ -4818,16 +4818,30 @@
     if (totalSun > 0) {
       rewardItemsHtml.push(`
         <div class="levelup-reward-row reward-sun">
-          <div class="levelup-reward-thumb"><img src="./assets/sunlight-icon.png?v=198" alt="Солнечный свет" /></div>
+          <div class="levelup-reward-thumb"><img src="./assets/ui/ico-sun.png?v=163" alt="Солнечный свет" /></div>
           <div class="levelup-reward-meta">
-            <div class="levelup-reward-title">☀️ +${totalSun} солнечного света</div>
-            <div class="levelup-reward-sub">Разовая премия за новый уровень — уже на твоём счёте</div>
+            <div class="levelup-reward-title">+${totalSun} солнечного света</div>
+            <div class="levelup-reward-sub">${gainedLevels.length > 1 ? 'Премия за новые уровни' : 'Премия за новый уровень'}, уже на твоём счёте</div>
           </div>
         </div>
       `);
     }
 
-    // 3. Any newly unlocked VIP guests
+    // 3. Melody unlocked by this level-up (the same one is attached to every later level of a multi-level jump)
+    const melody = last.reward?.melody;
+    if (melody) {
+      rewardItemsHtml.push(`
+        <div class="levelup-reward-row reward-melody">
+          <div class="levelup-reward-thumb"><img src="./assets/ui/ico-music.png?v=163" alt="" /></div>
+          <div class="levelup-reward-meta">
+            <div class="levelup-reward-title">Новая мелодия «${escapeHtml(melody.name)}»</div>
+            <div class="levelup-reward-sub">Уже в граммофоне, кнопка с музыкой сверху</div>
+          </div>
+        </div>
+      `);
+    }
+
+    // 4. Any newly unlocked VIP guests
     gainedLevels.forEach((g) => {
       const gid = g.reward?.guestUnlock;
       const guestObj = gid ? CAFE_GUESTS[gid] : null;
@@ -4838,7 +4852,7 @@
           <div class="levelup-reward-row reward-guest">
             <div class="levelup-reward-thumb"><img src="${guestObj.img}" alt="${escapeHtml(guestObj.name)}" /></div>
             <div class="levelup-reward-meta">
-              <div class="levelup-reward-title">☕ Новый гость в кафе: ${escapeHtml(guestObj.name)}</div>
+              <div class="levelup-reward-title">Новый гость в кафе: ${escapeHtml(guestObj.name)}</div>
               <div class="levelup-reward-sub">${escapeHtml(guestObj.role)}${tipPct > 0 ? ` · +${tipPct}% к чаевым!` : ''}</div>
             </div>
           </div>
@@ -4846,12 +4860,12 @@
       }
     });
 
-    // 4. Milestone perks (levels 3, 4, 5, 6)
+    // 5. Milestone perks (levels 3, 4, 5, 6)
     gainedLevels.forEach((g) => {
       if (g.lvl === 3 || g.lvl === 5) {
         rewardItemsHtml.push(`
           <div class="levelup-reward-row reward-perk">
-            <div class="levelup-reward-thumb emoji-thumb">💧</div>
+            <div class="levelup-reward-thumb"><img src="./assets/ui/ico-water.png?v=163" alt="" /></div>
             <div class="levelup-reward-meta">
               <div class="levelup-reward-title">+1 полив в лейку после каждой учёбы</div>
               <div class="levelup-reward-sub">Постоянный бонус за уровень ${g.lvl}</div>
@@ -4861,7 +4875,7 @@
       } else if (g.lvl === 4) {
         rewardItemsHtml.push(`
           <div class="levelup-reward-row reward-perk">
-            <div class="levelup-reward-thumb emoji-thumb">🌤️</div>
+            <div class="levelup-reward-thumb"><img src="./assets/ui/ico-sun.png?v=163" alt="" /></div>
             <div class="levelup-reward-meta">
               <div class="levelup-reward-title">+5% солнечного света за учёбу</div>
               <div class="levelup-reward-sub">Постоянный бонус за уровень 4</div>
@@ -4871,7 +4885,7 @@
       } else if (g.lvl === 6) {
         rewardItemsHtml.push(`
           <div class="levelup-reward-row reward-perk">
-            <div class="levelup-reward-thumb emoji-thumb">🌟</div>
+            <div class="levelup-reward-thumb"><img src="./assets/ui/ico-sparkle.png?v=163" alt="" /></div>
             <div class="levelup-reward-meta">
               <div class="levelup-reward-title">+5% шанс крита света за учёбу</div>
               <div class="levelup-reward-sub">Постоянный бонус за уровень 6</div>
@@ -5951,7 +5965,7 @@
     btn.style.top = `${topPct}%`;
     btn.innerHTML = isCoin
       ? '<span class="coin-drop-glyph">🪙</span>'
-      : '<img src="./assets/sunlight-icon.png?v=198" alt="Солнечный свет" draggable="false" />';
+      : '<img src="./assets/ui/ico-sun.png?v=163" alt="Солнечный свет" draggable="false" />';
 
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
