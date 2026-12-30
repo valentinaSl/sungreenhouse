@@ -1380,7 +1380,7 @@
       img: './assets/upgrades/catbed.png?v=245',
       room: 'greenhouse',
       item: 'gh_up_catbed',
-      desc: 'Шанс, что за поглаживание кот даст +2 ♥ вместо +1: +4% за уровень. Для котов, у которых ещё нет 100 ♥.',
+      desc: 'Шанс двойного подарка за поглаживание: +4% за уровень. Коты до 100 ♥ дадут +2 ♥, а коты со 100 ♥ принесут +2 ☀️ и +2 🪙.',
       effect: (lvl) => `шанс ${lvl * 4}%`
     },
     {
@@ -1404,6 +1404,10 @@
 
   function getGuestEatSec(lvl = getUpgradeLevel('silverware')) {
     return Math.round(25 * 60 * (1 - lvl * 0.08));
+  }
+
+  function getCatBedChance() {
+    return getUpgradeLevel('catBed') * 0.04;
   }
 
   function getMarketPrice(item) {
@@ -2764,6 +2768,7 @@
   };
 
   // Café Guests (order ONLY Kitchen food & drinks, or visit to pet cats! More VIP guests unlock with levels!)
+  // favDishes: every guest starts with dishes nobody else has as a favourite; give a new guest their own too
   const CAFE_GUESTS = {
     student: {
       id: 'student',
@@ -2775,7 +2780,7 @@
       fullImg: './assets/guest-student-full.png?v=169',
       seatedImg: './assets/guest-student-seated.png?v=186',
       winterImg: './assets/ny/guest-student.png?v=201',
-      favDishes: ['lavTea', 'berryTart', 'tomatoSoup', 'chamomileTea', 'peonyJam', 'lavenderScone', 'pumpkinSoup', 'cornChowder'],
+      favDishes: ['creamyOmelette', 'lavTea', 'berryTart', 'tomatoSoup', 'chamomileTea', 'peonyJam', 'lavenderScone', 'pumpkinSoup', 'cornChowder'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
         'После комплексного анализа мне срочно нужен чай и тишина…',
@@ -2794,7 +2799,7 @@
       fullImg: './assets/guest-artist-full.png?v=169',
       seatedImg: './assets/guest-artist-seated.png?v=186',
       winterImg: './assets/ny/guest-artist.png?v=201',
-      favDishes: ['berryTart', 'lavTea', 'lemonCake', 'peonyJam', 'sakuraMochi', 'rainbowLatte', 'lavenderScone'],
+      favDishes: ['cheeseTomatoTart', 'eggplantGratin', 'berryTart', 'lavTea', 'lemonCake', 'peonyJam', 'sakuraMochi', 'rainbowLatte', 'lavenderScone'],
       favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
       quotes: [
         'Какой свет у вас в окнах! Можно я зарисую ваши букетики?',
@@ -2813,7 +2818,7 @@
       fullImg: './assets/guest-granny-full.png?v=169',
       seatedImg: './assets/guest-granny-seated.png?v=186',
       winterImg: './assets/ny/guest-granny.png?v=201',
-      favDishes: ['lavTea', 'tomatoSoup', 'peachPie', 'chamomileTea', 'peonyJam', 'lotusPudding', 'pumpkinSoup', 'cornChowder'],
+      favDishes: ['borscht', 'lavTea', 'tomatoSoup', 'peachPie', 'chamomileTea', 'peonyJam', 'lotusPudding', 'pumpkinSoup', 'cornChowder'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
         'Деточка, твои цветы растут от чистого сердца — сразу видно!',
@@ -2831,7 +2836,7 @@
       fullImg: './assets/guest-musician-full.png?v=169',
       seatedImg: './assets/guest-musician-seated.png?v=186',
       winterImg: './assets/ny/guest-musician.png?v=201',
-      favDishes: ['berryTart', 'lemonCake', 'lavTea', 'peachPie', 'sakuraMochi', 'lotusPudding', 'rainbowLatte', 'lavenderScone'],
+      favDishes: ['salmonBowl', 'berryTart', 'lemonCake', 'lavTea', 'peachPie', 'sakuraMochi', 'lotusPudding', 'rainbowLatte', 'lavenderScone'],
       favBouquets: ['summerMeadow', 'sakuraSpark', 'peonyMorning'],
       quotes: [
         'Под вашу музыку и аромат выпечки я написал лучший припев за месяц!',
@@ -2850,7 +2855,7 @@
       fullImg: './assets/guest-astrologer-full.png?v=169',
       seatedImg: './assets/guest-astrologer-seated.png?v=186',
       winterImg: './assets/ny/guest-astrologer.png?v=201',
-      favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup', 'starTart', 'lotusPudding', 'rainbowLatte', 'pumpkinSoup', 'cornChowder'],
+      favDishes: ['moonTart', 'peachPie', 'lemonCake', 'berryTart', 'tomatoSoup', 'starTart', 'lotusPudding', 'rainbowLatte', 'pumpkinSoup', 'cornChowder'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
         'Звёзды подсказали, что сегодня здесь подают нечто волшебное ✨',
@@ -2868,7 +2873,7 @@
       img: './assets/guest-theo.png?v=201',
       fullImg: './assets/guest-theo-full.png?v=201',
       seatedImg: './assets/guest-theo-seated.png?v=201',
-      favDishes: ['pumpkinSoup', 'bakedPotato', 'berryTart', 'cornChowder'],
+      favDishes: ['beefStewOgorod', 'peaSoup', 'pumpkinSoup', 'bakedPotato', 'berryTart', 'cornChowder'],
       favBouquets: ['summerMeadow', 'lavMini'],
       quotes: [
         'Вам письмо! Обратный адрес: «от солнышка».',
@@ -2886,7 +2891,7 @@
       img: './assets/guest-sofi.png?v=201',
       fullImg: './assets/guest-sofi-full.png?v=201',
       seatedImg: './assets/guest-sofi-seated.png?v=201',
-      favDishes: ['lavTea', 'chamomileTea', 'lavenderScone', 'peonyJam'],
+      favDishes: ['camelliaTea', 'tunaNiçoise', 'lavTea', 'chamomileTea', 'lavenderScone', 'peonyJam'],
       favBouquets: ['cloudHydrangea', 'lavMini'],
       quotes: [
         'Тишина, чай и кот на коленях: идеальный читальный зал.',
@@ -2903,7 +2908,7 @@
       img: './assets/guest-oskar.png?v=201',
       fullImg: './assets/guest-oskar-full.png?v=201',
       seatedImg: './assets/guest-oskar-seated.png?v=201',
-      favDishes: ['peachPie', 'lemonCake', 'berryTart', 'tomatoSoup'],
+      favDishes: ['chickenPotPie', 'peachPie', 'lemonCake', 'berryTart', 'tomatoSoup'],
       favBouquets: ['peonyMorning', 'summerMeadow'],
       quotes: [
         'Корочка поёт! Уж я-то в корочках понимаю.',
@@ -2923,7 +2928,7 @@
       img: './assets/guest-yuna.png?v=201',
       fullImg: './assets/guest-yuna-full.png?v=201',
       seatedImg: './assets/guest-yuna-seated.png?v=201',
-      favDishes: ['sakuraMochi', 'rainbowLatte', 'lemonCake', 'berryTart'],
+      favDishes: ['carrotCake', 'sakuraMochi', 'rainbowLatte', 'lemonCake', 'berryTart'],
       favBouquets: ['sakuraSpark', 'lavMini'],
       quotes: [
         'А можно погладить вообще всех котов? По очереди!',
@@ -2940,7 +2945,7 @@
       img: './assets/guest-rafael.png?v=201',
       fullImg: './assets/guest-rafael-full.png?v=201',
       seatedImg: './assets/guest-rafael-seated.png?v=201',
-      favDishes: ['starTart', 'lotusPudding', 'lavTea', 'peachPie'],
+      favDishes: ['artichokeBake', 'shrimpPasta', 'starTart', 'lotusPudding', 'lavTea', 'peachPie'],
       favBouquets: ['dreamRoyal', 'cloudHydrangea'],
       quotes: [
         'По моим часам сейчас ровно время чая.',
@@ -2958,7 +2963,7 @@
       img: './assets/guest-aurora.png?v=201',
       fullImg: './assets/guest-aurora-full.png?v=201',
       seatedImg: './assets/guest-aurora-seated.png?v=201',
-      favDishes: ['lotusPudding', 'sakuraMochi', 'rainbowLatte', 'peonyJam'],
+      favDishes: ['lilyPavlova', 'lotusPudding', 'sakuraMochi', 'rainbowLatte', 'peonyJam'],
       favBouquets: ['peonyMorning', 'sakuraSpark', 'dreamRoyal'],
       quotes: [
         'После репетиции ноги несут меня только сюда.',
@@ -14509,7 +14514,7 @@
       const wasBelowMax = (cState.trust || 0) < CAT_MAX_TRUST;
       if (wasBelowMax) {
         // Any untamed or sulking cat gets +1 ♥ per pet, sometimes +2 with the cat bed (no sun/coins until 100/100!)
-        heartGain = Math.random() < getUpgradeLevel('catBed') * 0.04 ? 2 : 1;
+        heartGain = Math.random() < getCatBedChance() ? 2 : 1;
         cState.trust = Math.min(CAT_MAX_TRUST, (cState.trust || 0) + heartGain);
         if (cState.trust >= CAT_MAX_TRUST) {
           const wasPerm = Boolean(cState.permanent);
@@ -14523,9 +14528,11 @@
           }
         }
       } else {
-        // Full 100/100 permanent cat: no extra hearts — exact +1 sunlight & +1 coin!
-        sunGift = 1;
-        bonusCoins = 1;
+        // Full 100/100 permanent cat: no extra hearts, +1 sunlight & +1 coin
+        // With the cat bed both gifts are sometimes doubled
+        const doubled = Math.random() < getCatBedChance();
+        sunGift = doubled ? 2 : 1;
+        bonusCoins = doubled ? 2 : 1;
         state.sunlight = (state.sunlight || 0) + sunGift;
         state.coins += bonusCoins;
         addEarnedCoinsStat(bonusCoins);
