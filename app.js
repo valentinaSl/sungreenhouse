@@ -331,6 +331,40 @@
       img: './assets/plant-ranunculus.png?v=223',
       desc: 'Пышные абрикосово-персиковые лютики в кремовом горшочке. Растёт 85 мин.'
     },
+    sweetPea: {
+      id: 'sweetPea',
+      name: 'Душистый горошек',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'floral',
+      season: 'valentine',
+      seedCost: 32,
+      growSec: 90 * 60, // 90 минут
+      harvestYield: 2,
+      harvestCoins: 66,
+      sellCoins: 29,
+      xp: 58,
+      img: './assets/plant-sweet-pea.png?v=234',
+      desc: 'Нежные кудрявые бутоны пастельно-розового и персикового оттенка на тонких усиках. Растёт 90 мин.'
+    },
+    anemone: {
+      id: 'anemone',
+      name: 'Весенняя анемона',
+      category: 'Цветок',
+      isVeg: false,
+      unlockType: 'mystery',
+      chestTier: 'sun',
+      season: 'tu_bishvat',
+      seedCost: 36,
+      growSec: 95 * 60, // 95 минут
+      harvestYield: 2,
+      harvestCoins: 72,
+      sellCoins: 31,
+      xp: 62,
+      img: './assets/plant-anemone.png?v=234',
+      desc: 'Коралловые и сливочные лесные анемоны с бархатной серединкой в кремовом горшке. Растёт 95 мин.'
+    },
     // ===== Outdoor Garden Soil Vegetables (grown ONLY on raised earth beds in «🥕 Огород», multi-hour high value!) =====
     radish: {
       id: 'radish',

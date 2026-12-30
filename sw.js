@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sun-greenhouse-v233';
+const CACHE_NAME = 'sun-greenhouse-v234';
 const ASSETS = [
   './',
   './assets/flat/shell-market.jpg',
@@ -1204,6 +1204,8 @@ const ASSETS = [
   './assets/avatar-outfit-chamomile_dress.png',
   './assets/plant-freesia.png',
   './assets/plant-ranunculus.png',
+  './assets/plant-sweet-pea.png',
+  './assets/plant-anemone.png',
   './assets/cats/duos/poppy_cloud_together.webp',
   './assets/cats/duos/poppy_cloud_sleep.webp',
   './assets/cats/poppy/loaf.webp',
