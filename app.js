@@ -12475,57 +12475,48 @@
 
         backdrop.innerHTML = `
           <div class="market-booklet wing-${activeMeta.wing}" role="dialog" aria-label="${escapeHtml(wing.title)}">
-            <div class="market-booklet-awning" aria-hidden="true"></div>
-            <svg class="market-corner-sprig is-bl" viewBox="0 0 46 46" fill="none" aria-hidden="true">
-              <path d="M4 42 C14 34, 24 22, 34 8" stroke="#6E865F" stroke-width="2" stroke-linecap="round"/>
-              <path d="M16 32 C10 27, 8 20, 14 18 C19 16, 20 24, 16 32 Z" fill="#A9C196" stroke="#6E865F" stroke-width="1.3"/>
-              <path d="M24 22 C30 22, 35 16, 33 11 C28 11, 24 16, 24 22 Z" fill="#B8CEA6" stroke="#6E865F" stroke-width="1.3"/>
-              <circle cx="35" cy="9" r="3.5" fill="#F2B9C2" stroke="#9E626C" stroke-width="1.1"/>
-            </svg>
-            <svg class="market-corner-sprig is-br" viewBox="0 0 46 46" fill="none" aria-hidden="true">
-              <path d="M42 42 C32 34, 22 22, 12 8" stroke="#6E865F" stroke-width="2" stroke-linecap="round"/>
-              <path d="M30 32 C36 27, 38 20, 32 18 C27 16, 26 24, 30 32 Z" fill="#A9C196" stroke="#6E865F" stroke-width="1.3"/>
-              <path d="M22 22 C16 22, 11 16, 13 11 C18 11, 22 16, 22 22 Z" fill="#B8CEA6" stroke="#6E865F" stroke-width="1.3"/>
-              <circle cx="11" cy="9" r="3.5" fill="#F2B9C2" stroke="#9E626C" stroke-width="1.1"/>
-            </svg>
-            <button type="button" class="market-booklet-close" id="closeMarketBookletBtn" aria-label="Закрыть лавку">
+            <div class="market-booklet-banner">
+              <span class="market-booklet-title">${escapeHtml(wing.title)}</span>
+            </div>
+            <button type="button" class="drawer-close market-booklet-close" id="closeMarketBookletBtn" aria-label="Закрыть лавку">
               <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
             </button>
-            <div class="market-booklet-head">
-              <span class="market-booklet-title">${escapeHtml(wing.title)}</span>
-              <span class="market-booklet-coins">
-                <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-coin.png?v=163" alt="" draggable="false" />
-                <span>${Math.floor(state.coins)}</span>
-              </span>
-            </div>
-            ${openTabs.length > 1 ? `
-              <div class="market-booklet-tabs">
-                ${openTabs.map((t) => `<button type="button" class="market-booklet-tab${t.key === activeMeta.key ? ' is-active' : ''}" data-mkt-tab="${t.key}">${escapeHtml(t.label)}</button>`).join('')}
-              </div>
-            ` : ''}
-            <div class="market-booklet-grid">
-              ${items.map((m) => {
-                const stock = state.basket?.[m.id] || 0;
-                return `
-                  <div class="market-sticker-card">
-                    <div class="market-sticker-thumb">
-                      <img src="${m.img}" alt="${escapeHtml(m.name)}" draggable="false" />
-                    </div>
-                    <div class="market-sticker-name">${escapeHtml(m.name)}</div>
-                    <div class="market-sticker-meta">
-                      <span>В корзинке: <strong>${stock}</strong></span>
-                      <span class="market-price-pill">
-                        <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-coin.png?v=163" alt="" draggable="false" />
-                        ${m.price}
-                      </span>
-                    </div>
-                    <div class="market-sticker-actions">
-                      <button type="button" class="market-buy-btn" data-mkt-buy="${m.id}" data-mkt-qty="1" ${state.coins >= m.price ? '' : 'disabled'}>+1</button>
-                      <button type="button" class="market-buy-btn is-bulk" data-mkt-buy="${m.id}" data-mkt-qty="3" ${state.coins >= m.price * 3 ? '' : 'disabled'}>+3</button>
-                    </div>
+            <div class="market-booklet-body">
+              <div class="market-booklet-top">
+                ${openTabs.length > 1 ? `
+                  <div class="market-booklet-tabs">
+                    ${openTabs.map((t) => `<button type="button" class="btn-soft small market-booklet-tab${t.key === activeMeta.key ? ' is-active' : ''}" data-mkt-tab="${t.key}">${escapeHtml(t.label)}</button>`).join('')}
                   </div>
-                `;
-              }).join('')}
+                ` : '<div></div>'}
+                <span class="market-booklet-coins">
+                  <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-coin.png?v=163" alt="" draggable="false" />
+                  <span>${Math.floor(state.coins)}</span>
+                </span>
+              </div>
+              <div class="market-booklet-grid">
+                ${items.map((m) => {
+                  const stock = state.basket?.[m.id] || 0;
+                  return `
+                    <div class="item-card market-sticker-card">
+                      <div class="item-thumb market-sticker-thumb">
+                        <img src="${m.img}" alt="${escapeHtml(m.name)}" draggable="false" />
+                      </div>
+                      <div class="item-meta">
+                        <div class="item-title">${escapeHtml(m.name)}</div>
+                        <div class="item-desc">В корзинке: <strong>${stock}</strong></div>
+                        <div class="market-price-row">
+                          <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-coin.png?v=163" alt="" draggable="false" />
+                          <span>${m.price}</span>
+                        </div>
+                        <div class="item-actions market-sticker-actions">
+                          <button type="button" class="btn-soft small" data-mkt-buy="${m.id}" data-mkt-qty="1" ${state.coins >= m.price ? '' : 'disabled'}>+1</button>
+                          <button type="button" class="btn-soft small" data-mkt-buy="${m.id}" data-mkt-qty="3" ${state.coins >= m.price * 3 ? '' : 'disabled'}>+3</button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
             </div>
           </div>
         `;

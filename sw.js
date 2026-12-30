@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sun-greenhouse-v232';
+const CACHE_NAME = 'sun-greenhouse-v233';
 const ASSETS = [
   './',
   './assets/flat/shell-market.jpg',
