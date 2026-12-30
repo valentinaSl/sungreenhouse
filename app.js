@@ -2723,9 +2723,9 @@
       id: 'granny',
       name: 'Марта',
       female: true,
-      role: 'Бабушка-ботаник (+15% чаевых)',
+      role: 'Бабушка-ботаник',
       minLevel: 2,
-      tipBonus: 0.15,
+      tipBonus: 0,
       img: './assets/guest-granny.png?v=169',
       fullImg: './assets/guest-granny-full.png?v=169',
       seatedImg: './assets/guest-granny-seated.png?v=186',
@@ -2741,9 +2741,9 @@
     musician: {
       id: 'musician',
       name: 'Акира',
-      role: 'VIP-гость · инди-музыкант (+30% чаевых)',
+      role: 'Инди-музыкант',
       minLevel: 4,
-      tipBonus: 0.30,
+      tipBonus: 0,
       img: './assets/guest-musician.png?v=169',
       fullImg: './assets/guest-musician-full.png?v=169',
       seatedImg: './assets/guest-musician-seated.png?v=186',
@@ -2760,9 +2760,9 @@
       id: 'astrologer',
       name: 'Селеста',
       female: true,
-      role: 'VIP-гость · звёздный астролог (+50% чаевых)',
+      role: 'Звёздный астролог',
       minLevel: 6,
-      tipBonus: 0.50,
+      tipBonus: 0,
       img: './assets/guest-astrologer.png?v=169',
       fullImg: './assets/guest-astrologer-full.png?v=169',
       seatedImg: './assets/guest-astrologer-seated.png?v=186',
@@ -2779,9 +2779,9 @@
     theo: {
       id: 'theo',
       name: 'Тео',
-      role: 'Почтальон с письмами (+20% чаевых)',
+      role: 'Почтальон с письмами',
       minLevel: 8,
-      tipBonus: 0.20,
+      tipBonus: 0,
       img: './assets/guest-theo.png?v=201',
       fullImg: './assets/guest-theo-full.png?v=201',
       seatedImg: './assets/guest-theo-seated.png?v=201',
@@ -2797,9 +2797,9 @@
       id: 'sofi',
       name: 'Софи',
       female: true,
-      role: 'Библиотекарь с гербарием (+25% чаевых)',
+      role: 'Библиотекарь с гербарием',
       minLevel: 10,
-      tipBonus: 0.25,
+      tipBonus: 0,
       img: './assets/guest-sofi.png?v=201',
       fullImg: './assets/guest-sofi-full.png?v=201',
       seatedImg: './assets/guest-sofi-seated.png?v=201',
@@ -2814,9 +2814,9 @@
     oskar: {
       id: 'oskar',
       name: 'Оскар',
-      role: 'Старый пекарь (+35% чаевых)',
+      role: 'Старый пекарь',
       minLevel: 12,
-      tipBonus: 0.35,
+      tipBonus: 0,
       img: './assets/guest-oskar.png?v=201',
       fullImg: './assets/guest-oskar-full.png?v=201',
       seatedImg: './assets/guest-oskar-seated.png?v=201',
@@ -2832,9 +2832,9 @@
       id: 'yuna',
       name: 'Юна',
       female: true,
-      role: 'Маленькая гостья с вертушкой (+40% чаевых)',
+      role: 'Маленькая гостья с вертушкой',
       minLevel: 15,
-      tipBonus: 0.40,
+      tipBonus: 0,
       size: 0.8,
       img: './assets/guest-yuna.png?v=201',
       fullImg: './assets/guest-yuna-full.png?v=201',
@@ -2850,9 +2850,9 @@
     rafael: {
       id: 'rafael',
       name: 'Рафаэль',
-      role: 'Часовщик (+50% чаевых)',
+      role: 'Часовщик',
       minLevel: 18,
-      tipBonus: 0.50,
+      tipBonus: 0,
       img: './assets/guest-rafael.png?v=201',
       fullImg: './assets/guest-rafael-full.png?v=201',
       seatedImg: './assets/guest-rafael-seated.png?v=201',
@@ -2868,9 +2868,9 @@
       id: 'aurora',
       name: 'Аврора',
       female: true,
-      role: 'Балерина после репетиции (+60% чаевых)',
+      role: 'Балерина после репетиции',
       minLevel: 21,
-      tipBonus: 0.60,
+      tipBonus: 0,
       img: './assets/guest-aurora.png?v=201',
       fullImg: './assets/guest-aurora-full.png?v=201',
       seatedImg: './assets/guest-aurora-seated.png?v=201',
@@ -3210,6 +3210,7 @@
   // Declared before loadState() runs, because the save migration needs it.
   const PUZZLE_PIECES = 20;
   let state = loadState();
+  let activeMarketStall = null;
   let activeDrawer = null;
   let activeShopRoom = 'greenhouse';
   let activeShopTab = 'walls';
@@ -8564,7 +8565,7 @@
           <img class="chest-reveal-sprite" src="${g.img}" alt="${escapeHtml(g.name)}" />
         </div>
         <h2 class="chest-reveal-title" id="chestModalTitle">${escapeHtml(g.name)}!</h2>
-        <p class="chest-reveal-sub">${escapeHtml(g.role)} · +${Math.round((g.tipBonus || 0) * 100)}% чаевых</p>
+        <p class="chest-reveal-sub">${escapeHtml(g.role)}</p>
         <p class="chest-reveal-desc">Теперь ${escapeHtml(g.name)} будет заглядывать в твою кафешку! Добери 50/50 ♥ дружбы, чтобы звать раз в сутки.</p>
         <button type="button" class="btn-primary" id="closeChestRevealBtn">Ура, в Альбом гостей ✨</button>
       `;
@@ -10820,6 +10821,7 @@
     }
 
     const isGh = zoneId === 'greenhouse';
+    if (zoneId !== 'market') activeMarketStall = null;
     if (zoneId === 'study') {
       const nowStudy = Date.now();
       state.lastCleanedAt = nowStudy;
@@ -12411,73 +12413,141 @@
     const speed = getGrowthSpeedMultiplier();
 
     if (zone === 'market') {
-      const panel = document.createElement('div');
-      panel.className = 'market-scene-overlay';
       if (isNightShiftMode()) {
-        panel.innerHTML = `
-          <div class="cafe-empty-sign night-closed-sign">
-            <strong>Рынок закрыт на ночь</strong>
-            <span>Лавки откроются с рассветом — можно вернуться за мясом, рыбой, молочкой и яйцами утром.</span>
-            <button type="button" class="btn-soft small night-reopen-btn">Открыть с рассветом</button>
-          </div>
+        const sign = document.createElement('div');
+        sign.className = 'cafe-empty-sign night-closed-sign market-night-sign';
+        sign.innerHTML = `
+          <strong>Рынок закрыт на ночь</strong>
+          <span>Лавки откроются с рассветом — заглядывай за свежими продуктами утром.</span>
+          <button type="button" class="btn-soft small night-reopen-btn">Открыть с рассветом</button>
         `;
-        panel.querySelector('.night-reopen-btn').addEventListener('click', () => selectGlobalLight('home:morning'));
-        roomLayerEl.appendChild(panel);
+        sign.querySelector('.night-reopen-btn').addEventListener('click', () => selectGlobalLight('home:morning'));
+        roomLayerEl.appendChild(sign);
         return;
       }
-      const groups = [
-        { key: 'meat', title: 'Мясо' },
-        { key: 'fish', title: 'Рыба и морепродукты' },
-        { key: 'dairy', title: 'Молочные продукты' },
-        { key: 'eggs', title: 'Яйца' }
+
+      const STALLS = [
+        { key: 'dairy', wing: 'left',  label: 'Молочная',     sub: 'молоко и сыр',   style: 'left:1%;bottom:24%;width:15%;height:26%;' },
+        { key: 'eggs',  wing: 'left',  label: 'Яйца',         sub: 'свежие с фермы', style: 'left:16%;bottom:28%;width:14%;height:22%;' },
+        { key: 'fish',  wing: 'right', label: 'Рыба',         sub: 'свежий улов',    style: 'left:70%;bottom:24%;width:17%;height:25%;' },
+        { key: 'meat',  wing: 'right', label: 'Мясо',         sub: 'фермерское',     style: 'left:87%;bottom:22%;width:12.5%;height:26%;' }
       ];
-      panel.innerHTML = `
-        <div class="market-board-card">
-          <div class="market-board-head">
-            <div>
-              <strong>🧺 Деревенский рынок</strong>
-              <span>Свежие продукты для блюд и кошачьих лакомств · попадают сразу в корзинку</span>
-            </div>
-            <span class="mini-badge">🪙 ${Math.floor(state.coins)}</span>
-          </div>
-          <div class="market-groups-grid">
-            ${groups.map((grp) => {
-              const items = Object.values(MARKET_ITEMS).filter((m) => m.group === grp.key && isMarketItemUnlocked(m.id));
-              if (!items.length) return '';
-              return `
-                <section class="market-group">
-                  <h4>${grp.title}</h4>
-                  <div class="market-items-list">
-                    ${items.map((m) => {
-                      const stock = state.basket?.[m.id] || 0;
-                      return `
-                        <div class="market-item-row">
-                          <div class="market-item-thumb"><img src="${m.img}" alt="${escapeHtml(m.name)}" /></div>
-                          <div class="market-item-info">
-                            <strong>${escapeHtml(m.name)}</strong>
-                            <span>В запасе: <b>${stock}</b> · ${m.price} 🪙/шт.</span>
-                          </div>
-                          <div class="market-item-actions">
-                            <button type="button" class="btn-soft small" data-mkt-buy="${m.id}" data-mkt-qty="1" ${state.coins >= m.price ? '' : 'disabled'}>×1</button>
-                            <button type="button" class="btn-soft small" data-mkt-buy="${m.id}" data-mkt-qty="3" ${state.coins >= m.price * 3 ? '' : 'disabled'}>×3</button>
-                          </div>
-                        </div>
-                      `;
-                    }).join('')}
-                  </div>
-                </section>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-      panel.querySelectorAll('[data-mkt-buy]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
+      const WINGS = {
+        left:  { title: 'Молоко и яйца', tabs: [{ key: 'dairy', label: 'Молочное' }, { key: 'eggs', label: 'Яйца' }] },
+        right: { title: 'Рыба и мясо',   tabs: [{ key: 'fish', label: 'Рыба и морепродукты' }, { key: 'meat', label: 'Мясо' }] }
+      };
+
+      // Interactive diegetic hotspots right on the illustrated stalls (zero clutter covering the art!)
+      STALLS.forEach((st) => {
+        const hasOpen = Object.values(MARKET_ITEMS).some((m) => m.group === st.key && isMarketItemUnlocked(m.id));
+        if (!hasOpen) return;
+        const spot = document.createElement('button');
+        spot.type = 'button';
+        spot.className = `market-stall-hotspot wing-${st.wing}${activeMarketStall === st.key ? ' is-active' : ''}`;
+        spot.style.cssText = st.style;
+        spot.setAttribute('aria-label', `${st.label} — открыть лавку`);
+        spot.innerHTML = `<span class="market-stall-sticker"><span>${st.label}</span></span>`;
+        spot.addEventListener('click', (e) => {
           e.stopPropagation();
-          buyMarketItem(btn.dataset.mktBuy, Number(btn.dataset.mktQty) || 1);
+          if (isArranging()) return;
+          activeMarketStall = activeMarketStall === st.key ? null : st.key;
+          SFX.plant();
+          renderRoomScene('market');
         });
+        roomLayerEl.appendChild(spot);
       });
-      roomLayerEl.appendChild(panel);
+
+      // Clicking the background outside the booklet closes it cleanly
+      const activeMeta = STALLS.find((s) => s.key === activeMarketStall);
+      if (activeMeta) {
+        const wing = WINGS[activeMeta.wing];
+        const openTabs = wing.tabs.filter((t) => Object.values(MARKET_ITEMS).some((m) => m.group === t.key && isMarketItemUnlocked(m.id)));
+        const items = Object.values(MARKET_ITEMS).filter((m) => m.group === activeMeta.key && isMarketItemUnlocked(m.id));
+
+        const backdrop = document.createElement('div');
+        backdrop.className = 'market-booklet-backdrop';
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) {
+            activeMarketStall = null;
+            renderRoomScene('market');
+          }
+        });
+
+        backdrop.innerHTML = `
+          <div class="market-booklet wing-${activeMeta.wing}" role="dialog" aria-label="${escapeHtml(wing.title)}">
+            <div class="market-booklet-awning" aria-hidden="true"></div>
+            <svg class="market-corner-sprig is-bl" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+              <path d="M4 42 C14 34, 24 22, 34 8" stroke="#6E865F" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 32 C10 27, 8 20, 14 18 C19 16, 20 24, 16 32 Z" fill="#A9C196" stroke="#6E865F" stroke-width="1.3"/>
+              <path d="M24 22 C30 22, 35 16, 33 11 C28 11, 24 16, 24 22 Z" fill="#B8CEA6" stroke="#6E865F" stroke-width="1.3"/>
+              <circle cx="35" cy="9" r="3.5" fill="#F2B9C2" stroke="#9E626C" stroke-width="1.1"/>
+            </svg>
+            <svg class="market-corner-sprig is-br" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+              <path d="M42 42 C32 34, 22 22, 12 8" stroke="#6E865F" stroke-width="2" stroke-linecap="round"/>
+              <path d="M30 32 C36 27, 38 20, 32 18 C27 16, 26 24, 30 32 Z" fill="#A9C196" stroke="#6E865F" stroke-width="1.3"/>
+              <path d="M22 22 C16 22, 11 16, 13 11 C18 11, 22 16, 22 22 Z" fill="#B8CEA6" stroke="#6E865F" stroke-width="1.3"/>
+              <circle cx="11" cy="9" r="3.5" fill="#F2B9C2" stroke="#9E626C" stroke-width="1.1"/>
+            </svg>
+            <button type="button" class="market-booklet-close" id="closeMarketBookletBtn" aria-label="Закрыть лавку">
+              <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="market-booklet-head">
+              <span class="market-booklet-title">${escapeHtml(wing.title)}</span>
+              <span class="market-booklet-coins">
+                <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-coin.png?v=163" alt="" draggable="false" />
+                <span>${Math.floor(state.coins)}</span>
+              </span>
+            </div>
+            ${openTabs.length > 1 ? `
+              <div class="market-booklet-tabs">
+                ${openTabs.map((t) => `<button type="button" class="market-booklet-tab${t.key === activeMeta.key ? ' is-active' : ''}" data-mkt-tab="${t.key}">${escapeHtml(t.label)}</button>`).join('')}
+              </div>
+            ` : ''}
+            <div class="market-booklet-grid">
+              ${items.map((m) => {
+                const stock = state.basket?.[m.id] || 0;
+                return `
+                  <div class="market-sticker-card">
+                    <div class="market-sticker-thumb">
+                      <img src="${m.img}" alt="${escapeHtml(m.name)}" draggable="false" />
+                    </div>
+                    <div class="market-sticker-name">${escapeHtml(m.name)}</div>
+                    <div class="market-sticker-meta">
+                      <span>В корзинке: <strong>${stock}</strong></span>
+                      <span class="market-price-pill">
+                        <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-coin.png?v=163" alt="" draggable="false" />
+                        ${m.price}
+                      </span>
+                    </div>
+                    <div class="market-sticker-actions">
+                      <button type="button" class="market-buy-btn" data-mkt-buy="${m.id}" data-mkt-qty="1" ${state.coins >= m.price ? '' : 'disabled'}>+1</button>
+                      <button type="button" class="market-buy-btn is-bulk" data-mkt-buy="${m.id}" data-mkt-qty="3" ${state.coins >= m.price * 3 ? '' : 'disabled'}>+3</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        backdrop.querySelector('#closeMarketBookletBtn').addEventListener('click', () => {
+          activeMarketStall = null;
+          renderRoomScene('market');
+        });
+        backdrop.querySelectorAll('[data-mkt-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeMarketStall = btn.dataset.mktTab;
+            SFX.plant();
+            renderRoomScene('market');
+          });
+        });
+        backdrop.querySelectorAll('[data-mkt-buy]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            buyMarketItem(btn.dataset.mktBuy, Number(btn.dataset.mktQty) || 1);
+          });
+        });
+        roomLayerEl.appendChild(backdrop);
+      }
       return;
     }
 
@@ -20010,6 +20080,10 @@
       closeChestModal();
       closeCookingField();
       closePotPopover();
+      if (activeMarketStall) {
+        activeMarketStall = null;
+        if (state.currentZone === 'market') renderRoomScene('market');
+      }
       if (lightPopoverEl) lightPopoverEl.hidden = true;
       if (streakPopoverEl) streakPopoverEl.hidden = true;
       musicPopoverEl.hidden = true;
