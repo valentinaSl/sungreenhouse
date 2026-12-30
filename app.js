@@ -17270,10 +17270,19 @@
       const visibleGuests = Object.values(CAFE_GUESTS).filter((g) => isGuestUnlocked(g.id));
       visibleGuests.forEach((g) => {
         const fl = Math.max(0, Math.min(GUEST_MAX_FRIENDSHIP, Math.floor(Number(state.cafe.friendship[g.id]) || 0)));
+        const rem = Math.max(0, GUEST_MAX_FRIENDSHIP - fl);
         const pct = Math.round((fl / GUEST_MAX_FRIENDSHIP) * 100);
         const isFull = fl >= GUEST_MAX_FRIENDSHIP;
         const invitedToday = state.cafe?.invitedDayByGuest?.[g.id] === todayKeyInvite;
-        const totalTipPct = (fl + happyCats * 0.5 + (g.tipBonus || 0) * 100).toFixed(1).replace(/\.0$/, '');
+        const roleTipPct = Math.round((g.tipBonus || 0) * 100);
+        const catsTipPct = +(happyCats * 0.5).toFixed(1);
+        const totalTipPct = +(fl + catsTipPct + roleTipPct).toFixed(1);
+        const cleanRole = String(g.role || '').replace(/\s*\(\+\d+%\s*чаевых\)/gi, '').trim();
+        const tipParts = [];
+        if (roleTipPct > 0) tipParts.push(`гость +${roleTipPct}%`);
+        if (fl > 0) tipParts.push(`дружба +${fl}%`);
+        if (catsTipPct > 0) tipParts.push(`котики +${catsTipPct}%`);
+        const tipBreak = tipParts.length > 0 ? ` (${tipParts.join(' · ')})` : '';
         const card = document.createElement('div');
         card.className = 'item-card';
         card.innerHTML = `
@@ -17284,11 +17293,12 @@
               <span class="mini-badge">♥ ${fl}/${GUEST_MAX_FRIENDSHIP}</span>
             </div>
             <div class="guest-friend-bar" title="Дружба ${fl}/${GUEST_MAX_FRIENDSHIP} (+1% к чаевым за ♥)"><div class="guest-friend-fill" style="width:${pct}%"></div></div>
-            <div class="item-desc">${g.role} · Чаевые: +${totalTipPct}% (+${fl}% ♥${happyCats ? ` +${(happyCats * 0.5).toFixed(1)}% 🐾` : ''}${g.tipBonus ? ` +${Math.round(g.tipBonus * 100)}% роль` : ''})</div>
+            <div class="item-desc">${escapeHtml(cleanRole)}</div>
+            <div class="item-desc">Чаевые: <strong>+${totalTipPct}%</strong>${tipBreak}</div>
             <div class="item-desc">«${g.quotes[0]}»</div>
             <div class="item-actions">
               <button type="button" class="btn-soft small ${isFull && !invitedToday ? 'chest-open-btn' : ''}" data-invite-guest="${g.id}" ${isFull && !invitedToday ? '' : 'disabled'}>
-                ${isFull ? (invitedToday ? 'Позван(а) сегодня (сброс в 00:00)' : '💌 Позвать в кафе') : `Нужно ${fl}/${GUEST_MAX_FRIENDSHIP} ♥ для призыва`}
+                ${isFull ? (invitedToday ? 'Позван(а) сегодня (снова в 00:00)' : '💌 Позвать в кафе') : `Ещё ${rem} ♥ до призыва`}
               </button>
             </div>
           </div>
