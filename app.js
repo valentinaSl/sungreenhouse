@@ -3111,6 +3111,7 @@
       merchantStock: null,
       catPlacePins: {},
       cookFilterCanNow: true,
+      cookFilterShowCats: true,
       recentStudyQuizzes: [],
       likedQuizCards: [],
       dislikedQuizCards: [],
@@ -3596,6 +3597,7 @@
         merchantStock: (parsed.merchantStock && Array.isArray(parsed.merchantStock.ids)) ? { ...parsed.merchantStock } : null,
         merchantPurchases: (parsed.merchantPurchases && typeof parsed.merchantPurchases === 'object') ? { ...parsed.merchantPurchases } : {},
         cookFilterCanNow: parsed.cookFilterCanNow === undefined ? true : Boolean(parsed.cookFilterCanNow),
+        cookFilterShowCats: parsed.cookFilterShowCats === undefined ? true : Boolean(parsed.cookFilterShowCats),
         recentStudyQuizzes: Array.isArray(parsed.recentStudyQuizzes)
           ? parsed.recentStudyQuizzes.filter((x) => x && typeof x.q === 'string' && Array.isArray(x.options) && x.options.length >= 2).slice(0, 40)
           : [],
@@ -11297,23 +11299,36 @@
       });
 
       const recipesForStation = Object.values(KITCHEN_RECIPES).filter((r) => (r.station || 'oven') === st.id);
-      const visible = recipesForStation.filter((r) => isDishUnlocked(r.id));
+      const allVisible = recipesForStation.filter((r) => isDishUnlocked(r.id));
+      const filterShowCats = state.cookFilterShowCats !== false;
+      const visible = filterShowCats ? allVisible : allVisible.filter((r) => !r.forCats);
       const cookableOnStation = visible.filter((r) => Boolean(getMatchingIngredients(r)));
       const filterCanNow = state.cookFilterCanNow !== false;
       const dodIdToday = getTodayDishOfDayId();
 
-      // v152: «✅ Можно приготовить сейчас» Filter Bar (ON by default, remembers user toggle!)
+      // «✅ Можно приготовить сейчас» + «🐱 Кошачьи лакомства» Filter Bar (remembers user toggles!)
       const filterBar = document.createElement('div');
       filterBar.className = 'cook-filter-bar';
+      filterBar.style.flexWrap = 'wrap';
+      filterBar.style.gap = '8px 14px';
       filterBar.innerHTML = `
         <label class="cook-filter-toggle">
           <input type="checkbox" id="cookCanNowToggle" ${filterCanNow ? 'checked' : ''} />
           <span>✅ Можно приготовить сейчас</span>
         </label>
+        <label class="cook-filter-toggle">
+          <input type="checkbox" id="cookShowCatsToggle" ${filterShowCats ? 'checked' : ''} />
+          <span>🐱 Кошачьи лакомства</span>
+        </label>
         <span class="cook-filter-count">доступно ${cookableOnStation.length} из ${visible.length}</span>
       `;
       filterBar.querySelector('#cookCanNowToggle').addEventListener('change', (e) => {
         state.cookFilterCanNow = Boolean(e.target.checked);
+        saveState();
+        renderCookingField();
+      });
+      filterBar.querySelector('#cookShowCatsToggle').addEventListener('change', (e) => {
+        state.cookFilterShowCats = Boolean(e.target.checked);
         saveState();
         renderCookingField();
       });
