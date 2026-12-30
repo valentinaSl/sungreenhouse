@@ -560,8 +560,8 @@
   // Village Market Ingredients (starter + chest-unlockable; stored in state.basket so Kitchen works seamlessly!)
   const MARKET_ITEMS = {
     chicken: { id: 'chicken', group: 'meat', name: 'Куриное филе', price: 28, starter: true, img: './assets/market-chicken.png?v=231', desc: 'Нежное свежее филе курицы для тёплых блюд и кошачьих лакомств.' },
-    salmon:  { id: 'salmon',  group: 'fish', name: 'Филе лосося',  price: 38, starter: true, img: './assets/treat-ny-salmon.png?v=125', desc: 'Свежий розовый лосось со льда — основа блюд и любимое угощение котиков.' },
-    milk:    { id: 'milk',    group: 'dairy', name: 'Фермерское молоко', price: 18, starter: true, img: './assets/treat-ny-milk.png?v=125', desc: 'Свежее утреннее молоко в стеклянной бутылочке.' },
+    salmon:  { id: 'salmon',  group: 'fish', name: 'Филе лосося',  price: 38, starter: true, img: './assets/market-salmon.png?v=246', desc: 'Свежий розовый лосось со льда — основа блюд и любимое угощение котиков.' },
+    milk:    { id: 'milk',    group: 'dairy', name: 'Фермерское молоко', price: 18, starter: true, img: './assets/market-milk.png?v=246', desc: 'Свежее утреннее молоко в стеклянной бутылочке.' },
     egg:     { id: 'egg',     group: 'eggs', name: 'Фермерские яйца', price: 20, starter: true, img: './assets/market-egg.png?v=231', desc: 'Домашние яйца с деревенской фермы.' },
     // 5 Hidden Market Ingredients unlocked via unified chest (5% guest/market pool)
     beef:    { id: 'beef',    group: 'meat', name: 'Мраморная говядина', price: 54, chestTier: 'floral', season: 'autumn', img: './assets/treat-ny-pate.png?v=125', desc: 'Отборная фермерская вырезка для сытных рагу и особых угощений.' },
@@ -1532,7 +1532,7 @@
         { id: 'xmas_towels_kt', name: '🧣 Новогодние полотенечка на духовку', price: 135, img: './assets/decor-xmas-towels-kt.png?v=177', css: 'decor-xmas-towels-kt', desc: 'Льняные клетчатые новогодние полотенечка с веточкой ели прямо на ручке духовки.' },
         { id: 'xmas_gingerbread_kt', name: '🍪 Пряничный домик на остров', price: 190, img: './assets/decor-xmas-gingerbread-kt.png?v=185', css: 'decor-xmas-gingerbread-kt', desc: 'Уютный имбирный пряничный домик в глазури на деревянном острове кухни.' },
         { id: 'xmas_nutcracker_kt', name: '💂 Щелкунчик на кухню', price: 150, img: './assets/decor-xmas-nutcracker-kt.png?v=167', css: 'decor-xmas-nutcracker-kt', desc: 'Винтажный резной деревянный Щелкунчик на деревянной столешнице рядом с тостером.' },
-        { id: 'kitchen_fairy_lights', name: 'Тёплая гирлянда-фонарики', price: 175, img: './assets/decor-kt-fairy.png?v=199', litImg: './assets/decor-kt-fairy-lit.png?v=199', css: 'room-fairy-lights', desc: 'Уютная нить тёплых золотых фонариков под балками кухни — мягко освещает комнату в дождь, снег и на закате.' },
+        { id: 'kitchen_fairy_lights', name: 'Тёплая гирлянда-фонарики', price: 175, img: './assets/decor-kt-fairy.png?v=246', litImg: './assets/decor-kt-fairy-lit.png?v=246', css: 'room-fairy-lights', desc: 'Уютная нить тёплых золотых фонариков под балками кухни — мягко освещает комнату в дождь, снег и на закате.' },
         { id: 'kitchen_cat_jar', name: 'Баночка с печеньем для котиков', price: 160, img: './assets/decor-kt-catjar.png?v=167', css: 'room-kitchen-catjar', desc: 'Стеклянная баночка с розовой крышкой-ушками и печеньками-рыбками на столешнице.' },
         { id: 'bakery_stand', name: 'Клубничный торт под колпаком на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=200', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом с клубничным тортом.' },
         { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=195', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
@@ -1565,7 +1565,7 @@
         { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=146', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
         { id: 'cafe_chalkboard', name: 'Пастельное меню на стену', price: 150, img: './assets/decor-cf-menu.png?v=190', css: 'room-cafe-menu', desc: 'Нежная акварельная табличка в светлой раме с чашечкой кофе и тортиком.' },
         { id: 'cafe_gramophone', name: 'Винтажная настольная лампа', price: 185, img: './assets/decor-cf-lamp.png?v=198', css: 'room-cafe-lamp', desc: 'Тёплая лампа с кремовым абажуром и вазочка с розочками на стойке.' },
-        { id: 'fairy_lights_cafe', name: 'Огоньки звёздной гирлянды', price: 310, img: './assets/decor-cf-fairy.png?v=199', litImg: './assets/decor-cf-fairy-lit.png?v=199', css: 'room-fairy-lights', chestOnly: true, chestTier: 'sun', desc: 'Волшебные тёплые огоньки и звёздные блики под потолком.' },
+        { id: 'fairy_lights_cafe', name: 'Огоньки звёздной гирлянды', price: 310, img: './assets/decor-cf-fairy.png?v=246', litImg: './assets/decor-cf-fairy-lit.png?v=246', css: 'room-fairy-lights', chestOnly: true, chestTier: 'sun', desc: 'Волшебные тёплые огоньки и звёздные блики под потолком.' },
         { id: 'cafe_flower_basket', name: 'Корзина с пионами на подоконник', price: 225, chestOnly: true, chestTier: 'floral', img: './assets/decor-cf-basket.png?v=183', css: 'room-cafe-flowerbasket', desc: 'Плетёная корзинка с пионами, ромашками, лавандой и розовым бантом на окно кафешки.' },
         { id: 'xmas_fireplace', name: '🎄 Камин с гирляндой', price: 380, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/fireplace-mini.png?v=201', place: [18, 50, 21, 5], desc: 'Настоящий живой огонь, хвойная гирлянда и носочки.' },
         { id: 'xmas_tree_tall', name: '🎄 Высокая ёлка с бантами', price: 360, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/tree-tall-lit.png?v=201', place: [14.5, 67, 18, 6], desc: 'Ёлка до самых балок: банты, шары и дольки апельсина.' },
@@ -1638,7 +1638,7 @@
     ogorod:     { id: 'ogorod',     name: 'Огород',    icon: '🥕', bg: './assets/flat/shell-ogorod-summer.jpg?v=168' },
     kitchen:    { id: 'kitchen',    name: 'Кухня',     icon: '🍲', bg: './assets/flat/shell-kitchen.png?v=168' },
     cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/flat/shell-cafe.png?v=168' },
-    market:     { id: 'market',     name: 'Рынок',     icon: '🧺', bg: './assets/flat/shell-market.jpg?v=227' },
+    market:     { id: 'market',     name: 'Рынок',     icon: '🧺', bg: './assets/flat/shell-market.jpg?v=246' },
     study:      { id: 'study',      name: 'Учебная',   icon: '📖', bg: './assets/flat/shell-study.png?v=211' }
   };
 
@@ -1679,7 +1679,7 @@
       { id: 'winter',  name: 'Зимний огород',    icon: '❄️', price: 0, img: './assets/flat/shell-ogorod-winter.jpg?v=169', desc: 'Пушистый снег на крыше оранжереи и чистой лужайке.' }
     ],
     market: [
-      { id: 'default', name: 'Утренний рынок', icon: '🧺', price: 0, img: './assets/flat/shell-market.jpg?v=227', desc: 'Светлая площадь с прилавками молока, яиц, рыбы и мяса.' }
+      { id: 'default', name: 'Утренний рынок', icon: '🧺', price: 0, img: './assets/flat/shell-market.jpg?v=246', desc: 'Светлая площадь с прилавками молока, яиц, рыбы и мяса.' }
     ]
   };
 
@@ -9362,7 +9362,8 @@
     tree:    { amber: 0,  halo: 1.5, group: 0.85, floor: 11 }
   };
   const TREE_LIGHTS = [[0.5, 0.09], [0.52, 0.33], [0.4, 0.42], [0.56, 0.5], [0.36, 0.62], [0.6, 0.62], [0.48, 0.66], [0.3, 0.72], [0.7, 0.7], [0.55, 0.76]];
-  const FAIRY_LIGHTS = [[0.044,0.501],[0.087,0.671],[0.133,0.671],[0.176,0.501],[0.239,0.542],[0.282,0.743],[0.328,0.743],[0.371,0.542],[0.434,0.486],[0.477,0.644],[0.523,0.644],[0.566,0.486],[0.629,0.532],[0.672,0.725],[0.718,0.725],[0.761,0.532],[0.824,0.512],[0.867,0.689],[0.913,0.689],[0.956,0.512]];
+  const CAFE_FAIRY_LIGHTS = [[0.061,0.641],[0.119,0.792],[0.186,0.860],[0.253,0.792],[0.310,0.651],[0.401,0.628],[0.473,0.743],[0.550,0.737],[0.617,0.616],[0.711,0.666],[0.782,0.806],[0.863,0.802],[0.930,0.653]];
+  const KITCHEN_FAIRY_LIGHTS = [[0.065,0.680],[0.132,0.873],[0.214,0.828],[0.278,0.729],[0.369,0.692],[0.424,0.878],[0.503,0.933],[0.581,0.856],[0.638,0.657],[0.724,0.705],[0.791,0.798],[0.873,0.835],[0.938,0.641]];
   const LIGHT_SPECS = {
     st_lamp: { kind: 'lamp', at: [[0.5, 0.3]] },
     kt_pendant_lamp: { kind: 'pendant', at: [[0.5, 0.88]] },
@@ -9387,8 +9388,8 @@
     xmas_lamppost: { kind: 'post', at: [[0.5, 0.15]] },
     xmas_reindeer: { kind: 'tree', at: [[0.15, 0.08], [0.32, 0.12], [0.72, 0.1], [0.86, 0.06], [0.55, 0.62], [0.68, 0.6], [0.8, 0.66], [0.62, 0.72], [0.75, 0.74]] },
     xmas_tree_snow: { kind: 'tree', at: TREE_LIGHTS },
-    kitchen_fairy_lights: { kind: 'string', at: FAIRY_LIGHTS },
-    fairy_lights_cafe: { kind: 'string', at: FAIRY_LIGHTS }
+    kitchen_fairy_lights: { kind: 'string', at: KITCHEN_FAIRY_LIGHTS },
+    fairy_lights_cafe: { kind: 'string', at: CAFE_FAIRY_LIGHTS }
   };
 
   function getLightSpec(zone, key) {
