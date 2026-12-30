@@ -525,10 +525,10 @@
 
   // Village Market Ingredients (starter + chest-unlockable; stored in state.basket so Kitchen works seamlessly!)
   const MARKET_ITEMS = {
-    chicken: { id: 'chicken', group: 'meat', name: 'Куриное филе', price: 28, starter: true, img: './assets/treat-ny-pate.png?v=125', desc: 'Нежное свежее филе курицы для тёплых блюд и кошачьих лакомств.' },
+    chicken: { id: 'chicken', group: 'meat', name: 'Куриное филе', price: 28, starter: true, img: './assets/market-chicken.png?v=231', desc: 'Нежное свежее филе курицы для тёплых блюд и кошачьих лакомств.' },
     salmon:  { id: 'salmon',  group: 'fish', name: 'Филе лосося',  price: 38, starter: true, img: './assets/treat-ny-salmon.png?v=125', desc: 'Свежий розовый лосось со льда — основа блюд и любимое угощение котиков.' },
     milk:    { id: 'milk',    group: 'dairy', name: 'Фермерское молоко', price: 18, starter: true, img: './assets/treat-ny-milk.png?v=125', desc: 'Свежее утреннее молоко в стеклянной бутылочке.' },
-    egg:     { id: 'egg',     group: 'eggs', name: 'Фермерские яйца', price: 20, starter: true, img: './assets/dish-eggplantgratin.png?v=162', desc: 'Домашние яйца с деревенской фермы.' },
+    egg:     { id: 'egg',     group: 'eggs', name: 'Фермерские яйца', price: 20, starter: true, img: './assets/market-egg.png?v=231', desc: 'Домашние яйца с деревенской фермы.' },
     // 5 Hidden Market Ingredients unlocked via unified chest (5% guest/market pool)
     beef:    { id: 'beef',    group: 'meat', name: 'Мраморная говядина', price: 54, chestTier: 'floral', season: 'autumn', img: './assets/treat-ny-pate.png?v=125', desc: 'Отборная фермерская вырезка для сытных рагу и особых угощений.' },
     shrimp:  { id: 'shrimp',  group: 'fish', name: 'Королевские креветки', price: 62, chestTier: 'floral', season: 'summer', img: './assets/treat-ny-gingerfish.png?v=125', desc: 'Нежные креветки для летних блюд и праздничных лакомств.' },

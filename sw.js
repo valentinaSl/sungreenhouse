@@ -1,8 +1,10 @@
-const CACHE_NAME = 'sun-greenhouse-v230';
+const CACHE_NAME = 'sun-greenhouse-v231';
 const ASSETS = [
   './',
   './assets/flat/shell-market.jpg',
   './assets/ui/ico-room-market.png',
+  './assets/market-chicken.png',
+  './assets/market-egg.png',
   './index.html',
   './tokens.css',
   './style.css',
