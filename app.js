@@ -1234,7 +1234,7 @@
     st.totalCoinsEarned = Math.round((Number(st.totalCoinsEarned) || 0) + n);
   }
 
-  const MAX_GROWTH_BUFF_MS = 60 * 60 * 1000; // Макс. 60 минут временного бафа «Рост ×2»
+  const MAX_GROWTH_BUFF_MS = 60 * 60 * 1000; // Макс. 60 минут временного бафа «Темп ×2»
   const MAX_COIN_BUFF_MS = 45 * 60 * 1000;   // Макс. 45 минут временного бафа на монеты
   // Truly unpredictable café visitor pauses (3m–72m, hidden from the player!)
   function rollRandomCafeArrivalMs() {
@@ -1250,7 +1250,7 @@
     } else {
       minMin = 48; maxMin = 72;  // Долгий тихий перерыв (~час)
     }
-    return Math.round((minMin + Math.random() * (maxMin - minMin)) * 60 * 1000);
+    return Math.round((minMin + Math.random() * (maxMin - minMin)) * 60 * 1000 * (1 - getUpgradeLevel('doorBell') * 0.06));
   }
   const BASE_POT_COUNT = 4;
   const MAX_POT_COUNT = 9;
@@ -1313,35 +1313,102 @@
   };
   const SLOT_UPGRADE_ORDER = ['pots', 'gardenBeds', 'cafeTables', 'kettle', 'pot', 'oven'];
 
+  // Same ladder as the extra pots: every next level costs more
+  const UPGRADE_PRICES = [5000, 9000, 14000, 21000, 30000];
+  // `room` + `item`: the thing that appears in that room with the first level (see FLAT_SANDBOX_CATALOG)
   const UPGRADES = [
     {
       id: 'wateringCan',
       name: 'Латунная лейка',
       icon: '🚿',
-      maxLevel: 5,
-      baseSun: 55,
-      baseCoins: 35,
-      desc: 'Усиливает каждый ручной полив из лейки на +2% (только когда тратишь заряды полива за учёбу).'
+      desc: 'Каждый полив из лейки ускоряет рост ещё на 2% за уровень.',
+      effect: (lvl) => `+${8 + lvl * 2}% роста за полив`
     },
     {
       id: 'sunGlass',
       name: 'Солнечное стекло',
       icon: '🪟',
-      maxLevel: 5,
-      baseSun: 70,
-      baseCoins: 45,
-      desc: 'Продлевает временный «Солнечный поток ×2» после задачи (+4 мин, до 60м) и даёт +6% ☀️ за учёбу.'
+      desc: 'Продлевает «Темп ×2» после задачи на 4 мин и даёт +6% света за сданную учёбу за каждый уровень.',
+      effect: (lvl) => `+${lvl * 4} мин · +${lvl * 6}% света`
     },
     {
       id: 'richSoil',
       name: 'Плодородная почва',
       icon: '🪴',
-      maxLevel: 5,
-      baseSun: 60,
-      baseCoins: 40,
-      desc: 'Повышает шанс двойного урожая растений в корзинку (+8% за уровень, для готовки и котов).'
+      desc: 'Шанс собрать двойной урожай с горшков и грядок: +8% за уровень.',
+      effect: (lvl) => `шанс ${lvl * 8}%`
+    },
+    {
+      id: 'cellar',
+      name: 'Погребок',
+      img: './assets/upgrades/cellar.png?v=245',
+      room: 'kitchen',
+      item: 'kt_up_cellar',
+      desc: 'Готовый урожай и блюда хранятся на 4 часа дольше за каждый уровень.',
+      effect: (lvl) => `хранятся ${24 + lvl * 4} ч`
+    },
+    {
+      id: 'copperPan',
+      name: 'Бабушкина сковородка',
+      img: './assets/upgrades/pan.png?v=245',
+      room: 'kitchen',
+      item: 'kt_up_pan',
+      desc: 'Шанс приготовить шедевр (в кафе за него платят ×1.5): +2% за уровень.',
+      effect: (lvl) => `шанс ${3 + lvl * 2}%`
+    },
+    {
+      id: 'doorBell',
+      name: 'Колокольчик над дверью',
+      img: './assets/upgrades/bell.png?v=245',
+      room: 'cafe',
+      item: 'cf_up_bell',
+      desc: 'Паузы между гостями кафе короче на 6% за уровень.',
+      effect: (lvl) => `паузы −${lvl * 6}%`
+    },
+    {
+      id: 'silverware',
+      name: 'Серебряные приборы',
+      img: './assets/upgrades/silverware.png?v=245',
+      room: 'cafe',
+      item: 'cf_up_silverware',
+      desc: 'Гости кушают быстрее на 8% за уровень: раньше платят и освобождают столик.',
+      effect: (lvl) => `кушают ${Math.round(getGuestEatSec(lvl) / 60)} мин`
+    },
+    {
+      id: 'catBed',
+      name: 'Кошачья лежанка',
+      img: './assets/upgrades/catbed.png?v=245',
+      room: 'greenhouse',
+      item: 'gh_up_catbed',
+      desc: 'Шанс, что за поглаживание кот даст +2 ♥ вместо +1: +4% за уровень. Для котов, у которых ещё нет 100 ♥.',
+      effect: (lvl) => `шанс ${lvl * 4}%`
+    },
+    {
+      id: 'marketBasket',
+      name: 'Корзинка постоянной покупательницы',
+      img: './assets/upgrades/basket.png?v=245',
+      room: 'market',
+      desc: 'Скидка на все продукты рынка: 3% за уровень.',
+      effect: (lvl) => `скидка ${lvl * 3}%`
     }
   ];
+
+  function getUpgradeLevel(id) {
+    return Math.max(0, Math.min(UPGRADE_PRICES.length, Math.floor(Number(state.upgrades?.[id]) || 0)));
+  }
+
+  // How long ready crops and dishes stay fresh
+  function getFreshMs() {
+    return EXPIRY_24H_MS + getUpgradeLevel('cellar') * 4 * 60 * 60 * 1000;
+  }
+
+  function getGuestEatSec(lvl = getUpgradeLevel('silverware')) {
+    return Math.round(25 * 60 * (1 - lvl * 0.08));
+  }
+
+  function getMarketPrice(item) {
+    return Math.max(1, Math.round(item.price * (1 - getUpgradeLevel('marketBasket') * 0.03)));
+  }
 
   // Perspective wooden potting table layouts (4 base pots spanning table + 5 expandable paid slots = full 3×3 grid!)
   // Verified against greenhouse-bg.jpg 5%-grid & pots_10_check.png (all 9 bases strictly inside wooden tabletop!)
@@ -3209,7 +3276,13 @@
       upgrades: {
         wateringCan: 0,
         sunGlass: 0,
-        richSoil: 0
+        richSoil: 0,
+        cellar: 0,
+        copperPan: 0,
+        doorBell: 0,
+        silverware: 0,
+        catBed: 0,
+        marketBasket: 0
       },
       slotUpgrades: {
         pots: 0,
@@ -5380,7 +5453,7 @@
     if (!isTimeProtected(now)) {
       let wiltedPots = 0;
       (state.pots || []).forEach((pot) => {
-        if (pot.plantId && pot.progress >= 1 && !pot.wilted && pot.readyAt && now - pot.readyAt >= EXPIRY_24H_MS) {
+        if (pot.plantId && pot.progress >= 1 && !pot.wilted && pot.readyAt && now - pot.readyAt >= getFreshMs()) {
           pot.wilted = true;
           wiltedPots++;
         }
@@ -5389,7 +5462,7 @@
 
       let spoiledDishes = 0;
       (state.kitchenQueue || []).forEach((slot) => {
-        if (slot.recipeId && slot.progress >= 1 && !slot.spoiled && slot.readyAt && now - slot.readyAt >= EXPIRY_24H_MS) {
+        if (slot.recipeId && slot.progress >= 1 && !slot.spoiled && slot.readyAt && now - slot.readyAt >= getFreshMs()) {
           slot.spoiled = true;
           spoiledDishes++;
         }
@@ -5492,13 +5565,52 @@
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
-  function upgradeCost(u) {
-    const lvl = state.upgrades[u.id] || 0;
-    const mult = Math.pow(1.65, lvl);
-    return {
-      sun: Math.round(u.baseSun * mult),
-      coins: Math.round(u.baseCoins * mult)
-    };
+  function buyUpgrade(u) {
+    const lvl = getUpgradeLevel(u.id);
+    const price = UPGRADE_PRICES[lvl];
+    if (price === undefined || Math.floor(state.coins) < price) return;
+    state.coins -= price;
+    state.upgrades[u.id] = lvl + 1;
+    if (lvl === 0 && u.item) {
+      const placed = ensureRoomSandbox(u.room);
+      if (!placed.includes(u.item)) placed.push(u.item);
+    }
+    addXp(20);
+    SFX.sunburst();
+    showToast(lvl === 0 && u.room
+      ? `✨ ${u.name}: уровень 1! Загляни в «${ZONES[u.room].name}», там появилась обновка.`
+      : `✨ ${u.name}: уровень ${lvl + 1}!`);
+    renderHud();
+    renderDecor();
+    renderRoomScene();
+    renderDrawerContent();
+    saveState();
+  }
+
+  function createUpgradeCard(u) {
+    const lvl = getUpgradeLevel(u.id);
+    const price = UPGRADE_PRICES[lvl];
+    const maxed = price === undefined;
+    const canBuy = !maxed && Math.floor(state.coins) >= price;
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.innerHTML = `
+      ${u.img
+        ? `<div class="item-thumb"><img src="${u.img}" alt="" draggable="false" style="object-fit:contain" /></div>`
+        : `<div class="item-thumb" style="font-size:28px">${u.icon}</div>`}
+      <div class="item-meta">
+        <div class="item-title">${u.name} <span class="mini-badge">Ур. ${lvl}/${UPGRADE_PRICES.length}</span></div>
+        <div class="item-desc">${u.desc}</div>
+        <div class="item-desc"><strong>Сейчас:</strong> ${u.effect(lvl)}${maxed ? '' : ` → ${u.effect(lvl + 1)}`}</div>
+        <div class="item-actions">
+          ${maxed
+            ? '<span class="tag-chip veg">Максимум</span>'
+            : `<button type="button" class="btn-soft small ${canBuy ? 'chest-open-btn' : ''}" ${canBuy ? '' : 'disabled'}>Улучшить · ${price.toLocaleString('ru-RU')} 🪙</button>`}
+        </div>
+      </div>
+    `;
+    card.querySelector('button')?.addEventListener('click', () => buyUpgrade(u));
+    return card;
   }
 
   // ===== DOM Elements =====
@@ -6102,7 +6214,7 @@
     if (levelPopoverEl && !levelPopoverEl.hidden) renderLevelPopover();
 
     sunlightValEl.textContent = Math.floor(state.sunlight);
-    sunlightRateEl.textContent = boostOn ? 'рост ×2 активен' : 'только за учёбу';
+    sunlightRateEl.textContent = boostOn ? 'темп ×2' : 'только за учёбу';
     coinsValEl.textContent = Math.floor(state.coins);
 
     const watersLeft = Math.max(0, Math.floor(state.breakWatersLeft || 0));
@@ -6115,7 +6227,7 @@
     const quizPctLabel = Math.round((state.quizCoinBuffPct || 0) * 100);
     const coinBuffShort = quizPctLabel >= 100 ? 'Монеты x2' : `Монеты +${quizPctLabel}%`;
     if (boostOn) {
-      boostLabelEl.textContent = quizBuffOn ? `Рост x2 · ${coinBuffShort}` : 'Рост x2';
+      boostLabelEl.textContent = quizBuffOn ? `Темп x2 · ${coinBuffShort}` : 'Темп x2';
       boostTimerEl.textContent = quizBuffOn
         ? `${formatDuration(state.boostUntil - now)} · ${formatDuration(state.quizCoinBuffUntil - now)}`
         : `ещё ${formatDuration(state.boostUntil - now)}`;
@@ -6123,7 +6235,7 @@
       boostLabelEl.textContent = `Бонус ${coinBuffShort}`;
       boostTimerEl.textContent = `ещё ${formatDuration(state.quizCoinBuffUntil - now)}`;
     } else {
-      boostLabelEl.textContent = 'Рост x1 · Монеты x1';
+      boostLabelEl.textContent = 'Темп x1 · Монеты x1';
       boostTimerEl.textContent = 'учёба -> x2';
     }
 
@@ -7117,7 +7229,7 @@
       name: '⏳ Дорожный эликсир роста (+20 мин)',
       price: 450,
       icon: '⏳',
-      desc: 'Мягкий поток роста ×2 на 20 минут. Доступно 1 раз за выходные.'
+      desc: 'Темп ×2 на 20 минут: растения, плита и гости. Доступно 1 раз за выходные.'
     }
   ];
 
@@ -7183,7 +7295,7 @@
         showToast(`💧 Куплено: +${item.amount} полива в лейку!`);
       } else {
         grantTemporaryGrowthBuff(item.minutes, Date.now());
-        showToast(`⏳ Дорожный эликсир активирован: +${item.minutes} мин роста ×2!`);
+        showToast(`⏳ Дорожный эликсир активирован: +${item.minutes} мин темпа ×2!`);
       }
       SFX.sunburst();
       renderHud();
@@ -7639,11 +7751,7 @@
 
     const prevScroll = drawerBodyEl ? drawerBodyEl.scrollTop : 0;
     state.achievementTiers[achId] = tier + 1;
-    let grantedTier = getAchievementChest(ach, tier);
-    if ((state.forcedDishChestsLeft || 0) > 0) {
-      grantedTier = 'dish';
-      state.forcedDishChestsLeft = Math.max(0, (state.forcedDishChestsLeft || 0) - 1);
-    }
+    const grantedTier = getAchievementChest(ach, tier);
     state.chests[grantedTier] = (state.chests[grantedTier] || 0) + 1;
     lastNotifiedReadyAch = getReadyAchievementRewardCount();
     SFX.sunburst();
@@ -7687,7 +7795,7 @@
   const CHEST_MAIN_PRIZE_PROB = 0.30;
   const CHEST_TREASURE_TABLE = [
     // Temporary 30-min buffs (9.000%)
-    { id: 'boost_growth',   weight: 4.500, icon: '🌱', label: 'Удвоенный рост ×2 на 30 мин!',           boostMin: 30, desc: 'Все растения, грядки, плита и гости ускоряются в 2 раза на полчаса!' },
+    { id: 'boost_growth',   weight: 4.500, icon: '🌱', label: 'Темп ×2 на 30 мин!',           boostMin: 30, desc: 'Все растения, грядки, плита и гости ускоряются в 2 раза на полчаса!' },
     { id: 'boost_coins',    weight: 4.500, icon: '🪙', label: 'Удвоенные монетки ×2 на 30 мин!',        coinBuffPct: 1.0, coinBuffMin: 30, desc: 'Все монетки с урожая, кафе и поглаживаний удваиваются на 30 минут!' },
     // Coins & Sunlight tiers (38.000%)
     { id: 'coins_50',       weight: 9.500, icon: '🪙', label: 'Кошелёк на 50 монет!',                  coins: 50 },
@@ -9458,7 +9566,9 @@
       { id: 'gh_hang_plant_1',  group: 'prop', name: 'Подвесное кашпо 1',   img: './assets/flat/cf-hang-plant.png?v=195',    w: 6.5,  left: 29.0, bottom: 69.0, z: 11, preset: false },
       { id: 'gh_hang_plant_2',  group: 'prop', name: 'Подвесное кашпо 2',   img: './assets/flat/cf-hang-plant.png?v=195',    w: 6.5,  left: 71.0, bottom: 69.0, z: 11, preset: false },
       { id: 'gh_ivy_1',         group: 'prop', name: 'Плющ на потолок 1',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 28.0, left: 26.0, bottom: 75.0, z: 11, preset: true },
-      { id: 'gh_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 28.0, left: 74.0, bottom: 75.0, z: 11, preset: true }
+      { id: 'gh_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 28.0, left: 74.0, bottom: 75.0, z: 11, preset: true },
+      // Appear with the first level of an upgrade
+      { id: 'gh_up_catbed', group: 'prop', name: 'Кошачья лежанка', img: './assets/upgrades/catbed.png?v=245', w: 10, left: 66, bottom: 10.5, z: 11, preset: false, upgrade: 'catBed' }
     ],
     kitchen: [
       // Furniture (exact matching flat orthographic counter height — zero perspective seams!)
@@ -9482,7 +9592,10 @@
       { id: 'kt_herb_pots',     group: 'prop', name: 'Горшочки на окно',    img: './assets/flat/kt-herb-pots.png?v=195',     w: 6.8,  left: 49.5, bottom: 42.1, z: 10, preset: true },
       { id: 'kt_herb_rail',     group: 'prop', name: 'Вешалка с травами',   img: './assets/flat/kt-herb-rail.png?v=195',     w: 10.2, left: 50.0, bottom: 69.0, z: 10, preset: true },
       { id: 'kt_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=195',   w: 8.2,  left: 93.0, bottom: 16.0, z: 10, preset: true },
-      { id: 'kt_towel_bar',     group: 'prop', name: 'Кухонные полотенца',  img: './assets/flat/kt-towel-bar.png?v=168',     w: 7.0,  left: 27.0, bottom: 29.0, z: 10, preset: true }
+      { id: 'kt_towel_bar',     group: 'prop', name: 'Кухонные полотенца',  img: './assets/flat/kt-towel-bar.png?v=168',     w: 7.0,  left: 27.0, bottom: 29.0, z: 10, preset: true },
+      // Appear with the first level of an upgrade
+      { id: 'kt_up_cellar', group: 'prop', name: 'Погребок', img: './assets/upgrades/cellar.png?v=245', w: 9, left: 85.5, bottom: 20, z: 7, preset: false, upgrade: 'cellar' },
+      { id: 'kt_up_pan', group: 'prop', name: 'Бабушкина сковородка', img: './assets/upgrades/pan.png?v=245', w: 4.2, left: 72.5, bottom: 43, z: 8, preset: false, upgrade: 'copperPan' }
     ],
     cafe: [
       // Furniture
@@ -9512,7 +9625,10 @@
       { id: 'cf_hang_plant',    group: 'prop', name: 'Подвесной плющ',      img: './assets/flat/cf-hang-plant.png?v=195',    w: 6.7,  left: 65.0, bottom: 69.0, z: 11, preset: true },
       { id: 'cf_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/cf-floor-plant.png?v=195',   w: 9.2,  left: 93.0, bottom: 18.0, z: 10, preset: true },
       { id: 'cf_ivy_1',         group: 'prop', name: 'Плющ на потолок 1',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 26.0, left: 26.0, bottom: 76.0, z: 11, preset: true },
-      { id: 'cf_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 26.0, left: 74.0, bottom: 76.0, z: 11, preset: true }
+      { id: 'cf_ivy_2',         group: 'prop', name: 'Плющ на потолок 2',   img: './assets/flat/cf-ivy-garland.png?v=174',   w: 26.0, left: 74.0, bottom: 76.0, z: 11, preset: true },
+      // Appear with the first level of an upgrade
+      { id: 'cf_up_bell', group: 'prop', name: 'Колокольчик над дверью', img: './assets/upgrades/bell.png?v=245', w: 4.6, left: 95.5, bottom: 56, z: 8, preset: false, upgrade: 'doorBell' },
+      { id: 'cf_up_silverware', group: 'prop', name: 'Серебряные приборы', img: './assets/upgrades/silverware.png?v=245', w: 3.2, left: 31, bottom: 34.6, z: 11, preset: false, upgrade: 'silverware' }
     ],
     study: [
       { id: 'st_desk',     group: 'furn', name: 'Письменный стол',    img: './assets/study/desk.png?v=211',     w: 21.0, left: 57.0, bottom: 13.0, z: 9,  preset: true },
@@ -9662,7 +9778,7 @@
 
   function applySandboxPreset(zone) {
     const list = FLAT_SANDBOX_CATALOG[zone] || [];
-    state.roomSandbox[zone] = list.filter((x) => x.preset).map((x) => x.id);
+    state.roomSandbox[zone] = list.filter((x) => x.preset || (x.upgrade && getUpgradeLevel(x.upgrade) > 0)).map((x) => x.id);
     if (state.roomTransforms) state.roomTransforms[zone] = {};
     selectLayoutItem(zone, null);
   }
@@ -10985,7 +11101,7 @@
       showToast('Рынок закрыт на ночь — приходи утром!');
       return false;
     }
-    const total = item.price * qty;
+    const total = getMarketPrice(item) * qty;
     if (state.coins < total) {
       showToast(`Не хватает монет: нужно ${total} 🪙 (у тебя ${Math.floor(state.coins)} 🪙).`);
       return false;
@@ -11293,7 +11409,7 @@
           <div class="item-thumb"><img src="${activeR.img}" alt="${activeR.name}" /></div>
           <div class="item-meta">
             <div class="item-title">${activeR.name}${slotTag} <span class="tag-chip ${done ? 'veg' : ''}">${spoiled ? '💨 Подгорело' : (done ? 'Готово ✨' : `${pct}% · ${formatGrowTime(rem)}`)}</span></div>
-            <div class="item-desc">${spoiled ? 'Блюдо подгорело за 24ч — убери, чтобы освободить слот.' : (done ? 'Аромат стоит на всю кухню — можно снимать с плиты!' : (canStir ? 'Можно помешать и проверить жар (+10% к готовности)!' : 'Спокойно томится на плите — следующее помешивание скоро откроется.'))}</div>
+            <div class="item-desc">${spoiled ? 'Блюдо простояло слишком долго и подгорело — убери, чтобы освободить слот.' : (done ? 'Аромат стоит на всю кухню — можно снимать с плиты!' : (canStir ? 'Можно помешать и проверить жар (+10% к готовности)!' : 'Спокойно томится на плите — следующее помешивание скоро откроется.'))}</div>
             <div class="item-actions">
               ${done ? `<button type="button" class="btn-soft small chest-open-btn" data-act="collect">${spoiled ? '💨 Убрать' : '🍽 Забрать блюдо'}</button>` : ''}
               ${!done && canStir ? '<button type="button" class="btn-soft small chest-open-btn" data-act="stir">🥄 Помешать сейчас (+10%)</button>' : ''}
@@ -11748,7 +11864,7 @@
     const leveledMastery = nextMastery.stars > prevMastery.stars;
 
     const todayTheme = getTodayCafeTheme();
-    const mpChance = !r.forCats ? 0.03 : 0;
+    const mpChance = !r.forCats ? 0.03 + getUpgradeLevel('copperPan') * 0.02 : 0;
     const isMasterpiece = !r.forCats && Math.random() < mpChance;
     if (isMasterpiece) {
       if (!state.masterpieceDishes || typeof state.masterpieceDishes !== 'object') state.masterpieceDishes = {};
@@ -12314,11 +12430,11 @@
     const quizMult = getQuizCoinMultiplier();
     const payout = Math.round(info.baseCoins * 1.25 * friendMult * vaseMult * (1 + perks.coinBonus) * quizMult * dodMult * themeStationMult * mpMult);
 
-    // Guest now sits and enjoys eating (~25 min, synced with plants & cooking!)
+    // Guest now sits and enjoys eating (25 min, less with better silverware)
     seat.phase = 'eating';
     seat.progress = 0.01;
     seat.payout = payout;
-    seat.eatSec = 25 * 60;
+    seat.eatSec = getGuestEatSec();
 
     if (servedMasterpiece) SFX.sunburst(); else SFX.plant();
     const extraTags = [];
@@ -12328,7 +12444,7 @@
     if (isDod) extraTags.push(`📌 блюдо дня +${Math.round((dodMult - 1) * 100)}%`);
     if (themeStationMult > 1) extraTags.push(`${themeNow.icon} +${Math.round((themeStationMult - 1) * 100)}%`);
     const tagStr = extraTags.length > 0 ? ` (${extraTags.join(' · ')})` : '';
-    showToast(`🍽 ${guest.name} в восторге от «${info.name}»${tagStr}! Оплата +${payout} 🪙 будет готова через ~25 мин.`);
+    showToast(`🍽 ${guest.name} в восторге от «${info.name}»${tagStr}! Оплата +${payout} 🪙 будет готова через ~${Math.round(getGuestEatSec() / getGrowthSpeedMultiplier() / 60)} мин.`);
     spawnFx(seatIdx === 0 ? 66 : 84, 40, `${servedMasterpiece ? '🌟 Шедевр! ' : '🍽 '}${info.name}`);
     renderHud();
     renderRoomScene();
@@ -12542,6 +12658,15 @@
         roomLayerEl.appendChild(el);
       });
 
+      if (getUpgradeLevel('marketBasket') > 0) {
+        const basket = document.createElement('img');
+        basket.className = 'market-own-basket';
+        basket.src = './assets/upgrades/basket.png?v=245';
+        basket.alt = '';
+        basket.draggable = false;
+        roomLayerEl.appendChild(basket);
+      }
+
       // Occasional strolling Café guests shopping on the market square (STRICTLY already-unlocked guests — zero spoilers!)
       const seatedNowIds = new Set((state.cafe?.seats || []).filter(Boolean).map((s) => s.guestId));
       const freeShoppers = getUnlockedGuests().filter((g) => g.fullImg && !seatedNowIds.has(g.id));
@@ -12661,11 +12786,11 @@
                         <div class="item-desc">В корзинке: <strong>${stock}</strong></div>
                         <div class="market-price-row">
                           <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-coin.png?v=163" alt="" draggable="false" />
-                          <span>${m.price}</span>
+                          <span>${getMarketPrice(m)}</span>
                         </div>
                         <div class="item-actions market-sticker-actions">
-                          <button type="button" class="btn-soft small" data-mkt-buy="${m.id}" data-mkt-qty="1" ${state.coins >= m.price ? '' : 'disabled'}>+1</button>
-                          <button type="button" class="btn-soft small" data-mkt-buy="${m.id}" data-mkt-qty="3" ${state.coins >= m.price * 3 ? '' : 'disabled'}>+3</button>
+                          <button type="button" class="btn-soft small" data-mkt-buy="${m.id}" data-mkt-qty="1" ${state.coins >= getMarketPrice(m) ? '' : 'disabled'}>+1</button>
+                          <button type="button" class="btn-soft small" data-mkt-buy="${m.id}" data-mkt-qty="3" ${state.coins >= getMarketPrice(m) * 3 ? '' : 'disabled'}>+3</button>
                         </div>
                       </div>
                     </div>
@@ -12865,7 +12990,7 @@
         const done = slot.progress >= 1;
         const wilted = Boolean(done && slot.wilted);
         const nowMs = Date.now();
-        const remExpireMs = done && !wilted && slot.readyAt ? Math.max(0, EXPIRY_24H_MS - (nowMs - slot.readyAt)) : EXPIRY_24H_MS;
+        const remExpireMs = done && !wilted && slot.readyAt ? Math.max(0, getFreshMs() - (nowMs - slot.readyAt)) : getFreshMs();
         const warnExpire = done && !wilted && !isTimeProtected(nowMs) && remExpireMs <= WARN_6H_MS;
         const remSec = Math.ceil(((1 - slot.progress) * (r.craftSec || 1800)) / speed);
         const el = document.createElement('div');
@@ -13010,7 +13135,7 @@
 
         let pillHtml = '';
         const spoiled = spoiledList.length > 0;
-        const remExpireMs = activeRecipe && done && !spoiled && slot.readyAt ? Math.max(0, EXPIRY_24H_MS - (nowMs - slot.readyAt)) : EXPIRY_24H_MS;
+        const remExpireMs = activeRecipe && done && !spoiled && slot.readyAt ? Math.max(0, getFreshMs() - (nowMs - slot.readyAt)) : getFreshMs();
         const warnExpire = Boolean(activeRecipe && done && !spoiled && !isTimeProtected(nowMs) && remExpireMs <= WARN_6H_MS);
         if (spoiled) {
           pillHtml = `<span class="stove-pill spoiled-pill">💨 Подгорело (${activeRecipe.name})${capSuffix} — убрать</span>`;
@@ -13543,7 +13668,7 @@
         const wilted = Boolean(ready && pot.wilted);
         const canWaterNow = !ready && (state.breakWatersLeft || 0) > 0;
         const waterPct = 8 + getWateringCanBonus();
-        const remExpireMs = ready && !wilted && pot.readyAt ? Math.max(0, EXPIRY_24H_MS - (now - pot.readyAt)) : EXPIRY_24H_MS;
+        const remExpireMs = ready && !wilted && pot.readyAt ? Math.max(0, getFreshMs() - (now - pot.readyAt)) : getFreshMs();
         const warnExpire = Boolean(ready && !wilted && !isTimeProtected(now) && remExpireMs <= WARN_6H_MS);
         slot.classList.add(wilted ? 'wilted' : (ready ? 'ready' : 'growing'));
         if (warnExpire) slot.classList.add('expire-warn');
@@ -13639,7 +13764,7 @@
         if (fill) fill.style.width = `${pct}%`;
       } else if (!isWiltedNow && pot.readyAt) {
         const plant = PLANTS[pot.plantId];
-        const remExpireMs = Math.max(0, EXPIRY_24H_MS - (now - pot.readyAt));
+        const remExpireMs = Math.max(0, getFreshMs() - (now - pot.readyAt));
         const warnExpire = !isTimeProtected(now) && remExpireMs <= WARN_6H_MS;
         slot.classList.toggle('expire-warn', warnExpire);
         const label = slot.querySelector('.plant-status-label');
@@ -14365,10 +14490,12 @@
       advanceDailyTask('pet');
       let sunGift = 0;
       let bonusCoins = 0;
+      let heartGain = 0;
       const wasBelowMax = (cState.trust || 0) < CAT_MAX_TRUST;
       if (wasBelowMax) {
-        // Any untamed or sulking cat gets strictly +1 ♥ per pet (no sun/coins until 100/100!)
-        cState.trust = Math.min(CAT_MAX_TRUST, (cState.trust || 0) + 1);
+        // Any untamed or sulking cat gets +1 ♥ per pet, sometimes +2 with the cat bed (no sun/coins until 100/100!)
+        heartGain = Math.random() < getUpgradeLevel('catBed') * 0.04 ? 2 : 1;
+        cState.trust = Math.min(CAT_MAX_TRUST, (cState.trust || 0) + heartGain);
         if (cState.trust >= CAT_MAX_TRUST) {
           const wasPerm = Boolean(cState.permanent);
           cState.permanent = true;
@@ -14399,7 +14526,7 @@
         fxLeftPct,
         fxTopPct,
         wasBelowMax
-          ? `${namePrefix}+1 ♥ (${cState.trust}/${CAT_MAX_TRUST})`
+          ? `${namePrefix}+${heartGain} ♥ (${cState.trust}/${CAT_MAX_TRUST})`
           : `${namePrefix}+${sunGift} ☀️ · +${bonusCoins} 🪙 · 💖`
       );
       renderHud();
@@ -16086,7 +16213,7 @@
               <span>💧 +5 поливов</span><strong>9%</strong>
               <span>🪙 150 монет / ☀️ 30 солнц</span><strong>по 5%</strong>
               <span>💧 +10 поливов</span><strong>4.8%</strong>
-              <span>🌱 Рост ×2 / 🪙 Монеты ×2 (30м)</span><strong>по 4.5%</strong>
+              <span>⏩ Темп ×2 / 🪙 Монеты ×2 (30м)</span><strong>по 4.5%</strong>
               <span>🎁 Комбо (100🪙 + 25☀️ + 10💧)</span><strong>3.2%</strong>
               <span>💧 +17 поливов</span><strong>2.8%</strong>
               <span>🪙 300 монет / ☀️ 60 солнц</span><strong>по 2.5%</strong>
@@ -16185,7 +16312,7 @@
           </div>
           <div class="chest-source-row">
             <div><strong>Достижения</strong><span>${readyAchNow > 0 ? `Готово наград: ${readyAchNow}!` : 'Бесконечные этапы и награды'}</span></div>
-            <button type="button" class="btn-soft small${readyAchNow > 0 ? ' chest-open-btn' : ''}" data-chest-tab="ach">Открыть</button>
+            <button type="button" class="btn-soft small${readyAchNow > 0 ? ' chest-open-btn' : ''}" data-chest-tab="achievements">Открыть</button>
           </div>
           <div class="chest-source-row">
             <div><strong>Цели недели</strong><span>Выполнено: ${wgDone}/4 (за 4 — бонусный сундук)</span></div>
@@ -16195,7 +16322,7 @@
         const goStudyBtn = sourcesCard.querySelector('[data-chest-go="study"]');
         if (goStudyBtn) goStudyBtn.addEventListener('click', () => { closeDrawer(); switchZone('study'); });
         sourcesCard.querySelectorAll('[data-chest-tab]').forEach((b) => {
-          b.addEventListener('click', () => { activeChestsTab = b.dataset.chestTab; renderDrawerContent(); });
+          b.addEventListener('click', () => { activeChestsTab = b.dataset.chestTab; renderDrawerContent(); drawerBodyEl.scrollTop = 0; });
         });
         drawerBodyEl.appendChild(sourcesCard);
 
@@ -16252,8 +16379,7 @@
 
       trackRows.forEach(({ ach, tier, target, rawVal, readyCount, isReady, pct }) => {
         const baseChestTier = getAchievementChest(ach, tier);
-        const effectiveChestTier = ((state.forcedDishChestsLeft || 0) > 0) ? 'dish' : baseChestTier;
-        const chest = CHESTS[effectiveChestTier];
+        const chest = CHESTS[baseChestTier] || CHESTS.main;
         const stageNum = tier + 1;
         const titleText = getAchievementTitle(ach, tier);
         const descText = ach.desc(target);
@@ -16268,7 +16394,7 @@
               <span class="ach-title-main">${ach.icon} ${escapeHtml(titleText)}</span>
               <span class="ach-badges-wrap">
                 <span class="ach-stage-pill" title="Бесконечная ветка · этап ${stageNum}">Этап ${stageNum} · ∞</span>
-                <span class="chest-rarity-tag rarity-${effectiveChestTier}">${chest.rarityLabel}</span>
+                <span class="chest-rarity-tag rarity-${chest.id}">${chest.rarityLabel}</span>
               </span>
             </div>
             <div class="ach-desc">${escapeHtml(descText)}</div>
@@ -16420,42 +16546,7 @@
           hTools.className = 'shop-section-title';
           hTools.textContent = '🛠 Инструменты и уют';
           drawerBodyEl.appendChild(hTools);
-          UPGRADES.forEach((u) => {
-            const lvl = state.upgrades[u.id] || 0;
-            const maxed = lvl >= u.maxLevel;
-            const cost = upgradeCost(u);
-            const canBuy = !maxed && state.sunlight >= cost.sun && state.coins >= cost.coins;
-            const card = document.createElement('div');
-            card.className = 'item-card';
-            card.innerHTML = `
-              <div class="item-thumb" style="font-size:28px">${u.icon}</div>
-              <div class="item-meta">
-                <div class="item-title">${u.name} <span class="mini-badge">Ур. ${lvl}/${u.maxLevel}</span></div>
-                <div class="item-desc">${u.desc}</div>
-                <div class="item-actions">
-                  ${maxed
-                    ? '<span class="tag-chip veg">Максимум</span>'
-                    : `<button type="button" class="btn-soft small" ${canBuy ? '' : 'disabled'}>Улучшить · ${cost.sun} ☀️ + ${cost.coins} 🪙</button>`
-                  }
-                </div>
-              </div>
-            `;
-            const btn = card.querySelector('button');
-            if (btn) {
-              btn.addEventListener('click', () => {
-                state.sunlight -= cost.sun;
-                state.coins -= cost.coins;
-                state.upgrades[u.id] = lvl + 1;
-                addXp(20);
-                SFX.sunburst();
-                showToast(`✨ ${u.name} улучшено до Ур. ${lvl + 1}!`);
-                renderHud();
-                renderDrawerContent();
-                saveState();
-              });
-            }
-            drawerBodyEl.appendChild(card);
-          });
+          UPGRADES.forEach((u) => drawerBodyEl.appendChild(createUpgradeCard(u)));
         }
         return;
       }
@@ -17844,7 +17935,7 @@
       drawerBodyEl.appendChild(catPlaces);
 
       // Copies of the same piece share one card with a counter; tablecloths live with the rest of serving styles
-      const sbList = (FLAT_SANDBOX_CATALOG[zone] || []).filter((x) => !x.id.startsWith('gh_cloth_'));
+      const sbList = (FLAT_SANDBOX_CATALOG[zone] || []).filter((x) => !x.id.startsWith('gh_cloth_') && (!x.upgrade || getUpgradeLevel(x.upgrade) > 0));
       const toCards = (group) => {
         const byImg = new Map();
         sbList.filter((x) => x.group === group).forEach((x) => byImg.set(x.img, [...(byImg.get(x.img) || []), x]));
@@ -17878,65 +17969,6 @@
       }
 
       return;
-    }
-
-    if (activeDrawer === 'upgrades') {
-      drawerTitleEl.textContent = '✨ Улучшения и слоты';
-      const intro = document.createElement('p');
-      intro.className = 'drawer-intro';
-      intro.textContent = 'Покупай дополнительные горшки и кухонные слоты за монеты (каждый следующий дороже!) и прокачивай инструменты оранжереи.';
-      drawerBodyEl.appendChild(intro);
-
-      const hSlots = document.createElement('div');
-      hSlots.className = 'shop-section-title';
-      hSlots.textContent = '🔓 Расширение слотов (за монеты)';
-      drawerBodyEl.appendChild(hSlots);
-      SLOT_UPGRADE_ORDER.forEach((slotKey) => {
-        drawerBodyEl.appendChild(createSlotUpgradeCard(slotKey));
-      });
-
-      const hTools = document.createElement('div');
-      hTools.className = 'shop-section-title';
-      hTools.textContent = '🛠 Инструменты и уют';
-      drawerBodyEl.appendChild(hTools);
-
-      UPGRADES.forEach((u) => {
-        const lvl = state.upgrades[u.id] || 0;
-        const maxed = lvl >= u.maxLevel;
-        const cost = upgradeCost(u);
-        const canBuy = !maxed && state.sunlight >= cost.sun && state.coins >= cost.coins;
-
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        card.innerHTML = `
-          <div class="item-thumb" style="font-size:28px">${u.icon}</div>
-          <div class="item-meta">
-            <div class="item-title">${u.name} <span class="mini-badge">Ур. ${lvl}/${u.maxLevel}</span></div>
-            <div class="item-desc">${u.desc}</div>
-            <div class="item-actions">
-              ${maxed
-                ? '<span class="tag-chip veg">Максимум</span>'
-                : `<button type="button" class="btn-soft small" ${canBuy ? '' : 'disabled'}>Улучшить · ${cost.sun} ☀️ + ${cost.coins} 🪙</button>`
-              }
-            </div>
-          </div>
-        `;
-        const btn = card.querySelector('button');
-        if (btn) {
-          btn.addEventListener('click', () => {
-            state.sunlight -= cost.sun;
-            state.coins -= cost.coins;
-            state.upgrades[u.id] = lvl + 1;
-            addXp(20);
-            SFX.sunburst();
-            showToast(`✨ ${u.name} улучшено до Ур. ${lvl + 1}!`);
-            renderHud();
-            renderDrawerContent();
-            saveState();
-          });
-        }
-        drawerBodyEl.appendChild(card);
-      });
     }
   }
 
@@ -18660,7 +18692,7 @@
     saveState();
 
     spawnFx(50, 29, `${crit ? '🌟 КРИТ! ' : `${cfg.label} · `}+${sunGain} ☀️  +${coinGain} 🪙`);
-    spawnFx(50, 41, `💧 +${totalWaters} поливов · 🌱 ×2 (${boostMinutes}м) · ${coinBuffPct >= 1 ? '🪙 ×2' : `🪙 +${Math.round(coinBuffPct * 100)}%`} (${coinBuffMin}м)`);
+    spawnFx(50, 41, `💧 +${totalWaters} поливов · темп ×2 (${boostMinutes}м) · ${coinBuffPct >= 1 ? '🪙 ×2' : `🪙 +${Math.round(coinBuffPct * 100)}%`} (${coinBuffMin}м)`);
     if (streakRes.cleanedWindows) {
       spawnFx(50, 52, '✨ Окна оранжереи снова сияют!');
     }
@@ -19026,7 +19058,7 @@
     if (plan.sun > 0) buffNotes.push(`+${plan.sun} ☀️`);
     if (plan.coins > 0) buffNotes.push(`+${plan.coins} 🪙`);
     if (plan.water > 0) buffNotes.push(`+${plan.water} 💧`);
-    if (plan.boostMin > 0) buffNotes.push(`+${plan.boostMin}м рост ×2`);
+    if (plan.boostMin > 0) buffNotes.push(`+${plan.boostMin}м темп ×2`);
     if (plan.coinBuffPct > 0) buffNotes.push(`+${Math.round(plan.coinBuffPct * 100)}% к монетам (${plan.coinBuffMin}м)`);
     if (plan.catTrust > 0) buffNotes.push(`+${plan.catTrust} ♥ котам`);
     if (quizChestGranted) buffNotes.push(`🎁 ${CHESTS[quizChestGranted].name}`);
@@ -19051,7 +19083,7 @@
       if (plan.sun > 0) buffs.push({ icon: '☀️', text: `+${plan.sun} солнечного света` });
       if (plan.coins > 0) buffs.push({ icon: '🪙', text: `+${plan.coins} монет` });
       if (plan.water > 0) buffs.push({ icon: '💧', text: `+${plan.water} полив${plan.water === 1 ? '' : plan.water < 5 ? 'а' : 'ов'} в лейку` });
-      if (plan.boostMin > 0) buffs.push({ icon: '🌱', text: `+${plan.boostMin} мин к ускорению роста ×2` });
+      if (plan.boostMin > 0) buffs.push({ icon: '🌱', text: `+${plan.boostMin} мин темпа ×2` });
       if (plan.coinBuffPct > 0) buffs.push({ icon: '✨', text: `Баф +${Math.round(plan.coinBuffPct * 100)}% к монетам и чаевым на ${plan.coinBuffMin} мин` });
       if (plan.catTrust > 0) buffs.push({ icon: '🐱', text: `+${plan.catTrust} ♥ доверия всем твоим котам` });
       if (plan.chest) {
@@ -19136,7 +19168,7 @@
           <p class="quiz-feedback-explain" dir="${getCardDir(item)}">${formatCardText(item.explain)}</p>
         </div>
       ` : `
-        <p class="quiz-hint-bar">🎁 3/5 → +10м рост ×2 · 4/5 → +15м рост ×2, 🪙 +50% (20м) и Сундук · 5/5 → +25м рост ×2, 🪙 ×2 (30м), +5 ♥ котам и Сундук</p>
+        <p class="quiz-hint-bar">🎁 3/5 → +10м темп ×2 · 4/5 → +15м темп ×2, 🪙 +50% (20м) и Сундук · 5/5 → +25м темп ×2, 🪙 ×2 (30м), +5 ♥ котам и Сундук</p>
       `}
 
       <div class="card-rate-bar" role="group" aria-label="Оценка карточки">
@@ -19227,13 +19259,13 @@
           pot.progress = Math.min(1, pot.progress + grownSec / plant.growSec);
           if (pot.progress >= 1) {
             pot.readyAt = pot.readyAt || getReadyAt(secNeeded);
-            if (!protectedNow && now - pot.readyAt >= EXPIRY_24H_MS) {
+            if (!protectedNow && now - pot.readyAt >= getFreshMs()) {
               pot.wilted = true;
             }
           }
         } else if (pot.plantId && pot.progress >= 1 && !pot.wilted) {
           if (!pot.readyAt) pot.readyAt = now;
-          if (!protectedNow && now - pot.readyAt >= EXPIRY_24H_MS) {
+          if (!protectedNow && now - pot.readyAt >= getFreshMs()) {
             pot.wilted = true;
           }
         }
@@ -19248,7 +19280,7 @@
             bed.progress = Math.min(1, bed.progress + grownSec / plant.growSec);
             if (bed.progress >= 1) {
               bed.readyAt = bed.readyAt || getReadyAt(secNeeded);
-              if (!protectedNow && now - bed.readyAt >= EXPIRY_24H_MS) {
+              if (!protectedNow && now - bed.readyAt >= getFreshMs()) {
                 bed.wilted = true;
               }
             }
@@ -19257,7 +19289,7 @@
           }
         } else if (bed && bed.plantId && bed.progress >= 1 && !bed.wilted) {
           if (!bed.readyAt) bed.readyAt = now;
-          if (!protectedNow && now - bed.readyAt >= EXPIRY_24H_MS) {
+          if (!protectedNow && now - bed.readyAt >= getFreshMs()) {
             bed.wilted = true;
             if (state.currentZone === 'ogorod') anyRoomProgressFinished = true;
           }
@@ -19273,7 +19305,7 @@
             slot.progress = Math.min(1, slot.progress + grownSec / cookSec);
             if (slot.progress >= 1) {
               slot.readyAt = slot.readyAt || getReadyAt(secNeeded);
-              if (!protectedNow && now - slot.readyAt >= EXPIRY_24H_MS) {
+              if (!protectedNow && now - slot.readyAt >= getFreshMs()) {
                 slot.spoiled = true;
               }
               if (state.currentZone === 'kitchen') anyRoomProgressFinished = true;
@@ -19281,7 +19313,7 @@
           }
         } else if (slot.recipeId && slot.progress >= 1 && !slot.spoiled) {
           if (!slot.readyAt) slot.readyAt = now;
-          if (!protectedNow && now - slot.readyAt >= EXPIRY_24H_MS) {
+          if (!protectedNow && now - slot.readyAt >= getFreshMs()) {
             slot.spoiled = true;
             if (state.currentZone === 'kitchen') anyRoomProgressFinished = true;
           }

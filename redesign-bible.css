@@ -5657,6 +5657,7 @@ body.device-phone .study-panel-clock { font-size: 26px; }
 }
 
 .chest-source-row {
+  align-self: stretch;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -5737,6 +5738,17 @@ body.device-phone .study-panel-clock { font-size: 26px; }
   width: 100%;
   height: auto;
   user-select: none;
+  filter: var(--scene-light-filter);
+}
+
+.market-own-basket {
+  position: absolute;
+  left: 15.6%;
+  bottom: 30.2%;
+  width: 4.8%;
+  height: auto;
+  z-index: 9;
+  pointer-events: none;
   filter: var(--scene-light-filter);
 }
 
