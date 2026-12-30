@@ -12442,25 +12442,14 @@
           </div>
           <div class="market-groups-grid">
             ${groups.map((grp) => {
-              const items = Object.values(MARKET_ITEMS).filter((m) => m.group === grp.key);
+              const items = Object.values(MARKET_ITEMS).filter((m) => m.group === grp.key && isMarketItemUnlocked(m.id));
+              if (!items.length) return '';
               return `
                 <section class="market-group">
                   <h4>${grp.title}</h4>
                   <div class="market-items-list">
                     ${items.map((m) => {
-                      const unlocked = isMarketItemUnlocked(m.id);
                       const stock = state.basket?.[m.id] || 0;
-                      if (!unlocked) {
-                        return `
-                          <div class="market-item-row is-locked">
-                            <div class="market-item-thumb"><img src="${m.img}" alt="" /></div>
-                            <div class="market-item-info">
-                              <strong>🔒 Секретный продукт</strong>
-                              <span>Откроется из Волшебного сундука (5%)</span>
-                            </div>
-                          </div>
-                        `;
-                      }
                       return `
                         <div class="market-item-row">
                           <div class="market-item-thumb"><img src="${m.img}" alt="${escapeHtml(m.name)}" /></div>
@@ -17278,8 +17267,8 @@
       drawerBodyEl.appendChild(h1);
 
       const todayKeyInvite = getLocalDayKey();
-      Object.values(CAFE_GUESTS).forEach((g) => {
-        const unlocked = isGuestUnlocked(g.id);
+      const visibleGuests = Object.values(CAFE_GUESTS).filter((g) => isGuestUnlocked(g.id));
+      visibleGuests.forEach((g) => {
         const fl = Math.max(0, Math.min(GUEST_MAX_FRIENDSHIP, Math.floor(Number(state.cafe.friendship[g.id]) || 0)));
         const pct = Math.round((fl / GUEST_MAX_FRIENDSHIP) * 100);
         const isFull = fl >= GUEST_MAX_FRIENDSHIP;
@@ -17288,22 +17277,20 @@
         const card = document.createElement('div');
         card.className = 'item-card';
         card.innerHTML = `
-          <div class="item-thumb"><img src="${g.img}" alt="${g.name}" style="${unlocked ? '' : 'filter:brightness(0.35) contrast(0.7);opacity:0.65'}" /></div>
+          <div class="item-thumb"><img src="${g.img}" alt="${g.name}" /></div>
           <div class="item-meta">
             <div class="item-title">
-              ${unlocked ? g.name : `🔒 Секретный гость`}
-              ${unlocked ? `<span class="mini-badge">♥ ${fl}/${GUEST_MAX_FRIENDSHIP}</span>` : '<span class="tag-chip">Из сундука (5%)</span>'}
+              ${g.name}
+              <span class="mini-badge">♥ ${fl}/${GUEST_MAX_FRIENDSHIP}</span>
             </div>
-            ${unlocked ? `<div class="guest-friend-bar" title="Дружба ${fl}/${GUEST_MAX_FRIENDSHIP} (+1% к чаевым за ♥)"><div class="guest-friend-fill" style="width:${pct}%"></div></div>` : ''}
-            <div class="item-desc">${unlocked ? `${g.role} · Чаевые: +${totalTipPct}% (+${fl}% ♥${happyCats ? ` +${(happyCats * 0.5).toFixed(1)}% 🐾` : ''}${g.tipBonus ? ` +${Math.round(g.tipBonus * 100)}% роль` : ''})` : `Откроется из Волшебного сундука — оставляет щедрые чаевые (+${Math.round((g.tipBonus || 0) * 100)}%)!`}</div>
-            ${unlocked ? `<div class="item-desc">«${g.quotes[0]}»</div>` : ''}
-            ${unlocked ? `
-              <div class="item-actions">
-                <button type="button" class="btn-soft small ${isFull && !invitedToday ? 'chest-open-btn' : ''}" data-invite-guest="${g.id}" ${isFull && !invitedToday ? '' : 'disabled'}>
-                  ${isFull ? (invitedToday ? 'Позван(а) сегодня (сброс в 00:00)' : '💌 Позвать в кафе') : `Нужно ${fl}/${GUEST_MAX_FRIENDSHIP} ♥ для призыва`}
-                </button>
-              </div>
-            ` : ''}
+            <div class="guest-friend-bar" title="Дружба ${fl}/${GUEST_MAX_FRIENDSHIP} (+1% к чаевым за ♥)"><div class="guest-friend-fill" style="width:${pct}%"></div></div>
+            <div class="item-desc">${g.role} · Чаевые: +${totalTipPct}% (+${fl}% ♥${happyCats ? ` +${(happyCats * 0.5).toFixed(1)}% 🐾` : ''}${g.tipBonus ? ` +${Math.round(g.tipBonus * 100)}% роль` : ''})</div>
+            <div class="item-desc">«${g.quotes[0]}»</div>
+            <div class="item-actions">
+              <button type="button" class="btn-soft small ${isFull && !invitedToday ? 'chest-open-btn' : ''}" data-invite-guest="${g.id}" ${isFull && !invitedToday ? '' : 'disabled'}>
+                ${isFull ? (invitedToday ? 'Позван(а) сегодня (сброс в 00:00)' : '💌 Позвать в кафе') : `Нужно ${fl}/${GUEST_MAX_FRIENDSHIP} ♥ для призыва`}
+              </button>
+            </div>
           </div>
         `;
         const invBtn = card.querySelector('[data-invite-guest]');
@@ -17312,6 +17299,12 @@
         }
         drawerBodyEl.appendChild(card);
       });
+      if (visibleGuests.length < Object.keys(CAFE_GUESTS).length) {
+        const mysteryGuestNote = document.createElement('div');
+        mysteryGuestNote.className = 'drawer-intro';
+        mysteryGuestNote.textContent = '✨ В Волшебных сундуках ещё ждут тайные гости для кафешки!';
+        drawerBodyEl.appendChild(mysteryGuestNote);
+      }
       return;
     }
 
