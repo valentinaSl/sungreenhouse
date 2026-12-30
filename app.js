@@ -8700,7 +8700,7 @@
           ${iconHtml}
         </div>
         <h2 class="chest-reveal-title" id="chestModalTitle">${escapeHtml(l.label || 'Подарок оранжереи!')}</h2>
-        <p class="chest-reveal-desc">${escapeHtml(l.desc || 'Приятный дроп из сундука — главный приз (25%) обязательно ждёт в следующих сундуках ✨')}</p>
+        <p class="chest-reveal-desc">${escapeHtml(l.desc || 'Приятный дроп из сундука — редкая награда (30%: 6 пулов по 5%) обязательно ждёт в следующих сундуках ✨')}</p>
         <button type="button" class="btn-primary" id="closeChestRevealBtn">${isJackpot ? 'УРА, ЗАБИРАЮ!! 🏆' : 'Забрать ✨'}</button>
       `;
     }
