@@ -16032,6 +16032,41 @@
         `;
         drawerBodyEl.appendChild(intro);
 
+        // Spoiler-free "6 rare pools" overview (shows ONLY what the player already unlocked — never hidden totals!)
+        const unlockedSeedsCnt = Object.keys(PLANTS).filter((id) => isPlantUnlocked(id)).length;
+        const unlockedCatsCnt = Object.keys(CATS).filter((id) => isCatUnlocked(id)).length;
+        const unlockedDecorCnt = (Array.isArray(state.unlockedDecor) ? state.unlockedDecor.length : 0) + countCollectedDecorItems(state);
+        const unlockedDishesCnt = Object.keys(KITCHEN_RECIPES).filter((id) => isDishUnlocked(id)).length;
+        const unlockedGuestsMarketCnt = Object.keys(CAFE_GUESTS).filter((id) => isGuestUnlocked(id)).length
+          + Object.keys(MARKET_ITEMS).filter((id) => isMarketItemUnlocked(id)).length;
+        const unlockedMelodiesCnt = Array.isArray(state.unlockedTracks) ? state.unlockedTracks.length : 0;
+
+        const poolsCard = document.createElement('div');
+        poolsCard.className = 'item-card chest-pools-card';
+        const poolsList = [
+          { ico: './assets/ui/ico-leaf.png?v=163', name: 'Семена', val: unlockedSeedsCnt },
+          { ico: './assets/ui/ico-paw.png?v=163', name: 'Котики', val: unlockedCatsCnt },
+          { ico: './assets/ui/ico-dress.png?v=163', name: 'Декор и одежда', val: unlockedDecorCnt },
+          { ico: './assets/ui/ico-room-kitchen.png?v=163', name: 'Рецепты и лакомства', val: unlockedDishesCnt },
+          { ico: './assets/ui/ico-room-market.png?v=232', name: 'Гости и рынок', val: unlockedGuestsMarketCnt },
+          { ico: './assets/ui/ico-music.png?v=163', name: 'Мелодии', val: unlockedMelodiesCnt }
+        ];
+        poolsCard.innerHTML = `
+          <div class="chest-pools-head">6 редких пулов по 5%</div>
+          <div class="chest-pools-grid">
+            ${poolsList.map((p) => `
+              <div class="chest-pool-tile">
+                <img class="ui-ico ui-ico-sm" src="${p.ico}" alt="" draggable="false" />
+                <div class="chest-pool-info">
+                  <strong>${p.name}</strong>
+                  <span>5% · открыто: ${p.val}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        drawerBodyEl.appendChild(poolsCard);
+
         const hChests = document.createElement('div');
         hChests.className = 'shop-section-title';
         hChests.textContent = 'Твой Волшебный сундук';
@@ -16053,7 +16088,7 @@
               <div class="item-desc">${chest.desc}</div>
               <div class="item-actions">
                 <button type="button" class="btn-soft small ${qty > 0 ? 'chest-open-btn' : ''}" ${qty > 0 ? '' : 'disabled'}>
-                  ${qty > 0 ? `✨ Открыть сундук (${qty})` : 'Выпадает по очереди за учёбу и уровни'}
+                  ${qty > 0 ? `Открыть сундук (${qty})` : 'Добывается за учёбу, уровни и цели'}
                 </button>
               </div>
             </div>
@@ -16064,6 +16099,47 @@
           }
           drawerBodyEl.appendChild(card);
         });
+
+        const readyAchNow = getReadyAchievementRewardCount();
+        const wgNow = ensureWeeklyGoals();
+        const wgDone = wgNow.goals.filter((g) => g.claimed).length;
+        const sourcesCard = document.createElement('div');
+        sourcesCard.className = 'item-card chest-sources-card';
+        sourcesCard.innerHTML = `
+          <div class="chest-pools-head">Где добыть ещё сундуки</div>
+          <div class="chest-source-row">
+            <div><strong>Учебная</strong><span>1 сундук за каждые 30 мин фокуса</span></div>
+            <button type="button" class="btn-soft small" data-chest-go="study">Туда →</button>
+          </div>
+          <div class="chest-source-row">
+            <div><strong>Достижения</strong><span>${readyAchNow > 0 ? `Готово наград: ${readyAchNow}!` : 'Бесконечные этапы и награды'}</span></div>
+            <button type="button" class="btn-soft small${readyAchNow > 0 ? ' chest-open-btn' : ''}" data-chest-tab="ach">Открыть</button>
+          </div>
+          <div class="chest-source-row">
+            <div><strong>Цели недели</strong><span>Выполнено: ${wgDone}/4 (за 4 — бонусный сундук)</span></div>
+            <button type="button" class="btn-soft small" data-chest-tab="weekly">К целям</button>
+          </div>
+        `;
+        const goStudyBtn = sourcesCard.querySelector('[data-chest-go="study"]');
+        if (goStudyBtn) goStudyBtn.addEventListener('click', () => { closeDrawer(); switchZone('study'); });
+        sourcesCard.querySelectorAll('[data-chest-tab]').forEach((b) => {
+          b.addEventListener('click', () => { activeChestsTab = b.dataset.chestTab; renderDrawerContent(); });
+        });
+        drawerBodyEl.appendChild(sourcesCard);
+
+        const statsCard = document.createElement('div');
+        statsCard.className = 'item-card chest-stats-card';
+        const openedTotal = Math.max(0, Math.floor(Number(state.stats?.chestsOpened) || 0));
+        const streakDays = Math.max(0, Math.floor(Number(state.streak?.days) || 0));
+        const freezeQty = Math.max(0, Math.floor(Number(state.freezeTokens) || 0));
+        const happyCatsNow = getPermanentHappyCatCount();
+        statsCard.innerHTML = `
+          <div class="chest-stat-pill"><strong>${openedTotal}</strong><span>открыто всего</span></div>
+          <div class="chest-stat-pill"><strong>${streakDays} дн.</strong><span>серия учёбы</span></div>
+          <div class="chest-stat-pill"><strong>${freezeQty}</strong><span>заморозки</span></div>
+          <div class="chest-stat-pill"><strong>${happyCatsNow}</strong><span>котов 100/100</span></div>
+        `;
+        drawerBodyEl.appendChild(statsCard);
         return;
       }
 
