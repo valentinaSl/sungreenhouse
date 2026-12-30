@@ -517,10 +517,25 @@
     }
   };
 
+  const GUEST_MAX_FRIENDSHIP = 50;
   const CAT_MAX_TRUST = 100;
   const CAT_PET_COOLDOWN_MS = 15 * 60 * 1000;   // 15 минут между поглаживаниями
   const CAT_TREAT_COOLDOWN_MS = 30 * 60 * 1000; // 30 минут между угощениями
   const CAT_TREAT_COST_QTY = 1;                 // Нужно 1 штука урожая для угощения кота
+
+  // Village Market Ingredients (starter + chest-unlockable; stored in state.basket so Kitchen works seamlessly!)
+  const MARKET_ITEMS = {
+    chicken: { id: 'chicken', group: 'meat', name: 'Куриное филе', price: 28, starter: true, img: './assets/treat-ny-pate.png?v=125', desc: 'Нежное свежее филе курицы для тёплых блюд и кошачьих лакомств.' },
+    salmon:  { id: 'salmon',  group: 'fish', name: 'Филе лосося',  price: 38, starter: true, img: './assets/treat-ny-salmon.png?v=125', desc: 'Свежий розовый лосось со льда — основа блюд и любимое угощение котиков.' },
+    milk:    { id: 'milk',    group: 'dairy', name: 'Фермерское молоко', price: 18, starter: true, img: './assets/treat-ny-milk.png?v=125', desc: 'Свежее утреннее молоко в стеклянной бутылочке.' },
+    egg:     { id: 'egg',     group: 'eggs', name: 'Фермерские яйца', price: 20, starter: true, img: './assets/dish-eggplantgratin.png?v=162', desc: 'Домашние яйца с деревенской фермы.' },
+    // 5 Hidden Market Ingredients unlocked via unified chest (5% guest/market pool)
+    beef:    { id: 'beef',    group: 'meat', name: 'Мраморная говядина', price: 54, chestTier: 'floral', season: 'autumn', img: './assets/treat-ny-pate.png?v=125', desc: 'Отборная фермерская вырезка для сытных рагу и особых угощений.' },
+    shrimp:  { id: 'shrimp',  group: 'fish', name: 'Королевские креветки', price: 62, chestTier: 'floral', season: 'summer', img: './assets/treat-ny-gingerfish.png?v=125', desc: 'Нежные креветки для летних блюд и праздничных лакомств.' },
+    cheese:  { id: 'cheese',  group: 'dairy', name: 'Фермерский сыр', price: 42, chestTier: 'wood', season: 'winter', img: './assets/treat-ny-pudding.png?v=125', desc: 'Выдержанная головка ароматного сливочного сыра.' },
+    cream:   { id: 'cream',   group: 'dairy', name: 'Густые сливки', price: 34, chestTier: 'wood', season: 'spring', img: './assets/treat-ny-milk.png?v=125', desc: 'Густые деревенские сливки для муссов, соусов и десертов.' },
+    tuna:    { id: 'tuna',    group: 'fish', name: 'Филе тунца', price: 56, chestTier: 'sun', season: 'summer', img: './assets/treat-ny-salmon.png?v=125', desc: 'Сочный красный тунец для авторских блюд и кошачьих тартиков.' }
+  };
 
   const CATS = {
     peach: {
@@ -903,44 +918,17 @@
   // ===== Collectible Chests & Achievements (Surprise Cats & Seeds — Zero Spoilers!) =====
   const WATER_MAX_CHARGES = 15;
 
-  const CHEST_ROTATION = ['dish', 'decor', 'seed', 'cat'];
+  const CHEST_ROTATION = ['main'];
 
   const CHESTS = {
-    dish: {
-      id: 'dish',
-      name: 'Кулинарный сундук',
-      shortLabel: '🍰 Рецепты',
-      rarityLabel: 'Рецепты 🍰',
-      img: './assets/chest-dish.png?v=88',
-      desc: 'Внутри — новый секретный рецепт для кухни!',
-      revealMs: 950
-    },
-    decor: {
-      id: 'decor',
-      name: 'Сундук уюта и декора',
-      shortLabel: '🎀 Декор',
-      rarityLabel: 'Декор 🎀',
+    main: {
+      id: 'main',
+      name: 'Волшебный сундук',
+      shortLabel: '🎁 Сундук',
+      rarityLabel: 'Единый 🎁',
       img: './assets/chest-decor.png?v=88',
-      desc: 'Внутри — новое редкое украшение, мебель или свет для твоих комнат!',
+      desc: '6 редких пулов по 5%: семена, котик, декор/одежда, рецепт/лакомство, гость/продукт с рынка, мелодия (итого 30%) + 70% обычных наград!',
       revealMs: 950
-    },
-    seed: {
-      id: 'seed',
-      name: 'Ботанический сундук',
-      shortLabel: '🌱 Семена',
-      rarityLabel: 'Семена 🌱',
-      img: './assets/chest-seed.png?v=88',
-      desc: 'Внутри — новое редкое семя для оранжереи!',
-      revealMs: 950
-    },
-    cat: {
-      id: 'cat',
-      name: 'Кошачий сундук',
-      shortLabel: '🐾 Котики',
-      rarityLabel: 'Котики 🐾',
-      img: './assets/chest-cat.png?v=88',
-      desc: 'Внутри — новый тайный пушистый котик, который сразу прибежит в гости!',
-      revealMs: 1050
     }
   };
 
@@ -1186,9 +1174,8 @@
     return `${list[list.length - 1]} · этап ${t + 1}`;
   }
 
-  function getAchievementChest(ach, tier) {
-    const t = Math.max(0, Math.floor(Number(tier) || 0));
-    return CHEST_ROTATION[((ach.chestStartIdx || 0) + t) % CHEST_ROTATION.length];
+  function getAchievementChest() {
+    return 'main';
   }
 
   function getAchievementClaimedTier(achId, st = state) {
@@ -1567,9 +1554,9 @@
   };
 
   // ===== Multi-Room World Catalogs (Greenhouse, Ogorod, Kitchen, Cafe — v124) =====
-  const ZONE_IDS = ['greenhouse', 'ogorod', 'kitchen', 'cafe', 'study'];
-  // Cats live everywhere except the study room
-  const CAT_ZONE_IDS = ZONE_IDS.filter((z) => z !== 'study');
+  const ZONE_IDS = ['greenhouse', 'ogorod', 'kitchen', 'cafe', 'market', 'study'];
+  // Cats live everywhere except the study room and the market
+  const CAT_ZONE_IDS = ZONE_IDS.filter((z) => z !== 'study' && z !== 'market');
   const STUDY_CHEST_MS = 30 * 60 * 1000; // One chest for every 30 minutes without distractions
   const STUDY_DEFAULT_ITEMS = ['st_desk', 'st_bookcase', 'st_books', 'st_lamp', 'st_plant'];
 
@@ -1578,6 +1565,7 @@
     ogorod:     { id: 'ogorod',     name: 'Огород',    icon: '🥕', bg: './assets/flat/shell-ogorod-summer.jpg?v=168' },
     kitchen:    { id: 'kitchen',    name: 'Кухня',     icon: '🍲', bg: './assets/flat/shell-kitchen.png?v=168' },
     cafe:       { id: 'cafe',       name: 'Кафешка',   icon: '☕', bg: './assets/flat/shell-cafe.png?v=168' },
+    market:     { id: 'market',     name: 'Рынок',     icon: '🧺', bg: './assets/flat/shell-market.jpg?v=227' },
     study:      { id: 'study',      name: 'Учебная',   icon: '📖', bg: './assets/flat/shell-study.png?v=211' }
   };
 
@@ -1616,6 +1604,9 @@
       { id: 'sakura',  name: 'Цветение сакуры',  icon: '🌸', price: 0, img: './assets/flat/shell-ogorod-sakura.jpg?v=169', desc: 'Сад в цветущей розовой сакуре и лепестках.' },
       { id: 'rain',    name: 'Дождливый уют',    icon: '🌧️', price: 0, img: './assets/flat/shell-ogorod-rain.jpg?v=169', desc: 'Тихий дождик, влажная дорожка и уютная оранжерея.' },
       { id: 'winter',  name: 'Зимний огород',    icon: '❄️', price: 0, img: './assets/flat/shell-ogorod-winter.jpg?v=169', desc: 'Пушистый снег на крыше оранжереи и чистой лужайке.' }
+    ],
+    market: [
+      { id: 'default', name: 'Утренний рынок', icon: '🧺', price: 0, img: './assets/flat/shell-market.jpg?v=227', desc: 'Светлая площадь с прилавками молока, яиц, рыбы и мяса.' }
     ]
   };
 
@@ -1875,6 +1866,7 @@
     ogorod:     { left: '34.0%', bottom: '17.0%', width: '11.8%' },
     kitchen:    { left: '84.0%', bottom: '15.0%', width: '11.8%' },
     cafe:       { left: '39.0%', bottom: '15.0%', width: '11.8%' },
+    market:     { left: '49.0%', bottom: '14.5%', width: '12.2%' },
     study:      { left: '70.0%', bottom: '15.0%', width: '11.8%' }
   };
 
@@ -2468,6 +2460,223 @@
       sellCoins: 148,
       xp: 52,
       desc: 'Воздушная хрустящая меренга со взбитыми сливками, спелой клубникой и жемчужными цветочками ландыша.'
+    },
+    // === Starter Market Dishes (unlocked immediately) ===
+    salmonBowl: {
+      id: 'salmonBowl',
+      name: 'Тёплый боул с лососем',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #ffe8db, #f29d84 62%, #c96f55 100%)',
+      forCats: false,
+      starter: true,
+      img: './assets/treat-ny-salmon.png?v=125',
+      ingredients: { salmon: 1, potato: 1, chamomile: 1 },
+      cookSec: 32 * 60,
+      sellCoins: 165,
+      xp: 48,
+      desc: 'Нежный розовый лосось с рынка, молодой запечённый картофель с огорода и нотка ромашки.'
+    },
+    creamyOmelette: {
+      id: 'creamyOmelette',
+      name: 'Фермерский омлет с томатами',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff6cf, #f3ce74 62%, #d19b3e 100%)',
+      forCats: false,
+      starter: true,
+      img: './assets/dish-eggplantgratin.png?v=162',
+      ingredients: { egg: 2, milk: 1, tomato: 1 },
+      cookSec: 22 * 60,
+      sellCoins: 112,
+      xp: 32,
+      desc: 'Пышный золотистый омлет на свежем молоке со спелыми помидорами из оранжереи.'
+    },
+    // === Starter Cat Treats (forCats: true, scale hearts by difficulty!) ===
+    catMilkPudding: {
+      id: 'catMilkPudding',
+      name: 'Сливочный пудинг для котиков',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fffaf2, #f5e2c6 62%, #d9b88e 100%)',
+      forCats: true,
+      starter: true,
+      catTrust: 14,
+      img: './assets/treat-ny-milk.png?v=125',
+      ingredients: { milk: 1, egg: 1, strawberry: 1 },
+      cookSec: 24 * 60,
+      sellCoins: 42,
+      xp: 26,
+      desc: 'Нежный молочно-яичный пудинг с ягодкой — дарит котику +14 ♥ доверия!'
+    },
+    catSalmonBites: {
+      id: 'catSalmonBites',
+      name: 'Лососёвые подушечки для котиков',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #ffe8db, #e8a58c 62%, #be7458 100%)',
+      forCats: true,
+      starter: true,
+      catTrust: 22,
+      img: './assets/treat-ny-gingerfish.png?v=125',
+      ingredients: { salmon: 1, potato: 1 },
+      cookSec: 34 * 60,
+      sellCoins: 58,
+      xp: 34,
+      desc: 'Запечённые хрустящие подушечки с лососем и картофелем — дарят котику +22 ♥ доверия!'
+    },
+    // === 5 Hidden Chest Dishes (Market + Ogorod + Greenhouse mix!) ===
+    chickenPotPie: {
+      id: 'chickenPotPie',
+      name: 'Пирог с курицей и морковью',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff2d6, #e5b878 62%, #ba8344 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      season: ['autumn', 'winter'],
+      img: './assets/treat-ny-pate.png?v=125',
+      ingredients: { chicken: 1, carrot: 1, milk: 1 },
+      cookSec: 40 * 60,
+      sellCoins: 190,
+      xp: 58,
+      desc: 'Румяный домашний пирог с куриным филе, сладкой морковью и сливочным соусом.'
+    },
+    beefStewOgorod: {
+      id: 'beefStewOgorod',
+      name: 'Рагу по-деревенски',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #e8a382, #b85c3a 62%, #7d361d 100%)',
+      forCats: false,
+      chestTier: 'sun',
+      season: ['autumn', 'winter'],
+      img: './assets/dish-soup.png?v=162',
+      ingredients: { beef: 1, potato: 1, beet: 1, tomato: 1 },
+      cookSec: 48 * 60,
+      sellCoins: 275,
+      xp: 78,
+      desc: 'Томлёное говяжье рагу с картофелем, свёклой и сочными томатами.'
+    },
+    shrimpPasta: {
+      id: 'shrimpPasta',
+      name: 'Сливочные креветки с лимоном',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff7e6, #f5cf9e 62%, #d89b62 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      season: ['summer', 'spring'],
+      img: './assets/treat-ny-gingerfish.png?v=125',
+      ingredients: { shrimp: 1, cream: 1, lemon: 1 },
+      cookSec: 38 * 60,
+      sellCoins: 245,
+      xp: 70,
+      desc: 'Нежные королевские креветки в бархатном сливочном соусе с цедрой лимона.'
+    },
+    cheeseTomatoTart: {
+      id: 'cheeseTomatoTart',
+      name: 'Сырный тарт с томатами',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff1bf, #f0be67 62%, #c98632 100%)',
+      forCats: false,
+      chestTier: 'wood',
+      season: ['summer', 'autumn'],
+      img: './assets/dish-tart.png?v=162',
+      ingredients: { cheese: 1, egg: 1, tomato: 1, lavender: 1 },
+      cookSec: 36 * 60,
+      sellCoins: 210,
+      xp: 62,
+      desc: 'Песочный тарт с расплавленным фермерским сыром, томатами и лёгкой ноткой лаванды.'
+    },
+    tunaNiçoise: {
+      id: 'tunaNiçoise',
+      name: 'Летний салат с тунцом',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #eaf5df, #a8c996 62%, #6e945c 100%)',
+      forCats: false,
+      chestTier: 'sun',
+      season: ['summer', 'spring'],
+      img: './assets/treat-ny-salmon.png?v=125',
+      ingredients: { tuna: 1, egg: 1, radish: 1, tomato: 1 },
+      cookSec: 30 * 60,
+      sellCoins: 225,
+      xp: 66,
+      desc: 'Свежий тунец с фермерским яйцом, хрустящим редисом и сладкими томатами.'
+    },
+    // === 5 Hidden Chest Cat Treats (forCats: true, market + ogorod + greenhouse!) ===
+    catChickenJerky: {
+      id: 'catChickenJerky',
+      name: 'Хрустящая курочка с морковкой',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fae8cf, #deb07c 62%, #b07d4b 100%)',
+      forCats: true,
+      chestTier: 'wood',
+      season: ['autumn', 'spring'],
+      catTrust: 24,
+      img: './assets/treat-ny-pate.png?v=125',
+      ingredients: { chicken: 1, carrot: 1, lavender: 1 },
+      cookSec: 30 * 60,
+      sellCoins: 54,
+      xp: 36,
+      desc: 'Ароматные сушёные ломтики курицы с морковью и щепоткой лаванды — +24 ♥ доверия!'
+    },
+    catShrimpMousse: {
+      id: 'catShrimpMousse',
+      name: 'Креветочный мусс-облачко',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff3f0, #f5c3b8 62%, #d4897d 100%)',
+      forCats: true,
+      chestTier: 'floral',
+      season: ['summer', 'spring'],
+      catTrust: 32,
+      img: './assets/treat-ny-pudding.png?v=125',
+      ingredients: { shrimp: 1, cream: 1, chamomile: 1 },
+      cookSec: 40 * 60,
+      sellCoins: 76,
+      xp: 48,
+      desc: 'Воздушный сливочный мусс с креветками — +32 ♥ доверия!'
+    },
+    catTunaTart: {
+      id: 'catTunaTart',
+      name: 'Тартик с тунцом и яйцом',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #ffe5dc, #e59886 62%, #b5614f 100%)',
+      forCats: true,
+      chestTier: 'sun',
+      season: ['summer', 'autumn'],
+      catTrust: 30,
+      img: './assets/treat-ny-salmon.png?v=125',
+      ingredients: { tuna: 1, egg: 1, potato: 1 },
+      cookSec: 38 * 60,
+      sellCoins: 72,
+      xp: 46,
+      desc: 'Сытный мини-тарт с тунцом, яйцом и картошкой — +30 ♥ доверия!'
+    },
+    catCheeseCroissant: {
+      id: 'catCheeseCroissant',
+      name: 'Сырные рыбки-крекеры',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff4cf, #ecc66e 62%, #c29132 100%)',
+      forCats: true,
+      chestTier: 'wood',
+      season: ['winter', 'spring'],
+      catTrust: 26,
+      img: './assets/dish-cattreat.png?v=162',
+      ingredients: { cheese: 1, egg: 1, radish: 1 },
+      cookSec: 32 * 60,
+      sellCoins: 60,
+      xp: 38,
+      desc: 'Хрустящие сырные рыбки с хрустким редисом — +26 ♥ доверия!'
+    },
+    catBeefStew: {
+      id: 'catBeefStew',
+      name: 'Царский паштет с говядиной',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #ecd4c2, #c98f6d 62%, #8e5638 100%)',
+      forCats: true,
+      chestTier: 'sun',
+      season: ['winter', 'autumn'],
+      catTrust: 36,
+      img: './assets/treat-ny-pate.png?v=125',
+      ingredients: { beef: 1, carrot: 1, milk: 1, strawberry: 1 },
+      cookSec: 46 * 60,
+      sellCoins: 88,
+      xp: 56,
+      desc: 'Королевский нежный паштет для самых любимых пушистиков — сразу +36 ♥ доверия!'
     }
   };
 
@@ -2779,6 +2988,8 @@
       windowsDusty: false,
       lastDustCoinDrainAt: 0,
       lastDustFriendDrainAt: 0,
+      lastFriendHourDrainAt: 0,
+      lastCatHourDrainAt: 0,
       freezeTokens: 0,
       freezeUntil: 0,
       streak: { days: 0, best: 0, lastStudyDay: null, lastRewardDay: null },
@@ -2821,14 +3032,25 @@
         corn: 0,
         artichoke: 0,
         moonOrchid: 0,
-        wildBlueberry: 0
+        wildBlueberry: 0,
+        chicken: 0,
+        salmon: 0,
+        milk: 0,
+        egg: 0,
+        beef: 0,
+        shrimp: 0,
+        cheese: 0,
+        cream: 0,
+        tuna: 0
       },
       unlockedPlants: ['lavender', 'strawberry', 'peony', 'tomato', 'radish', 'carrot', 'beet', 'potato'],
+      unlockedMarketItems: ['chicken', 'salmon', 'milk', 'egg'],
+      unlockedGuests: ['student', 'artist'],
       unlockedCats: ['peach', 'zefir', 'baron'],
-      unlockedDishes: ['lavTea', 'catTreat'],
+      unlockedDishes: ['lavTea', 'salmonBowl', 'creamyOmelette', 'catTreat', 'catMilkPudding', 'catSalmonBites'],
       unlockedBouquets: ['lavMini'],
       unlockedDecor: [],
-      chests: { dish: 0, decor: 0, seed: 0, cat: 0 },
+      chests: { main: 0 },
       chestRotationIdx: 0,
       forcedDishChestsLeft: 0,
       v108DishBoostApplied: false,
@@ -3287,34 +3509,18 @@
           : [],
         chests: (() => {
           const rawC = parsed.chests || {};
-          const next = {
-            dish: Math.max(0, Math.floor(Number(rawC.dish) || 0)),
-            decor: Math.max(0, Math.floor(Number(rawC.decor) || 0)),
-            seed: Math.max(0, Math.floor(Number(rawC.seed) || 0)),
-            cat: Math.max(0, Math.floor(Number(rawC.cat) || 0))
-          };
-          // Seamless 1-to-1 migration of any leftover legacy wood/floral/sun chests into the 4-chest rotation!
-          const legacyTotal =
+          const totalMerged =
+            Math.max(0, Math.floor(Number(rawC.main) || 0)) +
+            Math.max(0, Math.floor(Number(rawC.dish) || 0)) +
+            Math.max(0, Math.floor(Number(rawC.decor) || 0)) +
+            Math.max(0, Math.floor(Number(rawC.seed) || 0)) +
+            Math.max(0, Math.floor(Number(rawC.cat) || 0)) +
             Math.max(0, Math.floor(Number(rawC.wood) || 0)) +
             Math.max(0, Math.floor(Number(rawC.floral) || 0)) +
             Math.max(0, Math.floor(Number(rawC.sun) || 0));
-          let rot = Number.isInteger(parsed.chestRotationIdx) ? ((parsed.chestRotationIdx % 4) + 4) % 4 : 0;
-          for (let i = 0; i < legacyTotal; i++) {
-            const t = CHEST_ROTATION[rot % CHEST_ROTATION.length];
-            next[t] += 1;
-            rot = (rot + 1) % CHEST_ROTATION.length;
-          }
-          return next;
+          return { main: totalMerged };
         })(),
-        chestRotationIdx: (() => {
-          const rawC = parsed.chests || {};
-          const legacyTotal =
-            Math.max(0, Math.floor(Number(rawC.wood) || 0)) +
-            Math.max(0, Math.floor(Number(rawC.floral) || 0)) +
-            Math.max(0, Math.floor(Number(rawC.sun) || 0));
-          const baseRot = Number.isInteger(parsed.chestRotationIdx) ? ((parsed.chestRotationIdx % 4) + 4) % 4 : 0;
-          return (baseRot + legacyTotal) % CHEST_ROTATION.length;
-        })(),
+        chestRotationIdx: 0,
         forcedDishChestsLeft: (() => {
           if (parsed.v108DishBoostApplied) {
             return Math.max(0, Math.floor(Number(parsed.forcedDishChestsLeft) || 0));
@@ -3548,6 +3754,31 @@
       merged.windowsDusty = Boolean(parsed.windowsDusty);
       merged.lastDustCoinDrainAt = Number(parsed.lastDustCoinDrainAt) || (merged.windowsDusty ? nowInit : 0);
       merged.lastDustFriendDrainAt = Number(parsed.lastDustFriendDrainAt) || (merged.windowsDusty ? nowInit : 0);
+      merged.lastFriendHourDrainAt = Number(parsed.lastFriendHourDrainAt) || (merged.windowsDusty ? nowInit : 0);
+      merged.lastCatHourDrainAt = Number(parsed.lastCatHourDrainAt) || (merged.windowsDusty ? nowInit : 0);
+      merged.unlockedMarketItems = Array.from(new Set([
+        ...Object.values(MARKET_ITEMS).filter((m) => m.starter).map((m) => m.id),
+        ...(Array.isArray(parsed.unlockedMarketItems) ? parsed.unlockedMarketItems.filter((id) => MARKET_ITEMS[id]) : [])
+      ]));
+      // Migrate guests: preserve every guest that the player already had unlocked (by legacy level or friendship/metGuests);
+      // all future guests come strictly from the unified chest!
+      if (Array.isArray(parsed.unlockedGuests)) {
+        merged.unlockedGuests = Array.from(new Set(parsed.unlockedGuests.filter((id) => CAFE_GUESTS[id])));
+      } else {
+        const legacyLvl = Number(parsed.level) || 1;
+        const met = new Set(Array.isArray(parsed.cafe?.metGuests) ? parsed.cafe.metGuests : []);
+        merged.unlockedGuests = Object.values(CAFE_GUESTS)
+          .filter((g) => !g.chestOnly && ((g.minLevel || 1) <= legacyLvl || (parsed.cafe?.friendship?.[g.id] || 0) > 0 || met.has(g.id)))
+          .map((g) => g.id);
+      }
+      if (!merged.unlockedGuests.length) merged.unlockedGuests = ['student', 'artist'];
+      merged.unlockedDishes = Array.from(new Set([
+        ...(Array.isArray(merged.unlockedDishes) ? merged.unlockedDishes : []),
+        ...Object.values(KITCHEN_RECIPES).filter((r) => r.starter).map((r) => r.id)
+      ]));
+      if (!merged.cafe.invitedDayByGuest || typeof merged.cafe.invitedDayByGuest !== 'object') {
+        merged.cafe.invitedDayByGuest = {};
+      }
       merged.freezeTokens = Math.max(0, Math.min(99, Math.floor(Number(parsed.freezeTokens) || 0)));
       merged.freezeUntil = Math.max(0, Number(parsed.freezeUntil) || 0);
       merged.streak = {
@@ -4308,29 +4539,16 @@
     return titles[lvl] || 'Хранительница солнца';
   }
 
-  function peekNextRotatingChest(offset = 0) {
-    const forced = Math.max(0, Math.floor(Number(state?.forcedDishChestsLeft) || 0));
-    if (offset < forced) return 'dish';
-    const idx = Number.isInteger(state?.chestRotationIdx) ? state.chestRotationIdx : 0;
-    const rotOffset = offset - forced;
-    const pos = ((idx + rotOffset) % CHEST_ROTATION.length + CHEST_ROTATION.length) % CHEST_ROTATION.length;
-    return CHEST_ROTATION[pos];
+  function peekNextRotatingChest() {
+    return 'main';
   }
 
   function awardNextRotatingChest(count = 1) {
-    if (!state.chests) state.chests = { dish: 0, decor: 0, seed: 0, cat: 0 };
+    if (!state.chests) state.chests = { main: 0 };
     const granted = [];
     for (let i = 0; i < count; i++) {
-      if ((state.forcedDishChestsLeft || 0) > 0) {
-        state.chests.dish = (state.chests.dish || 0) + 1;
-        state.forcedDishChestsLeft = Math.max(0, (state.forcedDishChestsLeft || 0) - 1);
-        granted.push('dish');
-      } else {
-        const t = peekNextRotatingChest(0);
-        state.chests[t] = (state.chests[t] || 0) + 1;
-        state.chestRotationIdx = ((Number(state.chestRotationIdx) || 0) + 1) % CHEST_ROTATION.length;
-        granted.push(t);
-      }
+      state.chests.main = (state.chests.main || 0) + 1;
+      granted.push('main');
     }
     return granted;
   }
@@ -4345,9 +4563,8 @@
     const table = {
       2: {
         chest: nextChest,
-        guestUnlock: 'granny',
         title: 'Пробуждение ростка',
-        perk: '☕ Новый гость: Марта (+15% чаевых!) · +25 ☀️ премия'
+        perk: '🎁 Волшебный сундук + +25 ☀️ премия (новые гости теперь выпадают из сундуков!)'
       },
       3: {
         chest: nextChest,
@@ -4356,9 +4573,8 @@
       },
       4: {
         chest: nextChest,
-        guestUnlock: 'musician',
         title: 'Любимица котов',
-        perk: '☀️ +5% света за учёбу · ☕ VIP-гость: Акира (+30% чаевых!)'
+        perk: '☀️ +5% света за учёбу · 🎁 Волшебный сундук'
       },
       5: {
         chest: nextChest,
@@ -4367,25 +4583,15 @@
       },
       6: {
         chest: nextChest,
-        guestUnlock: 'astrologer',
         title: 'Золотые руки',
-        perk: '🌟 +5% крит света за учёбу · ☕ VIP-гость: Селеста (+50% чаевых!)'
+        perk: '🌟 +5% крит света за учёбу · 🎁 Волшебный сундук'
       }
     };
     if (table[targetLvl]) return table[targetLvl];
-    const newGuest = Object.values(CAFE_GUESTS).find((g) => g.minLevel === targetLvl);
-    if (newGuest) {
-      return {
-        chest: nextChest,
-        guestUnlock: newGuest.id,
-        title: 'Новое лицо в кафешке',
-        perk: `☕ Новый гость (+${Math.round(newGuest.tipBonus * 100)}% чаевых!) · +35 ☀️ премия`
-      };
-    }
     return {
       chest: nextChest,
       title: 'Хранительница солнца',
-      perk: '🎁 Сундук по очереди · +35 ☀️ разовая премия при повышении уровня'
+      perk: '🎁 Волшебный сундук · +35 ☀️ разовая премия при повышении уровня'
     };
   }
 
@@ -4558,7 +4764,7 @@
 
     // 1. Granted chests
     Object.entries(chestCounts).forEach(([tier, qty]) => {
-      const cDef = CHESTS[tier] || CHESTS.dish;
+      const cDef = CHESTS[tier] || CHESTS.main;
       rewardItemsHtml.push(`
         <div class="levelup-reward-row reward-chest">
           <div class="levelup-reward-thumb"><img src="${cDef.img}" alt="${escapeHtml(cDef.name)}" /></div>
@@ -4724,7 +4930,7 @@
     }
     if (gainedLevels.length > 0) {
       const last = gainedLevels[gainedLevels.length - 1];
-      const chestDef = CHESTS[last.reward.chest] || CHESTS.dish;
+      const chestDef = CHESTS[last.reward.chest] || CHESTS.main;
       spawnFx(50, 22, `🎉 Уровень ${last.lvl}! +1 ${chestDef.name}`);
       if (unlockedMelody) {
         showToast(`🎵 Новая мелодия за уровень: ${unlockedMelody.icon} «${unlockedMelody.name}»! Слушай в меню 🎵 сверху!`);
@@ -4997,7 +5203,7 @@
     else state.bouquets[uo.itemId] -= 1;
 
     const friendLvl = state.cafe.friendship[guest.id] || 0;
-    const friendMult = 1 + Math.min(5, friendLvl) * 0.12 + (guest.tipBonus || 0);
+    const friendMult = 1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0);
     const bonusMult = (uo.kind === 'dish' ? getCafeTipMultiplier() : 1) * (1 + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier();
     const payout = Math.round(info.baseCoins * 2.0 * friendMult * bonusMult);
 
@@ -5007,7 +5213,7 @@
     stStats.urgentOrdersDone = (stStats.urgentOrdersDone || 0) + 1;
     const [urgentChest] = awardNextRotatingChest(1);
     const urgentChestName = CHESTS[urgentChest]?.name || 'Сундук';
-    state.cafe.friendship[guest.id] = Math.min(5, friendLvl + 1);
+    state.cafe.friendship[guest.id] = Math.min(GUEST_MAX_FRIENDSHIP, friendLvl + 1);
     if (uo.kind === 'dish') state.cafe.totalServed = (state.cafe.totalServed || 0) + 1;
     else state.bouquetShop.totalSold = (state.bouquetShop.totalSold || 0) + 1;
     uo.completed = true;
@@ -5059,50 +5265,19 @@
       }
     }
 
-    // 2. Non-permanent cats lose 1 heart (-10 trust) per full 24h away (unprotected)
-    if (effectiveAwayMs >= CAT_DECAY_24H_MS) {
-      const fullDays = Math.floor(effectiveAwayMs / CAT_DECAY_24H_MS);
-      let decayedCats = 0;
-      Object.keys(CATS).forEach((id) => {
-        const c = state.cats[id];
-        if (c && !c.permanent && (c.trust || 0) > 0) {
-          const nextTrust = Math.max(0, c.trust - fullDays * 10);
-          if (nextTrust < c.trust) {
-            c.trust = nextTrust;
-            decayedCats++;
-          }
-        }
-      });
-      if (decayedCats > 0) {
-        notes.push(`😿 Пока тебя не было (${fullDays} дн.), ${decayedCats} неприруч. кот(а) потеряли по ${fullDays} ♥`);
-      }
-    }
-
-    // 3. Permanent cats sulk after 48h away (until given any treat!)
-    if (effectiveAwayMs >= CAT_SULK_48H_MS) {
-      let sulked = 0;
-      Object.keys(CATS).forEach((id) => {
-        const c = state.cats[id];
-        if (c && c.permanent && !c.sulking) {
-          c.sulking = true;
-          sulked++;
-        }
-      });
-      if (sulked > 0) {
-        notes.push(`😾 Постоянные котики обиделись за 48ч без внимания — угости их вкусняшкой в «🐱 Коты»!`);
-      }
-    }
-
-    // 4. Dusty windows after 48h away or 48h since last study clean (unprotected):
-    //    Drains -15 coins every hour (floor at 0) + -1 guest friendship heart every 24h in dust!
+    // 2–3. After 48h without study activity (unprotected):
+    //      ALL guests lose -1 ♥/hour AND ALL cats (untamed AND permanent!) lose -1 ♥/hour!
+    //      Permanent cats stay flagged permanent (come often), but sulk (sadImg, no summon/gifts/+0.5% bonus) while trust < 100.
     const sinceCleanMs = Math.max(0, now - (state.lastCleanedAt || now));
-    if (!isTimeProtected(now) && (effectiveAwayMs >= DUST_48H_MS || (sinceCleanMs >= DUST_48H_MS && rawAwayMs > 10000))) {
+    if (!isTimeProtected(now) && sinceCleanMs >= DUST_48H_MS) {
+      const dustStart = Math.min(now, Math.max(state.lastCleanedAt ? state.lastCleanedAt + DUST_48H_MS : prevVisit, prevVisit + protectedMs));
       if (!state.windowsDusty) {
         state.windowsDusty = true;
-        const dustStart = Math.min(now, Math.max(prevVisit + protectedMs, (state.lastCleanedAt || prevVisit) + DUST_48H_MS));
         state.lastDustCoinDrainAt = dustStart;
         state.lastDustFriendDrainAt = dustStart;
-        notes.push('🕸 За 48ч окна запылились (−15 🪙/ч и −1 ♥ гостям/сутки) — сдай учёбу, чтобы протереть!');
+        state.lastFriendHourDrainAt = dustStart;
+        state.lastCatHourDrainAt = dustStart;
+        notes.push('🕸 За 48ч без учёбы окна запылились (−15 🪙/ч, −1 ♥/ч гостям и котикам) — загляни в Учебную или сдай работу!');
       }
     }
     if (state.windowsDusty && !isTimeProtected(now)) {
@@ -5118,21 +5293,44 @@
           notes.push(`💸 За простой в пыли (${drainHours}ч) списалось −${lostCoins} 🪙`);
         }
       }
-      const friendAnchor = Number(state.lastDustFriendDrainAt) || prevVisit;
-      const dustyMsForFriends = Math.max(0, now - friendAnchor);
-      const drainDays = Math.floor(dustyMsForFriends / (24 * 3600 * 1000));
-      if (drainDays > 0) {
+      const friendAnchor = Number(state.lastFriendHourDrainAt) || Number(state.lastDustFriendDrainAt) || prevVisit;
+      const fHours = Math.floor(Math.max(0, now - friendAnchor) / (3600 * 1000));
+      if (fHours > 0) {
         let affectedGuests = 0;
         Object.keys(state.cafe?.friendship || {}).forEach((gId) => {
           const curLvl = state.cafe.friendship[gId] || 0;
           if (curLvl > 0) {
-            state.cafe.friendship[gId] = Math.max(0, curLvl - drainDays);
+            state.cafe.friendship[gId] = Math.max(0, curLvl - fHours);
             affectedGuests++;
           }
         });
-        state.lastDustFriendDrainAt = friendAnchor + drainDays * 24 * 3600 * 1000;
+        state.lastFriendHourDrainAt = friendAnchor + fHours * 3600 * 1000;
+        state.lastDustFriendDrainAt = state.lastFriendHourDrainAt;
         if (affectedGuests > 0) {
-          notes.push(`💔 За ${drainDays} сут. в пыли гости потеряли по −${drainDays} ♥ дружбы`);
+          notes.push(`💔 За ${fHours}ч без учёбы гости потеряли по −${fHours} ♥ дружбы`);
+        }
+      }
+      const catAnchor = Number(state.lastCatHourDrainAt) || Number(state.lastDustCoinDrainAt) || prevVisit;
+      const cHours = Math.floor(Math.max(0, now - catAnchor) / (3600 * 1000));
+      if (cHours > 0) {
+        let decayedCats = 0;
+        Object.keys(CATS).forEach((id) => {
+          const c = state.cats[id];
+          if (!c || !isCatUnlocked(id)) return;
+          if ((c.trust || 0) > 0) {
+            const nextTrust = Math.max(0, c.trust - cHours);
+            if (nextTrust < c.trust) {
+              c.trust = nextTrust;
+              decayedCats++;
+            }
+          }
+          if (c.permanent && (c.trust || 0) < CAT_MAX_TRUST) {
+            c.sulking = true;
+          }
+        });
+        state.lastCatHourDrainAt = catAnchor + cHours * 3600 * 1000;
+        if (decayedCats > 0) {
+          notes.push(`😿 За ${cHours}ч без учёбы котики потеряли по −${cHours} ♥ доверия (постоянные грустят до 100/100)`);
         }
       }
     }
@@ -5181,6 +5379,8 @@
     state.lastCleanedAt = now;
     state.lastDustCoinDrainAt = 0;
     state.lastDustFriendDrainAt = 0;
+    state.lastFriendHourDrainAt = 0;
+    state.lastCatHourDrainAt = 0;
     state.lastCatCareAt = now;
     state.lastVisitAt = now;
 
@@ -5809,7 +6009,7 @@
     // v150: Show ONLY the next level reward cleanly (compact & readable!)
     const nextLvl = curLvl + 1;
     const r = getLevelReward(nextLvl);
-    const chestDef = CHESTS[r.chest] || CHESTS.dish;
+    const chestDef = CHESTS[r.chest] || CHESTS.main;
     html += `
       <div class="level-reward-card next-up">
         <div class="level-reward-head">
@@ -7339,7 +7539,7 @@
     if (wg.bonusClaimed || !wg.goals.every((g) => g.claimed)) return;
     const [grantedTier] = awardNextRotatingChest(1);
     wg.bonusClaimed = true;
-    const chestDef = CHESTS[grantedTier] || CHESTS.dish;
+    const chestDef = CHESTS[grantedTier] || CHESTS.main;
     addXp(25);
     SFX.sunburst();
     showToast(`🎁 Все цели недели выполнены! Получен ${chestDef.name} (+25 XP)!`);
@@ -7439,39 +7639,42 @@
     if (chestModalEl) chestModalEl.hidden = true;
   }
 
-  // v159: Weighted Chest Drop Mechanics (25% Main Prize + 75% Treasure/Buffs/Water/Freeze/Jackpots = 100.000%!)
-  const CHEST_MAIN_PRIZE_PROB = 0.25;
+  // Unified Magic Chest Drop Mechanics:
+  // 6 rare pools × 5% each (= 30%): seed, cat, decor/wear, recipe/cat-treat, guest/market-item, melody
+  // + 70% honest standard treasure table!
+  const CHEST_POOL_PROB = 0.05;
+  const CHEST_MAIN_PRIZE_PROB = 0.30;
   const CHEST_TREASURE_TABLE = [
-    // Temporary 30-min buffs (10.000%)
-    { id: 'boost_growth',   weight: 5.000, icon: '🌱', label: 'Удвоенный рост ×2 на 30 мин!',           boostMin: 30, desc: 'Все растения, грядки, плита и гости ускоряются в 2 раза на полчаса!' },
-    { id: 'boost_coins',    weight: 5.000, icon: '🪙', label: 'Удвоенные монетки ×2 на 30 мин!',        coinBuffPct: 1.0, coinBuffMin: 30, desc: 'Все монетки с урожая, кафе и поглаживаний удваиваются на 30 минут!' },
-    // Coins & Sunlight tiers (40.000%)
-    { id: 'coins_50',       weight: 10.000, icon: '🪙', label: 'Кошелёк на 50 монет!',                  coins: 50 },
-    { id: 'sun_15',         weight: 10.000, icon: '☀️', label: 'Пучок 15 солнышек!',                    sun: 15 },
-    { id: 'coins_150',      weight: 5.500,  icon: '🪙', label: 'Мешочек на 150 монет!',                 coins: 150 },
-    { id: 'sun_30',         weight: 5.500,  icon: '☀️', label: 'Тёплый луч · 30 солнышек!',             sun: 30 },
-    { id: 'coins_300',      weight: 2.500,  icon: '💰', label: 'Увесистая шкатулка · 300 монет!',       coins: 300 },
-    { id: 'sun_60',         weight: 2.500,  icon: '☀️', label: 'Солнечный фонарик · 60 солнышек!',      sun: 60 },
-    { id: 'coins_500',      weight: 1.500,  icon: '💰', label: 'Богатый клад · 500 монет!',             coins: 500, rare: true },
-    { id: 'sun_120',        weight: 1.500,  icon: '🌞', label: 'Сияющий резерв · 120 солнышек!',        sun: 120, rare: true },
-    { id: 'coins_1000',     weight: 0.450,  icon: '👑', label: 'Редкий сундук золота · 1 000 монет!',   coins: 1000, rare: true },
-    { id: 'sun_300',        weight: 0.450,  icon: '🌟', label: 'Редкое солнце · 300 солнышек!',         sun: 300, rare: true },
-    { id: 'jackpot_coins',  weight: 0.050,  icon: '🏆', label: 'ДЖЕКПОТ! 5 000 монет!',                 coins: 5000, jackpot: 'jackpot', desc: 'Невероятная удача (шанс 0.05%) — целых 5 000 монет прямо в копилку!' },
-    { id: 'jackpot_sun',    weight: 0.050,  icon: '🏆', label: 'ДЖЕКПОТ! 550 солнышек!',                sun: 550, jackpot: 'jackpot', desc: 'Невероятная удача (шанс 0.05%) — 550 солнечных лучей на любые посадки!' },
-    // Watering charges, Combos, Free Freeze & Mega-Jackpot (25.000% — incl. +1% on 5 waters for exact 100.000%!)
-    { id: 'water_5',        weight: 11.000, icon: '💧', label: 'Роса для лейки · +5 поливов!',          waters: 5 },
-    { id: 'water_10',       weight: 5.000,  icon: '💧', label: 'Полная лейка · +10 поливов!',           waters: 10 },
-    { id: 'water_17',       weight: 2.800,  icon: '💧', label: 'Дождевой кувшин · +17 поливов!',        waters: 17 },
-    { id: 'water_25',       weight: 1.200,  icon: '💦', label: 'Хрустальный родник · +25 поливов!',     waters: 25, rare: true },
-    { id: 'water_50',       weight: 0.200,  icon: '🌊', label: 'Водопад оранжереи · +50 поливов!',      waters: 50, rare: true },
-    { id: 'combo_1',        weight: 3.000,  icon: '🎁', label: 'Уютный набор хозяйки!',                 coins: 100, sun: 25, waters: 10, desc: '100 монет, 25 солнышек и 10 поливов.' },
-    { id: 'combo_2',        weight: 0.800,  icon: '✨', label: 'Большой набор оранжереи!',              coins: 200, sun: 60, waters: 13, rare: true, desc: '200 монет, 60 солнышек и 13 поливов.' },
-    { id: 'combo_3',        weight: 0.500,  icon: '🌟', label: 'Королевский набор хозяйки!',            coins: 300, sun: 100, waters: 20, rare: true, desc: '300 монет, 100 солнышек и 20 поливов.' },
-    { id: 'free_freeze',    weight: 0.499,  icon: '🧊', label: 'Халявная заморозка на 1 день!',         freezeTokens: 1, rare: true, desc: 'Бесплатный жетон заморозки — хранится в «🔥 Серия и защита» и бережёт цветы, котов и серию!' },
-    { id: 'mega_jackpot',   weight: 0.001,  icon: '👑', label: 'МЕГА-ДЖЕКПОТИЩЕ!! 5 000 🪙 + 1 000 ☀️ + 100 💧!', coins: 5000, sun: 1000, waters: 100, jackpot: 'mega_jackpot', desc: 'Шанс 0.001% — легендарный выигрыш один на сто тысяч сундуков!!' }
+    // Temporary 30-min buffs (9.000%)
+    { id: 'boost_growth',   weight: 4.500, icon: '🌱', label: 'Удвоенный рост ×2 на 30 мин!',           boostMin: 30, desc: 'Все растения, грядки, плита и гости ускоряются в 2 раза на полчаса!' },
+    { id: 'boost_coins',    weight: 4.500, icon: '🪙', label: 'Удвоенные монетки ×2 на 30 мин!',        coinBuffPct: 1.0, coinBuffMin: 30, desc: 'Все монетки с урожая, кафе и поглаживаний удваиваются на 30 минут!' },
+    // Coins & Sunlight tiers (38.000%)
+    { id: 'coins_50',       weight: 9.500, icon: '🪙', label: 'Кошелёк на 50 монет!',                  coins: 50 },
+    { id: 'sun_15',         weight: 9.500, icon: '☀️', label: 'Пучок 15 солнышек!',                    sun: 15 },
+    { id: 'coins_150',      weight: 5.000, icon: '🪙', label: 'Мешочек на 150 монет!',                 coins: 150 },
+    { id: 'sun_30',         weight: 5.000, icon: '☀️', label: 'Тёплый луч · 30 солнышек!',             sun: 30 },
+    { id: 'coins_300',      weight: 2.500, icon: '💰', label: 'Увесистая шкатулка · 300 монет!',       coins: 300 },
+    { id: 'sun_60',         weight: 2.500, icon: '☀️', label: 'Солнечный фонарик · 60 солнышек!',      sun: 60 },
+    { id: 'coins_500',      weight: 1.500, icon: '💰', label: 'Богатый клад · 500 монет!',             coins: 500, rare: true },
+    { id: 'sun_120',        weight: 1.500, icon: '🌞', label: 'Сияющий резерв · 120 солнышек!',        sun: 120, rare: true },
+    { id: 'coins_1000',     weight: 0.450, icon: '👑', label: 'Редкий сундук золота · 1 000 монет!',   coins: 1000, rare: true },
+    { id: 'sun_300',        weight: 0.450, icon: '🌟', label: 'Редкое солнце · 300 солнышек!',         sun: 300, rare: true },
+    { id: 'jackpot_coins',  weight: 0.050, icon: '🏆', label: 'ДЖЕКПОТ! 5 000 монет!',                 coins: 5000, jackpot: 'jackpot', desc: 'Невероятная удача (шанс 0.05%) — целых 5 000 монет прямо в копилку!' },
+    { id: 'jackpot_sun',    weight: 0.050, icon: '🏆', label: 'ДЖЕКПОТ! 550 солнышек!',                sun: 550, jackpot: 'jackpot', desc: 'Невероятная удача (шанс 0.05%) — 550 солнечных лучей на любые посадки!' },
+    // Watering charges, Combos, Free Freeze & Mega-Jackpot (23.000%)
+    { id: 'water_5',        weight: 9.000, icon: '💧', label: 'Роса для лейки · +5 поливов!',          waters: 5 },
+    { id: 'water_10',       weight: 4.800, icon: '💧', label: 'Полная лейка · +10 поливов!',           waters: 10 },
+    { id: 'water_17',       weight: 2.800, icon: '💧', label: 'Дождевой кувшин · +17 поливов!',        waters: 17 },
+    { id: 'water_25',       weight: 1.200, icon: '💦', label: 'Хрустальный родник · +25 поливов!',     waters: 25, rare: true },
+    { id: 'water_50',       weight: 0.200, icon: '🌊', label: 'Водопад оранжереи · +50 поливов!',      waters: 50, rare: true },
+    { id: 'combo_1',        weight: 3.200, icon: '🎁', label: 'Уютный набор хозяйки!',                 coins: 100, sun: 25, waters: 10, desc: '100 монет, 25 солнышек и 10 поливов.' },
+    { id: 'combo_2',        weight: 0.800, icon: '✨', label: 'Большой набор оранжереи!',              coins: 200, sun: 60, waters: 13, rare: true, desc: '200 монет, 60 солнышек и 13 поливов.' },
+    { id: 'combo_3',        weight: 0.500, icon: '🌟', label: 'Королевский набор хозяйки!',            coins: 300, sun: 100, waters: 20, rare: true, desc: '300 монет, 100 солнышек и 20 поливов.' },
+    { id: 'free_freeze',    weight: 0.499, icon: '🧊', label: 'Халявная заморозка на 1 день!',         freezeTokens: 1, rare: true, desc: 'Бесплатный жетон заморозки — хранится в «🔥 Серия и защита» и бережёт цветы, котов и серию!' },
+    { id: 'mega_jackpot',   weight: 0.001, icon: '👑', label: 'МЕГА-ДЖЕКПОТИЩЕ!! 5 000 🪙 + 1 000 ☀️ + 100 💧!', coins: 5000, sun: 1000, waters: 100, jackpot: 'mega_jackpot', desc: 'Шанс 0.001% — легендарный выигрыш один на сто тысяч сундуков!!' }
   ];
 
-  const MELODY_PRIZE_SLOT = 'water_5';
+  const MELODY_PRIZE_SLOT = '__none__';
 
   function rollChestTreasure() {
     const totalW = CHEST_TREASURE_TABLE.reduce((sum, e) => sum + e.weight, 0);
@@ -7483,66 +7686,56 @@
     return { kind: 'treasure', loot: { ...CHEST_TREASURE_TABLE[0] } };
   }
 
-  // Dedicated 4-Chest Reward Picker (v159):
-  // - 25% chance: Chest's signature Main Prize (locked dish / decor / seed / cat)
-  // - 75% chance (or fallback if category complete): Weighted Treasure/Buffs/Water/Freeze/Jackpots table!
-  function pickChestReward(chestType = 'dish') {
+  // Unified Magic Chest Picker: 6 pools × 5% = 30%, empty pool falls back to honest 70% treasure table
+  function pickChestReward() {
     const seasonOf = (x) => x.season || x.item?.season || null;
     const tierOf = (x) => x.chestTier || x.item?.chestTier || 'floral';
-    // Keep main-prize probability (25%) unchanged; inside each pool weight by active holiday/season + gentle tier progression.
-    // Off-season and future-holiday items NEVER drop to 0% — they just drop less often than the active season!
     const pickWeightedBySeasonAndTier = (everything, filterFn) => {
       const matched = everything.filter(filterFn);
       if (!matched.length) return null;
       return pickWeighted(matched, (x) => getSeasonalWeight(seasonOf(x)) * (TIER_WEIGHTS[tierOf(x)] || 1.0));
     };
 
-    if (Math.random() < CHEST_MAIN_PRIZE_PROB) {
-      if (chestType === 'dish') {
-        const unlockedRecipeIds = new Set(state.unlockedDishes || []);
-        const coveredPlants = new Set();
-        Object.values(KITCHEN_RECIPES).forEach((rec) => {
-          if (!rec.forCats && (rec.starter || unlockedRecipeIds.has(rec.id))) {
-            Object.keys(rec.ingredients || {}).forEach((pid) => coveredPlants.add(pid));
-          }
-        });
-        const isEligibleDish = (d) => !d.merchantOnly && !unlockedRecipeIds.has(d.id) && !d.starter && isRecipeUnlocked(d);
-        const allDishes = Object.values(KITCHEN_RECIPES);
-        const itemUnused = pickWeightedBySeasonAndTier(
-          allDishes,
-          (d) => isEligibleDish(d) && Object.keys(d.ingredients || {}).some((pid) => !coveredPlants.has(pid))
-        );
-        const item = itemUnused || pickWeightedBySeasonAndTier(allDishes, isEligibleDish);
-        if (item) return { kind: 'dish', item };
-      } else if (chestType === 'decor') {
-        const isLockedDecor = isChestDecorLocked;
-        const allDecor = getAllChestDecorEntries();
-        // Clothes are few among the decor, so every third decor prize is reserved for the wardrobe
-        const clothes = Math.random() < 1 / 3 ? pickWeightedBySeasonAndTier(allDecor, (d) => d.room === 'wardrobe' && isLockedDecor(d)) : null;
-        const item = clothes || pickWeightedBySeasonAndTier(allDecor, isLockedDecor);
-        if (item) return { kind: 'decor', item };
-      } else if (chestType === 'seed') {
-        const item = pickWeightedBySeasonAndTier(
-          Object.values(PLANTS),
-          (p) => !p.merchantOnly && p.unlockType !== 'starter' && !isPlantUnlocked(p.id)
-        );
-        if (item) return { kind: 'seed', item };
-      } else if (chestType === 'cat') {
-        const item = pickWeightedBySeasonAndTier(
-          Object.values(CATS),
-          (c) => !isCatUnlocked(c.id)
-        );
-        if (item) return { kind: 'cat', item };
+    const roll = Math.random();
+    if (roll < CHEST_POOL_PROB) {
+      const item = pickWeightedBySeasonAndTier(
+        Object.values(PLANTS),
+        (p) => !p.merchantOnly && p.unlockType !== 'starter' && !isPlantUnlocked(p.id)
+      );
+      if (item) return { kind: 'seed', item };
+    } else if (roll < CHEST_POOL_PROB * 2) {
+      const item = pickWeightedBySeasonAndTier(Object.values(CATS), (c) => !isCatUnlocked(c.id));
+      if (item) return { kind: 'cat', item };
+    } else if (roll < CHEST_POOL_PROB * 3) {
+      const allDecor = getAllChestDecorEntries();
+      const clothes = Math.random() < 1 / 3 ? pickWeightedBySeasonAndTier(allDecor, (d) => d.room === 'wardrobe' && isChestDecorLocked(d)) : null;
+      const item = clothes || pickWeightedBySeasonAndTier(allDecor, isChestDecorLocked);
+      if (item) return { kind: 'decor', item };
+    } else if (roll < CHEST_POOL_PROB * 4) {
+      const unlockedRecipeIds = new Set(state.unlockedDishes || []);
+      const isEligibleDish = (d) => !d.merchantOnly && !unlockedRecipeIds.has(d.id) && !d.starter && isRecipeUnlocked(d);
+      const allDishes = Object.values(KITCHEN_RECIPES);
+      // Balanced draw between regular dishes and cat treats
+      const wantTreat = Math.random() < 0.45;
+      const firstPick = pickWeightedBySeasonAndTier(allDishes, (d) => isEligibleDish(d) && Boolean(d.forCats) === wantTreat);
+      const item = firstPick || pickWeightedBySeasonAndTier(allDishes, isEligibleDish);
+      if (item) return { kind: 'dish', item };
+    } else if (roll < CHEST_POOL_PROB * 5) {
+      const lockedGuests = Object.values(CAFE_GUESTS).filter((g) => !isGuestUnlocked(g.id));
+      const lockedMarket = Object.values(MARKET_ITEMS).filter((m) => !isMarketItemUnlocked(m.id));
+      const pickGuest = () => pickWeightedBySeasonAndTier(lockedGuests, () => true);
+      const pickMarket = () => pickWeightedBySeasonAndTier(lockedMarket, () => true);
+      if (lockedGuests.length && lockedMarket.length) {
+        return Math.random() < 0.5 ? { kind: 'guest', item: pickGuest() } : { kind: 'market', item: pickMarket() };
       }
+      if (lockedGuests.length) return { kind: 'guest', item: pickGuest() };
+      if (lockedMarket.length) return { kind: 'market', item: pickMarket() };
+    } else if (roll < CHEST_POOL_PROB * 6) {
+      const track = tryUnlockBonusMelody(1);
+      if (track) return { kind: 'treasure', loot: { icon: '🎵', label: `Мелодия «${track.name}»!`, desc: 'Новая мелодия уже ждёт в музыкальной комнате (шанс 5%).' } };
     }
 
-    const treasure = rollChestTreasure();
-    // A new melody is a prize of its own: it takes the place of the most common drop
-    if (treasure.loot.id === MELODY_PRIZE_SLOT) {
-      const track = tryUnlockBonusMelody(1);
-      if (track) return { kind: 'treasure', loot: { icon: '🎵', label: `Мелодия «${track.name}»!`, desc: 'Новая мелодия уже ждёт в музыкальной комнате.' } };
-    }
-    return treasure;
+    return rollChestTreasure();
   }
 
   function recordSurpriseKind(kind) {
@@ -8265,7 +8458,7 @@
     }
     const reward = owedCatId ? { kind: 'cat', item: CATS[owedCatId] } : pickChestReward(tier);
     const now = Date.now();
-    if (reward.kind === 'cat' || reward.kind === 'seed' || reward.kind === 'dish' || reward.kind === 'bouquet' || reward.kind === 'decor') {
+    if (reward.kind === 'cat' || reward.kind === 'seed' || reward.kind === 'dish' || reward.kind === 'bouquet' || reward.kind === 'decor' || reward.kind === 'guest' || reward.kind === 'market') {
       if (reward.kind === 'cat') {
         const cat = reward.item;
         if (!state.unlockedCats.includes(cat.id)) state.unlockedCats.push(cat.id);
@@ -8292,6 +8485,16 @@
         if (!Array.isArray(state.unlockedDecor)) state.unlockedDecor = [];
         if (!state.unlockedDecor.includes(dec.unlockKey)) state.unlockedDecor.push(dec.unlockKey);
         recordSurpriseKind('decor');
+      } else if (reward.kind === 'guest') {
+        const g = reward.item;
+        if (!Array.isArray(state.unlockedGuests)) state.unlockedGuests = [];
+        if (!state.unlockedGuests.includes(g.id)) state.unlockedGuests.push(g.id);
+        recordSurpriseKind('guest');
+      } else if (reward.kind === 'market') {
+        const m = reward.item;
+        if (!Array.isArray(state.unlockedMarketItems)) state.unlockedMarketItems = [];
+        if (!state.unlockedMarketItems.includes(m.id)) state.unlockedMarketItems.push(m.id);
+        recordSurpriseKind('market');
       }
 
     } else {
@@ -8335,7 +8538,7 @@
         <p class="chest-reveal-sub">${cat.title}</p>
         <p class="chest-reveal-desc">
           Уже прибежал${cat.female ? 'а' : ''} в оранжерею на 45 минут!
-          🐾 Привлекает гостей в кафешку · +🪙 за поглаживание${favKnown ? ` · ❤️ любит: ${fav.name}` : ' · ❤️ любит редкое лакомство'}
+          🐾 Привлекает гостей в кафешку · добери 100/100 ♥ глажкой и лакомствами с Кухни (+0.5% к чаевым, подарки и пазлы)!
         </p>
         <button type="button" class="btn-primary" id="closeChestRevealBtn">Познакомиться ✨</button>
       `;
@@ -8351,6 +8554,32 @@
         <p class="chest-reveal-sub">${plant.category} · ${Math.round(plant.growSec / 60)} мин · +${plant.harvestCoins} 🪙 за урожай</p>
         <p class="chest-reveal-desc">${plant.desc}</p>
         <button type="button" class="btn-primary" id="closeChestRevealBtn">Ура, в семена ✨</button>
+      `;
+    } else if (reward.kind === 'guest') {
+      const g = reward.item;
+      chestModalInnerEl.innerHTML = `
+        <span class="chest-rarity-tag rarity-main">☕ Новый гость кафе · ${chestDef.rarityLabel}</span>
+        <div class="chest-stage-visual">
+          <div class="chest-burst-aura"></div>
+          <img class="chest-reveal-sprite" src="${g.img}" alt="${escapeHtml(g.name)}" />
+        </div>
+        <h2 class="chest-reveal-title" id="chestModalTitle">${escapeHtml(g.name)}!</h2>
+        <p class="chest-reveal-sub">${escapeHtml(g.role)} · +${Math.round((g.tipBonus || 0) * 100)}% чаевых</p>
+        <p class="chest-reveal-desc">Теперь ${escapeHtml(g.name)} будет заглядывать в твою кафешку! Добери 50/50 ♥ дружбы, чтобы звать раз в сутки.</p>
+        <button type="button" class="btn-primary" id="closeChestRevealBtn">Ура, в Альбом гостей ✨</button>
+      `;
+    } else if (reward.kind === 'market') {
+      const m = reward.item;
+      chestModalInnerEl.innerHTML = `
+        <span class="chest-rarity-tag rarity-main">🧺 Новый продукт на Рынке · ${chestDef.rarityLabel}</span>
+        <div class="chest-stage-visual">
+          <div class="chest-burst-aura"></div>
+          <img class="chest-reveal-sprite" src="${m.img}" alt="${escapeHtml(m.name)}" />
+        </div>
+        <h2 class="chest-reveal-title" id="chestModalTitle">${escapeHtml(m.name)}!</h2>
+        <p class="chest-reveal-sub">Рынок · цена ${m.price} 🪙</p>
+        <p class="chest-reveal-desc">${escapeHtml(m.desc)} Теперь открыт для покупки на вкладке «Рынок»!</p>
+        <button type="button" class="btn-primary" id="closeChestRevealBtn">Открыть на Рынке ✨</button>
       `;
     } else if (reward.kind === 'dish') {
       const dish = reward.item;
@@ -10303,6 +10532,10 @@
     const cState = state.cats[catId];
     const zone = CAT_ZONE_IDS.includes(targetZone) ? targetZone : 'greenhouse';
     if (!cat || !cState) return false;
+    if (cState.permanent && (cState.sulking || (cState.trust || 0) < CAT_MAX_TRUST) && !options.silent) {
+      showToast(`😿 ${cat.name} пока грустит (${cState.trust || 0}/${CAT_MAX_TRUST} ♥) — добери сердечки, чтобы звать!`);
+      return false;
+    }
     // Calling a cat to another room by hand frees its reserved place
     const pin = getCatPinnedPlace(catId);
     if (pin && pin.zone !== zone && !options.silent) delete state.catPlacePins[pin.zone][pin.place];
@@ -10587,6 +10820,15 @@
     }
 
     const isGh = zoneId === 'greenhouse';
+    if (zoneId === 'study') {
+      const nowStudy = Date.now();
+      state.lastCleanedAt = nowStudy;
+      state.lastDustCoinDrainAt = 0;
+      state.lastDustFriendDrainAt = 0;
+      state.lastFriendHourDrainAt = 0;
+      state.lastCatHourDrainAt = 0;
+      state.windowsDusty = false;
+    }
     if (decorLayerEl) decorLayerEl.hidden = false;
     if (plantersLayerEl) plantersLayerEl.hidden = !isGh;
     if (choresLayerEl) choresLayerEl.hidden = true;
@@ -10635,9 +10877,56 @@
     return null;
   }
 
+  function isMarketItemUnlocked(itemId) {
+    const item = MARKET_ITEMS[itemId];
+    if (!item) return false;
+    return Boolean(item.starter || (Array.isArray(state.unlockedMarketItems) && state.unlockedMarketItems.includes(itemId)));
+  }
+
+  function isGuestUnlocked(guestId) {
+    if (!CAFE_GUESTS[guestId]) return false;
+    if (Array.isArray(state.unlockedGuests)) return state.unlockedGuests.includes(guestId);
+    return (state.level || 1) >= (CAFE_GUESTS[guestId].minLevel || 1);
+  }
+
+  function getPermanentHappyCatCount() {
+    return Object.keys(CATS).filter((id) => {
+      const c = state.cats?.[id];
+      return Boolean(c && c.permanent && !c.sulking && (c.trust || 0) >= CAT_MAX_TRUST);
+    }).length;
+  }
+
+  function getGuestFriendshipBonus(guestId) {
+    const fl = Math.max(0, Math.min(GUEST_MAX_FRIENDSHIP, Math.floor(Number(state.cafe?.friendship?.[guestId]) || 0)));
+    return fl * 0.01 + getPermanentHappyCatCount() * 0.005;
+  }
+
+  function buyMarketItem(itemId, qty = 1) {
+    const item = MARKET_ITEMS[itemId];
+    if (!item || !isMarketItemUnlocked(itemId)) return false;
+    if (isNightShiftMode()) {
+      showToast('Рынок закрыт на ночь — приходи утром!');
+      return false;
+    }
+    const total = item.price * qty;
+    if (state.coins < total) {
+      showToast(`Не хватает монет: нужно ${total} 🪙 (у тебя ${Math.floor(state.coins)} 🪙).`);
+      return false;
+    }
+    state.coins -= total;
+    state.basket[itemId] = (state.basket[itemId] || 0) + qty;
+    SFX.plant();
+    showToast(`🧺 Куплено на рынке: ${item.name} ×${qty} (−${total} 🪙).`);
+    renderHud();
+    if (state.currentZone === 'market') renderRoomScene('market');
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+    return true;
+  }
+
   function formatIngredientList(ing) {
     return Object.entries(ing).map(([pid, qty]) => {
-      const p = PLANTS[pid];
+      const p = PLANTS[pid] || MARKET_ITEMS[pid];
       const have = state.basket[pid] || 0;
       return `${p ? p.name : pid} ${have}/${qty}`;
     }).join(' + ');
@@ -10645,13 +10934,14 @@
 
   function isRecipeUnlocked(recipe) {
     if (!recipe) return false;
-    const okMain = recipe.ingredients && Object.keys(recipe.ingredients).every((pid) => isPlantUnlocked(pid));
-    const okAlt = recipe.altIngredients && Object.keys(recipe.altIngredients).every((pid) => isPlantUnlocked(pid));
+    const hasIng = (pid) => Boolean(PLANTS[pid] ? isPlantUnlocked(pid) : isMarketItemUnlocked(pid));
+    const okMain = recipe.ingredients && Object.keys(recipe.ingredients).every(hasIng);
+    const okAlt = recipe.altIngredients && Object.keys(recipe.altIngredients).every(hasIng);
     return Boolean(okMain || okAlt);
   }
 
   function getUnlockedGuests() {
-    return Object.values(CAFE_GUESTS).filter((g) => (state.level || 1) >= (g.minLevel || 1));
+    return Object.values(CAFE_GUESTS).filter((g) => isGuestUnlocked(g.id));
   }
 
   // Guests who have never been served come first more often, and nobody comes twice in a row
@@ -11633,7 +11923,7 @@
     // Strictly NO stacking: if a gift is already waiting for pickup, do NOT spawn a new one!
     if (cg.pending) return false;
 
-    const presentCats = Object.values(CATS).filter((c) => isCatUnlocked(c.id) && isCatPresent(c.id, now) && !state.cats[c.id]?.sulking);
+    const presentCats = Object.values(CATS).filter((c) => isCatUnlocked(c.id) && isCatPresent(c.id, now) && !state.cats[c.id]?.sulking && (state.cats[c.id]?.trust || 0) >= CAT_MAX_TRUST);
     if (presentCats.length === 0) return false;
 
     // First-time init: schedule first gift in ~20-40 min (or if never set and player already has permanent cats, within 2 min so it feels alive!)
@@ -11652,9 +11942,10 @@
       return false;
     }
 
-    // Prefer permanent cats as gift-bringers, fallback to any present cat
-    const permPresent = presentCats.filter((c) => state.cats[c.id]?.permanent);
-    const pool = permPresent.length > 0 ? permPresent : presentCats;
+    // Strictly only full-trust (100/100) permanent cats bring puzzles and gifts
+    const permPresent = presentCats.filter((c) => state.cats[c.id]?.permanent && (state.cats[c.id]?.trust || 0) >= CAT_MAX_TRUST);
+    if (permPresent.length === 0) return false;
+    const pool = permPresent;
     const carrier = pool[Math.floor(Math.random() * pool.length)];
 
     // Bring daily puzzle piece once per day (priority if available and random roll or first gift of day)
@@ -11898,7 +12189,7 @@
       const friendLvl = state.cafe.friendship[guest.id] || 0;
       const catTheme = getTodayCafeTheme(now);
       const catDayMult = 1 + (catTheme.catBonus || 0);
-      const tip = Math.round(16 * (1 + Math.min(5, friendLvl) * 0.1 + (guest.tipBonus || 0)) * getCafeTipMultiplier() * getQuizCoinMultiplier() * catDayMult);
+      const tip = Math.round(16 * (1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0)) * getCafeTipMultiplier() * getQuizCoinMultiplier() * catDayMult);
       seat.phase = 'eating';
       seat.progress = 0.01;
       seat.payout = tip;
@@ -11946,7 +12237,7 @@
     const mpMult = servedMasterpiece ? 1.50 : 1.0;
 
     const friendLvl = state.cafe.friendship[guest.id] || 0;
-    const friendMult = 1 + Math.min(5, friendLvl) * 0.12 + (guest.tipBonus || 0);
+    const friendMult = 1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0);
     const vaseMult = getCafeTipMultiplier();
     const perks = getLevelPerks(state.level);
     const quizMult = getQuizCoinMultiplier();
@@ -11974,6 +12265,53 @@
     checkAutoSleepSession();
   }
 
+  function inviteGuestToCafe(guestId) {
+    const guest = CAFE_GUESTS[guestId];
+    if (!guest || !isGuestUnlocked(guestId)) return;
+    const fl = state.cafe?.friendship?.[guestId] || 0;
+    if (fl < GUEST_MAX_FRIENDSHIP) {
+      showToast(`Нужна полная дружба ${GUEST_MAX_FRIENDSHIP}/${GUEST_MAX_FRIENDSHIP} ♥, чтобы позвать ${guest.name} (сейчас ${fl}/${GUEST_MAX_FRIENDSHIP}).`);
+      return;
+    }
+    const today = getLocalDayKey();
+    if (!state.cafe.invitedDayByGuest || typeof state.cafe.invitedDayByGuest !== 'object') state.cafe.invitedDayByGuest = {};
+    if (state.cafe.invitedDayByGuest[guestId] === today) {
+      showToast(`${guest.name} уже приходил${guest.female ? 'а' : ''} по приглашению сегодня — можно снова после 00:00.`);
+      return;
+    }
+    if (isNightShiftMode()) {
+      showToast('Ночью кафешка закрыта — позови гостя с рассветом!');
+      return;
+    }
+    const tableCount = ensureCafeSeatsSynced();
+    if ((state.cafe.seats || []).some((s) => s && s.guestId === guestId)) {
+      showToast(`${guest.name} уже сидит в кафешке!`);
+      return;
+    }
+    const freeIdx = state.cafe.seats.findIndex((s, idx) => idx < tableCount && !s);
+    if (freeIdx === -1) {
+      showToast('Все столики заняты — освободи место в кафешке и позови снова!');
+      return;
+    }
+    const availDishes = getAvailableDishIdsForGuests();
+    const favAvail = (guest.favDishes || []).filter((id) => availDishes.includes(id));
+    const pool = favAvail.length > 0 ? favAvail : availDishes;
+    if (pool.length === 0) {
+      showToast('Пока нет доступных блюд для заказа — загляни на Кухню.');
+      return;
+    }
+    const orderId = pool[Math.floor(Math.random() * pool.length)];
+    state.cafe.seats[freeIdx] = { guestId, orderKind: 'dish', orderId, phase: 'ordering', progress: 0, payout: 0, eatSec: 0 };
+    state.cafe.seatCooldowns[freeIdx] = 0;
+    state.cafe.invitedDayByGuest[guestId] = today;
+    SFX.sunburst();
+    showToast(`💌 ${guest.name} принял${guest.female ? 'а' : ''} приглашение и уже ждёт за столиком в кафе!`);
+    if (state.currentZone === 'cafe') renderRoomScene('cafe');
+    renderHud();
+    renderDrawerContent();
+    saveState();
+  }
+
   function collectCafeSeat(seatIdx) {
     if (!requireActiveSession('забрать чаевые в кафе')) return;
     const seat = state.cafe.seats[seatIdx];
@@ -11983,7 +12321,7 @@
     state.coins += payout;
     addEarnedCoinsStat(payout);
     if (guest) {
-      state.cafe.friendship[guest.id] = Math.min(5, (state.cafe.friendship[guest.id] || 0) + 1);
+      state.cafe.friendship[guest.id] = Math.min(GUEST_MAX_FRIENDSHIP, (state.cafe.friendship[guest.id] || 0) + 1);
     }
     state.cafe.totalServed = (state.cafe.totalServed || 0) + 1;
     advanceWeeklyGoal('wk_cafe', 1);
@@ -11996,7 +12334,7 @@
     state.cafe.seatCooldowns[seatIdx] = Date.now() + waitMs;
 
     const quote = guest ? guest.quotes[Math.floor(Math.random() * guest.quotes.length)] : 'Было невероятно вкусно!';
-    showToast(`☕ ${guest?.name || 'Гость'}: «${quote}» (+${payout} 🪙, дружба ♥ ${state.cafe.friendship[guest?.id] || 1}/5)`);
+    showToast(`☕ ${guest?.name || 'Гость'}: «${quote}» (+${payout} 🪙, дружба ♥ ${state.cafe.friendship[guest?.id] || 1}/${GUEST_MAX_FRIENDSHIP})`);
     spawnFx(seatIdx === 0 ? 66 : 84, 40, `+${payout} 🪙 · ♥`);
 
     state.cafe.seats[seatIdx] = null;
@@ -12021,11 +12359,11 @@
     }
     state.bouquets[cust.bouquetId] -= 1;
     const friendLvl = state.cafe.friendship[guest.id] || 0;
-    const mult = 1 + Math.min(5, friendLvl) * 0.12 + (guest.tipBonus || 0) + getLevelPerks(state.level).coinBonus;
+    const mult = 1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0) + getLevelPerks(state.level).coinBonus;
     const payout = Math.round(info.baseCoins * 1.28 * mult * getQuizCoinMultiplier());
 
     state.coins += payout;
-    state.cafe.friendship[guest.id] = Math.min(5, friendLvl + 1);
+    state.cafe.friendship[guest.id] = Math.min(GUEST_MAX_FRIENDSHIP, friendLvl + 1);
     state.bouquetShop.totalSold = (state.bouquetShop.totalSold || 0) + 1;
     addXp(info.xp + 14);
     SFX.sunburst();
@@ -12071,6 +12409,88 @@
     const zone = zoneOverride || getPreviewRoom();
     if (zone === 'greenhouse') return;
     const speed = getGrowthSpeedMultiplier();
+
+    if (zone === 'market') {
+      const panel = document.createElement('div');
+      panel.className = 'market-scene-overlay';
+      if (isNightShiftMode()) {
+        panel.innerHTML = `
+          <div class="cafe-empty-sign night-closed-sign">
+            <strong>Рынок закрыт на ночь</strong>
+            <span>Лавки откроются с рассветом — можно вернуться за мясом, рыбой, молочкой и яйцами утром.</span>
+            <button type="button" class="btn-soft small night-reopen-btn">Открыть с рассветом</button>
+          </div>
+        `;
+        panel.querySelector('.night-reopen-btn').addEventListener('click', () => selectGlobalLight('home:morning'));
+        roomLayerEl.appendChild(panel);
+        return;
+      }
+      const groups = [
+        { key: 'meat', title: 'Мясо' },
+        { key: 'fish', title: 'Рыба и морепродукты' },
+        { key: 'dairy', title: 'Молочные продукты' },
+        { key: 'eggs', title: 'Яйца' }
+      ];
+      panel.innerHTML = `
+        <div class="market-board-card">
+          <div class="market-board-head">
+            <div>
+              <strong>🧺 Деревенский рынок</strong>
+              <span>Свежие продукты для блюд и кошачьих лакомств · попадают сразу в корзинку</span>
+            </div>
+            <span class="mini-badge">🪙 ${Math.floor(state.coins)}</span>
+          </div>
+          <div class="market-groups-grid">
+            ${groups.map((grp) => {
+              const items = Object.values(MARKET_ITEMS).filter((m) => m.group === grp.key);
+              return `
+                <section class="market-group">
+                  <h4>${grp.title}</h4>
+                  <div class="market-items-list">
+                    ${items.map((m) => {
+                      const unlocked = isMarketItemUnlocked(m.id);
+                      const stock = state.basket?.[m.id] || 0;
+                      if (!unlocked) {
+                        return `
+                          <div class="market-item-row is-locked">
+                            <div class="market-item-thumb"><img src="${m.img}" alt="" /></div>
+                            <div class="market-item-info">
+                              <strong>🔒 Секретный продукт</strong>
+                              <span>Откроется из Волшебного сундука (5%)</span>
+                            </div>
+                          </div>
+                        `;
+                      }
+                      return `
+                        <div class="market-item-row">
+                          <div class="market-item-thumb"><img src="${m.img}" alt="${escapeHtml(m.name)}" /></div>
+                          <div class="market-item-info">
+                            <strong>${escapeHtml(m.name)}</strong>
+                            <span>В запасе: <b>${stock}</b> · ${m.price} 🪙/шт.</span>
+                          </div>
+                          <div class="market-item-actions">
+                            <button type="button" class="btn-soft small" data-mkt-buy="${m.id}" data-mkt-qty="1" ${state.coins >= m.price ? '' : 'disabled'}>×1</button>
+                            <button type="button" class="btn-soft small" data-mkt-buy="${m.id}" data-mkt-qty="3" ${state.coins >= m.price * 3 ? '' : 'disabled'}>×3</button>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </section>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      panel.querySelectorAll('[data-mkt-buy]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          buyMarketItem(btn.dataset.mktBuy, Number(btn.dataset.mktQty) || 1);
+        });
+      });
+      roomLayerEl.appendChild(panel);
+      return;
+    }
 
     if (zone === 'ogorod') {
       if (!Array.isArray(state.gardenBeds)) {
@@ -12178,7 +12598,7 @@
         const guest = CAFE_GUESTS[cust.guestId];
         const info = getOrderItemInfo('bouquet', cust.bouquetId);
         const fl = state.cafe.friendship[guest.id] || 0;
-        const estPay = Math.round(info.baseCoins * 1.28 * (1 + Math.min(5, fl) * 0.12 + (guest.tipBonus || 0) + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier());
+        const estPay = Math.round(info.baseCoins * 1.28 * (1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0) + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier());
         const hasB = info.have > 0;
         const wrap = document.createElement('div');
         wrap.className = 'cafe-guest-spot bouquet-standing-guest';
@@ -12200,7 +12620,7 @@
             <div class="standing-guest-shadow" aria-hidden="true"></div>
             <img class="cafe-guest-sprite standing-guest-sprite" src="${guest.fullImg || guest.img}" alt="${guest.name}" draggable="false" />
           </div>
-          <div class="cafe-guest-name">${guest.name} · ♥ ${fl}/5</div>
+          <div class="cafe-guest-name">${guest.name} · ♥ ${fl}/${GUEST_MAX_FRIENDSHIP}</div>
         `;
         wrap.querySelector('[data-bq-act]').addEventListener('click', (e) => {
           e.stopPropagation();
@@ -12579,7 +12999,7 @@
                 <div class="cafe-order-reward">Осталось ${formatGrowTime(remSec)} · +${seat.payout} 🪙</div>
               </div>
               <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
-              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/${GUEST_MAX_FRIENDSHIP}</div>
             `;
             wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
               showToast(`🐾 ${guest.name} умиляется и гладит ${catName} — скоро оставит чаевые (+${seat.payout} 🪙)!`);
@@ -12593,7 +13013,7 @@
                 <button type="button" class="btn-soft small chest-open-btn" data-guest-act="collect">🪙 Забрать чаевые</button>
               </div>
               <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
-              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/${GUEST_MAX_FRIENDSHIP}</div>
             `;
             wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
               e.stopPropagation();
@@ -12601,7 +13021,7 @@
             });
             wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => collectCafeSeat(idx));
           } else {
-            const estTip = Math.round(16 * (1 + Math.min(5, friendLvl) * 0.1 + (guest.tipBonus || 0)) * getCafeTipMultiplier() * getQuizCoinMultiplier());
+            const estTip = Math.round(16 * (1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0)) * getCafeTipMultiplier() * getQuizCoinMultiplier());
             wrap.classList.add('guest-action-ready');
             wrap.innerHTML = `
               <div class="cafe-order-bubble ready-order">
@@ -12610,7 +13030,7 @@
                 <button type="button" class="btn-soft small chest-open-btn" data-guest-act="cat">🐾 Позвать ${catName} (+${estTip} 🪙)</button>
               </div>
               <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
-              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/${GUEST_MAX_FRIENDSHIP}</div>
             `;
             wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
               e.stopPropagation();
@@ -12629,7 +13049,7 @@
                 <div class="cafe-order-reward">Осталось ${formatGrowTime(remSec)} · +${seat.payout} 🪙</div>
               </div>
               <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
-              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/${GUEST_MAX_FRIENDSHIP}</div>
             `;
             wrap.querySelector('.cafe-guest-sprite').addEventListener('click', () => {
               const q = guest.quotes[Math.floor(Math.random() * guest.quotes.length)];
@@ -12644,7 +13064,7 @@
                 <button type="button" class="btn-soft small chest-open-btn" data-guest-act="collect">🪙 Забрать чаевые</button>
               </div>
               <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
-              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/${GUEST_MAX_FRIENDSHIP}</div>
             `;
             wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
               e.stopPropagation();
@@ -12663,7 +13083,7 @@
                 : 1.0;
             const hasMpEst = getMasterpieceCount(seat.orderId) > 0;
             const mpMultEst = hasMpEst ? 1.50 : 1.0;
-            const estPayout = Math.round(info.baseCoins * 1.25 * (1 + Math.min(5, friendLvl) * 0.12 + (guest.tipBonus || 0)) * getCafeTipMultiplier() * (1 + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier() * dodMultEst * stMultEst * mpMultEst);
+            const estPayout = Math.round(info.baseCoins * 1.25 * (1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0)) * getCafeTipMultiplier() * (1 + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier() * dodMultEst * stMultEst * mpMultEst);
             const hasItem = info.have > 0;
             if (hasItem) wrap.classList.add('guest-action-ready');
             wrap.innerHTML = `
@@ -12677,7 +13097,7 @@
                 </button>
               </div>
               <img class="cafe-guest-sprite" src="${seatedSrc}" alt="${guest.name}" draggable="false" />
-              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/5</div>
+              <div class="cafe-guest-name">${guest.name} · ♥ ${friendLvl}/${GUEST_MAX_FRIENDSHIP}</div>
             `;
             wrap.querySelector('[data-guest-act]').addEventListener('click', (e) => {
               e.stopPropagation();
@@ -13292,7 +13712,9 @@
 
   function getCatArtRatio(catId, key) {
     const art = CAT_ART[catId] || {};
-    return art[key] || art[String(key).split('-').pop()] || art.sit || 1;
+    const base = art[key] || art[String(key).split('-').pop()] || art.sit || 1;
+    // Loaf pose fills its frame wider/closer; scale down so loafing solo/duo cats match seated proportions (e.g. Mochi & Bumble)
+    return /(^|-)loaf$/.test(String(key)) ? base * 0.76 : base;
   }
 
   function catBrought(name) {
@@ -13711,12 +14133,8 @@
     if (duoSide) bubble.dataset.duoSide = duoSide;
     const namePrefix = duoSide ? `${cat.name}: ` : '';
     if (cState.sulking) {
-      bubble.textContent = `${namePrefix}Фырк… меня 48ч не гладили! Дай вкусняшку в «🐱 Коты», и я сразу растаю…`;
-      spotEl.appendChild(bubble);
-      setTimeout(() => bubble.remove(), 3800);
-      return;
-    }
-    if (spotEl.classList.contains('cat-sleeping')) {
+      bubble.textContent = `${namePrefix}Мр-р… я всё ещё грущу (${cState.trust || 0}/${CAT_MAX_TRUST} ♥), погладь меня или дай лакомство с кухни…`;
+    } else if (spotEl.classList.contains('cat-sleeping')) {
       const sleepyQuotes = [
         'Мррр… з-з-з… тихонько мурчит сквозь сон 🌙',
         'Сквозь сон потягивает лапки и улыбается… 💤',
@@ -13736,46 +14154,51 @@
     if (now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS) {
       cState.lastPetAt = now;
       state.lastCatCareAt = now;
-      const trustGain = 4 + state.upgrades.cozyCushions;
-      const isCatThemeDay = getTodayCafeTheme(now).id === 'cat_day';
-      const catDayExtraCoin = isCatThemeDay ? 1 : 0;
-      const bonusCoins = (cState.permanent
-        ? 3
-        : Math.round((4 + state.upgrades.cozyCushions * 2) * getQuizCoinMultiplier())) + catDayExtraCoin;
-      state.coins += bonusCoins;
-      addEarnedCoinsStat(bonusCoins);
       const petStats = ensureStateStats();
       petStats.catCareActions = (petStats.catCareActions || 0) + 1;
       advanceWeeklyGoal('wk_cats', 1);
       advanceDailyTask('pet');
       let sunGift = 0;
-      if (cState.trust < CAT_MAX_TRUST) {
-        cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + trustGain);
-        if (cState.trust >= CAT_MAX_TRUST && !cState.permanent) {
+      let bonusCoins = 0;
+      const wasBelowMax = (cState.trust || 0) < CAT_MAX_TRUST;
+      if (wasBelowMax) {
+        // Any untamed or sulking cat gets strictly +1 ♥ per pet (no sun/coins until 100/100!)
+        cState.trust = Math.min(CAT_MAX_TRUST, (cState.trust || 0) + 1);
+        if (cState.trust >= CAT_MAX_TRUST) {
+          const wasPerm = Boolean(cState.permanent);
           cState.permanent = true;
-          showToast(`💖 ${cat.name} полностью доверяет тебе и остал${cat.female ? 'ась' : 'ся'} жить в оранжерее навсегда!`);
-          enqueueCatTamedCelebration(cat.id);
+          cState.sulking = false;
+          if (!wasPerm) {
+            showToast(`💖 ${cat.name} полностью доверяет тебе (100/100 ♥) и остал${cat.female ? 'ась' : 'ся'} жить в оранжерее навсегда!`);
+            enqueueCatTamedCelebration(cat.id);
+          } else {
+            showToast(`💖 ${cat.name} снова счастлив${cat.female ? 'а' : ''} (100/100 ♥) и вернул${cat.female ? 'ась' : 'ся'} в строй!`);
+          }
         }
-      } else if (cState.permanent) {
-        // Permanent cats (100/100 trust): reward petting with exact +3 coins & +1 sunlight!
+      } else {
+        // Full 100/100 permanent cat: no extra hearts — exact +1 sunlight & +1 coin!
         sunGift = 1;
+        bonusCoins = 1;
         state.sunlight = (state.sunlight || 0) + sunGift;
+        state.coins += bonusCoins;
+        addEarnedCoinsStat(bonusCoins);
       }
       addXp(8);
       const duoIds = [spotEl.dataset.catId, spotEl.dataset.duoMate].filter(Boolean);
       const stillReady = duoIds.some((id) => {
         const st = state.cats[id];
-        return st && !st.sulking && now - (st.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
+        return st && now - (st.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
       });
       if (!stillReady) spotEl.classList.remove('has-gift');
       spawnFx(
         fxLeftPct,
         fxTopPct,
-        sunGift > 0
-          ? `${namePrefix}+${bonusCoins} 🪙 · +${sunGift} ☀️ · 💖`
-          : `${namePrefix}♥ +${trustGain} доверия · +${bonusCoins} 🪙`
+        wasBelowMax
+          ? `${namePrefix}+1 ♥ (${cState.trust}/${CAT_MAX_TRUST})`
+          : `${namePrefix}+${sunGift} ☀️ · +${bonusCoins} 🪙 · 💖`
       );
       renderHud();
+      renderCats();
       renderZoneTabs();
       checkAchievementToast();
       if (activeDrawer === 'cats' || activeDrawer === 'album') renderDrawerContent();
@@ -13813,7 +14236,7 @@
     const cState = state.cats[catId];
     if (!cat || !tr || !cState) return;
     const now = Date.now();
-    if (!cState.sulking && now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
+    if (now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
       const waitMin = Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - cState.lastTreatAt)) / 60000);
       showToast(`${cat.name} пока сыт${cat.female ? 'а' : ''} — угости через ${waitMin} мин.`);
       return;
@@ -13829,20 +14252,21 @@
     const hStats = ensureStateStats();
     hStats.catCareActions = (hStats.catCareActions || 0) + 1;
     const wasSulking = Boolean(cState.sulking);
-    cState.sulking = false;
-    const isFav = Array.isArray(tr.favCats) && tr.favCats.includes(catId);
-    const trustGain = isFav ? 20 : 14;
+    const trustGain = 16;
     const wasPresent = isCatPresent(catId, now);
     const wasPermanent = Boolean(cState.permanent);
     if (cState.trust < CAT_MAX_TRUST) {
       cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + trustGain);
-      if (cState.trust >= CAT_MAX_TRUST) cState.permanent = true;
+      if (cState.trust >= CAT_MAX_TRUST) {
+        cState.permanent = true;
+        cState.sulking = false;
+      }
     }
-    const stayMinutes = (isFav ? 75 : 55) + state.upgrades.cozyCushions * 10;
+    const stayMinutes = 60 + state.upgrades.cozyCushions * 10;
     cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
-    summonCatToRoom(catId, state.currentZone, { silent: true });
+    if (!cState.sulking) summonCatToRoom(catId, state.currentZone, { silent: true });
     openTreatCatId = null;
-    addXp(isFav ? 24 : 18);
+    addXp(20);
     SFX.sunburst();
     if (window.ConservatoryMusic && state.musicOn) {
       if (!wasPresent && typeof window.ConservatoryMusic.playCatArrival === 'function') {
@@ -13851,13 +14275,13 @@
         window.ConservatoryMusic.playCozyPurr(true);
       }
     }
-    if (wasSulking) {
-      showToast(`🎄💖 ${cat.name} растаял${cat.female ? 'а' : ''} от новогоднего угощения «${tr.name}»!`);
+    if (wasSulking && !cState.sulking) {
+      showToast(`🎄💖 ${cat.name} полностью простил${cat.female ? 'а' : ''} обиду (100/100 ♥) и снова дарит бонусы!`);
     } else if (cState.permanent && !wasPermanent) {
       showToast(`🎄💖 ${cat.name} в восторге от «${tr.name}» и теперь живёт с тобой навсегда!`);
       enqueueCatTamedCelebration(cat.id);
     } else {
-      showToast(`🎄 ${cat.name} в восторге от новогоднего угощения «${tr.name}»! (+${trustGain} ♥ доверия, ${cState.trust}/${CAT_MAX_TRUST})`);
+      showToast(`🎄 ${cat.name} с удовольствием съел${cat.female ? 'а' : ''} «${tr.name}»! (+${trustGain} ♥, ${cState.trust}/${CAT_MAX_TRUST})`);
     }
     renderHud();
     renderCats();
@@ -13867,39 +14291,56 @@
     saveState();
   }
 
-  function feedCatWithGourmetTreat(catId) {
+  function getCatTreatTrustGain(recipe) {
+    if (!recipe) return 10;
+    if (Number.isFinite(recipe.catTrust)) return recipe.catTrust;
+    // Scale by cooking time + ingredient difficulty (market price / plant grow time)
+    const cookMin = (recipe.cookSec || 1200) / 60;
+    const ingScore = Object.entries(recipe.ingredients || {}).reduce((acc, [id, qty]) => {
+      if (MARKET_ITEMS[id]) return acc + (MARKET_ITEMS[id].price / 10) * qty;
+      if (PLANTS[id]) return acc + ((PLANTS[id].growSec || 600) / 600) * qty;
+      return acc + qty;
+    }, 0);
+    return Math.max(8, Math.min(40, Math.round(cookMin * 0.35 + ingScore * 1.4)));
+  }
+
+  function feedCatWithGourmetTreat(catId, recipeId = 'catTreat') {
     const cat = CATS[catId];
     const cState = state.cats[catId];
-    if (!cat || !cState) return;
+    const recipe = KITCHEN_RECIPES[recipeId];
+    if (!cat || !cState || !recipe || !recipe.forCats) return;
     const now = Date.now();
-    if (!cState.sulking && now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
+    if (now - (cState.lastTreatAt || 0) < CAT_TREAT_COOLDOWN_MS) {
       const waitMin = Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - cState.lastTreatAt)) / 60000);
       showToast(`${cat.name} пока сыт${cat.female ? 'а' : ''} — угости через ${waitMin} мин.`);
       return;
     }
-    if ((state.dishes?.catTreat || 0) <= 0) {
-      showToast('Испеки «Сливочное печенье для котов» на 🍲 Кухне!');
+    if ((state.dishes?.[recipeId] || 0) <= 0) {
+      showToast(`Приготовь «${recipe.name}» на 🍲 Кухне!`);
       return;
     }
-    state.dishes.catTreat -= 1;
+    const trustGain = getCatTreatTrustGain(recipe);
+    state.dishes[recipeId] -= 1;
     cState.lastTreatAt = now;
     advanceDailyTask('feed');
     state.lastCatCareAt = now;
     const gourmetStats = ensureStateStats();
     gourmetStats.catCareActions = (gourmetStats.catCareActions || 0) + 1;
     const wasSulking = Boolean(cState.sulking);
-    cState.sulking = false;
     const wasPresent = isCatPresent(catId, now);
     const wasPermanent = cState.permanent;
     if (cState.trust < CAT_MAX_TRUST) {
-      cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + 18);
-      if (cState.trust >= CAT_MAX_TRUST) cState.permanent = true;
+      cState.trust = Math.min(CAT_MAX_TRUST, cState.trust + trustGain);
+      if (cState.trust >= CAT_MAX_TRUST) {
+        cState.permanent = true;
+        cState.sulking = false;
+      }
     }
     const stayMinutes = 60 + state.upgrades.cozyCushions * 10;
     cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
-    summonCatToRoom(catId, state.currentZone, { silent: true });
+    if (!cState.sulking) summonCatToRoom(catId, state.currentZone, { silent: true });
     openTreatCatId = null;
-    addXp(18);
+    addXp(Math.max(16, Math.round(trustGain * 1.1)));
     SFX.sunburst();
     if (window.ConservatoryMusic && state.musicOn) {
       if (!wasPresent && typeof window.ConservatoryMusic.playCatArrival === 'function') {
@@ -13908,13 +14349,13 @@
         window.ConservatoryMusic.playCozyPurr(true);
       }
     }
-    if (wasSulking) {
-      showToast(`💖 ${cat.name} растаял${cat.female ? 'а' : ''} от печенья, простил${cat.female ? 'а' : ''} обиду и снова мурчит рядом!`);
+    if (wasSulking && !cState.sulking) {
+      showToast(`💖 ${cat.name} полностью простил${cat.female ? 'а' : ''} обиду (100/100 ♥) и снова мурчит рядом!`);
     } else if (cState.permanent && !wasPermanent) {
-      showToast(`💖 ${cat.name} в восторге от печенья с кухни и теперь живёт во всех твоих комнатах навсегда!`);
+      showToast(`💖 ${cat.name} в восторге от «${recipe.name}» и теперь живёт во всех твоих комнатах навсегда!`);
       enqueueCatTamedCelebration(cat.id);
     } else {
-      showToast(`🐱 ${cat.name} в полном восторге от печенья с кухни! (+18 ♥ доверия, ${cState.trust}/${CAT_MAX_TRUST})`);
+      showToast(`🐱 ${cat.name} слопал${cat.female ? 'а' : ''} «${recipe.name}»! (+${trustGain} ♥, ${cState.trust}/${CAT_MAX_TRUST})`);
     }
     renderHud();
     renderCats();
@@ -15149,8 +15590,8 @@
         const treatWaitMin = treatReady ? 0 : Math.ceil((CAT_TREAT_COOLDOWN_MS - (now - (cState.lastTreatAt || 0))) / 60000);
         const filledHearts = Math.floor((cState.trust || 0) / 10);
         const hearts = `${'♥'.repeat(filledHearts)}<span class="hearts-empty">${'♥'.repeat(10 - filledHearts)}</span>`;
-        const isSulking = Boolean(cState.permanent && cState.sulking);
-        const isPickerOpen = openTreatCatId === cat.id && (isSulking || (treatReady && !cState.permanent));
+        const isSulking = Boolean(cState.permanent && (cState.sulking || (cState.trust || 0) < CAT_MAX_TRUST));
+        const isPickerOpen = openTreatCatId === cat.id && treatReady && (isSulking || !cState.permanent);
 
         const curAccId = state.catAccessories?.[cat.id] || null;
         const ownedIdsForCat = getCatOwnedAccessories(cat.id);
@@ -15198,26 +15639,26 @@
               </div>
               <div class="hearts-row" title="Доверие (${cState.trust || 0}/100)">${hearts}</div>
               <div class="item-desc">
-                ${isSulking ? '😿 Не видел тебя 48ч и обиделся (грустит — дай любую вкусняшку!)' : `${cat.title} · 🐾 привлекает гостей в кафешку`}
+                ${isSulking ? `😿 Грустит (${cState.trust || 0}/${CAT_MAX_TRUST} ♥) — добери до 100/100 лакомствами с кухни или глажкой!` : `${cat.title} · 🐾 привлекает гостей в кафешку`}
               </div>
               <div class="item-desc">
                 ${cState.permanent
                   ? (isInGarden
-                      ? `<span class="cat-room-chip garden-chip">🌿 Отдыхает в саду</span> · бонусы идут!`
-                      : `<span class="cat-room-chip">📍 Сейчас в: ${zoneObj.icon} ${zoneObj.name}</span> · ${isSulking ? 'ждёт вкусняшку' : '🏡 живёт навсегда'}`)
+                      ? `<span class="cat-room-chip garden-chip">🌿 Отдыхает в саду</span> · ${isSulking ? 'ждёт 100/100 ♥' : '+0.5% к чаевым!'}`
+                      : `<span class="cat-room-chip">📍 Сейчас в: ${zoneObj ? `${zoneObj.icon} ${zoneObj.name}` : '🌿 Оранжерея'}</span> · ${isSulking ? 'приходит часто, но грустит до 100/100 ♥' : '🏡 живёт навсегда (+0.5% к чаевым)'}`)
                   : present
-                    ? `<span class="cat-room-chip">📍 В: ${zoneObj ? `${zoneObj.icon} ${zoneObj.name}` : '🌿 Оранжерея'}</span> · ещё ${formatDuration(cState.presentUntil - now)} · ❤️ ${favLabel}`
-                    : `❤️ Любимое: ${favLabel}`}
+                    ? `<span class="cat-room-chip">📍 В: ${zoneObj ? `${zoneObj.icon} ${zoneObj.name}` : '🌿 Оранжерея'}</span> · ещё ${formatDuration(cState.presentUntil - now)}`
+                    : `Готовь лакомства для котиков на 🍲 Кухне!`}
               </div>
               ${catAccBarHtml}
               ${cState.permanent ? `
                 <div class="item-actions">
                   ${isSulking ? `
-                    <button type="button" class="btn-soft small chest-open-btn" data-action="toggle-treat">
-                      ${isPickerOpen ? '✕ Закрыть выбор' : '🍪 Помириться вкусняшкой'}
+                    <button type="button" class="btn-soft small chest-open-btn" data-action="toggle-treat" ${treatReady ? '' : 'disabled'}>
+                      ${treatReady ? (isPickerOpen ? '✕ Закрыть выбор' : '🍪 Угостить (вернуть ♥)') : `Сыт${cat.female ? 'а' : ''} · ${treatWaitMin}м`}
                     </button>
                   ` : ''}
-                  ${catRoom !== state.currentZone ? `
+                  ${!isSulking && catRoom !== state.currentZone ? `
                     <button type="button" class="btn-soft small" data-action="summon-here">
                       🐾 Позвать в ${curZoneObj.icon} ${curZoneObj.name}
                     </button>
@@ -15313,88 +15754,58 @@
         if (pickerEl) {
           const head = document.createElement('div');
           head.className = 'treat-picker-head';
-          head.textContent = `Выбери угощение (печенье с кухни или ${CAT_TREAT_COST_QTY} шт. из корзинки):`;
+          head.textContent = 'Выбери приготовленное лакомство с Кухни:';
           pickerEl.appendChild(head);
 
-          // 0. Show leftover holiday treat ONLY if player already owns it in inventory (no buying!)
-          const favNyTreat = getFavoriteHolidayTreatForCat(cat.id);
+          // Show leftover holiday treats ONLY if owned in inventory
           let shownAny = false;
-          const nyOwnedQty = favNyTreat ? Math.max(0, Math.floor(Number(state.holidayTreats?.[favNyTreat.id]) || 0)) : 0;
-          if (favNyTreat && nyOwnedQty > 0) {
+          Object.values(NEW_YEAR_CAT_TREATS || []).forEach((tr) => {
+            const nyOwnedQty = Math.max(0, Math.floor(Number(state.holidayTreats?.[tr.id]) || 0));
+            if (nyOwnedQty <= 0) return;
             shownAny = true;
             const nyBtn = document.createElement('button');
             nyBtn.type = 'button';
             nyBtn.className = 'treat-option is-fav';
             nyBtn.innerHTML = `
-              <img src="${favNyTreat.img}" alt="${escapeHtml(favNyTreat.name)}" />
+              <img src="${tr.img}" alt="${escapeHtml(tr.name)}" />
               <div class="treat-option-info">
-                <strong>${escapeHtml(favNyTreat.name)} <span class="treat-fav-badge">🎁 В запасе</span></strong>
-                <span>В инвентаре: ${nyOwnedQty} шт. · гостит 75м</span>
+                <strong>${escapeHtml(tr.name)} <span class="treat-fav-badge">🎁 В запасе</span></strong>
+                <span>В инвентаре: ${nyOwnedQty} шт. · гостит 60м</span>
               </div>
-              <span class="treat-trust-pill">+20 ♥</span>
+              <span class="treat-trust-pill">+16 ♥</span>
             `;
-            nyBtn.addEventListener('click', () => feedCatWithHolidayTreat(cat.id, favNyTreat.id, false));
+            nyBtn.addEventListener('click', () => feedCatWithHolidayTreat(cat.id, tr.id, false));
             pickerEl.appendChild(nyBtn);
-          }
+          });
 
-          // Special Gourmet Cat Treat from Kitchen (only if owned!)
-          const catTreatCount = state.dishes?.catTreat || 0;
-          if (catTreatCount > 0) {
+          // Cooked cat treats (KITCHEN_RECIPES with forCats: true)
+          const ownedCatTreats = Object.values(KITCHEN_RECIPES)
+            .filter((r) => r.forCats && (state.dishes?.[r.id] || 0) > 0)
+            .sort((a, b) => getCatTreatTrustGain(b) - getCatTreatTrustGain(a));
+
+          ownedCatTreats.forEach((rec) => {
             shownAny = true;
+            const cnt = state.dishes[rec.id] || 0;
+            const gain = getCatTreatTrustGain(rec);
             const treatOpt = document.createElement('button');
             treatOpt.type = 'button';
             treatOpt.className = 'treat-option is-fav';
             treatOpt.innerHTML = `
-              <img src="./assets/dish-cattreat.png?v=162" alt="Печенье для котов" />
+              <img src="${rec.img}" alt="${escapeHtml(rec.name)}" />
               <div class="treat-option-info">
-                <strong>Печенье с кухни <span class="treat-fav-badge">🍲 Супер-лакомство</span></strong>
-                <span>На кухне: ${catTreatCount} шт. · гостит 60м</span>
+                <strong>${escapeHtml(rec.name)} <span class="treat-fav-badge">🍲 С кухни</span></strong>
+                <span>Готово: ${cnt} шт. · гостит 60м</span>
               </div>
-              <span class="treat-trust-pill">+18 ♥</span>
+              <span class="treat-trust-pill">+${gain} ♥</span>
             `;
-            treatOpt.addEventListener('click', () => feedCatWithGourmetTreat(cat.id));
+            treatOpt.addEventListener('click', () => feedCatWithGourmetTreat(cat.id, rec.id));
             pickerEl.appendChild(treatOpt);
-          }
-
-          // Only plants currently in basket (> 0): favorite first, then enough-to-feed (>= 3) first, then grow time
-          const ownedPlants = Object.values(PLANTS)
-            .filter((p) => (state.basket[p.id] || 0) > 0)
-            .sort((a, b) => {
-              const aReady = (state.basket[a.id] || 0) >= CAT_TREAT_COST_QTY ? 1 : 0;
-              const bReady = (state.basket[b.id] || 0) >= CAT_TREAT_COST_QTY ? 1 : 0;
-              if (a.id === cat.favPlant && aReady) return -1;
-              if (b.id === cat.favPlant && bReady) return 1;
-              if (aReady !== bReady) return bReady - aReady;
-              if (a.id === cat.favPlant) return -1;
-              if (b.id === cat.favPlant) return 1;
-              return a.growSec - b.growSec;
-            });
-
-          ownedPlants.forEach((plant) => {
-            shownAny = true;
-            const count = state.basket[plant.id] || 0;
-            const eff = getTreatEffect(cat.id, plant.id);
-            const canGive = count >= CAT_TREAT_COST_QTY;
-            const opt = document.createElement('button');
-            opt.type = 'button';
-            opt.className = `treat-option ${eff.isFav ? 'is-fav' : ''}`;
-            opt.disabled = !canGive;
-            opt.innerHTML = `
-              <img src="${plant.img}" alt="${plant.name}" />
-              <div class="treat-option-info">
-                <strong>${plant.name}${eff.isFav ? ' <span class="treat-fav-badge">❤️ Любимое</span>' : ''}</strong>
-                <span>В корзинке: ${count}/${CAT_TREAT_COST_QTY} · рост ${Math.round(plant.growSec / 60)}м</span>
-              </div>
-              <span class="treat-trust-pill">+${eff.trust} ♥</span>
-            `;
-            opt.addEventListener('click', () => feedCat(cat.id, plant.id));
-            pickerEl.appendChild(opt);
           });
 
           if (!shownAny) {
             const emptyHint = document.createElement('div');
             emptyHint.className = 'treat-picker-head';
-            emptyHint.textContent = `В корзинке пока пусто — вырасти урожай в оранжерее (нужно ${CAT_TREAT_COST_QTY} шт.) или испеки печенье на кухне.`;
+            emptyHint.textContent = 'Лакомств пока нет — загляни на 🧺 Рынок за рыбой/молочкой и приготовь лакомство для котиков на 🍲 Кухне!';
             pickerEl.appendChild(emptyHint);
           }
         }
@@ -15502,33 +15913,25 @@
       }
 
       if (activeChestsTab === 'chests') {
-        const nextRotType = peekNextRotatingChest(0);
-        const forcedDishLeft = Math.max(0, Math.floor(Number(state.forcedDishChestsLeft) || 0));
-        const rotStripHtml = CHEST_ROTATION.map((t) => {
-          const c = CHESTS[t];
-          const isNext = t === nextRotType;
-          return `<span class="rot-pill rarity-${t}${isNext ? ' is-next' : ''}">${c.shortLabel}${isNext ? ' ★' : ''}</span>`;
-        }).join('<span class="rot-arrow">→</span>');
-
         const intro = document.createElement('div');
         intro.className = 'chest-next-hint';
-        const forcedNoteHtml = forcedDishLeft > 0
-          ? `<div class="chest-rot-sub">🍰 <strong>Приоритет рецептов:</strong> ${forcedDishLeft === 1 ? 'следующий 1 сундук будет Кулинарным' : `следующие ${forcedDishLeft} сундука будут Кулинарными`}, чтобы твои семена не лежали без дела — потом снова обычная очередь!</div>`
-          : `<div class="chest-rot-sub">Следующий за уровень, серию, заказ дня или учёбу: <strong>${CHESTS[nextRotType].name}</strong></div>`;
         intro.innerHTML = `
-          <div>В каждом сундуке: <strong>25%</strong> шанс главного приза (нового кота / рецепта / семени / декора) и <strong>75%</strong> — монеты, солнышки, поливы, баффы ×2 на 30 мин, заморозка или джекпот!</div>
-          <div class="chest-rot-strip">${rotStripHtml}</div>
-          ${forcedNoteHtml}
+          <div>Теперь в игре <strong>один Волшебный сундук</strong>! 6 редких пулов по <strong>5%</strong> (= <strong>30%</strong>) и <strong>70%</strong> честных обычных наград. Если редкий пул пуст — шанс идёт в обычные награды.</div>
           <details class="chest-odds-details">
             <summary>🎲 Посмотреть все шансы выпадения (100%)</summary>
             <div class="chest-odds-grid">
-              <span>🎁 Главный приз сундука</span><strong>25%</strong>
-              <span>🎵 Новая мелодия (когда все открыты: 💧 +5 поливов)</span><strong>11%</strong>
-              <span>🪙 50 монет / ☀️ 15 солнц</span><strong>по 10%</strong>
-              <span>🪙 150 монет / ☀️ 30 солнц</span><strong>по 5.5%</strong>
-              <span>🌱 Рост ×2 / 🪙 Монеты ×2 (30м)</span><strong>по 5%</strong>
-              <span>💧 +10 поливов</span><strong>5%</strong>
-              <span>🎁 Комбо (100🪙 + 25☀️ + 10💧)</span><strong>3%</strong>
+              <span>🌱 Новые семена</span><strong>5%</strong>
+              <span>🐱 Новый котик</span><strong>5%</strong>
+              <span>🎀 Новая мебель / украшение / одежда</span><strong>5%</strong>
+              <span>🍰 Новый рецепт (блюдо или кошачье лакомство)</span><strong>5%</strong>
+              <span>☕ Новый гость ИЛИ 🧺 рыночный ингредиент</span><strong>5%</strong>
+              <span>🎵 Новая мелодия</span><strong>5%</strong>
+              <span>🪙 50 монет / ☀️ 15 солнц</span><strong>по 9.5%</strong>
+              <span>💧 +5 поливов</span><strong>9%</strong>
+              <span>🪙 150 монет / ☀️ 30 солнц</span><strong>по 5%</strong>
+              <span>💧 +10 поливов</span><strong>4.8%</strong>
+              <span>🌱 Рост ×2 / 🪙 Монеты ×2 (30м)</span><strong>по 4.5%</strong>
+              <span>🎁 Комбо (100🪙 + 25☀️ + 10💧)</span><strong>3.2%</strong>
               <span>💧 +17 поливов</span><strong>2.8%</strong>
               <span>🪙 300 монет / ☀️ 60 солнц</span><strong>по 2.5%</strong>
               <span>🪙 500 монет / ☀️ 120 солнц</span><strong>по 1.5%</strong>
@@ -15547,7 +15950,7 @@
 
         const hChests = document.createElement('div');
         hChests.className = 'shop-section-title';
-        hChests.textContent = 'Твои 4 сундука';
+        hChests.textContent = 'Твой Волшебный сундук';
         drawerBodyEl.appendChild(hChests);
 
         CHEST_ROTATION.forEach((tier) => {
@@ -16870,27 +17273,43 @@
 
       const h1 = document.createElement('div');
       h1.className = 'shop-section-title';
-      h1.textContent = '📖 Альбом гостей (новые VIP открываются с уровнями!)';
+      const happyCats = getPermanentHappyCatCount();
+      h1.textContent = `📖 Альбом гостей (новые гости открываются из сундуков! · бонус от котиков: +${(happyCats * 0.5).toFixed(1)}%)`;
       drawerBodyEl.appendChild(h1);
 
+      const todayKeyInvite = getLocalDayKey();
       Object.values(CAFE_GUESTS).forEach((g) => {
-        const unlocked = (state.level || 1) >= (g.minLevel || 1);
-        const fl = state.cafe.friendship[g.id] || 0;
-        const hearts = `${'♥'.repeat(fl)}<span class="hearts-empty">${'♥'.repeat(5 - fl)}</span>`;
+        const unlocked = isGuestUnlocked(g.id);
+        const fl = Math.max(0, Math.min(GUEST_MAX_FRIENDSHIP, Math.floor(Number(state.cafe.friendship[g.id]) || 0)));
+        const pct = Math.round((fl / GUEST_MAX_FRIENDSHIP) * 100);
+        const isFull = fl >= GUEST_MAX_FRIENDSHIP;
+        const invitedToday = state.cafe?.invitedDayByGuest?.[g.id] === todayKeyInvite;
+        const totalTipPct = (fl + happyCats * 0.5 + (g.tipBonus || 0) * 100).toFixed(1).replace(/\.0$/, '');
         const card = document.createElement('div');
         card.className = 'item-card';
         card.innerHTML = `
           <div class="item-thumb"><img src="${g.img}" alt="${g.name}" style="${unlocked ? '' : 'filter:brightness(0.35) contrast(0.7);opacity:0.65'}" /></div>
           <div class="item-meta">
             <div class="item-title">
-              ${unlocked ? g.name : `🔒 VIP-гость (Ур. ${g.minLevel})`}
-              ${unlocked ? `<span class="mini-badge">Дружба ${fl}/5</span>` : '<span class="tag-chip">За уровень</span>'}
+              ${unlocked ? g.name : `🔒 Секретный гость`}
+              ${unlocked ? `<span class="mini-badge">♥ ${fl}/${GUEST_MAX_FRIENDSHIP}</span>` : '<span class="tag-chip">Из сундука (5%)</span>'}
             </div>
-            ${unlocked ? `<div class="hearts-row">${hearts}</div>` : ''}
-            <div class="item-desc">${unlocked ? `${g.role} · Чаевые: +${Math.round((fl * 0.12 + (g.tipBonus || 0)) * 100)}%` : `Откроется на Уровне ${g.minLevel} — оставляет огромные чаевые (+${Math.round((g.tipBonus || 0) * 100)}%)!`}</div>
+            ${unlocked ? `<div class="guest-friend-bar" title="Дружба ${fl}/${GUEST_MAX_FRIENDSHIP} (+1% к чаевым за ♥)"><div class="guest-friend-fill" style="width:${pct}%"></div></div>` : ''}
+            <div class="item-desc">${unlocked ? `${g.role} · Чаевые: +${totalTipPct}% (+${fl}% ♥${happyCats ? ` +${(happyCats * 0.5).toFixed(1)}% 🐾` : ''}${g.tipBonus ? ` +${Math.round(g.tipBonus * 100)}% роль` : ''})` : `Откроется из Волшебного сундука — оставляет щедрые чаевые (+${Math.round((g.tipBonus || 0) * 100)}%)!`}</div>
             ${unlocked ? `<div class="item-desc">«${g.quotes[0]}»</div>` : ''}
+            ${unlocked ? `
+              <div class="item-actions">
+                <button type="button" class="btn-soft small ${isFull && !invitedToday ? 'chest-open-btn' : ''}" data-invite-guest="${g.id}" ${isFull && !invitedToday ? '' : 'disabled'}>
+                  ${isFull ? (invitedToday ? 'Позван(а) сегодня (сброс в 00:00)' : '💌 Позвать в кафе') : `Нужно ${fl}/${GUEST_MAX_FRIENDSHIP} ♥ для призыва`}
+                </button>
+              </div>
+            ` : ''}
           </div>
         `;
+        const invBtn = card.querySelector('[data-invite-guest]');
+        if (invBtn) {
+          invBtn.addEventListener('click', () => inviteGuestToCafe(g.id));
+        }
         drawerBodyEl.appendChild(card);
       });
       return;
@@ -18515,7 +18934,7 @@
       if (plan.coinBuffPct > 0) buffs.push({ icon: '✨', text: `Баф +${Math.round(plan.coinBuffPct * 100)}% к монетам и чаевым на ${plan.coinBuffMin} мин` });
       if (plan.catTrust > 0) buffs.push({ icon: '🐱', text: `+${plan.catTrust} ♥ доверия всем твоим котам` });
       if (plan.chest) {
-        const previewChest = CHESTS[peekNextRotatingChest(0)] || CHESTS.dish;
+        const previewChest = CHESTS[peekNextRotatingChest(0)] || CHESTS.main;
         buffs.push({ icon: '🎁', text: `${previewChest.name} (${previewChest.rarityLabel})` });
       }
       if (plan.xp > 0) buffs.push({ icon: '⭐', text: `+${plan.xp} XP` });
@@ -18776,12 +19195,14 @@
           }
         }
       }
-      // 5. Urgent Order & 48h Window Dust Penalty (-15 coins/h down to 0, -1 guest heart/24h; paused under Freeze/Vacation!)
+      // 5. Urgent Order & 48h Window Dust Penalty (-15 coins/h, -1 guest ♥/h, -1 cat ♥/h; paused under Freeze/Vacation!)
       if (!protectedNow) {
         if (!state.windowsDusty && now - (state.lastCleanedAt || now) >= DUST_48H_MS) {
           state.windowsDusty = true;
           state.lastDustCoinDrainAt = now;
           state.lastDustFriendDrainAt = now;
+          state.lastFriendHourDrainAt = now;
+          state.lastCatHourDrainAt = now;
         }
         if (state.windowsDusty) {
           const coinAnchor = Number(state.lastDustCoinDrainAt) || now;
@@ -18790,15 +19211,27 @@
             state.coins = Math.max(0, state.coins - drainHrs * DUST_COIN_DRAIN_PER_HOUR);
             state.lastDustCoinDrainAt = coinAnchor + drainHrs * 3600 * 1000;
           }
-          const friendAnchor = Number(state.lastDustFriendDrainAt) || now;
-          const drainDays = Math.floor((now - friendAnchor) / (24 * 3600 * 1000));
-          if (drainDays > 0) {
+          const friendAnchor = Number(state.lastFriendHourDrainAt) || Number(state.lastDustFriendDrainAt) || now;
+          const fHrs = Math.floor(Math.max(0, now - friendAnchor) / (3600 * 1000));
+          if (fHrs > 0) {
             Object.keys(state.cafe?.friendship || {}).forEach((gId) => {
               if ((state.cafe.friendship[gId] || 0) > 0) {
-                state.cafe.friendship[gId] = Math.max(0, state.cafe.friendship[gId] - drainDays);
+                state.cafe.friendship[gId] = Math.max(0, state.cafe.friendship[gId] - fHrs);
               }
             });
-            state.lastDustFriendDrainAt = friendAnchor + drainDays * 24 * 3600 * 1000;
+            state.lastFriendHourDrainAt = friendAnchor + fHrs * 3600 * 1000;
+            state.lastDustFriendDrainAt = state.lastFriendHourDrainAt;
+          }
+          const catAnchor = Number(state.lastCatHourDrainAt) || now;
+          const cHrs = Math.floor(Math.max(0, now - catAnchor) / (3600 * 1000));
+          if (cHrs > 0) {
+            Object.keys(CATS).forEach((id) => {
+              const c = state.cats[id];
+              if (!c || !isCatUnlocked(id)) return;
+              if ((c.trust || 0) > 0) c.trust = Math.max(0, c.trust - cHrs);
+              if (c.permanent && (c.trust || 0) < CAT_MAX_TRUST) c.sulking = true;
+            });
+            state.lastCatHourDrainAt = catAnchor + cHrs * 3600 * 1000;
           }
         }
         const prevUoExpired = Boolean(state.urgentOrder?.expired);
