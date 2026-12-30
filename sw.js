@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sun-greenhouse-v243';
+const CACHE_NAME = 'sun-greenhouse-v244';
 const ASSETS = [
   './',
   './assets/market/vendor-granny.png',

@@ -1340,15 +1340,6 @@
       baseSun: 60,
       baseCoins: 40,
       desc: 'Повышает шанс двойного урожая растений в корзинку (+8% за уровень, для готовки и котов).'
-    },
-    {
-      id: 'cozyCushions',
-      name: 'Мягкие подушки',
-      icon: '🎀',
-      maxLevel: 5,
-      baseSun: 50,
-      baseCoins: 35,
-      desc: 'Неприручённые коты гостят на 10 мин дольше за каждый уровень. На постоянных котов не влияет.'
     }
   ];
 
@@ -3218,8 +3209,7 @@
       upgrades: {
         wateringCan: 0,
         sunGlass: 0,
-        richSoil: 0,
-        cozyCushions: 0
+        richSoil: 0
       },
       slotUpgrades: {
         pots: 0,
@@ -3770,6 +3760,13 @@
             ? parsed.unlockedCats.filter((id) => !parsed.cats[id] && !parsed.catsCopy?.[id]) : [])
         ])).filter((id) => CATS[id])
       };
+      // The cushions upgrade was removed: give back everything that was paid for it
+      const cushionLevels = Math.max(0, Math.min(5, Math.floor(Number(merged.upgrades.cozyCushions) || 0)));
+      for (let lvl = 0; lvl < cushionLevels; lvl += 1) {
+        merged.sunlight = (Number(merged.sunlight) || 0) + Math.round(50 * Math.pow(1.65, lvl));
+        merged.coins = (Number(merged.coins) || 0) + Math.round(35 * Math.pow(1.65, lvl));
+      }
+      delete merged.upgrades.cozyCushions;
       const nowInit = Date.now();
       // Clamp any legacy stacked temporary buffs so growth/coin buffs stay strictly temporary!
       if ((merged.boostUntil || 0) > nowInit + MAX_GROWTH_BUFF_MS) {
@@ -10727,7 +10724,7 @@
       });
       if (zones.length === 0) return;
       cState.room = zones[Math.floor(Math.random() * zones.length)];
-      cState.presentUntil = now + minutes(15, 30) + (state.upgrades.cozyCushions || 0) * 10 * 60 * 1000;
+      cState.presentUntil = now + minutes(15, 30);
       cState.nextVisitAt = cState.presentUntil + minutes(30, 90);
       arrived = true;
     });
@@ -14470,7 +14467,7 @@
         cState.sulking = false;
       }
     }
-    const stayMinutes = 60 + state.upgrades.cozyCushions * 10;
+    const stayMinutes = 60;
     cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
     if (!cState.sulking) summonCatToRoom(catId, state.currentZone, { silent: true });
     openTreatCatId = null;
@@ -14544,7 +14541,7 @@
         cState.sulking = false;
       }
     }
-    const stayMinutes = 60 + state.upgrades.cozyCushions * 10;
+    const stayMinutes = 60;
     cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
     if (!cState.sulking) summonCatToRoom(catId, state.currentZone, { silent: true });
     openTreatCatId = null;
@@ -14647,7 +14644,7 @@
       if (cState.trust >= CAT_MAX_TRUST) cState.permanent = true;
     }
 
-    const stayMinutes = eff.stayMin + state.upgrades.cozyCushions * 10;
+    const stayMinutes = eff.stayMin;
     cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
     summonCatToRoom(catId, state.currentZone, { silent: true });
     openTreatCatId = null;
