@@ -2727,7 +2727,7 @@ input[type="password"] {
   touch-action: none !important;
   transition: outline-color 0.14s ease !important;
 }
-.scene-stage.layout-edit-mode [data-edit-key]:hover {
+.scene-stage.layout-edit-mode [data-edit-key].layout-hover {
   outline: 2px dashed rgba(212, 138, 46, 0.85);
   outline-offset: 2px;
   border-radius: 8px;
@@ -2789,6 +2789,11 @@ input[type="password"] {
 .layout-fb-btn:hover {
   background: #fde8c3;
   transform: translateY(-1px);
+}
+.layout-fb-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
 }
 .layout-fb-btn.is-active {
   background: #e9b971;
@@ -5361,24 +5366,16 @@ body.device-phone .study-panel-clock { font-size: 26px; }
 .market-stall-hotspot {
   position: absolute;
   padding: 0;
-  border: 2px dashed transparent;
-  border-radius: 18px;
+  border: none;
   background: transparent;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
   pointer-events: auto;
   cursor: pointer;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
   z-index: 14;
-}
-
-.market-stall-hotspot:hover,
-.market-stall-hotspot:focus-visible,
-.market-stall-hotspot.is-active {
-  border-color: rgba(255, 250, 236, 0.88);
-  background: radial-gradient(circle at center, rgba(255, 245, 206, 0.22), rgba(255, 245, 206, 0.03));
-  outline: none;
 }
 
 .market-stall-sticker {
@@ -5393,13 +5390,16 @@ body.device-phone .study-panel-clock { font-size: 26px; }
   font-size: 12.5px;
   font-weight: 700;
   white-space: nowrap;
-  transition: transform 0.14s ease, background 0.14s ease;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: transform 0.14s ease, opacity 0.14s ease;
 }
 
+/* The stall name shows only while the pointer or keyboard focus is on that stall */
 .market-stall-hotspot:hover .market-stall-sticker,
-.market-stall-hotspot.is-active .market-stall-sticker {
-  transform: translateY(-2px);
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAF0DD 100%);
+.market-stall-hotspot:focus-visible .market-stall-sticker {
+  opacity: 1;
+  transform: none;
 }
 
 .market-night-sign {

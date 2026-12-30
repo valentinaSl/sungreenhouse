@@ -2768,7 +2768,7 @@
   };
 
   // Café Guests (order ONLY Kitchen food & drinks, or visit to pet cats! More VIP guests unlock with levels!)
-  // favDishes: every guest starts with dishes nobody else has as a favourite; give a new guest their own too
+  // favDishes never repeat between guests; a new guest gets dishes of their own
   const CAFE_GUESTS = {
     student: {
       id: 'student',
@@ -2780,7 +2780,7 @@
       fullImg: './assets/guest-student-full.png?v=169',
       seatedImg: './assets/guest-student-seated.png?v=186',
       winterImg: './assets/ny/guest-student.png?v=201',
-      favDishes: ['creamyOmelette', 'lavTea', 'berryTart', 'tomatoSoup', 'chamomileTea', 'peonyJam', 'lavenderScone', 'pumpkinSoup', 'cornChowder'],
+      favDishes: ['creamyOmelette', 'lavTea', 'cornChowder'],
       favBouquets: ['lavMini', 'summerMeadow'],
       quotes: [
         'После комплексного анализа мне срочно нужен чай и тишина…',
@@ -2799,7 +2799,7 @@
       fullImg: './assets/guest-artist-full.png?v=169',
       seatedImg: './assets/guest-artist-seated.png?v=186',
       winterImg: './assets/ny/guest-artist.png?v=201',
-      favDishes: ['cheeseTomatoTart', 'eggplantGratin', 'berryTart', 'lavTea', 'lemonCake', 'peonyJam', 'sakuraMochi', 'rainbowLatte', 'lavenderScone'],
+      favDishes: ['cheeseTomatoTart', 'eggplantGratin', 'berryTart'],
       favBouquets: ['peonyMorning', 'lavMini', 'summerMeadow', 'cloudHydrangea'],
       quotes: [
         'Какой свет у вас в окнах! Можно я зарисую ваши букетики?',
@@ -2818,7 +2818,7 @@
       fullImg: './assets/guest-granny-full.png?v=169',
       seatedImg: './assets/guest-granny-seated.png?v=186',
       winterImg: './assets/ny/guest-granny.png?v=201',
-      favDishes: ['borscht', 'lavTea', 'tomatoSoup', 'peachPie', 'chamomileTea', 'peonyJam', 'lotusPudding', 'pumpkinSoup', 'cornChowder'],
+      favDishes: ['borscht', 'peonyJam', 'pumpkinSoup'],
       favBouquets: ['peonyMorning', 'cloudHydrangea', 'sakuraSpark'],
       quotes: [
         'Деточка, твои цветы растут от чистого сердца — сразу видно!',
@@ -2836,7 +2836,7 @@
       fullImg: './assets/guest-musician-full.png?v=169',
       seatedImg: './assets/guest-musician-seated.png?v=186',
       winterImg: './assets/ny/guest-musician.png?v=201',
-      favDishes: ['salmonBowl', 'berryTart', 'lemonCake', 'lavTea', 'peachPie', 'sakuraMochi', 'lotusPudding', 'rainbowLatte', 'lavenderScone'],
+      favDishes: ['salmonBowl', 'lemonCake'],
       favBouquets: ['summerMeadow', 'sakuraSpark', 'peonyMorning'],
       quotes: [
         'Под вашу музыку и аромат выпечки я написал лучший припев за месяц!',
@@ -2855,7 +2855,7 @@
       fullImg: './assets/guest-astrologer-full.png?v=169',
       seatedImg: './assets/guest-astrologer-seated.png?v=186',
       winterImg: './assets/ny/guest-astrologer.png?v=201',
-      favDishes: ['moonTart', 'peachPie', 'lemonCake', 'berryTart', 'tomatoSoup', 'starTart', 'lotusPudding', 'rainbowLatte', 'pumpkinSoup', 'cornChowder'],
+      favDishes: ['moonTart', 'starTart'],
       favBouquets: ['dreamRoyal', 'sakuraSpark', 'cloudHydrangea', 'peonyMorning'],
       quotes: [
         'Звёзды подсказали, что сегодня здесь подают нечто волшебное ✨',
@@ -2873,7 +2873,7 @@
       img: './assets/guest-theo.png?v=201',
       fullImg: './assets/guest-theo-full.png?v=201',
       seatedImg: './assets/guest-theo-seated.png?v=201',
-      favDishes: ['beefStewOgorod', 'peaSoup', 'pumpkinSoup', 'bakedPotato', 'berryTart', 'cornChowder'],
+      favDishes: ['beefStewOgorod', 'peaSoup', 'bakedPotato'],
       favBouquets: ['summerMeadow', 'lavMini'],
       quotes: [
         'Вам письмо! Обратный адрес: «от солнышка».',
@@ -2891,7 +2891,7 @@
       img: './assets/guest-sofi.png?v=201',
       fullImg: './assets/guest-sofi-full.png?v=201',
       seatedImg: './assets/guest-sofi-seated.png?v=201',
-      favDishes: ['camelliaTea', 'tunaNiçoise', 'lavTea', 'chamomileTea', 'lavenderScone', 'peonyJam'],
+      favDishes: ['camelliaTea', 'tunaNiçoise', 'lavenderScone', 'chamomileTea'],
       favBouquets: ['cloudHydrangea', 'lavMini'],
       quotes: [
         'Тишина, чай и кот на коленях: идеальный читальный зал.',
@@ -2908,7 +2908,7 @@
       img: './assets/guest-oskar.png?v=201',
       fullImg: './assets/guest-oskar-full.png?v=201',
       seatedImg: './assets/guest-oskar-seated.png?v=201',
-      favDishes: ['chickenPotPie', 'peachPie', 'lemonCake', 'berryTart', 'tomatoSoup'],
+      favDishes: ['chickenPotPie', 'peachPie'],
       favBouquets: ['peonyMorning', 'summerMeadow'],
       quotes: [
         'Корочка поёт! Уж я-то в корочках понимаю.',
@@ -2928,7 +2928,7 @@
       img: './assets/guest-yuna.png?v=201',
       fullImg: './assets/guest-yuna-full.png?v=201',
       seatedImg: './assets/guest-yuna-seated.png?v=201',
-      favDishes: ['carrotCake', 'sakuraMochi', 'rainbowLatte', 'lemonCake', 'berryTart'],
+      favDishes: ['carrotCake', 'rainbowLatte'],
       favBouquets: ['sakuraSpark', 'lavMini'],
       quotes: [
         'А можно погладить вообще всех котов? По очереди!',
@@ -2945,7 +2945,7 @@
       img: './assets/guest-rafael.png?v=201',
       fullImg: './assets/guest-rafael-full.png?v=201',
       seatedImg: './assets/guest-rafael-seated.png?v=201',
-      favDishes: ['artichokeBake', 'shrimpPasta', 'starTart', 'lotusPudding', 'lavTea', 'peachPie'],
+      favDishes: ['artichokeBake', 'shrimpPasta', 'tomatoSoup'],
       favBouquets: ['dreamRoyal', 'cloudHydrangea'],
       quotes: [
         'По моим часам сейчас ровно время чая.',
@@ -2963,7 +2963,7 @@
       img: './assets/guest-aurora.png?v=201',
       fullImg: './assets/guest-aurora-full.png?v=201',
       seatedImg: './assets/guest-aurora-seated.png?v=201',
-      favDishes: ['lilyPavlova', 'lotusPudding', 'sakuraMochi', 'rainbowLatte', 'peonyJam'],
+      favDishes: ['lilyPavlova', 'lotusPudding', 'sakuraMochi'],
       favBouquets: ['peonyMorning', 'sakuraSpark', 'dreamRoyal'],
       quotes: [
         'После репетиции ноги несут меня только сюда.',
@@ -9680,7 +9680,8 @@
       bottom: typeof tr.bottom === 'number' ? tr.bottom : def.bottom,
       w: def.w,
       scale: typeof tr.scale === 'number' ? tr.scale : 1,
-      z: typeof tr.z === 'number' ? tr.z : (def.z || 8)
+      // Guests and tableware are placed from this value, so it does not follow the hand-made layer order
+      z: def.z || 8
     };
   }
 
@@ -9786,11 +9787,13 @@
     const list = FLAT_SANDBOX_CATALOG[zone] || [];
     state.roomSandbox[zone] = list.filter((x) => x.preset || (x.upgrade && getUpgradeLevel(x.upgrade) > 0)).map((x) => x.id);
     if (state.roomTransforms) state.roomTransforms[zone] = {};
+    if (state.roomLayers) delete state.roomLayers[zone];
     selectLayoutItem(zone, null);
   }
 
   function clearSandboxRoom(zone) {
     state.roomSandbox[zone] = [];
+    if (state.roomLayers) delete state.roomLayers[zone];
     if (zone === 'greenhouse') {
       if (state.decor) { state.decor.activeProps = []; state.decor.outdoorDecor = 'none'; }
     } else if (state.roomDecor?.[zone]) {
@@ -9871,6 +9874,174 @@
     });
   }
 
+  // ===== Layers and picking in the room editor =====
+  const alphaMaps = new Map();
+
+  // Small opacity map of a picture, so clicks and overlaps ignore its transparent parts
+  function getAlphaMap(img) {
+    const src = img.currentSrc || img.src;
+    if (alphaMaps.has(src)) return alphaMaps.get(src);
+    if (!img.complete || !img.naturalWidth) return null;
+    let map = null;
+    try {
+      const k = Math.min(1, 200 / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * k));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      map = { w: canvas.width, h: canvas.height, data: ctx.getImageData(0, 0, canvas.width, canvas.height).data };
+    } catch (_) { map = null; }
+    alphaMaps.set(src, map);
+    return map;
+  }
+
+  // Returns a test "is there something visible at this screen point"
+  function getSolidTest(el) {
+    const map = el.tagName === 'IMG' ? getAlphaMap(el) : null;
+    const box = el.getBoundingClientRect();
+    if (!map || !el.offsetParent) return (x, y) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+    const parent = el.offsetParent.getBoundingClientRect();
+    const k = parent.width / (el.offsetParent.offsetWidth || 1) || 1;
+    const cs = getComputedStyle(el);
+    const [ox, oy] = cs.transformOrigin.split(' ').map(parseFloat);
+    const back = new DOMMatrix(cs.transform).inverse();
+    return (x, y) => {
+      const p = back.transformPoint({ x: (x - parent.left) / k - el.offsetLeft - ox, y: (y - parent.top) / k - el.offsetTop - oy });
+      const u = Math.floor(((p.x + ox) / el.offsetWidth) * map.w);
+      const v = Math.floor(((p.y + oy) / el.offsetHeight) * map.h);
+      return u >= 0 && v >= 0 && u < map.w && v < map.h && map.data[(v * map.w + u) * 4 + 3] > 40;
+    };
+  }
+
+  // Everything that can be taken at a point, the front one first
+  function pickEditablesAt(x, y) {
+    const under = [];
+    document.elementsFromPoint(x, y).forEach((node) => {
+      const el = sceneStageEl.contains(node) ? node.closest('[data-edit-key]') : null;
+      if (el && !under.includes(el)) under.push(el);
+    });
+    const solid = under.filter((el) => getSolidTest(el)(x, y));
+    const area = (el) => { const r = el.getBoundingClientRect(); return r.width * r.height; };
+    const hits = solid.length > 0 ? solid : under.sort((a, b) => area(a) - area(b));
+    const ware = pickTablewareAt(x, y);
+    return ware ? [ware, ...hits.filter((el) => el !== ware)] : hits;
+  }
+
+  function doItemsOverlap(a, b) {
+    const ra = a.getBoundingClientRect();
+    const rb = b.getBoundingClientRect();
+    const left = Math.max(ra.left, rb.left);
+    const right = Math.min(ra.right, rb.right);
+    const top = Math.max(ra.top, rb.top);
+    const bottom = Math.min(ra.bottom, rb.bottom);
+    if (right - left < 2 || bottom - top < 2) return false;
+    const inA = getSolidTest(a);
+    const inB = getSolidTest(b);
+    const STEPS = 28;
+    for (let i = 0; i < STEPS; i += 1) {
+      for (let j = 0; j < STEPS; j += 1) {
+        const x = left + ((i + 0.5) / STEPS) * (right - left);
+        const y = top + ((j + 0.5) / STEPS) * (bottom - top);
+        if (inA(x, y) && inB(x, y)) return true;
+      }
+    }
+    return false;
+  }
+
+  function getDecorItems() {
+    return [...decorLayerEl.children].filter((el) => el.dataset.editKey);
+  }
+
+  // Keys of the placed decor from back to front: the order made by hand, new things join at their usual depth
+  function getLayerOrder(zone) {
+    const items = getDecorItems();
+    items.forEach((el) => {
+      if (!el.dataset.baseZ) el.dataset.baseZ = String(parseInt(getComputedStyle(el).zIndex, 10) || 0);
+    });
+    const natural = items
+      .map((el, i) => ({ key: el.dataset.editKey, z: Number(el.dataset.baseZ), i }))
+      .sort((a, b) => a.z - b.z || a.i - b.i)
+      .map((it) => it.key);
+    const saved = Array.isArray(state.roomLayers?.[zone]) ? state.roomLayers[zone] : [];
+    const order = saved.filter((key) => natural.includes(key));
+    natural.forEach((key, i) => {
+      if (order.includes(key)) return;
+      const behind = i > 0 ? order.indexOf(natural[i - 1]) : -1;
+      order.splice(behind + 1, 0, key);
+    });
+    return order;
+  }
+
+  function applyLayerOrder(zone) {
+    if (!decorLayerEl || !Array.isArray(state.roomLayers?.[zone])) return;
+    getLayerOrder(zone).forEach((key, i) => {
+      decorLayerEl
+        .querySelectorAll(`[data-edit-key="${CSS.escape(key)}"], [data-edit-lit-key="${CSS.escape(key)}"]`)
+        .forEach((el) => el.style.setProperty('z-index', String(3 + i), 'important'));
+    });
+  }
+
+  // The nearest things right in front of and right behind the item, among those it really overlaps
+  function getLayerNeighbours(zone, el) {
+    if (el.parentElement === decorLayerEl) {
+      const order = getLayerOrder(zone);
+      const me = order.indexOf(el.dataset.editKey);
+      const touching = getDecorItems()
+        .filter((other) => other !== el && doItemsOverlap(el, other))
+        .map((other) => ({ el: other, at: order.indexOf(other.dataset.editKey) }))
+        .sort((a, b) => a.at - b.at);
+      return { front: touching.find((t) => t.at > me)?.el || null, back: touching.filter((t) => t.at < me).pop()?.el || null };
+    }
+    // The hostess, cats, pots and tableware live above the furniture layer, which counts as one step
+    const zOf = (n) => parseInt(getComputedStyle(n).zIndex, 10) || 0;
+    const mine = zOf(el);
+    const inFront = (a, za, b, zb) => (za !== zb ? za > zb : Boolean(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING));
+    const others = [...sceneStageEl.querySelectorAll('[data-edit-key]')]
+      .filter((n) => n !== el && n.parentElement !== decorLayerEl && getComputedStyle(n).visibility !== 'hidden' && doItemsOverlap(el, n));
+    if (getDecorItems().some((n) => doItemsOverlap(el, n))) others.push(decorLayerEl);
+    const sorted = others.map((n) => ({ el: n, z: zOf(n) })).sort((a, b) => (inFront(a.el, a.z, b.el, b.z) ? 1 : -1));
+    return {
+      front: sorted.find((t) => inFront(t.el, t.z, el, mine))?.el || null,
+      back: sorted.filter((t) => !inFront(t.el, t.z, el, mine)).pop()?.el || null
+    };
+  }
+
+  // mode: 'up' | 'down' step over the nearest overlapped thing, 'top' | 'bottom' go over or under everything
+  function moveItemLayer(zone, el, mode) {
+    const key = el.dataset.editKey;
+    const forward = mode === 'up' || mode === 'top';
+    const near = getLayerNeighbours(zone, el);
+    const target = forward ? near.front : near.back;
+    if (!target && (mode === 'up' || mode === 'down')) return;
+    const map = ensureRoomTransforms(zone);
+    if (el.parentElement === decorLayerEl) {
+      const order = getLayerOrder(zone).filter((k) => k !== key);
+      let at = forward ? order.length : 0;
+      if (mode === 'up') at = order.indexOf(target.dataset.editKey) + 1;
+      if (mode === 'down') at = order.indexOf(target.dataset.editKey);
+      order.splice(at, 0, key);
+      if (!state.roomLayers || typeof state.roomLayers !== 'object') state.roomLayers = {};
+      state.roomLayers[zone] = order;
+      // The order replaces the old separate layer numbers
+      order.forEach((k) => { if (map[k]) delete map[k].z; });
+      applyLayerOrder(zone);
+    } else {
+      const targetZ = target ? parseInt(getComputedStyle(target).zIndex, 10) || 0 : 0;
+      const z = mode === 'top' ? 16 : mode === 'bottom' ? 4 : targetZ + (forward ? 1 : -1);
+      map[key] = { ...(map[key] || {}), z: Math.max(4, Math.min(16, z)) };
+      applyTransformToNode(el, map[key]);
+    }
+    selectedBelow = !forward;
+    scheduleLights();
+    if (target && (mode === 'up' || mode === 'down')) {
+      const name = target === decorLayerEl ? 'мебель' : (target.dataset.editLabel || 'соседняя вещь');
+      showToast(forward ? `Теперь поверх: ${name}` : `Теперь позади: ${name}`);
+    }
+    renderLayoutFloatingBar();
+    saveState();
+  }
+
   function renderLayoutFloatingBar() {
     const bar = document.getElementById('layoutFloatingBar');
     if (!bar) return;
@@ -9898,6 +10069,10 @@
       && !selectedEditKey.startsWith('kt_station_')
       && !/^cf_(serving|candle)_/.test(selectedEditKey);
     const catPlace = Number(selectedEditKey.match(/^cat_place_(\d)$/)?.[1] || 0);
+    const near = getLayerNeighbours(zone, targetEl);
+    const layerBtnAttrs = (el, verb, none) => (el
+      ? ` title="${verb}: ${escapeHtml(el === decorLayerEl ? 'мебель' : (el.dataset.editLabel || 'соседняя вещь'))}"`
+      : ` disabled title="${none}"`);
     bar.hidden = false;
     bar.innerHTML = `
       <span class="layout-fb-label">${label} · ${scPct}%${rot ? ` · ${rot}°` : ''}</span>
@@ -9906,8 +10081,10 @@
       <button type="button" class="layout-fb-btn" data-fb="rotR" title="Повернуть вправо на 5°">↻</button>
       <button type="button" class="layout-fb-btn" data-fb="scDown" title="Уменьшить">−</button>
       <button type="button" class="layout-fb-btn" data-fb="scUp" title="Увеличить">+</button>
-      <button type="button" class="layout-fb-btn" data-fb="zDown" title="На слой назад">↓ Слой</button>
-      <button type="button" class="layout-fb-btn" data-fb="zUp" title="На слой вперёд">↑ Слой</button>
+      <button type="button" class="layout-fb-btn" data-fb="bottom" title="Убрать за все вещи">⤓ Низ</button>
+      <button type="button" class="layout-fb-btn" data-fb="down"${layerBtnAttrs(near.back, 'Убрать за', 'Позади ничего нет')}>↓ Назад</button>
+      <button type="button" class="layout-fb-btn" data-fb="up"${layerBtnAttrs(near.front, 'Поставить поверх', 'Спереди ничего нет')}>↑ Вперёд</button>
+      <button type="button" class="layout-fb-btn" data-fb="top" title="Поставить поверх всех вещей">⤒ Верх</button>
       <button type="button" class="layout-fb-btn" data-fb="reset" title="Сбросить сдвиг и размер">Сброс</button>
       ${catPlace ? `<select class="layout-fb-select" data-fb="cat" title="Кто живёт на этом месте">${getCatPlaceOptionsHtml(zone, catPlace)}</select>` : ''}
       ${canRemove ? '<button type="button" class="layout-fb-btn danger" data-fb="remove" title="Убрать из комнаты">Убрать</button>' : ''}
@@ -9940,6 +10117,7 @@
         }
         syncPairedLitTransform(zone, selectedEditKey, null);
       }
+      applyLayerOrder(zone);
       refreshGameplayForMovedKey(zone, selectedEditKey);
       renderLayoutFloatingBar();
       saveState();
@@ -9951,20 +10129,23 @@
     bar.querySelector('[data-fb="rotR"]').onclick = () => mutate((t) => { t.rotate = Math.min(180, (t.rotate || 0) + 5); });
     bar.querySelector('[data-fb="scDown"]').onclick = () => mutate((t) => { t.scale = Math.max(0.45, +((t.scale || 1) - 0.08).toFixed(2)); });
     bar.querySelector('[data-fb="scUp"]').onclick = () => mutate((t) => { t.scale = Math.min(2.0, +((t.scale || 1) + 0.08).toFixed(2)); });
-    bar.querySelector('[data-fb="zDown"]').onclick = () => mutate((t) => {
-      const baseZ = typeof t.z === 'number' ? t.z : (parseInt(getComputedStyle(targetEl).zIndex, 10) || 8);
-      t.z = Math.max(3, baseZ - 1);
+    ['up', 'down', 'top', 'bottom'].forEach((mode) => {
+      bar.querySelector(`[data-fb="${mode}"]`).onclick = () => moveItemLayer(zone, targetEl, mode);
     });
-    bar.querySelector('[data-fb="zUp"]').onclick = () => mutate((t) => {
-      const baseZ = typeof t.z === 'number' ? t.z : (parseInt(getComputedStyle(targetEl).zIndex, 10) || 8);
-      t.z = Math.min(24, baseZ + 1);
-    });
-    bar.querySelector('[data-fb="reset"]').onclick = () => mutate((_, m) => { delete m[selectedEditKey]; });
+    bar.querySelector('[data-fb="reset"]').onclick = () => {
+      if (Array.isArray(state.roomLayers?.[zone])) state.roomLayers[zone] = state.roomLayers[zone].filter((k) => k !== selectedEditKey);
+      delete targetEl.dataset.baseZ;
+      mutate((_, m) => { delete m[selectedEditKey]; });
+    };
     const rmBtn = bar.querySelector('[data-fb="remove"]');
     if (rmBtn) rmBtn.onclick = () => removeEditableItemFromRoom(zone, selectedEditKey);
   }
 
-  function selectLayoutItem(zone, editKey) {
+  // The selected thing was reached under another one, so dragging must move it and not the front one
+  let selectedBelow = false;
+
+  function selectLayoutItem(zone, editKey, below = false) {
+    selectedBelow = below;
     sceneStageEl?.querySelectorAll('.layout-selected').forEach((n) => n.classList.remove('layout-selected'));
     selectedEditZone = zone;
     selectedEditKey = editKey;
@@ -10129,7 +10310,9 @@
       if (!isArranging()) return;
       if (e.target.closest('#layoutFloatingBar')) return;
       const zone = state.currentZone || 'greenhouse';
-      const item = pickTablewareAt(e.clientX, e.clientY) || e.target.closest('[data-edit-key]');
+      const hits = pickEditablesAt(e.clientX, e.clientY);
+      const current = selectedEditZone === zone ? hits.find((el) => el.dataset.editKey === selectedEditKey) : null;
+      const item = (selectedBelow && current) || hits[0];
       if (!item) {
         selectLayoutItem(zone, null);
         return;
@@ -10137,7 +10320,9 @@
       e.preventDefault();
       e.stopPropagation();
       const key = item.dataset.editKey;
-      selectLayoutItem(zone, key);
+      // A second click on the same spot takes the next thing under it
+      const next = item === current && hits.length > 1 ? hits[(hits.indexOf(item) + 1) % hits.length] : null;
+      selectLayoutItem(zone, key, Boolean(selectedBelow && current));
       const stRect = sceneStageEl.getBoundingClientRect();
       const itRect = item.getBoundingClientRect();
       const map = ensureRoomTransforms(zone);
@@ -10158,10 +10343,23 @@
         startLeftPct,
         startBottomPct,
         stRect,
+        nextKey: next?.dataset.editKey || null,
+        nextBelow: Boolean(next) && next !== hits[0],
         moved: false
       };
       item.classList.add('layout-dragging');
       try { item.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    // Outline exactly the thing that a click would take
+    sceneStageEl.addEventListener('pointermove', (e) => {
+      if (!isArranging() || drag || e.pointerType === 'touch') return;
+      const top = e.target.closest('#layoutFloatingBar') ? null : pickEditablesAt(e.clientX, e.clientY)[0];
+      sceneStageEl.querySelectorAll('.layout-hover').forEach((n) => { if (n !== top) n.classList.remove('layout-hover'); });
+      if (top) top.classList.add('layout-hover');
+    });
+    sceneStageEl.addEventListener('pointerleave', () => {
+      sceneStageEl.querySelectorAll('.layout-hover').forEach((n) => n.classList.remove('layout-hover'));
     });
 
     window.addEventListener('pointermove', (e) => {
@@ -10190,7 +10388,11 @@
       if (drag.moved) {
         refreshGameplayForMovedKey(drag.zone, drag.key);
         advanceDailyTask('decor');
+        applyLayerOrder(drag.zone);
+        renderLayoutFloatingBar();
         saveState();
+      } else if (drag.nextKey && e?.type === 'pointerup') {
+        selectLayoutItem(drag.zone, drag.nextKey, drag.nextBelow);
       }
       drag = null;
     };
@@ -10535,6 +10737,7 @@
     }
 
     placeLitFixtures();
+    applyLayerOrder(zone);
     if (zone === 'study') renderHeroAvatar('study');
     renderDiegeticHotspots(zone);
     rebuildLights();
@@ -17773,6 +17976,7 @@
           label: '🧲 Сбросить сдвиги',
           apply: () => {
             if (state.roomTransforms) state.roomTransforms[zone] = {};
+            if (state.roomLayers) delete state.roomLayers[zone];
             selectLayoutItem(zone, null);
           }
         }
