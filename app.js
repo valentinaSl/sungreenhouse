@@ -11453,7 +11453,7 @@
     board.className = 'cook-board';
     const ringCircumference = 2 * Math.PI * 98;
     const droppedHtml = cookingCtx.dropped.map((pid) => {
-      const plant = PLANTS[pid];
+      const plant = PLANTS[pid] || MARKET_ITEMS[pid];
       return plant ? `<img src="${plant.img}" alt="${plant.name}" draggable="false" />` : '';
     }).join('');
 
@@ -11477,7 +11477,7 @@
       `;
       const tray = board.querySelector('#cookIngTray');
       cookingCtx.itemsToDrop.forEach((it) => {
-        const plant = PLANTS[it.pid];
+        const plant = PLANTS[it.pid] || MARKET_ITEMS[it.pid];
         if (!plant) return;
         const btn = document.createElement('button');
         btn.type = 'button';

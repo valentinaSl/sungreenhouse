@@ -1287,12 +1287,16 @@ button, input, select, textarea {
 
 .modal-card:not(.gazette-modal-card) .modal-head h2 {
   font-family: var(--font-ui-bold);
-  font-size: 17.5px;
+  font-size: clamp(12px, 2vw, 16px);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.08;
   color: #462D1B;
   margin: 0;
-  white-space: nowrap;
+  padding: 0 6px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -5434,9 +5438,10 @@ body.device-phone .study-panel-clock { font-size: 26px; }
 .market-booklet-banner {
   position: absolute;
   top: 4.5%;
-  left: 28%;
-  right: 28%;
+  left: 29%;
+  right: 29%;
   height: 14.2%;
+  padding: 0 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5446,11 +5451,16 @@ body.device-phone .study-panel-clock { font-size: 26px; }
 
 .market-booklet-title {
   font-family: var(--font-ui-bold);
-  font-size: 18px;
+  font-size: clamp(12px, 2vw, 16.5px);
   font-weight: 700;
   color: #462D1B;
-  line-height: 1.1;
-  white-space: nowrap;
+  line-height: 1.08;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .market-booklet-close {
