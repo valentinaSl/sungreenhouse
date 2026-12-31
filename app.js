@@ -1539,7 +1539,6 @@
         { id: 'kitchen_fairy_lights', name: 'Тёплая гирлянда-фонарики', price: 175, img: './assets/decor-kt-fairy.png?v=246', litImg: './assets/decor-kt-fairy-lit.png?v=246', css: 'room-fairy-lights', desc: 'Уютная нить тёплых золотых фонариков под балками кухни — мягко освещает комнату в дождь, снег и на закате.' },
         { id: 'kitchen_cat_jar', name: 'Баночка с печеньем для котиков', price: 160, img: './assets/decor-kt-catjar.png?v=167', css: 'room-kitchen-catjar', desc: 'Стеклянная баночка с розовой крышкой-ушками и печеньками-рыбками на столешнице.' },
         { id: 'bakery_stand', name: 'Клубничный торт под колпаком на остров', price: 145, img: './assets/decor-kt-cakestand.png?v=200', css: 'room-kitchen-cakestand', desc: 'Фарфоровая подставка под стеклом с клубничным тортом.' },
-        { id: 'herb_bundle', name: 'Связка трав и медная сковородка', price: 165, img: './assets/decor-kt-herbs.png?v=195', css: 'room-kitchen-herbs', desc: 'Ароматная лаванда, розмарин, ромашка и сковородка под балкой.' },
         { id: 'kitchen_bread_basket', name: 'Корзинка с багетами и травами', price: 195, chestOnly: true, chestTier: 'wood', img: './assets/decor-kt-basket.png?v=165', css: 'room-kitchen-breadbasket', desc: 'Плетёная корзинка с хрустящими мини-багетами, розмарином и маслёнкой на край кухонного острова.' },
         { id: 'kitchen_herb_clock', name: 'Винтажные часы с ромашками', price: 210, chestOnly: true, chestTier: 'wood', img: './assets/decor-kt-clock.png?v=208', place: [6.4, 33.0, 58.0, 7], desc: 'Уютные настенные часики с венком из ромашек и лаванды на кухонную стену.' },
         { id: 'xmas_candles', name: '🎄 Свечи на срезе дерева', price: 220, img: './assets/ny/candles-lit.png?v=201', place: [7.6, 72, 42, 11], desc: 'Три свечи, корица, апельсин и веточки ели.' },
@@ -4103,6 +4102,25 @@
           study: Array.isArray(rawSb.study) ? [...rawSb.study] : [...STUDY_DEFAULT_ITEMS]
         };
         merged.roomSandboxV168Done = true;
+      }
+      // v256: the bought herb rail was a copy of the free «Вешалка с травами». The coins come back once,
+      // and if only the copy hung in the kitchen, the free rail takes its place.
+      const HERB_COPY_KEY = 'kitchen:prop:herb_bundle';
+      const kitchenProps = merged.roomDecor.kitchen.activeProps;
+      if (kitchenProps.includes('herb_bundle')) {
+        merged.roomDecor.kitchen.activeProps = kitchenProps.filter((id) => id !== 'herb_bundle');
+        if (!merged.roomSandbox.kitchen.includes('kt_herb_rail')) {
+          merged.roomSandbox.kitchen.push('kt_herb_rail');
+          const copyPlace = merged.roomTransforms.kitchen.herb_bundle;
+          if (copyPlace) merged.roomTransforms.kitchen.kt_herb_rail = copyPlace;
+        }
+      }
+      delete merged.roomTransforms.kitchen.herb_bundle;
+      if (merged.roomDecor.owned.includes(HERB_COPY_KEY)) {
+        merged.roomDecor.owned = merged.roomDecor.owned.filter((k) => k !== HERB_COPY_KEY);
+        const refund = getDecorPrice(165, merged.level);
+        merged.coins += refund;
+        setTimeout(() => showToast(`🪙 «Связка трав» была копией вешалки с травами и убрана из игры. Вернулось монет: ${refund}!`), 4000);
       }
       // v150: Daily cat gifts (non-stacking) & collectible 6-piece wall puzzles
       merged.catGifts = {
@@ -9610,7 +9628,7 @@
       { id: 'kt_jam_jars',      group: 'prop', name: 'Баночки с вареньем',  img: './assets/flat/kt-jam-jars.png?v=168',      w: 6.7,  left: 78.0, bottom: 63.0, z: 10, preset: true },
       { id: 'kt_mix_bowl',      group: 'prop', name: 'Розовая миска',       img: './assets/flat/kt-mix-bowl.png?v=168',      w: 3.9,  left: 17.5, bottom: 42.1, z: 10, preset: true },
       { id: 'kt_herb_pots',     group: 'prop', name: 'Горшочки на окно',    img: './assets/flat/kt-herb-pots.png?v=195',     w: 6.8,  left: 49.5, bottom: 42.1, z: 10, preset: true },
-      { id: 'kt_herb_rail',     group: 'prop', name: 'Вешалка с травами',   img: './assets/flat/kt-herb-rail.png?v=195',     w: 10.2, left: 50.0, bottom: 69.0, z: 10, preset: true },
+      { id: 'kt_herb_rail',     group: 'prop', name: 'Вешалка с травами',   img: './assets/decor-kt-herbs.png?v=195',     w: 10.2, left: 50.0, bottom: 69.0, z: 10, preset: true },
       { id: 'kt_floor_plant',   group: 'prop', name: 'Растение в горшке',   img: './assets/flat/kt-floor-plant.png?v=195',   w: 8.2,  left: 93.0, bottom: 16.0, z: 10, preset: true },
       { id: 'kt_towel_bar',     group: 'prop', name: 'Кухонные полотенца',  img: './assets/flat/kt-towel-bar.png?v=168',     w: 7.0,  left: 27.0, bottom: 29.0, z: 10, preset: true },
       // Appear with the first level of an upgrade
@@ -17499,8 +17517,6 @@
         const key = `${room}:prop:${item.id}`;
         if (rOwned.has(key)) return false;
         if (item.merchantOnly) return false;
-        // The same rail is already free among the kitchen furniture
-        if (item.id === 'herb_bundle') return false;
         if (item.chestOnly && !isDecorItemUnlocked(item, key)) return false;
         return true;
       });

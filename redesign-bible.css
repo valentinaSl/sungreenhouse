@@ -2534,16 +2534,6 @@ input[type="password"] {
   transform-origin: bottom center;
   z-index: 10;
 }
-.decor-prop.room-kitchen-herbs {
-  left: 50.0%;
-  bottom: 68.0%;
-  top: auto !important;
-  width: 11.2% !important;
-  height: auto !important;
-  transform: translateX(-50%);
-  transform-origin: bottom center;
-  z-index: 10;
-}
 .decor-prop.room-kitchen-cakestand {
   left: 66.4% !important;
   bottom: 31.2% !important;
