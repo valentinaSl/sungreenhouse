@@ -20069,10 +20069,25 @@
     saveState();
   });
 
+  // A room wider than the screen scrolls sideways: the toolbar stays in the middle of the visible part
+  function centerFloatingBar() {
+    const bar = document.getElementById('layoutFloatingBar');
+    if (!bar || !sceneStageEl) return;
+    if (!viewportEl.classList.contains('pan-x-enabled')) {
+      bar.style.removeProperty('left');
+      return;
+    }
+    const view = viewportEl.getBoundingClientRect();
+    bar.style.left = `${Math.round(view.left + view.width / 2 - sceneStageEl.getBoundingClientRect().left)}px`;
+  }
+  viewportEl.addEventListener('scroll', centerFloatingBar, { passive: true });
+
   // Top notices are stacked by their real size, so they never cover the HUD or each other
+  // or the toolbar of the selected thing
   function layoutTopNotices() {
+    centerFloatingBar();
     const GAP = 6;
-    const placed = [...document.querySelectorAll('.top-hud .hud-group > *')]
+    const placed = [...document.querySelectorAll('.top-hud .hud-group > *, #layoutFloatingBar')]
       .map((el) => el.getBoundingClientRect())
       .filter((r) => r.width > 0 && r.height > 0);
     [previewBannerEl, dustStatusPillEl, cafeVisitorBannerEl, toastStackEl].forEach((el) => {
@@ -20088,7 +20103,7 @@
   }
   if (typeof ResizeObserver === 'function') {
     const noticeObserver = new ResizeObserver(() => layoutTopNotices());
-    [previewBannerEl, dustStatusPillEl, cafeVisitorBannerEl, toastStackEl, document.querySelector('.top-hud')]
+    [previewBannerEl, dustStatusPillEl, cafeVisitorBannerEl, toastStackEl, document.querySelector('.top-hud'), sceneStageEl, document.getElementById('layoutFloatingBar')]
       .forEach((el) => el && noticeObserver.observe(el));
   }
   window.addEventListener('resize', layoutTopNotices);

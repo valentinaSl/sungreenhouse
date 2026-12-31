@@ -4033,6 +4033,22 @@ body.device-phone .preview-banner {
   padding: 6px 10px !important;
 }
 
+.pan-x-enabled .layout-floating-bar {
+  width: max-content;
+  max-width: calc(100vw - 16px);
+}
+
+/* Below the «Задания» and «Вестник» buttons */
+body.device-phone .pan-x-enabled .layout-floating-bar {
+  top: 42px;
+}
+
+/* No side panel on the phone, so the notice stays in the middle of the screen */
+body.device-phone .app-shell.preview-mode-active .preview-banner {
+  left: 50% !important;
+  width: max-content;
+}
+
 body.device-phone .cafe-empty-sign {
   top: 10px !important;
   max-width: 92% !important;
