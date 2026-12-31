@@ -11767,6 +11767,27 @@
     renderCookingField();
   }
 
+  // What a café guest pays for one portion today, before personal tips and short-lived boosts
+  function getDishCafePrice(recipeId, now = Date.now()) {
+    const info = getOrderItemInfo('dish', recipeId);
+    if (!info) return 0;
+    const theme = getTodayCafeTheme(now);
+    const dodMult = recipeId === getTodayDishOfDayId(now) ? 1.2 + (theme.dodExtraBonus || 0) : 1;
+    const stationMult = (info.station === 'oven' && theme.bakingBonus)
+      ? 1 + theme.bakingBonus
+      : ((info.station === 'kettle' || info.station === 'pot') && theme.teaBonus)
+        ? 1 + theme.teaBonus
+        : 1;
+    return Math.round(info.baseCoins * 1.25 * getCafeTipMultiplier() * (1 + getLevelPerks(state.level).coinBonus) * dodMult * stationMult);
+  }
+
+  function getDishPriceChip(recipe) {
+    if (recipe.forCats) {
+      return `<span class="tag-chip dish-price-chip" title="Столько доверия даст котику это лакомство">+${getCatTreatTrustGain(recipe)} ♥</span>`;
+    }
+    return `<span class="tag-chip dish-price-chip" title="Столько заплатит гость кафе за порцию. Друзья и любители этого блюда дадут больше, шедевр стоит в полтора раза дороже"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-coin.png?v=163" alt="" draggable="false" />≈ ${getDishCafePrice(recipe.id)}</span>`;
+  }
+
   function renderCookingField() {
     if (!cookingCtx || !cookingModalBodyEl) return;
     if (cookingCtx.rafId) {
@@ -11822,7 +11843,7 @@
         busyCard.innerHTML = `
           <div class="item-thumb"><img src="${activeR.img}" alt="${activeR.name}" /></div>
           <div class="item-meta">
-            <div class="item-title">${activeR.name}${slotTag} <span class="tag-chip ${done ? 'veg' : ''}">${spoiled ? '💨 Подгорело' : (done ? 'Готово ✨' : `${pct}% · ${formatGrowTime(rem)}`)}</span></div>
+            <div class="item-title">${activeR.name}${slotTag} ${spoiled ? '' : getDishPriceChip(activeR)} <span class="tag-chip ${done ? 'veg' : ''}">${spoiled ? '💨 Подгорело' : (done ? 'Готово ✨' : `${pct}% · ${formatGrowTime(rem)}`)}</span></div>
             <div class="item-desc">${spoiled ? 'Блюдо простояло слишком долго и подгорело — убери, чтобы освободить слот.' : (done ? 'Аромат стоит на всю кухню — можно снимать с плиты!' : (canStir ? 'Можно помешать и проверить жар (+10% к готовности)!' : 'Спокойно томится на плите — следующее помешивание скоро откроется.'))}</div>
             <div class="item-actions">
               ${done ? `<button type="button" class="btn-soft small chest-open-btn" data-act="collect">${spoiled ? '💨 Убрать' : '🍽 Забрать блюдо'}</button>` : ''}
@@ -11941,6 +11962,7 @@
             <div class="item-meta">
               <div class="item-title">
                 <span>${r.name}</span>
+                ${getDishPriceChip(r)}
                 ${masteryBadge}
                 ${isDod ? '<span class="dod-chip">📌 Блюдо дня +20%</span>' : ''}
                 ${haveMp > 0 ? `<span class="masterpiece-chip">🌟 шедевров: ${haveMp}</span>` : ''}
@@ -11971,7 +11993,7 @@
 
     // MODE 2: Quick Interactive Stir while already cooking on the stove
     if (cookingCtx.mode === 'stir') {
-      cookingModalTitleEl.textContent = `Помешать: ${r.name}`;
+      cookingModalTitleEl.innerHTML = `Помешать: ${r.name} ${getDishPriceChip(r)}`;
       const board = document.createElement('div');
       board.className = 'cook-board';
       const ringCircumference = 2 * Math.PI * 98;
@@ -12002,7 +12024,7 @@
     }
 
     // MODE 3: Full 3-Step Interactive Cooking Minigame ("Поле готовки")
-    cookingModalTitleEl.textContent = `Готовим: ${r.name}`;
+    cookingModalTitleEl.innerHTML = `Готовим: ${r.name} ${getDishPriceChip(r)}`;
     const stepBar = document.createElement('div');
     stepBar.className = 'cook-step-bar';
     const stepsMeta = [

@@ -5893,3 +5893,15 @@ body.device-desktop .hud-task-board { top: 108px; }
 body.device-desktop .top-hud :is(.currency-sub, .boost-timer) { font-size: 11.5px; line-height: 1; }
 /* ===== v262: the toolbar of the selected thing stands above the room, not over the furniture ===== */
 body:not(.device-phone) .conservatory-viewport:not(.pan-x-enabled) .layout-floating-bar { top: auto; bottom: calc(100% + 6px); width: max-content; max-width: 112%; }
+
+/* v263: dish price while cooking */
+.tag-chip.dish-price-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  background: #ffe9a8;
+  color: #6b4300;
+  white-space: nowrap;
+  vertical-align: middle;
+}
