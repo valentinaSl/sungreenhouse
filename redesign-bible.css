@@ -5866,3 +5866,23 @@ body.device-desktop .scene-stage.layout-edit-mode .scene-outside-bg { -webkit-bo
 body.device-desktop .scene-stage.layout-edit-mode::before { content: ''; position: absolute; left: 138%; top: -38%; width: 76%; height: 176%; z-index: 18; pointer-events: none; mix-blend-mode: multiply; }
 body.device-desktop .scene-stage.layout-edit-mode:is(.home-mood-starry, .theme-midnight_fireflies, .room-theme-midnight_fireflies)::before { background: rgba(86, 80, 142, 0.86); }
 body.device-desktop .scene-stage.layout-edit-mode:is(.theme-storm_cozy, .room-theme-storm_cozy)::before { background: rgba(52, 74, 106, 0.5); }
+/* ===== Happy Hour in the café ===== */
+.board-special-card.is-happy-hour { background: linear-gradient(135deg, #fffaf4, #ffe9ec); border-color: rgba(214, 130, 146, 0.45); }
+.is-happy-hour .board-special-pills { align-items: center; }
+.happy-hour-reason { font-size: 12px; color: #8f3524; }
+.happy-hour-pill {
+  position: absolute;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  z-index: 15;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff3ee;
+  border: 2px solid #d98a94;
+  color: #7a2f3d;
+  font-family: var(--font-ui-bold);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}

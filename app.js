@@ -3336,6 +3336,84 @@
     return Math.min(MAX_GARDEN_BEDS, BASE_GARDEN_BEDS + extra);
   }
 
+  // ===== Happy Hour: once a day, guests arrive at once and eat twice as fast, but dishes pay less =====
+  const HAPPY_HOUR_MS = 60 * 60 * 1000;
+  const HAPPY_HOUR_TABLE_PRICE = 250;
+  const HAPPY_HOUR_DISCOUNT = 0.20;
+
+  function getHappyHourPrice() {
+    return HAPPY_HOUR_TABLE_PRICE * getUnlockedCafeTableCount();
+  }
+
+  // The hour stands still while the café is closed for the night or for studying
+  function isHappyHourPaused() {
+    return isNightShiftMode() || isCafeOnStudyBreak();
+  }
+
+  function isHappyHourActive(now = Date.now()) {
+    return (state.cafe?.happyHour?.until || 0) > now && !isHappyHourPaused();
+  }
+
+  // Does not stack with the ×2 boost
+  function getGuestEatSpeed(now = Date.now()) {
+    return isHappyHourActive(now) ? 2 : getGrowthSpeedMultiplier(now);
+  }
+
+  // Dishes on the shelf that no waiting guest has asked for yet
+  function getUnclaimedReadyDishIds() {
+    const claimed = {};
+    (state.cafe?.seats || []).forEach((s) => {
+      if (s && s.phase === 'ordering' && s.orderKind === 'dish') claimed[s.orderId] = (claimed[s.orderId] || 0) + 1;
+    });
+    return getAvailableDishIdsForGuests().filter((id) => (state.dishes[id] || 0) > (claimed[id] || 0));
+  }
+
+  function getReadyDishCount() {
+    return getAvailableDishIdsForGuests().reduce((n, id) => n + (state.dishes[id] || 0), 0);
+  }
+
+  function getHappyHourBlockReason(now = Date.now()) {
+    const hh = state.cafe?.happyHour;
+    if ((hh?.until || 0) > now) return 'Счастливый час уже идёт';
+    if (hh?.dayKey === getLocalDayKey(now)) return 'Сегодня уже был, приходи завтра';
+    if (isNightShiftMode()) return 'Ночью кафе закрыто';
+    if (isCafeOnStudyBreak()) return 'Во время учёбы кафе закрыто';
+    if (getReadyDishCount() <= 0) return 'Сначала приготовь блюда на Кухне';
+    if (Math.floor(state.coins) < getHappyHourPrice()) return 'Не хватает монет';
+    return '';
+  }
+
+  function startHappyHour() {
+    if (!requireActiveSession('начать счастливый час')) return;
+    const now = Date.now();
+    const reason = getHappyHourBlockReason(now);
+    if (reason) {
+      showToast(reason);
+      return;
+    }
+    ensureCafeSeatsSynced();
+    state.coins -= getHappyHourPrice();
+    state.cafe.happyHour = { dayKey: getLocalDayKey(now), until: now + HAPPY_HOUR_MS, served: 0, earned: 0 };
+    state.cafe.seatCooldowns = state.cafe.seatCooldowns.map(() => 0);
+    // Guests waiting for something that is not cooked yet switch to a dish from the shelf
+    state.cafe.seats.forEach((seat) => {
+      if (!seat || seat.phase !== 'ordering' || seat.orderKind !== 'dish' || (state.dishes[seat.orderId] || 0) > 0) return;
+      const ready = getUnclaimedReadyDishIds();
+      if (ready.length > 0) seat.orderId = pickGuestDish(CAFE_GUESTS[seat.guestId] || {}, ready);
+    });
+    SFX.cafeBell();
+    syncRoomVisitors(now);
+    showToast('☕ Счастливый час начался! Гости уже в дверях.');
+    renderHud();
+    renderRoomScene();
+    if (activeDrawer) renderDrawerContent();
+    saveState();
+  }
+
+  function getHappyHourPillText(now = Date.now()) {
+    return `☕ Счастливый час · ещё ${formatDuration(state.cafe.happyHour.until - now)}`;
+  }
+
   function getUnlockedCafeTableCount(slotUpgrades = state?.slotUpgrades) {
     const extra = Math.max(0, Math.min(SLOT_UPGRADES.cafeTables.prices.length, Math.floor(Number(slotUpgrades?.cafeTables) || 0)));
     return Math.min(MAX_CAFE_TABLES, BASE_CAFE_TABLES + extra);
@@ -3885,6 +3963,9 @@
       ]));
       if (!merged.cafe.invitedDayByGuest || typeof merged.cafe.invitedDayByGuest !== 'object') {
         merged.cafe.invitedDayByGuest = {};
+      }
+      if (merged.cafe.happyHour) {
+        merged.cafe.happyHour.until = Math.min(Date.now() + HAPPY_HOUR_MS, Number(merged.cafe.happyHour.until) || 0);
       }
       merged.freezeTokens = Math.max(0, Math.min(99, Math.floor(Number(parsed.freezeTokens) || 0)));
       merged.freezeUntil = Math.max(0, Number(parsed.freezeUntil) || 0);
@@ -7503,6 +7584,31 @@
         </div>
       `;
       cafeBoardModalBodyEl.appendChild(themeCard);
+
+      const hhOn = (state.cafe?.happyHour?.until || 0) > now;
+      const hhReason = getHappyHourBlockReason(now);
+      const hhCard = document.createElement('div');
+      hhCard.className = 'board-special-card is-happy-hour';
+      hhCard.innerHTML = `
+        <div class="board-special-thumb"><img src="./assets/upgrades/bell.png?v=245" alt="" /></div>
+        <div class="board-special-meta">
+          <div class="board-special-kicker">Раз в день · длится час</div>
+          <div class="board-special-title">Счастливый час</div>
+          <div class="board-special-desc">Гости приходят сразу и кушают в 2 раза быстрее, но платят за блюда на <strong>${Math.round(HAPPY_HOUR_DISCOUNT * 100)}% меньше</strong>. Наготовь побольше заранее! С «Темпом ×2» не складывается, на время ночи и учёбы встаёт на паузу.</div>
+          <div class="board-special-pills">
+            <span class="tag-chip">Готовых блюд: ${getReadyDishCount()}</span>
+            <button type="button" class="btn-soft small ${hhReason ? '' : 'chest-open-btn'}" data-happy-hour ${hhReason ? 'disabled' : ''}>${hhOn ? (isHappyHourPaused() ? 'На паузе' : 'Уже идёт') : `Начать · ${getHappyHourPrice()} 🪙`}</button>
+            ${hhReason && !hhOn ? `<span class="happy-hour-reason">${hhReason}</span>` : ''}
+          </div>
+        </div>
+      `;
+      hhCard.querySelector('[data-happy-hour]').addEventListener('click', () => {
+        startHappyHour();
+        if (!isHappyHourActive()) return;
+        closeCafeBoardModal();
+        if (state.currentZone !== 'cafe') switchZone('cafe');
+      });
+      cafeBoardModalBodyEl.appendChild(hhCard);
 
       const actionsRow = document.createElement('div');
       actionsRow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;';
@@ -12589,6 +12695,7 @@
     }
 
     let spawnedCount = 0;
+    const happyHour = isHappyHourActive(now);
 
     if (studyBreak && !nightClosed) {
       // Guests who are already seated stay, nobody new comes in
@@ -12599,7 +12706,7 @@
         // Respect hidden random pause between guests so visits feel spontaneous!
         if ((state.cafe.seatCooldowns[i] || 0) > now) continue;
         // Stagger additional seats so multiple guests don't all pop in simultaneously
-        if (i > 0 && spawnedCount > 0 && (state.cafe.seatCooldowns[i] || 0) === 0) {
+        if (!happyHour && i > 0 && spawnedCount > 0 && (state.cafe.seatCooldowns[i] || 0) === 0) {
           state.cafe.seatCooldowns[i] = now + rollRandomCafeArrivalMs();
           continue;
         }
@@ -12614,11 +12721,14 @@
         // only one guest at a time waits for it, so the other tables stay varied
         const dodWaiting = state.cafe.seats.some((s) => s && s.phase === 'ordering' && s.orderId === dodToday);
         // Until it has been served today, the next free guest always asks for it
-        const dodChance = dodWaiting ? 0 : !state.cafe.dishOfDay?.served ? 1 : (state.dishes[dodToday] || 0) > 0 ? 0.6 : 0.4;
-        const plainPool = availDishes.filter((id) => id !== dodToday);
+        // In a happy hour guests pick from the shelf, so that no table is stuck waiting for the kitchen
+        const readyPool = happyHour ? getUnclaimedReadyDishIds() : [];
+        const orderPool = readyPool.length > 0 ? readyPool : availDishes;
+        const dodChance = dodWaiting || (readyPool.length > 0 && !readyPool.includes(dodToday)) ? 0 : !state.cafe.dishOfDay?.served ? 1 : (state.dishes[dodToday] || 0) > 0 ? 0.6 : 0.4;
+        const plainPool = orderPool.filter((id) => id !== dodToday);
         const dishId = isDishUnlocked(dodToday) && (Math.random() < dodChance || plainPool.length === 0)
           ? dodToday
-          : pickGuestDish(chosen, plainPool.length > 0 ? plainPool : availDishes);
+          : pickGuestDish(chosen, plainPool.length > 0 ? plainPool : orderPool);
         state.cafe.seats[i] = { guestId: chosen.id, orderKind: 'dish', orderId: dishId, phase: 'ordering', progress: 0, payout: 0 };
         spawnedCount += 1;
       }
@@ -12744,7 +12854,13 @@
     const vaseMult = getCafeTipMultiplier();
     const perks = getLevelPerks(state.level);
     const quizMult = getQuizCoinMultiplier();
-    const payout = Math.round(info.baseCoins * 1.25 * friendMult * vaseMult * (1 + perks.coinBonus) * quizMult * dodMult * themeStationMult * mpMult * favMult);
+    const happyHour = isHappyHourActive(nowServe);
+    const happyMult = happyHour ? 1 - HAPPY_HOUR_DISCOUNT : 1.0;
+    const payout = Math.round(info.baseCoins * 1.25 * friendMult * vaseMult * (1 + perks.coinBonus) * quizMult * dodMult * themeStationMult * mpMult * favMult * happyMult);
+    if (happyHour) {
+      state.cafe.happyHour.served = (state.cafe.happyHour.served || 0) + 1;
+      state.cafe.happyHour.earned = (state.cafe.happyHour.earned || 0) + payout;
+    }
 
     // Guest now sits and enjoys eating (25 min, less with better silverware)
     seat.phase = 'eating';
@@ -12760,8 +12876,9 @@
     if (isDod) advanceDailyTask('dod');
     if (isDod) extraTags.push(`📌 блюдо дня +${Math.round((dodMult - 1) * 100)}%`);
     if (themeStationMult > 1) extraTags.push(`${themeNow.icon} +${Math.round((themeStationMult - 1) * 100)}%`);
+    if (happyHour) extraTags.push(`☕ счастливый час −${Math.round(HAPPY_HOUR_DISCOUNT * 100)}%`);
     const tagStr = extraTags.length > 0 ? ` (${extraTags.join(' · ')})` : '';
-    showToast(`🍽 ${guest.name} в восторге от «${info.name}»${tagStr}! Оплата +${payout} 🪙 будет готова через ~${Math.round(getGuestEatSec() / getGrowthSpeedMultiplier() / 60)} мин.`);
+    showToast(`🍽 ${guest.name} в восторге от «${info.name}»${tagStr}! Оплата +${payout} 🪙 будет готова через ~${Math.round(getGuestEatSec() / getGuestEatSpeed() / 60)} мин.`);
     spawnFx(seatIdx === 0 ? 66 : 84, 40, `${servedMasterpiece ? '🌟 Шедевр! ' : '🍽 '}${info.name}`);
     renderHud();
     renderRoomScene();
@@ -12831,7 +12948,7 @@
     addXp(24);
     SFX.sunburst();
 
-    const waitMs = rollRandomCafeArrivalMs();
+    const waitMs = isHappyHourActive() ? 0 : rollRandomCafeArrivalMs();
     ensureCafeSeatsSynced();
     state.cafe.seatCooldowns[seatIdx] = Date.now() + waitMs;
 
@@ -13505,6 +13622,13 @@
         roomLayerEl.appendChild(sign);
       }
 
+      if (isHappyHourActive()) {
+        const pill = document.createElement('div');
+        pill.className = 'happy-hour-pill';
+        pill.textContent = getHappyHourPillText();
+        roomLayerEl.appendChild(pill);
+      }
+
       // Interactive Café Daily Board hotspot: ONLY active as a clean invisible hitbox on placed cf_chalkboard (no ugly floating pill on empty wall — Gazette is also right inside Журнал -> Гости!)
       const nowCafe = Date.now();
       const dodIdCafe = getTodayDishOfDayId(nowCafe);
@@ -13637,7 +13761,7 @@
           const catObj = CATS[seat.orderId];
           const catName = catObj ? catObj.name : 'котика';
           if (seat.phase === 'eating') {
-            const remSec = Math.ceil(((1 - (seat.progress || 0)) * (seat.eatSec || 300)) / speed);
+            const remSec = Math.ceil(((1 - (seat.progress || 0)) * (seat.eatSec || 300)) / getGuestEatSpeed());
             wrap.innerHTML = `
               <div class="cafe-order-bubble">
                 <div class="cafe-order-top">${catObj ? `<img src="${catObj.img}" alt="${catName}" />` : ''}<span>🐾 Гладит ${catName}…</span></div>
@@ -13687,7 +13811,7 @@
           const info = getOrderItemInfo('dish', seat.orderId);
           if (!info) return;
           if (seat.phase === 'eating') {
-            const remSec = Math.ceil(((1 - (seat.progress || 0)) * (seat.eatSec || 1500)) / speed);
+            const remSec = Math.ceil(((1 - (seat.progress || 0)) * (seat.eatSec || 1500)) / getGuestEatSpeed());
             wrap.innerHTML = `
               <div class="cafe-order-bubble">
                 <div class="cafe-order-top"><img src="${info.img}" alt="${info.name}" /><span>🍽 Кушает…</span></div>
@@ -13730,7 +13854,7 @@
             const mpMultEst = hasMpEst ? 1.50 : 1.0;
             const isFavEst = isFavDish(guest, seat.orderId);
             const favMultEst = isFavEst ? 1 + FAV_DISH_COIN_BONUS : 1.0;
-            const estPayout = Math.round(info.baseCoins * 1.25 * (1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0)) * getCafeTipMultiplier() * (1 + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier() * dodMultEst * stMultEst * mpMultEst * favMultEst);
+            const estPayout = Math.round(info.baseCoins * 1.25 * (1 + getGuestFriendshipBonus(guest.id) + (guest.tipBonus || 0)) * getCafeTipMultiplier() * (1 + getLevelPerks(state.level).coinBonus) * getQuizCoinMultiplier() * dodMultEst * stMultEst * mpMultEst * favMultEst * (isHappyHourActive() ? 1 - HAPPY_HOUR_DISCOUNT : 1));
             const hasItem = info.have > 0;
             if (hasItem) wrap.classList.add('guest-action-ready');
             wrap.innerHTML = `
@@ -13739,6 +13863,7 @@
                 ${isDodEst ? '<div class="cafe-order-dod-tag">📌 Блюдо дня +20%</div>' : ''}
                 ${isFavEst ? `<div class="cafe-order-dod-tag is-fav">♥ Любимое блюдо +${Math.round(FAV_DISH_COIN_BONUS * 100)}%</div>` : ''}
                 ${hasMpEst ? '<div class="cafe-order-dod-tag" style="background:#fff2cc;color:#7d480a;">🌟 Подадим шедевр ×1.5</div>' : ''}
+                ${isHappyHourActive() ? `<div class="cafe-order-dod-tag">☕ Счастливый час −${Math.round(HAPPY_HOUR_DISCOUNT * 100)}%</div>` : ''}
                 <div class="cafe-order-reward">+${estPayout} 🪙 · готово: ${info.have}</div>
                 <button type="button" class="btn-soft small ${hasItem ? 'chest-open-btn' : ''}" data-guest-act="${hasItem ? 'serve' : 'go'}">
                   ${hasItem ? '🍽 Подать блюдо' : '→ На Кухню'}
@@ -13893,6 +14018,8 @@
     }
 
     if (zone === 'cafe') {
+      const happyPill = roomLayerEl.querySelector('.happy-hour-pill');
+      if (happyPill && isHappyHourActive(now)) happyPill.textContent = getHappyHourPillText(now);
       (state.cafe?.seats || []).forEach((seat, idx) => {
         if (!seat || seat.phase !== 'eating') return;
         const wrap = roomLayerEl.querySelector(`.cafe-guest-spot[data-seat-idx="${idx}"]`);
@@ -13900,7 +14027,7 @@
         const remEl = wrap.querySelector('.cafe-order-reward');
         if (!remEl) return;
         const totalSec = seat.eatSec || (seat.orderKind === 'catVisit' ? 300 : 1500);
-        const remSec = Math.ceil(((1 - (seat.progress || 0)) * totalSec) / speed);
+        const remSec = Math.ceil(((1 - (seat.progress || 0)) * totalSec) / getGuestEatSpeed(now));
         remEl.textContent = `Осталось ${formatGrowTime(remSec)} · +${seat.payout} 🪙`;
       });
       return;
@@ -19551,7 +19678,7 @@
     }
     if (zone === 'cafe') {
       const nowC = Date.now();
-      return (state.cafe?.seats || []).some((s) => s && s.phase === 'eating') ||
+      return isHappyHourActive(nowC) || (state.cafe?.seats || []).some((s) => s && s.phase === 'eating') ||
         (state.cafe?.seatCooldowns || []).some((t) => t > nowC);
     }
     return false;
@@ -19577,6 +19704,20 @@
       // The ×2 boost adds a second of growth for every second it was active since the last tick
       const boostSec = Math.min(dtSec, Math.max(0, (state.boostUntil || 0) - prevTickAt) / 1000);
       const grownSec = dtSec + boostSec;
+      const happy = state.cafe?.happyHour;
+      let happySec = 0;
+      if (happy && happy.until > prevTickAt) {
+        if (isHappyHourPaused()) {
+          happy.until += dtMs;
+        } else {
+          happySec = Math.min(dtSec, (happy.until - prevTickAt) / 1000);
+          if (happy.until <= now) {
+            showToast(`☕ Счастливый час закончился: гостей накормлено ${happy.served || 0}, выручка ${happy.earned || 0} 🪙`);
+            if (state.currentZone === 'cafe') anyRoomProgressFinished = true;
+          }
+        }
+      }
+      const eatenSec = dtSec + Math.max(boostSec, happySec);
       const getReadyAt = (needSec) => {
         const realSec = needSec <= boostSec * 2 ? needSec / 2 : needSec - boostSec;
         const finishedAt = Math.min(now, prevTickAt + Math.round(realSec * 1000));
@@ -19654,7 +19795,7 @@
       // 4. Café Guests Eating + Arrival Cooldowns (synced!)
       (state.cafe?.seats || []).forEach((seat) => {
         if (seat && seat.phase === 'eating') {
-          seat.progress = Math.min(1, (seat.progress || 0) + grownSec / (seat.eatSec || 1500));
+          seat.progress = Math.min(1, (seat.progress || 0) + eatenSec / (seat.eatSec || 1500));
           if (seat.progress >= 1) {
             seat.phase = 'done';
             if (state.currentZone === 'cafe') anyRoomProgressFinished = true;
