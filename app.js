@@ -6124,7 +6124,12 @@
       const drawerReserve = 392;
       const padX = 18;
       // Next to the panel the room is smaller, but shows the same side walls as during the game
-      const { topSafe, availH, side } = getDesktopRoomSize(vw, vh, usedSide);
+      const { side } = getDesktopRoomSize(vw, vh, usedSide);
+      // The toolbar of the selected thing stands above the room, on the drawn ceiling
+      const TOOLBAR_ROOM = 50;
+      const insets = getHudInsets(vh);
+      const topSafe = insets.topSafe + TOOLBAR_ROOM;
+      const availH = Math.max(200, vh - topSafe - insets.botSafe);
       const availW = Math.max(320, vw - drawerReserve - padX * 2);
       sideRoom = side;
       w = Math.min(availH * imgRatio, availW / (1 + side * 2));

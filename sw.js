@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sun-greenhouse-v261';
+const CACHE_NAME = 'sun-greenhouse-v262';
 const ASSETS = [
   './',
   './assets/flat/shell-cafe-wide.webp',

@@ -5891,3 +5891,5 @@ body.device-desktop :is(.top-hud, .bottom-dock, .hud-task-bar) { zoom: 0.82; }
 body.device-desktop .hud-task-board { top: 108px; }
 /* The smallest captions keep a readable size */
 body.device-desktop .top-hud :is(.currency-sub, .boost-timer) { font-size: 11.5px; line-height: 1; }
+/* ===== v262: the toolbar of the selected thing stands above the room, not over the furniture ===== */
+body:not(.device-phone) .conservatory-viewport:not(.pan-x-enabled) .layout-floating-bar { top: auto; bottom: calc(100% + 6px); width: max-content; max-width: 112%; }
