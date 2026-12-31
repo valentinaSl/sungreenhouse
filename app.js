@@ -15174,6 +15174,18 @@
     saveState();
   }
 
+  // «Растёт» / «Созрело» marks in the planting list: what of this plant already stands in pots or beds
+  function plantedBadgesHtml(slots, plantId) {
+    const mine = (slots || []).filter((s) => s && s.plantId === plantId && !s.wilted);
+    const growing = mine.filter((s) => s.progress < 1).length;
+    const ready = mine.length - growing;
+    const count = (n) => (n > 1 ? `: ${n}` : '');
+    return [
+      growing ? `<span class="seed-planted-badge">🌱 Уже растёт${count(growing)}</span>` : '',
+      ready ? `<span class="seed-planted-badge is-ready">✨ Созрело${count(ready)}</span>` : ''
+    ].join('');
+  }
+
   function openGardenBedPopover(bedIdx, slotEl) {
     activePotIndex = bedIdx;
     popoverListEl.innerHTML = '';
@@ -15189,6 +15201,7 @@
         <strong>${escapeHtml(plant.name)}</strong>
         <span>${plant.seedCost} ☀️ · ${formatGrowHoursOrMins(plant.growSec)} · +${plant.harvestCoins} 🪙</span>
         <span class="seed-stock-badge${stockQty === 0 ? ' is-empty' : ''}">🧺 В запасе: ${stockQty}</span>
+        ${plantedBadgesHtml(state.gardenBeds, plant.id)}
       `;
       btn.addEventListener('click', () => plantInGardenBed(bedIdx, plant.id));
       popoverListEl.appendChild(btn);
@@ -15227,6 +15240,7 @@
         <strong>${plant.name}</strong>
         <span>${plant.seedCost} ☀️ · ${Math.round(plant.growSec / 60)} мин</span>
         <span class="seed-stock-badge${stockQty === 0 ? ' is-empty' : ''}">🧺 В запасе: ${stockQty}</span>
+        ${plantedBadgesHtml(state.pots, plant.id)}
       `;
       btn.addEventListener('click', () => plantInPot(potIdx, plant.id));
       popoverListEl.appendChild(btn);

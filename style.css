@@ -3950,6 +3950,22 @@ html, body {
   border-color: rgba(188, 168, 148, 0.5);
 }
 
+.popover-seed-btn .seed-planted-badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #6b4a86;
+  background: rgba(238, 228, 248, 0.95);
+  border: 1px solid rgba(168, 138, 196, 0.5);
+}
+
+.popover-seed-btn .seed-planted-badge.is-ready {
+  color: #86591a;
+  background: rgba(253, 236, 200, 0.95);
+  border-color: rgba(214, 168, 92, 0.6);
+}
+
 .tag-chip.seed-stock-chip {
   color: #3f6a45;
   background: rgba(223, 242, 224, 0.92);
