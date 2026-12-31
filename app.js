@@ -1321,8 +1321,8 @@
       id: 'wateringCan',
       name: 'Латунная лейка',
       img: './assets/upgrades/can.png?v=248',
-      desc: 'Каждый полив из лейки ускоряет рост ещё на 2% за уровень.',
-      effect: (lvl) => `+${8 + lvl * 2}% роста за полив`
+      desc: 'Каждый полив убирает ещё 2% оставшегося времени роста за уровень.',
+      effect: (lvl) => `−${8 + lvl * 2}% оставшегося времени за полив`
     },
     {
       id: 'sunGlass',
@@ -6228,7 +6228,7 @@
     const watersLeft = Math.max(0, Math.floor(state.breakWatersLeft || 0));
     const waterPct = 8 + getWateringCanBonus();
     if (waterValEl) waterValEl.textContent = watersLeft;
-    if (waterSubEl) waterSubEl.textContent = watersLeft > 0 ? `лейка · +${waterPct}%` : 'лейка пуста';
+    if (waterSubEl) waterSubEl.textContent = watersLeft > 0 ? `лейка · −${waterPct}%` : 'лейка пуста';
     if (waterPillEl) waterPillEl.classList.toggle('has-water', watersLeft > 0);
 
     const quizBuffOn = (state.quizCoinBuffUntil || 0) > now && (state.quizCoinBuffPct || 0) > 0;
@@ -6740,6 +6740,17 @@
     const skinBonus = found ? (found.bonusPct || 0) : 0;
     const upgradeBonus = (state.upgrades?.wateringCan || 0) * 2;
     return skinBonus + upgradeBonus;
+  }
+
+  // Watering removes a share of the time that is still left, not of the full growing time,
+  // so long plants cannot be rushed with a few cans. Returns the seconds saved.
+  function waterPlant(slot, plant) {
+    const speed = getGrowthSpeedMultiplier();
+    const leftSec = ((1 - slot.progress) * plant.growSec) / speed;
+    // At least a minute, otherwise the last seconds could never be watered away
+    const savedSec = Math.min(leftSec, Math.max(60, leftSec * (8 + getWateringCanBonus()) / 100));
+    slot.progress = savedSec >= leftSec ? 1 : Math.min(1, slot.progress + (savedSec * speed) / plant.growSec);
+    return savedSec;
   }
 
   function isPlantUnlocked(plantId) {
@@ -13929,7 +13940,7 @@
 
         slot.title = statusText;
         slot.innerHTML = `
-          ${canWaterNow ? `<div class="pot-water-badge" title="Нажми на горшок, чтобы полить (+${waterPct}%)">💧 +${waterPct}%</div>` : ''}
+          ${canWaterNow ? `<div class="pot-water-badge" title="Нажми на горшок, чтобы полить (−${waterPct}% от оставшегося времени)">💧 −${waterPct}%</div>` : ''}
           <div class="plant-sprite-wrap">
             ${potBackHtml}
             <img class="plant-sprite" src="${spriteSrc}" alt="${plant.name}" draggable="false" />
@@ -14057,11 +14068,10 @@
       const waterStats = ensureStateStats();
       waterStats.totalWaters = (waterStats.totalWaters || 0) + 1;
       advanceDailyTask('water');
-      const waterPct = 8 + getWateringCanBonus();
-      pot.progress = Math.min(1, pot.progress + waterPct / 100);
+      const savedSec = waterPlant(pot, plant);
       addXp(2);
       SFX.water();
-      spawnFx(parseFloat(spot.left), 68, `💧 Полив +${waterPct}% (в лейке: ${state.breakWatersLeft})`);
+      spawnFx(parseFloat(spot.left), 68, `💧 Полив: −${formatGrowTime(Math.round(savedSec))} (в лейке: ${state.breakWatersLeft})`);
       if (pot.progress >= 1 || state.breakWatersLeft === 0) {
         renderPlanters();
       } else {
@@ -15084,11 +15094,10 @@
       const waterStats = ensureStateStats();
       waterStats.totalWaters = (waterStats.totalWaters || 0) + 1;
       advanceDailyTask('water');
-      const waterPct = 8 + getWateringCanBonus();
-      bed.progress = Math.min(1, bed.progress + waterPct / 100);
+      const savedSec = waterPlant(bed, plant);
       addXp(3);
       SFX.water();
-      spawnFx(parseFloat(slotEl.style.left) || 60, 100 - (parseFloat(slotEl.style.bottom) || 30) - 10, `💧 Полив +${waterPct}% (в лейке: ${state.breakWatersLeft})`);
+      spawnFx(parseFloat(slotEl.style.left) || 60, 100 - (parseFloat(slotEl.style.bottom) || 30) - 10, `💧 Полив: −${formatGrowTime(Math.round(savedSec))} (в лейке: ${state.breakWatersLeft})`);
       if (bed.progress >= 1 || state.breakWatersLeft === 0 || bed.progress >= 0.55) {
         renderRoomScene('ogorod');
       } else {
