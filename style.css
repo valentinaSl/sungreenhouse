@@ -9209,6 +9209,38 @@ html, body {
   cursor: pointer;
 }
 
+.cook-eater-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(206, 168, 134, 0.24);
+}
+
+.cook-eater-switch button {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6d4f3d;
+  font: inherit;
+  font-size: 12.4px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cook-eater-switch button[aria-pressed="true"] {
+  background: #fffaf3;
+  color: #45662f;
+  box-shadow: 0 1px 4px rgba(120, 82, 54, 0.24);
+}
+
+.cook-eater-switch button:focus-visible {
+  outline: 2px solid #689f63;
+  outline-offset: 1px;
+}
+
 .cook-filter-count {
   font-size: 11.8px;
   font-weight: 700;

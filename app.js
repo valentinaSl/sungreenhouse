@@ -3166,7 +3166,7 @@
       merchantStock: null,
       catPlacePins: {},
       cookFilterCanNow: true,
-      cookFilterShowCats: true,
+      cookFilterFor: 'all',
       recentStudyQuizzes: [],
       likedQuizCards: [],
       dislikedQuizCards: [],
@@ -3657,7 +3657,10 @@
         merchantStock: (parsed.merchantStock && Array.isArray(parsed.merchantStock.ids)) ? { ...parsed.merchantStock } : null,
         merchantPurchases: (parsed.merchantPurchases && typeof parsed.merchantPurchases === 'object') ? { ...parsed.merchantPurchases } : {},
         cookFilterCanNow: parsed.cookFilterCanNow === undefined ? true : Boolean(parsed.cookFilterCanNow),
-        cookFilterShowCats: parsed.cookFilterShowCats === undefined ? true : Boolean(parsed.cookFilterShowCats),
+        // Saves made before v252 only had the «show cat treats» checkbox
+        cookFilterFor: ['all', 'people', 'cats'].includes(parsed.cookFilterFor)
+          ? parsed.cookFilterFor
+          : (parsed.cookFilterShowCats === false ? 'people' : 'all'),
         recentStudyQuizzes: Array.isArray(parsed.recentStudyQuizzes)
           ? parsed.recentStudyQuizzes.filter((x) => x && typeof x.q === 'string' && Array.isArray(x.options) && x.options.length >= 2).slice(0, 40)
           : [],
@@ -11645,13 +11648,14 @@
 
       const recipesForStation = Object.values(KITCHEN_RECIPES).filter((r) => (r.station || 'oven') === st.id);
       const allVisible = recipesForStation.filter((r) => isDishUnlocked(r.id));
-      const filterShowCats = state.cookFilterShowCats !== false;
-      const visible = filterShowCats ? allVisible : allVisible.filter((r) => !r.forCats);
+      const filterFor = state.cookFilterFor || 'all';
+      const matchesEater = (r) => filterFor === 'all' || Boolean(r.forCats) === (filterFor === 'cats');
+      const visible = allVisible.filter(matchesEater);
       const cookableOnStation = visible.filter((r) => Boolean(getMatchingIngredients(r)));
       const filterCanNow = state.cookFilterCanNow !== false;
       const dodIdToday = getTodayDishOfDayId();
 
-      // «✅ Можно приготовить сейчас» + «🐱 Кошачьи лакомства» Filter Bar (remembers user toggles!)
+      // «✅ Можно приготовить сейчас» + «Всё / Для людей / Для котиков» Filter Bar (remembers the choice)
       const filterBar = document.createElement('div');
       filterBar.className = 'cook-filter-bar';
       filterBar.style.flexWrap = 'wrap';
@@ -11661,10 +11665,9 @@
           <input type="checkbox" id="cookCanNowToggle" ${filterCanNow ? 'checked' : ''} />
           <span>✅ Можно приготовить сейчас</span>
         </label>
-        <label class="cook-filter-toggle">
-          <input type="checkbox" id="cookShowCatsToggle" ${filterShowCats ? 'checked' : ''} />
-          <span>🐱 Кошачьи лакомства</span>
-        </label>
+        <div class="cook-eater-switch" role="group" aria-label="Для кого готовим">
+          ${[['all', 'Всё'], ['people', '☕ Для людей'], ['cats', '🐱 Для котиков']].map(([id, label]) => `<button type="button" data-eater="${id}" aria-pressed="${filterFor === id}">${label}</button>`).join('')}
+        </div>
         <span class="cook-filter-count">доступно ${cookableOnStation.length} из ${visible.length}</span>
       `;
       filterBar.querySelector('#cookCanNowToggle').addEventListener('change', (e) => {
@@ -11672,10 +11675,12 @@
         saveState();
         renderCookingField();
       });
-      filterBar.querySelector('#cookShowCatsToggle').addEventListener('change', (e) => {
-        state.cookFilterShowCats = Boolean(e.target.checked);
-        saveState();
-        renderCookingField();
+      filterBar.querySelectorAll('[data-eater]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.cookFilterFor = btn.dataset.eater;
+          saveState();
+          renderCookingField();
+        });
       });
       cookingModalBodyEl.appendChild(filterBar);
 
@@ -11686,13 +11691,15 @@
       if (visible.length === 0) {
         const emptyNote = document.createElement('p');
         emptyNote.className = 'drawer-intro';
-        emptyNote.textContent = `Рецепты для «${st.name}» откроются из сундуков, когда вырастут нужные плоды. Пока можно переключиться на другую вкладку плиты сверху!`;
+        emptyNote.textContent = allVisible.length > 0
+          ? `Для «${st.name}» пока нет открытых рецептов ${filterFor === 'cats' ? 'для котиков' : 'для людей'}. Загляни на другую вкладку плиты или выбери «Всё».`
+          : `Рецепты для «${st.name}» откроются из сундуков, когда вырастут нужные плоды. Пока можно переключиться на другую вкладку плиты сверху!`;
         grid.appendChild(emptyNote);
       } else if (listToShow.length === 0 && filterCanNow) {
         const otherHints = STOVE_ORDER
           .filter((sid) => sid !== st.id)
           .map((sid) => {
-            const cnt = Object.values(KITCHEN_RECIPES).filter((r) => (r.station || 'oven') === sid && isDishUnlocked(r.id) && Boolean(getMatchingIngredients(r))).length;
+            const cnt = Object.values(KITCHEN_RECIPES).filter((r) => (r.station || 'oven') === sid && matchesEater(r) && isDishUnlocked(r.id) && Boolean(getMatchingIngredients(r))).length;
             return cnt > 0 ? `${STOVE_STATIONS[sid].emoji} ${STOVE_STATIONS[sid].name} (${cnt})` : null;
           })
           .filter(Boolean);
