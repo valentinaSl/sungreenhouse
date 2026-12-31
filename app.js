@@ -6054,9 +6054,12 @@
 
   function getDesktopRoomSize(vw, vh, usedSide) {
     const { topSafe, botSafe } = getHudInsets(vh);
-    const availH = Math.max(200, vh - topSafe - botSafe);
-    const w = Math.min(availH * 16 / 9, vw / (1 + usedSide * 2));
-    return { topSafe, availH, w, side: Math.min(SIDE_ROOM_MAX, Math.max(0, (vw - w) / 2 / w)) };
+    // The buttons may cover a narrow strip of the room's own ceiling and floor, there is no furniture in it
+    const TOP_LAP = 0.04;
+    const BOTTOM_LAP = 0.03;
+    const roomH = Math.max(200, (vh - topSafe - botSafe) / (1 - TOP_LAP - BOTTOM_LAP));
+    const w = Math.min(roomH * 16 / 9, vw / (1 + usedSide * 2));
+    return { topSafe: topSafe - roomH * TOP_LAP, availH: roomH, w, side: Math.min(SIDE_ROOM_MAX, Math.max(0, (vw - w) / 2 / w)) };
   }
 
   function syncStageRect(centerPan = false) {
