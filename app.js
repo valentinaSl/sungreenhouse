@@ -5942,6 +5942,42 @@
   }
 
   // ===== Keep 16:9 Scene Coordinates Locked to Background Cover (or Full-Room Contain / Mobile Pan) =====
+  function getHudInsets(vh) {
+    const GAP = 4;
+    const rects = (sel) => [...document.querySelectorAll(sel)].map((el) => el.getBoundingClientRect()).filter((b) => b.height > 0);
+    const topSafe = Math.max(0, ...rects('.top-hud .hud-group > *').map((b) => b.bottom)) + GAP;
+    const botSafe = vh - Math.min(vh, ...rects('.bottom-dock > *').map((b) => b.top)) + GAP;
+    // A wrapped or tall interface must never squeeze the room out
+    return { topSafe: Math.min(topSafe, vh * 0.2), botSafe: Math.min(botSafe, vh * 0.2) };
+  }
+
+  // Share of the room size that is drawn beyond each of its edges (matches the CSS and the wide pictures)
+  const STAGE_BLEED = 0.38;
+
+  // How far (in shares of the room width) things may stand on the side walls: what a player sees there
+  const SIDE_ROOM_MAX = 0.36;
+  const SIDE_ROOM_TOUCH = 0.22;
+  let sideRoom = 0;
+
+  // The side space already taken by furniture, so that every screen shows it
+  function getUsedSideRoom(zone) {
+    const map = state.roomTransforms?.[zone] || {};
+    const used = Object.keys(map).reduce((max, key) => {
+      const { left, scale } = map[key] || {};
+      if (typeof left !== 'number' || (left >= 2 && left <= 98)) return max;
+      const half = ((getSandboxDef(zone, key)?.w || 8) * (typeof scale === 'number' ? scale : 1)) / 2;
+      return Math.max(max, (left < 50 ? -left : left - 100) + half);
+    }, 0);
+    return Math.min(SIDE_ROOM_MAX, used / 100);
+  }
+
+  function getDesktopRoomSize(vw, vh, usedSide) {
+    const { topSafe, botSafe } = getHudInsets(vh);
+    const availH = Math.max(200, vh - topSafe - botSafe);
+    const w = Math.min(availH * 16 / 9, vw / (1 + usedSide * 2));
+    return { topSafe, availH, w, side: Math.min(SIDE_ROOM_MAX, Math.max(0, (vw - w) / 2 / w)) };
+  }
+
   function syncStageRect(centerPan = false) {
     const vw = viewportEl.clientWidth;
     const vh = viewportEl.clientHeight;
@@ -5949,6 +5985,9 @@
     const isPortrait = vh > vw;
     let w, h, left, top;
     let enablePanX = false;
+    const usedSide = getUsedSideRoom(getPreviewRoom());
+    sideRoom = SIDE_ROOM_TOUCH;
+    const editShare = isArranging() ? 1 + SIDE_ROOM_TOUCH * 2 : 1;
 
     if (deviceMode === 'phone') {
       if (isPortrait) {
@@ -5968,13 +6007,8 @@
         const botSafe = 54;
         const availW = Math.max(240, vw - drawerReserve - 8);
         const availH = Math.max(160, vh - topSafe - botSafe);
-        if (availW / availH > imgRatio) {
-          h = availH;
-          w = h * imgRatio;
-        } else {
-          w = availW;
-          h = w / imgRatio;
-        }
+        h = Math.min(availH, availW / editShare / imgRatio);
+        w = h * imgRatio;
         left = 4 + (availW - w) * 0.5;
         top = topSafe + (availH - h) * 0.5;
       }
@@ -5997,45 +6031,46 @@
         const botSafe = 74;
         const availW = Math.max(300, vw - drawerReserve - padX * 2);
         const availH = Math.max(220, vh - topSafe - botSafe);
-        if (availW / availH > imgRatio) {
-          h = availH;
-          w = h * imgRatio;
-        } else {
-          w = availW;
-          h = w / imgRatio;
-        }
+        h = Math.min(availH, availW / editShare / imgRatio);
+        w = h * imgRatio;
         left = padX + (availW - w) * 0.5;
         top = topSafe + (availH - h) * 0.5;
       }
     } else if ((isArranging() || isShopPreviewActive() || Boolean(catwearPreview)) && vw >= 860) {
       const drawerReserve = 392;
       const padX = 18;
-      const topSafe = 78;
-      const botSafe = 82;
+      // Next to the panel the room is smaller, but shows the same side walls as during the game
+      const { topSafe, availH, side } = getDesktopRoomSize(vw, vh, usedSide);
       const availW = Math.max(320, vw - drawerReserve - padX * 2);
-      const availH = Math.max(200, vh - topSafe - botSafe);
-      if (availW / availH > imgRatio) {
-        h = availH;
-        w = h * imgRatio;
-      } else {
-        w = availW;
-        h = w / imgRatio;
-      }
+      sideRoom = side;
+      w = Math.min(availH * imgRatio, availW / (1 + side * 2));
+      h = w / imgRatio;
       left = padX + (availW - w) * 0.5;
       top = topSafe + (availH - h) * 0.5;
     } else {
-      const viewRatio = vw / Math.max(1, vh);
-      if (viewRatio >= imgRatio) {
-        h = vh;
-        w = h * imgRatio;
-      } else {
-        w = vw;
-        h = w / imgRatio;
-      }
+      // The whole room fits between the top and the bottom buttons
+      const size = getDesktopRoomSize(vw, vh, usedSide);
+      const { topSafe, availH } = size;
+      sideRoom = size.side;
+      w = size.w;
+      h = w / imgRatio;
       left = (vw - w) * 0.5;
-      top = (vh - h) * 0.5;
+      top = topSafe + (availH - h) * 0.5;
     }
 
+    // Touch screens: the side walls are reached by a swipe, when something stands there or can be put there
+    const sidePan = deviceMode !== 'desktop' && (usedSide > 0 || (enablePanX && isArranging()))
+      && w * (1 + Math.max(usedSide, SIDE_ROOM_TOUCH) * 2) > vw + 6;
+    // The style, not offsetLeft: the room slides to its new place with a transition
+    const wasLeft = parseInt(sceneStageEl.style.left, 10) || 0;
+    const wasScroll = viewportEl.scrollLeft;
+    if (sidePan) {
+      if (!enablePanX) centerPan = centerPan || !viewportEl.classList.contains('pan-x-enabled');
+      enablePanX = true;
+      left = w * STAGE_BLEED;
+    }
+    viewportEl.classList.toggle('side-room-pan', sidePan);
+    sceneStageEl.style.setProperty('--side-room', `${(-sideRoom * 100).toFixed(2)}%`);
     viewportEl.classList.toggle('pan-x-enabled', enablePanX);
     sceneStageEl.style.width = `${Math.round(w)}px`;
     sceneStageEl.style.height = `${Math.round(h)}px`;
@@ -6045,8 +6080,10 @@
     if (enablePanX) {
       if (centerPan) {
         requestAnimationFrame(() => {
-          viewportEl.scrollLeft = Math.max(0, Math.round((w - vw) * 0.5));
+          if (viewportEl.classList.contains('pan-x-enabled')) viewportEl.scrollLeft = Math.max(0, Math.round(left + (w - vw) * 0.5));
         });
+      } else if (Math.round(left) !== wasLeft) {
+        viewportEl.scrollLeft = Math.max(0, Math.round(wasScroll + left - wasLeft));
       }
       if (deviceMode === 'phone') showPhonePanHintOnce();
     } else if (viewportEl.scrollLeft !== 0) {
@@ -9132,7 +9169,14 @@
     const bgId = getEffectiveRoomBgId(z);
     const list = ROOM_BACKGROUNDS[z] || [];
     const found = list.find((b) => b.id === bgId);
-    return found?.img || ZONES[z]?.bg || './assets/greenhouse-bg.jpg';
+    const shell = [found?.img, ZONES[z]?.bg].find((u) => /\/flat\/shell-/.test(u || ''));
+    return shell ? wideArtUrl(shell) : './assets/greenhouse-bg.jpg';
+  }
+
+  // Every room picture has a wide twin: the same room in the middle and STAGE_BLEED of extra
+  // ceiling, floor and walls around it. The ceiling and the floor there are only a backdrop for the buttons.
+  function wideArtUrl(url) {
+    return url.replace(/\.(png|jpg)(\?.*)?$/, '-wide.webp?v=257');
   }
 
   // Exact straight-on flat window pane cutouts per room (v168!)
@@ -9335,9 +9379,11 @@
       sceneStageEl.style.removeProperty('--lamp-carve-mask');
       return;
     }
+    // The darkness covers the margins too, so room percents are converted to percents of the wide picture
+    const toWide = (v, shift = STAGE_BLEED * 100) => ((Number(v) + shift) / (1 + STAGE_BLEED * 2)).toFixed(2);
     const masks = activeLightCarves.map((c) => {
       const midA = Math.min(0.62, c.minA + 0.36);
-      return `radial-gradient(ellipse ${c.rx}% ${c.ry}% at ${c.x}% ${c.y}%, rgba(0,0,0,${c.minA.toFixed(2)}) 0%, rgba(0,0,0,${midA.toFixed(2)}) 46%, rgba(0,0,0,1) 88%)`;
+      return `radial-gradient(ellipse ${toWide(c.rx, 0)}% ${toWide(c.ry, 0)}% at ${toWide(c.x)}% ${toWide(c.y)}%, rgba(0,0,0,${c.minA.toFixed(2)}) 0%, rgba(0,0,0,${midA.toFixed(2)}) 46%, rgba(0,0,0,1) 88%)`;
     });
     sceneStageEl.style.setProperty('--lamp-carve-mask', masks.join(', '));
   }
@@ -10333,6 +10379,21 @@
     return inside.find((el) => el.dataset.editKey.startsWith('cf_candle_')) || inside[0] || null;
   }
 
+  // The drawn margins above and below the room are only a backdrop: nothing can be put there
+  function clampToRoom(el, bottom) {
+    const stageH = sceneStageEl.getBoundingClientRect().height;
+    const itemH = stageH ? (el.getBoundingClientRect().height / stageH) * 100 : 0;
+    return +Math.max(0, Math.min(94, Math.max(0, 100 - itemH), bottom)).toFixed(2);
+  }
+
+  // The side walls are a part of the room, as far as they are seen
+  function clampToSides(el, left) {
+    const stageW = sceneStageEl.getBoundingClientRect().width;
+    const half = stageW ? (el.getBoundingClientRect().width / stageW) * 50 : 0;
+    const min = Math.min(2, half - sideRoom * 100);
+    return +Math.max(min, Math.min(100 - min, left)).toFixed(2);
+  }
+
   function initLayoutCanvasDrag() {
     if (layoutDragBound || !sceneStageEl) return;
     layoutDragBound = true;
@@ -10399,13 +10460,13 @@
       const dxPct = ((e.clientX - drag.startX) / drag.stRect.width) * 100;
       const dyPct = ((drag.startY - e.clientY) / drag.stRect.height) * 100;
       if (Math.abs(dxPct) > 0.15 || Math.abs(dyPct) > 0.15) drag.moved = true;
-      let nextLeft = Math.max(2, Math.min(98, +(drag.startLeftPct + dxPct).toFixed(2)));
-      let nextBottom = Math.max(-4, Math.min(94, +(drag.startBottomPct + dyPct).toFixed(2)));
+      let nextLeft = clampToSides(drag.item, +(drag.startLeftPct + dxPct).toFixed(2));
+      let nextBottom = clampToRoom(drag.item, +(drag.startBottomPct + dyPct).toFixed(2));
       // Furniture joins its neighbour edge to edge and on the same level (hold Alt to move freely)
       if (!e.altKey) {
         const snapped = snapFurnitureToNeighbour(drag.zone, drag.key, nextLeft, nextBottom);
-        nextLeft = snapped.left;
-        nextBottom = snapped.bottom;
+        nextLeft = clampToSides(drag.item, snapped.left);
+        nextBottom = clampToRoom(drag.item, snapped.bottom);
       }
       const map = ensureRoomTransforms(drag.zone);
       map[drag.key] = { ...(map[drag.key] || {}), left: nextLeft, bottom: nextBottom };
@@ -10445,8 +10506,8 @@
       const cur = map[selectedEditKey] || {};
       const curL = typeof cur.left === 'number' ? cur.left : ((itRect.left + itRect.width / 2 - stRect.left) / stRect.width) * 100;
       const curB = typeof cur.bottom === 'number' ? cur.bottom : ((stRect.bottom - itRect.bottom) / stRect.height) * 100;
-      const nl = Math.max(2, Math.min(98, +(curL + (e.key === 'ArrowRight' ? step : e.key === 'ArrowLeft' ? -step : 0)).toFixed(2)));
-      const nb = Math.max(-4, Math.min(94, +(curB + (e.key === 'ArrowUp' ? step : e.key === 'ArrowDown' ? -step : 0)).toFixed(2)));
+      const nl = clampToSides(item, +(curL + (e.key === 'ArrowRight' ? step : e.key === 'ArrowLeft' ? -step : 0)).toFixed(2));
+      const nb = clampToRoom(item, +(curB + (e.key === 'ArrowUp' ? step : e.key === 'ArrowDown' ? -step : 0)).toFixed(2));
       map[selectedEditKey] = { ...cur, left: nl, bottom: nb };
       delete map[selectedEditKey].top;
       applyTransformToNode(item, map[selectedEditKey]);
@@ -10594,12 +10655,12 @@
     if (isIndoorFlat) {
       sceneStageEl.classList.add('modular-room-v2');
       if (sceneOutsideBgEl) {
-        const outUrl = `./assets/gh2/out-${outSeason}-${lightMode === 'starry' ? 'starry' : 'morning'}.jpg?v=168`;
+        const outUrl = wideArtUrl(`./assets/gh2/out-${outSeason}-${lightMode === 'starry' ? 'starry' : 'morning'}.jpg`);
         sceneOutsideBgEl.hidden = false;
         if (sceneOutsideBgEl.getAttribute('src') !== outUrl) sceneOutsideBgEl.src = outUrl;
       }
       if (sceneBgEl) {
-        const shellUrl = `./assets/flat/shell-${zone}.png?v=188`;
+        const shellUrl = wideArtUrl(`./assets/flat/shell-${zone}.png`);
         if (sceneBgEl.getAttribute('src') !== shellUrl) sceneBgEl.src = shellUrl;
       }
     } else {
@@ -11287,9 +11348,7 @@
     renderMusicPopover();
     renderStudyPanel(true);
     if (lightPopoverEl && !lightPopoverEl.hidden) renderLightPopover();
-    if (viewportEl && viewportEl.classList.contains('pan-x-enabled')) {
-      syncStageRect(true);
-    }
+    syncStageRect(true);
     if (isArranging()) selectLayoutItem(zoneId, null);
     if (activeDrawer === 'shop') {
       if (ZONE_IDS.includes(activeShopRoom)) activeShopRoom = zoneId;
@@ -20123,6 +20182,10 @@
       .forEach((el) => el && noticeObserver.observe(el));
   }
   window.addEventListener('resize', layoutTopNotices);
+  if (typeof ResizeObserver === 'function') {
+    const hudObserver = new ResizeObserver(() => syncStageRect());
+    document.querySelectorAll('.top-hud, .bottom-dock').forEach((el) => hudObserver.observe(el));
+  }
 
   if (cafeVisitorBannerEl) {
     cafeVisitorBannerEl.addEventListener('click', () => {

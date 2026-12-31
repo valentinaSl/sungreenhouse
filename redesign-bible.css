@@ -5828,3 +5828,41 @@ body.device-phone .study-panel-clock { font-size: 26px; }
   opacity: 0.98;
   transform: translateY(0);
 }
+
+/* ===== v257: the whole room is visible; wide art continues it under the interface =====
+   38% on every side = STAGE_BLEED in app.js = margins of the *-wide.webp pictures */
+.scene-stage,
+.app-shell.night-ui .scene-stage,
+.scene-stage.layout-edit-mode { overflow: visible; border-radius: 0; box-shadow: none; }
+.scene-bg,
+.scene-outside-bg { inset: auto; left: -38.02%; top: -37.96%; width: 176.04%; height: 175.93%; max-width: none; }
+.outside-weather-layer,
+.scene-light-wash,
+.room-dark-veil,
+.lamp-shadow-layer,
+.sunbeams-layer { inset: -38%; }
+/* On a phone the room scrolls sideways, so only the ceiling and the floor go beyond it */
+.pan-x-enabled .scene-stage,
+.app-shell.night-ui .pan-x-enabled .scene-stage { overflow-x: clip; overflow-y: visible; }
+.scene-stage.layout-edit-mode::after { content: ''; position: absolute; inset: 0 var(--side-room, 0%); z-index: 30; pointer-events: none; border: 2px dashed rgba(126, 90, 62, 0.42); border-radius: 12px; }
+/* Desktop: the two left buttons stand one above the other beside the room */
+body.device-desktop .hud-task-bar { flex-direction: column; align-items: flex-start; }
+.window-weather-pane.outdoor-pane { left: -38% !important; top: -38% !important; width: 176% !important; height: 176% !important; }
+.dust-overlay { box-shadow: 0 0 0 100vmax rgba(114, 94, 78, 0.28); }
+.lamp-lit-layer,
+.lamp-warm-layer,
+.lamp-glow-layer,
+.lamp-amber-layer { overflow: visible; }
+/* Phone: the drawn ceiling and floor are the backdrop now, no pale plates under the buttons */
+body.device-phone .top-hud,
+body.device-phone .app-shell.night-ui .top-hud,
+body.device-phone .bottom-dock,
+body.device-phone .app-shell.night-ui .bottom-dock { background: none !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.side-room-pan .scene-stage,
+.app-shell.night-ui .side-room-pan .scene-stage { overflow: visible; }
+/* Layout mode moves the room to the left: the strip behind the panel mirrors the edge of the picture */
+body.device-desktop .scene-stage.layout-edit-mode .scene-bg,
+body.device-desktop .scene-stage.layout-edit-mode .scene-outside-bg { -webkit-box-reflect: right; }
+body.device-desktop .scene-stage.layout-edit-mode::before { content: ''; position: absolute; left: 138%; top: -38%; width: 76%; height: 176%; z-index: 18; pointer-events: none; mix-blend-mode: multiply; }
+body.device-desktop .scene-stage.layout-edit-mode:is(.home-mood-starry, .theme-midnight_fireflies, .room-theme-midnight_fireflies)::before { background: rgba(86, 80, 142, 0.86); }
+body.device-desktop .scene-stage.layout-edit-mode:is(.theme-storm_cozy, .room-theme-storm_cozy)::before { background: rgba(52, 74, 106, 0.5); }
