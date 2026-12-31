@@ -1,5 +1,5 @@
 // ===== Real Recorded Study Jazz, Piano, Holiday & Cozy Ambience Engine (v131) =====
-// Streams genuine studio-recorded MP3 tracks (Incompetech CC-BY 4.0 by Kevin MacLeod & BigSoundBank CC0).
+// Streams genuine studio-recorded MP3 tracks (Incompetech CC-BY 4.0 by Kevin MacLeod, BigSoundBank CC0, US Air Force bands public domain).
 // One unified player across ALL rooms — switching rooms NEVER interrupts or resets playback.
 (function () {
   const TRACKS = [
@@ -216,9 +216,9 @@
       icon: '🌻',
       category: 'jazz',
       season: ['summer', 'summer_fest'],
-      styleLabel: 'Лето · лёгкий джаз',
-      src: './assets/audio/summer_day.mp3?v=224',
-      credit: 'Kevin MacLeod — Summer Day',
+      styleLabel: 'Живой джаз · When the Saints',
+      src: './assets/audio/summer_saints.mp3?v=260',
+      credit: 'When the Saints Go Marching In — Gateway Brass, USAF Band of the West (Public Domain)',
       starter: false
     },
     {
