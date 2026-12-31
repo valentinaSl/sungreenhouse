@@ -5886,8 +5886,8 @@ body.device-desktop .scene-stage.layout-edit-mode:is(.theme-storm_cozy, .room-th
   white-space: nowrap;
   pointer-events: none;
 }
-/* ===== v259: desktop buttons are a quarter smaller, so the room gets more space ===== */
-body.device-desktop :is(.top-hud, .bottom-dock, .hud-task-bar) { zoom: 0.75; }
-body.device-desktop .hud-task-board { top: 100px; }
+/* ===== v260: desktop buttons are a bit smaller, so the room gets more space ===== */
+body.device-desktop :is(.top-hud, .bottom-dock, .hud-task-bar) { zoom: 0.82; }
+body.device-desktop .hud-task-board { top: 108px; }
 /* The smallest captions keep a readable size */
 body.device-desktop .top-hud :is(.currency-sub, .boost-timer) { font-size: 11.5px; line-height: 1; }
