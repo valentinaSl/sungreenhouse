@@ -6206,8 +6206,8 @@
     let w, h, left, top;
     let enablePanX = false;
     const room = getPreviewRoom();
-    // Keep the chess table on the wall to the left of the dairy stall.
-    const marketWall = room === 'market' ? 0.145 : 0;
+    // Keep the chess table on the wall to the left of the dairy stall and crates.
+    const marketWall = room === 'market' ? 0.22 : 0;
     const usedSide = Math.max(marketWall, getUsedSideRoom(room));
     sideRoom = SIDE_ROOM_TOUCH;
     const editShare = 1 + 2 * (isArranging() ? SIDE_ROOM_TOUCH : marketWall);

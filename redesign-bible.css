@@ -6025,9 +6025,9 @@ body:not(.device-phone) .conservatory-viewport:not(.pan-x-enabled) .layout-float
 /* The chess master on the market */
 .market-chess-master {
   position: absolute;
-  left: calc(1% - var(--market-wall, 0px));
+  left: -21%;
   bottom: 2%;
-  width: 22%;
+  width: 18%;
   z-index: 15;
   pointer-events: none;
   padding: 0;
