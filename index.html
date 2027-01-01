@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Ð¡Ð¾Ð»Ð½ÐµÑ‡Ð½Ð°Ñ Ð¾Ñ€Ð°Ð½Ð¶ÐµÑ€ÐµÑ</title>
+  <title>Солнечная оранжерея</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#f6e7d4" />
   <link rel="icon" type="image/png" href="./assets/icon-192.png?v=223" />
@@ -24,7 +24,7 @@
         <!-- Layer 0.5: Outside Weather Animation (snow / rain / sakura petals BEHIND window frames) -->
         <div class="outside-weather-layer" id="outsideWeatherLayer" aria-hidden="true"></div>
         <!-- Layer 1: Room Shell / Backdrop -->
-        <img class="scene-bg" id="sceneBg" src="./assets/flat/shell-greenhouse-wide.webp?v=257" alt="Ð£ÑŽÑ‚Ð½Ð°Ñ Ð¾Ñ€Ð°Ð½Ð¶ÐµÑ€ÐµÑ" draggable="false" />
+        <img class="scene-bg" id="sceneBg" src="./assets/flat/shell-greenhouse-wide.webp?v=257" alt="Уютная оранжерея" draggable="false" />
 
         <!-- Ambient & Boosted Volumetric Sunbeams -->
         <div class="sunbeams-layer" id="sunbeamsLayer" aria-hidden="true">
@@ -58,7 +58,7 @@
         <div class="planters-layer" id="plantersLayer"></div>
 
         <!-- Real In-Scene Vintage Porcelain & Brass Wall Light Switch -->
-        <button type="button" class="room-wall-switch" id="roomWallSwitch" hidden aria-label="Ð’Ñ‹ÐºÐ»ÑŽÑ‡Ð°Ñ‚ÐµÐ»ÑŒ Ñ„Ð¾Ð½Ð°Ñ€Ð¸ÐºÐ¾Ð² Ð² ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ðµ" title="Ð’Ñ‹ÐºÐ»ÑŽÑ‡Ð°Ñ‚ÐµÐ»ÑŒ Ñ„Ð¾Ð½Ð°Ñ€Ð¸ÐºÐ¾Ð²">
+        <button type="button" class="room-wall-switch" id="roomWallSwitch" hidden aria-label="Выключатель фонариков в комнате" title="Выключатель фонариков">
           <span class="room-wall-switch-inner">
             <img id="roomWallSwitchImg" src="./assets/wall-switch-off.png?v=168" alt="" draggable="false" />
             <span class="room-wall-switch-jewel" aria-hidden="true"></span>
@@ -115,70 +115,70 @@
     <!-- Top Floating Hand-Drawn Wooden PNG HUD (assets/ui/hud-*.png) -->
     <header class="top-hud">
       <div class="hud-group hud-brand">
-        <button class="brand-badge brand-badge-btn" id="levelPopoverBtn" type="button" title="ÐÐ°Ð¶Ð¼Ð¸, Ñ‡Ñ‚Ð¾Ð±Ñ‹ ÑƒÐ²Ð¸Ð´ÐµÑ‚ÑŒ Ð¿Ñ€Ð¾Ð³Ñ€ÐµÑÑ Ð¸ Ð½Ð°Ð³Ñ€Ð°Ð´Ñ‹ Ð·Ð° ÑƒÑ€Ð¾Ð²Ð½Ð¸">
+        <button class="brand-badge brand-badge-btn" id="levelPopoverBtn" type="button" title="Нажми, чтобы увидеть прогресс и награды за уровни">
           <span class="brand-circle-slot">
             <img src="./assets/ui/ico-sun.png?v=163" alt="" class="brand-icon ui-ico-sticker" draggable="false" />
           </span>
           <div class="brand-text">
             <div class="brand-title-line">
-              <h1 class="sr-only-brand">Ð¡Ð¾Ð»Ð½ÐµÑ‡Ð½Ð°Ñ Ð¾Ñ€Ð°Ð½Ð¶ÐµÑ€ÐµÑ</h1>
-              <span class="hud-season-pill" id="hudSeasonPill">Ð—Ð¸Ð¼Ð° Â· Ð£Ñ‚Ñ€Ð¾</span>
+              <h1 class="sr-only-brand">Солнечная оранжерея</h1>
+              <span class="hud-season-pill" id="hudSeasonPill">Зима · Утро</span>
             </div>
             <div class="level-row">
-              <span class="level-pill" id="levelBadge">Ð£Ñ€Ð¾Ð²ÐµÐ½ÑŒ 1</span>
-              <div class="xp-track" title="ÐžÐ¿Ñ‹Ñ‚ Ð´Ð¾ ÑÐ»ÐµÐ´ÑƒÑŽÑ‰ÐµÐ³Ð¾ ÑƒÑ€Ð¾Ð²Ð½Ñ">
+              <span class="level-pill" id="levelBadge">Уровень 1</span>
+              <div class="xp-track" title="Опыт до следующего уровня">
                 <div class="xp-fill" id="xpFill"></div>
               </div>
               <span class="xp-text" id="xpText">0/45</span>
             </div>
           </div>
         </button>
-        <button class="urgent-hud-btn" id="urgentHudBtn" type="button" hidden title="Ð¡Ñ€Ð¾Ñ‡Ð½Ñ‹Ð¹ Ð·Ð°ÐºÐ°Ð· Ð´Ð½Ñ">
+        <button class="urgent-hud-btn" id="urgentHudBtn" type="button" hidden title="Срочный заказ дня">
           <img class="ui-ico ui-ico-sm urgent-hud-bolt" src="./assets/ui/ico-mail.png?v=163" alt="" draggable="false" />
           <img class="urgent-hud-img" id="urgentHudImg" src="" alt="" />
-          <span class="urgent-hud-time" id="urgentHudTime">24Ñ‡</span>
+          <span class="urgent-hud-time" id="urgentHudTime">24ч</span>
           <span class="urgent-hud-dot" id="urgentHudDot" hidden></span>
         </button>
       </div>
 
       <div class="hud-group hud-currencies">
-        <div class="currency-pill sunlight-pill" id="sunlightPill" title="Ð¡Ð¾Ð»Ð½ÐµÑ‡Ð½Ñ‹Ð¹ ÑÐ²ÐµÑ‚ â€” Ð´Ð°Ñ‘Ñ‚ÑÑ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð·Ð° ÑÐ´Ð°Ð½Ð½Ñ‹Ðµ Ð·Ð°Ð´Ð°Ñ‡Ð¸">
-          <img src="./assets/ui/ico-sun.png?v=163" alt="Ð¡Ð¾Ð»Ð½ÐµÑ‡Ð½Ñ‹Ð¹ ÑÐ²ÐµÑ‚" class="currency-img ui-ico-sticker" draggable="false" />
+        <div class="currency-pill sunlight-pill" id="sunlightPill" title="Солнечный свет — даётся только за сданные задачи">
+          <img src="./assets/ui/ico-sun.png?v=163" alt="Солнечный свет" class="currency-img ui-ico-sticker" draggable="false" />
           <div class="currency-info">
             <span class="currency-value" id="sunlightVal">0</span>
-            <span class="currency-sub" id="sunlightRate">Ð·Ð° ÑƒÑ‡Ñ‘Ð±Ñƒ</span>
+            <span class="currency-sub" id="sunlightRate">за учёбу</span>
           </div>
         </div>
 
-        <div class="currency-pill coin-pill" title="ÐœÐ¾Ð½ÐµÑ‚Ñ‹ â€” Ð½Ð° Ð¼Ð°Ð³Ð°Ð·Ð¸Ð½, ÑƒÐºÑ€Ð°ÑˆÐµÐ½Ð¸Ñ Ð¸ ÐºÐ°Ñ„ÐµÑˆÐºÑƒ">
-          <img src="./assets/ui/ico-coin.png?v=163" alt="ÐœÐ¾Ð½ÐµÑ‚Ñ‹" class="currency-img ui-ico-sticker" draggable="false" />
+        <div class="currency-pill coin-pill" title="Монеты — на магазин, украшения и кафешку">
+          <img src="./assets/ui/ico-coin.png?v=163" alt="Монеты" class="currency-img ui-ico-sticker" draggable="false" />
           <div class="currency-info">
             <span class="currency-value" id="coinsVal">0</span>
-            <span class="currency-sub">Ð¼Ð¾Ð½ÐµÑ‚Ñ‹</span>
+            <span class="currency-sub">монеты</span>
           </div>
         </div>
 
-        <div class="currency-pill water-pill" id="waterPill" title="Ð—Ð°Ñ€ÑÐ´Ñ‹ Ð¿Ð¾Ð»Ð¸Ð²Ð° Ð² Ð»ÐµÐ¹ÐºÐµ â€” Ð´Ð°ÑŽÑ‚ÑÑ Ð·Ð° ÑÐ´Ð°Ð½Ð½Ñ‹Ðµ Ð·Ð°Ð´Ð°Ñ‡Ð¸ Ð¸ ÐÐ• ÑÐ³Ð¾Ñ€Ð°ÑŽÑ‚! ÐšÐ»Ð¸ÐºÐ°Ð¹ Ð¿Ð¾ Ñ€Ð°ÑÑ‚ÑƒÑ‰ÐµÐ¼Ñƒ Ð³Ð¾Ñ€ÑˆÐºÑƒ.">
-          <img src="./assets/ui/ico-water.png?v=163" alt="ÐŸÐ¾Ð»Ð¸Ð²" class="currency-img ui-ico-sticker" draggable="false" />
+        <div class="currency-pill water-pill" id="waterPill" title="Заряды полива в лейке — даются за сданные задачи и НЕ сгорают! Кликай по растущему горшку.">
+          <img src="./assets/ui/ico-water.png?v=163" alt="Полив" class="currency-img ui-ico-sticker" draggable="false" />
           <div class="currency-info">
             <span class="currency-value" id="waterVal">0</span>
-            <span class="currency-sub" id="waterSub">Ð»ÐµÐ¹ÐºÐ° Â· +8%</span>
+            <span class="currency-sub" id="waterSub">лейка · +8%</span>
           </div>
         </div>
 
-        <div class="boost-pill" id="boostPill" title="Ð’Ñ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ðµ Ð±Ð°Ñ„Ñ„Ñ‹ Ð·Ð° ÑƒÑ‡Ñ‘Ð±Ñƒ: Ð¢ÐµÐ¼Ð¿ x2 (Ñ€Ð°ÑÑ‚ÐµÐ½Ð¸Ñ, Ð¿Ð»Ð¸Ñ‚Ð°, Ð³Ð¾ÑÑ‚Ð¸) Ð¸ ÐœÐ¾Ð½ÐµÑ‚Ñ‹ x2 (ÑƒÑ€Ð¾Ð¶Ð°Ð¹, ÐºÐ°Ñ„Ðµ, Ð·Ð°ÐºÐ°Ð·Ñ‹)">
+        <div class="boost-pill" id="boostPill" title="Временные баффы за учёбу: Темп x2 (растения, плита, гости) и Монеты x2 (урожай, кафе, заказы)">
           <span class="boost-dot"></span>
           <div class="boost-info">
-            <span class="boost-label" id="boostLabel">Ð¢ÐµÐ¼Ð¿ x1 Â· ÐœÐ¾Ð½ÐµÑ‚Ñ‹ x1</span>
-            <span class="boost-timer" id="boostTimer">ÑƒÑ‡Ñ‘Ð±Ð° -> x2</span>
+            <span class="boost-label" id="boostLabel">Темп x1 · Монеты x1</span>
+            <span class="boost-timer" id="boostTimer">учёба -> x2</span>
           </div>
         </div>
 
-        <div class="break-pill" id="breakPill" hidden title="ÐŸÐ¾Ð¼Ð¾Ð´Ð¾Ñ€Ð¾-Ð¿ÐµÑ€ÐµÑ€Ñ‹Ð² Ð¿Ð¾ÑÐ»Ðµ ÑÐ´Ð°Ñ‡Ð¸: Ð¼Ð¾Ð¶Ð½Ð¾ Ð»Ð¾Ð²Ð¸Ñ‚ÑŒ ÐºÐ°Ð¿Ð»Ð¸, Ð¼Ð¾Ð½ÐµÑ‚ÐºÐ¸ Ð¸ Ð¿Ð¾Ð»Ð¸Ð²Ð°Ñ‚ÑŒ Ñ€Ð¾ÑÑ‚ÐºÐ¸">
+        <div class="break-pill" id="breakPill" hidden title="Помодоро-перерыв после сдачи: можно ловить капли, монетки и поливать ростки">
           <img src="./assets/ui/ico-tea.png?v=163" alt="" class="currency-img ui-ico-sticker" draggable="false" />
           <div class="boost-info">
-            <span class="boost-label" id="breakLabel">ÐŸÐµÑ€ÐµÑ€Ñ‹Ð² Â· 05:00</span>
-            <span class="boost-timer" id="breakSub">ÐŸÐ¾Ð»Ð¸Ð²: 3/3</span>
+            <span class="boost-label" id="breakLabel">Перерыв · 05:00</span>
+            <span class="boost-timer" id="breakSub">Полив: 3/3</span>
           </div>
         </div>
       </div>
@@ -186,50 +186,50 @@
       <div class="hud-group hud-actions">
         <button class="btn-primary study-cta" id="openStudyBtn" type="button">
           <img src="./assets/ui/ico-sun.png?v=163" alt="" class="cta-sun-icon" draggable="false" />
-          <span>Ð¡Ð´Ð°Ñ‚ÑŒ ÑƒÑ‡Ñ‘Ð±Ñƒ</span>
+          <span>Сдать учёбу</span>
           <span class="agent-claim-badge" id="agentClaimBadge" hidden>0</span>
         </button>
-        <button class="icon-btn" id="installPwaBtn" type="button" title="Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ ÐºÐ°Ðº Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ Ð½Ð° ÐºÐ¾Ð¼Ð¿ÑŒÑŽÑ‚ÐµÑ€" aria-label="Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ Ð½Ð° ÐºÐ¾Ð¼Ð¿ÑŒÑŽÑ‚ÐµÑ€" hidden>
+        <button class="icon-btn" id="installPwaBtn" type="button" title="Установить как приложение на компьютер" aria-label="Установить приложение на компьютер" hidden>
           <svg class="ui-close-svg" viewBox="0 0 18 18" fill="none"><path d="M9 3v9m0 0l-3.5-3.5M9 12l3.5-3.5M4 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button class="streak-hud-btn" id="streakPopoverBtn" type="button" title="Ð¡ÐµÑ€Ð¸Ñ ÑƒÑ‡Ñ‘Ð±Ñ‹, Ð·Ð°ÐºÐ°Ð· Ð´Ð½Ñ, Ð·Ð°Ð¼Ð¾Ñ€Ð¾Ð·ÐºÐ° Ð¸ ÐºÐ°Ð½Ð¸ÐºÑƒÐ»Ñ‹" aria-label="Ð¡ÐµÑ€Ð¸Ñ ÑƒÑ‡Ñ‘Ð±Ñ‹ Ð¸ Ð·Ð°Ñ‰Ð¸Ñ‚Ð°">
+        <button class="streak-hud-btn" id="streakPopoverBtn" type="button" title="Серия учёбы, заказ дня, заморозка и каникулы" aria-label="Серия учёбы и защита">
           <span class="streak-hud-icon" id="streakHudIcon"><img class="ui-ico ui-ico-hud" src="./assets/ui/ico-streak.png?v=163" alt="" draggable="false" /></span>
           <span class="streak-hud-count" id="streakHudCount">0</span>
         </button>
-        <button class="icon-btn light-btn" id="lightPopoverBtn" type="button" title="Ð¡Ð²ÐµÑ‚ Ð¸ Ð²Ñ€ÐµÐ¼Ñ ÑÑƒÑ‚Ð¾Ðº Ð²Ð¾ Ð²ÑÐµÑ… ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ð°Ñ…" aria-label="Ð¡Ð²ÐµÑ‚ Ð¸ Ð²Ñ€ÐµÐ¼Ñ ÑÑƒÑ‚Ð¾Ðº Ð²Ð¾ Ð²ÑÐµÑ… ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ð°Ñ…">
-          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-light.png?v=163" alt="Ð¡Ð²ÐµÑ‚" draggable="false" />
+        <button class="icon-btn light-btn" id="lightPopoverBtn" type="button" title="Свет и время суток во всех комнатах" aria-label="Свет и время суток во всех комнатах">
+          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-light.png?v=163" alt="Свет" draggable="false" />
         </button>
-        <button class="icon-btn music-btn" id="musicPopoverBtn" type="button" title="ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ° Ð·Ð²ÑƒÐºÐ° Ð¼ÐµÑÑ‚Ð° Ð¸ Ð¼ÐµÐ»Ð¾Ð´Ð¸Ð¸ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ñ‹" aria-label="ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ° Ð·Ð²ÑƒÐºÐ° Ð¼ÐµÑÑ‚Ð° Ð¸ Ð¼ÐµÐ»Ð¾Ð´Ð¸Ð¸ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ñ‹">
-          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-music.png?v=163" alt="ÐœÑƒÐ·Ñ‹ÐºÐ°" draggable="false" />
+        <button class="icon-btn music-btn" id="musicPopoverBtn" type="button" title="Настройка звука места и мелодии комнаты" aria-label="Настройка звука места и мелодии комнаты">
+          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-music.png?v=163" alt="Музыка" draggable="false" />
         </button>
-        <button class="icon-btn" id="soundToggleBtn" type="button" title="Ð’ÐºÐ»ÑŽÑ‡Ð¸Ñ‚ÑŒ / Ð²Ñ‹ÐºÐ»ÑŽÑ‡Ð¸Ñ‚ÑŒ Ð²ÐµÑÑŒ Ð·Ð²ÑƒÐº" aria-label="Ð—Ð²ÑƒÐº">
-          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-sound-on.png?v=163" alt="Ð—Ð²ÑƒÐº" draggable="false" />
+        <button class="icon-btn" id="soundToggleBtn" type="button" title="Включить / выключить весь звук" aria-label="Звук">
+          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-sound-on.png?v=163" alt="Звук" draggable="false" />
         </button>
-        <button class="icon-btn device-mode-btn" id="deviceModeBtn" type="button" title="Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ Ñ€ÐµÐ¶Ð¸Ð¼ ÑÐºÑ€Ð°Ð½Ð°: ÐšÐ¾Ð¼Ð¿ÑŒÑŽÑ‚ÐµÑ€, iPad Ð¸Ð»Ð¸ Ð¢ÐµÐ»ÐµÑ„Ð¾Ð½" aria-label="Ð ÐµÐ¶Ð¸Ð¼ ÑÐºÑ€Ð°Ð½Ð°: ÐšÐ¾Ð¼Ð¿ÑŒÑŽÑ‚ÐµÑ€, iPad Ð¸Ð»Ð¸ Ð¢ÐµÐ»ÐµÑ„Ð¾Ð½" aria-haspopup="true" aria-expanded="false">
+        <button class="icon-btn device-mode-btn" id="deviceModeBtn" type="button" title="Выбрать режим экрана: Компьютер, iPad или Телефон" aria-label="Режим экрана: Компьютер, iPad или Телефон" aria-haspopup="true" aria-expanded="false">
           <span class="device-mode-icon" id="deviceModeIcon" aria-hidden="true"></span>
-          <span class="device-mode-short" id="deviceModeShort">ÐŸÐš</span>
+          <span class="device-mode-short" id="deviceModeShort">ПК</span>
         </button>
-        <button class="icon-btn" id="openSettingsBtn" type="button" title="ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸ Ð¸ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ðµ" aria-label="ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸">
-          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-settings.png?v=163" alt="ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸" draggable="false" />
+        <button class="icon-btn" id="openSettingsBtn" type="button" title="Настройки и сохранение" aria-label="Настройки">
+          <img class="ui-ico ui-ico-hud" src="./assets/ui/ico-settings.png?v=163" alt="Настройки" draggable="false" />
         </button>
       </div>
     </header>
 
     <!-- Left-Edge Collapsible Hand-Drawn Wooden Clipboard Task Board -->
-    <aside class="hud-task-board collapsed" id="hudTaskBoard" aria-label="Ð—Ð°Ð´Ð°Ð½Ð¸Ñ Ð´Ð½Ñ">
+    <aside class="hud-task-board collapsed" id="hudTaskBoard" aria-label="Задания дня">
       <div class="hud-task-bar">
-        <button type="button" class="hud-task-toggle" id="hudTaskToggleBtn" title="Ð¡Ð²ÐµÑ€Ð½ÑƒÑ‚ÑŒ Ð¸Ð»Ð¸ Ñ€Ð°Ð·Ð²ÐµÑ€Ð½ÑƒÑ‚ÑŒ Ð¿Ð»Ð°Ð½ÑˆÐµÑ‚ Ð·Ð°Ð´Ð°Ð½Ð¸Ð¹">
+        <button type="button" class="hud-task-toggle" id="hudTaskToggleBtn" title="Свернуть или развернуть планшет заданий">
           <span class="hud-task-toggle-clip" aria-hidden="true"></span>
-          <span class="hud-task-toggle-text">Ð—Ð°Ð´Ð°Ð½Ð¸Ñ</span>
+          <span class="hud-task-toggle-text">Задания</span>
           <span class="hud-task-badge" id="hudTaskCountBadge">0</span>
         </button>
-        <button type="button" class="hud-task-toggle hud-gazette-btn" id="hudGazetteBtn" title="Ð’ÐµÑÑ‚Ð½Ð¸Ðº Ð¾Ñ€Ð°Ð½Ð¶ÐµÑ€ÐµÐ¸: Ð±Ð»ÑŽÐ´Ð¾ Ð´Ð½Ñ, Ñ‚ÐµÐ¼Ð° ÐºÐ°Ñ„Ðµ, Ñ‚Ð¾Ñ€Ð³Ð¾Ð²ÐµÑ†">
+        <button type="button" class="hud-task-toggle hud-gazette-btn" id="hudGazetteBtn" title="Вестник оранжереи: блюдо дня, тема кафе, торговец">
           <img class="hud-gazette-dish" id="hudGazetteDish" src="./assets/ui/ico-mail.png?v=163" alt="" draggable="false" />
-          <span class="hud-task-toggle-text">Ð’ÐµÑÑ‚Ð½Ð¸Ðº</span>
+          <span class="hud-task-toggle-text">Вестник</span>
         </button>
       </div>
       <div class="hud-task-paper" id="hudTaskPaper">
-        <div class="hud-task-head">Ð—Ð°Ð´Ð°Ð½Ð¸Ñ</div>
+        <div class="hud-task-head">Задания</div>
         <div class="hud-task-list" id="hudTaskList"></div>
       </div>
     </aside>
@@ -237,59 +237,59 @@
     <!-- Live Shop Try-On Preview Banner -->
     <div class="preview-banner" id="previewBanner" hidden>
       <img class="ui-ico ui-ico-sm preview-banner-icon" src="./assets/ui/ico-dress.png?v=163" alt="" draggable="false" />
-      <span class="preview-banner-text" id="previewBannerText">Ð ÐµÐ¶Ð¸Ð¼ Ð¿Ñ€Ð¸Ð¼ÐµÑ€ÐºÐ¸ Â· Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ñ Ð½Ð° Ð¿Ð°ÑƒÐ·Ðµ</span>
-      <button type="button" class="btn-soft small preview-exit-btn" id="exitPreviewBtn">Ð¡Ð½ÑÑ‚ÑŒ Ð¿Ñ€Ð¸Ð¼ÐµÑ€ÐºÑƒ</button>
+      <span class="preview-banner-text" id="previewBannerText">Режим примерки · действия на паузе</span>
+      <button type="button" class="btn-soft small preview-exit-btn" id="exitPreviewBtn">Снять примерку</button>
     </div>
 
     <!-- Dusty Windows Notice -->
     <div class="dust-status-pill" id="dustStatusPill" hidden>
       <img class="ui-ico ui-ico-sm" src="./assets/ui/ico-sparkle.png?v=162" alt="" draggable="false" />
-      ÐžÐºÐ½Ð° Ð·Ð°Ð¿Ñ‹Ð»Ð¸Ð»Ð¸ÑÑŒ (-15 Ð¼Ð¾Ð½ÐµÑ‚/Ñ‡ Ð¸ -1 Ð´Ñ€ÑƒÐ¶Ð±Ñ‹/ÑÑƒÑ‚.) Â· ÑÐ´Ð°Ð¹ ÑƒÑ‡Ñ‘Ð±Ñƒ, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð¿Ñ€Ð¾Ñ‚ÐµÑ€ÐµÑ‚ÑŒ
+      Окна запылились (-15 монет/ч и -1 дружбы/сут.) · сдай учёбу, чтобы протереть
     </div>
 
     <!-- Unseen Cafe Visitor Arrival Banner -->
-    <button type="button" class="cafe-visitor-banner" id="cafeVisitorBanner" hidden aria-live="polite" title="ÐŸÐµÑ€ÐµÐ¹Ñ‚Ð¸ Ð² ÐšÐ°Ñ„ÐµÑˆÐºÑƒ Ðº Ð½Ð¾Ð²Ð¾Ð¼Ñƒ Ð¿Ð¾ÑÐµÑ‚Ð¸Ñ‚ÐµÐ»ÑŽ">
+    <button type="button" class="cafe-visitor-banner" id="cafeVisitorBanner" hidden aria-live="polite" title="Перейти в Кафешку к новому посетителю">
       <span class="cafe-banner-avatar" id="cafeBannerAvatar"><img class="ui-ico ui-ico-sm" src="./assets/ui/ico-bell.png?v=163" alt="" draggable="false" /></span>
-      <span class="cafe-banner-text" id="cafeBannerText">Ðš Ð²Ð°Ð¼ Ð² ÐºÐ°Ñ„ÐµÑˆÐºÑƒ Ð·Ð°ÑˆÑ‘Ð» Ð¿Ð¾ÑÐµÑ‚Ð¸Ñ‚ÐµÐ»ÑŒ!</span>
-      <span class="cafe-banner-cta">Ð—Ð°Ð¹Ñ‚Ð¸ -></span>
+      <span class="cafe-banner-text" id="cafeBannerText">К вам в кафешку зашёл посетитель!</span>
+      <span class="cafe-banner-cta">Зайти -></span>
     </button>
 
     <!-- Centered Open Field Journal Book on Hand-Drawn PNG (assets/ui/field-journal-open.png) -->
     <aside class="side-drawer field-journal-drawer" id="sideDrawer" aria-hidden="true">
       <div class="field-journal-book" id="fieldJournalBook" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-        <nav class="journal-ribbon-tabs" id="journalRibbonTabs" aria-label="Ð—Ð°ÐºÐ»Ð°Ð´ÐºÐ¸ ÐŸÐ¾Ð»ÐµÐ²Ð¾Ð³Ð¾ Ð¶ÑƒÑ€Ð½Ð°Ð»Ð°">
-          <button type="button" class="journal-ribbon-tab tab-basket" data-journal-tab="basket" title="Ð—Ð°Ð¿Ð°ÑÑ‹ Ð¸ Ð¸Ð½Ð²ÐµÐ½Ñ‚Ð°Ñ€ÑŒ">
+        <nav class="journal-ribbon-tabs" id="journalRibbonTabs" aria-label="Закладки Полевого журнала">
+          <button type="button" class="journal-ribbon-tab tab-basket" data-journal-tab="basket" title="Запасы и инвентарь">
             <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-backpack.png?v=163" alt="" draggable="false" />
-            <span>Ð—Ð°Ð¿Ð°ÑÑ‹</span>
+            <span>Запасы</span>
           </button>
-          <button type="button" class="journal-ribbon-tab tab-cats" data-journal-tab="cats" title="ÐšÐ¾Ñ‚Ð¸ÐºÐ¸">
+          <button type="button" class="journal-ribbon-tab tab-cats" data-journal-tab="cats" title="Котики">
             <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-paw.png?v=163" alt="" draggable="false" />
-            <span>ÐšÐ¾Ñ‚Ñ‹</span>
+            <span>Коты</span>
           </button>
-          <button type="button" class="journal-ribbon-tab tab-guests" data-journal-tab="guests" title="Ð“Ð¾ÑÑ‚Ð¸ ÐºÐ°Ñ„Ðµ">
+          <button type="button" class="journal-ribbon-tab tab-guests" data-journal-tab="guests" title="Гости кафе">
             <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-guest.png?v=163" alt="" draggable="false" />
-            <span>Ð“Ð¾ÑÑ‚Ð¸</span>
+            <span>Гости</span>
           </button>
-          <button type="button" class="journal-ribbon-tab tab-puzzles" data-journal-tab="puzzles" title="ÐŸÐ°Ð·Ð»Ñ‹-Ð´Ð¸Ð¾Ñ€Ð°Ð¼Ñ‹">
+          <button type="button" class="journal-ribbon-tab tab-puzzles" data-journal-tab="puzzles" title="Пазлы-диорамы">
             <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-puzzle.png?v=163" alt="" draggable="false" />
-            <span>ÐŸÐ°Ð·Ð»Ñ‹</span>
+            <span>Пазлы</span>
           </button>
-          <button type="button" class="journal-ribbon-tab tab-chests" data-journal-tab="chests" title="Ð¡ÑƒÐ½Ð´ÑƒÐºÐ¸">
+          <button type="button" class="journal-ribbon-tab tab-chests" data-journal-tab="chests" title="Сундуки">
             <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-chest.png?v=163" alt="" draggable="false" />
-            <span>Ð¡ÑƒÐ½Ð´ÑƒÐºÐ¸</span>
+            <span>Сундуки</span>
           </button>
-          <button type="button" class="journal-ribbon-tab tab-shop" data-journal-tab="upgrades" title="Ð£Ð»ÑƒÑ‡ÑˆÐµÐ½Ð¸Ñ, Ñ„Ð¾Ð½Ñ‹ Ð¸ Ð¼ÑƒÐ·Ñ‹ÐºÐ°">
+          <button type="button" class="journal-ribbon-tab tab-shop" data-journal-tab="upgrades" title="Улучшения, фоны и музыка">
             <img class="ui-ico ui-ico-tab" src="./assets/ui/ico-sparkle.png?v=162" alt="" draggable="false" />
-            <span>Ð”Ð¾Ð¼</span>
+            <span>Дом</span>
           </button>
         </nav>
         <div class="journal-page-shell">
           <div class="drawer-header">
             <div class="journal-header-title">
-              <span class="journal-kicker">ÐŸÐ¾Ð»ÐµÐ²Ð¾Ð¹ Ð¶ÑƒÑ€Ð½Ð°Ð»</span>
-              <h2 id="drawerTitle">Ð˜Ð½Ð²ÐµÐ½Ñ‚Ð°Ñ€ÑŒ</h2>
+              <span class="journal-kicker">Полевой журнал</span>
+              <h2 id="drawerTitle">Инвентарь</h2>
             </div>
-            <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ Ð¶ÑƒÑ€Ð½Ð°Ð»">
+            <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Закрыть журнал">
               <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
             </button>
           </div>
@@ -301,66 +301,66 @@
     <!-- Bottom Hand-Drawn Backpack + Room Plaques + 5-Slot Wooden Hotbar (assets/ui/hud-*.png) -->
     <nav class="bottom-dock">
       <div class="dock-left-cluster">
-        <button class="backpack-hero-btn" id="backpackHeroBtn" type="button" title="ÐžÑ‚ÐºÑ€Ñ‹Ñ‚ÑŒ ÐŸÐ¾Ð»ÐµÐ²Ð¾Ð¹ Ð¶ÑƒÑ€Ð½Ð°Ð» Ð¸ Ñ€ÑŽÐºÐ·Ð°Ðº" aria-label="ÐžÑ‚ÐºÑ€Ñ‹Ñ‚ÑŒ ÐŸÐ¾Ð»ÐµÐ²Ð¾Ð¹ Ð¶ÑƒÑ€Ð½Ð°Ð»">
-          <span class="backpack-hero-label">Ð–ÑƒÑ€Ð½Ð°Ð»</span>
+        <button class="backpack-hero-btn" id="backpackHeroBtn" type="button" title="Открыть Полевой журнал и рюкзак" aria-label="Открыть Полевой журнал">
+          <span class="backpack-hero-label">Журнал</span>
         </button>
-        <div class="dock-zones" aria-label="ÐšÐ¾Ð¼Ð½Ð°Ñ‚Ñ‹ Ð¼Ð¸Ñ€Ð°">
+        <div class="dock-zones" aria-label="Комнаты мира">
           <button class="zone-tab active" type="button" data-zone="greenhouse">
             <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-greenhouse.png?v=163" alt="" draggable="false" />
-            <span>ÐžÑ€Ð°Ð½Ð¶ÐµÑ€ÐµÑ</span>
+            <span>Оранжерея</span>
             <span class="zone-paws" data-zone-paws="greenhouse" hidden></span>
           </button>
           <button class="zone-tab" type="button" data-zone="ogorod">
             <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-ogorod.png?v=163" alt="" draggable="false" />
-            <span>ÐžÐ³Ð¾Ñ€Ð¾Ð´</span>
+            <span>Огород</span>
             <span class="zone-paws" data-zone-paws="ogorod" hidden></span>
           </button>
           <button class="zone-tab" type="button" data-zone="kitchen">
             <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-kitchen.png?v=163" alt="" draggable="false" />
-            <span>ÐšÑƒÑ…Ð½Ñ</span>
+            <span>Кухня</span>
             <span class="zone-paws" data-zone-paws="kitchen" hidden></span>
           </button>
           <button class="zone-tab" type="button" data-zone="cafe">
             <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-cafe.png?v=163" alt="" draggable="false" />
-            <span>ÐšÐ°Ñ„ÐµÑˆÐºÐ°</span>
+            <span>Кафешка</span>
             <span class="zone-visitor-dot" id="cafeVisitorDot" hidden aria-hidden="true"></span>
             <span class="zone-paws" data-zone-paws="cafe" hidden></span>
           </button>
           <button class="zone-tab" type="button" data-zone="market">
             <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-market.png?v=232" alt="" draggable="false" />
-            <span>Ð Ñ‹Ð½Ð¾Ðº</span>
+            <span>Рынок</span>
             <span class="zone-paws" data-zone-paws="market" hidden></span>
           </button>
           <button class="zone-tab" type="button" data-zone="study">
             <img class="ui-ico ui-ico-dock" src="./assets/ui/ico-room-study.png?v=223" alt="" draggable="false" />
-            <span>Ð£Ñ‡ÐµÐ±Ð½Ð°Ñ</span>
+            <span>Учебная</span>
           </button>
         </div>
       </div>
 
-      <div class="dock-tools" aria-label="Ð‘Ñ‹ÑÑ‚Ñ€Ñ‹Ðµ Ð¸Ð½ÑÑ‚Ñ€ÑƒÐ¼ÐµÐ½Ñ‚Ñ‹">
-        <button class="tool-btn tool-journal-hero" type="button" data-drawer="album" id="albumToolBtn" title="ÐŸÐ¾Ð»ÐµÐ²Ð¾Ð¹ Ð¶ÑƒÑ€Ð½Ð°Ð»: ÐºÐ¾Ñ‚Ñ‹, Ð³Ð¾ÑÑ‚Ð¸ ÐºÐ°Ñ„Ðµ Ð¸ Ð¿Ð°Ð·Ð»Ñ‹">
+      <div class="dock-tools" aria-label="Быстрые инструменты">
+        <button class="tool-btn tool-journal-hero" type="button" data-drawer="album" id="albumToolBtn" title="Полевой журнал: коты, гости кафе и пазлы">
           <img class="ui-ico ui-ico-slot" src="./assets/ui/ico-journal.png?v=163" alt="" draggable="false" />
-          <span>Ð–ÑƒÑ€Ð½Ð°Ð»</span>
+          <span>Журнал</span>
           <span class="mini-badge" id="catsActiveBadge">0/3</span>
         </button>
-        <button class="tool-btn" type="button" data-drawer="basket" title="Ð˜Ð½Ð²ÐµÐ½Ñ‚Ð°Ñ€ÑŒ: ÑƒÑ€Ð¾Ð¶Ð°Ð¹, Ð³Ð¾Ñ‚Ð¾Ð²Ñ‹Ðµ Ð±Ð»ÑŽÐ´Ð° Ð¸ Ð·Ð°Ð¿Ð°ÑÑ‹">
+        <button class="tool-btn" type="button" data-drawer="basket" title="Инвентарь: урожай, готовые блюда и запасы">
           <img class="ui-ico ui-ico-slot" src="./assets/ui/ico-backpack.png?v=163" alt="" draggable="false" />
-          <span>Ð—Ð°Ð¿Ð°ÑÑ‹</span>
+          <span>Запасы</span>
           <span class="mini-badge" id="basketCountBadge">0</span>
         </button>
-        <button class="tool-btn chest-tool-btn" type="button" data-drawer="chests" id="chestsToolBtn" title="Ð¡ÑƒÐ½Ð´ÑƒÐºÐ¸ Ñ Ð½Ð°Ð³Ñ€Ð°Ð´Ð°Ð¼Ð¸">
+        <button class="tool-btn chest-tool-btn" type="button" data-drawer="chests" id="chestsToolBtn" title="Сундуки с наградами">
           <img class="ui-ico ui-ico-slot" src="./assets/ui/ico-chest.png?v=163" alt="" draggable="false" />
-          <span>Ð¡ÑƒÐ½Ð´ÑƒÐºÐ¸</span>
+          <span>Сундуки</span>
           <span class="mini-badge" id="chestsBadge" hidden>0</span>
         </button>
-        <button class="tool-btn" type="button" data-drawer="shop" title="ÐœÐ°Ð³Ð°Ð·Ð¸Ð½: Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ñ‚Ð¾, Ñ‡ÐµÐ³Ð¾ ÐµÑ‰Ñ‘ Ð½ÐµÑ‚ (Ð¿Ð¾ÑÐ»Ðµ Ð¿Ð¾ÐºÑƒÐ¿ÐºÐ¸ Ð¿ÐµÑ€ÐµÐ½Ð¾ÑÐ¸Ñ‚ÑÑ Ð² Â«ÐœÐµÐ±ÐµÐ»ÑŒÂ»)">
+        <button class="tool-btn" type="button" data-drawer="shop" title="Магазин: только то, чего ещё нет (после покупки переносится в «Мебель»)">
           <img class="ui-ico ui-ico-slot" src="./assets/ui/ico-shop.png?v=163" alt="" draggable="false" />
-          <span>ÐœÐ°Ð³Ð°Ð·Ð¸Ð½</span>
+          <span>Магазин</span>
         </button>
-        <button class="tool-btn" type="button" data-drawer="layout" id="layoutToolBtn" title="Ð’ÑÑ Ñ‚Ð²Ð¾Ñ Ð¸ ÐºÑƒÐ¿Ð»ÐµÐ½Ð½Ð°Ñ Ð¼ÐµÐ±ÐµÐ»ÑŒ, Ð¿Ð¾ÑÑƒÐ´Ð° Ð¸ Ð´ÐµÐºÐ¾Ñ€ ÑÑ‚Ð¾Ð¹ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ñ‹">
+        <button class="tool-btn" type="button" data-drawer="layout" id="layoutToolBtn" title="Вся твоя и купленная мебель, посуда и декор этой комнаты">
           <img class="ui-ico ui-ico-slot" src="./assets/ui/ico-layout.png?v=163" alt="" draggable="false" />
-          <span>ÐœÐµÐ±ÐµÐ»ÑŒ</span>
+          <span>Мебель</span>
         </button>
       </div>
     </nav>
@@ -368,8 +368,8 @@
     <!-- Quick Seed Picker Popover when clicking an empty pot -->
     <div class="pot-popover" id="potPopover" hidden>
       <div class="popover-head">
-        <span>Ð§Ñ‚Ð¾ Ð¿Ð¾ÑÐ°Ð´Ð¸Ñ‚ÑŒ Ð² ÑÑ‚Ð¾Ñ‚ Ð³Ð¾Ñ€ÑˆÐ¾Ðº?</span>
-        <button type="button" class="popover-close" id="closePopoverBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+        <span>Что посадить в этот горшок?</span>
+        <button type="button" class="popover-close" id="closePopoverBtn" aria-label="Закрыть">
           <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -383,11 +383,11 @@
           <div class="modal-title-wrap">
             <img src="./assets/ui/ico-sun.png?v=162" alt="" class="modal-sun-icon" draggable="false" />
             <div>
-              <h2 id="studyModalTitle">ÐŸÐ¾Ð»ÑƒÑ‡Ð¸Ñ‚ÑŒ ÑÐ¾Ð»Ð½ÐµÑ‡Ð½Ñ‹Ð¹ ÑÐ²ÐµÑ‚</h2>
-              <p class="modal-sub">Ð¡Ð´Ð°Ð¹ Ñ„Ð¾Ñ‚Ð¾ Ñ‚ÐµÑ‚Ñ€Ð°Ð´Ð¸ Ð¸Ð»Ð¸ Ð·Ð°Ð±ÐµÑ€Ð¸ Ð³Ð¾Ñ‚Ð¾Ð²ÑƒÑŽ Ð½Ð°Ð³Ñ€Ð°Ð´Ñƒ Ð¾Ñ‚ Antigravity.</p>
+              <h2 id="studyModalTitle">Получить солнечный свет</h2>
+              <p class="modal-sub">Сдай фото тетради или забери готовую награду от Antigravity.</p>
             </div>
           </div>
-          <button type="button" class="drawer-close" id="closeStudyModalBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+          <button type="button" class="drawer-close" id="closeStudyModalBtn" aria-label="Закрыть">
             <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           </button>
         </div>
@@ -395,11 +395,11 @@
         <div class="study-mode-tabs" role="tablist">
           <button type="button" class="study-tab-btn active" data-study-tab="photo" role="tab" aria-selected="true">
             <img class="ui-ico ui-ico-sm" src="./assets/ui/ico-camera.png?v=162" alt="" draggable="false" />
-            Ð¤Ð¾Ñ‚Ð¾ Ñ‚ÐµÑ‚Ñ€Ð°Ð´Ð¸
+            Фото тетради
           </button>
           <button type="button" class="study-tab-btn" data-study-tab="agent" role="tab" aria-selected="false">
             <img class="ui-ico ui-ico-sm" src="./assets/ui/ico-mail.png?v=162" alt="" draggable="false" />
-            ÐžÑ‚ Antigravity
+            От Antigravity
             <span class="study-tab-dot" id="agentTabBadge" hidden>0</span>
           </button>
         </div>
@@ -410,12 +410,12 @@
             <input type="file" id="studyFileInput" accept="image/*" hidden />
             <div class="dropzone-empty" id="dropzoneEmpty">
               <div class="drop-art"><img class="ui-ico ui-ico-xl" src="./assets/ui/ico-camera.png?v=162" alt="" draggable="false" /></div>
-              <strong>ÐŸÐµÑ€ÐµÑ‚Ð°Ñ‰Ð¸ Ñ„Ð¾Ñ‚Ð¾ ÑÑŽÐ´Ð°, Ð½Ð°Ð¶Ð¼Ð¸ Ð´Ð»Ñ Ð²Ñ‹Ð±Ð¾Ñ€Ð° Ð¸Ð»Ð¸ Ð½Ð°Ð¶Ð¼Ð¸ Ctrl+V</strong>
-              <span>ÐŸÐ¾Ð´Ñ…Ð¾Ð´ÑÑ‚ Ñ„Ð¾Ñ‚Ð¾ Ñ‚ÐµÑ‚Ñ€Ð°Ð´Ð¸, ÑÐºÑ€Ð¸Ð½ÑˆÐ¾Ñ‚Ñ‹ GoodNotes, ÐºÐ¾Ð½ÑÐ¿ÐµÐºÑ‚Ñ‹ Ð¸ Ñ€ÐµÑˆÐµÐ½Ð¸Ñ Ñ ÑÐºÑ€Ð°Ð½Ð°</span>
+              <strong>Перетащи фото сюда, нажми для выбора или нажми Ctrl+V</strong>
+              <span>Подходят фото тетради, скриншоты GoodNotes, конспекты и решения с экрана</span>
             </div>
             <div class="dropzone-preview" id="dropzonePreview" hidden>
-              <img id="studyPreviewImg" alt="ÐŸÑ€ÐµÐ´Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€ Ñ€ÐµÑˆÐµÐ½Ð¸Ñ" />
-              <button type="button" class="btn-soft small" id="clearPreviewBtn">Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ Ð´Ñ€ÑƒÐ³Ð¾Ðµ Ñ„Ð¾Ñ‚Ð¾</button>
+              <img id="studyPreviewImg" alt="Предпросмотр решения" />
+              <button type="button" class="btn-soft small" id="clearPreviewBtn">Выбрать другое фото</button>
             </div>
           </div>
         </div>
@@ -425,29 +425,29 @@
           <div class="agent-verify-box">
             <div class="agent-verify-head">
               <div>
-                <strong><img class="ui-ico ui-ico-sm" src="./assets/ui/ico-mail.png?v=162" alt="" draggable="false" /> ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ Ñ‡ÐµÑ€ÐµÐ· Antigravity</strong>
-                <p class="agent-verify-sub">ÐÐ°Ð¿Ð¸ÑˆÐ¸ Ð¼Ð½Ðµ Ð² Ð»ÑŽÐ±Ð¾Ð¹ Ñ‡Ð°Ñ‚: <em>Â«ÐŸÑ€Ð¾Ð²ÐµÑ€ÑŒ Ð¼Ð¾Ð¹ Ñ‡Ð°Ñ‚ Ð² Gemini Ð¿Ð¾ Ð»Ð°Ð±Ðµ / Ð¿Ñ€Ð¾Ð²ÐµÑ€ÑŒ Ð¼Ð¾ÑŽ ÑƒÑ‡Ñ‘Ð±Ñƒ Ð¸ Ð½Ð°Ñ‡Ð¸ÑÐ»Ð¸ Ð½Ð°Ð³Ñ€Ð°Ð´Ñƒ Ð² Ð¾Ñ€Ð°Ð½Ð¶ÐµÑ€ÐµÑŽÂ»</em> â€” Ñ Ð¾Ñ†ÐµÐ½ÑŽ Ð¾Ð±ÑŠÑ‘Ð¼ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ Ð¸ Ð¿Ñ€Ð¸ÑˆÐ»ÑŽ Ð½Ð°Ð³Ñ€Ð°Ð´Ñƒ + 5 Ð²Ð¾Ð¿Ñ€Ð¾ÑÐ¾Ð² Ð¿Ñ€ÑÐ¼Ð¾ ÑÑŽÐ´Ð°!</p>
+                <strong><img class="ui-ico ui-ico-sm" src="./assets/ui/ico-mail.png?v=162" alt="" draggable="false" /> Проверка напрямую через Antigravity</strong>
+                <p class="agent-verify-sub">Напиши мне в любой чат: <em>«Проверь мой чат в Gemini по лабе / проверь мою учёбу и начисли награду в оранжерею»</em> — я оценю объём работы и пришлю награду + 5 вопросов прямо сюда!</p>
               </div>
-              <button type="button" class="btn-soft small" id="refreshAgentClaimsBtn">ÐŸÑ€Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÑŒ</button>
+              <button type="button" class="btn-soft small" id="refreshAgentClaimsBtn">Проверить</button>
             </div>
             <div class="agent-claims-list" id="agentClaimsList">
-              <div class="agent-claims-empty">ÐŸÑ€Ð¾Ð²ÐµÑ€ÑÑŽ Ð¾Ð¶Ð¸Ð´Ð°ÑŽÑ‰Ð¸Ðµ Ð½Ð°Ð³Ñ€Ð°Ð´Ñ‹ Ð¾Ñ‚ Antigravityâ€¦</div>
+              <div class="agent-claims-empty">Проверяю ожидающие награды от Antigravity…</div>
             </div>
             <div class="agent-code-row">
-              <input type="text" id="agentCodeInput" class="agent-code-input" placeholder="Ð˜Ð»Ð¸ Ð²Ð²ÐµÐ´Ð¸ ÐºÐ¾Ð´ Ð¾Ñ‚ Antigravity (Ð½Ð°Ð¿Ñ€. SUN-4829)" maxlength="16" autocomplete="off" />
-              <button type="button" class="btn-soft small" id="claimAgentCodeBtn">ÐÐºÑ‚Ð¸Ð²Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ</button>
+              <input type="text" id="agentCodeInput" class="agent-code-input" placeholder="Или введи код от Antigravity (напр. SUN-4829)" maxlength="16" autocomplete="off" />
+              <button type="button" class="btn-soft small" id="claimAgentCodeBtn">Активировать</button>
             </div>
           </div>
         </div>
 
         <div class="study-options" id="studyOptionsRow">
           <label class="checkbox-pill">
-            <input type="checkbox" id="bugHunterCheck" aria-label="Ð Ð°Ð·Ð¾Ð±Ñ€Ð°Ð»Ð°ÑÑŒ ÑÐ¾ ÑÐ»Ð¾Ð¶Ð½Ñ‹Ð¼ Ð·Ð°Ñ‚Ñ‹ÐºÐ¾Ð¼" />
-            <span>Ð Ð°Ð·Ð¾Ð±Ñ€Ð°Ð»Ð°ÑÑŒ ÑÐ¾ ÑÐ»Ð¾Ð¶Ð½Ñ‹Ð¼ Ð·Ð°Ñ‚Ñ‹ÐºÐ¾Ð¼ / Ð½Ð°ÑˆÐ»Ð° Ð¾ÑˆÐ¸Ð±ÐºÑƒ (+Ð±Ð¾Ð½ÑƒÑ)</span>
+            <input type="checkbox" id="bugHunterCheck" aria-label="Разобралась со сложным затыком" />
+            <span>Разобралась со сложным затыком / нашла ошибку (+бонус)</span>
           </label>
           <span class="verify-mode-tag" id="verifyModeTag">
             <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-sparkle.png?v=162" alt="" draggable="false" />
-            Ð˜Ð˜-Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° + 5 Ð²Ð¾Ð¿Ñ€Ð¾ÑÐ¾Ð²
+            ИИ-проверка + 5 вопросов
           </span>
         </div>
 
@@ -455,22 +455,22 @@
 
         <div class="modal-footer">
           <button type="button" class="btn-primary" id="submitStudyBtn" disabled>
-            ÐŸÑ€Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÑŒ Ð¸ Ð·Ð°Ð±Ñ€Ð°Ñ‚ÑŒ ÑÐ²ÐµÑ‚
+            Проверить и забрать свет
           </button>
         </div>
       </div>
     </div>
 
     <!-- Modal: Settings & Save -->
-    <section class="study-room-panel" id="studyRoomPanel" aria-label="Ð£Ñ‡ÐµÐ±Ð½Ð°Ñ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ð°" hidden></section>
+    <section class="study-room-panel" id="studyRoomPanel" aria-label="Учебная комната" hidden></section>
 
     <div class="modal-backdrop" id="studyLeaveModal" hidden>
       <div class="modal-card levelup-modal-card study-leave-card" role="dialog" aria-modal="true" aria-labelledby="studyLeaveTitle">
-        <h2 id="studyLeaveTitle">ÐŸÑ€ÐµÑ€Ð²Ð°Ñ‚ÑŒ ÑƒÑ‡Ñ‘Ð±Ñƒ?</h2>
+        <h2 id="studyLeaveTitle">Прервать учёбу?</h2>
         <p id="studyLeaveNote"></p>
         <div class="study-panel-actions">
-          <button type="button" class="btn-primary" id="studyStayBtn">Ð£Ñ‡Ð¸Ð¼ÑÑ Ð´Ð°Ð»ÑŒÑˆÐµ</button>
-          <button type="button" class="btn-soft" id="studyLeaveBtn">Ð’Ñ‹Ð¹Ñ‚Ð¸</button>
+          <button type="button" class="btn-primary" id="studyStayBtn">Учимся дальше</button>
+          <button type="button" class="btn-soft" id="studyLeaveBtn">Выйти</button>
         </div>
       </div>
     </div>
@@ -478,22 +478,22 @@
     <div class="modal-backdrop" id="settingsModal" hidden>
       <div class="modal-card settings-modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
         <div class="modal-head">
-          <h2 id="settingsTitle">ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸ Ð¾Ñ€Ð°Ð½Ð¶ÐµÑ€ÐµÐ¸</h2>
-          <button type="button" class="drawer-close" id="closeSettingsBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+          <h2 id="settingsTitle">Настройки оранжереи</h2>
+          <button type="button" class="drawer-close" id="closeSettingsBtn" aria-label="Закрыть">
             <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           </button>
         </div>
 
         <div class="settings-body">
           <section class="settings-section settings-device-section">
-            <h3>Ð­ÐºÑ€Ð°Ð½ Ð¸ ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð¾</h3>
+            <h3>Экран и устройство</h3>
             <p class="settings-note">
-              Ð’Ñ‹Ð±ÐµÑ€Ð¸, Ð½Ð° Ñ‡Ñ‘Ð¼ Ñ‚Ñ‹ ÑÐµÐ¹Ñ‡Ð°Ñ Ð¸Ð³Ñ€Ð°ÐµÑˆÑŒ â€” Ð¸Ð³Ñ€Ð° Ð¿Ð¾Ð´ÑÑ‚Ñ€Ð¾Ð¸Ñ‚ ÐºÐ½Ð¾Ð¿ÐºÐ¸, Ð¼ÐµÐ½ÑŽ Ð¸ ÑÐ²Ð°Ð¹Ð¿ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ñ‹. Ð’Ñ‹Ð±Ð¾Ñ€ Ð·Ð°Ð¿Ð¾Ð¼Ð¸Ð½Ð°ÐµÑ‚ÑÑ Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ð¾ Ð½Ð° ÐºÐ°Ð¶Ð´Ð¾Ð¼ ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ðµ.
+              Выбери, на чём ты сейчас играешь — игра подстроит кнопки, меню и свайп комнаты. Выбор запоминается отдельно на каждом устройстве.
             </p>
             <div class="settings-device-grid" id="settingsDeviceGrid">
               <button type="button" class="device-choice-pill" data-device-choice="desktop">
                 <svg class="device-svg" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20h7M12 17v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                <span>ÐšÐ¾Ð¼Ð¿ÑŒÑŽÑ‚ÐµÑ€</span>
+                <span>Компьютер</span>
               </button>
               <button type="button" class="device-choice-pill" data-device-choice="ipad">
                 <svg class="device-svg" viewBox="0 0 24 24" fill="none"><rect x="4" y="2.8" width="16" height="18.4" rx="2.2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="18.4" r="0.9" fill="currentColor"/></svg>
@@ -501,45 +501,45 @@
               </button>
               <button type="button" class="device-choice-pill" data-device-choice="phone">
                 <svg class="device-svg" viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                <span>Ð¢ÐµÐ»ÐµÑ„Ð¾Ð½</span>
+                <span>Телефон</span>
               </button>
             </div>
           </section>
 
           <section class="settings-section">
-            <h3>ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ñ„Ð¾Ñ‚Ð¾ Ð·Ð°Ð´Ð°Ñ‡</h3>
+            <h3>Проверка фото задач</h3>
             <p class="settings-note">
-              Ð’ÑÑ‚Ñ€Ð¾ÐµÐ½Ð° <strong>Ð½Ð°ÑÑ‚Ð¾ÑÑ‰Ð°Ñ Ð±ÐµÑÐ¿Ð»Ð°Ñ‚Ð½Ð°Ñ Ð˜Ð˜-Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Gemini Vision</strong> Ñ‡ÐµÑ€ÐµÐ· Ñ‚Ð²Ð¾Ð¹ Supabase â€” Ð¾Ð½Ð° Ñ€ÐµÐ°Ð»ÑŒÐ½Ð¾ ÑÐ¼Ð¾Ñ‚Ñ€Ð¸Ñ‚ Ð½Ð° Ñ„Ð¾Ñ‚Ð¾ Ð¸ Ð¾Ñ‚Ð»Ð¸Ñ‡Ð°ÐµÑ‚ Ñ€ÐµÑˆÑ‘Ð½Ð½Ñ‹Ðµ Ð·Ð°Ð´Ð°Ñ‡Ð¸ Ð¾Ñ‚ Ð¿ÑƒÑÑ‚Ñ‹Ñ… Ð»Ð¸ÑÑ‚Ð¾Ð² Ð¸ Ð¼ÐµÐ¼Ð¾Ð². Ð•ÑÐ»Ð¸ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð½ÐµÐ´Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð°, Ñ„Ð¾Ñ‚Ð¾ Ð¾ÑÑ‚Ð°Ð½ÐµÑ‚ÑÑ Ð½Ð° Ð¼ÐµÑÑ‚Ðµ, Ð¸ ÐµÐ³Ð¾ Ð¼Ð¾Ð¶Ð½Ð¾ Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ ÐµÑ‰Ñ‘ Ñ€Ð°Ð·.
+              Встроена <strong>настоящая бесплатная ИИ-проверка Gemini Vision</strong> через твой Supabase — она реально смотрит на фото и отличает решённые задачи от пустых листов и мемов. Если проверка недоступна, фото останется на месте, и его можно отправить ещё раз.
             </p>
-            <label class="field-label" for="geminiKeyInput">Ð¡Ð²Ð¾Ð¹ Ð·Ð°Ð¿Ð°ÑÐ½Ð¾Ð¹ Gemini API Key (Ð½ÐµÐ¾Ð±ÑÐ·Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾)</label>
+            <label class="field-label" for="geminiKeyInput">Свой запасной Gemini API Key (необязательно)</label>
             <div class="key-row">
-              <input type="password" id="geminiKeyInput" placeholder="AIza... (Ð¼Ð¾Ð¶Ð½Ð¾ Ð¾ÑÑ‚Ð°Ð²Ð¸Ñ‚ÑŒ Ð¿ÑƒÑÑ‚Ñ‹Ð¼)" autocomplete="off" />
-              <button type="button" class="btn-soft" id="saveKeyBtn">Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ</button>
+              <input type="password" id="geminiKeyInput" placeholder="AIza... (можно оставить пустым)" autocomplete="off" />
+              <button type="button" class="btn-soft" id="saveKeyBtn">Сохранить</button>
             </div>
           </section>
 
           <section class="settings-section">
-            <h3>ÐšÐ°Ðº ÑƒÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð½Ð° ÐºÐ¾Ð¼Ð¿ÑŒÑŽÑ‚ÐµÑ€</h3>
+            <h3>Как установить на компьютер</h3>
             <p class="settings-note">
-              ÐžÑ‚ÐºÑ€Ð¾Ð¹ <code>https://valentinasl.github.io/sungreenhouse/</code> -> Ð² Ð¿Ñ€Ð°Ð²Ð¾Ð¼ ÐºÑ€Ð°ÑŽ Ð°Ð´Ñ€ÐµÑÐ½Ð¾Ð¹ ÑÑ‚Ñ€Ð¾ÐºÐ¸ Chrome Ð¸Ð»Ð¸ Edge Ð½Ð°Ð¶Ð¼Ð¸ Ð·Ð½Ð°Ñ‡Ð¾Ðº <strong>Â«Ð£ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸ÐµÂ»</strong>, Ð»Ð¸Ð±Ð¾ Ð¿Ð¾Ð»ÑŒÐ·ÑƒÐ¹ÑÑ ÑÑ€Ð»Ñ‹ÐºÐ¾Ð¼ <strong>Â«Ð¡Ð¾Ð»Ð½ÐµÑ‡Ð½Ð°Ñ Ð¾Ñ€Ð°Ð½Ð¶ÐµÑ€ÐµÑÂ»</strong> Ð½Ð° Ñ€Ð°Ð±Ð¾Ñ‡ÐµÐ¼ ÑÑ‚Ð¾Ð»Ðµ.
+              Открой <code>https://valentinasl.github.io/sungreenhouse/</code> -> в правом краю адресной строки Chrome или Edge нажми значок <strong>«Установить приложение»</strong>, либо пользуйся ярлыком <strong>«Солнечная оранжерея»</strong> на рабочем столе.
             </p>
           </section>
 
           <section class="settings-section">
-            <h3><img class="ui-ico ui-ico-sm" src="./assets/ui/ico-cloud.png?v=162" alt="" draggable="false" /> Ð¡Ð¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ðµ Ð¿Ñ€Ð¾Ð³Ñ€ÐµÑÑÐ° (Ð‘Ñ€Ð°ÑƒÐ·ÐµÑ€ + ÐžÐ±Ð»Ð°ÐºÐ¾)</h3>
+            <h3><img class="ui-ico ui-ico-sm" src="./assets/ui/ico-cloud.png?v=162" alt="" draggable="false" /> Сохранение прогресса (Браузер + Облако)</h3>
             <p class="settings-note">
-              <strong>Ð”Ð²Ð¾Ð¹Ð½Ð°Ñ Ð·Ð°Ñ‰Ð¸Ñ‚Ð° Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð°:</strong> Ð²ÐµÑÑŒ Ð¿Ñ€Ð¾Ð³Ñ€ÐµÑÑ Ð¼Ð³Ð½Ð¾Ð²ÐµÐ½Ð½Ð¾ ÑÐ¾Ñ…Ñ€Ð°Ð½ÑÐµÑ‚ÑÑ Ð² Ð±Ñ€Ð°ÑƒÐ·ÐµÑ€Ðµ (Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÐµÑ‚ Ð´Ð°Ð¶Ðµ Ð±ÐµÐ· Ð¸Ð½Ñ‚ÐµÑ€Ð½ÐµÑ‚Ð°) Ð¸ Ð°Ð²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸ ÑÐ¸Ð½Ñ…Ñ€Ð¾Ð½Ð¸Ð·Ð¸Ñ€ÑƒÐµÑ‚ÑÑ Ð² Ð¾Ð±Ð»Ð°ÐºÐ¾ Supabase.
+              <strong>Двойная защита включена:</strong> весь прогресс мгновенно сохраняется в браузере (работает даже без интернета) и автоматически синхронизируется в облако Supabase.
             </p>
-            <div class="cloud-sync-status" id="cloudSyncStatus">ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð¾Ð±Ð»Ð°ÐºÐ°â€¦</div>
+            <div class="cloud-sync-status" id="cloudSyncStatus">Проверка облака…</div>
             <div class="settings-actions">
               <button type="button" class="btn-soft" id="syncCloudNowBtn">
                 <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-cloud.png?v=162" alt="" draggable="false" />
-                Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ð² Ð¾Ð±Ð»Ð°ÐºÐ¾ ÑÐµÐ¹Ñ‡Ð°Ñ
+                Сохранить в облако сейчас
               </button>
-              <button type="button" class="btn-soft" id="exportSaveBtn">Ð¡ÐºÐ°Ñ‡Ð°Ñ‚ÑŒ ÐºÐ¾Ð¿Ð¸ÑŽ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ñ</button>
-              <button type="button" class="btn-soft" id="importSaveBtn">Ð—Ð°Ð³Ñ€ÑƒÐ·Ð¸Ñ‚ÑŒ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¸Ðµ</button>
+              <button type="button" class="btn-soft" id="exportSaveBtn">Скачать копию сохранения</button>
+              <button type="button" class="btn-soft" id="importSaveBtn">Загрузить сохранение</button>
               <input type="file" id="importSaveInput" accept="application/json" hidden />
-              <button type="button" class="btn-danger-soft" id="resetSaveBtn">ÐÐ°Ñ‡Ð°Ñ‚ÑŒ ÑÐ½Ð°Ñ‡Ð°Ð»Ð°</button>
+              <button type="button" class="btn-danger-soft" id="resetSaveBtn">Начать сначала</button>
             </div>
           </section>
         </div>
@@ -553,11 +553,11 @@
           <div class="cooking-head-info">
             <span class="cooking-station-badge" id="cookingStationBadge">
               <img class="ui-ico ui-ico-xs" src="./assets/ui/ico-room-kitchen.png?v=162" alt="" draggable="false" />
-              ÐŸÐ»Ð¸Ñ‚Ð°
+              Плита
             </span>
-            <h2 id="cookingModalTitle">ÐŸÐ¾Ð»Ðµ Ð³Ð¾Ñ‚Ð¾Ð²ÐºÐ¸</h2>
+            <h2 id="cookingModalTitle">Поле готовки</h2>
           </div>
-          <button type="button" class="drawer-close" id="closeCookingModalBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+          <button type="button" class="drawer-close" id="closeCookingModalBtn" aria-label="Закрыть">
             <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           </button>
         </div>
@@ -600,22 +600,22 @@
       </div>
     </div>
 
-    <!-- Modal: Cafe Chalkboard â€” Folded Newspaper Banner (Ref 16!) -->
+    <!-- Modal: Cafe Chalkboard — Folded Newspaper Banner (Ref 16!) -->
     <div class="modal-backdrop" id="cafeBoardModal" hidden>
       <div class="modal-card cafe-board-modal-card gazette-modal-card" role="dialog" aria-modal="true" aria-labelledby="cafeBoardModalTitle">
         <div class="gazette-masthead">
           <div class="gazette-title-row">
-            <span class="gazette-paper-name">Ð’ÐµÑÑ‚Ð½Ð¸Ðº Ð¾Ñ€Ð°Ð½Ð¶ÐµÑ€ÐµÐ¸</span>
-            <span class="gazette-day-stamp" id="gazetteDayStamp">Ð¡Ð²ÐµÐ¶Ð¸Ð¹ Ð²Ñ‹Ð¿ÑƒÑÐº</span>
+            <span class="gazette-paper-name">Вестник оранжереи</span>
+            <span class="gazette-day-stamp" id="gazetteDayStamp">Свежий выпуск</span>
           </div>
-          <div class="gazette-sub-bar">ÐžÑ€Ð°Ð½Ð¶ÐµÑ€ÐµÑ Â· Ð‘Ð»ÑŽÐ´Ð¾ Ð´Ð½Ñ Â· Ð¢ÐµÐ¼Ð° ÐºÐ°Ñ„Ðµ Â· Ð‘Ñ€Ð¾Ð´ÑÑ‡Ð¸Ð¹ Ñ‚Ð¾Ñ€Ð³Ð¾Ð²ÐµÑ†</div>
+          <div class="gazette-sub-bar">Оранжерея · Блюдо дня · Тема кафе · Бродячий торговец</div>
         </div>
         <div class="modal-head">
           <div>
-            <h2 id="cafeBoardModalTitle">ÐÐ¾Ð²Ð¾ÑÑ‚Ð¸ ÐºÐ°Ñ„ÐµÑˆÐºÐ¸</h2>
-            <p class="modal-sub" id="cafeBoardModalSub">Ð‘Ð»ÑŽÐ´Ð¾ Ð´Ð½Ñ, Ñ‚ÐµÐ¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸Ð¹ Ð´ÐµÐ½ÑŒ Ð¸ Ð²Ð¸Ñ‚Ñ€Ð¸Ð½Ð° Ð‘Ñ€Ð¾Ð´ÑÑ‡ÐµÐ³Ð¾ Ñ‚Ð¾Ñ€Ð³Ð¾Ð²Ñ†Ð° Ð¿Ð¾ Ð²Ñ‹Ñ…Ð¾Ð´Ð½Ñ‹Ð¼</p>
+            <h2 id="cafeBoardModalTitle">Новости кафешки</h2>
+            <p class="modal-sub" id="cafeBoardModalSub">Блюдо дня, тематический день и витрина Бродячего торговца по выходным</p>
           </div>
-          <button type="button" class="drawer-close" id="closeCafeBoardModalBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+          <button type="button" class="drawer-close" id="closeCafeBoardModalBtn" aria-label="Закрыть">
             <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           </button>
         </div>
@@ -627,15 +627,15 @@
     <div class="modal-backdrop" id="cozyConfirmModal" hidden>
       <div class="modal-card yesno-modal-card" role="dialog" aria-modal="true" aria-labelledby="cozyConfirmTitle">
         <div class="modal-head">
-          <h2 id="cozyConfirmTitle">ÐŸÐ¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ðµ</h2>
-          <button type="button" class="drawer-close" id="cozyConfirmCloseBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+          <h2 id="cozyConfirmTitle">Подтверждение</h2>
+          <button type="button" class="drawer-close" id="cozyConfirmCloseBtn" aria-label="Закрыть">
             <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           </button>
         </div>
         <p class="yesno-body" id="cozyConfirmBody"></p>
         <div class="yesno-split-footer">
-          <button type="button" class="yesno-btn yesno-yes" id="cozyConfirmYesBtn">Ð”Ð°</button>
-          <button type="button" class="yesno-btn yesno-no" id="cozyConfirmNoBtn">ÐÐµÑ‚</button>
+          <button type="button" class="yesno-btn yesno-yes" id="cozyConfirmYesBtn">Да</button>
+          <button type="button" class="yesno-btn yesno-no" id="cozyConfirmNoBtn">Нет</button>
         </div>
       </div>
     </div>
@@ -643,8 +643,8 @@
     <!-- Level Progress & Upcoming Rewards Popover -->
     <div class="level-popover" id="levelPopover" hidden>
       <div class="popover-head">
-        <span><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-sparkle.png?v=162" alt="" draggable="false" /> Ð£Ñ€Ð¾Ð²Ð½Ð¸ Ð¸ Ð½Ð°Ð³Ñ€Ð°Ð´Ñ‹</span>
-        <button type="button" class="popover-close" id="closeLevelPopoverBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+        <span><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-sparkle.png?v=162" alt="" draggable="false" /> Уровни и награды</span>
+        <button type="button" class="popover-close" id="closeLevelPopoverBtn" aria-label="Закрыть">
           <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -654,8 +654,8 @@
     <!-- Urgent Order of the Day Popover -->
     <div class="urgent-popover" id="urgentPopover" hidden>
       <div class="popover-head">
-        <span><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-mail.png?v=162" alt="" draggable="false" /> Ð—Ð°ÐºÐ°Ð· Ð´Ð½Ñ</span>
-        <button type="button" class="popover-close" id="closeUrgentPopoverBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+        <span><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-mail.png?v=162" alt="" draggable="false" /> Заказ дня</span>
+        <button type="button" class="popover-close" id="closeUrgentPopoverBtn" aria-label="Закрыть">
           <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -665,8 +665,8 @@
     <!-- Study Streak, Freeze & Vacation Popover -->
     <div class="streak-popover" id="streakPopover" hidden>
       <div class="popover-head">
-        <span><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-streak.png?v=162" alt="" draggable="false" /> Ð¡ÐµÑ€Ð¸Ñ ÑƒÑ‡Ñ‘Ð±Ñ‹ Ð¸ Ð·Ð°Ñ‰Ð¸Ñ‚Ð°</span>
-        <button type="button" class="popover-close" id="closeStreakPopoverBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+        <span><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-streak.png?v=162" alt="" draggable="false" /> Серия учёбы и защита</span>
+        <button type="button" class="popover-close" id="closeStreakPopoverBtn" aria-label="Закрыть">
           <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -676,102 +676,102 @@
     <!-- Global Lighting & Time-of-Day Switcher Popover -->
     <div class="light-popover" id="lightPopover" hidden>
       <div class="popover-head">
-        <span><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-light.png?v=162" alt="" draggable="false" /> Ð¡Ð²ÐµÑ‚ Ð¸ Ð²Ñ€ÐµÐ¼Ñ ÑÑƒÑ‚Ð¾Ðº</span>
-        <button type="button" class="popover-close" id="closeLightPopoverBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+        <span><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-light.png?v=162" alt="" draggable="false" /> Свет и время суток</span>
+        <button type="button" class="popover-close" id="closeLightPopoverBtn" aria-label="Закрыть">
           <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
       </div>
-      <p class="light-popover-sub">Ð’ÑÐµ Ñ€ÐµÐ¶Ð¸Ð¼Ñ‹ ÑÐ²ÐµÑ‚Ð° Ð¸ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ ÑÑƒÑ‚Ð¾Ðº â€” Ð¾Ð±Ñ‰Ð¸Ðµ Ð´Ð»Ñ Ð²ÑÐµÑ… ÐºÐ¾Ð¼Ð½Ð°Ñ‚!</p>
+      <p class="light-popover-sub">Все режимы света и времени суток — общие для всех комнат!</p>
       <div class="light-popover-body" id="lightPopoverBody"></div>
     </div>
 
     <!-- Unified Real Audio Study Jazz, Piano, Holiday & Nature Popover -->
     <div class="music-popover" id="musicPopover" hidden>
       <div class="popover-head">
-        <span id="musicPopoverTitle"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-music.png?v=162" alt="" draggable="false" /> ÐœÑƒÐ·Ñ‹ÐºÐ° Ð´Ð»Ñ ÑƒÑ‡Ñ‘Ð±Ñ‹ Ð¸ ÑƒÑŽÑ‚Ð°</span>
-        <button type="button" class="popover-close" id="closeMusicPopoverBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+        <span id="musicPopoverTitle"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-music.png?v=162" alt="" draggable="false" /> Музыка для учёбы и уюта</span>
+        <button type="button" class="popover-close" id="closeMusicPopoverBtn" aria-label="Закрыть">
           <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
       </div>
       <div class="music-controls">
         <div class="music-row">
-          <span class="music-label" id="musicMasterLabel">ÐœÑƒÐ·Ñ‹ÐºÐ°</span>
+          <span class="music-label" id="musicMasterLabel">Музыка</span>
           <div class="music-row-btns">
-            <button type="button" class="btn-soft small" id="nextTrackBtn" title="Ð¡Ð»ÐµÐ´ÑƒÑŽÑ‰Ð°Ñ Ð¼ÐµÐ»Ð¾Ð´Ð¸Ñ">Ð¡Ð»ÐµÐ´ÑƒÑŽÑ‰Ð°Ñ</button>
-            <button type="button" class="btn-soft small" id="toggleMusicBtn">Ð’ÐºÐ»ÑŽÑ‡Ñ‘Ð½</button>
+            <button type="button" class="btn-soft small" id="nextTrackBtn" title="Следующая мелодия">Следующая</button>
+            <button type="button" class="btn-soft small" id="toggleMusicBtn">Включён</button>
           </div>
         </div>
         <div class="music-slider-wrap">
           <div class="music-row">
-            <span class="music-label" id="melodyVolLabel"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-sound-on.png?v=162" alt="" draggable="false" /> Ð“Ñ€Ð¾Ð¼ÐºÐ¾ÑÑ‚ÑŒ Ð¼ÑƒÐ·Ñ‹ÐºÐ¸</span>
+            <span class="music-label" id="melodyVolLabel"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-sound-on.png?v=162" alt="" draggable="false" /> Громкость музыки</span>
             <span class="music-pct" id="pianoVolPct">56%</span>
           </div>
-          <input type="range" id="pianoVolSlider" aria-label="Ð“Ñ€Ð¾Ð¼ÐºÐ¾ÑÑ‚ÑŒ Ð¼ÑƒÐ·Ñ‹ÐºÐ¸" min="0" max="100" value="56" />
+          <input type="range" id="pianoVolSlider" aria-label="Громкость музыки" min="0" max="100" value="56" />
         </div>
         <div class="music-row">
-          <span class="music-label"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-bell.png?v=162" alt="" draggable="false" /> Ð—Ð²ÑƒÐºÐ¸ ÐºÐ»Ð¸ÐºÐ¾Ð²</span>
-          <button type="button" class="btn-soft small" id="toggleSfxBtn">Ð’ÐºÐ»</button>
+          <span class="music-label"><img class="ui-ico ui-ico-xs" src="./assets/ui/ico-bell.png?v=162" alt="" draggable="false" /> Звуки кликов</span>
+          <button type="button" class="btn-soft small" id="toggleSfxBtn">Вкл</button>
         </div>
-        <p class="music-track-pill" id="musicTrackLabel">Ð¡ÐµÐ¹Ñ‡Ð°Ñ Ð¸Ð³Ñ€Ð°ÐµÑ‚: ÐÐ¾Ð²Ð¾Ð³Ð¾Ð´Ð½ÐµÐµ Ð¿Ð¸Ð°Ð½Ð¸Ð½Ð¾</p>
+        <p class="music-track-pill" id="musicTrackLabel">Сейчас играет: Новогоднее пианино</p>
         <div class="music-filter-bar" id="musicFilterBar">
-          <button type="button" class="music-filter-pill active" data-music-filter="all">Ð’ÑÐµ</button>
-          <button type="button" class="music-filter-pill" data-music-filter="holiday">ÐÐ¾Ð²Ñ‹Ð¹ Ð³Ð¾Ð´</button>
-          <button type="button" class="music-filter-pill" data-music-filter="jazz">Ð”Ð¶Ð°Ð·</button>
-          <button type="button" class="music-filter-pill" data-music-filter="piano">ÐŸÐ¸Ð°Ð½Ð¸Ð½Ð¾</button>
-          <button type="button" class="music-filter-pill" data-music-filter="nature">ÐŸÑ€Ð¸Ñ€Ð¾Ð´Ð°</button>
-          <button type="button" class="music-filter-pill" id="musicAutoRotateBtn" title="ÐÐ²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸ Ð¿ÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°Ñ‚ÑŒ Ð¼ÐµÐ»Ð¾Ð´Ð¸Ð¸ Ð¿Ð¾ ÐºÑ€ÑƒÐ³Ñƒ">ÐœÐµÐ½ÑÑ‚ÑŒ Ð¿Ð¾ ÐºÑ€ÑƒÐ³Ñƒ</button>
+          <button type="button" class="music-filter-pill active" data-music-filter="all">Все</button>
+          <button type="button" class="music-filter-pill" data-music-filter="holiday">Новый год</button>
+          <button type="button" class="music-filter-pill" data-music-filter="jazz">Джаз</button>
+          <button type="button" class="music-filter-pill" data-music-filter="piano">Пианино</button>
+          <button type="button" class="music-filter-pill" data-music-filter="nature">Природа</button>
+          <button type="button" class="music-filter-pill" id="musicAutoRotateBtn" title="Автоматически переключать мелодии по кругу">Менять по кругу</button>
         </div>
         <div class="music-track-list" id="musicTrackList"></div>
-        <p class="music-hint" id="musicRoomDesc">Ð–Ð¸Ð²Ñ‹Ðµ Ð·Ð°Ð¿Ð¸ÑÐ¸ Ð´Ð¶Ð°Ð·Ð°, Ð¿Ð¸Ð°Ð½Ð¸Ð½Ð¾, Ð½Ð¾Ð²Ð¾Ð³Ð¾Ð´Ð½ÐµÐ¹ Ð¼ÑƒÐ·Ñ‹ÐºÐ¸, ÐºÐ°Ð¼Ð¸Ð½Ð° Ð¸ Ð´Ð¾Ð¶Ð´Ñ â€” Ð½Ð¾Ð²Ñ‹Ðµ Ð¼ÐµÐ»Ð¾Ð´Ð¸Ð¸ Ð²Ñ‹Ð¿Ð°Ð´Ð°ÑŽÑ‚ Ð¸Ð· ÑÑƒÐ½Ð´ÑƒÐºÐ¾Ð² Ð¸ Ð·Ð° ÑƒÑ€Ð¾Ð²Ð½Ð¸!</p>
+        <p class="music-hint" id="musicRoomDesc">Живые записи джаза, пианино, новогодней музыки, камина и дождя — новые мелодии выпадают из сундуков и за уровни!</p>
       </div>
     </div>
 
     <!-- Device / Screen Mode Picker Popover (PC / iPad / Phone) -->
     <div class="device-mode-popover" id="deviceModePopover" hidden>
       <div class="popover-head">
-        <span>Ð ÐµÐ¶Ð¸Ð¼ ÑÐºÑ€Ð°Ð½Ð°</span>
-        <button type="button" class="popover-close" id="closeDeviceModePopoverBtn" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ">
+        <span>Режим экрана</span>
+        <button type="button" class="popover-close" id="closeDeviceModePopoverBtn" aria-label="Закрыть">
           <svg class="ui-close-svg" viewBox="0 0 16 16" fill="none"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
       </div>
-      <p class="device-popover-sub">Ð—Ð°Ð¿Ð¾Ð¼Ð¸Ð½Ð°ÐµÑ‚ÑÑ Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ð¾ Ð´Ð»Ñ ÐºÐ°Ð¶Ð´Ð¾Ð³Ð¾ ÑƒÑÑ‚Ñ€Ð¾Ð¹ÑÑ‚Ð²Ð°</p>
+      <p class="device-popover-sub">Запоминается отдельно для каждого устройства</p>
       <div class="device-choice-list">
         <button type="button" class="device-choice-card" data-device-choice="desktop">
           <span class="device-choice-ico" aria-hidden="true">
             <svg class="device-svg" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20h7M12 17v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </span>
           <span class="device-choice-meta">
-            <strong>ÐšÐ¾Ð¼Ð¿ÑŒÑŽÑ‚ÐµÑ€</strong>
-            <small>ÐŸÐ¾Ð»Ð½Ñ‹Ð¹ ÑˆÐ¸Ñ€Ð¾ÐºÐ¸Ð¹ ÑÐºÑ€Ð°Ð½ 16:9 Ð¸ Ð¿Ñ€Ð¾ÑÑ‚Ð¾Ñ€Ð½Ñ‹Ð¹ HUD</small>
+            <strong>Компьютер</strong>
+            <small>Полный широкий экран 16:9 и просторный HUD</small>
           </span>
-          <span class="device-choice-check" aria-hidden="true">âœ“</span>
+          <span class="device-choice-check" aria-hidden="true">✓</span>
         </button>
         <button type="button" class="device-choice-card" data-device-choice="ipad">
           <span class="device-choice-ico" aria-hidden="true">
             <svg class="device-svg" viewBox="0 0 24 24" fill="none"><rect x="4" y="2.8" width="16" height="18.4" rx="2.2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="18.4" r="0.9" fill="currentColor"/></svg>
           </span>
           <span class="device-choice-meta">
-            <strong>iPad / ÐŸÐ»Ð°Ð½ÑˆÐµÑ‚</strong>
-            <small>ÐšÑ€ÑƒÐ¿Ð½Ñ‹Ðµ ÐºÐ½Ð¾Ð¿ÐºÐ¸ Ð¿Ð¾Ð´ Ð¿Ð°Ð»ÐµÑ† Ð¸ Ð°ÐºÐºÑƒÑ€Ð°Ñ‚Ð½Ð°Ñ Ð¿Ð°Ð½ÐµÐ»ÑŒ</small>
+            <strong>iPad / Планшет</strong>
+            <small>Крупные кнопки под палец и аккуратная панель</small>
           </span>
-          <span class="device-choice-check" aria-hidden="true">âœ“</span>
+          <span class="device-choice-check" aria-hidden="true">✓</span>
         </button>
         <button type="button" class="device-choice-card" data-device-choice="phone">
           <span class="device-choice-ico" aria-hidden="true">
             <svg class="device-svg" viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </span>
           <span class="device-choice-meta">
-            <strong>Ð¢ÐµÐ»ÐµÑ„Ð¾Ð½</strong>
-            <small>ÐšÐ¾Ð¼Ð¿Ð°ÐºÑ‚Ð½Ñ‹Ð¹ Ð¸Ð½Ñ‚ÐµÑ€Ñ„ÐµÐ¹Ñ Ð¸ ÑÐ²Ð°Ð¹Ð¿ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ñ‹ Ð¿Ð°Ð»ÑŒÑ†ÐµÐ¼</small>
+            <strong>Телефон</strong>
+            <small>Компактный интерфейс и свайп комнаты пальцем</small>
           </span>
-          <span class="device-choice-check" aria-hidden="true">âœ“</span>
+          <span class="device-choice-check" aria-hidden="true">✓</span>
         </button>
       </div>
-      <button type="button" class="device-auto-btn" id="deviceAutoResetBtn">ÐžÐ¿Ñ€ÐµÐ´ÐµÐ»ÑÑ‚ÑŒ Ð°Ð²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸</button>
+      <button type="button" class="device-auto-btn" id="deviceAutoResetBtn">Определять автоматически</button>
     </div>
 
     <!-- Subtle Phone Portrait Swipe Hint -->
-    <div class="phone-pan-hint" id="phonePanHint" hidden aria-hidden="true">â† Ð¡Ð²Ð°Ð¹Ð¿Ð°Ð¹ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ñƒ Ð²Ð»ÐµÐ²Ð¾ Ð¸ Ð²Ð¿Ñ€Ð°Ð²Ð¾ â†’</div>
+    <div class="phone-pan-hint" id="phonePanHint" hidden aria-hidden="true">← Свайпай комнату влево и вправо →</div>
 
     <!-- Cozy Toast Container -->
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
