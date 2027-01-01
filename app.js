@@ -3457,6 +3457,25 @@
     return getAvailableDishIdsForGuests().filter((id) => (state.dishes[id] || 0) > (claimed[id] || 0));
   }
 
+  // Happy hour: a guest waiting for a dish that is not on the shelf switches to one that is.
+  // Orders the shelf cannot cover (shelf empty or all taken) stay as they are.
+  function switchHappyHourOrdersToShelf() {
+    const seats = state.cafe?.seats || [];
+    const used = {};
+    seats.forEach((s) => {
+      if (s && s.phase === 'ordering' && s.orderKind === 'dish') used[s.orderId] = (used[s.orderId] || 0) + 1;
+    });
+    seats.forEach((seat) => {
+      if (!seat || seat.phase !== 'ordering' || seat.orderKind !== 'dish') return;
+      if ((state.dishes[seat.orderId] || 0) >= (used[seat.orderId] || 0)) return;
+      const ready = getAvailableDishIdsForGuests().filter((id) => (state.dishes[id] || 0) > (used[id] || 0));
+      if (ready.length === 0) return;
+      used[seat.orderId] -= 1;
+      seat.orderId = pickGuestDish(CAFE_GUESTS[seat.guestId] || {}, ready);
+      used[seat.orderId] = (used[seat.orderId] || 0) + 1;
+    });
+  }
+
   function getReadyDishCount() {
     return getAvailableDishIdsForGuests().reduce((n, id) => n + (state.dishes[id] || 0), 0);
   }
@@ -3484,12 +3503,7 @@
     state.coins -= getHappyHourPrice();
     state.cafe.happyHour = { dayKey: getLocalDayKey(now), until: now + HAPPY_HOUR_MS, served: 0, earned: 0 };
     state.cafe.seatCooldowns = state.cafe.seatCooldowns.map(() => 0);
-    // Guests waiting for something that is not cooked yet switch to a dish from the shelf
-    state.cafe.seats.forEach((seat) => {
-      if (!seat || seat.phase !== 'ordering' || seat.orderKind !== 'dish' || (state.dishes[seat.orderId] || 0) > 0) return;
-      const ready = getUnclaimedReadyDishIds();
-      if (ready.length > 0) seat.orderId = pickGuestDish(CAFE_GUESTS[seat.guestId] || {}, ready);
-    });
+    switchHappyHourOrdersToShelf();
     SFX.cafeBell();
     syncRoomVisitors(now);
     showToast('☕ Счастливый час начался! Гости уже в дверях.');
@@ -13676,6 +13690,7 @@
 
     let spawnedCount = 0;
     const happyHour = isHappyHourActive(now);
+    if (happyHour && !nightClosed) switchHappyHourOrdersToShelf();
 
     if (studyBreak && !nightClosed) {
       // Guests who are already seated stay, nobody new comes in
@@ -13899,7 +13914,8 @@
       showToast('Пока нет доступных блюд для заказа — загляни на Кухню.');
       return;
     }
-    const orderId = pickGuestDish(guest, availDishes);
+    const shelfPool = isHappyHourActive() ? getUnclaimedReadyDishIds() : [];
+    const orderId = pickGuestDish(guest, shelfPool.length > 0 ? shelfPool : availDishes);
     state.cafe.seats[freeIdx] = { guestId, orderKind: 'dish', orderId, phase: 'ordering', progress: 0, payout: 0, eatSec: 0 };
     state.cafe.seatCooldowns[freeIdx] = 0;
     state.cafe.invitedDayByGuest[guestId] = today;
