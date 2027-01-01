@@ -4973,7 +4973,7 @@ body.device-phone .cook-step-pill {
 .cat-spot:not(.petted) .cat-sprite[data-pose="sit"] { animation: catSit 6.4s ease-in-out infinite; }
 .cat-spot:not(.petted) .cat-sprite[data-pose="loaf"] { animation: catLoaf 5.2s ease-in-out infinite; }
 .cat-spot:not(.petted) .cat-sprite[data-pose="wash"] { animation: catWash 3.4s ease-in-out infinite; }
-.cat-spot:not(.petted) .cat-sprite[data-pose="play"] { animation: catPlay 2.8s ease-in-out infinite; }
+.cat-spot:not(.petted) .cat-sprite[data-pose="play"] { animation: catPlay 4.2s ease-in-out infinite; }
 .cat-spot:not(.petted) .cat-sprite[data-pose="stretch"] { animation: catStretch 4.6s ease-in-out infinite; }
 .cat-spot:not(.petted) .cat-sprite[data-pose="groom"] { animation: catGroom 2.6s ease-in-out infinite; }
 .cat-spot:not(.petted) .cat-sprite:is([data-pose="pile"], [data-pose="curl"], [data-pose="chin"]) { animation: catCuddle 3.6s ease-in-out infinite; }
@@ -4997,11 +4997,9 @@ body.device-phone .cook-step-pill {
   20%, 40% { transform: rotate(-0.6deg) scale(1, 1.012); }
 }
 @keyframes catPlay {
-  0%, 54%, 100% { transform: none; }
-  10% { transform: rotate(-2.4deg); }
-  20% { transform: rotate(2deg) translateY(-3%); }
-  30% { transform: rotate(-2.4deg); }
-  42% { transform: rotate(1.4deg) translateY(-2%); }
+  /* calm: slow breathing, the body stays put */
+  0%, 100% { transform: none; }
+  50% { transform: scale(1.006, 1.018); }
 }
 @keyframes catStretch {
   0%, 18%, 100% { transform: none; }
