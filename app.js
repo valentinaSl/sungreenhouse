@@ -1563,6 +1563,14 @@
         { id: 'xmas_tree_cf', name: '🎄 Новогодняя ёлочка в уголок кафе', price: 245, img: './assets/decor-xmas-tree-cf.png?v=198', css: 'decor-xmas-tree-cf', desc: 'Высокая пушистая новогодняя ёлочка в корзинке на полу в уголке у окна кафешки.' },
         { id: 'xmas_nutcracker_cf', name: '💂 Щелкунчик на стойку кафе', price: 155, img: './assets/decor-xmas-nutcracker-cf.png?v=167', css: 'decor-xmas-nutcracker-cf', desc: 'Винтажный резной деревянный Щелкунчик на деревянной крышке витрины кафе.' },
         { id: 'xmas_figurines_cf', name: '⛄ Зимние фигурки на подоконник', price: 165, img: './assets/decor-xmas-figurines-cf.png?v=167', css: 'decor-xmas-figurines-cf', desc: 'Уютный снеговичок, мини-ёлочки и подарочек на подоконнике кафешки.' },
+        { id: 'cafe_shelf_pastry', name: 'Полка с выпечкой', price: 210, img: './assets/finish/cf-shelf-pastry.webp?v=264', place: [11.5, 35.2, 47, 6], desc: 'Круассаны, тортик под стеклянным колпаком и баночка джема на дубовой полке.' },
+        { id: 'cafe_shelf_plates', name: 'Полка с фарфором и кружками', price: 230, img: './assets/finish/cf-shelf-plates.webp?v=264', place: [11.5, 64.8, 45, 6], desc: 'Тарелочки в цветочек стоят за бортиком, а под ними висят пастельные кружки.' },
+        { id: 'cafe_shelf_plants', name: 'Двойная полка с зеленью', price: 220, img: './assets/finish/cf-shelf-plants.webp?v=264', place: [11, 94, 47, 6], desc: 'Вьюнок, белые цветы и пара книжек на двух ярусах.' },
+        { id: 'cafe_shelf_cubby', name: 'Чайный шкафчик с ячейками', price: 240, img: './assets/finish/cf-shelf-cubby.webp?v=264', place: [9.6, 5.6, 50, 6], desc: 'Девять ячеек: баночки с чаем, чашечки и фарфоровый котик посередине.' },
+        { id: 'cafe_suncatcher', name: 'Витраж «Роза» на цепочке', price: 190, img: './assets/finish/cf-suncatcher.webp?v=264', place: [5, 50, 64, 7], desc: 'Круглое цветное стёклышко в окно, как в старых кофейнях.' },
+        { id: 'cafe_tiffany_lamp', name: 'Лампа с витражным абажуром', price: 260, img: './assets/finish/cf-lamp.webp?v=264', place: [7.6, 64.8, 70, 11], light: { kind: 'pendant', at: [[0.5, 0.86]] }, desc: 'Подвесная лампа из розового, янтарного и шалфейного стекла. Светит, когда включён свет.' },
+        { id: 'cafe_mirror', name: 'Зеркало-арка с розой', price: 200, img: './assets/finish/cf-mirror.webp?v=264', place: [7, 35.2, 45, 6], desc: 'Зеркало в светлой дубовой раме с резной розой.' },
+        { id: 'cafe_clock', name: 'Круглые часы в кафе', price: 150, img: './assets/finish/cf-clock.webp?v=264', place: [5.2, 94, 70, 6], desc: 'Дубовые часы без цифр: в кафешке никто никуда не спешит.' },
         { id: 'cafe_table_candles', name: 'Свечки на столиках гостей', price: 165, img: './assets/decor-cf-candle.png?v=183', desc: 'Уютные горящие свечки на пастельных блюдцах с лавандой на каждом столике кафешки — мягко освещают зал!' },
         { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=167', css: 'room-cafe-cathouse', fg: true, desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
         { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=146', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
@@ -3243,6 +3251,8 @@
       roomTransforms: { greenhouse: {}, ogorod: {}, kitchen: {}, cafe: {}, study: {} },
       roomSandbox: { greenhouse: [], ogorod: [], kitchen: [], cafe: [], study: [...STUDY_DEFAULT_ITEMS] },
       roomSandboxV168Done: true,
+      roomFinishes: {},
+      finishOwned: [],
       catGifts: {
         pending: null,
         nextGiftAt: 0,
@@ -10688,9 +10698,464 @@
     saveState();
   }
 
+  // ===== Room finishes: wallpaper, floor, window glass and single wall tiles (v264) =====
+  // Every room has neutral shading pictures (assets/finish/wall|tiles|floor-<room>.webp): their alpha is the shape
+  // of the surface, their grey is its light. A pattern is multiplied by them, so it hides behind the window frames.
+  const FINISH_ROOMS = ['greenhouse', 'kitchen', 'cafe', 'study'];
+  const FINISH_V = '?v=264';
+  const FINISH_ART = { w: 2366, h: 1330, x: 511, y: 287, roomW: 1344, roomH: 756, wallTop: 80, floorTop: 598 };
+  const WALL_TILE = { size: 44, top: 91, rows: 11, minCol: -11, maxCol: 41 };
+  const finishImg = (name) => `./assets/finish/${name}.webp${FINISH_V}`;
+  const FINISH_CATALOG = {
+    wall: [
+      { id: 'default', name: 'Родные стены', price: 0 },
+      { id: 'roses', name: 'Розочки на сливках', price: 220 },
+      { id: 'daisies', name: 'Ромашковый луг', price: 220 },
+      { id: 'strawberry', name: 'Земляника', price: 220 },
+      { id: 'birds', name: 'Синие птички', price: 240 },
+      { id: 'lavender', name: 'Лаванда в полоску', price: 240 },
+      { id: 'eucalyptus', name: 'Эвкалипт в полоску', price: 240 },
+      { id: 'bluebells', name: 'Колокольчики в полоску', price: 240 },
+      { id: 'bows', name: 'Бантики в полоску', price: 260 }
+    ].map((x) => ({ ...x, img: x.price ? finishImg(`paper-${x.id}`) : finishImg('thumb-wall'), src: finishImg(`paper-${x.id}`) })),
+    floor: [
+      { id: 'default', name: 'Родные доски', price: 0 },
+      { id: 'herring-light', name: 'Светлая ёлочка', price: 260 },
+      { id: 'herring-walnut', name: 'Ореховая ёлочка', price: 260 },
+      { id: 'checker-pink', name: 'Розовая шашечка', price: 280 },
+      { id: 'checker-sage', name: 'Шалфейная шашечка', price: 280 },
+      { id: 'blue', name: 'Голубые изразцы', price: 320 },
+      { id: 'star', name: 'Терракотовые звёзды', price: 320 }
+    ].map((x) => ({ ...x, img: x.price ? finishImg(`floor-thumb-${x.id}`) : finishImg('thumb-floor'), src: finishImg(`floor-pattern-${x.id}`) })),
+    glass: [
+      { id: 'default', name: 'Прозрачное стекло', price: 0 },
+      { id: 'rose', name: 'Витраж «Розы»', price: 340 },
+      { id: 'tulip', name: 'Витраж «Тюльпаны»', price: 340 },
+      { id: 'sun', name: 'Витраж «Солнышко»', price: 340 }
+    ].map((x) => ({ ...x, img: x.price ? finishImg(`glass-${x.id}`) : finishImg('thumb-glass'), src: finishImg(`glass-${x.id}`) })),
+    tile: [
+      { id: 'cream', name: 'Сливочная', price: 0 },
+      { id: 'pink', name: 'Розовая', price: 60 },
+      { id: 'sage', name: 'Шалфейная', price: 60 },
+      { id: 'blue', name: 'Голубой изразец', price: 90 },
+      { id: 'rose', name: 'С розой', price: 90 },
+      { id: 'daisy', name: 'С ромашкой', price: 90 },
+      { id: 'lemon', name: 'С лимоном', price: 90 },
+      { id: 'star', name: 'Звезда', price: 90 }
+    ].map((x) => ({ ...x, img: finishImg(`tile-${x.id}`), src: finishImg(`tile-${x.id}`) }))
+  };
+  const FINISH_DEFAULT_ICON = { wall: '🏠', floor: '🪵', glass: '🪟' };
+
+  let finishPreview = null; // { zone, kind, id }: a finish that is only being tried on
+  let tileBrush = null; // tile id, 'erase' or null
+  let tileStroke = null;
+  let finishCanvas = null;
+  let glassCanvas = null;
+  let finishDrawnKey = '';
+  let finishDrawToken = 0;
+  const finishImages = new Map();
+
+  function loadFinishImage(src) {
+    if (!finishImages.has(src)) {
+      finishImages.set(src, new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => { finishImages.delete(src); resolve(null); };
+        img.src = src;
+      }));
+    }
+    return finishImages.get(src);
+  }
+
+  function getRoomFinish(zone) {
+    if (!state.roomFinishes || typeof state.roomFinishes !== 'object') state.roomFinishes = {};
+    const cur = state.roomFinishes[zone];
+    if (!cur || typeof cur !== 'object') state.roomFinishes[zone] = { wall: 'default', floor: 'default', glass: 'default', tiles: {} };
+    const rf = state.roomFinishes[zone];
+    if (!rf.tiles || typeof rf.tiles !== 'object' || Array.isArray(rf.tiles)) rf.tiles = {};
+    return rf;
+  }
+
+  function getFinishDef(kind, id) {
+    return FINISH_CATALOG[kind].find((x) => x.id === id) || FINISH_CATALOG[kind][0];
+  }
+
+  function isFinishOwned(kind, def) {
+    return def.price === 0 || (Array.isArray(state.finishOwned) && state.finishOwned.includes(`${kind}:${def.id}`));
+  }
+
+  function getShownFinish(zone, kind) {
+    return finishPreview && finishPreview.zone === zone && finishPreview.kind === kind
+      ? finishPreview.id
+      : (getRoomFinish(zone)[kind] || 'default');
+  }
+
+  function ensureFinishCanvases() {
+    if (finishCanvas || !sceneBgEl) return;
+    const make = (cls) => {
+      const c = document.createElement('canvas');
+      c.className = cls;
+      c.width = FINISH_ART.w;
+      c.height = FINISH_ART.h;
+      c.hidden = true;
+      c.setAttribute('aria-hidden', 'true');
+      return c;
+    };
+    // Same classes as the room picture: the finishes get its place, light and mirrored edge
+    finishCanvas = make('scene-bg room-finish-canvas');
+    glassCanvas = make('scene-outside-bg room-glass-canvas');
+    sceneBgEl.after(finishCanvas);
+    sceneBgEl.before(glassCanvas);
+  }
+
+  // One surface: paint() fills it, the shading image gives its light and its shape
+  function drawFinishSurface(target, shade, top, paint) {
+    const c = document.createElement('canvas');
+    c.width = shade.naturalWidth;
+    c.height = shade.naturalHeight;
+    const g = c.getContext('2d');
+    paint(g);
+    const flat = document.createElement('canvas');
+    flat.width = c.width;
+    flat.height = c.height;
+    const fg = flat.getContext('2d');
+    fg.fillStyle = '#fff';
+    fg.fillRect(0, 0, c.width, c.height);
+    fg.drawImage(shade, 0, 0);
+    // Multiply, then keep only the pattern's own shape and the shape of the surface
+    const shaped = document.createElement('canvas');
+    shaped.width = c.width;
+    shaped.height = c.height;
+    const sg = shaped.getContext('2d');
+    sg.drawImage(c, 0, 0);
+    sg.globalCompositeOperation = 'multiply';
+    sg.drawImage(flat, 0, 0);
+    sg.globalCompositeOperation = 'destination-in';
+    sg.drawImage(c, 0, 0);
+    sg.drawImage(shade, 0, 0);
+    target.drawImage(shaped, 0, FINISH_ART.y + top);
+  }
+
+  async function renderRoomFinish(zone) {
+    ensureFinishCanvases();
+    if (!finishCanvas) return;
+    const rf = FINISH_ROOMS.includes(zone) ? getRoomFinish(zone) : null;
+    const wall = rf ? getShownFinish(zone, 'wall') : 'default';
+    const floor = rf ? getShownFinish(zone, 'floor') : 'default';
+    const glass = rf ? getShownFinish(zone, 'glass') : 'default';
+    const tiles = rf ? Object.entries(rf.tiles) : [];
+    const key = `${zone}|${wall}|${floor}|${glass}|${tiles.map((t) => t.join(':')).join(';')}`;
+    if (key === finishDrawnKey) return;
+    const sameRoom = finishDrawnKey.split('|')[0] === zone;
+    finishDrawnKey = key;
+    finishDrawToken += 1;
+    const token = finishDrawToken;
+    if (!sameRoom) {
+      finishCanvas.hidden = true;
+      glassCanvas.hidden = true;
+    }
+    const load = (on, src) => (on ? loadFinishImage(src) : Promise.resolve(null));
+    const tileIds = [...new Set(tiles.map(([, id]) => id))];
+    const [paper, wallShade, floorArt, floorShade, glassArt, tileShade, ...tileArt] = await Promise.all([
+      load(wall !== 'default', getFinishDef('wall', wall).src),
+      load(wall !== 'default', finishImg(`wall-${zone}`)),
+      load(floor !== 'default', getFinishDef('floor', floor).src),
+      load(floor !== 'default', finishImg(`floor-${zone}`)),
+      load(glass !== 'default', getFinishDef('glass', glass).src),
+      load(tiles.length > 0, finishImg(`tiles-${zone}`)),
+      ...tileIds.map((id) => loadFinishImage(getFinishDef('tile', id).src))
+    ]);
+    if (token !== finishDrawToken) return;
+
+    const g = finishCanvas.getContext('2d');
+    g.clearRect(0, 0, FINISH_ART.w, FINISH_ART.h);
+    if (paper && wallShade) {
+      drawFinishSurface(g, wallShade, FINISH_ART.wallTop, (c) => {
+        const pattern = c.createPattern(paper, 'repeat');
+        pattern.setTransform(new DOMMatrix().translate(FINISH_ART.x, 14).scale(0.62));
+        c.fillStyle = pattern;
+        c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+      });
+    }
+    if (floorArt && floorShade) {
+      drawFinishSurface(g, floorShade, FINISH_ART.floorTop, (c) => c.drawImage(floorArt, 0, 0));
+    }
+    if (tileShade && tiles.length > 0) {
+      drawFinishSurface(g, tileShade, FINISH_ART.wallTop, (c) => {
+        const { size, top } = WALL_TILE;
+        c.imageSmoothingQuality = 'high';
+        tiles.forEach(([cell, id]) => {
+          const [col, row] = cell.split(',').map(Number);
+          const art = tileArt[tileIds.indexOf(id)];
+          const x = FINISH_ART.x + col * size;
+          const y = top - FINISH_ART.wallTop + row * size;
+          c.fillStyle = '#d9c3a6';
+          c.fillRect(x, y, size, size);
+          if (art) c.drawImage(art, x + 0.5, y + 0.5, size - 1, size - 1);
+        });
+      });
+    }
+    finishCanvas.hidden = !((paper && wallShade) || (floorArt && floorShade) || (tileShade && tiles.length));
+
+    const gg = glassCanvas.getContext('2d');
+    gg.clearRect(0, 0, FINISH_ART.w, FINISH_ART.h);
+    if (glassArt) {
+      ROOM_WINDOW_PANES[zone].filter((p) => p.top > 5).forEach((p) => {
+        const w = (p.width / 100) * FINISH_ART.roomW + 8;
+        const h = (p.height / 100) * FINISH_ART.roomH + 12;
+        const x = FINISH_ART.x + (p.left / 100) * FINISH_ART.roomW - 4;
+        const y = FINISH_ART.y + (p.top / 100) * FINISH_ART.roomH - 6;
+        const k = Math.max(w / glassArt.naturalWidth, h / glassArt.naturalHeight);
+        const sw = w / k;
+        const sh = h / k;
+        gg.drawImage(glassArt, (glassArt.naturalWidth - sw) / 2, (glassArt.naturalHeight - sh) / 2, sw, sh, x, y, w, h);
+      });
+    }
+    glassCanvas.hidden = !glassArt;
+  }
+
+  function setTileBrush(id) {
+    tileBrush = id;
+    tileStroke = null;
+    if (id) selectLayoutItem(null, null);
+    syncTileBrushUI();
+  }
+
+  function syncTileBrushUI() {
+    const on = Boolean(tileBrush) && activeDrawer === 'layout' && layoutDrawerTab === 'finish' && FINISH_ROOMS.includes(state.currentZone);
+    if (!on) tileBrush = null;
+    sceneStageEl?.classList.toggle('tile-brush-on', on);
+    viewportEl?.classList.toggle('tile-brush-on', on);
+  }
+
+  // Leaving the tab takes off what was only tried on and puts the brush away
+  function leaveFinishTab() {
+    layoutDrawerTab = 'furniture';
+    setTileBrush(null);
+    if (!finishPreview) return;
+    finishPreview = null;
+    renderRoomFinish(getPreviewRoom());
+  }
+
+  function getWallCellAt(clientX, clientY) {
+    const r = sceneStageEl.getBoundingClientRect();
+    const col = Math.floor((((clientX - r.left) / r.width) * FINISH_ART.roomW) / WALL_TILE.size);
+    const row = Math.floor((((clientY - r.top) / r.height) * FINISH_ART.roomH - WALL_TILE.top) / WALL_TILE.size);
+    if (row < 0 || row >= WALL_TILE.rows || col < WALL_TILE.minCol || col > WALL_TILE.maxCol) return null;
+    return `${col},${row}`;
+  }
+
+  function paintWallCell(cell) {
+    if (!cell || !tileStroke || tileStroke.seen.has(cell)) return;
+    tileStroke.seen.add(cell);
+    const { tiles } = getRoomFinish(state.currentZone);
+    if (tileStroke.erase) {
+      if (!tiles[cell]) return;
+      delete tiles[cell];
+    } else {
+      if (tiles[cell] === tileBrush) return;
+      tiles[cell] = tileBrush;
+    }
+    tileStroke.changed = true;
+    renderRoomFinish(state.currentZone);
+  }
+
+  function initTileBrush() {
+    if (!viewportEl) return;
+    // Capture phase: with a brush in hand nothing in the room is picked up or scrolled
+    viewportEl.addEventListener('pointerdown', (e) => {
+      if (!tileBrush || e.button > 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (tileStroke) return;
+      const cell = getWallCellAt(e.clientX, e.clientY);
+      const same = cell && getRoomFinish(state.currentZone).tiles[cell] === tileBrush;
+      // A tap on the same tile takes it off
+      tileStroke = { id: e.pointerId, erase: tileBrush === 'erase' || Boolean(same), seen: new Set(), changed: false };
+      paintWallCell(cell);
+    }, true);
+    window.addEventListener('pointermove', (e) => {
+      if (tileStroke && e.pointerId === tileStroke.id) paintWallCell(getWallCellAt(e.clientX, e.clientY));
+    });
+    const end = (e) => {
+      if (!tileStroke || e.pointerId !== tileStroke.id) return;
+      const { changed } = tileStroke;
+      tileStroke = null;
+      if (!changed) return;
+      SFX.plant();
+      advanceDailyTask('decor');
+      renderDrawerContent();
+      saveState();
+    };
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+  }
+
+  function buyFinish(kind, def) {
+    const price = getDecorPrice(def.price);
+    if (isFinishOwned(kind, def) || state.coins < price) return false;
+    state.coins -= price;
+    if (!Array.isArray(state.finishOwned)) state.finishOwned = [];
+    state.finishOwned.push(`${kind}:${def.id}`);
+    addXp(12);
+    SFX.sunburst();
+    return true;
+  }
+
+  function renderFinishTab(zone) {
+    syncTileBrushUI();
+    const addIntro = (text) => {
+      const p = document.createElement('p');
+      p.className = 'drawer-intro';
+      p.textContent = text;
+      drawerBodyEl.appendChild(p);
+    };
+    if (!FINISH_ROOMS.includes(zone)) {
+      addIntro('Здесь улица: ни стен, ни пола. Обои, пол, витражи и плитка ждут в Оранжерее, на Кухне, в Кафешке и в Учебной.');
+      return;
+    }
+    addIntro('Нажми на картинку, чтобы примерить. Купленное твоё навсегда и подходит ко всем комнатам.');
+    const rf = getRoomFinish(zone);
+
+    const addSection = (kind, title) => {
+      const h = document.createElement('div');
+      h.className = 'shop-section-title';
+      h.textContent = title;
+      drawerBodyEl.appendChild(h);
+      const grid = document.createElement('div');
+      grid.className = 'sandbox-item-grid';
+      FINISH_CATALOG[kind].forEach((def) => {
+        const owned = isFinishOwned(kind, def);
+        const trying = finishPreview?.kind === kind && finishPreview.id === def.id;
+        const on = kind === 'tile' ? tileBrush === def.id : (rf[kind] || 'default') === def.id && finishPreview?.kind !== kind;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `sandbox-item-card finish-card${on ? ' is-placed' : ''}${trying ? ' is-trying' : ''}`;
+        card.dataset.finish = `${kind}:${def.id}`;
+        const badge = on ? 'ОК' : owned ? '' : `${getDecorPrice(def.price)} 🪙`;
+        card.innerHTML = `
+          ${badge ? `<span class="sandbox-card-badge">${badge}</span>` : ''}
+          <div class="finish-thumb finish-thumb-${kind}${kind === 'wall' && def.price ? ' is-pattern' : ''}" style="background-image:url('${def.img}')"></div>
+          <div class="sandbox-card-name">${def.name}</div>
+        `;
+        card.addEventListener('click', () => {
+          if (kind === 'tile') {
+            finishPreview = null;
+            if (owned) setTileBrush(tileBrush === def.id ? null : def.id);
+            else {
+              setTileBrush(null);
+              finishPreview = trying ? null : { zone, kind, id: def.id };
+            }
+          } else {
+            setTileBrush(null);
+            finishPreview = owned || trying ? null : { zone, kind, id: def.id };
+            if (owned) {
+              rf[kind] = def.id;
+              saveState();
+            }
+          }
+          SFX.plant();
+          renderRoomFinish(zone);
+          renderDrawerContent();
+        });
+        grid.appendChild(card);
+      });
+      drawerBodyEl.appendChild(grid);
+
+      if (finishPreview?.kind === kind) {
+        const def = getFinishDef(kind, finishPreview.id);
+        const price = getDecorPrice(def.price);
+        const bar = document.createElement('div');
+        bar.className = 'finish-buy-bar';
+        bar.innerHTML = `
+          <span>${kind === 'tile' ? 'Плитка' : 'Примерка'}: ${def.name}</span>
+          <button type="button" class="btn-soft small" data-act="buy" ${state.coins >= price ? '' : 'disabled'}>Купить · ${price} 🪙</button>
+          <button type="button" class="btn-soft small" data-act="off">✕ ${kind === 'tile' ? 'Отмена' : 'Снять'}</button>
+        `;
+        bar.querySelector('[data-act="buy"]').addEventListener('click', () => {
+          if (!buyFinish(kind, def)) return;
+          finishPreview = null;
+          if (kind === 'tile') setTileBrush(def.id);
+          else rf[kind] = def.id;
+          showToast(kind === 'tile' ? `✨ Плитка «${def.name}» твоя: ставь сколько хочешь!` : `✨ ${def.name}: готово! Теперь доступно во всех комнатах`);
+          renderRoomFinish(zone);
+          renderHud();
+          renderDrawerContent();
+          saveState();
+        });
+        bar.querySelector('[data-act="off"]').addEventListener('click', () => {
+          finishPreview = null;
+          renderRoomFinish(zone);
+          renderDrawerContent();
+        });
+        drawerBodyEl.appendChild(bar);
+      }
+    };
+
+    addSection('wall', '🌸 Обои');
+    addSection('floor', '🪵 Пол');
+    addSection('glass', '🪟 Витражи в окна');
+    addSection('tile', '✨ Плитка на стену, по одной');
+
+    const count = Object.keys(rf.tiles).length;
+    const tools = document.createElement('div');
+    tools.className = 'finish-tile-tools';
+    tools.innerHTML = `
+      <p class="drawer-intro">${tileBrush
+        ? (tileBrush === 'erase' ? 'Нажимай на плитки, которые надо снять.' : 'Нажимай на стену: одно касание, одна плитка. Можно вести, не отпуская. Повторное касание снимает плитку.')
+        : 'Выбери плитку и нажимай на стену. Штук сколько угодно, платишь только за рисунок.'}</p>
+      <button type="button" class="btn-soft small${tileBrush === 'erase' ? ' active' : ''}" data-act="erase" ${count ? '' : 'disabled'}>Снимать по одной</button>
+      <button type="button" class="btn-soft small" data-act="clear" ${count ? '' : 'disabled'}>Снять все (${count})</button>
+      ${tileBrush ? '<button type="button" class="btn-soft small" data-act="done">✓ Готово</button>' : ''}
+    `;
+    tools.querySelector('[data-act="erase"]').addEventListener('click', () => {
+      finishPreview = null;
+      setTileBrush(tileBrush === 'erase' ? null : 'erase');
+      renderDrawerContent();
+    });
+    tools.querySelector('[data-act="clear"]').addEventListener('click', () => {
+      if (!window.confirm(`Снять со стен все плитки (${count})?`)) return;
+      rf.tiles = {};
+      setTileBrush(null);
+      renderRoomFinish(zone);
+      renderDrawerContent();
+      saveState();
+    });
+    tools.querySelector('[data-act="done"]')?.addEventListener('click', () => {
+      setTileBrush(null);
+      renderDrawerContent();
+    });
+    drawerBodyEl.appendChild(tools);
+  }
+
+  // The merchant's teapot stands on the bar counter (or the sideboard), on the freest spot of its top
+  function getTeapotSpot() {
+    const tops = [['cf_bar_counter', 19.4, 10], ['cf_sideboard', 16.2, 5.6]];
+    const found = tops.find(([id]) => isSandboxPlaced('cafe', id));
+    if (!found) return null;
+    const [id, topH, reach] = found;
+    const host = getSandboxItemBox('cafe', id);
+    const bottom = host.bottom + topH * host.scale;
+    const others = FLAT_SANDBOX_CATALOG.cafe
+      .filter((x) => (x.group === 'prop' || x.id === 'cf_display_case') && x.id !== 'cf_gingham_cloth' && isSandboxPlaced('cafe', x.id))
+      .map((x) => getSandboxItemBox('cafe', x.id))
+      .filter((b) => Math.abs(b.bottom - bottom) < 7)
+      .map((b) => ({ left: b.left, half: (b.w * b.scale) / 2 }));
+    const nut = state.roomTransforms?.cafe?.xmas_nutcracker_cf;
+    if (state.roomDecor?.cafe?.activeProps?.includes('xmas_nutcracker_cf')) others.push({ left: nut?.left ?? 24.8, half: 1.7 });
+    let best = null;
+    for (let d = -reach * host.scale; d <= reach * host.scale; d += 0.5) {
+      const left = host.left + d;
+      const cost = others.reduce((s, o) => s + Math.max(0, Math.min(left + 2.1, o.left + o.half) - Math.max(left - 2.1, o.left - o.half)), 0);
+      if (!best || cost < best.cost - 0.01) best = { left, cost };
+    }
+    return { left: best.left, bottom };
+  }
+
   function renderDecor(zoneOverride = null) {
     if (!sceneStageEl || !decorLayerEl) return;
     const zone = zoneOverride || getPreviewRoom();
+    renderRoomFinish(zone);
     if (sceneBgEl && zone !== 'greenhouse') {
       const targetBg = getEffectiveRoomBgUrl(zone);
       if (sceneBgEl.getAttribute('src') !== targetBg) {
@@ -10936,6 +11401,12 @@
             img.src = propDef.img;
             img.alt = '';
             img.draggable = false;
+            const spot = pid === 'merchant_teapot' ? getTeapotSpot() : null;
+            if (spot) {
+              Object.assign(img.style, {
+                left: `${spot.left.toFixed(2)}%`, top: 'auto', bottom: `${spot.bottom.toFixed(2)}%`, width: '4.2%', zIndex: '11', transform: 'translateX(-50%)', transformOrigin: 'bottom center'
+              });
+            }
             registerEditableProp(img, zone, pid, propDef.name);
             decorLayerEl.appendChild(img);
           }
@@ -11415,6 +11886,8 @@
       askLeaveStudy(zoneId);
       return;
     }
+    finishPreview = null;
+    if (tileBrush) setTileBrush(null);
     state.currentZone = zoneId;
     if (zoneId === 'cafe' && state.cafe) {
       state.cafe.unseenArrival = false;
@@ -15749,6 +16222,7 @@
     bar.className = 'layout-subtabs';
     [
       { id: 'furniture', label: '🪑 Мебель' },
+      { id: 'finish', label: '✨ Ремонт' },
       { id: 'shop', label: '🛍 Магазин' }
     ].forEach((tab) => {
       const b = document.createElement('button');
@@ -15757,11 +16231,12 @@
       b.textContent = tab.label;
       b.addEventListener('click', () => {
         if (activeId === tab.id) return;
+        leaveFinishTab();
         if (tab.id === 'shop') {
           openDrawer('shop');
           return;
         }
-        layoutDrawerTab = 'furniture';
+        layoutDrawerTab = tab.id;
         if (activeDrawer === 'layout') {
           renderDrawerContent();
           return;
@@ -15791,6 +16266,7 @@
     }
     clearCatwearPreview();
     activeDrawer = null;
+    leaveFinishTab();
     lastDrawerRenderKey = '';
     openTreatCatId = null;
     syncSidePanel();
@@ -15805,7 +16281,7 @@
     if (isArranging() !== sidePanelOn) syncSidePanel();
     const subKey = activeDrawer === 'shop'
       ? `${activeShopRoom}:${activeShopTab}:${activeWardrobeTab}:${activeCatwearTab}:${activeUpgradesTab}:${activeRoomSubTab[activeShopRoom] || ''}`
-      : (activeDrawer === 'album' ? activeAlbumTab : '');
+      : (activeDrawer === 'album' ? activeAlbumTab : activeDrawer === 'layout' ? layoutDrawerTab : '');
     const renderKey = `${activeDrawer}:${subKey}`;
     const preserveScroll = renderKey === lastDrawerRenderKey;
     const prevScrollTop = preserveScroll ? drawerBodyEl.scrollTop : 0;
@@ -18219,7 +18695,12 @@
       const zoneNames = { greenhouse: 'Оранжерея', ogorod: 'Огород', kitchen: 'Кухня', cafe: 'Кафешка', study: 'Учебная' };
       drawerTitleEl.textContent = `🛋 Расстановка · ${zoneNames[zone] || zone}`;
 
-      renderSidePanelTabs('furniture');
+      renderSidePanelTabs(layoutDrawerTab);
+      if (layoutDrawerTab === 'finish') {
+        drawerTitleEl.textContent = `✨ Ремонт · ${zoneNames[zone] || zone}`;
+        renderFinishTab(zone);
+        return;
+      }
       const placedIds = ensureRoomSandbox(zone);
       const intro = document.createElement('p');
       intro.className = 'drawer-intro';
@@ -20191,6 +20672,7 @@
     musicUnlocked = true;
     if (state.musicOn) syncAudioEngine();
   }
+  initTileBrush();
   window.addEventListener('pointerdown', unlockMusicOnce, { once: true });
   window.addEventListener('keydown', unlockMusicOnce, { once: true });
 
