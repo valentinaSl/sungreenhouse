@@ -8564,8 +8564,8 @@
 
   const CHESS_NAMES = { k: 'король', q: 'ферзь', r: 'ладья', b: 'слон', n: 'конь', p: 'пешка' };
 
-  // marks: { square: 'class names' }, arrow: 'e2e4'
-  function getBoardHtml({ id, pieces, side, marks = {}, arrow = '' }) {
+  // marks: { square: 'class names' }, arrow: 'e2e4', arrowKind: '' | 'last'
+  function getBoardHtml({ id, pieces, side, marks = {}, arrow = '', arrowKind = '' }) {
     const ranks = side === 'w' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
     const files = side === 'w' ? [...CHESS_FILES] : [...CHESS_FILES].reverse();
     const cells = ranks.flatMap((r, ri) => files.map((f, fi) => {
@@ -8584,7 +8584,7 @@
       const uy = (y2 - y1) / len;
       const bx = x2 - ux * 0.38;
       const by = y2 - uy * 0.38;
-      arrowHtml = `<svg class="chess-arrow" viewBox="0 0 8 8" aria-hidden="true"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" /><polygon points="${x2},${y2} ${bx - uy * 0.24},${by + ux * 0.24} ${bx + uy * 0.24},${by - ux * 0.24}" /></svg>`;
+      arrowHtml = `<svg class="chess-arrow${arrowKind === 'last' ? ' is-last' : ''}" viewBox="0 0 8 8" aria-hidden="true"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" /><polygon points="${x2},${y2} ${bx - uy * 0.24},${by + ux * 0.24} ${bx + uy * 0.24},${by - ux * 0.24}" /></svg>`;
     }
     return `<div class="chess-board" id="${id}">${cells}${arrowHtml}</div>`;
   }
@@ -8609,7 +8609,17 @@
     } else {
       [move.slice(0, 2), move.slice(2, 4)].forEach((sq) => addChessMark(marks, sq, isRight ? 'is-right' : 'is-wrong'));
     }
-    return getBoardHtml({ id: 'chessBoard', pieces: isRight ? moveOnBoard(board, move) : board, side: puzzle.side, marks, arrow: isDone && !isRight ? answer : '' });
+    const showAnswer = isDone && !isRight;
+    const showLastArrow = Boolean(sess.showLast && puzzle.last && !showAnswer);
+    if (showLastArrow) [puzzle.last.slice(0, 2), puzzle.last.slice(2, 4)].forEach((sq) => addChessMark(marks, sq, 'is-last'));
+    return getBoardHtml({
+      id: 'chessBoard',
+      pieces: isRight ? moveOnBoard(board, move) : board,
+      side: puzzle.side,
+      marks,
+      arrow: showAnswer ? answer : (showLastArrow ? puzzle.last : ''),
+      arrowKind: showAnswer ? '' : (showLastArrow ? 'last' : '')
+    });
   }
 
   // ===== A game with the chess master on the market: the engine runs in the browser, loads only when asked =====
@@ -8679,7 +8689,7 @@
     const modal = getChessGameModal();
     if (!modal) return;
     modal.hidden = false;
-    chessPlay = { chess: null, picked: null, thinking: false, arrow: '', error: '', turn: 0 };
+    chessPlay = { chess: null, picked: null, thinking: false, arrow: '', error: '', turn: 0, peekPly: null, confirmUndo: false, undoTimer: null };
     SFX.plant();
     renderChessGame();
     try {
@@ -8700,7 +8710,16 @@
     answerChessMove();
   }
 
+  function clearChessUndoConfirm() {
+    if (chessPlay?.undoTimer) {
+      clearTimeout(chessPlay.undoTimer);
+      chessPlay.undoTimer = null;
+    }
+    if (chessPlay) chessPlay.confirmUndo = false;
+  }
+
   function closeChessGame() {
+    clearChessUndoConfirm();
     getChessGameModal().hidden = true;
     chessPlay = null;
     stopChessEngine();
@@ -8709,7 +8728,8 @@
   function startChessGame(level, color) {
     const side = color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
     state.chessGame = { id: Date.now(), level, side, moves: [], date: getLocalDayKey() };
-    Object.assign(chessPlay, { chess: new ChessRules(), picked: null, thinking: false, arrow: '', error: '', turn: chessPlay.turn + 1 });
+    clearChessUndoConfirm();
+    Object.assign(chessPlay, { chess: new ChessRules(), picked: null, thinking: false, arrow: '', error: '', turn: chessPlay.turn + 1, peekPly: null });
     saveState();
     renderChessGame();
     answerChessMove();
@@ -8718,7 +8738,8 @@
   function applyChessMove(uci) {
     const done = chessPlay.chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' });
     state.chessGame.moves.push(done.san);
-    Object.assign(chessPlay, { picked: null, arrow: '', error: '' });
+    clearChessUndoConfirm();
+    Object.assign(chessPlay, { picked: null, arrow: '', error: '', peekPly: null });
     saveState();
     SFX.plant();
   }
@@ -8764,8 +8785,8 @@
   }
 
   function pressChessSquare(sq) {
-    const { chess, thinking } = chessPlay;
-    if (!chess || thinking || state.chessGame.resigned || chess.isGameOver() || chess.turn() !== state.chessGame.side) return;
+    const { chess, thinking, peekPly } = chessPlay;
+    if (!chess || thinking || peekPly !== null || state.chessGame.resigned || chess.isGameOver() || chess.turn() !== state.chessGame.side) return;
     const { picked } = chessPlay;
     const target = picked && chess.moves({ square: picked, verbose: true }).find((m) => m.to === sq);
     if (target) {
@@ -8789,7 +8810,8 @@
       game.moves.pop();
     }
     delete game.resigned;
-    Object.assign(chessPlay, { picked: null, arrow: '', thinking: false, error: '', turn: chessPlay.turn + 1 });
+    clearChessUndoConfirm();
+    Object.assign(chessPlay, { picked: null, arrow: '', thinking: false, error: '', turn: chessPlay.turn + 1, peekPly: null });
     saveState();
     renderChessGame();
     answerChessMove();
@@ -9009,40 +9031,118 @@
       return;
     }
 
-    const pieces = readFenBoard(chess.fen());
+    const hist = chess.history({ verbose: true });
+    const last = hist.length ? hist[hist.length - 1] : null;
+    const isPeeking = chessPlay.peekPly !== null && hist.length > 0;
+    const peekPly = isPeeking ? Math.max(0, Math.min(hist.length - 1, chessPlay.peekPly)) : null;
+    let boardFen = chess.fen();
+    let boardArrow = arrow;
+    let boardArrowKind = '';
     const marks = {};
-    const last = chess.history({ verbose: true }).pop();
-    if (last) [last.from, last.to].forEach((sq) => addChessMark(marks, sq, 'is-last'));
-    if (chess.inCheck()) addChessMark(marks, Object.keys(pieces).find((sq) => pieces[sq] === `${chess.turn()}k`), 'is-check');
-    if (picked) {
-      addChessMark(marks, picked, 'is-picked');
-      chess.moves({ square: picked, verbose: true }).forEach((m) => addChessMark(marks, m.to, pieces[m.to] ? 'is-take' : 'is-target'));
+    let peekLabel = '';
+    if (isPeeking) {
+      const tmp = new ChessRules();
+      for (let i = 0; i < peekPly; i += 1) tmp.move(hist[i].san);
+      boardFen = tmp.fen();
+      const shown = hist[peekPly];
+      if (shown) {
+        [shown.from, shown.to].forEach((sq) => addChessMark(marks, sq, 'is-last'));
+        boardArrow = `${shown.from}${shown.to}`;
+        boardArrowKind = 'last';
+        const moveNo = Math.floor(peekPly / 2) + 1;
+        const who = shown.color === game.side ? 'Твой ход' : 'Ход дедушки';
+        peekLabel = `${who}: ${moveNo}${shown.color === 'w' ? '.' : '…'} ${shown.san} (партия не отменена)`;
+      }
+      if (tmp.inCheck()) {
+        const kp = readFenBoard(boardFen);
+        addChessMark(marks, Object.keys(kp).find((sq) => kp[sq] === `${tmp.turn()}k`), 'is-check');
+      }
+    } else {
+      if (last) {
+        [last.from, last.to].forEach((sq) => addChessMark(marks, sq, 'is-last'));
+        if (!boardArrow) {
+          boardArrow = `${last.from}${last.to}`;
+          boardArrowKind = 'last';
+        }
+      }
+      const livePieces = readFenBoard(boardFen);
+      if (chess.inCheck()) addChessMark(marks, Object.keys(livePieces).find((sq) => livePieces[sq] === `${chess.turn()}k`), 'is-check');
+      if (picked) {
+        addChessMark(marks, picked, 'is-picked');
+        chess.moves({ square: picked, verbose: true }).forEach((m) => addChessMark(marks, m.to, livePieces[m.to] ? 'is-take' : 'is-target'));
+      }
     }
+    const pieces = readFenBoard(boardFen);
     const result = getChessResult();
     recordChessGame(result);
     const mine = chess.turn() === game.side;
-    const status = error || result?.text || (mine ? (thinking ? 'Думаю над подсказкой…' : chess.inCheck() ? 'Тебе шах! Твой ход.' : 'Твой ход') : 'Дедушка Лев думает…');
+    const status = isPeeking
+      ? peekLabel
+      : (error || result?.text || (mine ? (thinking ? 'Думаю над подсказкой…' : chess.inCheck() ? 'Тебе шах! Твой ход.' : 'Твой ход') : 'Дедушка Лев думает…'));
     const level = CHESS_LEVELS.find((l) => l.id === game.level)?.name || '';
+    const lastText = last ? ` · ${last.color === game.side ? 'твой ход' : 'мой ход'} ${escapeHtml(last.san)}` : '';
+    const canUndo = !isPeeking && game.moves.length >= 2 && !thinking;
+    const undoRowHtml = canUndo ? (chessPlay.confirmUndo
+      ? `<div class="chess-game-row chess-undo-row is-confirming">
+          <span>Точно вернуть ход?</span>
+          <button type="button" class="btn-soft small chess-undo-yes" id="chessUndoConfirmBtn">Да, вернуть</button>
+          <button type="button" class="btn-soft small" id="chessUndoCancelBtn">Отмена</button>
+        </div>`
+      : `<div class="chess-game-row chess-undo-row">
+          <button type="button" class="btn-soft small chess-undo-btn" id="chessUndoBtn">Вернуть ход</button>
+        </div>`) : '';
     inner.innerHTML = `
-      ${head(`${level} уровень · ты играешь ${game.side === 'w' ? 'белыми' : 'чёрными'}${last && last.color !== game.side ? ` · мой ход ${escapeHtml(last.san)}` : ''}`)}
-      ${getBoardHtml({ id: 'chessGameBoard', pieces, side: game.side, marks, arrow })}
+      ${head(`${level} уровень · ты играешь ${game.side === 'w' ? 'белыми' : 'чёрными'}${lastText}`)}
+      ${getBoardHtml({ id: 'chessGameBoard', pieces, side: game.side, marks, arrow: boardArrow, arrowKind: boardArrowKind })}
       <div class="chess-game-status" role="status">${status}</div>
-      <div class="chess-game-row">
-        ${result ? '' : `<button type="button" class="btn-soft small" id="chessHelpBtn" ${!mine || thinking ? 'disabled' : ''}>Подсказка</button>`}
-        <button type="button" class="btn-soft small" id="chessUndoBtn" ${game.moves.length < 2 || thinking ? 'disabled' : ''}>Вернуть ход</button>
-        ${result ? '' + (game.moves.length ? '<button type="button" class="btn-soft small" id="chessReviewBtn">Посмотреть ходы</button>' : '') + '<button type="button" class="btn-primary small" id="chessNewBtn">Новая партия</button>'
-          : '<button type="button" class="btn-soft small" id="chessResignBtn">Сдаться</button>'}
-      </div>`;
+      ${isPeeking ? `
+        <div class="chess-game-row chess-steps">
+          <button type="button" class="btn-soft small" id="chessPeekPrevBtn" ${peekPly <= 0 ? 'disabled' : ''} aria-label="Ход раньше">‹</button>
+          <button type="button" class="btn-primary small" id="chessPeekLiveBtn">К партии</button>
+          <button type="button" class="btn-soft small" id="chessPeekNextBtn" aria-label="Ход позже">›</button>
+        </div>
+      ` : `
+        <div class="chess-game-row">
+          <button type="button" class="btn-soft small" id="chessPeekPrevBtn" ${hist.length === 0 ? 'disabled' : ''}>‹ Прошлый ход</button>
+          ${result ? '' : `<button type="button" class="btn-soft small" id="chessHelpBtn" ${!mine || thinking ? 'disabled' : ''}>Подсказка</button>`}
+          ${result ? '' + (game.moves.length ? '<button type="button" class="btn-soft small" id="chessReviewBtn">Посмотреть ходы</button>' : '') + '<button type="button" class="btn-primary small" id="chessNewBtn">Новая партия</button>'
+            : '<button type="button" class="btn-soft small" id="chessResignBtn">Сдаться</button>'}
+        </div>
+        ${undoRowHtml}
+      `}`;
     document.getElementById('chessGameBoard').addEventListener('click', (e) => {
       const cell = e.target.closest('[data-sq]');
       if (cell) pressChessSquare(cell.dataset.sq);
     });
     bind('chessCloseBtn', closeChessGame);
-    bind('chessHelpBtn', hintChessMove);
-    bind('chessUndoBtn', undoChessMove);
-    bind('chessResignBtn', () => { game.resigned = true; chessPlay.turn += 1; chessPlay.thinking = false; saveState(); renderChessGame(); });
-    bind('chessNewBtn', () => { state.chessGame = null; chessPlay.chess = null; chessPlay.picked = null; saveState(); renderChessGame(); });
-    bind('chessReviewBtn', () => openChessReview(game.id));
+    bind('chessHelpBtn', () => { clearChessUndoConfirm(); hintChessMove(); });
+    bind('chessPeekPrevBtn', () => {
+      clearChessUndoConfirm();
+      chessPlay.picked = null;
+      chessPlay.peekPly = isPeeking ? Math.max(0, peekPly - 1) : Math.max(0, hist.length - 1);
+      renderChessGame();
+    });
+    bind('chessPeekNextBtn', () => {
+      if (!isPeeking) return;
+      chessPlay.peekPly = peekPly + 1 >= hist.length ? null : peekPly + 1;
+      renderChessGame();
+    });
+    bind('chessPeekLiveBtn', () => { chessPlay.peekPly = null; renderChessGame(); });
+    bind('chessUndoBtn', () => {
+      clearChessUndoConfirm();
+      chessPlay.confirmUndo = true;
+      chessPlay.undoTimer = setTimeout(() => {
+        if (!chessPlay?.confirmUndo) return;
+        clearChessUndoConfirm();
+        renderChessGame();
+      }, 6000);
+      renderChessGame();
+    });
+    bind('chessUndoConfirmBtn', undoChessMove);
+    bind('chessUndoCancelBtn', () => { clearChessUndoConfirm(); renderChessGame(); });
+    bind('chessResignBtn', () => { clearChessUndoConfirm(); game.resigned = true; chessPlay.turn += 1; chessPlay.thinking = false; saveState(); renderChessGame(); });
+    bind('chessNewBtn', () => { clearChessUndoConfirm(); state.chessGame = null; chessPlay.chess = null; chessPlay.picked = null; chessPlay.peekPly = null; saveState(); renderChessGame(); });
+    bind('chessReviewBtn', () => { clearChessUndoConfirm(); openChessReview(game.id); });
   }
 
   function spawnChestTapSparkle(stageEl, tier) {
@@ -9080,7 +9180,7 @@
       return;
     }
     // phase: 'quiz' -> 'bursting' -> reward window
-    activeChestSession = { tier, chestDef, phase: 'quiz', puzzle, picked: null, move: null, hint: false, wrongAnswered: false };
+    activeChestSession = { tier, chestDef, phase: 'quiz', puzzle, picked: null, move: null, hint: false, showLast: false, wrongAnswered: false };
 
     const cardEl = chestModalEl.querySelector('.chest-modal-card');
     if (cardEl) cardEl.classList.toggle('legendary-burst', tier === 'cat' || tier === 'decor');
@@ -9135,7 +9235,7 @@
     if (!sess || sess.phase !== 'quiz') return;
     const next = pickChessPuzzle(sess.puzzle.id);
     if (!next) return;
-    Object.assign(sess, { puzzle: next, picked: null, move: null, hint: false, wrongAnswered: false });
+    Object.assign(sess, { puzzle: next, picked: null, move: null, hint: false, showLast: false, wrongAnswered: false });
     SFX.plant();
     renderInteractiveChestModal();
   }
@@ -9147,19 +9247,26 @@
     const isRight = phase === 'bursting';
     const date = new Date(`${puzzle.date}T12:00:00`).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
     const was = `В партии был ход ${escapeHtml(puzzle.mineSan)}: ${escapeHtml(puzzle.bad)}.`;
+    const lastPiece = puzzle.last ? readFenBoard(puzzle.fen)[puzzle.last.slice(2, 4)] : null;
+    const lastDesc = puzzle.last
+      ? `Прошлый ход: ${lastPiece ? `${CHESS_NAMES[lastPiece[1]]} ` : ''}${puzzle.last.slice(0, 2)} → ${puzzle.last.slice(2, 4)}`
+      : '';
+    const lastBtnHtml = puzzle.last
+      ? `<button type="button" class="btn-soft small${sess.showLast ? ' is-on' : ''}" id="chessLastMoveBtn" aria-pressed="${Boolean(sess.showLast)}">Прошлый ход</button>`
+      : '';
     let footer = `
       <div class="chess-tools">
-        <span>${sess.picked ? 'Теперь нажми, куда пойти' : 'Нажми на свою фигуру'}</span>
-        <button type="button" class="btn-soft small" id="chessHintBtn" ${sess.hint ? 'disabled' : ''}>Подсказка</button>
+        <span>${sess.showLast && lastDesc ? escapeHtml(lastDesc) : (sess.picked ? 'Теперь нажми, куда пойти' : 'Нажми на свою фигуру')}</span>
+        <div class="chess-tools-btns">${lastBtnHtml}<button type="button" class="btn-soft small" id="chessHintBtn" ${sess.hint ? 'disabled' : ''}>Подсказка</button></div>
       </div>`;
     if (isRight) {
       footer = `
         <div class="chest-quiz-feedback ok"><strong>✨ Верно! Замок открыт</strong><span>${escapeHtml(puzzle.why)}</span><span>${was}</span></div>
-        <button type="button" class="btn-primary chest-next-q-btn" id="chestRevealReadyBtn">🎁 Открыть сундук!</button>`;
+        <div class="chess-game-row">${lastBtnHtml}<button type="button" class="btn-primary chest-next-q-btn" id="chestRevealReadyBtn">🎁 Открыть сундук!</button></div>`;
     } else if (wrongAnswered) {
       footer = `
         <div class="chest-quiz-feedback bad"><strong>Не тот ход. Сильнее ${escapeHtml(puzzle.best)}</strong><span>${escapeHtml(puzzle.why)}</span><span>${was}</span></div>
-        <button type="button" class="btn-primary chest-next-q-btn" id="chestNextQuestionBtn">🔄 Другая задача</button>`;
+        <div class="chess-game-row">${lastBtnHtml}<button type="button" class="btn-primary chest-next-q-btn" id="chestNextQuestionBtn">🔄 Другая задача</button></div>`;
     }
 
     chestModalInnerEl.innerHTML = `
@@ -9177,6 +9284,10 @@
     `;
 
     document.getElementById('chestCancelBtn').addEventListener('click', closeChestModal);
+    document.getElementById('chessLastMoveBtn')?.addEventListener('click', () => {
+      sess.showLast = !sess.showLast;
+      renderInteractiveChestModal();
+    });
     document.getElementById('chessBoard').addEventListener('click', (e) => {
       const cell = e.target.closest('[data-sq]');
       if (cell) handleChessSquare(cell.dataset.sq);
