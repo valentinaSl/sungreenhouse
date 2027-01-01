@@ -522,6 +522,11 @@
   const CAT_MAX_TRUST = 100;
   const CAT_PET_COOLDOWN_MS = 15 * 60 * 1000;   // 15 минут между поглаживаниями
   const CAT_TREAT_COOLDOWN_MS = 30 * 60 * 1000; // 30 минут между угощениями
+  // A tamed cat left without a treat for 3 days looks sad until it gets one (looks only, no penalties)
+  const CAT_MISS_TREAT_MS = 3 * 24 * 60 * 60 * 1000;
+  function isCatMissingTreat(cState, now = Date.now()) {
+    return Boolean(cState && cState.permanent && !cState.sulking && cState.lastTreatAt && now - cState.lastTreatAt >= CAT_MISS_TREAT_MS);
+  }
   const CAT_TREAT_COST_QTY = 1;                 // Нужно 1 штука урожая для угощения кота
 
   // Village Market Ingredients (starter + chest-unlockable; stored in state.basket so Kitchen works seamlessly!)
@@ -4011,6 +4016,8 @@
           acc[id] = { sulking: false, ...base.cats[id], ...(parsed.cats?.[id] || parsed.catsCopy?.[id] || {}) };
           const visitsMarket = acc[id].room === 'market' && !acc[id].permanent;
           if (!CAT_ZONE_IDS.includes(acc[id].room) && !visitsMarket) acc[id].room = 'greenhouse';
+          // The 3-day treat clock starts now for cats that never had a treat
+          if (acc[id].permanent && !acc[id].lastTreatAt) acc[id].lastTreatAt = Date.now();
           return acc;
         }, {}),
         // Cats that came out of a chest whose opening was cut short (no record in the save): their reveal is still owed
@@ -15863,19 +15870,21 @@
       const pose = isDuo ? duo.scene : getCatPose(cat.id);
       const duoMate = isDuo ? CATS[duo.cats[1]] : null;
       const duoMateState = duoMate ? state.cats[duoMate.id] : null;
-      const isNightAsleep = !cState.sulking && Boolean(cat.sleepImg) && (isRoomNightSleep(zone) || pose === 'sleep');
+      const missTreat = !isDuo && isCatMissingTreat(cState, now);
+      const sadFace = cState.sulking || missTreat;
+      const isNightAsleep = !sadFace && Boolean(cat.sleepImg) && (isRoomNightSleep(zone) || pose === 'sleep');
       const canPetGiftMain = !cState.sulking && now - (cState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS;
       const canPetGiftMate = Boolean(duoMateState && !duoMateState.sulking && now - (duoMateState.lastPetAt || 0) >= CAT_PET_COOLDOWN_MS);
       const canPetGift = canPetGiftMain || canPetGiftMate;
       const holdsGift = Boolean(pendingGift && (pendingGift.catId === cat.id || (duoMate && pendingGift.catId === duoMate.id)));
       if (canPetGift) spotEl.classList.add('has-gift');
-      if (cState.sulking) spotEl.classList.add('cat-sulking');
+      if (sadFace) spotEl.classList.add('cat-sulking');
       if (isNightAsleep) spotEl.classList.add('cat-sleeping');
 
       const accId = state.catAccessories?.[cat.id] || null;
       // Tied to the clock: a redraw continues the breath instead of starting it again
       const animDelayStr = `-${(performance.now() / 1000 + catIds.indexOf(cat.id) * 0.85).toFixed(2)}s`;
-      const shownPose = cState.sulking ? 'sad' : (isNightAsleep ? 'sleep' : pose);
+      const shownPose = sadFace ? 'sad' : (isNightAsleep ? 'sleep' : pose);
       if (duoMate) {
         spotEl.dataset.duoMate = duoMate.id;
         spotEl.title = `Нажми слева (${cat.name}) или справа (${duoMate.name}), чтобы погладить каждого`;
@@ -15886,7 +15895,7 @@
       } else {
         const ratio = getCatArtRatio(cat.id, getCatPoseKey(cat.id, shownPose));
         const url = ['sit', 'sad', 'sleep'].includes(shownPose)
-          ? getCatDisplayImg(cat, accId, { sulking: cState.sulking, sleeping: isNightAsleep })
+          ? getCatDisplayImg(cat, accId, { sulking: sadFace, sleeping: isNightAsleep })
           : getCatPoseUrl(cat.id, shownPose);
         spriteHtml = `<img class="cat-sprite" data-pose="${shownPose}" style="width:${(ratio * 100).toFixed(1)}%;margin-left:${((1 - ratio) * 50).toFixed(1)}%;animation-delay:${animDelayStr}" src="${url}" alt="${cat.name}" draggable="false" />`;
       }
@@ -15897,13 +15906,13 @@
 
       spotEl.innerHTML = `
         ${giftBadgeHtml}
-        ${cState.sulking ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
+        ${sadFace ? '<div class="cat-sulk-badge" aria-hidden="true">😿 грустит</div>' : ''}
         ${isNightAsleep ? `<div class="cat-sleep-zzz" aria-hidden="true"><span class="zzz-1">z</span><span class="zzz-2">z</span><span class="zzz-3">Z</span></div>` : ''}
         <div class="cat-sprite-wrap">
           <div class="cat-ground-shadow" aria-hidden="true"></div>
           ${spriteHtml}
         </div>
-        <div class="cat-tag">${duoMate ? `${cat.name} и ${duoMate.name}${isNightAsleep ? ' 💤' : ''}` : cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : (isNightAsleep ? `${cat.name} 💤` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`)}</div>
+        <div class="cat-tag">${duoMate ? `${cat.name} и ${duoMate.name}${isNightAsleep ? ' 💤' : ''}` : cState.sulking ? `😿 ${cat.name} обидел${cat.female ? 'ась' : 'ся'} · дай вкусняшку` : missTreat ? `😿 ${cat.name} соскучил${cat.female ? 'ась' : 'ся'} по вкусняшке` : (isNightAsleep ? `${cat.name} 💤` : `${cat.name} ${cState.permanent ? '♥' : '· ' + formatDuration(cState.presentUntil - now)}`)}</div>
       `;
 
       const giftBtn = spotEl.querySelector('[data-collect-cat-gift]');
@@ -15988,6 +15997,8 @@
     const namePrefix = duoSide ? `${cat.name}: ` : '';
     if (cState.sulking) {
       bubble.textContent = `${namePrefix}Мр-р… я всё ещё грущу (${cState.trust || 0}/${CAT_MAX_TRUST} ♥), погладь меня или дай лакомство с кухни…`;
+    } else if (isCatMissingTreat(cState)) {
+      bubble.textContent = `${namePrefix}Мяу… мне уже три дня не давали вкусняшку 🥺 Угостишь?`;
     } else if (spotEl.classList.contains('cat-sleeping')) {
       const sleepyQuotes = [
         'Мррр… з-з-з… тихонько мурчит сквозь сон 🌙',
@@ -17420,7 +17431,8 @@
         const filledHearts = Math.floor((cState.trust || 0) / 10);
         const hearts = `${'♥'.repeat(filledHearts)}<span class="hearts-empty">${'♥'.repeat(10 - filledHearts)}</span>`;
         const isSulking = Boolean(cState.permanent && (cState.sulking || (cState.trust || 0) < CAT_MAX_TRUST));
-        const isPickerOpen = openTreatCatId === cat.id && treatReady && (isSulking || !cState.permanent);
+        const missTreat = isCatMissingTreat(cState, now);
+        const isPickerOpen = openTreatCatId === cat.id && treatReady && (isSulking || missTreat || !cState.permanent);
 
         const curAccId = state.catAccessories?.[cat.id] || null;
         const ownedIdsForCat = getCatOwnedAccessories(cat.id);
@@ -17449,7 +17461,7 @@
         card.innerHTML = `
           <div class="cat-card-top">
             <div class="item-thumb cat-thumb-wrap">
-              <img src="${getCatDisplayImg(cat, curAccId, { sulking: isSulking })}" alt="${cat.name}" />
+              <img src="${getCatDisplayImg(cat, curAccId, { sulking: isSulking || missTreat })}" alt="${cat.name}" />
             </div>
             <div class="item-meta">
               <div class="item-title">
@@ -17482,9 +17494,9 @@
               ${catAccBarHtml}
               ${cState.permanent ? `
                 <div class="item-actions">
-                  ${isSulking ? `
+                  ${isSulking || missTreat ? `
                     <button type="button" class="btn-soft small chest-open-btn" data-action="toggle-treat" ${treatReady ? '' : 'disabled'}>
-                      ${treatReady ? (isPickerOpen ? '✕ Закрыть выбор' : '🍪 Угостить (вернуть ♥)') : `Сыт${cat.female ? 'а' : ''} · ${treatWaitMin}м`}
+                      ${treatReady ? (isPickerOpen ? '✕ Закрыть выбор' : (isSulking ? '🍪 Угостить (вернуть ♥)' : '🍪 Угостить (соскучился)')) : `Сыт${cat.female ? 'а' : ''} · ${treatWaitMin}м`}
                     </button>
                   ` : ''}
                   ${!isSulking && catRoom !== state.currentZone ? `
