@@ -4969,8 +4969,64 @@ body.device-phone .cook-step-pill {
   max-width: none !important;
 }
 
-.cat-spot.cat-walking .cat-sprite {
-  animation: none;
+/* Every pose lives in its own way */
+.cat-spot:not(.petted) .cat-sprite[data-pose="sit"] { animation: catSit 6.4s ease-in-out infinite; }
+.cat-spot:not(.petted) .cat-sprite[data-pose="loaf"] { animation: catLoaf 5.2s ease-in-out infinite; }
+.cat-spot:not(.petted) .cat-sprite[data-pose="wash"] { animation: catWash 3.4s ease-in-out infinite; }
+.cat-spot:not(.petted) .cat-sprite[data-pose="play"] { animation: catPlay 2.8s ease-in-out infinite; }
+.cat-spot:not(.petted) .cat-sprite[data-pose="stretch"] { animation: catStretch 4.6s ease-in-out infinite; }
+.cat-spot:not(.petted) .cat-sprite[data-pose="groom"] { animation: catGroom 2.6s ease-in-out infinite; }
+.cat-spot:not(.petted) .cat-sprite:is([data-pose="pile"], [data-pose="curl"], [data-pose="chin"]) { animation: catCuddle 3.6s ease-in-out infinite; }
+.cat-spot .cat-sprite:is([data-pose="walk1"], [data-pose="walk2"]) { animation: catStep 0.6s ease-in-out infinite; }
+.cat-spot.cat-chasing .cat-sprite:is([data-pose="walk1"], [data-pose="walk2"]) { animation: catHop 0.46s ease-in-out infinite; }
+.cat-spot.cat-chasing .cat-sprite-mate:is([data-pose="walk1"], [data-pose="walk2"]) { animation-delay: -0.2s; }
+.cat-sprite-wrap .cat-sprite-walker { position: absolute; bottom: 0; }
+
+@keyframes catSit {
+  0%, 30%, 60%, 100% { transform: none; }
+  15%, 45% { transform: scale(1.006, 1.024); }
+  72%, 84% { transform: rotate(1.6deg) scale(1.004, 1.014); }
+}
+@keyframes catLoaf {
+  0%, 100% { transform: rotate(-0.8deg); }
+  50% { transform: rotate(0.8deg) scale(1.012, 1.03); }
+}
+@keyframes catWash {
+  0%, 62%, 100% { transform: none; }
+  10%, 30%, 50% { transform: rotate(1.8deg) scale(1.008, 0.98); }
+  20%, 40% { transform: rotate(-0.6deg) scale(1, 1.012); }
+}
+@keyframes catPlay {
+  0%, 54%, 100% { transform: none; }
+  10% { transform: rotate(-2.4deg); }
+  20% { transform: rotate(2deg) translateY(-3%); }
+  30% { transform: rotate(-2.4deg); }
+  42% { transform: rotate(1.4deg) translateY(-2%); }
+}
+@keyframes catStretch {
+  0%, 18%, 100% { transform: none; }
+  45%, 68% { transform: scale(1.06, 0.95); }
+}
+@keyframes catGroom {
+  0%, 66%, 100% { transform: none; }
+  12%, 34%, 54% { transform: rotate(-1deg) scale(1.008, 0.985); }
+  23%, 44% { transform: rotate(0.6deg) scale(1, 1.01); }
+}
+@keyframes catCuddle {
+  0%, 100% { transform: none; }
+  50% { transform: scale(1.014, 1.034); }
+}
+@keyframes catStep {
+  0%, 50%, 100% { transform: none; }
+  25% { transform: translateY(-2.5%) rotate(-0.8deg); }
+  75% { transform: translateY(-2.5%) rotate(0.8deg); }
+}
+@keyframes catHop {
+  0%, 100% { transform: scale(1.03, 0.95); }
+  45% { transform: translateY(-16%) scale(0.98, 1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat-spot .cat-sprite { animation: none !important; }
 }
 
 .cat-place-list {
@@ -5926,3 +5982,71 @@ body:not(.device-phone) .conservatory-viewport:not(.pan-x-enabled) .layout-float
 .finish-buy-bar span { flex: 1 1 100%; }
 .finish-tile-tools .drawer-intro { flex: 1 1 100%; margin: 0; }
 .finish-tile-tools .btn-soft.active { outline: 2px solid #6b9456; }
+
+.tile-ghost { position: absolute; z-index: 25; pointer-events: none; background: center / cover no-repeat; opacity: 0.82; outline: 2px solid #b8566c; box-shadow: 0 3px 8px rgba(84, 56, 36, 0.35); }
+.tile-ghost[hidden] { display: none; }
+.tile-ghost.is-erase { background: rgba(255, 255, 255, 0.5); outline-style: dashed; }
+/* ===== v265: chess puzzles of the chests ===== */
+.chess-chest-head { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding-right: 34px; }
+.chess-chest-head .chest-idle-img { width: 58px !important; height: 58px !important; flex: none; object-fit: contain; margin: 0; }
+.chess-chest-head .chest-burst-aura { width: 90px; height: 90px; left: -16px; top: -16px; inset: -16px auto auto -16px; }
+.chess-chest-head h2 { margin: 0; text-align: left; font-size: 19px; line-height: 1.15; }
+.chess-chest-head p { margin: 3px 0 0; font-size: 12.5px; color: #7a5a44; }
+.chess-board { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); width: min(100%, 440px, calc(100dvh - 300px)); min-width: 264px; aspect-ratio: 1; margin: 10px auto; border: 6px solid #a9784f; border-radius: 10px; box-shadow: 0 4px 0 rgba(108, 76, 52, 0.3); overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.chess-sq { position: relative; padding: 0; margin: 0; border: 0; border-radius: 0; aspect-ratio: 1; min-width: 0; min-height: 0; cursor: pointer; background: #fbf1df; }
+.chess-sq.is-dark { background: #c9d8b6; }
+.chess-sq img { position: absolute; inset: 2%; width: 96%; height: 96%; object-fit: contain; pointer-events: none; }
+.chess-sq i { position: absolute; font: 700 10px/1 sans-serif; color: #8a6a4e; z-index: 1; pointer-events: none; }
+.chess-rank { left: 2px; top: 2px; }
+.chess-file { right: 2px; bottom: 2px; }
+.chess-sq.is-last { background: #f4dc9a; }
+.chess-sq.is-dark.is-last { background: #dfc874; }
+.chess-sq.is-picked, .chess-sq.is-hint { box-shadow: inset 0 0 0 4px #c9788a; }
+.chess-sq.is-hint { animation: chessHint 1s ease-in-out infinite alternate; }
+@keyframes chessHint { to { background: #f6c9d0; } }
+.chess-sq.is-target::after { content: ''; position: absolute; inset: 35%; border-radius: 50%; background: rgba(184, 86, 108, 0.55); }
+.chess-sq.is-take { box-shadow: inset 0 0 0 4px rgba(184, 86, 108, 0.6); }
+.chess-sq.is-right { background: #9fce86; }
+.chess-sq.is-wrong { background: #efa79f; }
+.chess-arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; opacity: 0.85; }
+.chess-arrow line { stroke: #4f8f45; stroke-width: 0.17; stroke-linecap: round; }
+.chess-arrow polygon { fill: #4f8f45; }
+.chess-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; font-size: 13.5px; font-weight: 700; color: #6b4b36; }
+/* Cat names are lilac in every state, not only asleep */
+.cat-spot .cat-tag, .cat-spot.cat-sulking .cat-tag, .cat-spot.cat-sleeping .cat-tag { background: #f0e9fb; border-color: #a99bd0; color: #56447f; }
+/* The first dish that comes with a new seed or product */
+.chest-first-dish { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px auto 12px; padding: 6px 14px 6px 8px; width: fit-content; max-width: 100%; border: 1.5px dashed #d9a5ae; border-radius: 14px; background: #fff4f2; font-size: 14px; text-align: left; }
+.chest-first-dish img { width: 46px; height: 46px; object-fit: contain; flex: none; }
+.chest-quiz-feedback span, .chest-quiz-feedback strong { font-size: 14px; }
+/* Super prize of the chests */
+.chest-super-card { display: block; }
+.chest-super-card strong, .chest-super-card span { display: block; }
+.chest-super-card span { font-size: 13px; margin: 3px 0 8px; color: #7a5a44; }
+.chest-super-bar { height: 10px; border-radius: 6px; background: #f3e3d3; overflow: hidden; }
+.chest-super-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #e9a6b1, #b98fd0); }
+/* The chess master on the market */
+.market-chess-master { position: absolute; left: 27%; bottom: 8.5%; width: 14.5%; transform: translateX(-50%); z-index: 10; padding: 0; border: 0; background: none; cursor: pointer; }
+.market-chess-master img { display: block; width: 100%; height: auto; filter: var(--scene-light-filter); }
+.market-chess-sign { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); white-space: nowrap; padding: 4px 12px; border-radius: 999px; background: #fffaf0; border: 2px solid var(--line-cocoa); color: #5b4232; font-size: 13px; font-weight: 700; }
+.chess-game-card.chest-modal-card { max-width: 560px !important; max-height: calc(100dvh - 20px) !important; }
+.chess-game-card .chess-board { width: min(100%, 470px, calc(100dvh - 270px)); margin: 8px auto; }
+.chess-game-card .chess-chest-head img { width: 62px; height: 72px; object-fit: contain; flex: none; }
+.chess-game-status { min-height: 22px; text-align: center; font-size: 14.5px; font-weight: 700; color: #6b4b36; }
+.chess-game-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.chess-game-row button.is-on { background: #f6d9de; border-color: #b8566c; }
+.chess-game-label { margin: 14px 0 0; text-align: center; font-size: 13.5px; font-weight: 700; color: #7a5a44; }
+.chess-moves { position: relative; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 2px 10px; max-height: 84px; overflow: auto; margin-top: 10px; padding: 8px 12px; border: 1.5px solid #dcc6ab; border-radius: 12px; background: #fffdf8; font-size: 14px; }
+.chess-moves span { white-space: nowrap; }
+.chess-moves b { color: #a58a72; font-weight: 400; }
+.chess-moves button { padding: 2px 6px; border: 0; border-radius: 7px; background: none; color: #7a5a44; font: inherit; cursor: pointer; }
+.chess-moves button.is-mine { color: #4f3a7c; font-weight: 700; }
+.chess-moves button.is-on { background: #e6dbf7; }
+.chess-steps button[data-go] { min-width: 42px; }
+.chess-game-card .chess-board:has(~ .chess-moves) { width: min(100%, 440px, calc(100dvh - 420px)); }
+.chess-archive { display: grid; gap: 8px; max-height: calc(100dvh - 260px); overflow: auto; margin-top: 12px; }
+.chess-archive-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1.5px solid #dcc6ab; border-radius: 12px; background: #fffdf8; color: #5b4232; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.chess-archive-row span { flex: 1; }
+.chess-archive-row em { font-style: normal; font-weight: 700; color: #9a6a74; }
+.chess-archive-row em.is-won { color: #56447f; }
+.chess-sq.is-check { background: #f0a79f; }
+@media (max-width: 700px) { .market-chess-sign { font-size: 11px; padding: 2px 8px; } }

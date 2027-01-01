@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="./assets/icon-192.png?v=223" />
   <link rel="stylesheet" href="./tokens.css?v=223" />
   <link rel="stylesheet" href="./style.css?v=256" />
-  <link rel="stylesheet" href="./redesign-bible.css?v=264" />
+  <link rel="stylesheet" href="./redesign-bible.css?v=265" />
 </head>
 <body>
   <div id="app" class="app-shell" data-season="winter">
@@ -572,6 +572,13 @@
       </div>
     </div>
 
+    <!-- Modal: a chess game with the market chess master -->
+    <div class="modal-backdrop" id="chessGameModal" hidden>
+      <div class="modal-card chest-modal-card chess-game-card" role="dialog" aria-modal="true" aria-labelledby="chessGameTitle">
+        <div id="chessGameInner"></div>
+      </div>
+    </div>
+
     <!-- Modal: Interactive 5-Question Study Bonus Quiz -->
     <div class="modal-backdrop" id="quizModal" hidden>
       <div class="modal-card quiz-modal-card" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
@@ -771,6 +778,7 @@
   </div>
 
   <script src="./music.js?v=261"></script>
-  <script src="./app.js?v=264"></script>
+  <script src="./assets/chess/puzzles.js"></script>
+  <script src="./app.js?v=265"></script>
 </body>
 </html>

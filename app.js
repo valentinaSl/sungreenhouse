@@ -26,7 +26,6 @@
       seedCost: 30,
       growSec: 35 * 60, // 35 минут
       harvestYield: 2,
-      harvestCoins: 16,
       sellCoins: 8,
       xp: 16,
       img: './assets/plant-lavender.png?v=183',
@@ -40,7 +39,6 @@
       seedCost: 40,
       growSec: 45 * 60, // 45 минут
       harvestYield: 2,
-      harvestCoins: 22,
       sellCoins: 10,
       xp: 22,
       img: './assets/plant-strawberry.png?v=88',
@@ -54,7 +52,6 @@
       seedCost: 55,
       growSec: 65 * 60, // 65 минут
       harvestYield: 2,
-      harvestCoins: 30,
       sellCoins: 14,
       xp: 30,
       img: './assets/plant-peony.png?v=88',
@@ -69,7 +66,6 @@
       seedCost: 75,
       growSec: 80 * 60, // 80 минут
       harvestYield: 3,
-      harvestCoins: 42,
       sellCoins: 16,
       xp: 40,
       img: './assets/plant-tomato.png?v=88',
@@ -85,7 +81,6 @@
       seedCost: 35,
       growSec: 40 * 60, // 40 минут
       harvestYield: 2,
-      harvestCoins: 24,
       sellCoins: 11,
       xp: 20,
       img: './assets/plant-chamomile.png?v=88',
@@ -101,7 +96,6 @@
       seedCost: 60,
       growSec: 55 * 60, // 55 минут
       harvestYield: 2,
-      harvestCoins: 38,
       sellCoins: 16,
       xp: 34,
       img: './assets/plant-lemon.png?v=88',
@@ -117,7 +111,6 @@
       seedCost: 85,
       growSec: 95 * 60, // 95 минут
       harvestYield: 2,
-      harvestCoins: 60,
       sellCoins: 26,
       xp: 55,
       img: './assets/plant-sakura.png?v=88',
@@ -133,7 +126,6 @@
       seedCost: 100,
       growSec: 115 * 60, // 115 минут
       harvestYield: 2,
-      harvestCoins: 80,
       sellCoins: 34,
       xp: 70,
       img: './assets/plant-lotus.png?v=88',
@@ -149,7 +141,6 @@
       seedCost: 42,
       growSec: 45 * 60, // 45 минут
       harvestYield: 2,
-      harvestCoins: 28,
       sellCoins: 13,
       xp: 25,
       img: './assets/plant-tulip.png?v=88',
@@ -165,7 +156,6 @@
       seedCost: 45,
       growSec: 50 * 60, // 50 минут
       harvestYield: 2,
-      harvestCoins: 32,
       sellCoins: 14,
       xp: 28,
       img: './assets/plant-blueberry.png?v=88',
@@ -181,7 +171,6 @@
       seedCost: 65,
       growSec: 70 * 60, // 70 минут
       harvestYield: 2,
-      harvestCoins: 48,
       sellCoins: 20,
       xp: 42,
       img: './assets/plant-hydrangea.png?v=88',
@@ -197,7 +186,6 @@
       seedCost: 80,
       growSec: 85 * 60, // 85 минут
       harvestYield: 3,
-      harvestCoins: 62,
       sellCoins: 22,
       xp: 52,
       img: './assets/plant-peach.png?v=88',
@@ -213,7 +201,6 @@
       seedCost: 95,
       growSec: 105 * 60, // 105 минут
       harvestYield: 2,
-      harvestCoins: 88,
       sellCoins: 36,
       xp: 72,
       img: './assets/plant-starflower.png?v=88',
@@ -229,7 +216,6 @@
       seedCost: 110,
       growSec: 120 * 60, // 120 минут
       harvestYield: 2,
-      harvestCoins: 105,
       sellCoins: 44,
       xp: 85,
       img: './assets/plant-rainbowrose.png?v=88',
@@ -245,7 +231,6 @@
       seedCost: 75,
       growSec: 75 * 60, // 75 минут
       harvestYield: 2,
-      harvestCoins: 56,
       sellCoins: 24,
       xp: 48,
       img: './assets/plant-camellia.png?v=183',
@@ -261,7 +246,6 @@
       seedCost: 72,
       growSec: 80 * 60, // 80 минут
       harvestYield: 2,
-      harvestCoins: 58,
       sellCoins: 25,
       xp: 50,
       img: './assets/plant-lily-valley.png?v=196',
@@ -277,7 +261,6 @@
       seedCost: 76,
       growSec: 85 * 60, // 85 минут
       harvestYield: 2,
-      harvestCoins: 62,
       sellCoins: 26,
       xp: 54,
       img: './assets/plant-forget-me-not.png?v=206',
@@ -293,7 +276,6 @@
       seedCost: 26,
       growSec: 80 * 60, // 80 минут
       harvestYield: 2,
-      harvestCoins: 60,
       sellCoins: 25,
       xp: 52,
       img: './assets/plant-cosmos.png?v=209',
@@ -309,7 +291,6 @@
       seedCost: 28,
       growSec: 90 * 60, // 90 минут
       harvestYield: 2,
-      harvestCoins: 64,
       sellCoins: 28,
       xp: 56,
       img: './assets/plant-freesia.png?v=221',
@@ -325,7 +306,6 @@
       seedCost: 30,
       growSec: 85 * 60, // 85 минут
       harvestYield: 2,
-      harvestCoins: 62,
       sellCoins: 27,
       xp: 54,
       img: './assets/plant-ranunculus.png?v=223',
@@ -342,7 +322,6 @@
       seedCost: 32,
       growSec: 90 * 60, // 90 минут
       harvestYield: 2,
-      harvestCoins: 66,
       sellCoins: 29,
       xp: 58,
       img: './assets/plant-sweet-pea.png?v=234',
@@ -359,7 +338,6 @@
       seedCost: 36,
       growSec: 95 * 60, // 95 минут
       harvestYield: 2,
-      harvestCoins: 72,
       sellCoins: 31,
       xp: 62,
       img: './assets/plant-anemone.png?v=234',
@@ -376,7 +354,6 @@
       seedCost: 25,
       growSec: 120 * 60, // 2 часа
       harvestYield: 3,
-      harvestCoins: 140,
       sellCoins: 55,
       xp: 75,
       img: './assets/veg-radish.png?v=124',
@@ -392,7 +369,6 @@
       seedCost: 30,
       growSec: 150 * 60, // 2.5 часа
       harvestYield: 3,
-      harvestCoins: 185,
       sellCoins: 70,
       xp: 95,
       img: './assets/veg-carrot.png?v=183',
@@ -408,7 +384,6 @@
       seedCost: 35,
       growSec: 180 * 60, // 3 часа
       harvestYield: 3,
-      harvestCoins: 230,
       sellCoins: 88,
       xp: 115,
       img: './assets/veg-beet.png?v=124',
@@ -424,7 +399,6 @@
       seedCost: 40,
       growSec: 210 * 60, // 3.5 часа
       harvestYield: 4,
-      harvestCoins: 280,
       sellCoins: 95,
       xp: 135,
       img: './assets/veg-potato.png?v=124',
@@ -441,7 +415,6 @@
       seedCost: 45,
       growSec: 240 * 60, // 4 часа
       harvestYield: 3,
-      harvestCoins: 340,
       sellCoins: 125,
       xp: 160,
       img: './assets/veg-eggplant.png?v=124',
@@ -458,7 +431,6 @@
       seedCost: 55,
       growSec: 270 * 60, // 4.5 часа
       harvestYield: 2,
-      harvestCoins: 420,
       sellCoins: 180,
       xp: 195,
       img: './assets/veg-pumpkin.png?v=183',
@@ -475,7 +447,6 @@
       seedCost: 60,
       growSec: 300 * 60, // 5 часов
       harvestYield: 3,
-      harvestCoins: 490,
       sellCoins: 175,
       xp: 220,
       img: './assets/veg-corn.png?v=124',
@@ -492,7 +463,6 @@
       seedCost: 70,
       growSec: 360 * 60, // 6 часов
       harvestYield: 2,
-      harvestCoins: 640,
       sellCoins: 260,
       xp: 280,
       img: './assets/veg-artichoke.png?v=124',
@@ -509,7 +479,6 @@
       seedCost: 50,
       growSec: 255 * 60, // 4 ч 15 мин
       harvestYield: 4,
-      harvestCoins: 390,
       sellCoins: 115,
       xp: 180,
       img: './assets/veg-peas.png?v=209',
@@ -526,7 +495,6 @@
       seedCost: 45,
       growSec: 65 * 60, // 65 минут
       harvestYield: 2,
-      harvestCoins: 76,
       sellCoins: 32,
       xp: 48,
       img: './assets/plant-moon-orchid.png?v=152',
@@ -543,7 +511,6 @@
       seedCost: 42,
       growSec: 165 * 60, // 2ч 45м
       harvestYield: 3,
-      harvestCoins: 240,
       sellCoins: 92,
       xp: 118,
       img: './assets/plant-wild-blueberry.png?v=152',
@@ -803,9 +770,9 @@
       name: 'Клевер',
       chestTier: 'wood',
       title: 'Рыжий счастливчик в берете с клевером',
-      img: './assets/cats/clover/sit.webp?v=197',
-      sadImg: './assets/cats/clover/sad.webp?v=197',
-      sleepImg: './assets/cats/clover/sleep.webp?v=197',
+      img: './assets/cats/clover/sit.webp?v=265',
+      sadImg: './assets/cats/clover/sad.webp?v=265',
+      sleepImg: './assets/cats/clover/sleep.webp?v=265',
       spot: { left: '30.5%', bottom: '11.0%', width: '7.6%' },
       favPlant: 'camellia',
       passiveCoinsPerMin: 1.9,
@@ -822,9 +789,9 @@
       female: true,
       chestTier: 'floral',
       title: 'Сиреневая кошечка в ягодном чепчике',
-      img: './assets/cats/berry/sit.webp?v=197',
-      sadImg: './assets/cats/berry/sad.webp?v=197',
-      sleepImg: './assets/cats/berry/sleep.webp?v=197',
+      img: './assets/cats/berry/sit.webp?v=265',
+      sadImg: './assets/cats/berry/sad.webp?v=265',
+      sleepImg: './assets/cats/berry/sleep.webp?v=265',
       spot: { left: '46.5%', bottom: '10.8%', width: '7.6%' },
       favPlant: 'blueberry',
       passiveCoinsPerMin: 2.5,
@@ -840,9 +807,9 @@
       name: 'Клёник',
       chestTier: 'sun',
       title: 'Пушистый романтик в полосатом шарфе',
-      img: './assets/cats/maple/sit.webp?v=197',
-      sadImg: './assets/cats/maple/sad.webp?v=197',
-      sleepImg: './assets/cats/maple/sleep.webp?v=197',
+      img: './assets/cats/maple/sit.webp?v=265',
+      sadImg: './assets/cats/maple/sad.webp?v=265',
+      sleepImg: './assets/cats/maple/sleep.webp?v=265',
       spot: { left: '61.5%', bottom: '11.5%', width: '7.8%' },
       favPlant: 'pumpkin',
       passiveCoinsPerMin: 3.3,
@@ -859,9 +826,9 @@
       female: true,
       chestTier: 'wood',
       title: 'Уютная кофейная малышка с колокольчиком-жёлудем',
-      img: './assets/cats/hazel/sit.webp?v=201',
-      sadImg: './assets/cats/hazel/sad.webp?v=201',
-      sleepImg: './assets/cats/hazel/sleep.webp?v=201',
+      img: './assets/cats/hazel/sit.webp?v=265',
+      sadImg: './assets/cats/hazel/sad.webp?v=265',
+      sleepImg: './assets/cats/hazel/sleep.webp?v=265',
       spot: { left: '53.0%', bottom: '11.2%', width: '7.6%' },
       favPlant: 'lotus',
       passiveCoinsPerMin: 2.0,
@@ -877,9 +844,9 @@
       name: 'Бисквит',
       chestTier: 'floral',
       title: 'Дымчатый джентльмен в сливочном бантике',
-      img: './assets/cats/biscuit/sit.webp?v=201',
-      sadImg: './assets/cats/biscuit/sad.webp?v=201',
-      sleepImg: './assets/cats/biscuit/sleep.webp?v=201',
+      img: './assets/cats/biscuit/sit.webp?v=265',
+      sadImg: './assets/cats/biscuit/sad.webp?v=265',
+      sleepImg: './assets/cats/biscuit/sleep.webp?v=265',
       spot: { left: '57.0%', bottom: '12.0%', width: '7.6%' },
       favPlant: 'moonOrchid',
       passiveCoinsPerMin: 2.7,
@@ -896,9 +863,9 @@
       female: true,
       chestTier: 'sun',
       title: 'Нежная трёхцветная кошечка с бантиком-маком',
-      img: './assets/cats/poppy/sit.webp?v=223',
-      sadImg: './assets/cats/poppy/sad.webp?v=223',
-      sleepImg: './assets/cats/poppy/sleep.webp?v=223',
+      img: './assets/cats/poppy/sit.webp?v=265',
+      sadImg: './assets/cats/poppy/sad.webp?v=265',
+      sleepImg: './assets/cats/poppy/sleep.webp?v=265',
       spot: { left: '72.5%', bottom: '11.2%', width: '7.6%' },
       favPlant: 'hydrangea',
       passiveCoinsPerMin: 2.6,
@@ -915,9 +882,9 @@
       female: true,
       chestTier: 'floral',
       title: 'Кремово-голубая неженка с бантиком-ландышем',
-      img: './assets/cats/pearl/sit.webp?v=225',
-      sadImg: './assets/cats/pearl/sad.webp?v=225',
-      sleepImg: './assets/cats/pearl/sleep.webp?v=225',
+      img: './assets/cats/pearl/sit.webp?v=265',
+      sadImg: './assets/cats/pearl/sad.webp?v=265',
+      sleepImg: './assets/cats/pearl/sleep.webp?v=265',
       spot: { left: '67.0%', bottom: '11.4%', width: '7.6%' },
       favPlant: 'lilyValley',
       passiveCoinsPerMin: 2.7,
@@ -1073,7 +1040,7 @@
       baseStep: 25,
       stepGrowth: 10,
       chestStartIdx: 1,
-      desc: (t) => `Открой ${t.toLocaleString('ru-RU')} сундуков через карточки учёбы`,
+      desc: (t) => `Открой ${t.toLocaleString('ru-RU')} сундуков шахматными задачами`,
       getVal: (s) => Math.max(0, Math.floor(Number(s?.stats?.chestsOpened) || 0))
     },
     {
@@ -1497,7 +1464,7 @@
       { id: 'xmas_snowglobe', name: '🎄 Снежный шар с теплицей', price: 230, chestOnly: true, chestTier: 'floral', season: 'ny', img: './assets/ny/snowglobe.png?v=201', place: [5.4, 84, 36, 10], desc: 'Внутри шара стоит крошечная оранжерея, и над ней всегда идёт снег.' },
       { id: 'xmas_tree_mini', name: '🎄 Ёлочка в горшке', price: 250, chestOnly: true, chestTier: 'wood', season: 'ny', img: './assets/ny/tree-mini.png?v=201', place: [9.5, 27, 14, 12], desc: 'Маленькая живая ёлочка в горшке со звёздами.' },
       { id: 'xmas_curtain', name: '🎄 Штора из огоньков', price: 320, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/lights-curtain-lit.png?v=201', place: [27, 50, 56, 5], desc: 'Нити тёплых огоньков, звёздочек и снежинок на окно.' },
-      { id: 'merchant_clock', name: '🕰 Винтажные карманные часики', price: 1900, merchantOnly: true, img: './assets/gh2/shop-merchant-clock-morning.png?v=181', desc: 'Редкий антиквариат от Бродячего торговца на полку оранжереи (+5% к монетам за сбор урожая).' }
+      { id: 'merchant_clock', name: '🕰 Винтажные карманные часики', price: 1900, merchantOnly: true, img: './assets/gh2/shop-merchant-clock-morning.png?v=181', desc: 'Редкий антиквариат от Бродячего торговца на полку оранжереи (+5% к опыту за урожай).' }
     ]
   };
 
@@ -1571,6 +1538,17 @@
         { id: 'cafe_tiffany_lamp', name: 'Лампа с витражным абажуром', price: 260, img: './assets/finish/cf-lamp.webp?v=264', place: [7.6, 64.8, 70, 11], light: { kind: 'pendant', at: [[0.5, 0.86]] }, desc: 'Подвесная лампа из розового, янтарного и шалфейного стекла. Светит, когда включён свет.' },
         { id: 'cafe_mirror', name: 'Зеркало-арка с розой', price: 200, img: './assets/finish/cf-mirror.webp?v=264', place: [7, 35.2, 45, 6], desc: 'Зеркало в светлой дубовой раме с резной розой.' },
         { id: 'cafe_clock', name: 'Круглые часы в кафе', price: 150, img: './assets/finish/cf-clock.webp?v=264', place: [5.2, 94, 70, 6], desc: 'Дубовые часы без цифр: в кафешке никто никуда не спешит.' },
+        { id: 'cafe_empty_double', name: 'Двойная полка', price: 160, chestOnly: true, chestTier: 'wood', img: './assets/finish/cf-empty-double.webp?v=265', place: [9.5, 95, 46, 6], desc: 'Две доски одна над другой: влезет вся коллекция чашек.' },
+        { id: 'cafe_empty_house', name: 'Полка-домик', price: 185, chestOnly: true, chestTier: 'floral', img: './assets/finish/cf-empty-house.webp?v=265', place: [9.5, 5.6, 46, 6], desc: 'Маленький деревянный домик на три этажа для любимых мелочей.' },
+        { id: 'cafe_empty_swing', name: 'Полка на верёвках', price: 170, chestOnly: true, chestTier: 'floral', img: './assets/finish/cf-empty-swing.webp?v=265', place: [10, 65, 57, 6], desc: 'Висит на латунном крючке и чуть-чуть покачивается.' },
+        { id: 'cafe_ware_macarons', name: 'Этажерка с макаронами', price: 140, chestOnly: true, chestTier: 'floral', img: './assets/finish/cf-ware-macarons.webp?v=265', place: [4.6, 30, 33, 11], desc: 'Три яруса пастельных макарон.' },
+        { id: 'cafe_ware_cookies', name: 'Банка с печеньем', price: 110, img: './assets/finish/cf-ware-cookies.webp?v=265', place: [3.6, 36, 33, 11], desc: 'Стеклянная банка, в которой печенье почему-то всё время убывает.' },
+        { id: 'cafe_ware_grinder', name: 'Старая кофемолка', price: 150, chestOnly: true, chestTier: 'floral', img: './assets/finish/cf-ware-grinder.webp?v=265', place: [4.2, 42, 33, 11], desc: 'Ореховая кофемолка с латунной ручкой.' },
+        { id: 'cafe_ware_bowls', name: 'Стопка пастельных мисок', price: 100, img: './assets/finish/cf-ware-bowls.webp?v=265', place: [4, 48, 33, 11], desc: 'Три миски в цветочек, одна в другой.' },
+        { id: 'cafe_ware_towels', name: 'Полотенца на петельках', price: 90, img: './assets/finish/cf-ware-towels.webp?v=265', place: [5, 35, 52, 11], desc: 'Клетчатое и полосатое: вешать на вешалку с крючками.' },
+        { id: 'cafe_ware_kitty', name: 'Фарфоровый котик', price: 130, chestOnly: true, chestTier: 'floral', img: './assets/finish/cf-ware-kitty.webp?v=265', place: [3.3, 60, 33, 11], desc: 'Фигурка довольного котика на полочку.' },
+        { id: 'cafe_ware_herb', name: 'Травка в чашке', price: 95, img: './assets/finish/cf-ware-herb.webp?v=265', place: [3.8, 66, 33, 11], desc: 'Кустик тимьяна, посаженный в чайную чашку.' },
+        { id: 'cafe_ware_honey', name: 'Баночка мёда', price: 95, img: './assets/finish/cf-ware-honey.webp?v=265', place: [3.8, 72, 33, 11], desc: 'Мёд и деревянная ложечка.' },
         { id: 'cafe_table_candles', name: 'Свечки на столиках гостей', price: 165, img: './assets/decor-cf-candle.png?v=183', desc: 'Уютные горящие свечки на пастельных блюдцах с лавандой на каждом столике кафешки — мягко освещают зал!' },
         { id: 'cafe_cat_house', name: 'Плетёный домик для котиков', price: 260, img: './assets/decor-cf-cathouse.png?v=167', css: 'room-cafe-cathouse', fg: true, desc: 'Уютный круглый плетёный домик с кошачьими ушками и мягкой розовой подушечкой внутри.' },
         { id: 'cafe_cat_cushions', name: 'Стёганые подушки-пуфы', price: 190, img: './assets/decor-cf-cushions.png?v=146', css: 'room-cafe-cushions', desc: 'Стопка из двух мягких пастельных стёганых подушек с кисточками на полу кафе.' },
@@ -1600,7 +1578,7 @@
         { id: 'xmas_sleigh', name: '🎄 Сани с подарками', price: 330, chestOnly: true, chestTier: 'sun', season: 'ny', img: './assets/ny/og-sleigh.png?v=201', place: [19, 52, 10, 13], desc: 'Деревянные сани с подарками, пледом и веточками ели.' },
         { id: 'xmas_tree_snow', name: '🎄 Заснеженная ёлка', price: 300, chestOnly: true, chestTier: 'floral', season: 'ny', img: './assets/ny/tree-outdoor-snow.png?v=201', place: [17, 70, 24, 5], desc: 'Высокая садовая ёлка под снегом, в шишках и огоньках.' },
         { id: 'ogorod_birdhouse', name: 'Садовый скворечник с розой', price: 220, chestOnly: true, chestTier: 'floral', img: './assets/decor-og-birdhouse.png?v=209', place: [5.5, 79.0, 34.2, 6], desc: 'Уютный шалфейный скворечник на деревянном столбике с вьющейся розочкой у забора.' },
-        { id: 'merchant_sundial', name: '🌞 Садовые солнечные часы', price: 1750, merchantOnly: true, img: './assets/merchant-decor-sundial.png?v=196', css: 'room-ogorod-merchant-sundial', desc: 'Эксклюзив Бродячего торговца на садовую дорожку огорода (+5% к монетам за сбор урожая с грядок).' }
+        { id: 'merchant_sundial', name: '🌞 Садовые солнечные часы', price: 1750, merchantOnly: true, img: './assets/merchant-decor-sundial.png?v=196', css: 'room-ogorod-merchant-sundial', desc: 'Эксклюзив Бродячего торговца на садовую дорожку огорода (+5% к опыту за урожай с грядок).' }
       ]
     },
     study: {
@@ -1837,49 +1815,49 @@
     { id: 'bumble_crown',     catId: 'bumble', group: 'classic',   name: 'Веночек из ромашек',          icon: '🌼', price: 200, img: './assets/cats/bumble/bumble_crown.webp?v=197',     desc: 'Солнечный веночек из полевых ромашек вокруг рыжих ушек.' },
 
     // --- Клевер ---
-    { id: 'clover_sweater', catId: 'clover', group: 'holiday', name: 'Свитер садового везунчика', icon: '🎄', price: 280, img: './assets/cats/clover/clover_sweater.webp?v=197', desc: 'Зелёно-красный вязаный свитер со снежинками и тёплая красная шапочка с помпоном.' },
-    { id: 'clover_wreath', catId: 'clover', group: 'signature', name: 'Венок из белого клевера', icon: '🍀', price: 220, img: './assets/cats/clover/clover_wreath.webp?v=197', desc: 'Венок из белых цветков клевера, который он собрал сам.' },
-    { id: 'clover_xmas', catId: 'clover', group: 'holiday', name: 'Зелёная шапка с помпоном', icon: '🎄', price: 250, img: './assets/cats/clover/clover_xmas.webp?v=197', desc: 'Вязаная зелёная шапка с кремовым помпоном для зимних прогулок.' },
-    { id: 'clover_straw', catId: 'clover', group: 'classic', name: 'Шляпка для пикника', icon: '👒', price: 210, img: './assets/cats/clover/clover_straw.webp?v=197', desc: 'Лёгкая соломенная шляпка для тёплых полян.' },
-    { id: 'clover_crown', catId: 'clover', group: 'classic', name: 'Корона счастливчика', icon: '👑', price: 240, img: './assets/cats/clover/clover_crown.webp?v=197', desc: 'Маленькая золотая корона для того, кому всегда везёт.' },
+    { id: 'clover_sweater', catId: 'clover', group: 'holiday', name: 'Свитер садового везунчика', icon: '🎄', price: 280, img: './assets/cats/clover/clover_sweater.webp?v=265', desc: 'Зелёно-красный вязаный свитер со снежинками и тёплая красная шапочка с помпоном.' },
+    { id: 'clover_wreath', catId: 'clover', group: 'signature', name: 'Венок из белого клевера', icon: '🍀', price: 220, img: './assets/cats/clover/clover_wreath.webp?v=265', desc: 'Венок из белых цветков клевера, который он собрал сам.' },
+    { id: 'clover_xmas', catId: 'clover', group: 'holiday', name: 'Зелёная шапка с помпоном', icon: '🎄', price: 250, img: './assets/cats/clover/clover_xmas.webp?v=265', desc: 'Вязаная зелёная шапка с кремовым помпоном для зимних прогулок.' },
+    { id: 'clover_straw', catId: 'clover', group: 'classic', name: 'Шляпка для пикника', icon: '👒', price: 210, img: './assets/cats/clover/clover_straw.webp?v=265', desc: 'Лёгкая соломенная шляпка для тёплых полян.' },
+    { id: 'clover_crown', catId: 'clover', group: 'classic', name: 'Корона счастливчика', icon: '👑', price: 240, img: './assets/cats/clover/clover_crown.webp?v=265', desc: 'Маленькая золотая корона для того, кому всегда везёт.' },
 
     // --- Ежевичка ---
-    { id: 'berry_cape', catId: 'berry', group: 'holiday', name: 'Ягодная накидка с бантом', icon: '🎄', price: 290, img: './assets/cats/berry/berry_cape.webp?v=197', desc: 'Бордовая накидка с кремовым мехом, бантом и золотым колокольчиком.' },
-    { id: 'berry_wreath', catId: 'berry', group: 'signature', name: 'Венок из ежевичных листьев', icon: '🌿', price: 220, img: './assets/cats/berry/berry_wreath.webp?v=197', desc: 'Тонкий венок из листьев ежевики с её любимой грядки.' },
-    { id: 'berry_xmas', catId: 'berry', group: 'holiday', name: 'Сиреневая зимняя шапка', icon: '🎄', price: 260, img: './assets/cats/berry/berry_xmas.webp?v=197', desc: 'Сиреневая вязаная шапка с кремовым помпоном в тон шёрстке.' },
-    { id: 'berry_straw', catId: 'berry', group: 'classic', name: 'Шляпка ягодницы', icon: '👒', price: 210, img: './assets/cats/berry/berry_straw.webp?v=197', desc: 'Соломенная шляпка, в которой удобно собирать ягоды.' },
-    { id: 'berry_crown', catId: 'berry', group: 'classic', name: 'Корона ягодной принцессы', icon: '👑', price: 240, img: './assets/cats/berry/berry_crown.webp?v=197', desc: 'Маленькая золотая корона для сиреневой принцессы.' },
+    { id: 'berry_cape', catId: 'berry', group: 'holiday', name: 'Ягодная накидка с бантом', icon: '🎄', price: 290, img: './assets/cats/berry/berry_cape.webp?v=265', desc: 'Бордовая накидка с кремовым мехом, бантом и золотым колокольчиком.' },
+    { id: 'berry_wreath', catId: 'berry', group: 'signature', name: 'Венок из ежевичных листьев', icon: '🌿', price: 220, img: './assets/cats/berry/berry_wreath.webp?v=265', desc: 'Тонкий венок из листьев ежевики с её любимой грядки.' },
+    { id: 'berry_xmas', catId: 'berry', group: 'holiday', name: 'Сиреневая зимняя шапка', icon: '🎄', price: 260, img: './assets/cats/berry/berry_xmas.webp?v=265', desc: 'Сиреневая вязаная шапка с кремовым помпоном в тон шёрстке.' },
+    { id: 'berry_straw', catId: 'berry', group: 'classic', name: 'Шляпка ягодницы', icon: '👒', price: 210, img: './assets/cats/berry/berry_straw.webp?v=265', desc: 'Соломенная шляпка, в которой удобно собирать ягоды.' },
+    { id: 'berry_crown', catId: 'berry', group: 'classic', name: 'Корона ягодной принцессы', icon: '👑', price: 240, img: './assets/cats/berry/berry_crown.webp?v=265', desc: 'Маленькая золотая корона для сиреневой принцессы.' },
 
     // --- Клёник ---
-    { id: 'maple_sweater', catId: 'maple', group: 'holiday', name: 'Свитер со снежинками и рожками', icon: '🎄', price: 290, img: './assets/cats/maple/maple_sweater.webp?v=197', desc: 'Кремовый свитер с красными снежинками и ободок с оленьими рожками.' },
-    { id: 'maple_wreath', catId: 'maple', group: 'signature', name: 'Венок из осенних листьев', icon: '🍁', price: 220, img: './assets/cats/maple/maple_wreath.webp?v=197', desc: 'Венок из рыжих и золотых листьев, собранных в саду.' },
-    { id: 'maple_xmas', catId: 'maple', group: 'holiday', name: 'Рыжая зимняя шапка', icon: '🎄', price: 250, img: './assets/cats/maple/maple_xmas.webp?v=197', desc: 'Тёплая рыжая вязаная шапка с кремовым помпоном.' },
-    { id: 'maple_straw', catId: 'maple', group: 'classic', name: 'Шляпка прогулок по саду', icon: '👒', price: 210, img: './assets/cats/maple/maple_straw.webp?v=197', desc: 'Соломенная шляпка для долгих прогулок по листве.' },
-    { id: 'maple_crown', catId: 'maple', group: 'classic', name: 'Корона осеннего короля', icon: '👑', price: 240, img: './assets/cats/maple/maple_crown.webp?v=197', desc: 'Маленькая золотая корона короля листопада.' },
+    { id: 'maple_sweater', catId: 'maple', group: 'holiday', name: 'Свитер со снежинками и рожками', icon: '🎄', price: 290, img: './assets/cats/maple/maple_sweater.webp?v=265', desc: 'Кремовый свитер с красными снежинками и ободок с оленьими рожками.' },
+    { id: 'maple_wreath', catId: 'maple', group: 'signature', name: 'Венок из осенних листьев', icon: '🍁', price: 220, img: './assets/cats/maple/maple_wreath.webp?v=265', desc: 'Венок из рыжих и золотых листьев, собранных в саду.' },
+    { id: 'maple_xmas', catId: 'maple', group: 'holiday', name: 'Рыжая зимняя шапка', icon: '🎄', price: 250, img: './assets/cats/maple/maple_xmas.webp?v=265', desc: 'Тёплая рыжая вязаная шапка с кремовым помпоном.' },
+    { id: 'maple_straw', catId: 'maple', group: 'classic', name: 'Шляпка прогулок по саду', icon: '👒', price: 210, img: './assets/cats/maple/maple_straw.webp?v=265', desc: 'Соломенная шляпка для долгих прогулок по листве.' },
+    { id: 'maple_crown', catId: 'maple', group: 'classic', name: 'Корона осеннего короля', icon: '👑', price: 240, img: './assets/cats/maple/maple_crown.webp?v=265', desc: 'Маленькая золотая корона короля листопада.' },
 
     // --- Хейзел ---
-    { id: 'hazel_acorn',  catId: 'hazel', group: 'signature', name: 'Берет с золотыми желудями',   icon: '🌰', price: 230, img: './assets/cats/hazel/hazel_acorn.webp?v=201',  desc: 'Мягкий мшистый вязаный беретик с дубовым листочком и парой золотых желудей.' },
-    { id: 'hazel_basket', catId: 'hazel', group: 'signature', name: 'Садовая шляпка с орешком',    icon: '👒', price: 260, img: './assets/cats/hazel/hazel_basket.webp?v=201', desc: 'Плетёная кремовая шляпка с пыльно-розовой лентой и лесным орешком на полях.' },
-    { id: 'hazel_xmas',   catId: 'hazel', group: 'holiday',   name: 'Ягодный зимний капюшон',      icon: '🎄', price: 260, img: './assets/cats/hazel/hazel_xmas.webp?v=201',   desc: 'Бордовый вязаный капюшон-накидка с пушистым кремовым мехом и шишечкой у застёжки.' },
-    { id: 'hazel_bow',    catId: 'hazel', group: 'classic',   name: 'Персиковый шёлковый бантик',  icon: '🎀', price: 170, img: './assets/cats/hazel/hazel_bow.webp?v=201',    desc: 'Нежный персиково-розовый шёлковый бантик с жемчужинкой за ушком.' },
+    { id: 'hazel_acorn',  catId: 'hazel', group: 'signature', name: 'Берет с золотыми желудями',   icon: '🌰', price: 230, img: './assets/cats/hazel/hazel_acorn.webp?v=265',  desc: 'Мягкий мшистый вязаный беретик с дубовым листочком и парой золотых желудей.' },
+    { id: 'hazel_basket', catId: 'hazel', group: 'signature', name: 'Садовая шляпка с орешком',    icon: '👒', price: 260, img: './assets/cats/hazel/hazel_basket.webp?v=265', desc: 'Плетёная кремовая шляпка с пыльно-розовой лентой и лесным орешком на полях.' },
+    { id: 'hazel_xmas',   catId: 'hazel', group: 'holiday',   name: 'Ягодный зимний капюшон',      icon: '🎄', price: 260, img: './assets/cats/hazel/hazel_xmas.webp?v=265',   desc: 'Бордовый вязаный капюшон-накидка с пушистым кремовым мехом и шишечкой у застёжки.' },
+    { id: 'hazel_bow',    catId: 'hazel', group: 'classic',   name: 'Персиковый шёлковый бантик',  icon: '🎀', price: 170, img: './assets/cats/hazel/hazel_bow.webp?v=265',    desc: 'Нежный персиково-розовый шёлковый бантик с жемчужинкой за ушком.' },
 
     // --- Бисквит ---
-    { id: 'biscuit_chef',  catId: 'biscuit', group: 'signature', name: 'Колпачок пекаря с лавандой', icon: '🥐', price: 250, img: './assets/cats/biscuit/biscuit_chef.webp?v=201',  desc: 'Пышный сливочный колпачок кондитера с веточкой душистой лаванды на ленте.' },
-    { id: 'biscuit_vest',  catId: 'biscuit', group: 'signature', name: 'Шалфейный вязаный жилет',    icon: '🧶', price: 280, img: './assets/cats/biscuit/biscuit_vest.webp?v=201',  desc: 'Уютный жилет крупной вязки с латунными пуговками и брошкой-чайничком.' },
-    { id: 'biscuit_xmas',  catId: 'biscuit', group: 'holiday',   name: 'Зимняя шапка со снежинками', icon: '🎄', price: 260, img: './assets/cats/biscuit/biscuit_xmas.webp?v=201',  desc: 'Тёмно-синяя вязаная шапочка с белыми снежинками, помпоном и полосатым шарфиком.' },
-    { id: 'biscuit_crown', catId: 'biscuit', group: 'classic',   name: 'Корона дымчатого лорда',     icon: '👑', price: 240, img: './assets/cats/biscuit/biscuit_crown.webp?v=201', desc: 'Изящная ажурная золотая корона с жемчужинками между бархатных ушек.' },
+    { id: 'biscuit_chef',  catId: 'biscuit', group: 'signature', name: 'Колпачок пекаря с лавандой', icon: '🥐', price: 250, img: './assets/cats/biscuit/biscuit_chef.webp?v=265',  desc: 'Пышный сливочный колпачок кондитера с веточкой душистой лаванды на ленте.' },
+    { id: 'biscuit_vest',  catId: 'biscuit', group: 'signature', name: 'Шалфейный вязаный жилет',    icon: '🧶', price: 280, img: './assets/cats/biscuit/biscuit_vest.webp?v=265',  desc: 'Уютный жилет крупной вязки с латунными пуговками и брошкой-чайничком.' },
+    { id: 'biscuit_xmas',  catId: 'biscuit', group: 'holiday',   name: 'Зимняя шапка со снежинками', icon: '🎄', price: 260, img: './assets/cats/biscuit/biscuit_xmas.webp?v=265',  desc: 'Тёмно-синяя вязаная шапочка с белыми снежинками, помпоном и полосатым шарфиком.' },
+    { id: 'biscuit_crown', catId: 'biscuit', group: 'classic',   name: 'Корона дымчатого лорда',     icon: '👑', price: 240, img: './assets/cats/biscuit/biscuit_crown.webp?v=265', desc: 'Изящная ажурная золотая корона с жемчужинками между бархатных ушек.' },
 
     // --- Поппи ---
-    { id: 'poppy_apron',   catId: 'poppy',   group: 'signature', name: 'Фартучек садовницы с маками', icon: '🌷', price: 260, img: './assets/cats/poppy/poppy_apron.webp?v=223', desc: 'Кремовый садовый фартучек на шалфейных лямках с вышитыми маками и росточком в кармашке.' },
-    { id: 'poppy_beret',   catId: 'poppy',   group: 'signature', name: 'Розовый беретик с лавандой',   icon: '🎨', price: 240, img: './assets/cats/poppy/poppy_beret.webp?v=223', desc: 'Мягкий пыльно-розовый берет с нежной вышивкой веточки лаванды.' },
-    { id: 'poppy_xmas',    catId: 'poppy',   group: 'holiday',   name: 'Ягодная вязаная пелерина',     icon: '🎄', price: 280, img: './assets/cats/poppy/poppy_xmas.webp?v=223',  desc: 'Тёплая бордовая накидка с кремовым мехом и золотым бубенчиком на зиму.' },
-    { id: 'poppy_straw',   catId: 'poppy',   group: 'classic',   name: 'Соломенная шляпка с маком',    icon: '👒', price: 210, img: './assets/cats/poppy/poppy_straw.webp?v=223', desc: 'Лёгкая плетёная шляпка с коралловой лентой и алым маком у ушка.' },
+    { id: 'poppy_apron',   catId: 'poppy',   group: 'signature', name: 'Фартучек садовницы с маками', icon: '🌷', price: 260, img: './assets/cats/poppy/poppy_apron.webp?v=265', desc: 'Кремовый садовый фартучек на шалфейных лямках с вышитыми маками и росточком в кармашке.' },
+    { id: 'poppy_beret',   catId: 'poppy',   group: 'signature', name: 'Розовый беретик с лавандой',   icon: '🎨', price: 240, img: './assets/cats/poppy/poppy_beret.webp?v=265', desc: 'Мягкий пыльно-розовый берет с нежной вышивкой веточки лаванды.' },
+    { id: 'poppy_xmas',    catId: 'poppy',   group: 'holiday',   name: 'Ягодная вязаная пелерина',     icon: '🎄', price: 280, img: './assets/cats/poppy/poppy_xmas.webp?v=265',  desc: 'Тёплая бордовая накидка с кремовым мехом и золотым бубенчиком на зиму.' },
+    { id: 'poppy_straw',   catId: 'poppy',   group: 'classic',   name: 'Соломенная шляпка с маком',    icon: '👒', price: 210, img: './assets/cats/poppy/poppy_straw.webp?v=265', desc: 'Лёгкая плетёная шляпка с коралловой лентой и алым маком у ушка.' },
 
     // --- Жемчужинка (pearl) ---
-    { id: 'pearl_cape',    catId: 'pearl',   group: 'signature', name: 'Кружевная мятная пелерина',   icon: '🧶', price: 260, img: './assets/cats/pearl/pearl_cape.webp?v=225',  desc: 'Нежная вязаная пелерина шалфейного цвета с ажурным кружевом и жемчужной пуговкой.' },
-    { id: 'pearl_hood',    catId: 'pearl',   group: 'signature', name: 'Кружевной чепчик с бантиком', icon: '🎀', price: 240, img: './assets/cats/pearl/pearl_hood.webp?v=225',  desc: 'Воздушный сливочный чепчик с вышивкой и небесно-голубым шёлковым бантом.' },
-    { id: 'pearl_xmas',    catId: 'pearl',   group: 'holiday',   name: 'Зимний комплект со снежинкой',icon: '🎄', price: 270, img: './assets/cats/pearl/pearl_xmas.webp?v=225',  desc: 'Пушистая голубая шапочка со снежинками и полосатый вязаный шарфик.' },
-    { id: 'pearl_tiara',   catId: 'pearl',   group: 'classic',   name: 'Ажурная жемчужная диадема',   icon: '👑', price: 250, img: './assets/cats/pearl/pearl_tiara.webp?v=225', desc: 'Тонкая филигранная диадема с маленькими жемчужинками между бархатных ушек.' }
+    { id: 'pearl_cape',    catId: 'pearl',   group: 'signature', name: 'Кружевная мятная пелерина',   icon: '🧶', price: 260, img: './assets/cats/pearl/pearl_cape.webp?v=265',  desc: 'Нежная вязаная пелерина шалфейного цвета с ажурным кружевом и жемчужной пуговкой.' },
+    { id: 'pearl_hood',    catId: 'pearl',   group: 'signature', name: 'Кружевной чепчик с бантиком', icon: '🎀', price: 240, img: './assets/cats/pearl/pearl_hood.webp?v=265',  desc: 'Воздушный сливочный чепчик с вышивкой и небесно-голубым шёлковым бантом.' },
+    { id: 'pearl_xmas',    catId: 'pearl',   group: 'holiday',   name: 'Зимний комплект со снежинкой',icon: '🎄', price: 270, img: './assets/cats/pearl/pearl_xmas.webp?v=265',  desc: 'Пушистая голубая шапочка со снежинками и полосатый вязаный шарфик.' },
+    { id: 'pearl_tiara',   catId: 'pearl',   group: 'classic',   name: 'Ажурная жемчужная диадема',   icon: '👑', price: 250, img: './assets/cats/pearl/pearl_tiara.webp?v=265', desc: 'Тонкая филигранная диадема с маленькими жемчужинками между бархатных ушек.' }
   ];
 
   function getCatAccessoryById(accId) {
@@ -1889,26 +1867,26 @@
 
   // Picture width relative to the cat place, per pose
   const CAT_ART = {
-    baron: {walk1: 1.488, walk2: 1.467, stretch: 1.424, wash: 1.076, loaf: 1.433, play: 1.565, sit: 1.05, baron_cap: 1.037, baron_crown: 1.042, baron_tophat: 1.05, baron_xmas: 1.046, sad: 1.054, sleep: 1.237, 'baron_cap-walk1':1.843, 'baron_cap-walk2':1.82, 'baron_cap-stretch':1.768, 'baron_cap-wash':1.339, 'baron_cap-loaf':1.786, 'baron_cap-play':1.946, 'baron_cap-sleep':1.814, 'baron_cap-sad':1.202, 'baron_crown-walk1':1.514, 'baron_crown-walk2':1.576, 'baron_crown-stretch':1.436, 'baron_crown-wash':1.176, 'baron_crown-loaf':1.467, 'baron_crown-play':1.758, 'baron_crown-sleep':1.535, 'baron_crown-sad':1.098, 'baron_tophat-walk1':1.871, 'baron_tophat-walk2':1.842, 'baron_tophat-stretch':1.79, 'baron_tophat-wash':1.356, 'baron_tophat-loaf':1.808, 'baron_tophat-play':1.964, 'baron_tophat-sleep':1.825, 'baron_tophat-sad':1.332, 'baron_xmas-walk1':1.601, 'baron_xmas-walk2':1.679, 'baron_xmas-stretch':1.551, 'baron_xmas-wash':1.195, 'baron_xmas-loaf':1.546, 'baron_xmas-play':1.785, 'baron_xmas-sleep':1.529, 'baron_xmas-sad':1.118},
-    berry: {walk1: 1.486, walk2: 1.507, stretch: 1.437, wash: 1.09, loaf: 1.462, play: 1.557, sit: 1.072, sad: 1.064, sleep: 1.24, berry_wreath: 1.08, berry_crown: 1.076, berry_straw: 1.1, berry_xmas: 1.064, 'berry_cape-walk1':1.845, 'berry_cape-walk2':1.879, 'berry_cape-stretch':1.79, 'berry_cape-wash':1.356, 'berry_cape-loaf':1.818, 'berry_cape-play':1.934, 'berry_cape-sleep':1.712, 'berry_cape-sad':1.156, berry_cape: 1.089, 'berry_crown-walk1':1.61, 'berry_crown-walk2':1.688, 'berry_crown-stretch':1.494, 'berry_crown-wash':1.174, 'berry_crown-loaf':1.494, 'berry_crown-play':1.693, 'berry_crown-sleep':1.51, 'berry_crown-sad':0.965, 'berry_straw-walk1':1.721, 'berry_straw-walk2':1.626, 'berry_straw-stretch':1.463, 'berry_straw-wash':1.2, 'berry_straw-loaf':1.537, 'berry_straw-play':1.71, 'berry_straw-sleep':1.526, 'berry_straw-sad':1.147, 'berry_wreath-walk1':1.774, 'berry_wreath-walk2':1.7, 'berry_wreath-stretch':1.705, 'berry_wreath-wash':1.292, 'berry_wreath-loaf':1.748, 'berry_wreath-play':1.891, 'berry_wreath-sleep':1.705, 'berry_wreath-sad':1.149, 'berry_xmas-walk1':1.634, 'berry_xmas-walk2':1.671, 'berry_xmas-stretch':1.511, 'berry_xmas-wash':1.116, 'berry_xmas-loaf':1.474, 'berry_xmas-play':1.693, 'berry_xmas-sleep':1.565, 'berry_xmas-sad':1.164},
-    bumble: {walk1: 1.511, walk2: 1.481, stretch: 1.468, wash: 1.233, loaf: 1.433, play: 1.638, sit: 0.97, bumble_antennae: 0.97, bumble_bow: 0.975, bumble_crown: 0.995, bumble_xmas: 0.975, sad: 0.995, sleep: 1.22, 'bumble_antennae-walk1':1.858, 'bumble_antennae-walk2':1.823, 'bumble_antennae-stretch':1.806, 'bumble_antennae-wash':1.51, 'bumble_antennae-loaf':1.765, 'bumble_antennae-play':2.008, 'bumble_antennae-sleep':1.777, 'bumble_antennae-sad':1.186, 'bumble_bow-walk1':1.563, 'bumble_bow-walk2':1.63, 'bumble_bow-stretch':1.46, 'bumble_bow-wash':1.157, 'bumble_bow-loaf':1.404, 'bumble_bow-play':1.702, 'bumble_bow-sleep':1.471, 'bumble_bow-sad':1.121, 'bumble_crown-walk1':1.79, 'bumble_crown-walk2':1.801, 'bumble_crown-stretch':1.74, 'bumble_crown-wash':1.451, 'bumble_crown-loaf':1.751, 'bumble_crown-play':1.94, 'bumble_crown-sleep':1.734, 'bumble_crown-sad':1.14, 'bumble_xmas-walk1':1.853, 'bumble_xmas-walk2':1.819, 'bumble_xmas-stretch':1.807, 'bumble_xmas-wash':1.517, 'bumble_xmas-loaf':1.767, 'bumble_xmas-play':2.01, 'bumble_xmas-sleep':1.772, 'bumble_xmas-sad':1.21},
-    cloud: {walk1: 1.458, walk2: 1.516, stretch: 1.366, wash: 1.109, loaf: 1.553, play: 1.599, sit: 1.119, cloud_nightcap: 1.078, cloud_sakura: 1.069, cloud_tiara: 1.069, cloud_xmas: 1.057, sad: 1.107, sleep: 1.268, 'cloud_nightcap-walk1':1.69, 'cloud_nightcap-walk2':1.728, 'cloud_nightcap-stretch':1.468, 'cloud_nightcap-wash':1.203, 'cloud_nightcap-loaf':1.506, 'cloud_nightcap-play':1.745, 'cloud_nightcap-sleep':1.512, 'cloud_nightcap-sad':1.219, 'cloud_sakura-walk1':1.559, 'cloud_sakura-walk2':1.626, 'cloud_sakura-stretch':1.44, 'cloud_sakura-wash':1.176, 'cloud_sakura-loaf':1.512, 'cloud_sakura-play':1.647, 'cloud_sakura-sleep':1.471, 'cloud_sakura-sad':1.14, 'cloud_tiara-walk1':1.756, 'cloud_tiara-walk2':1.828, 'cloud_tiara-stretch':1.694, 'cloud_tiara-wash':1.349, 'cloud_tiara-loaf':1.828, 'cloud_tiara-play':1.934, 'cloud_tiara-sleep':1.627, 'cloud_tiara-sad':1.198, 'cloud_xmas-walk1':1.709, 'cloud_xmas-walk2':1.78, 'cloud_xmas-stretch':1.65, 'cloud_xmas-wash':1.308, 'cloud_xmas-loaf':1.775, 'cloud_xmas-play':1.878, 'cloud_xmas-sleep':1.617, 'cloud_xmas-sad':1.123},
-    clover: {sit: 1.109, sad: 1.134, sleep: 1.262, walk1: 1.437, walk2: 1.458, stretch: 1.361, wash: 1.15, loaf: 1.466, play: 1.534, clover_wreath: 1.113, clover_crown: 1.109, clover_straw: 1.143, clover_xmas: 1.109, 'clover_crown-walk1':1.77, 'clover_crown-walk2':1.798, 'clover_crown-stretch':1.675, 'clover_crown-wash':1.416, 'clover_crown-loaf':1.81, 'clover_crown-play':1.86, 'clover_crown-sleep':1.658, 'clover_crown-sad':1.242, 'clover_straw-walk1':1.793, 'clover_straw-walk2':1.81, 'clover_straw-stretch':1.67, 'clover_straw-wash':1.412, 'clover_straw-loaf':1.86, 'clover_straw-play':1.939, 'clover_straw-sleep':1.754, 'clover_straw-sad':1.289, 'clover_sweater-walk1':1.695, 'clover_sweater-walk2':1.729, 'clover_sweater-stretch':1.604, 'clover_sweater-wash':1.331, 'clover_sweater-loaf':1.706, 'clover_sweater-play':1.758, 'clover_sweater-sleep':1.655, 'clover_sweater-sad':1.194, clover_sweater: 1.115, 'clover_wreath-walk1':1.664, 'clover_wreath-walk2':1.696, 'clover_wreath-stretch':1.574, 'clover_wreath-wash':1.331, 'clover_wreath-loaf':1.706, 'clover_wreath-play':1.764, 'clover_wreath-sleep':1.69, 'clover_wreath-sad':1.204, 'clover_xmas-walk1':1.573, 'clover_xmas-walk2':1.562, 'clover_xmas-stretch':1.419, 'clover_xmas-wash':1.122, 'clover_xmas-loaf':1.425, 'clover_xmas-play':1.727, 'clover_xmas-sleep':1.546, 'clover_xmas-sad':1.084},
-    duos: {baron_muffin: {together: 1.792, sleep: 1.802}, minty_mochi: {together: 2.057, sleep: 1.891}, peach_zefir: {together: 1.932, sleep: 1.877}, stella_cloud: {together: 1.649, sleep: 1.568}, maple_muffin: {together: 1.978, sleep: 1.993}, miso_bumble: {together: 1.962, sleep: 1.958}, noir_yuzu: {together: 1.558, sleep: 1.535}, berry_stella: {together: 1.661, sleep: 1.655}, clover_bumble: {together: 1.904, sleep: 1.897}, hazel_minty: {together: 2.036, sleep: 2.132}, biscuit_mochi: {together: 1.8, sleep: 1.907}, poppy_cloud: {together: 2.029, sleep: 2.107}, pearl_clover: {together: 2.054, sleep: 2.211}},
-    pearl: {sit: 1.067, sad: 1.114, sleep: 1.45, walk1: 1.407, walk2: 1.386, stretch: 1.352, wash: 1.114, loaf: 1.39, play: 1.237, pearl_cape: 1.071, 'pearl_cape-sad': 1.114, 'pearl_cape-sleep': 1.45, 'pearl_cape-walk1': 1.407, 'pearl_cape-walk2': 1.386, 'pearl_cape-stretch': 1.352, 'pearl_cape-wash': 1.114, 'pearl_cape-loaf': 1.399, 'pearl_cape-play': 1.237, pearl_hood: 1.105, 'pearl_hood-sad': 1.114, 'pearl_hood-sleep': 1.454, 'pearl_hood-walk1': 1.407, 'pearl_hood-walk2': 1.386, 'pearl_hood-stretch': 1.352, 'pearl_hood-wash': 1.114, 'pearl_hood-loaf': 1.399, 'pearl_hood-play': 1.241, pearl_tiara: 1.067, 'pearl_tiara-sad': 1.115, 'pearl_tiara-sleep': 1.442, 'pearl_tiara-walk1': 1.404, 'pearl_tiara-walk2': 1.39, 'pearl_tiara-stretch': 1.347, 'pearl_tiara-wash': 1.11, 'pearl_tiara-loaf': 1.394, 'pearl_tiara-play': 1.233, pearl_xmas: 1.067, 'pearl_xmas-sad': 1.115, 'pearl_xmas-sleep': 1.442, 'pearl_xmas-walk1': 1.404, 'pearl_xmas-walk2': 1.39, 'pearl_xmas-stretch': 1.347, 'pearl_xmas-wash': 1.11, 'pearl_xmas-loaf': 1.394, 'pearl_xmas-play': 1.233},
-    poppy: {sit: 1.203, sad: 1.229, sleep: 1.463, walk1: 1.454, walk2: 1.475, stretch: 1.361, wash: 1.22, loaf: 1.48, play: 1.31, poppy_straw: 1.203, 'poppy_straw-sad': 1.229, 'poppy_straw-sleep': 1.48, 'poppy_straw-walk1': 1.454, 'poppy_straw-walk2': 1.48, 'poppy_straw-stretch': 1.361, 'poppy_straw-wash': 1.224, 'poppy_straw-loaf': 1.48, 'poppy_straw-play': 1.31, poppy_apron: 1.203, 'poppy_apron-sad': 1.229, 'poppy_apron-sleep': 1.463, 'poppy_apron-walk1': 1.454, 'poppy_apron-walk2': 1.475, 'poppy_apron-stretch': 1.361, 'poppy_apron-wash': 1.224, 'poppy_apron-loaf': 1.48, 'poppy_apron-play': 1.31, poppy_xmas: 1.203, 'poppy_xmas-sad': 1.229, 'poppy_xmas-sleep': 1.463, 'poppy_xmas-walk1': 1.454, 'poppy_xmas-walk2': 1.48, 'poppy_xmas-stretch': 1.361, 'poppy_xmas-wash': 1.224, 'poppy_xmas-loaf': 1.48, 'poppy_xmas-play': 1.31, poppy_beret: 1.203, 'poppy_beret-sad': 1.229, 'poppy_beret-sleep': 1.45, 'poppy_beret-walk1': 1.454, 'poppy_beret-walk2': 1.48, 'poppy_beret-stretch': 1.361, 'poppy_beret-wash': 1.224, 'poppy_beret-loaf': 1.48, 'poppy_beret-play': 1.31},
-    biscuit: {sit: 1.016, sad: 1.059, sleep: 1.378, walk1: 1.322, walk2: 1.318, stretch: 1.233, wash: 1.037, loaf: 1.356, play: 1.301, biscuit_chef: 1.029, biscuit_crown: 1.037, biscuit_vest: 1.016, biscuit_xmas: 1.042, 'biscuit_chef-loaf': 1.454, 'biscuit_chef-play': 1.395, 'biscuit_chef-sad': 1.135, 'biscuit_chef-sleep': 1.48, 'biscuit_chef-stretch': 1.314, 'biscuit_chef-walk1': 1.424, 'biscuit_chef-walk2': 1.416, 'biscuit_chef-wash': 1.114, 'biscuit_crown-loaf': 1.454, 'biscuit_crown-play': 1.395, 'biscuit_crown-sad': 1.135, 'biscuit_crown-sleep': 1.48, 'biscuit_crown-stretch': 1.314, 'biscuit_crown-walk1': 1.424, 'biscuit_crown-walk2': 1.416, 'biscuit_crown-wash': 1.114, 'biscuit_vest-loaf': 1.458, 'biscuit_vest-play': 1.395, 'biscuit_vest-sad': 1.135, 'biscuit_vest-sleep': 1.48, 'biscuit_vest-stretch': 1.314, 'biscuit_vest-walk1': 1.429, 'biscuit_vest-walk2': 1.416, 'biscuit_vest-wash': 1.114, 'biscuit_xmas-loaf': 1.454, 'biscuit_xmas-play': 1.395, 'biscuit_xmas-sad': 1.135, 'biscuit_xmas-sleep': 1.48, 'biscuit_xmas-stretch': 1.314, 'biscuit_xmas-walk1': 1.424, 'biscuit_xmas-walk2': 1.42, 'biscuit_xmas-wash': 1.114},
-    hazel: {sit: 1.199, sad: 1.25, sleep: 1.463, walk1: 1.403, walk2: 1.424, stretch: 1.293, wash: 1.237, loaf: 1.437, play: 1.382, hazel_acorn: 1.212, hazel_basket: 1.241, hazel_bow: 1.203, hazel_xmas: 1.237, 'hazel_acorn-loaf': 1.484, 'hazel_acorn-play': 1.412, 'hazel_acorn-sad': 1.288, 'hazel_acorn-sleep': 1.569, 'hazel_acorn-stretch': 1.556, 'hazel_acorn-walk1': 1.454, 'hazel_acorn-walk2': 1.378, 'hazel_acorn-wash': 1.28, 'hazel_basket-loaf': 1.488, 'hazel_basket-play': 1.437, 'hazel_basket-sad': 1.305, 'hazel_basket-sleep': 1.539, 'hazel_basket-stretch': 1.335, 'hazel_basket-walk1': 1.454, 'hazel_basket-walk2': 1.471, 'hazel_basket-wash': 1.28, 'hazel_bow-loaf': 1.488, 'hazel_bow-play': 1.463, 'hazel_bow-sad': 1.288, 'hazel_bow-sleep': 1.518, 'hazel_bow-stretch': 1.339, 'hazel_bow-walk1': 1.45, 'hazel_bow-walk2': 1.505, 'hazel_bow-wash': 1.28, 'hazel_xmas-loaf': 1.488, 'hazel_xmas-play': 1.424, 'hazel_xmas-sad': 1.288, 'hazel_xmas-sleep': 1.518, 'hazel_xmas-stretch': 1.335, 'hazel_xmas-walk1': 1.45, 'hazel_xmas-walk2': 1.471, 'hazel_xmas-wash': 1.284},
-    maple: {walk1: 1.454, walk2: 1.53, stretch: 1.429, wash: 1.132, loaf: 1.441, play: 1.543, sit: 1.054, maple_wreath: 1.054, maple_crown: 1.054, maple_straw: 1.093, maple_xmas: 1.05, sad: 1.071, sleep: 1.246, 'maple_crown-walk1':1.543, 'maple_crown-walk2':1.617, 'maple_crown-stretch':1.512, 'maple_crown-wash':1.197, 'maple_crown-loaf':1.527, 'maple_crown-play':1.638, 'maple_crown-sleep':1.506, 'maple_crown-sad':1.139, 'maple_straw-walk1':1.766, 'maple_straw-walk2':1.859, 'maple_straw-stretch':1.701, 'maple_straw-wash':1.449, 'maple_straw-loaf':1.766, 'maple_straw-play':1.909, 'maple_straw-sleep':1.723, 'maple_straw-sad':1.143, 'maple_sweater-walk1':1.646, 'maple_sweater-walk2':1.726, 'maple_sweater-stretch':1.618, 'maple_sweater-wash':1.28, 'maple_sweater-loaf':1.629, 'maple_sweater-play':1.749, 'maple_sweater-sleep':1.629, 'maple_sweater-sad':1.212, maple_sweater: 1.115, 'maple_wreath-walk1':1.497, 'maple_wreath-walk2':1.569, 'maple_wreath-stretch':1.466, 'maple_wreath-wash':1.179, 'maple_wreath-loaf':1.482, 'maple_wreath-play':1.589, 'maple_wreath-sleep':1.456, 'maple_wreath-sad':1.128, 'maple_xmas-walk1':1.486, 'maple_xmas-walk2':1.549, 'maple_xmas-stretch':1.412, 'maple_xmas-wash':1.123, 'maple_xmas-loaf':1.444, 'maple_xmas-play':1.648, 'maple_xmas-sleep':1.512, 'maple_xmas-sad':1.05},
-    minty: {walk1: 1.552, walk2: 1.587, stretch: 1.415, wash: 1.174, loaf: 1.459, play: 1.56, sit: 1.057, minty_berry: 1.082, minty_bow: 1.057, minty_sunflower: 1.073, minty_xmas: 1.057, sad: 1.053, sleep: 1.259, 'minty_berry-walk1':1.721, 'minty_berry-walk2':1.758, 'minty_berry-stretch':1.568, 'minty_berry-wash':1.325, 'minty_berry-loaf':1.652, 'minty_berry-play':1.758, 'minty_berry-sleep':1.673, 'minty_berry-sad':1.198, 'minty_bow-walk1':1.807, 'minty_bow-walk2':1.851, 'minty_bow-stretch':1.656, 'minty_bow-wash':1.373, 'minty_bow-loaf':1.707, 'minty_bow-play':1.823, 'minty_bow-sleep':1.684, 'minty_bow-sad':1.223, 'minty_sunflower-walk1':1.765, 'minty_sunflower-walk2':1.803, 'minty_sunflower-stretch':1.603, 'minty_sunflower-wash':1.355, 'minty_sunflower-loaf':1.678, 'minty_sunflower-play':1.786, 'minty_sunflower-sleep':1.657, 'minty_sunflower-sad':1.171, 'minty_xmas-walk1':1.624, 'minty_xmas-walk2':1.771, 'minty_xmas-stretch':1.55, 'minty_xmas-wash':1.135, 'minty_xmas-loaf':1.414, 'minty_xmas-play':2.027, 'minty_xmas-sleep':1.561, 'minty_xmas-sad':1.135},
-    miso: {walk1: 1.449, walk2: 1.466, stretch: 1.4, wash: 1.068, loaf: 1.371, play: 1.47, sit: 1.024, miso_bow: 1.037, miso_lily: 1.045, miso_straw: 1.069, miso_xmas: 1.049, sad: 1.049, sleep: 1.196, 'miso_bow-walk1':1.601, 'miso_bow-walk2':1.601, 'miso_bow-stretch':1.429, 'miso_bow-wash':1.19, 'miso_bow-loaf':1.393, 'miso_bow-play':1.677, 'miso_bow-sleep':1.449, 'miso_bow-sad':1.089, 'miso_lily-walk1':1.795, 'miso_lily-walk2':1.79, 'miso_lily-stretch':1.74, 'miso_lily-wash':1.317, 'miso_lily-loaf':1.706, 'miso_lily-play':1.812, 'miso_lily-sleep':1.528, 'miso_lily-sad':1.2, 'miso_straw-walk1':1.859, 'miso_straw-walk2':1.893, 'miso_straw-stretch':1.737, 'miso_straw-wash':1.392, 'miso_straw-loaf':1.743, 'miso_straw-play':1.865, 'miso_straw-sleep':1.665, 'miso_straw-sad':1.18, 'miso_xmas-walk1':1.788, 'miso_xmas-walk2':1.81, 'miso_xmas-stretch':1.733, 'miso_xmas-wash':1.318, 'miso_xmas-loaf':1.694, 'miso_xmas-play':1.81, 'miso_xmas-sleep':1.694, 'miso_xmas-sad':1.268},
-    mochi: {walk1: 1.481, walk2: 1.521, stretch: 1.468, wash: 1.146, loaf: 1.464, play: 1.649, sit: 1.033, mochi_bow: 1.037, mochi_hydrangea: 1.033, mochi_tiara: 1.037, mochi_xmas: 1.033, sad: 1.037, sleep: 1.17, 'mochi_bow-walk1':1.58, 'mochi_bow-walk2':1.59, 'mochi_bow-stretch':1.491, 'mochi_bow-wash':1.142, 'mochi_bow-loaf':1.491, 'mochi_bow-play':1.694, 'mochi_bow-sleep':1.522, 'mochi_bow-sad':1.105, 'mochi_hydrangea-walk1':1.581, 'mochi_hydrangea-walk2':1.618, 'mochi_hydrangea-stretch':1.465, 'mochi_hydrangea-wash':1.145, 'mochi_hydrangea-loaf':1.507, 'mochi_hydrangea-play':1.77, 'mochi_hydrangea-sleep':1.476, 'mochi_hydrangea-sad':1.045, 'mochi_tiara-walk1':1.867, 'mochi_tiara-walk2':1.921, 'mochi_tiara-stretch':1.849, 'mochi_tiara-wash':1.447, 'mochi_tiara-loaf':1.843, 'mochi_tiara-play':2.078, 'mochi_tiara-sleep':1.717, 'mochi_tiara-sad':1.135, 'mochi_xmas-walk1':1.788, 'mochi_xmas-walk2':1.84, 'mochi_xmas-stretch':1.771, 'mochi_xmas-wash':1.38, 'mochi_xmas-loaf':1.771, 'mochi_xmas-play':1.989, 'mochi_xmas-sleep':1.708, 'mochi_xmas-sad':1.138},
-    muffin: {walk1: 1.512, walk2: 1.53, stretch: 1.446, wash: 1.134, loaf: 1.464, play: 1.705, sit: 1.072, muffin_chef: 1.068, muffin_straw: 1.111, muffin_tulip: 1.072, muffin_xmas: 1.072, sad: 1.068, sleep: 1.255, 'muffin_chef-walk1':1.715, 'muffin_chef-walk2':1.751, 'muffin_chef-stretch':1.648, 'muffin_chef-wash':1.265, 'muffin_chef-loaf':1.66, 'muffin_chef-play':1.952, 'muffin_chef-sleep':1.709, 'muffin_chef-sad':0.973, 'muffin_straw-walk1':1.831, 'muffin_straw-walk2':1.859, 'muffin_straw-stretch':1.702, 'muffin_straw-wash':1.383, 'muffin_straw-loaf':1.825, 'muffin_straw-play':2.111, 'muffin_straw-sleep':1.741, 'muffin_straw-sad':1.243, 'muffin_tulip-walk1':1.646, 'muffin_tulip-walk2':1.613, 'muffin_tulip-stretch':1.712, 'muffin_tulip-wash':1.156, 'muffin_tulip-loaf':1.514, 'muffin_tulip-play':1.822, 'muffin_tulip-sleep':1.519, 'muffin_tulip-sad':1.007, 'muffin_xmas-walk1':1.662, 'muffin_xmas-walk2':1.714, 'muffin_xmas-stretch':1.639, 'muffin_xmas-wash':1.179, 'muffin_xmas-loaf':1.478, 'muffin_xmas-play':1.863, 'muffin_xmas-sleep':1.564, 'muffin_xmas-sad':1.139},
-    noir: {walk1: 1.458, walk2: 1.458, stretch: 1.399, wash: 1.089, loaf: 1.357, play: 1.607, sit: 1.048, noir_badge: 1.048, noir_beret: 1.048, noir_deerstalker: 1.048, noir_xmas: 1.048, sad: 1.048, sleep: 1.221, 'noir_beret-walk1':1.832, 'noir_beret-walk2':1.826, 'noir_beret-stretch':1.757, 'noir_beret-wash':1.371, 'noir_beret-loaf':1.699, 'noir_beret-play':2.016, 'noir_beret-sleep':1.705, 'noir_beret-sad':1.118, 'noir_xmas-walk1':1.872, 'noir_xmas-walk2':1.872, 'noir_xmas-stretch':1.795, 'noir_xmas-wash':1.395, 'noir_xmas-loaf':1.736, 'noir_xmas-play':2.06, 'noir_xmas-sleep':1.754, 'noir_xmas-sad':1.224, 'noir_badge-walk1':1.535, 'noir_badge-walk2':1.572, 'noir_badge-stretch':1.446, 'noir_badge-wash':1.215, 'noir_badge-loaf':1.435, 'noir_badge-play':1.588, 'noir_badge-sleep':1.514, 'noir_badge-sad':1.109, 'noir_deerstalker-walk1':1.766, 'noir_deerstalker-walk2':1.766, 'noir_deerstalker-stretch':1.694, 'noir_deerstalker-wash':1.316, 'noir_deerstalker-loaf':1.644, 'noir_deerstalker-play':1.944, 'noir_deerstalker-sleep':1.672, 'noir_deerstalker-sad':1.155},
-    peach: {'peach_ny_sweater-walk1': 1.712, 'peach_ny_sweater-walk2': 1.692, 'peach_ny_sweater-stretch': 1.516, 'peach_ny_sweater-wash': 1.3, 'peach_ny_sweater-loaf': 1.552, 'peach_ny_sweater-play': 1.666, 'peach_ny_sweater-sleep': 1.547, 'peach_ny_sweater-sad': 1.14, 'peach_ny_sweater': 1.073, walk1: 1.551, walk2: 1.537, stretch: 1.49, wash: 1.241, loaf: 1.498, play: 1.611, sit: 1.082, peach_bow: 1.143, peach_starfish: 1.139, peach_wreath: 1.152, peach_xmas: 1.134, sad: 1.134, sleep: 1.281, 'peach_bow-walk1':1.737, 'peach_bow-walk2':1.726, 'peach_bow-stretch':1.673, 'peach_bow-wash':1.398, 'peach_bow-loaf':1.689, 'peach_bow-play':1.79, 'peach_bow-sleep':1.647, 'peach_bow-sad':1.25, 'peach_starfish-walk1':1.974, 'peach_starfish-walk2':1.962, 'peach_starfish-stretch':1.907, 'peach_starfish-wash':1.589, 'peach_starfish-loaf':1.919, 'peach_starfish-play':2.1, 'peach_starfish-sleep':1.715, 'peach_starfish-sad':1.252, 'peach_wreath-walk1':1.77, 'peach_wreath-walk2':1.764, 'peach_wreath-stretch':1.705, 'peach_wreath-wash':1.424, 'peach_wreath-loaf':1.721, 'peach_wreath-play':1.861, 'peach_wreath-sleep':1.581, 'peach_wreath-sad':1.246, 'peach_xmas-walk1':1.882, 'peach_xmas-walk2':1.865, 'peach_xmas-stretch':1.813, 'peach_xmas-wash':1.51, 'peach_xmas-loaf':1.83, 'peach_xmas-play':1.933, 'peach_xmas-sleep':1.722, 'peach_xmas-sad':1.195},
-    stella: {walk1: 1.47, walk2: 1.491, stretch: 1.374, wash: 1.035, loaf: 1.441, play: 1.567, sit: 0.981, stella_bow: 0.946, stella_crystal: 0.942, stella_moon: 0.977, stella_xmas: 0.942, sad: 0.996, sleep: 1.152, 'stella_moon-walk1':1.478, 'stella_moon-walk2':1.463, 'stella_moon-stretch':1.377, 'stella_moon-wash':1.053, 'stella_moon-loaf':1.357, 'stella_moon-play':1.6, 'stella_moon-sleep':1.382, 'stella_moon-sad':1.068, 'stella_xmas-walk1':1.518, 'stella_xmas-walk2':1.543, 'stella_xmas-stretch':1.533, 'stella_xmas-wash':1.139, 'stella_xmas-loaf':1.528, 'stella_xmas-play':1.675, 'stella_xmas-sleep':1.457, 'stella_xmas-sad':1.083, 'stella_bow-walk1':1.445, 'stella_bow-walk2':1.474, 'stella_bow-stretch':1.46, 'stella_bow-wash':1.079, 'stella_bow-loaf':1.455, 'stella_bow-play':1.595, 'stella_bow-sleep':1.378, 'stella_bow-sad':0.988, 'stella_crystal-walk1':1.433, 'stella_crystal-walk2':1.462, 'stella_crystal-stretch':1.448, 'stella_crystal-wash':1.07, 'stella_crystal-loaf':1.443, 'stella_crystal-play':1.581, 'stella_crystal-sleep':1.328, 'stella_crystal-sad':0.97},
-    yuzu: {walk1: 1.507, walk2: 1.511, stretch: 1.489, wash: 1.129, loaf: 1.359, play: 1.568, sit: 1.003, yuzu_beret: 0.998, yuzu_crown: 1.003, yuzu_halo: 0.994, yuzu_xmas: 1.003, sad: 1.011, sleep: 1.22, 'yuzu_beret-walk1':1.545, 'yuzu_beret-walk2':1.611, 'yuzu_beret-stretch':1.392, 'yuzu_beret-wash':1.128, 'yuzu_beret-loaf':1.331, 'yuzu_beret-play':1.687, 'yuzu_beret-sleep':1.408, 'yuzu_beret-sad':1.103, 'yuzu_crown-walk1':1.538, 'yuzu_crown-walk2':1.548, 'yuzu_crown-stretch':1.416, 'yuzu_crown-wash':1.091, 'yuzu_crown-loaf':1.386, 'yuzu_crown-play':1.69, 'yuzu_crown-sleep':1.416, 'yuzu_crown-sad':1.076, 'yuzu_halo-walk1':1.752, 'yuzu_halo-walk2':1.757, 'yuzu_halo-stretch':1.735, 'yuzu_halo-wash':1.287, 'yuzu_halo-loaf':1.599, 'yuzu_halo-play':1.823, 'yuzu_halo-sleep':1.571, 'yuzu_halo-sad':1.144, 'yuzu_xmas-walk1':1.687, 'yuzu_xmas-walk2':1.693, 'yuzu_xmas-stretch':1.677, 'yuzu_xmas-wash':1.276, 'yuzu_xmas-loaf':1.54, 'yuzu_xmas-play':1.782, 'yuzu_xmas-sleep':1.587, 'yuzu_xmas-sad':1.213},
-    zefir: {'zefir_ny_coat-walk1': 1.687, 'zefir_ny_coat-walk2': 1.676, 'zefir_ny_coat-stretch': 1.613, 'zefir_ny_coat-wash': 1.307, 'zefir_ny_coat-loaf': 1.655, 'zefir_ny_coat-play': 1.771, 'zefir_ny_coat-sleep': 1.645, 'zefir_ny_coat-sad': 1.197, 'zefir_ny_coat': 1.128, walk1: 1.454, walk2: 1.45, stretch: 1.399, wash: 1.122, loaf: 1.424, play: 1.534, sit: 1.095, zefir_crown: 1.095, zefir_pearls: 1.095, zefir_peony: 1.1, zefir_xmas: 1.104, sad: 1.104, sleep: 1.258, 'zefir_crown-walk1':1.563, 'zefir_crown-walk2':1.542, 'zefir_crown-stretch':1.466, 'zefir_crown-wash':1.191, 'zefir_crown-loaf':1.482, 'zefir_crown-play':1.677, 'zefir_crown-sleep':1.493, 'zefir_crown-sad':1.17, 'zefir_pearls-walk1':1.765, 'zefir_pearls-walk2':1.76, 'zefir_pearls-stretch':1.699, 'zefir_pearls-wash':1.368, 'zefir_pearls-loaf':1.732, 'zefir_pearls-play':1.859, 'zefir_pearls-sleep':1.649, 'zefir_pearls-sad':1.208, 'zefir_peony-walk1':1.805, 'zefir_peony-walk2':1.794, 'zefir_peony-stretch':1.732, 'zefir_peony-wash':1.399, 'zefir_peony-loaf':1.766, 'zefir_peony-play':1.895, 'zefir_peony-sleep':1.743, 'zefir_peony-sad':1.252, 'zefir_xmas-walk1':1.823, 'zefir_xmas-walk2':1.811, 'zefir_xmas-stretch':1.754, 'zefir_xmas-wash':1.413, 'zefir_xmas-loaf':1.783, 'zefir_xmas-play':1.92, 'zefir_xmas-sleep':1.726, 'zefir_xmas-sad':1.287}
+    baron: {walk1: 1.488, walk2: 1.467, stretch: 1.424, wash: 1.076, loaf: 1.333, play: 1.565, sit: 1.05, baron_cap: 1.037, baron_crown: 1.042, baron_tophat: 1.05, baron_xmas: 1.046, sad: 1.054, sleep: 1.336, 'baron_cap-walk1': 1.482, 'baron_cap-walk2': 1.464, 'baron_cap-stretch': 1.422, 'baron_cap-wash': 1.077, 'baron_cap-loaf': 1.336, 'baron_cap-play': 1.565, 'baron_cap-sleep': 1.361, 'baron_cap-sad': 1.054, 'baron_crown-walk1': 1.428, 'baron_crown-walk2': 1.467, 'baron_crown-stretch': 1.367, 'baron_crown-wash': 1.095, 'baron_crown-loaf': 1.279, 'baron_crown-play': 1.636, 'baron_crown-sleep': 1.361, 'baron_crown-sad': 1.054, 'baron_tophat-walk1': 1.488, 'baron_tophat-walk2': 1.465, 'baron_tophat-stretch': 1.424, 'baron_tophat-wash': 1.078, 'baron_tophat-loaf': 1.337, 'baron_tophat-play': 1.562, 'baron_tophat-sleep': 1.361, 'baron_tophat-sad': 1.054, 'baron_xmas-walk1': 1.442, 'baron_xmas-walk2': 1.512, 'baron_xmas-stretch': 1.397, 'baron_xmas-wash': 1.076, 'baron_xmas-loaf': 1.295, 'baron_xmas-play': 1.607, 'baron_xmas-sleep': 1.361, 'baron_xmas-sad': 1.054},
+    berry: {sit: 0.977, sad: 1.024, sleep: 1.456, walk1: 1.47, walk2: 1.512, stretch: 1.629, wash: 1.019, loaf: 1.54, play: 1.61, berry_cape: 0.987, 'berry_cape-sad': 1.019, 'berry_cape-sleep': 1.433, 'berry_cape-walk1': 1.466, 'berry_cape-walk2': 1.522, 'berry_cape-stretch': 1.647, 'berry_cape-wash': 1.038, 'berry_cape-loaf': 1.545, 'berry_cape-play': 1.615, berry_crown: 0.987, 'berry_crown-sad': 1.024, 'berry_crown-sleep': 1.429, 'berry_crown-walk1': 1.475, 'berry_crown-walk2': 1.522, 'berry_crown-stretch': 1.638, 'berry_crown-wash': 1.033, 'berry_crown-loaf': 1.54, 'berry_crown-play': 1.605, berry_straw: 0.987, 'berry_straw-sad': 1.019, 'berry_straw-sleep': 1.508, 'berry_straw-walk1': 1.484, 'berry_straw-walk2': 1.531, 'berry_straw-stretch': 1.629, 'berry_straw-wash': 1.028, 'berry_straw-loaf': 1.554, 'berry_straw-play': 1.666, berry_wreath: 0.996, 'berry_wreath-sad': 1.033, 'berry_wreath-sleep': 1.461, 'berry_wreath-walk1': 1.466, 'berry_wreath-walk2': 1.517, 'berry_wreath-stretch': 1.624, 'berry_wreath-wash': 1.038, 'berry_wreath-loaf': 1.55, 'berry_wreath-play': 1.605, berry_xmas: 0.987, 'berry_xmas-sad': 1.014, 'berry_xmas-sleep': 1.429, 'berry_xmas-walk1': 1.461, 'berry_xmas-walk2': 1.522, 'berry_xmas-stretch': 1.633, 'berry_xmas-wash': 1.042, 'berry_xmas-loaf': 1.54, 'berry_xmas-play': 1.61},
+    bumble: {walk1: 1.511, walk2: 1.481, stretch: 1.468, wash: 1.233, loaf: 1.333, play: 1.638, sit: 0.97, bumble_antennae: 0.97, bumble_bow: 0.975, bumble_crown: 0.995, bumble_xmas: 0.975, sad: 0.995, sleep: 1.318, 'bumble_antennae-walk1': 1.51, 'bumble_antennae-walk2': 1.482, 'bumble_antennae-stretch': 1.468, 'bumble_antennae-wash': 1.227, 'bumble_antennae-loaf': 1.334, 'bumble_antennae-play': 1.632, 'bumble_antennae-sleep': 1.342, 'bumble_antennae-sad': 0.995, 'bumble_bow-walk1': 1.511, 'bumble_bow-walk2': 1.555, 'bumble_bow-stretch': 1.411, 'bumble_bow-wash': 1.184, 'bumble_bow-loaf': 1.279, 'bumble_bow-play': 1.645, 'bumble_bow-sleep': 1.342, 'bumble_bow-sad': 1, 'bumble_crown-walk1': 1.51, 'bumble_crown-walk2': 1.519, 'bumble_crown-stretch': 1.468, 'bumble_crown-wash': 1.224, 'bumble_crown-loaf': 1.374, 'bumble_crown-play': 1.637, 'bumble_crown-sleep': 1.342, 'bumble_crown-sad': 1.021, 'bumble_xmas-walk1': 1.506, 'bumble_xmas-walk2': 1.478, 'bumble_xmas-stretch': 1.469, 'bumble_xmas-wash': 1.233, 'bumble_xmas-loaf': 1.336, 'bumble_xmas-play': 1.634, 'bumble_xmas-sleep': 1.342, 'bumble_xmas-sad': 1},
+    cloud: {walk1: 1.458, walk2: 1.516, stretch: 1.366, wash: 1.109, loaf: 1.444, play: 1.599, sit: 1.119, cloud_nightcap: 1.078, cloud_sakura: 1.069, cloud_tiara: 1.069, cloud_xmas: 1.057, sad: 1.107, sleep: 1.369, 'cloud_nightcap-walk1': 1.531, 'cloud_nightcap-walk2': 1.583, 'cloud_nightcap-stretch': 1.345, 'cloud_nightcap-wash': 1.102, 'cloud_nightcap-loaf': 1.387, 'cloud_nightcap-play': 1.599, 'cloud_nightcap-sleep': 1.395, 'cloud_nightcap-sad': 1.107, 'cloud_sakura-walk1': 1.47, 'cloud_sakura-walk2': 1.533, 'cloud_sakura-stretch': 1.358, 'cloud_sakura-wash': 1.109, 'cloud_sakura-loaf': 1.387, 'cloud_sakura-play': 1.553, 'cloud_sakura-sleep': 1.395, 'cloud_sakura-sad': 1.107, 'cloud_tiara-walk1': 1.452, 'cloud_tiara-walk2': 1.511, 'cloud_tiara-stretch': 1.401, 'cloud_tiara-wash': 1.115, 'cloud_tiara-loaf': 1.406, 'cloud_tiara-play': 1.599, 'cloud_tiara-sleep': 1.395, 'cloud_tiara-sad': 1.107, 'cloud_xmas-walk1': 1.455, 'cloud_xmas-walk2': 1.516, 'cloud_xmas-stretch': 1.405, 'cloud_xmas-wash': 1.114, 'cloud_xmas-loaf': 1.406, 'cloud_xmas-play': 1.599, 'cloud_xmas-sleep': 1.395, 'cloud_xmas-sad': 1.107},
+    clover: {sit: 0.833, sad: 0.875, sleep: 1.291, walk1: 1.319, walk2: 1.41, stretch: 1.511, wash: 0.948, loaf: 1.337, play: 1.497, clover_crown: 0.806, 'clover_crown-sad': 0.861, 'clover_crown-sleep': 1.282, 'clover_crown-walk1': 1.323, 'clover_crown-walk2': 1.415, 'clover_crown-stretch': 1.506, 'clover_crown-wash': 0.948, 'clover_crown-loaf': 1.328, 'clover_crown-play': 1.497, clover_straw: 0.875, 'clover_straw-sad': 0.897, 'clover_straw-sleep': 1.291, 'clover_straw-walk1': 1.342, 'clover_straw-walk2': 1.433, 'clover_straw-stretch': 1.516, 'clover_straw-wash': 0.962, 'clover_straw-loaf': 1.419, 'clover_straw-play': 1.497, clover_sweater: 0.815, 'clover_sweater-sad': 0.852, 'clover_sweater-sleep': 1.296, 'clover_sweater-walk1': 1.323, 'clover_sweater-walk2': 1.415, 'clover_sweater-stretch': 1.511, 'clover_sweater-wash': 0.925, 'clover_sweater-loaf': 1.342, 'clover_sweater-play': 1.484, clover_wreath: 0.829, 'clover_wreath-sad': 0.875, 'clover_wreath-sleep': 1.291, 'clover_wreath-walk1': 1.323, 'clover_wreath-walk2': 1.41, 'clover_wreath-stretch': 1.511, 'clover_wreath-wash': 0.948, 'clover_wreath-loaf': 1.346, 'clover_wreath-play': 1.497, clover_xmas: 0.833, 'clover_xmas-sad': 0.87, 'clover_xmas-sleep': 1.296, 'clover_xmas-walk1': 1.319, 'clover_xmas-walk2': 1.41, 'clover_xmas-stretch': 1.506, 'clover_xmas-wash': 0.943, 'clover_xmas-loaf': 1.342, 'clover_xmas-play': 1.497},
+    duos: {baron_muffin: {together: 1.792, sleep: 1.802, groom: 1.432, pile: 1.417, curl: 1.3, chin: 1.95}, minty_mochi: {together: 2.057, sleep: 1.891, groom: 1.521, pile: 1.648, curl: 1.3, chin: 1.95}, peach_zefir: {together: 1.932, sleep: 1.877, groom: 1.645, pile: 1.576, chin: 1.95}, stella_cloud: {together: 1.649, sleep: 1.568, groom: 1.569, pile: 1.669, curl: 1.3, chin: 1.95}, maple_muffin: {together: 1.29, sleep: 1.441, groom: 1.337, pile: 1.334, chin: 1.854}, miso_bumble: {together: 1.962, sleep: 1.958, groom: 1.525, pile: 1.608, curl: 1.3, chin: 1.95}, noir_yuzu: {together: 1.558, sleep: 1.535, groom: 1.489, pile: 1.716, curl: 1.3, chin: 1.95}, berry_stella: {together: 1.095, sleep: 1.31, groom: 1.225, pile: 1.189, chin: 1.761}, clover_bumble: {together: 1.2, sleep: 1.348, groom: 1.332, pile: 1.303, chin: 1.964}, hazel_minty: {together: 1.289, sleep: 1.384, groom: 1.409, pile: 1.136, chin: 2.001}, biscuit_mochi: {together: 1.232, sleep: 1.368, groom: 1.356, pile: 1.311, chin: 1.892}, poppy_cloud: {together: 1.219, sleep: 1.425, groom: 1.342, pile: 1.361, chin: 1.926}, pearl_clover: {together: 1.238, sleep: 1.47, groom: 1.338, pile: 1.216, chin: 1.902}},
+    pearl: {sit: 0.992, sad: 1.051, sleep: 1.629, walk1: 1.479, walk2: 1.57, stretch: 1.711, wash: 1.078, loaf: 1.574, play: 1.674, pearl_cape: 0.996, 'pearl_cape-sad': 1.051, 'pearl_cape-sleep': 1.629, 'pearl_cape-walk1': 1.47, 'pearl_cape-walk2': 1.565, 'pearl_cape-stretch': 1.711, 'pearl_cape-wash': 1.078, 'pearl_cape-loaf': 1.574, 'pearl_cape-play': 1.679, pearl_hood: 0.914, 'pearl_hood-sad': 1.033, 'pearl_hood-sleep': 1.633, 'pearl_hood-walk1': 1.483, 'pearl_hood-walk2': 1.579, 'pearl_hood-stretch': 1.715, 'pearl_hood-wash': 1.078, 'pearl_hood-loaf': 1.579, 'pearl_hood-play': 1.674, pearl_tiara: 0.955, 'pearl_tiara-sad': 1.051, 'pearl_tiara-sleep': 1.633, 'pearl_tiara-walk1': 1.465, 'pearl_tiara-walk2': 1.579, 'pearl_tiara-stretch': 1.715, 'pearl_tiara-wash': 1.074, 'pearl_tiara-loaf': 1.579, 'pearl_tiara-play': 1.679, pearl_xmas: 0.878, 'pearl_xmas-sad': 0.96, 'pearl_xmas-sleep': 1.579, 'pearl_xmas-walk1': 1.433, 'pearl_xmas-walk2': 1.561, 'pearl_xmas-stretch': 1.711, 'pearl_xmas-wash': 1.019, 'pearl_xmas-loaf': 1.561, 'pearl_xmas-play': 1.702},
+    poppy: {sit: 0.961, sad: 1.046, sleep: 1.42, walk1: 1.42, walk2: 1.486, stretch: 1.602, wash: 1.001, loaf: 1.437, play: 1.518, poppy_apron: 0.988, 'poppy_apron-sad': 1.064, 'poppy_apron-sleep': 1.433, 'poppy_apron-walk1': 1.437, 'poppy_apron-walk2': 1.495, 'poppy_apron-stretch': 1.611, 'poppy_apron-wash': 1.01, 'poppy_apron-loaf': 1.464, 'poppy_apron-play': 1.531, poppy_beret: 0.943, 'poppy_beret-sad': 1.024, 'poppy_beret-sleep': 1.433, 'poppy_beret-walk1': 1.424, 'poppy_beret-walk2': 1.486, 'poppy_beret-stretch': 1.611, 'poppy_beret-wash': 1.006, 'poppy_beret-loaf': 1.446, 'poppy_beret-play': 1.518, poppy_straw: 0.917, 'poppy_straw-sad': 1.064, 'poppy_straw-sleep': 1.486, 'poppy_straw-walk1': 1.433, 'poppy_straw-walk2': 1.513, 'poppy_straw-stretch': 1.602, 'poppy_straw-wash': 0.992, 'poppy_straw-loaf': 1.451, 'poppy_straw-play': 1.611, poppy_xmas: 0.912, 'poppy_xmas-sad': 1.037, 'poppy_xmas-sleep': 1.433, 'poppy_xmas-walk1': 1.42, 'poppy_xmas-walk2': 1.495, 'poppy_xmas-stretch': 1.611, 'poppy_xmas-wash': 0.997, 'poppy_xmas-loaf': 1.446, 'poppy_xmas-play': 1.518},
+    biscuit: {sit: 0.963, sad: 1.001, sleep: 1.486, walk1: 1.405, walk2: 1.424, stretch: 1.523, wash: 0.987, loaf: 1.419, play: 1.538, biscuit_chef: 0.892, 'biscuit_chef-sad': 0.902, 'biscuit_chef-sleep': 1.495, 'biscuit_chef-walk1': 1.376, 'biscuit_chef-walk2': 1.419, 'biscuit_chef-stretch': 1.528, 'biscuit_chef-wash': 0.978, 'biscuit_chef-loaf': 1.391, 'biscuit_chef-play': 1.542, biscuit_crown: 0.94, 'biscuit_crown-sad': 0.978, 'biscuit_crown-sleep': 1.49, 'biscuit_crown-walk1': 1.41, 'biscuit_crown-walk2': 1.419, 'biscuit_crown-stretch': 1.528, 'biscuit_crown-wash': 0.978, 'biscuit_crown-loaf': 1.41, 'biscuit_crown-play': 1.542, biscuit_vest: 0.959, 'biscuit_vest-sad': 1.001, 'biscuit_vest-sleep': 1.486, 'biscuit_vest-walk1': 1.405, 'biscuit_vest-walk2': 1.424, 'biscuit_vest-stretch': 1.523, 'biscuit_vest-wash': 0.982, 'biscuit_vest-loaf': 1.419, 'biscuit_vest-play': 1.538, biscuit_xmas: 0.963, 'biscuit_xmas-sad': 0.963, 'biscuit_xmas-sleep': 1.457, 'biscuit_xmas-walk1': 1.41, 'biscuit_xmas-walk2': 1.433, 'biscuit_xmas-stretch': 1.533, 'biscuit_xmas-wash': 0.982, 'biscuit_xmas-loaf': 1.419, 'biscuit_xmas-play': 1.533},
+    hazel: {sit: 1.008, sad: 1.008, sleep: 1.451, walk1: 1.474, walk2: 1.501, stretch: 1.528, wash: 1.031, loaf: 1.42, play: 1.551, hazel_acorn: 1.013, 'hazel_acorn-sad': 1.022, 'hazel_acorn-sleep': 1.451, 'hazel_acorn-walk1': 1.478, 'hazel_acorn-walk2': 1.505, 'hazel_acorn-stretch': 1.533, 'hazel_acorn-wash': 1.04, 'hazel_acorn-loaf': 1.424, 'hazel_acorn-play': 1.555, hazel_basket: 0.995, 'hazel_basket-sad': 1.09, 'hazel_basket-sleep': 1.487, 'hazel_basket-walk1': 1.519, 'hazel_basket-walk2': 1.524, 'hazel_basket-stretch': 1.533, 'hazel_basket-wash': 1.044, 'hazel_basket-loaf': 1.469, 'hazel_basket-play': 1.627, hazel_bow: 1.013, 'hazel_bow-sad': 1.008, 'hazel_bow-sleep': 1.456, 'hazel_bow-walk1': 1.478, 'hazel_bow-walk2': 1.501, 'hazel_bow-stretch': 1.533, 'hazel_bow-wash': 1.035, 'hazel_bow-loaf': 1.42, 'hazel_bow-play': 1.551, hazel_xmas: 1.008, 'hazel_xmas-sad': 1.04, 'hazel_xmas-sleep': 1.447, 'hazel_xmas-walk1': 1.478, 'hazel_xmas-walk2': 1.505, 'hazel_xmas-stretch': 1.528, 'hazel_xmas-wash': 1.026, 'hazel_xmas-loaf': 1.42, 'hazel_xmas-play': 1.555},
+    maple: {sit: 1.032, sad: 1.055, sleep: 1.473, walk1: 1.455, walk2: 1.491, stretch: 1.736, wash: 1.064, loaf: 1.486, play: 1.642, maple_crown: 1.028, 'maple_crown-sad': 1.059, 'maple_crown-sleep': 1.473, 'maple_crown-walk1': 1.451, 'maple_crown-walk2': 1.486, 'maple_crown-stretch': 1.736, 'maple_crown-wash': 1.059, 'maple_crown-loaf': 1.486, 'maple_crown-play': 1.642, maple_straw: 1.081, 'maple_straw-sad': 1.095, 'maple_straw-sleep': 1.571, 'maple_straw-walk1': 1.455, 'maple_straw-walk2': 1.473, 'maple_straw-stretch': 1.74, 'maple_straw-wash': 1.073, 'maple_straw-loaf': 1.526, 'maple_straw-play': 1.749, maple_sweater: 1.037, 'maple_sweater-sad': 1.046, 'maple_sweater-sleep': 1.464, 'maple_sweater-walk1': 1.446, 'maple_sweater-walk2': 1.482, 'maple_sweater-stretch': 1.731, 'maple_sweater-wash': 1.05, 'maple_sweater-loaf': 1.478, 'maple_sweater-play': 1.647, maple_wreath: 1.019, 'maple_wreath-sad': 1.059, 'maple_wreath-sleep': 1.518, 'maple_wreath-walk1': 1.455, 'maple_wreath-walk2': 1.482, 'maple_wreath-stretch': 1.745, 'maple_wreath-wash': 1.05, 'maple_wreath-loaf': 1.473, 'maple_wreath-play': 1.669, maple_xmas: 1.046, 'maple_xmas-sad': 1.046, 'maple_xmas-sleep': 1.486, 'maple_xmas-walk1': 1.451, 'maple_xmas-walk2': 1.491, 'maple_xmas-stretch': 1.745, 'maple_xmas-wash': 1.064, 'maple_xmas-loaf': 1.486, 'maple_xmas-play': 1.656},
+    minty: {walk1: 1.552, walk2: 1.587, stretch: 1.415, wash: 1.174, loaf: 1.357, play: 1.56, sit: 1.057, minty_berry: 1.082, minty_bow: 1.057, minty_sunflower: 1.073, minty_xmas: 1.057, sad: 1.053, sleep: 1.36, 'minty_berry-walk1': 1.527, 'minty_berry-walk2': 1.56, 'minty_berry-stretch': 1.391, 'minty_berry-wash': 1.176, 'minty_berry-loaf': 1.363, 'minty_berry-play': 1.56, 'minty_berry-sleep': 1.385, 'minty_berry-sad': 1.078, 'minty_bow-walk1': 1.545, 'minty_bow-walk2': 1.583, 'minty_bow-stretch': 1.416, 'minty_bow-wash': 1.174, 'minty_bow-loaf': 1.357, 'minty_bow-play': 1.559, 'minty_bow-sleep': 1.385, 'minty_bow-sad': 1.053, 'minty_sunflower-walk1': 1.542, 'minty_sunflower-walk2': 1.575, 'minty_sunflower-stretch': 1.4, 'minty_sunflower-wash': 1.184, 'minty_sunflower-loaf': 1.363, 'minty_sunflower-play': 1.56, 'minty_sunflower-sleep': 1.385, 'minty_sunflower-sad': 1.069, 'minty_xmas-walk1': 1.49, 'minty_xmas-walk2': 1.617, 'minty_xmas-stretch': 1.415, 'minty_xmas-wash': 1.127, 'minty_xmas-loaf': 1.303, 'minty_xmas-play': 1.638, 'minty_xmas-sleep': 1.385, 'minty_xmas-sad': 1.053},
+    miso: {walk1: 1.449, walk2: 1.466, stretch: 1.4, wash: 1.068, loaf: 1.275, play: 1.47, sit: 1.024, miso_bow: 1.037, miso_lily: 1.045, miso_straw: 1.069, miso_xmas: 1.049, sad: 1.049, sleep: 1.292, 'miso_bow-walk1': 1.449, 'miso_bow-walk2': 1.449, 'miso_bow-stretch': 1.344, 'miso_bow-wash': 1.077, 'miso_bow-loaf': 1.224, 'miso_bow-play': 1.518, 'miso_bow-sleep': 1.316, 'miso_bow-sad': 1.062, 'miso_lily-walk1': 1.449, 'miso_lily-walk2': 1.445, 'miso_lily-stretch': 1.405, 'miso_lily-wash': 1.063, 'miso_lily-loaf': 1.281, 'miso_lily-play': 1.463, 'miso_lily-sleep': 1.316, 'miso_lily-sad': 1.071, 'miso_straw-walk1': 1.449, 'miso_straw-walk2': 1.476, 'miso_straw-stretch': 1.354, 'miso_straw-wash': 1.085, 'miso_straw-loaf': 1.263, 'miso_straw-play': 1.454, 'miso_straw-sleep': 1.316, 'miso_straw-sad': 1.095, 'miso_xmas-walk1': 1.448, 'miso_xmas-walk2': 1.466, 'miso_xmas-stretch': 1.404, 'miso_xmas-wash': 1.068, 'miso_xmas-loaf': 1.276, 'miso_xmas-play': 1.466, 'miso_xmas-sleep': 1.316, 'miso_xmas-sad': 1.075},
+    mochi: {walk1: 1.481, walk2: 1.521, stretch: 1.468, wash: 1.146, loaf: 1.362, play: 1.649, sit: 1.033, mochi_bow: 1.037, mochi_hydrangea: 1.033, mochi_tiara: 1.037, mochi_xmas: 1.033, sad: 1.037, sleep: 1.264, 'mochi_bow-walk1': 1.538, 'mochi_bow-walk2': 1.548, 'mochi_bow-stretch': 1.451, 'mochi_bow-wash': 1.112, 'mochi_bow-loaf': 1.35, 'mochi_bow-play': 1.649, 'mochi_bow-sleep': 1.287, 'mochi_bow-sad': 1.041, 'mochi_hydrangea-walk1': 1.486, 'mochi_hydrangea-walk2': 1.521, 'mochi_hydrangea-stretch': 1.409, 'mochi_hydrangea-wash': 1.1, 'mochi_hydrangea-loaf': 1.317, 'mochi_hydrangea-play': 1.664, 'mochi_hydrangea-sleep': 1.287, 'mochi_hydrangea-sad': 1.037, 'mochi_tiara-walk1': 1.481, 'mochi_tiara-walk2': 1.524, 'mochi_tiara-stretch': 1.467, 'mochi_tiara-wash': 1.148, 'mochi_tiara-loaf': 1.36, 'mochi_tiara-play': 1.648, 'mochi_tiara-sleep': 1.287, 'mochi_tiara-sad': 1.041, 'mochi_xmas-walk1': 1.481, 'mochi_xmas-walk2': 1.524, 'mochi_xmas-stretch': 1.467, 'mochi_xmas-wash': 1.143, 'mochi_xmas-loaf': 1.364, 'mochi_xmas-play': 1.647, 'mochi_xmas-sleep': 1.287, 'mochi_xmas-sad': 1.037},
+    muffin: {walk1: 1.512, walk2: 1.53, stretch: 1.446, wash: 1.134, loaf: 1.362, play: 1.705, sit: 1.072, muffin_chef: 1.068, muffin_straw: 1.111, muffin_tulip: 1.072, muffin_xmas: 1.072, sad: 1.068, sleep: 1.355, 'muffin_chef-walk1': 1.505, 'muffin_chef-walk2': 1.536, 'muffin_chef-stretch': 1.446, 'muffin_chef-wash': 1.11, 'muffin_chef-loaf': 1.355, 'muffin_chef-play': 1.713, 'muffin_chef-sleep': 1.381, 'muffin_chef-sad': 1.068, 'muffin_straw-walk1': 1.501, 'muffin_straw-walk2': 1.524, 'muffin_straw-stretch': 1.396, 'muffin_straw-wash': 1.134, 'muffin_straw-loaf': 1.392, 'muffin_straw-play': 1.731, 'muffin_straw-sleep': 1.381, 'muffin_straw-sad': 1.107, 'muffin_tulip-walk1': 1.54, 'muffin_tulip-walk2': 1.509, 'muffin_tulip-stretch': 1.518, 'muffin_tulip-wash': 1.089, 'muffin_tulip-loaf': 1.318, 'muffin_tulip-play': 1.705, 'muffin_tulip-sleep': 1.381, 'muffin_tulip-sad': 1.068, 'muffin_xmas-walk1': 1.512, 'muffin_xmas-walk2': 1.559, 'muffin_xmas-stretch': 1.491, 'muffin_xmas-wash': 1.089, 'muffin_xmas-loaf': 1.307, 'muffin_xmas-play': 1.695, 'muffin_xmas-sleep': 1.381, 'muffin_xmas-sad': 1.068},
+    noir: {walk1: 1.458, walk2: 1.458, stretch: 1.399, wash: 1.089, loaf: 1.262, play: 1.607, sit: 1.048, noir_badge: 1.048, noir_beret: 1.048, noir_deerstalker: 1.048, noir_xmas: 1.048, sad: 1.048, sleep: 1.319, 'noir_beret-walk1': 1.459, 'noir_beret-walk2': 1.454, 'noir_beret-stretch': 1.399, 'noir_beret-wash': 1.092, 'noir_beret-loaf': 1.258, 'noir_beret-play': 1.605, 'noir_beret-sleep': 1.343, 'noir_beret-sad': 1.048, 'noir_xmas-walk1': 1.459, 'noir_xmas-walk2': 1.459, 'noir_xmas-stretch': 1.399, 'noir_xmas-wash': 1.087, 'noir_xmas-loaf': 1.258, 'noir_xmas-play': 1.606, 'noir_xmas-sleep': 1.343, 'noir_xmas-sad': 1.048, 'noir_badge-walk1': 1.452, 'noir_badge-walk2': 1.487, 'noir_badge-stretch': 1.367, 'noir_badge-wash': 1.143, 'noir_badge-loaf': 1.262, 'noir_badge-play': 1.543, 'noir_badge-sleep': 1.343, 'noir_badge-sad': 1.048, 'noir_deerstalker-walk1': 1.458, 'noir_deerstalker-walk2': 1.458, 'noir_deerstalker-stretch': 1.399, 'noir_deerstalker-wash': 1.086, 'noir_deerstalker-loaf': 1.262, 'noir_deerstalker-play': 1.605, 'noir_deerstalker-sleep': 1.343, 'noir_deerstalker-sad': 1.048},
+    peach: {'peach_ny_sweater-walk1': 1.629, 'peach_ny_sweater-walk2': 1.614, 'peach_ny_sweater-stretch': 1.447, 'peach_ny_sweater-wash': 1.241, 'peach_ny_sweater-loaf': 1.378, 'peach_ny_sweater-play': 1.59, 'peach_ny_sweater-sleep': 1.409, 'peach_ny_sweater-sad': 1.134, peach_ny_sweater: 1.073, walk1: 1.551, walk2: 1.537, stretch: 1.49, wash: 1.241, loaf: 1.393, play: 1.611, sit: 1.082, peach_bow: 1.143, peach_starfish: 1.139, peach_wreath: 1.152, peach_xmas: 1.134, sad: 1.134, sleep: 1.383, 'peach_bow-walk1': 1.547, 'peach_bow-walk2': 1.537, 'peach_bow-stretch': 1.49, 'peach_bow-wash': 1.245, 'peach_bow-loaf': 1.399, 'peach_bow-play': 1.594, 'peach_bow-sleep': 1.409, 'peach_bow-sad': 1.198, 'peach_starfish-walk1': 1.542, 'peach_starfish-walk2': 1.532, 'peach_starfish-stretch': 1.489, 'peach_starfish-wash': 1.241, 'peach_starfish-loaf': 1.394, 'peach_starfish-play': 1.64, 'peach_starfish-sleep': 1.409, 'peach_starfish-sad': 1.194, 'peach_wreath-walk1': 1.542, 'peach_wreath-walk2': 1.537, 'peach_wreath-stretch': 1.486, 'peach_wreath-wash': 1.241, 'peach_wreath-loaf': 1.395, 'peach_wreath-play': 1.622, 'peach_wreath-sleep': 1.409, 'peach_wreath-sad': 1.207, 'peach_xmas-walk1': 1.547, 'peach_xmas-walk2': 1.533, 'peach_xmas-stretch': 1.49, 'peach_xmas-wash': 1.241, 'peach_xmas-loaf': 1.399, 'peach_xmas-play': 1.589, 'peach_xmas-sleep': 1.409, 'peach_xmas-sad': 1.188},
+    stella: {walk1: 1.47, walk2: 1.491, stretch: 1.374, wash: 1.035, loaf: 1.34, play: 1.567, sit: 0.981, stella_bow: 0.946, stella_crystal: 0.942, stella_moon: 0.977, stella_xmas: 0.942, sad: 0.996, sleep: 1.244, 'stella_moon-walk1': 1.47, 'stella_moon-walk2': 1.455, 'stella_moon-stretch': 1.37, 'stella_moon-wash': 1.047, 'stella_moon-loaf': 1.287, 'stella_moon-play': 1.591, 'stella_moon-sleep': 1.267, 'stella_moon-sad': 0.996, 'stella_xmas-walk1': 1.42, 'stella_xmas-walk2': 1.444, 'stella_xmas-stretch': 1.434, 'stella_xmas-wash': 1.066, 'stella_xmas-loaf': 1.329, 'stella_xmas-play': 1.567, 'stella_xmas-sleep': 1.267, 'stella_xmas-sad': 0.996, 'stella_bow-walk1': 1.42, 'stella_bow-walk2': 1.448, 'stella_bow-stretch': 1.434, 'stella_bow-wash': 1.06, 'stella_bow-loaf': 1.329, 'stella_bow-play': 1.567, 'stella_bow-sleep': 1.267, 'stella_bow-sad': 0.996, 'stella_crystal-walk1': 1.42, 'stella_crystal-walk2': 1.449, 'stella_crystal-stretch': 1.435, 'stella_crystal-wash': 1.061, 'stella_crystal-loaf': 1.33, 'stella_crystal-play': 1.567, 'stella_crystal-sleep': 1.267, 'stella_crystal-sad': 0.996},
+    yuzu: {walk1: 1.507, walk2: 1.511, stretch: 1.489, wash: 1.129, loaf: 1.169, play: 1.568, sit: 1.003, yuzu_beret: 0.998, yuzu_crown: 1.003, yuzu_halo: 0.994, yuzu_xmas: 1.003, sad: 1.011, sleep: 1.318, 'yuzu_beret-walk1': 1.507, 'yuzu_beret-walk2': 1.571, 'yuzu_beret-stretch': 1.429, 'yuzu_beret-wash': 1.1, 'yuzu_beret-loaf': 1.122, 'yuzu_beret-play': 1.646, 'yuzu_beret-sleep': 1.342, 'yuzu_beret-sad': 1.011, 'yuzu_crown-walk1': 1.507, 'yuzu_crown-walk2': 1.517, 'yuzu_crown-stretch': 1.429, 'yuzu_crown-wash': 1.084, 'yuzu_crown-loaf': 1.168, 'yuzu_crown-play': 1.646, 'yuzu_crown-sleep': 1.342, 'yuzu_crown-sad': 1.011, 'yuzu_halo-walk1': 1.507, 'yuzu_halo-walk2': 1.511, 'yuzu_halo-stretch': 1.492, 'yuzu_halo-wash': 1.107, 'yuzu_halo-loaf': 1.183, 'yuzu_halo-play': 1.568, 'yuzu_halo-sleep': 1.342, 'yuzu_halo-sad': 1.011, 'yuzu_xmas-walk1': 1.493, 'yuzu_xmas-walk2': 1.498, 'yuzu_xmas-stretch': 1.484, 'yuzu_xmas-wash': 1.129, 'yuzu_xmas-loaf': 1.172, 'yuzu_xmas-play': 1.577, 'yuzu_xmas-sleep': 1.342, 'yuzu_xmas-sad': 1.011},
+    zefir: {'zefir_ny_coat-walk1': 1.454, 'zefir_ny_coat-walk2': 1.445, 'zefir_ny_coat-stretch': 1.39, 'zefir_ny_coat-wash': 1.126, 'zefir_ny_coat-loaf': 1.327, 'zefir_ny_coat-play': 1.526, 'zefir_ny_coat-sleep': 1.384, 'zefir_ny_coat-sad': 1.137, zefir_ny_coat: 1.128, walk1: 1.454, walk2: 1.45, stretch: 1.399, wash: 1.122, loaf: 1.324, play: 1.534, sit: 1.095, zefir_crown: 1.095, zefir_pearls: 1.095, zefir_peony: 1.1, zefir_xmas: 1.104, sad: 1.104, sleep: 1.359, 'zefir_crown-walk1': 1.47, 'zefir_crown-walk2': 1.45, 'zefir_crown-stretch': 1.379, 'zefir_crown-wash': 1.12, 'zefir_crown-loaf': 1.296, 'zefir_crown-play': 1.577, 'zefir_crown-sleep': 1.384, 'zefir_crown-sad': 1.104, 'zefir_pearls-walk1': 1.453, 'zefir_pearls-walk2': 1.449, 'zefir_pearls-stretch': 1.399, 'zefir_pearls-wash': 1.126, 'zefir_pearls-loaf': 1.326, 'zefir_pearls-play': 1.531, 'zefir_pearls-sleep': 1.384, 'zefir_pearls-sad': 1.104, 'zefir_peony-walk1': 1.455, 'zefir_peony-walk2': 1.447, 'zefir_peony-stretch': 1.397, 'zefir_peony-wash': 1.128, 'zefir_peony-loaf': 1.324, 'zefir_peony-play': 1.528, 'zefir_peony-sleep': 1.384, 'zefir_peony-sad': 1.109, 'zefir_xmas-walk1': 1.454, 'zefir_xmas-walk2': 1.444, 'zefir_xmas-stretch': 1.399, 'zefir_xmas-wash': 1.127, 'zefir_xmas-loaf': 1.323, 'zefir_xmas-play': 1.531, 'zefir_xmas-sleep': 1.384, 'zefir_xmas-sad': 1.113}
   };
 
   function getCatDisplayImg(cat, accId, opts = {}) {
@@ -1998,7 +1976,7 @@
       { left: '68.5%', bottom: '11.0%', width: '7.0%' },
       { left: '54.5%', bottom: '11.0%', width: '7.0%' },
       { left: '41.5%', bottom: '11.0%', width: '7.0%' },
-      { left: '28.5%', bottom: '11.5%', width: '7.0%' }
+      { left: '80.0%', bottom: '11.0%', width: '7.0%' }
     ],
     cafe: [
       { left: '15.0%', bottom: '12.5%', width: '7.4%' },
@@ -2163,6 +2141,7 @@
       chestTier: 'wood',
       img: './assets/dish-soup.png?v=162',
       ingredients: { tomato: 2 },
+      altIngredients: { tomato: 1, cream: 1 },
       cookSec: 35 * 60,
       sellCoins: 96,
       xp: 34,
@@ -2219,6 +2198,7 @@
       chestTier: 'wood',
       img: './assets/dish-peonyjam.png?v=162',
       ingredients: { peony: 1, tulip: 1 },
+      altIngredients: { peony: 2 },
       cookSec: 32 * 60,
       sellCoins: 112,
       xp: 40,
@@ -2247,6 +2227,7 @@
       chestTier: 'floral',
       img: './assets/dish-lotuspudding.png?v=162',
       ingredients: { lotus: 1, hydrangea: 1 },
+      altIngredients: { lotus: 1, milk: 1 },
       cookSec: 38 * 60,
       sellCoins: 168,
       xp: 58,
@@ -2521,6 +2502,7 @@
       chestTier: 'sun',
       img: './assets/dish-artichokebake.png?v=214',
       ingredients: { artichoke: 1, lemon: 1 },
+      altIngredients: { artichoke: 2 },
       cookSec: 38 * 60,
       sellCoins: 380,
       xp: 118,
@@ -2583,6 +2565,98 @@
       sellCoins: 112,
       xp: 32,
       desc: 'Пышный золотистый омлет на свежем молоке со спелыми помидорами из оранжереи.'
+    },
+    blueCheesecake: {
+      id: 'blueCheesecake',
+      name: 'Голубой чизкейк',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #eef6ff, #b9d3ee 62%, #7ea3cc 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-bluecheesecake.webp?v=265',
+      ingredients: { forgetMeNot: 1, milk: 1, egg: 1 },
+      altIngredients: { hydrangea: 1, milk: 1, egg: 1 },
+      cookSec: 36 * 60,
+      sellCoins: 168,
+      xp: 56,
+      desc: 'Нежный чизкейк цвета утреннего неба, сверху незабудки.'
+    },
+    flowerPancakes: {
+      id: 'flowerPancakes',
+      name: 'Блинчики с цветочным кремом',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff0e4, #f3c6b4 62%, #d99a86 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-flowerpancakes.webp?v=265',
+      ingredients: { cosmos: 1, milk: 1, egg: 1 },
+      altIngredients: { tulip: 1, milk: 1, egg: 1 },
+      cookSec: 30 * 60,
+      sellCoins: 150,
+      xp: 50,
+      desc: 'Стопка тонких блинчиков с кремом и розовыми лепестками.'
+    },
+    honeyFlowerTea: {
+      id: 'honeyFlowerTea',
+      name: 'Медовый цветочный чай',
+      station: 'kettle',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff3c4, #f0c867 62%, #c8943a 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-honeyflowertea.webp?v=265',
+      ingredients: { freesia: 2 },
+      altIngredients: { lilyValley: 2 },
+      cookSec: 26 * 60,
+      sellCoins: 142,
+      xp: 48,
+      desc: 'Золотистый чай, который пахнет мёдом и садом.'
+    },
+    petalZefir: {
+      id: 'petalZefir',
+      name: 'Цветочный зефир',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff0e0, #f8c7a2 62%, #e09a72 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-petalzefir.webp?v=265',
+      ingredients: { ranunculus: 1, egg: 2 },
+      altIngredients: { camellia: 1, egg: 2 },
+      extraIngredients: { moonOrchid: 1, egg: 2 },
+      cookSec: 34 * 60,
+      sellCoins: 160,
+      xp: 54,
+      desc: 'Воздушные абрикосовые розочки из зефира.'
+    },
+    pinkCupcakes: {
+      id: 'pinkCupcakes',
+      name: 'Розовые капкейки',
+      station: 'oven',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #ffeaf0, #f6b9c9 62%, #dc879f 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-pinkcupcakes.webp?v=265',
+      ingredients: { sweetPea: 1, milk: 1, egg: 1 },
+      altIngredients: { rainbowRose: 1, milk: 1, egg: 1 },
+      cookSec: 36 * 60,
+      sellCoins: 172,
+      xp: 58,
+      desc: 'Три капкейка с кудрявым кремом, как бутоны душистого горошка.'
+    },
+    berryPannacotta: {
+      id: 'berryPannacotta',
+      name: 'Ягодная панна-котта',
+      station: 'pot',
+      liquidColor: 'radial-gradient(circle at 38% 34%, #fff4ee, #f4b6a6 62%, #d8796b 100%)',
+      forCats: false,
+      chestTier: 'floral',
+      img: './assets/dish-berrypannacotta.webp?v=265',
+      ingredients: { anemone: 1, milk: 2 },
+      altIngredients: { blueberry: 1, milk: 2 },
+      extraIngredients: { wildBlueberry: 1, milk: 2 },
+      cookSec: 32 * 60,
+      sellCoins: 164,
+      xp: 55,
+      desc: 'Сливочный десерт с коралловым соусом и ягодами.'
     },
     // === Starter Cat Treats (forCats: true, scale hearts by difficulty!) ===
     catMilkPudding: {
@@ -2656,6 +2730,7 @@
       season: ['summer', 'spring'],
       img: './assets/dish-shrimppasta.png?v=247',
       ingredients: { shrimp: 1, cream: 1, lemon: 1 },
+      altIngredients: { shrimp: 1, tomato: 1, egg: 1 },
       cookSec: 38 * 60,
       sellCoins: 245,
       xp: 70,
@@ -3167,6 +3242,10 @@
       recipeMastery: {},
       masterpieceDishes: {},
       chestQuizStats: {},
+      chessPuzzleStats: {},
+      chestsSinceSuper: 0,
+      chessGame: null,
+      chessArchive: [],
       weeklyGoals: null,
       dailyTasks: null,
       merchantPurchases: {},
@@ -3538,7 +3617,7 @@
       return;
     }
     if (Math.floor(state.coins) < price) {
-      showToast(`Нужно ${price.toLocaleString('ru-RU')} 🪙 — копи монетки в Кафешке и за урожай!`);
+      showToast(`Нужно ${price.toLocaleString('ru-RU')} 🪙 — копи монетки в Кафешке!`);
       return;
     }
     state.coins -= price;
@@ -4332,6 +4411,7 @@
       localStorage.setItem(SAVE_KEY, JSON.stringify(cloudState));
     } catch {}
     state = loadState();
+    giveFirstDishes();
     if (!cloudState.v108DishBoostApplied && state.v108DishBoostApplied) {
       try {
         localStorage.setItem(SAVE_KEY, JSON.stringify(state));
@@ -4987,7 +5067,7 @@
           <div class="levelup-reward-thumb"><img src="${cDef.img}" alt="${escapeHtml(cDef.name)}" /></div>
           <div class="levelup-reward-meta">
             <div class="levelup-reward-title">${escapeHtml(cDef.name)}${qty > 1 ? ` ×${qty}` : ''}</div>
-            <div class="levelup-reward-sub">Лежит в «Сундуках» внизу. Ответь верно на учебную карточку, и замок откроется. Внутри один приз, шанс на редкий — 30%.</div>
+            <div class="levelup-reward-sub">Лежит в «Сундуках» внизу. Реши шахматную задачу, и замок откроется. Внутри один приз, шанс на редкий — 30%.</div>
           </div>
         </div>
       `);
@@ -7153,12 +7233,12 @@
 
   // ===== v152: Balanced Gameplay Systems (Mastery, Shiny/Masterpiece, Dish of Day, Theme Days, Weekend Merchant, Weekly Goals, Spaced Repetition) =====
 
-  function getGreenhouseHarvestCoinMult() {
+  function getGreenhouseHarvestXpMult() {
     const activeGhProps = state.decor?.activeProps || [];
     return activeGhProps.includes('merchant_clock') ? 1.05 : 1.0;
   }
 
-  function getOgorodHarvestCoinMult() {
+  function getOgorodHarvestXpMult() {
     const activeOgProps = state.roomDecor?.ogorod?.activeProps || [];
     return activeOgProps.includes('merchant_sundial') ? 1.05 : 1.0;
   }
@@ -7318,7 +7398,7 @@
       price: 1900,
       img: './assets/merchant-decor-clock.png?v=152',
       roomLabel: '🌿 Оранжерея',
-      desc: 'Антикварные латунные часики на деревянной подставке с розовым бантом. Ставятся на полку оранжереи (+5% к монетам сбора урожая).'
+      desc: 'Антикварные латунные часики на деревянной подставке с розовым бантом. Ставятся на полку оранжереи (+5% к опыту за урожай).'
     },
     {
       id: 'ex_teapot',
@@ -7381,7 +7461,7 @@
       price: 1750,
       img: './assets/merchant-decor-sundial.png?v=196',
       roomLabel: '🥕 Огород',
-      desc: 'Изящные каменные солнечные часы с латунным циферблатом и вьющимся плющом для дорожки огорода (+5% к монетам за урожай с грядок).'
+      desc: 'Изящные каменные солнечные часы с латунным циферблатом и вьющимся плющом для дорожки огорода (+5% к опыту за урожай с грядок).'
     }
   ];
 
@@ -7504,6 +7584,7 @@
       if (state.currentZone === item.room) renderDecor(item.room);
     } else if (item.kind === 'plant') {
       if (!state.unlockedPlants.includes(item.targetId)) state.unlockedPlants.push(item.targetId);
+      giveFirstDish(item.targetId);
     } else if (item.kind === 'recipe') {
       if (!state.unlockedDishes.includes(item.targetId)) state.unlockedDishes.push(item.targetId);
     }
@@ -7990,11 +8071,12 @@
   // 6 rare pools × 5% each (= 30%): seed, cat, decor/wear, recipe/cat-treat, guest/market-item, melody
   // + 70% honest standard treasure table!
   const CHEST_POOL_PROB = 0.05;
+  const CHEST_SUPER_EVERY = 20;
   const CHEST_MAIN_PRIZE_PROB = 0.30;
   const CHEST_TREASURE_TABLE = [
     // Temporary 30-min buffs (9.000%)
     { id: 'boost_growth',   weight: 4.500, icon: '🌱', label: 'Темп ×2 на 30 мин!',           boostMin: 30, desc: 'Все растения, грядки, плита и гости ускоряются в 2 раза на полчаса!' },
-    { id: 'boost_coins',    weight: 4.500, icon: '🪙', label: 'Удвоенные монетки ×2 на 30 мин!',        coinBuffPct: 1.0, coinBuffMin: 30, desc: 'Все монетки с урожая, кафе и поглаживаний удваиваются на 30 минут!' },
+    { id: 'boost_coins',    weight: 4.500, icon: '🪙', label: 'Удвоенные монетки ×2 на 30 мин!',        coinBuffPct: 1.0, coinBuffMin: 30, desc: 'Все монетки из кафе и за поглаживания удваиваются на 30 минут!' },
     // Coins & Sunlight tiers (38.000%)
     { id: 'coins_50',       weight: 9.500, icon: '🪙', label: 'Кошелёк на 50 монет!',                  coins: 50 },
     { id: 'sun_15',         weight: 9.500, icon: '☀️', label: 'Пучок 15 солнышек!',                    sun: 15 },
@@ -8033,6 +8115,11 @@
     return { kind: 'treasure', loot: { ...CHEST_TREASURE_TABLE[0] } };
   }
 
+  // How many chests are left until the super prize, the next one included
+  function getChestsToSuper() {
+    return CHEST_SUPER_EVERY - (Math.max(0, Math.floor(Number(state.chestsSinceSuper) || 0)) % CHEST_SUPER_EVERY);
+  }
+
   // Unified Magic Chest Picker: 6 pools × 5% = 30%, empty pool falls back to honest 70% treasure table
   function pickChestReward() {
     const seasonOf = (x) => x.season || x.item?.season || null;
@@ -8042,6 +8129,25 @@
       if (!matched.length) return null;
       return pickWeighted(matched, (x) => getSeasonalWeight(seasonOf(x)) * (TIER_WEIGHTS[tierOf(x)] || 1.0));
     };
+
+    // Every 20th chest: something new for sure, never coins or water
+    if (getChestsToSuper() === 1) {
+      const isNewDish = (d) => !d.merchantOnly && !d.starter && !(state.unlockedDishes || []).includes(d.id) && isRecipeUnlocked(d);
+      const prizes = [
+        ['seed', Object.values(PLANTS), (p) => !p.merchantOnly && p.unlockType !== 'starter' && !isPlantUnlocked(p.id)],
+        ['cat', Object.values(CATS), (c) => !isCatUnlocked(c.id)],
+        ['decor', getAllChestDecorEntries(), (d) => d.room !== 'wardrobe' && isChestDecorLocked(d)],
+        ['decor', getAllChestDecorEntries(), (d) => d.room === 'wardrobe' && isChestDecorLocked(d)],
+        ['dish', Object.values(KITCHEN_RECIPES), isNewDish],
+        ['guest', Object.values(CAFE_GUESTS), (g) => !isGuestUnlocked(g.id)],
+        ['market', Object.values(MARKET_ITEMS), (m) => !isMarketItemUnlocked(m.id)]
+      ].map(([kind, list, filter]) => ({ kind, item: pickWeightedBySeasonAndTier(list, filter), isSuper: true })).filter((r) => r.item);
+      // One more equal share is for a melody
+      const pick = Math.floor(Math.random() * (prizes.length + 1));
+      const track = pick === prizes.length ? tryUnlockBonusMelody(1) : null;
+      if (track) return { kind: 'treasure', isSuper: true, loot: { icon: '🎵', label: `Мелодия «${track.name}»!`, desc: 'Новая мелодия уже ждёт в музыкальной комнате.' } };
+      if (prizes.length > 0) return prizes[pick % prizes.length];
+    }
 
     const roll = Math.random();
     if (roll < CHEST_POOL_PROB) {
@@ -8348,185 +8454,515 @@
     return arr;
   }
 
-  function shuffleQuestionOptions(card) {
-    if (!card || !Array.isArray(card.options) || card.options.length < 2) return card;
-    const tagged = card.options.map((text, idx) => ({ text, isCorrect: idx === card.correct_index }));
-    const mixed = shuffleArray(tagged);
-    return {
-      ...card,
-      options: mixed.map((x) => x.text),
-      correct_index: Math.max(0, mixed.findIndex((x) => x.isCorrect))
-    };
+  // ===== Chess puzzles of the chests: positions from her own games (assets/chess/puzzles.js) =====
+  const CHESS_FILES = 'abcdefgh';
+
+  function pickChessPuzzle(avoidId = null, now = Date.now()) {
+    const all = (Array.isArray(window.CHESS_PUZZLES) ? window.CHESS_PUZZLES : []).filter((p) => p && p.fen && p.ok?.length);
+    if (all.length === 0) return null;
+    if (!state.chessPuzzleStats || typeof state.chessPuzzleStats !== 'object') state.chessPuzzleStats = {};
+    const stats = state.chessPuzzleStats;
+    const pool = all.length > 1 ? all.filter((p) => p.id !== avoidId) : all;
+    const rnd = (list) => list[Math.floor(Math.random() * list.length)];
+    // Missed ones come back in a day, then new ones (lost games first), then the ones seen longest ago
+    const missed = pool.filter((p) => stats[p.id] && !stats[p.id].ok && now - stats[p.id].at > 20 * 3600 * 1000);
+    if (missed.length > 0 && Math.random() < 0.5) return rnd(missed);
+    const fresh = pool.filter((p) => !stats[p.id]);
+    const lost = fresh.filter((p) => p.lost);
+    if (fresh.length > 0) return rnd(lost.length > 0 ? lost : fresh);
+    return rnd([...pool].sort((x, y) => stats[x.id].at - stats[y.id].at).slice(0, 5));
   }
 
-  function getNextRotatedSubjectId(avoidSubjectId = null) {
-    const validIds = STUDY_SUBJECTS.map((s) => s.id);
-    if (!Array.isArray(state.chestSubjectQueue)) state.chestSubjectQueue = [];
-    // Keep only valid subject ids
-    state.chestSubjectQueue = state.chestSubjectQueue.filter((id) => validIds.includes(id));
-
-    if (state.chestSubjectQueue.length === 0) {
-      let freshRound = shuffleArray(validIds);
-      const lastSubj = avoidSubjectId || state.lastChestSubject;
-      if (lastSubj && freshRound.length > 1 && freshRound[0] === lastSubj) {
-        const swapIdx = 1 + Math.floor(Math.random() * (freshRound.length - 1));
-        [freshRound[0], freshRound[swapIdx]] = [freshRound[swapIdx], freshRound[0]];
-      }
-      state.chestSubjectQueue = freshRound;
-    }
-
-    // Never repeat the immediate previous subject if avoidable
-    const avoid = avoidSubjectId || state.lastChestSubject;
-    let pickIdx = 0;
-    if (avoid && state.chestSubjectQueue.length > 1 && state.chestSubjectQueue[0] === avoid) {
-      pickIdx = 1;
-    }
-    const [chosenId] = state.chestSubjectQueue.splice(pickIdx, 1);
-    state.lastChestSubject = chosenId;
-    return chosenId;
-  }
-
-  function getCardsForSubject(subjectId) {
-    const builtIn = STUDY_FLASHCARDS_BANK.filter((c) => c.subject === subjectId);
-    const builtInIds = new Set(STUDY_FLASHCARDS_BANK.map((c) => c.id));
-    const saved = (Array.isArray(state.recentStudyQuizzes) ? state.recentStudyQuizzes : [])
-      .filter((item) => item && item.q && !builtInIds.has(item.id))
-      .map((item) => {
-        if (!hasCyrillic(item.q)) return item;
-        // An old Russian card is shown in Hebrew or not at all
-        const key = hashCardQuestion(item.q);
-        const he = SAVED_CARDS_HE.find((c) => c.oldKey === key);
-        return he ? { ...item, ...he } : null;
-      })
-      .filter(Boolean)
-      .map((item) => {
-        const subj = (item.subject && STUDY_SUBJECT_MAP[item.subject])
-          ? item.subject
-          : inferStudySubjectId(item.topic, item.q);
-        return subj === subjectId
-          ? { ...item, subject: subj, id: item.id || `saved-${subj}-${String(item.q).slice(0, 28)}` }
-          : null;
-      })
-      .filter(Boolean);
-
-    // Deduplicate by exact question text, keeping core bank + non-duplicate user study cards, excluding disliked cards
-    const seenQ = new Set();
-    const merged = [];
-    [...builtIn, ...saved].forEach((c) => {
-      if (!c || !c.q || seenQ.has(c.q) || isQuizCardDisliked(c)) return;
-      seenQ.add(c.q);
-      merged.push(c);
-    });
-    return merged;
-  }
-
-  function markChestCardSeen(card) {
-    if (!card || !card.q) return;
-    if (!Array.isArray(state.chestQuizSeen)) state.chestQuizSeen = [];
-    const key = card.id || card.q;
-    state.chestQuizSeen = state.chestQuizSeen.filter((k) => k !== key);
-    state.chestQuizSeen.push(key);
-    if (state.chestQuizSeen.length > 120) {
-      state.chestQuizSeen = state.chestQuizSeen.slice(-120);
-    }
-  }
-
-  function recordChestCardOutcome(card, isRight, now = Date.now()) {
-    if (!card || !card.q) return;
-    if (!state.chestQuizStats || typeof state.chestQuizStats !== 'object') state.chestQuizStats = {};
-    const key = card.id || card.q;
-    const prev = state.chestQuizStats[key] || { seen: 0, wrong: 0, streak: 0, lastSeenAt: 0, lastWrongAt: 0, nextReviewAt: 0 };
-    const DAY_MS = 24 * 60 * 60 * 1000;
-    prev.seen = (prev.seen || 0) + 1;
-    prev.lastSeenAt = now;
-    if (isRight) {
-      prev.streak = (prev.streak || 0) + 1;
-      const daysWait = Math.min(14, 3 * Math.pow(2, Math.max(0, prev.streak - 1)));
-      prev.nextReviewAt = now + daysWait * DAY_MS;
-    } else {
-      prev.wrong = (prev.wrong || 0) + 1;
-      prev.streak = 0;
-      prev.lastWrongAt = now;
-      prev.nextReviewAt = now + 3 * DAY_MS; // 3–7 day Spaced Repetition target!
-    }
-    state.chestQuizStats[key] = prev;
-  }
-
-  function pickSpacedRepetitionCard(usedSet, now = Date.now()) {
-    const stats = state.chestQuizStats || {};
-    const DAY_MS = 24 * 60 * 60 * 1000;
-    const allCards = [];
-    const seenQ = new Set();
-    STUDY_SUBJECTS.forEach((s) => {
-      getCardsForSubject(s.id).forEach((c) => {
-        if (!c || !c.q || seenQ.has(c.q) || usedSet.has(c.q)) return;
-        seenQ.add(c.q);
-        allCards.push(c);
+  function readFenBoard(fen) {
+    const board = {};
+    fen.split(' ')[0].split('/').forEach((row, r) => {
+      let f = 0;
+      [...row].forEach((ch) => {
+        if (/\d/.test(ch)) { f += Number(ch); return; }
+        board[`${CHESS_FILES[f]}${8 - r}`] = (ch === ch.toUpperCase() ? 'w' : 'b') + ch.toLowerCase();
+        f += 1;
       });
     });
-
-    // Priority 1: Cards answered wrong 3–7+ days ago (or due for spaced review)
-    const dueWrong = [];
-    const dueAged = [];
-    const anyPastWrong = [];
-    allCards.forEach((c) => {
-      const st = stats[c.id || c.q];
-      if (!st) return;
-      const daysSinceWrong = st.lastWrongAt ? Math.floor((now - st.lastWrongAt) / DAY_MS) : -1;
-      const daysSinceSeen = st.lastSeenAt ? Math.floor((now - st.lastSeenAt) / DAY_MS) : 0;
-      if (st.wrong > 0 && daysSinceWrong >= 3 && daysSinceWrong <= 14) {
-        dueWrong.push({ card: c, reason: `Повтор ошибки (${daysSinceWrong} дн. назад)` });
-      } else if (st.nextReviewAt && now >= st.nextReviewAt && daysSinceSeen >= 3) {
-        dueAged.push({ card: c, reason: `Повтор через ${daysSinceSeen} дн.` });
-      } else if (st.wrong > 0 && st.streak === 0 && (now - (st.lastSeenAt || 0)) >= 2 * 60 * 1000) {
-        anyPastWrong.push({ card: c, reason: 'Закрепляем сложную карточку' });
-      }
-    });
-
-    const bucket = dueWrong.length > 0 ? dueWrong : (dueAged.length > 0 ? dueAged : anyPastWrong);
-    if (bucket.length === 0) return null;
-    const hit = bucket[Math.floor(Math.random() * bucket.length)];
-    return { ...hit.card, isReview: true, reviewReason: hit.reason };
+    return board;
   }
 
-  function pickNextChestQuestion(usedQuestions = [], avoidSubjectId = null) {
-    const usedSet = new Set(usedQuestions);
-    if (!Array.isArray(state.chestQuizSeen)) state.chestQuizSeen = [];
+  // The board after a move: a castling rook, a pawn taken in passing and a new queen included
+  function moveOnBoard(board, uci) {
+    const next = { ...board };
+    const from = uci.slice(0, 2);
+    const to = uci.slice(2, 4);
+    const piece = next[from];
+    if (!piece) return next;
+    if (piece[1] === 'p' && from[0] !== to[0] && !next[to]) delete next[to[0] + from[1]];
+    delete next[from];
+    next[to] = piece[1] === 'p' && (to[1] === '8' || to[1] === '1') ? `${piece[0]}q` : piece;
+    if (piece[1] === 'k' && from[0] === 'e' && (to[0] === 'g' || to[0] === 'c')) {
+      const rookFrom = (to[0] === 'g' ? 'h' : 'a') + from[1];
+      next[(to[0] === 'g' ? 'f' : 'd') + from[1]] = next[rookFrom];
+      delete next[rookFrom];
+    }
+    return next;
+  }
 
-    // 35% chance to surface a Spaced Repetition review card (errors / 3–7 days ago) for balanced bonus!
-    if (Math.random() < 0.35) {
-      const srCard = pickSpacedRepetitionCard(usedSet, Date.now());
-      if (srCard) {
-        markChestCardSeen(srCard);
-        saveState();
-        return shuffleQuestionOptions(srCard);
+  const CHESS_NAMES = { k: 'король', q: 'ферзь', r: 'ладья', b: 'слон', n: 'конь', p: 'пешка' };
+
+  // marks: { square: 'class names' }, arrow: 'e2e4'
+  function getBoardHtml({ id, pieces, side, marks = {}, arrow = '' }) {
+    const ranks = side === 'w' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
+    const files = side === 'w' ? [...CHESS_FILES] : [...CHESS_FILES].reverse();
+    const cells = ranks.flatMap((r, ri) => files.map((f, fi) => {
+      const sq = `${f}${r}`;
+      const piece = pieces[sq];
+      const coords = `${fi === 0 ? `<i class="chess-rank">${r}</i>` : ''}${ri === 7 ? `<i class="chess-file">${f}</i>` : ''}`;
+      return `<button type="button" class="chess-sq ${(CHESS_FILES.indexOf(f) + r) % 2 ? 'is-light' : 'is-dark'} ${marks[sq] || ''}" data-sq="${sq}" aria-label="${sq}${piece ? `, ${CHESS_NAMES[piece[1]]}` : ''}">${coords}${piece ? `<img src="./assets/chess/${piece}.webp?v=265" alt="" draggable="false" />` : ''}</button>`;
+    })).join('');
+    let arrowHtml = '';
+    if (arrow) {
+      const at = (sq) => [files.indexOf(sq[0]) + 0.5, ranks.indexOf(Number(sq[1])) + 0.5];
+      const [x1, y1] = at(arrow.slice(0, 2));
+      const [x2, y2] = at(arrow.slice(2, 4));
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      const ux = (x2 - x1) / len;
+      const uy = (y2 - y1) / len;
+      const bx = x2 - ux * 0.38;
+      const by = y2 - uy * 0.38;
+      arrowHtml = `<svg class="chess-arrow" viewBox="0 0 8 8" aria-hidden="true"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" /><polygon points="${x2},${y2} ${bx - uy * 0.24},${by + ux * 0.24} ${bx + uy * 0.24},${by - ux * 0.24}" /></svg>`;
+    }
+    return `<div class="chess-board" id="${id}">${cells}${arrowHtml}</div>`;
+  }
+
+  function addChessMark(marks, sq, cls) {
+    marks[sq] = `${marks[sq] || ''} ${cls}`;
+  }
+
+  function getChessBoardHtml(sess) {
+    const { puzzle, picked, move, hint } = sess;
+    const isDone = Boolean(move);
+    const isRight = isDone && puzzle.ok.includes(move);
+    const answer = puzzle.ok[0];
+    const board = readFenBoard(puzzle.fen);
+    const marks = {};
+    if (!isDone) {
+      if (puzzle.last) [puzzle.last.slice(0, 2), puzzle.last.slice(2, 4)].forEach((sq) => addChessMark(marks, sq, 'is-last'));
+      if (picked) {
+        addChessMark(marks, picked, 'is-picked');
+        puzzle.legal.split(' ').filter((m) => m.startsWith(picked)).forEach((m) => addChessMark(marks, m.slice(2, 4), board[m.slice(2, 4)] ? 'is-take' : 'is-target'));
+      } else if (hint) addChessMark(marks, answer.slice(0, 2), 'is-hint');
+    } else {
+      [move.slice(0, 2), move.slice(2, 4)].forEach((sq) => addChessMark(marks, sq, isRight ? 'is-right' : 'is-wrong'));
+    }
+    return getBoardHtml({ id: 'chessBoard', pieces: isRight ? moveOnBoard(board, move) : board, side: puzzle.side, marks, arrow: isDone && !isRight ? answer : '' });
+  }
+
+  // ===== A game with the chess master on the market: the engine runs in the browser, loads only when asked =====
+  const CHESS_LEVELS = [
+    { id: 'easy', name: 'Лёгкий', depth: 1, slip: 0.45 },
+    { id: 'friend', name: 'Средний', depth: 3, slip: 0.18 },
+    { id: 'strong', name: 'Сильный', depth: 7, slip: 0.03 },
+    { id: 'master', name: 'Мастер', depth: 13, slip: 0 }
+  ];
+  const CHESS_ENGINE_URL = './assets/chess/engine/stockfish-19-lite-single.js';
+  let ChessRules = null;
+  let chessEngine = null;
+  // { chess, picked, thinking, arrow, error, turn } while the window is open
+  let chessPlay = null;
+
+  function getChessGameModal() {
+    return document.getElementById('chessGameModal');
+  }
+
+  function startChessEngine() {
+    if (chessEngine) return chessEngine;
+    const worker = new Worker(CHESS_ENGINE_URL);
+    const engine = { worker, queue: Promise.resolve() };
+    // One search at a time; resolves with the list of moves, the best first
+    engine.search = (fen, depth, lines) => {
+      const run = () => new Promise((resolve, reject) => {
+        const found = [];
+        const timer = setTimeout(() => finish(() => reject(new Error('engine timeout'))), 30000);
+        const finish = (done) => {
+          clearTimeout(timer);
+          worker.onmessage = null;
+          worker.onerror = null;
+          done();
+        };
+        worker.onerror = () => finish(() => reject(new Error('engine failed')));
+        worker.onmessage = (e) => {
+          const line = String(e.data);
+          const info = line.match(/multipv (\d+) .*? pv (\S+)/);
+          if (info) found[info[1] - 1] = info[2];
+          const best = line.match(/^bestmove (\S+)/);
+          if (best) finish(() => resolve(found.filter(Boolean).length > 0 ? found.filter(Boolean) : [best[1]]));
+        };
+        worker.postMessage(`setoption name MultiPV value ${lines}`);
+        worker.postMessage(`position fen ${fen}`);
+        worker.postMessage(`go depth ${depth}`);
+      });
+      engine.queue = engine.queue.catch(() => {}).then(run);
+      return engine.queue;
+    };
+    worker.postMessage('uci');
+    chessEngine = engine;
+    return engine;
+  }
+
+  function stopChessEngine() {
+    chessEngine?.worker.terminate();
+    chessEngine = null;
+  }
+
+  async function openChessGame() {
+    const modal = getChessGameModal();
+    if (!modal) return;
+    modal.hidden = false;
+    chessPlay = { chess: null, picked: null, thinking: false, arrow: '', error: '', turn: 0 };
+    SFX.plant();
+    renderChessGame();
+    try {
+      if (!ChessRules) ChessRules = (await import('./assets/chess/engine/chess.js')).Chess;
+      if (!chessPlay) return;
+      if (state.chessGame) {
+        const chess = new ChessRules();
+        state.chessGame.moves.forEach((m) => chess.move(m));
+        chessPlay.chess = chess;
       }
+    } catch (err) {
+      console.error('Chess could not be opened', err);
+      if (!chessPlay) return;
+      if (ChessRules) state.chessGame = null;
+      else chessPlay.error = 'Шахматы не загрузились. Проверь интернет и открой ещё раз.';
     }
+    renderChessGame();
+    answerChessMove();
+  }
 
-    const subjectId = getNextRotatedSubjectId(avoidSubjectId);
-    let pool = getCardsForSubject(subjectId);
-    if (pool.length === 0) {
-      pool = STUDY_SUBJECTS.flatMap((s) => getCardsForSubject(s.id));
-    }
-    if (pool.length === 0) return null;
+  function closeChessGame() {
+    getChessGameModal().hidden = true;
+    chessPlay = null;
+    stopChessEngine();
+  }
 
-    const seenSet = new Set(state.chestQuizSeen);
-    let candidates = pool.filter((c) => !usedSet.has(c.q) && !seenSet.has(c.id || c.q) && !isQuizCardDisliked(c));
-
-    // If every card in this subject has been seen in recent chests, clear ONLY this subject's seen keys so it cycles freshly!
-    if (candidates.length === 0) {
-      const subjKeys = new Set(pool.map((c) => c.id || c.q));
-      state.chestQuizSeen = state.chestQuizSeen.filter((k) => !subjKeys.has(k));
-      candidates = pool.filter((c) => !usedSet.has(c.q) && !isQuizCardDisliked(c));
-    }
-    if (candidates.length === 0) candidates = pool.filter((c) => !isQuizCardDisliked(c));
-    if (candidates.length === 0) return null;
-
-    const picked = candidates[Math.floor(Math.random() * candidates.length)];
-    if (!picked) return null;
-    markChestCardSeen(picked);
+  function startChessGame(level, color) {
+    const side = color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
+    state.chessGame = { id: Date.now(), level, side, moves: [], date: getLocalDayKey() };
+    Object.assign(chessPlay, { chess: new ChessRules(), picked: null, thinking: false, arrow: '', error: '', turn: chessPlay.turn + 1 });
     saveState();
-    return shuffleQuestionOptions(picked);
+    renderChessGame();
+    answerChessMove();
+  }
+
+  function applyChessMove(uci) {
+    const done = chessPlay.chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' });
+    state.chessGame.moves.push(done.san);
+    Object.assign(chessPlay, { picked: null, arrow: '', error: '' });
+    saveState();
+    SFX.plant();
+  }
+
+  // The master's move, if it is his turn
+  async function answerChessMove() {
+    const play = chessPlay;
+    if (!play?.chess || !state.chessGame || play.thinking || play.chess.isGameOver() || state.chessGame.resigned || play.chess.turn() === state.chessGame.side) return;
+    const { turn } = play;
+    const level = CHESS_LEVELS.find((l) => l.id === state.chessGame.level) || CHESS_LEVELS[1];
+    play.thinking = true;
+    renderChessGame();
+    try {
+      const slips = Math.random() < level.slip;
+      const [moves] = await Promise.all([
+        startChessEngine().search(play.chess.fen(), level.depth, slips ? 5 : 1),
+        new Promise((resolve) => setTimeout(resolve, 600))
+      ]);
+      if (chessPlay !== play || play.turn !== turn) return;
+      applyChessMove(slips ? moves[Math.floor(Math.random() * moves.length)] : moves[0]);
+    } catch (err) {
+      console.error('Chess engine', err);
+      stopChessEngine();
+      if (chessPlay === play && play.turn === turn) play.error = 'Дедушка Лев задумался и не ответил. Закрой окно и открой ещё раз: партия сохранена.';
+    }
+    if (chessPlay !== play || play.turn !== turn) return;
+    play.thinking = false;
+    renderChessGame();
+  }
+
+  function pressChessSquare(sq) {
+    const { chess, thinking } = chessPlay;
+    if (!chess || thinking || state.chessGame.resigned || chess.isGameOver() || chess.turn() !== state.chessGame.side) return;
+    const { picked } = chessPlay;
+    const target = picked && chess.moves({ square: picked, verbose: true }).find((m) => m.to === sq);
+    if (target) {
+      applyChessMove(picked + sq);
+      renderChessGame();
+      answerChessMove();
+      return;
+    }
+    chessPlay.picked = sq !== picked && chess.get(sq)?.color === state.chessGame.side ? sq : null;
+    renderChessGame();
+  }
+
+  // Takes back her last move together with the answer to it
+  function undoChessMove() {
+    const { chess } = chessPlay;
+    const game = state.chessGame;
+    const count = chess.turn() === game.side ? 2 : 1;
+    if (game.moves.length < count) return;
+    for (let i = 0; i < count; i += 1) {
+      chess.undo();
+      game.moves.pop();
+    }
+    delete game.resigned;
+    Object.assign(chessPlay, { picked: null, arrow: '', thinking: false, error: '', turn: chessPlay.turn + 1 });
+    saveState();
+    renderChessGame();
+    answerChessMove();
+  }
+
+  async function hintChessMove() {
+    const play = chessPlay;
+    const fen = play.chess.fen();
+    play.thinking = true;
+    renderChessGame();
+    try {
+      const [best] = await startChessEngine().search(fen, 12, 1);
+      if (chessPlay === play && play.chess.fen() === fen) play.arrow = best;
+    } catch (err) {
+      stopChessEngine();
+      play.error = 'Подсказка не загрузилась, попробуй ещё раз.';
+    }
+    if (chessPlay !== play || play.chess.fen() !== fen) return;
+    play.thinking = false;
+    renderChessGame();
+  }
+
+  const CHESS_ARCHIVE_MAX = 60;
+
+  // A finished game goes to her archive; a move taken back after the end removes it from there
+  function recordChessGame(result) {
+    const game = state.chessGame;
+    const rest = (state.chessArchive || []).filter((g) => g.id !== game.id);
+    if (result && game.moves.length) {
+      if (rest.length !== (state.chessArchive || []).length) return;
+      const { id, level, side, moves, date } = game;
+      rest.unshift({ id, level, side, moves: [...moves], date, won: result.won });
+    } else if (rest.length === (state.chessArchive || []).length) return;
+    state.chessArchive = rest.slice(0, CHESS_ARCHIVE_MAX);
+    saveState();
+  }
+
+  function getChessLevelName(id) {
+    return CHESS_LEVELS.find((l) => l.id === id)?.name || '';
+  }
+
+  function getChessOutcome(won) {
+    return won === null ? 'ничья' : won ? 'победа' : 'поражение';
+  }
+
+  function getChessPgn({ side, date, moves, won, level }) {
+    const score = won === null ? '1/2-1/2' : won === (side === 'w') ? '1-0' : '0-1';
+    const names = side === 'w' ? ['Я', 'Дедушка Лев'] : ['Дедушка Лев', 'Я'];
+    const text = moves.map((m, i) => (i % 2 ? m : `${i / 2 + 1}. ${m}`)).join(' ');
+    return `[Event "Солнечная оранжерея, ${getChessLevelName(level).toLowerCase()} уровень"]\n[Site "Рынок"]\n[Date "${date.replace(/-/g, '.')}"]\n[White "${names[0]}"]\n[Black "${names[1]}"]\n[Result "${score}"]\n\n${text} ${score}\n`;
+  }
+
+  function downloadChessGames(games, name) {
+    const url = URL.createObjectURL(new Blob([games.map(getChessPgn).join('\n')], { type: 'application/x-chess-pgn' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${name}.pgn`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function openChessReview(id) {
+    const game = (state.chessArchive || []).find((g) => g.id === id);
+    if (!game) return;
+    const chess = new ChessRules();
+    const fens = [chess.fen()];
+    const steps = game.moves.map((m) => { const done = chess.move(m); fens.push(chess.fen()); return done; });
+    Object.assign(chessPlay, { list: false, review: { game, fens, steps, ply: steps.length, best: '', note: '', busy: false } });
+    renderChessGame();
+  }
+
+  function goToChessPly(ply) {
+    const review = chessPlay?.review;
+    if (!review) return;
+    review.ply = Math.max(0, Math.min(review.steps.length, ply));
+    Object.assign(review, { best: '', note: '' });
+    renderChessGame();
+  }
+
+  // What the engine would play instead of the move on the board
+  async function showBetterChessMove() {
+    const play = chessPlay;
+    const { review } = play;
+    const { ply } = review;
+    const made = review.steps[ply - 1];
+    if (!made || review.busy) return;
+    review.busy = true;
+    renderChessGame();
+    let best = '';
+    let note = '';
+    try {
+      [best] = await startChessEngine().search(review.fens[ply - 1], 13, 1);
+      const san = new ChessRules(review.fens[ply - 1]).move({ from: best.slice(0, 2), to: best.slice(2, 4), promotion: best[4] || 'q' }).san;
+      note = san === made.san ? `${san} и есть лучший ход` : `Сыграно ${made.san}, сильнее было ${san}`;
+    } catch (err) {
+      console.error('Chess engine', err);
+      stopChessEngine();
+      best = '';
+      note = 'Не получилось посчитать, попробуй ещё раз';
+    }
+    review.busy = false;
+    if (chessPlay !== play || play.review !== review) return;
+    if (review.ply === ply) Object.assign(review, { best, note });
+    renderChessGame();
+  }
+
+  function renderChessList(inner, head, bind) {
+    const games = state.chessArchive || [];
+    inner.innerHTML = `
+      ${head('Твои сыгранные партии')}
+      <div class="chess-archive">${games.map((g) => `
+        <button type="button" class="chess-archive-row" data-game="${g.id}"><strong>${escapeHtml(g.date.split('-').reverse().join('.'))}</strong><span>${getChessLevelName(g.level)} · ${g.side === 'w' ? 'белые' : 'чёрные'} · ходов: ${Math.ceil(g.moves.length / 2)}</span><em class="${g.won ? 'is-won' : ''}">${getChessOutcome(g.won)}</em></button>`).join('')}</div>
+      <div class="chess-game-row">
+        <button type="button" class="btn-soft small" id="chessBackBtn">Назад</button>
+        <button type="button" class="btn-soft small" id="chessSaveAllBtn">Скачать все партии</button>
+      </div>`;
+    inner.querySelectorAll('[data-game]').forEach((b) => b.addEventListener('click', () => openChessReview(Number(b.dataset.game))));
+    bind('chessBackBtn', () => { chessPlay.list = false; renderChessGame(); });
+    bind('chessSaveAllBtn', () => downloadChessGames(games, 'moi-partii'));
+    bind('chessCloseBtn', closeChessGame);
+  }
+
+  function renderChessReview(inner, head, bind) {
+    const { game, fens, steps, ply, best, note, busy } = chessPlay.review;
+    const made = steps[ply - 1];
+    const marks = {};
+    if (made) [made.from, made.to].forEach((sq) => addChessMark(marks, sq, 'is-last'));
+    // The arrow of the better move is drawn on the position before the move
+    const pieces = readFenBoard(fens[best ? ply - 1 : ply]);
+    const isMine = made && made.color === game.side;
+    const status = busy ? 'Считаю…' : note || (made ? `${isMine ? 'Твой ход' : 'Ход дедушки'}: ${Math.ceil(ply / 2)}${made.color === 'w' ? '.' : '…'} ${made.san}` : 'Начало партии');
+    const move = (i) => (steps[i] ? `<button type="button" class="${i + 1 === ply ? 'is-on' : ''} ${steps[i].color === game.side ? 'is-mine' : ''}" data-ply="${i + 1}">${escapeHtml(steps[i].san)}</button>` : '');
+    inner.innerHTML = `
+      ${head(`${escapeHtml(game.date.split('-').reverse().join('.'))} · ${getChessLevelName(game.level)} уровень · ${getChessOutcome(game.won)}`)}
+      ${getBoardHtml({ id: 'chessGameBoard', pieces, side: game.side, marks, arrow: best })}
+      <div class="chess-game-status" role="status">${escapeHtml(status)}</div>
+      <div class="chess-game-row chess-steps">
+        <button type="button" class="btn-soft small" data-go="0" aria-label="В начало" ${ply ? '' : 'disabled'}>«</button>
+        <button type="button" class="btn-soft small" data-go="${ply - 1}" aria-label="Ход назад" ${ply ? '' : 'disabled'}>‹</button>
+        <button type="button" class="btn-soft small" id="chessBetterBtn" ${made && !busy ? '' : 'disabled'}>Как было лучше?</button>
+        <button type="button" class="btn-soft small" data-go="${ply + 1}" aria-label="Ход вперёд" ${ply < steps.length ? '' : 'disabled'}>›</button>
+        <button type="button" class="btn-soft small" data-go="${steps.length}" aria-label="В конец" ${ply < steps.length ? '' : 'disabled'}>»</button>
+      </div>
+      <div class="chess-moves">${steps.map((s, i) => (i % 2 ? '' : `<span><b>${i / 2 + 1}.</b>${move(i)}${move(i + 1)}</span>`)).join('')}</div>
+      <div class="chess-game-row">
+        <button type="button" class="btn-soft small" id="chessBackBtn">Все партии</button>
+        <button type="button" class="btn-soft small" id="chessCopyBtn">Скопировать</button>
+        <button type="button" class="btn-primary small" id="chessSaveBtn">Скачать</button>
+      </div>`;
+    inner.querySelectorAll('[data-ply], [data-go]').forEach((b) => b.addEventListener('click', () => goToChessPly(Number(b.dataset.ply || b.dataset.go))));
+    const list = inner.querySelector('.chess-moves');
+    const on = list.querySelector('.is-on');
+    if (on) list.scrollTop = on.offsetTop - list.clientHeight / 2;
+    bind('chessBetterBtn', showBetterChessMove);
+    bind('chessBackBtn', () => { Object.assign(chessPlay, { review: null, list: true }); renderChessGame(); });
+    bind('chessSaveBtn', () => downloadChessGames([game], `partiya-${game.date}`));
+    bind('chessCopyBtn', async () => {
+      try {
+        await navigator.clipboard.writeText(getChessPgn(game));
+        showToast('Партия скопирована');
+      } catch { showToast('Не получилось скопировать'); }
+    });
+    bind('chessCloseBtn', closeChessGame);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!chessPlay?.review || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault();
+    goToChessPly(chessPlay.review.ply + (e.key === 'ArrowLeft' ? -1 : 1));
+  });
+
+  // null while the game goes on; won: true, false or null for a draw
+  function getChessResult() {
+    const { chess } = chessPlay;
+    if (state.chessGame.resigned) return { won: false, text: 'Ты сдалась. Реванш?' };
+    if (!chess.isGameOver()) return null;
+    if (chess.isCheckmate()) {
+      const won = chess.turn() !== state.chessGame.side;
+      return { won, text: won ? 'Мат! Ты выиграла!' : 'Мат. В этот раз дедушка Лев.' };
+    }
+    return { won: null, text: chess.isStalemate() ? 'Пат: ходить некуда, ничья.' : 'Ничья.' };
+  }
+
+  function renderChessGame() {
+    const inner = document.getElementById('chessGameInner');
+    if (!chessPlay || !inner) return;
+    const game = state.chessGame;
+    const { chess, picked, thinking, arrow, error } = chessPlay;
+    const head = (sub) => `
+      <button type="button" class="chest-modal-close-x" id="chessCloseBtn" title="Закрыть, партия сохранится" aria-label="Закрыть">✕</button>
+      <div class="chess-chest-head"><img src="./assets/market/chess-master.webp?v=265" alt="" draggable="false" /><div><h2 class="chest-reveal-title" id="chessGameTitle">Дедушка Лев</h2><p>${sub}</p></div></div>`;
+    const bind = (id, fn) => document.getElementById(id)?.addEventListener('click', fn);
+    if (!ChessRules || error && !chess) {
+      inner.innerHTML = `${head(error || 'Расставляю фигуры…')}`;
+      bind('chessCloseBtn', closeChessGame);
+      return;
+    }
+    if (chessPlay.review) { renderChessReview(inner, head, bind); return; }
+    if (chessPlay.list) { renderChessList(inner, head, bind); return; }
+    if (!game || !chess) {
+      const pick = chessPlay.setup || (chessPlay.setup = { level: 'easy', color: 'w' });
+      const row = (key, list) => `<div class="chess-game-row">${list.map(([id, name]) => `<button type="button" class="btn-soft small ${pick[key] === id ? 'is-on' : ''}" data-${key}="${id}">${name}</button>`).join('')}</div>`;
+      inner.innerHTML = `
+        ${head('Садись, сыграем партию!')}
+        <p class="chess-game-label">Как сильно мне играть?</p>
+        ${row('level', CHESS_LEVELS.map((l) => [l.id, l.name]))}
+        <p class="chess-game-label">Твои фигуры</p>
+        ${row('color', [['w', 'Белые'], ['b', 'Чёрные'], ['r', 'Случайно']])}
+        <div class="chess-game-row"><button type="button" class="btn-primary" id="chessStartBtn">Играть</button>${state.chessArchive?.length ? '<button type="button" class="btn-soft small" id="chessListBtn">Мои партии</button>' : ''}</div>`;
+      bind('chessListBtn', () => { chessPlay.list = true; renderChessGame(); });
+      inner.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => { pick.level = b.dataset.level; renderChessGame(); }));
+      inner.querySelectorAll('[data-color]').forEach((b) => b.addEventListener('click', () => { pick.color = b.dataset.color; renderChessGame(); }));
+      bind('chessStartBtn', () => startChessGame(pick.level, pick.color));
+      bind('chessCloseBtn', closeChessGame);
+      return;
+    }
+
+    const pieces = readFenBoard(chess.fen());
+    const marks = {};
+    const last = chess.history({ verbose: true }).pop();
+    if (last) [last.from, last.to].forEach((sq) => addChessMark(marks, sq, 'is-last'));
+    if (chess.inCheck()) addChessMark(marks, Object.keys(pieces).find((sq) => pieces[sq] === `${chess.turn()}k`), 'is-check');
+    if (picked) {
+      addChessMark(marks, picked, 'is-picked');
+      chess.moves({ square: picked, verbose: true }).forEach((m) => addChessMark(marks, m.to, pieces[m.to] ? 'is-take' : 'is-target'));
+    }
+    const result = getChessResult();
+    recordChessGame(result);
+    const mine = chess.turn() === game.side;
+    const status = error || result?.text || (mine ? (thinking ? 'Думаю над подсказкой…' : chess.inCheck() ? 'Тебе шах! Твой ход.' : 'Твой ход') : 'Дедушка Лев думает…');
+    const level = CHESS_LEVELS.find((l) => l.id === game.level)?.name || '';
+    inner.innerHTML = `
+      ${head(`${level} уровень · ты играешь ${game.side === 'w' ? 'белыми' : 'чёрными'}${last && last.color !== game.side ? ` · мой ход ${escapeHtml(last.san)}` : ''}`)}
+      ${getBoardHtml({ id: 'chessGameBoard', pieces, side: game.side, marks, arrow })}
+      <div class="chess-game-status" role="status">${status}</div>
+      <div class="chess-game-row">
+        ${result ? '' : `<button type="button" class="btn-soft small" id="chessHelpBtn" ${!mine || thinking ? 'disabled' : ''}>Подсказка</button>`}
+        <button type="button" class="btn-soft small" id="chessUndoBtn" ${game.moves.length < 2 || thinking ? 'disabled' : ''}>Вернуть ход</button>
+        ${result ? '' + (game.moves.length ? '<button type="button" class="btn-soft small" id="chessReviewBtn">Посмотреть ходы</button>' : '') + '<button type="button" class="btn-primary small" id="chessNewBtn">Новая партия</button>'
+          : '<button type="button" class="btn-soft small" id="chessResignBtn">Сдаться</button>'}
+      </div>`;
+    document.getElementById('chessGameBoard').addEventListener('click', (e) => {
+      const cell = e.target.closest('[data-sq]');
+      if (cell) pressChessSquare(cell.dataset.sq);
+    });
+    bind('chessCloseBtn', closeChessGame);
+    bind('chessHelpBtn', hintChessMove);
+    bind('chessUndoBtn', undoChessMove);
+    bind('chessResignBtn', () => { game.resigned = true; chessPlay.turn += 1; chessPlay.thinking = false; saveState(); renderChessGame(); });
+    bind('chessNewBtn', () => { state.chessGame = null; chessPlay.chess = null; chessPlay.picked = null; saveState(); renderChessGame(); });
+    bind('chessReviewBtn', () => openChessReview(game.id));
   }
 
   function spawnChestTapSparkle(stageEl, tier) {
@@ -8557,23 +8993,14 @@
     if (!chestModalEl || !chestModalInnerEl) return;
 
     clearChestSession();
-    const firstQ = pickNextChestQuestion([]);
-    if (!firstQ) {
+    const puzzle = pickChessPuzzle();
+    if (!puzzle) {
       chestModalEl.hidden = false;
       finalizeAndRevealChest(tier);
       return;
     }
-    activeChestSession = {
-      tier,
-      chestDef,
-      phase: 'quiz', // 'quiz' -> 'bursting' -> 'revealed'
-      question: firstQ,
-      usedQs: firstQ ? [firstQ.q] : [],
-      answeredIdx: null,
-      wrongAnswered: false,
-      attempts: 0,
-      cardRating: null
-    };
+    // phase: 'quiz' -> 'bursting' -> reward window
+    activeChestSession = { tier, chestDef, phase: 'quiz', puzzle, picked: null, move: null, hint: false, wrongAnswered: false };
 
     const cardEl = chestModalEl.querySelector('.chest-modal-card');
     if (cardEl) cardEl.classList.toggle('legendary-burst', tier === 'cat' || tier === 'decor');
@@ -8583,61 +9010,52 @@
     chestModalEl.hidden = false;
   }
 
-  function handleChestQuizAnswer(optIdx) {
+  function handleChessSquare(sq) {
     const sess = activeChestSession;
-    if (!sess || sess.phase !== 'quiz' || !sess.question || sess.answeredIdx !== null) return;
-    sess.answeredIdx = optIdx;
-    sess.attempts += 1;
-    const isRight = optIdx === sess.question.correct_index;
-    recordChestCardOutcome(sess.question, isRight, Date.now());
+    if (!sess || sess.phase !== 'quiz' || sess.move) return;
+    const { puzzle, picked } = sess;
+    const legal = puzzle.legal.split(' ');
+    if (picked && legal.includes(picked + sq)) {
+      playChessMove(picked + sq);
+      return;
+    }
+    const mine = readFenBoard(puzzle.fen)[sq]?.[0] === puzzle.side;
+    sess.picked = mine && sq !== picked ? sq : null;
+    renderInteractiveChestModal();
+  }
 
+  function playChessMove(move) {
+    const sess = activeChestSession;
+    sess.move = move;
+    sess.picked = null;
+    const isRight = sess.puzzle.ok.includes(move);
+    if (!state.chessPuzzleStats || typeof state.chessPuzzleStats !== 'object') state.chessPuzzleStats = {};
+    state.chessPuzzleStats[sess.puzzle.id] = { ok: isRight, at: Date.now() };
+    saveState();
     if (isRight) {
       sess.phase = 'bursting';
-      sess.wrongAnswered = false;
       SFX.cipherUnlock();
-      renderInteractiveChestModal();
-      const stageEl = document.getElementById('chestInteractiveStage');
-      const imgEl = document.getElementById('chestClosedImg');
-      if (imgEl) {
-        // Keep .chest-idle-img so dimensions stay locked at 112x112 (fixes stretch-then-shrink bug!)
-        imgEl.classList.remove('chest-locked-wiggle');
-        imgEl.classList.add('chest-burst-pop');
-      }
-      spawnChestTapSparkle(stageEl, sess.tier);
-      spawnChestTapSparkle(stageEl, sess.tier);
-      if (sess.cardRating) {
-        chestRevealTimer = setTimeout(() => {
-          finalizeAndRevealChest(sess.tier);
-        }, 620);
-      }
     } else {
       sess.wrongAnswered = true;
       SFX.cipherWrong();
-      renderInteractiveChestModal();
-      const imgEl = document.getElementById('chestClosedImg');
-      if (imgEl) {
-        imgEl.classList.remove('chest-locked-wiggle');
-        void imgEl.offsetWidth;
-        imgEl.classList.add('chest-locked-wiggle');
-      }
     }
+    renderInteractiveChestModal();
+    const imgEl = document.getElementById('chestClosedImg');
+    if (imgEl) imgEl.classList.add(isRight ? 'chest-burst-pop' : 'chest-locked-wiggle');
+    if (isRight) {
+      const stageEl = document.getElementById('chestInteractiveStage');
+      spawnChestTapSparkle(stageEl, sess.tier);
+      spawnChestTapSparkle(stageEl, sess.tier);
+    }
+    chestModalInnerEl.querySelector('.chest-next-q-btn')?.scrollIntoView({ block: 'nearest' });
   }
 
-  function dealAnotherChestQuestion() {
+  function dealAnotherChessPuzzle() {
     const sess = activeChestSession;
-    if (!sess || sess.phase !== 'quiz' || !sess.cardRating) return;
-    const prevSubj = sess.question?.subject || null;
-    const nextQ = pickNextChestQuestion(sess.usedQs, prevSubj);
-    if (!nextQ) {
-      finalizeAndRevealChest(sess.tier);
-      return;
-    }
-    if (!sess.usedQs.includes(nextQ.q)) sess.usedQs.push(nextQ.q);
-    if (sess.usedQs.length >= 30) sess.usedQs = [nextQ.q];
-    sess.question = nextQ;
-    sess.answeredIdx = null;
-    sess.wrongAnswered = false;
-    sess.cardRating = null;
+    if (!sess || sess.phase !== 'quiz') return;
+    const next = pickChessPuzzle(sess.puzzle.id);
+    if (!next) return;
+    Object.assign(sess, { puzzle: next, picked: null, move: null, hint: false, wrongAnswered: false });
     SFX.plant();
     renderInteractiveChestModal();
   }
@@ -8645,119 +9063,51 @@
   function renderInteractiveChestModal() {
     const sess = activeChestSession;
     if (!sess || !chestModalInnerEl) return;
-    const { tier, chestDef, phase, question, answeredIdx, wrongAnswered } = sess;
-    const letters = ['A', 'B', 'C', 'D'];
-    const isAnswered = answeredIdx !== null;
-
-    const cardDir = getCardDir(question);
-    const optionsHtml = (question?.options || []).map((opt, idx) => {
-      let cls = 'chest-quiz-opt';
-      if (isAnswered) {
-        if (idx === question.correct_index) cls += ' is-correct';
-        else if (idx === answeredIdx) cls += ' is-wrong';
-        else cls += ' is-dim';
-      }
-      return `
-        <button type="button" class="${cls}" dir="${cardDir}" data-chest-opt="${idx}" ${isAnswered ? 'disabled' : ''}>
-          <span class="chest-quiz-letter">${letters[idx] || idx + 1}</span>
-          <span class="chest-quiz-opt-text">${formatCardText(opt)}</span>
-        </button>
-      `;
-    }).join('');
-
-    let feedbackHtml = '';
-    const hasCardRating = Boolean(sess.cardRating);
-    if (phase === 'bursting') {
-      feedbackHtml = `
-        <div class="chest-quiz-feedback ok">
-          <strong>✨ Верно! ${hasCardRating ? 'Сундук открывается…' : 'Замок открыт!'}</strong>
-          ${question?.explain ? `<span class="card-explain" dir="${cardDir}">${formatCardText(question.explain)}</span>` : ''}
-        </div>
-        ${!hasCardRating ? '<p class="card-rate-gate-hint">Отметь 👍 или 👎 внизу карточки, чтобы открыть сундук</p>' : ''}
-        <button type="button" class="btn-primary chest-next-q-btn" id="chestRevealReadyBtn" ${hasCardRating ? '' : 'disabled'}>🎁 Открыть сундук!</button>
-      `;
+    const { tier, chestDef, phase, puzzle, wrongAnswered } = sess;
+    const isRight = phase === 'bursting';
+    const date = new Date(`${puzzle.date}T12:00:00`).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+    const was = `В партии был ход ${escapeHtml(puzzle.mineSan)}: ${escapeHtml(puzzle.bad)}.`;
+    let footer = `
+      <div class="chess-tools">
+        <span>${sess.picked ? 'Теперь нажми, куда пойти' : 'Нажми на свою фигуру'}</span>
+        <button type="button" class="btn-soft small" id="chessHintBtn" ${sess.hint ? 'disabled' : ''}>Подсказка</button>
+      </div>`;
+    if (isRight) {
+      footer = `
+        <div class="chest-quiz-feedback ok"><strong>✨ Верно! Замок открыт</strong><span>${escapeHtml(puzzle.why)}</span><span>${was}</span></div>
+        <button type="button" class="btn-primary chest-next-q-btn" id="chestRevealReadyBtn">🎁 Открыть сундук!</button>`;
     } else if (wrongAnswered) {
-      feedbackHtml = `
-        <div class="chest-quiz-feedback bad">
-          <strong>Не совсем — держи разбор и пробуй другой вопрос:</strong>
-          ${question?.explain ? `<span class="card-explain" dir="${cardDir}">${formatCardText(question.explain)}</span>` : ''}
-        </div>
-        ${!hasCardRating ? '<p class="card-rate-gate-hint">Отметь 👍 или 👎 внизу карточки, чтобы получить следующую</p>' : ''}
-        <button type="button" class="btn-primary chest-next-q-btn" id="chestNextQuestionBtn" ${hasCardRating ? '' : 'disabled'}>🔄 Другой вопрос</button>
-      `;
+      footer = `
+        <div class="chest-quiz-feedback bad"><strong>Не тот ход. Сильнее ${escapeHtml(puzzle.best)}</strong><span>${escapeHtml(puzzle.why)}</span><span>${was}</span></div>
+        <button type="button" class="btn-primary chest-next-q-btn" id="chestNextQuestionBtn">🔄 Другая задача</button>`;
     }
-
-    const subjInfo = STUDY_SUBJECT_MAP[question?.subject] || null;
-    const subjBadgeHtml = subjInfo
-      ? `<span class="chest-subj-pill ${subjInfo.accent}">${subjInfo.icon} <bdi>${escapeHtml(subjInfo.he)}</bdi></span>${question?.topic && !hasCyrillic(question.topic) ? `<span class="chest-topic-sub" dir="rtl">${formatCardText(question.topic)}</span>` : ''}`
-      : `<span class="chest-subj-pill subj-code">📚 Карточка</span><span class="chest-topic-sub">${escapeHtml(question?.topic || 'Учёба')}</span>`;
-
-    const srBannerHtml = question?.isReview
-      ? `<div class="chest-sr-badge">🔁 Умное повторение · ${escapeHtml(question.reviewReason || 'Закрепление')}</div>`
-      : '';
-
-    const rateLabel = sess.cardRating === 'like'
-      ? '✅ Сохранена на следующие разы'
-      : sess.cardRating === 'dislike'
-        ? '🗑 Забудем — больше не покажем'
-        : 'Оставить на следующие разы?';
 
     chestModalInnerEl.innerHTML = `
       <button type="button" class="chest-modal-close-x" id="chestCancelBtn" title="Закрыть (сундук останется у тебя)" aria-label="Закрыть">✕</button>
-      <span class="chest-rarity-tag rarity-${tier}">${chestDef.name} · ${chestDef.rarityLabel}</span>
-      <div class="chest-stage-visual chest-interactive-stage compact-chest-stage" id="chestInteractiveStage">
+      <div class="chess-chest-head" id="chestInteractiveStage">
         <div class="chest-burst-aura" id="chestInteractiveAura"></div>
         <img class="chest-idle-img" id="chestClosedImg" src="${chestDef.img}" alt="${chestDef.name}" draggable="false" />
-      </div>
-      <h2 class="chest-reveal-title chest-quiz-heading" id="chestModalTitle">${phase === 'bursting' ? '✨ Замок открыт!' : 'Учебная карточка · открой сундук'}</h2>
-      ${srBannerHtml}
-      <div class="chest-quiz-box rarity-${tier}">
-        <div class="chest-quiz-topic">${subjBadgeHtml}</div>
-        <div class="chest-quiz-q" dir="${cardDir}">${formatCardText(question?.q || '')}</div>
-        <div class="chest-quiz-opts">${optionsHtml}</div>
-        <div class="card-rate-bar compact" role="group" aria-label="Оценка карточки">
-          <span class="card-rate-label">${rateLabel}</span>
-          <div class="card-rate-actions">
-            <button type="button" class="card-rate-btn like ${sess.cardRating === 'like' ? 'is-active' : ''}" data-chest-rate="like">👍 Лайк</button>
-            <button type="button" class="card-rate-btn dislike ${sess.cardRating === 'dislike' ? 'is-active' : ''}" data-chest-rate="dislike">👎 Дизлайк</button>
-          </div>
+        <div>
+          <h2 class="chest-reveal-title chest-quiz-heading" id="chestModalTitle">${escapeHtml(puzzle.title)}</h2>
+          <p>Ты играешь ${puzzle.side === 'w' ? 'белыми' : 'чёрными'} · твоя партия, ${date}, ход ${puzzle.move}</p>
         </div>
       </div>
-      ${feedbackHtml}
+      ${getChessBoardHtml(sess)}
+      ${footer}
     `;
 
-    const cancelBtn = document.getElementById('chestCancelBtn');
-    if (cancelBtn) cancelBtn.addEventListener('click', closeChestModal);
-
-    chestModalInnerEl.querySelectorAll('[data-chest-opt]').forEach((btn) => {
-      btn.addEventListener('click', () => handleChestQuizAnswer(Number(btn.dataset.chestOpt)));
+    document.getElementById('chestCancelBtn').addEventListener('click', closeChestModal);
+    document.getElementById('chessBoard').addEventListener('click', (e) => {
+      const cell = e.target.closest('[data-sq]');
+      if (cell) handleChessSquare(cell.dataset.sq);
     });
-
-    chestModalInnerEl.querySelectorAll('[data-chest-rate]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const vote = btn.dataset.chestRate;
-        if (!sess.question) return;
-        sess.cardRating = vote;
-        rateQuizCard(sess.question, vote, sess.question?.topic || 'Учёба', true);
-        SFX.plant();
-        renderInteractiveChestModal();
-      });
+    document.getElementById('chessHintBtn')?.addEventListener('click', () => {
+      sess.hint = true;
+      sess.picked = null;
+      renderInteractiveChestModal();
     });
-
-    const revealReadyBtn = document.getElementById('chestRevealReadyBtn');
-    if (revealReadyBtn) {
-      revealReadyBtn.addEventListener('click', () => {
-        if (!sess.cardRating) return;
-        if (chestRevealTimer) {
-          clearTimeout(chestRevealTimer);
-          chestRevealTimer = null;
-        }
-        finalizeAndRevealChest(sess.tier);
-      });
-    }
-
-    const nextQBtn = document.getElementById('chestNextQuestionBtn');
-    if (nextQBtn) nextQBtn.addEventListener('click', dealAnotherChestQuestion);
+    document.getElementById('chestRevealReadyBtn')?.addEventListener('click', () => finalizeAndRevealChest(sess.tier));
+    document.getElementById('chestNextQuestionBtn')?.addEventListener('click', dealAnotherChessPuzzle);
   }
 
   // A chest is spent only together with its reward: if anything fails on the way, everything is rolled back
@@ -8804,6 +9154,7 @@
       advanceWeeklyGoal('wk_cats', 1);
     }
     const reward = owedCatId ? { kind: 'cat', item: CATS[owedCatId] } : pickChestReward(tier);
+    if (!owedCatId) state.chestsSinceSuper = (CHEST_SUPER_EVERY - getChestsToSuper() + 1) % CHEST_SUPER_EVERY;
     const now = Date.now();
     if (reward.kind === 'cat' || reward.kind === 'seed' || reward.kind === 'dish' || reward.kind === 'bouquet' || reward.kind === 'decor' || reward.kind === 'guest' || reward.kind === 'market') {
       if (reward.kind === 'cat') {
@@ -8817,6 +9168,7 @@
       } else if (reward.kind === 'seed') {
         const plant = reward.item;
         if (!state.unlockedPlants.includes(plant.id)) state.unlockedPlants.push(plant.id);
+        reward.dish = giveFirstDish(plant.id);
         recordSurpriseKind('seed');
       } else if (reward.kind === 'dish') {
         const dish = reward.item;
@@ -8841,6 +9193,7 @@
         const m = reward.item;
         if (!Array.isArray(state.unlockedMarketItems)) state.unlockedMarketItems = [];
         if (!state.unlockedMarketItems.includes(m.id)) state.unlockedMarketItems.push(m.id);
+        reward.dish = giveFirstDish(m.id);
         recordSurpriseKind('market');
       }
 
@@ -8898,8 +9251,9 @@
           <img class="chest-reveal-sprite" src="${plant.img}" alt="${plant.name}" />
         </div>
         <h2 class="chest-reveal-title" id="chestModalTitle">${plant.name}!</h2>
-        <p class="chest-reveal-sub">${plant.category} · ${Math.round(plant.growSec / 60)} мин · +${plant.harvestCoins} 🪙 за урожай</p>
+        <p class="chest-reveal-sub">${plant.category} · ${Math.round(plant.growSec / 60)} мин · ×${plant.harvestYield} за урожай</p>
         <p class="chest-reveal-desc">${plant.desc}</p>
+        ${reward.dish ? `<p class="chest-first-dish"><img src="${reward.dish.img}" alt="" /><span>Из него уже можно готовить: <strong>${escapeHtml(reward.dish.name)}</strong></span></p>` : ''}
         <button type="button" class="btn-primary" id="closeChestRevealBtn">Ура, в семена ✨</button>
       `;
     } else if (reward.kind === 'guest') {
@@ -8926,6 +9280,7 @@
         <h2 class="chest-reveal-title" id="chestModalTitle">${escapeHtml(m.name)}!</h2>
         <p class="chest-reveal-sub">Рынок · цена ${m.price} 🪙</p>
         <p class="chest-reveal-desc">${escapeHtml(m.desc)} Теперь открыт для покупки на вкладке «Рынок»!</p>
+        ${reward.dish ? `<p class="chest-first-dish"><img src="${reward.dish.img}" alt="" /><span>Из него уже можно готовить: <strong>${escapeHtml(reward.dish.name)}</strong></span></p>` : ''}
         <button type="button" class="btn-primary" id="closeChestRevealBtn">Открыть на Рынке ✨</button>
       `;
     } else if (reward.kind === 'dish') {
@@ -9813,6 +10168,12 @@
       { id: 'cf_banquette',     group: 'furn', name: 'Диванчик кафе',       img: './assets/flat/cf-banquette.png?v=168',     w: 23.9, left: 82.0, bottom: 20.0, z: 6,  preset: true },
       { id: 'cf_mug_shelf',     group: 'furn', name: 'Полка с кружками',    img: './assets/flat/cf-mug-shelf.png?v=188',     w: 12.3, left: 65.5, bottom: 60.0, z: 6,  preset: true },
       { id: 'cf_wall_shelf',    group: 'furn', name: 'Настенная полка',     img: './assets/flat/kt-wall-shelf.png?v=188',    w: 13.5, left: 35.0, bottom: 44.0, z: 6,  preset: false },
+      { id: 'cf_empty_long_1', group: 'furn', name: 'Длинная полка 1', img: './assets/finish/cf-empty-long.webp?v=265', w: 11, left: 35, bottom: 48, z: 6, preset: false },
+      { id: 'cf_empty_long_2', group: 'furn', name: 'Длинная полка 2', img: './assets/finish/cf-empty-long.webp?v=265', w: 11, left: 35, bottom: 36, z: 6, preset: false },
+      { id: 'cf_empty_scallop_1', group: 'furn', name: 'Полочка с волной 1', img: './assets/finish/cf-empty-scallop.webp?v=265', w: 10.5, left: 65, bottom: 46, z: 6, preset: false },
+      { id: 'cf_empty_scallop_2', group: 'furn', name: 'Полочка с волной 2', img: './assets/finish/cf-empty-scallop.webp?v=265', w: 10.5, left: 65, bottom: 34, z: 6, preset: false },
+      { id: 'cf_empty_hooks_1', group: 'furn', name: 'Вешалка с крючками 1', img: './assets/finish/cf-empty-hooks.webp?v=265', w: 10.5, left: 35, bottom: 62, z: 6, preset: false },
+      { id: 'cf_empty_hooks_2', group: 'furn', name: 'Вешалка с крючками 2', img: './assets/finish/cf-empty-hooks.webp?v=265', w: 10.5, left: 35, bottom: 50, z: 6, preset: false },
       { id: 'cf_table_1',       group: 'furn', name: 'Столик кафе 1',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 56.0, bottom: 12.0, z: 9,  preset: true },
       { id: 'cf_table_2',       group: 'furn', name: 'Столик кафе 2',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 78.0, bottom: 12.0, z: 9,  preset: true },
       { id: 'cf_table_3',       group: 'furn', name: 'Столик кафе 3',       img: './assets/flat/cf-round-table.png?v=179',   w: 12.6, left: 39.0, bottom: 12.0, z: 9,  preset: false },
@@ -10749,6 +11110,8 @@
   let finishPreview = null; // { zone, kind, id }: a finish that is only being tried on
   let tileBrush = null; // tile id, 'erase' or null
   let tileStroke = null;
+  let tileGhostEl = null;
+  let finishSection = 'wall';
   let finishCanvas = null;
   let glassCanvas = null;
   let finishDrawnKey = '';
@@ -10924,6 +11287,7 @@
   function syncTileBrushUI() {
     const on = Boolean(tileBrush) && activeDrawer === 'layout' && layoutDrawerTab === 'finish' && FINISH_ROOMS.includes(state.currentZone);
     if (!on) tileBrush = null;
+    if (!on && tileGhostEl) tileGhostEl.hidden = true;
     sceneStageEl?.classList.toggle('tile-brush-on', on);
     viewportEl?.classList.toggle('tile-brush-on', on);
   }
@@ -10960,10 +11324,75 @@
     renderRoomFinish(state.currentZone);
   }
 
+  // A see-through tile under the pointer shows where it will land
+  function moveTileGhost(clientX, clientY) {
+    const cell = tileBrush && sceneStageEl ? getWallCellAt(clientX, clientY) : null;
+    if (!cell) {
+      if (tileGhostEl) tileGhostEl.hidden = true;
+      return;
+    }
+    if (!tileGhostEl) {
+      tileGhostEl = document.createElement('div');
+      tileGhostEl.className = 'tile-ghost';
+      sceneStageEl.appendChild(tileGhostEl);
+    }
+    const [col, row] = cell.split(',').map(Number);
+    const { size, top } = WALL_TILE;
+    tileGhostEl.hidden = false;
+    tileGhostEl.style.left = `${(col * size * 100) / FINISH_ART.roomW}%`;
+    tileGhostEl.style.top = `${((top + row * size) * 100) / FINISH_ART.roomH}%`;
+    tileGhostEl.style.width = `${(size * 100) / FINISH_ART.roomW}%`;
+    tileGhostEl.style.height = `${(size * 100) / FINISH_ART.roomH}%`;
+    tileGhostEl.style.backgroundImage = tileBrush === 'erase' ? 'none' : `url('${getFinishDef('tile', tileBrush).img}')`;
+    tileGhostEl.classList.toggle('is-erase', tileBrush === 'erase');
+  }
+
+  // A tile can also be dragged from its card right onto the wall
+  function dragTileFromCard(card, def) {
+    card.addEventListener('pointerdown', (e) => {
+      if (e.button > 0 || e.pointerType === 'touch') return;
+      const start = { x: e.clientX, y: e.clientY };
+      let taken = false;
+      const move = (ev) => {
+        if (!taken && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 8) {
+          taken = true;
+          setTileBrush(def.id);
+        }
+        if (taken) moveTileGhost(ev.clientX, ev.clientY);
+      };
+      const end = (ev) => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('pointercancel', end);
+        if (!taken) return;
+        const panel = sideDrawerEl.getBoundingClientRect();
+        const overPanel = ev.clientX >= panel.left && ev.clientX <= panel.right && ev.clientY >= panel.top && ev.clientY <= panel.bottom;
+        const cell = ev.type === 'pointerup' && !overPanel ? getWallCellAt(ev.clientX, ev.clientY) : null;
+        if (cell) {
+          getRoomFinish(state.currentZone).tiles[cell] = def.id;
+          renderRoomFinish(state.currentZone);
+          SFX.plant();
+          advanceDailyTask('decor');
+          saveState();
+        }
+        // After the click that ends the drag, so that it does not switch the brush off
+        setTimeout(renderDrawerContent, 0);
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+      card.addEventListener('dragstart', (ev) => ev.preventDefault());
+    });
+  }
+
   function initTileBrush() {
     if (!viewportEl) return;
     // Capture phase: with a brush in hand nothing in the room is picked up or scrolled
     viewportEl.addEventListener('pointerdown', (e) => {
+      if (!tileBrush && finishPreview?.kind === 'tile' && getWallCellAt(e.clientX, e.clientY)) {
+        showToast(`Эту плитку сначала нужно купить: ${getDecorPrice(getFinishDef('tile', finishPreview.id).price)} 🪙, кнопка в панели`);
+        return;
+      }
       if (!tileBrush || e.button > 0) return;
       e.preventDefault();
       e.stopPropagation();
@@ -10975,6 +11404,7 @@
       paintWallCell(cell);
     }, true);
     window.addEventListener('pointermove', (e) => {
+      if (tileBrush && e.pointerType !== 'touch') moveTileGhost(e.target?.closest?.('#sideDrawer') ? -1e6 : e.clientX, e.clientY);
       if (tileStroke && e.pointerId === tileStroke.id) paintWallCell(getWallCellAt(e.clientX, e.clientY));
     });
     const end = (e) => {
@@ -11058,6 +11488,7 @@
           renderRoomFinish(zone);
           renderDrawerContent();
         });
+        if (kind === 'tile' && owned) dragTileFromCard(card, def);
         grid.appendChild(card);
       });
       drawerBodyEl.appendChild(grid);
@@ -11092,17 +11523,35 @@
       }
     };
 
-    addSection('wall', '🌸 Обои');
-    addSection('floor', '🪵 Пол');
-    addSection('glass', '🪟 Витражи в окна');
-    addSection('tile', '✨ Плитка на стену, по одной');
+    const titles = { wall: '🌸 Обои', floor: '🪵 Пол', glass: '🪟 Витражи', tile: '✨ Плитка' };
+    const chips = document.createElement('div');
+    chips.className = 'shop-tabs';
+    Object.entries(titles).forEach(([id, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `shop-tab-btn${finishSection === id ? ' active' : ''}`;
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        if (finishSection === id) return;
+        finishSection = id;
+        finishPreview = null;
+        // The first owned tile is in the hand at once
+        setTileBrush(id === 'tile' ? [...FINISH_CATALOG.tile].reverse().find((t) => isFinishOwned('tile', t)).id : null);
+        renderRoomFinish(zone);
+        renderDrawerContent();
+      });
+      chips.appendChild(b);
+    });
+    drawerBodyEl.appendChild(chips);
+    addSection(finishSection, titles[finishSection]);
+    if (finishSection !== 'tile') return;
 
     const count = Object.keys(rf.tiles).length;
     const tools = document.createElement('div');
     tools.className = 'finish-tile-tools';
     tools.innerHTML = `
       <p class="drawer-intro">${tileBrush
-        ? (tileBrush === 'erase' ? 'Нажимай на плитки, которые надо снять.' : 'Нажимай на стену: одно касание, одна плитка. Можно вести, не отпуская. Повторное касание снимает плитку.')
+        ? (tileBrush === 'erase' ? 'Нажимай на плитки, которые надо снять.' : 'Нажимай на стену: одно касание, одна плитка. Можно вести, не отпуская, или перетащить плитку отсюда. Повторное касание снимает.')
         : 'Выбери плитку и нажимай на стену. Штук сколько угодно, платишь только за рисунок.'}</p>
       <button type="button" class="btn-soft small${tileBrush === 'erase' ? ' active' : ''}" data-act="erase" ${count ? '' : 'disabled'}>Снимать по одной</button>
       <button type="button" class="btn-soft small" data-act="clear" ${count ? '' : 'disabled'}>Снять все (${count})</button>
@@ -11952,9 +12401,7 @@
   }
 
   function getMatchingIngredients(recipe) {
-    if (checkIngredients(recipe.ingredients)) return recipe.ingredients;
-    if (recipe.altIngredients && checkIngredients(recipe.altIngredients)) return recipe.altIngredients;
-    return null;
+    return getRecipeVariants(recipe).find((v) => checkIngredients(v)) || null;
   }
 
   function isMarketItemUnlocked(itemId) {
@@ -12012,12 +12459,41 @@
     }).join(' + ');
   }
 
+  // One dish can be cooked from several sets of products
+  function getRecipeVariants(recipe) {
+    return [recipe.ingredients, recipe.altIngredients, recipe.extraIngredients].filter(Boolean);
+  }
+
+  function isProductOpen(id) {
+    return PLANTS[id] ? isPlantUnlocked(id) : isMarketItemUnlocked(id);
+  }
+
+  // A dish she knows and can really cook with this plant or product
+  function dishUsesProduct(recipe, id) {
+    return getRecipeVariants(recipe).some((v) => v[id] && Object.keys(v).every(isProductOpen));
+  }
+
+  // Every open plant and product has at least one dish from the very first minute; the other recipes come from chests
+  function giveFirstDish(id) {
+    const dishes = Object.values(KITCHEN_RECIPES).filter((r) => dishUsesProduct(r, id));
+    const known = dishes.find((r) => isDishUnlocked(r.id));
+    if (known) return known;
+    const rank = (r) => (r.merchantOnly ? 4 : 0) + (r.forCats ? 2 : 0) + (r.season && !isSeasonActive([].concat(r.season)[0]) ? 1 : 0);
+    const [first] = dishes.sort((x, y) => rank(x) - rank(y) || x.sellCoins - y.sellCoins);
+    if (!first) return null;
+    if (!Array.isArray(state.unlockedDishes)) state.unlockedDishes = [];
+    state.unlockedDishes.push(first.id);
+    return first;
+  }
+
+  function giveFirstDishes() {
+    [...Object.keys(PLANTS), ...Object.keys(MARKET_ITEMS)].filter(isProductOpen).forEach((id) => giveFirstDish(id));
+  }
+
   function isRecipeUnlocked(recipe) {
     if (!recipe) return false;
     const hasIng = (pid) => Boolean(PLANTS[pid] ? isPlantUnlocked(pid) : isMarketItemUnlocked(pid));
-    const okMain = recipe.ingredients && Object.keys(recipe.ingredients).every(hasIng);
-    const okAlt = recipe.altIngredients && Object.keys(recipe.altIngredients).every(hasIng);
-    return Boolean(okMain || okAlt);
+    return getRecipeVariants(recipe).some((v) => Object.keys(v).every(hasIng));
   }
 
   function getUnlockedGuests() {
@@ -12424,7 +12900,8 @@
             : `🧺 В корзинке: ${haveDish} шт.`;
           const canCook = freeCount > 0 && Boolean(getMatchingIngredients(r));
           const effMin = Math.round(getEffectiveCookSec(r) / 60);
-          const ingText = formatIngredientList(r.ingredients) + (r.altIngredients && Object.keys(r.altIngredients).every((pid) => isPlantUnlocked(pid)) ? ` ИЛИ ${formatIngredientList(r.altIngredients)}` : '');
+          const openSets = getRecipeVariants(r).filter((v) => Object.keys(v).every(isProductOpen));
+          const ingText = (openSets.length > 0 ? openSets : [r.ingredients]).map(formatIngredientList).join(' ИЛИ ');
           const masteryBadge = mastery.stars > 0
             ? `<span class="mastery-chip" title="Мастерство: +${Math.round((mastery.coinMult - 1) * 100)}% 🪙${mastery.nextAt ? ` · приготовлено ${mastery.count}, следующая ★ на ${mastery.nextAt}` : ' · Максимум!'}">Мастерство ${mastery.starsText}${mastery.nextAt ? ` ${mastery.count}/${mastery.nextAt}` : ''}</span>`
             : `<span class="tag-chip" title="Приготовь блюдо 20 раз, и получишь ★: +8% монет">Мастерство ${mastery.count}/20</span>`;
@@ -13610,7 +14087,7 @@
         const pickCount = Math.min(2, freeShoppers.length);
         const MARKET_ADULT_HEIGHT = 40;
         const shopperSlots = [
-          { left: 36.5, bottom: 13 },
+          { left: 38, bottom: 13 },
           { left: 62.5, bottom: 13.5 }
         ];
         const chosen = [];
@@ -13671,6 +14148,17 @@
         });
         roomLayerEl.appendChild(spot);
       });
+
+      const master = document.createElement('button');
+      master.type = 'button';
+      master.className = 'market-chess-master';
+      master.setAttribute('aria-label', 'Дедушка Лев: сыграть в шахматы');
+      master.innerHTML = '<span class="market-chess-sign">Сыграем в шахматы?</span><img src="./assets/market/chess-master.webp?v=265" alt="" draggable="false" />';
+      master.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!isArranging()) openChessGame();
+      });
+      roomLayerEl.appendChild(master);
 
       // Clicking the background outside the booklet closes it cleanly
       const activeMeta = STALLS.find((s) => s.key === activeMarketStall);
@@ -14820,10 +15308,9 @@
     if (!requireActiveSession('собрать урожай')) return;
     const doubleChance = (state.upgrades.richSoil || 0) * 0.08;
     const isDouble = Math.random() < doubleChance;
-    const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
-    const shinyChance = 0.03;
-    const isShiny = Math.random() < shinyChance;
-    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getGreenhouseHarvestCoinMult() * (isShiny ? 2 : 1));
+    const isShiny = Math.random() < 0.03;
+    const yieldCount = plant.harvestYield * (isDouble ? 2 : 1) * (isShiny ? 2 : 1);
+    const xpGain = Math.round(plant.xp * getGreenhouseHarvestXpMult());
 
     state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
     state.totalHarvests = (state.totalHarvests || 0) + 1;
@@ -14833,20 +15320,18 @@
     }
     advanceWeeklyGoal('wk_harvest', 1);
     advanceDailyTask('pots');
-    state.coins += coinGain;
-    addEarnedCoinsStat(coinGain);
     state.pots[potIdx] = { plantId: null, progress: 0, readyAt: 0, wilted: false };
-    addXp(plant.xp);
+    addXp(xpGain);
     if (isShiny) SFX.sunburst(); else SFX.harvest();
 
     const spot = getActivePotSpots()[potIdx];
     spawnFx(
       parseFloat(spot.left),
       68,
-      `${isShiny ? '🌟 Сияющий ★! ' : ''}${isDouble ? '✨ ×2! ' : ''}+${yieldCount} ${plant.name} · +${coinGain} 🪙`
+      `${isShiny ? '🌟 Сияющий ★! ' : ''}${isDouble ? '✨ ×2! ' : ''}+${yieldCount} ${plant.name}`
     );
     if (isShiny) {
-      showToast(`🌟 Сияющий урожай ★ «${plant.name}»! +${yieldCount} шт. и ×2 монет (+${coinGain} 🪙)!`);
+      showToast(`🌟 Сияющий урожай ★ «${plant.name}»! Вдвое больше: +${yieldCount} шт.!`);
     }
 
     syncRoomVisitors();
@@ -14974,10 +15459,10 @@
   // One calm period per room: { until, night, walker }
   const catPoseSlots = {};
   // Drawn looking to the left; all other cats look to the right
-  const CAT_LOOKS_LEFT = ['minty', 'noir', 'clover', 'peach', 'zefir', 'miso', 'maple'];
+  const CAT_LOOKS_LEFT = ['minty', 'noir', 'peach', 'zefir', 'miso'];
 
   function catArtUrl(folder, pose) {
-    return `./assets/cats/${folder}/${pose}.webp?v=197`;
+    return `./assets/cats/${folder}/${pose}.webp?v=265`;
   }
 
   // Picture name of a pose in the clothes the cat wears now
@@ -14989,9 +15474,7 @@
 
   function getCatArtRatio(catId, key) {
     const art = CAT_ART[catId] || {};
-    const base = art[key] || art[String(key).split('-').pop()] || art.sit || 1;
-    // Loaf pose fills its frame wider/closer; scale down so loafing solo/duo cats match seated proportions (e.g. Mochi & Bumble)
-    return /(^|-)loaf$/.test(String(key)) ? base * 0.76 : base;
+    return art[key] || art[String(key).split('-').pop()] || art.sit || 1;
   }
 
   function catBrought(name) {
@@ -15024,10 +15507,17 @@
     together: ['sit', 'sit'],
     wash: ['wash', 'loaf'],
     play: ['play', 'loaf'],
-    rest: ['loaf', 'loaf']
+    rest: ['loaf', 'loaf'],
+    groom: ['wash', 'loaf'],
+    pile: ['loaf', 'loaf'],
+    curl: ['sleep', 'sleep'],
+    chin: ['sleep', 'sleep']
   };
+  // Scenes that exist only as one painted picture of two friends
+  const CAT_PAINTED_SCENES = ['groom', 'pile', 'curl', 'chin'];
+  const CAT_NIGHT_SCENES = ['sleep', 'curl', 'chin'];
 
-  function pickCatDuo(ids, night) {
+  function pickCatDuo(ids, night, zone) {
     const free = ids.filter((id) => isCatFreeToAct(id) && (catActs[id]?.pose !== 'walk' || catActs[id].until < Date.now()));
     if (free.length < 2) return null;
     const first = free[Math.floor(Math.random() * free.length)];
@@ -15036,7 +15526,7 @@
     const second = others.includes(friend) && Math.random() < 0.7 ? friend : others[Math.floor(Math.random() * others.length)];
     const painted = CAT_DUOS.find((d) => d.cats.includes(first) && d.cats.includes(second));
     const cats = painted ? painted.cats : [first, second];
-    const kinds = Object.keys(CAT_DUO_SCENES).filter((k) => (night ? k === 'sleep' : true)
+    const kinds = Object.keys(CAT_DUO_SCENES).filter((k) => (!night || CAT_NIGHT_SCENES.includes(k)) && (!CAT_PAINTED_SCENES.includes(k) || getPaintedDuo({ cats, scene: k })) && (k !== 'play' || isYarnRoom(zone))
       && CAT_DUO_SCENES[k].every((pose, i) => hasCatPose(cats[i], pose)));
     if (!kinds.length) return null;
     return { cats, scene: kinds[Math.floor(Math.random() * kinds.length)] };
@@ -15052,7 +15542,7 @@
   function getActiveDuo(zone, visibleIds, now = Date.now()) {
     if (isArranging() || isShopPreviewActive()) return null;
     const duo = catDuoActs[zone];
-    if (!duo) return null;
+    if (!duo || (CAT_PAINTED_SCENES.includes(duo.scene) && !getPaintedDuo(duo))) return null;
     return duo.cats.every((id, i) => visibleIds.includes(id) && isCatFreeToAct(id)
       && !(catActs[id]?.pose === 'walk' && catActs[id].until > now)
       && hasCatPose(id, CAT_DUO_SCENES[duo.scene][i])) ? duo : null;
@@ -15063,78 +15553,142 @@
     const painted = getPaintedDuo(duo);
     if (painted) {
       const ratio = CAT_ART.duos[painted][duo.scene];
-      return `<img class="cat-sprite" style="width:${(ratio * 100).toFixed(1)}%;margin-left:${((1 - ratio) * 50).toFixed(1)}%;animation-delay:${delay}" src="${catArtUrl('duos', `${painted}_${duo.scene}`)}" alt="" draggable="false" />`;
+      return `<img class="cat-sprite" data-pose="${duo.scene}" style="width:${(ratio * 100).toFixed(1)}%;margin-left:${((1 - ratio) * 50).toFixed(1)}%;animation-delay:${delay}" src="${catArtUrl('duos', `${painted}_${duo.scene}`)}" alt="" draggable="false" />`;
     }
     const overlap = 0.14;
     const parts = duo.cats.map((id, i) => {
       const pose = CAT_DUO_SCENES[duo.scene][i];
       const looksLeft = CAT_LOOKS_LEFT.includes(id);
-      return { url: getCatPoseUrl(id, pose), ratio: getCatArtRatio(id, getCatPoseKey(id, pose)), flip: i === 0 ? looksLeft : !looksLeft };
+      return { pose, url: getCatPoseUrl(id, pose), ratio: getCatArtRatio(id, getCatPoseKey(id, pose)), flip: i === 0 ? looksLeft : !looksLeft };
     });
     const total = parts[0].ratio + parts[1].ratio - overlap;
-    return parts.map((p, i) => `<img class="cat-sprite${i ? ' cat-sprite-mate' : ''}" style="width:${(p.ratio * 100).toFixed(1)}%;${i ? 'left' : 'margin-left'}:${((1 - total) * 50 + (i ? (parts[0].ratio - overlap) * 100 : 0)).toFixed(1)}%;${p.flip ? 'scale:-1 1;' : ''}animation-delay:${i ? `calc(${delay} - 1.7s)` : delay}" src="${p.url}" alt="" draggable="false" />`).join('');
+    return parts.map((p, i) => `<img class="cat-sprite${i ? ' cat-sprite-mate' : ''}" data-pose="${p.pose}" style="width:${(p.ratio * 100).toFixed(1)}%;${i ? 'left' : 'margin-left'}:${((1 - total) * 50 + (i ? (parts[0].ratio - overlap) * 100 : 0)).toFixed(1)}%;${p.flip ? 'scale:-1 1;' : ''}animation-delay:${i ? `calc(${delay} - 1.7s)` : delay}" src="${p.url}" alt="" draggable="false" />`).join('');
   }
 
-  function pickCatPose(catId) {
-    const plan = CAT_POSE_PLAN.filter((p) => hasCatPose(catId, p.pose === 'walk' ? 'walk1' : p.pose));
+  // The yarn ball stays indoors: no knitting in the garden beds or on the market
+  function isYarnRoom(zone) {
+    return zone !== 'ogorod' && zone !== 'market';
+  }
+
+  function pickCatPose(catId, zone) {
+    const plan = CAT_POSE_PLAN.filter((p) => (p.pose !== 'play' || isYarnRoom(zone)) && hasCatPose(catId, p.pose === 'walk' ? 'walk1' : p.pose));
     let roll = Math.random() * plan.reduce((sum, p) => sum + p.weight, 0);
     const chosen = plan.find((p) => { roll -= p.weight; return roll <= 0; }) || plan[0];
     return { pose: chosen.pose };
   }
 
-  // A short stroll along the floor and back to the cat's own place
-  function startCatWalk(spotEl, catId) {
-    const wrap = spotEl.querySelector('.cat-sprite-wrap');
-    const img = spotEl.querySelector('.cat-sprite');
+  const waitMs = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const catLastWalk = {};
+
+  // Which way and how far a cat can stroll from its place
+  function getCatTrip(spotEl, span) {
     const stage = sceneStageEl?.offsetWidth || 0;
-    if (!wrap || !img || !stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     const left = parseFloat(spotEl.style.left) || 50;
     const bottom = parseFloat(spotEl.style.bottom) || 12;
-    if (bottom > 17.5) return false;
-    const goRight = left < 20 || (left < 80 && Math.random() < 0.5);
+    if (!stage || bottom > 17.5 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+    const edit = state.roomTransforms?.[spotEl.dataset.editZone]?.[spotEl.dataset.editKey];
+    const goRight = left < 24 || (left < 76 && Math.random() < 0.5);
+    return { px: (span / 100) * stage * (goRight ? 1 : -1), mirrored: Boolean(edit?.flipX), scale: Math.abs(edit?.scale || 1) };
+  }
+
+  // One leg of a stroll: the cats turn to the goal and step until they are there
+  async function walkCatLeg(wrap, walkers, trip, toPx, legMs, stepMs) {
+    const right = toPx > trip.at;
+    trip.at = toPx;
+    wrap.style.transition = `transform ${legMs}ms linear`;
+    wrap.style.transform = `translateX(${(trip.mirrored ? -toPx : toPx) / trip.scale}px)`;
+    const until = performance.now() + legMs;
+    while (performance.now() < until && wrap.isConnected) {
+      trip.step = trip.step === 1 ? 2 : 1;
+      walkers.forEach((w, i) => {
+        w.img.style.scale = right !== trip.mirrored ? '1 1' : '-1 1';
+        w.show(`walk${i ? 3 - trip.step : trip.step}`);
+      });
+      await waitMs(Math.min(stepMs, Math.max(20, until - performance.now())));
+    }
+  }
+
+  // A short stroll along the floor and back to the cat's own place
+  async function startCatWalk(spotEl, catId) {
+    const wrap = spotEl.querySelector('.cat-sprite-wrap');
+    const img = spotEl.querySelector('.cat-sprite');
     const span = 9 + Math.random() * 9;
-    const px = (span / 100) * stage * (goRight ? 1 : -1);
+    const trip = wrap && img ? getCatTrip(spotEl, span) : null;
+    if (!trip) return;
     const legMs = Math.round(span * 420);
-    const mirrored = Boolean(state.roomTransforms?.[spotEl.dataset.editZone]?.[spotEl.dataset.editKey]?.flipX);
-    const scale = Math.abs(state.roomTransforms?.[spotEl.dataset.editZone]?.[spotEl.dataset.editKey]?.scale || 1);
-    catActs[catId] = { pose: 'walk', until: Date.now() + legMs * 2 + 1600 };
+    const before = catActs[catId]?.pose || 'sit';
+    trip.at = 0;
+    catActs[catId] = { pose: 'walk', until: Date.now() + legMs * 2 + 2400 };
     spotEl.classList.add('cat-walking');
-    let step = 0;
-    const face = (right) => { img.style.scale = right !== mirrored ? '1 1' : '-1 1'; };
-    const showStep = () => { step = step === 1 ? 2 : 1; setCatSprite(spotEl, catId, `walk${step}`); };
-    const travel = (toPx) => {
-      wrap.style.transition = `transform ${legMs}ms linear`;
-      wrap.style.transform = `translateX(${(mirrored ? -toPx : toPx) / scale}px)`;
-    };
-    showStep();
-    const legs = setInterval(() => {
-      if (!spotEl.isConnected) { clearInterval(legs); return; }
-      if (!spotEl.classList.contains('cat-paused')) showStep();
-    }, 300);
-    face(goRight);
-    requestAnimationFrame(() => travel(px));
-    setTimeout(() => {
-      if (!spotEl.isConnected) return;
-      spotEl.classList.add('cat-paused');
-      setCatSprite(spotEl, catId, 'sit');
-    }, legMs);
-    setTimeout(() => {
-      if (!spotEl.isConnected) return;
-      spotEl.classList.remove('cat-paused');
-      face(!goRight);
-      travel(0);
-    }, legMs + 1200);
-    setTimeout(() => {
-      clearInterval(legs);
-      catActs[catId] = { pose: 'sit' };
-      if (!spotEl.isConnected) return;
-      spotEl.classList.remove('cat-walking');
-      img.style.scale = '';
-      wrap.style.transition = '';
-      wrap.style.transform = '';
-      setCatSprite(spotEl, catId, 'sit');
-    }, legMs * 2 + 1300);
-    return true;
+    const walkers = [{ img, show: (pose) => setCatSprite(spotEl, catId, pose) }];
+    await walkCatLeg(wrap, walkers, trip, trip.px, legMs, 300);
+    walkers[0].show('sit');
+    await waitMs(1300);
+    await walkCatLeg(wrap, walkers, trip, 0, legMs, 300);
+    catActs[catId] = { pose: before };
+    if (!spotEl.isConnected) return;
+    spotEl.classList.remove('cat-walking');
+    img.style.scale = '';
+    wrap.style.transition = '';
+    wrap.style.transform = '';
+    setCatSprite(spotEl, catId, getCatPose(catId));
+  }
+
+  // Two friends leave their cuddle: they stroll together or play tag, then settle back as they were
+  async function startPairWalk(spotEl, ids, isChase) {
+    const wrap = spotEl.querySelector('.cat-sprite-wrap');
+    const span = isChase ? 15 + Math.random() * 6 : 10 + Math.random() * 8;
+    const trip = wrap ? getCatTrip(spotEl, span) : null;
+    if (!trip) return;
+    const zone = spotEl.dataset.editZone;
+    const slot = catPoseSlots[zone];
+    const msPerPx = (span * (isChase ? 190 : 420)) / Math.abs(trip.px);
+    const before = ids.map((id) => catActs[id]?.pose || 'sit');
+    const settled = [...wrap.querySelectorAll('.cat-sprite')];
+    const ratios = ids.map((id) => getCatArtRatio(id, getCatPoseKey(id, 'walk1')));
+    const gap = isChase ? 0.3 : 0.02;
+    const total = ratios[0] + ratios[1] + gap;
+    const centers = [0.5 - total / 2 + ratios[0] / 2, 0.5 + total / 2 - ratios[1] / 2];
+    const walkers = ids.map((id, i) => {
+      const img = document.createElement('img');
+      img.className = `cat-sprite cat-sprite-walker${i ? ' cat-sprite-mate' : ''}`;
+      img.alt = '';
+      img.draggable = false;
+      return {
+        img,
+        show: (pose) => {
+          const ratio = getCatArtRatio(id, getCatPoseKey(id, pose));
+          img.src = getCatPoseUrl(id, pose);
+          img.dataset.pose = pose;
+          img.style.width = `${(ratio * 100).toFixed(1)}%`;
+          img.style.left = `${((centers[i] - ratio / 2) * 100).toFixed(1)}%`;
+        }
+      };
+    });
+    trip.at = 0;
+    const stops = isChase ? [trip.px, trip.px * 0.25, trip.px * 0.8, 0] : [trip.px, 0];
+    const wayPx = stops.reduce((sum, x, i) => sum + Math.abs(x - (stops[i - 1] || 0)), 0);
+    ids.forEach((id) => { catActs[id] = { pose: 'walk', until: Date.now() + wayPx * msPerPx + 3000 }; });
+    spotEl.classList.add('cat-walking');
+    spotEl.classList.toggle('cat-chasing', isChase);
+    wrap.style.height = `${wrap.offsetHeight}px`;
+    walkers.forEach((w) => w.show('walk1'));
+    settled.forEach((el) => el.remove());
+    wrap.append(...walkers.map((w) => w.img));
+    for (const stop of stops) {
+      await walkCatLeg(wrap, walkers, trip, stop, Math.abs(stop - trip.at) * msPerPx, isChase ? 150 : 300);
+      if (!isChase && stop) {
+        walkers.forEach((w) => w.show('sit'));
+        await waitMs(1500);
+      }
+    }
+    ids.forEach((id, i) => { catActs[id] = { pose: before[i] }; });
+    if (!spotEl.isConnected) return;
+    spotEl.classList.remove('cat-walking', 'cat-chasing');
+    walkers.forEach((w) => w.img.remove());
+    wrap.append(...settled);
+    wrap.style.cssText = '';
+    if (catPoseSlots[zone] !== slot) renderCats();
   }
 
   // Kept pictures: a pose already loaded once is shown without waiting
@@ -15161,6 +15715,7 @@
     const show = () => {
       if (img.dataset.wanted !== url) return;
       img.src = url;
+      img.dataset.pose = pose;
       img.style.width = `${(ratio * 100).toFixed(1)}%`;
       img.style.marginLeft = `${((1 - ratio) * 50).toFixed(1)}%`;
     };
@@ -15177,16 +15732,13 @@
     const slot = catPoseSlots[zone];
     const isNewSlot = !slot || slot.until <= now || slot.night !== night;
     if (isNewSlot) {
-      catPoseSlots[zone] = { until: now + CAT_CALM_MS, night, walker: null };
-      catDuoActs[zone] = Math.random() < 0.4 ? pickCatDuo(ids, night) : null;
+      catPoseSlots[zone] = { until: now + CAT_CALM_MS, night, nextWalkAt: now + 6000 + Math.random() * 8000 };
+      catDuoActs[zone] = Math.random() < 0.6 ? pickCatDuo(ids, night, zone) : null;
     }
     ids.forEach((id) => {
       if (isWalking(id) || (!isNewSlot && catActs[id] && catActs[id].pose !== 'walk')) return;
-      let next = pickCatPose(id);
-      if (next.pose === 'walk') {
-        if (isNewSlot && !night && !catPoseSlots[zone].walker && !catDuoActs[zone]?.cats.includes(id)) catPoseSlots[zone].walker = id;
-        next = { pose: 'sit' };
-      }
+      let next = pickCatPose(id, zone);
+      if (next.pose === 'walk') next = { pose: 'sit' };
       catActs[id] = next;
     });
   }
@@ -15199,14 +15751,22 @@
     if (isBusy()) return;
     if (!catPoseSlots[zone] || catPoseSlots[zone].until <= Date.now()) renderCats();
     const slot = catPoseSlots[zone];
-    if (!slot?.walker) return;
-    const walker = slot.walker;
-    slot.walker = null;
-    const el = [...catsLayerEl.querySelectorAll('.cat-spot[data-cat-id]')].find((x) => x.dataset.catId === walker && !x.dataset.duoMate);
-    if (!el || !isCatFreeToAct(walker) || slot.night) return;
+    if (!slot || slot.night || Date.now() < slot.nextWalkAt) return;
+    // The cats move in turn: the next one is who has not walked for the longest time
+    const idsOf = (el) => [el.dataset.catId, el.dataset.duoMate].filter(Boolean);
+    const lastWalk = (el) => Math.min(...idsOf(el).map((id) => catLastWalk[id] || 0));
+    const canWalk = (el) => el.isConnected && idsOf(el).every((id) => isCatFreeToAct(id) && hasCatPose(id, 'walk1'))
+      && (el.dataset.duoMate || !el.classList.contains('cat-sleeping')) && (parseFloat(el.style.bottom) || 12) <= 17.5;
+    const el = [...catsLayerEl.querySelectorAll('.cat-spot[data-cat-id]')].filter(canWalk).sort((a, b) => lastWalk(a) - lastWalk(b))[0];
+    if (!el) return;
+    const ids = idsOf(el);
+    ids.forEach((id) => { catLastWalk[id] = Date.now(); });
+    slot.nextWalkAt = Date.now() + 28000 + Math.random() * 20000;
     // The stroll starts when all its pictures are ready
-    Promise.all(['walk1', 'walk2', 'sit'].map((pose) => loadCatPicture(getCatPoseUrl(walker, pose)).ready)).then(() => {
-      if (el.isConnected && isCatFreeToAct(walker) && !isArranging() && !isShopPreviewActive() && !el.classList.contains('cat-walking')) startCatWalk(el, walker);
+    Promise.all(ids.flatMap((id) => ['walk1', 'walk2', 'sit'].map((pose) => loadCatPicture(getCatPoseUrl(id, pose)).ready))).then(() => {
+      if (!canWalk(el) || isArranging() || isShopPreviewActive() || el.classList.contains('cat-walking')) return;
+      if (ids.length > 1) startPairWalk(el, ids, Math.random() < 0.5);
+      else startCatWalk(el, ids[0]);
     }, () => {});
   }
 
@@ -15231,8 +15791,9 @@
     [...catsLayerEl.children].forEach((el) => {
       const id = el.dataset.catId;
       const keep = !previewCatId && !isArranging() && el.classList.contains('cat-walking')
-        && el.dataset.editZone === zone && el.dataset.editKey === `cat_place_${placeByCat[id]}` && isCatFreeToAct(id);
-      if (keep) strolling.add(id);
+        && el.dataset.editZone === zone && [id, el.dataset.duoMate].filter(Boolean).every((x) => placeByCat[x] && isCatFreeToAct(x))
+        && [id, el.dataset.duoMate].some((x) => x && el.dataset.editKey === `cat_place_${placeByCat[x]}`);
+      if (keep) [id, el.dataset.duoMate].filter(Boolean).forEach((x) => strolling.add(x));
       else el.remove();
     });
     const duo = previewCatId ? null : getActiveDuo(zone, renderList.map((c) => c.id), now);
@@ -15311,7 +15872,7 @@
         const url = ['sit', 'sad', 'sleep'].includes(shownPose)
           ? getCatDisplayImg(cat, accId, { sulking: cState.sulking, sleeping: isNightAsleep })
           : getCatPoseUrl(cat.id, shownPose);
-        spriteHtml = `<img class="cat-sprite" style="width:${(ratio * 100).toFixed(1)}%;margin-left:${((1 - ratio) * 50).toFixed(1)}%;animation-delay:${animDelayStr}" src="${url}" alt="${cat.name}" draggable="false" />`;
+        spriteHtml = `<img class="cat-sprite" data-pose="${shownPose}" style="width:${(ratio * 100).toFixed(1)}%;margin-left:${((1 - ratio) * 50).toFixed(1)}%;animation-delay:${animDelayStr}" src="${url}" alt="${cat.name}" draggable="false" />`;
       }
 
       const giftBadgeHtml = holdsGift
@@ -15845,10 +16406,9 @@
     if (!requireActiveSession('собрать урожай с грядки')) return;
     const doubleChance = (state.upgrades.richSoil || 0) * 0.08;
     const isDouble = Math.random() < doubleChance;
-    const yieldCount = plant.harvestYield * (isDouble ? 2 : 1);
-    const shinyChance = 0.03;
-    const isShiny = Math.random() < shinyChance;
-    const coinGain = Math.round(plant.harvestCoins * getQuizCoinMultiplier() * getOgorodHarvestCoinMult() * (isShiny ? 2 : 1));
+    const isShiny = Math.random() < 0.03;
+    const yieldCount = plant.harvestYield * (isDouble ? 2 : 1) * (isShiny ? 2 : 1);
+    const xpGain = Math.round(plant.xp * getOgorodHarvestXpMult());
 
     state.basket[plant.id] = (state.basket[plant.id] || 0) + yieldCount;
     state.totalHarvests = (state.totalHarvests || 0) + 1;
@@ -15857,21 +16417,19 @@
     if (isShiny) gStats.shinyHarvests = (gStats.shinyHarvests || 0) + 1;
     advanceWeeklyGoal('wk_harvest', 1);
     advanceDailyTask('beds');
-    state.coins += coinGain;
-    addEarnedCoinsStat(coinGain);
     state.gardenBeds[bedIdx] = { plantId: null, progress: 0, readyAt: 0, wilted: false };
-    addXp(plant.xp);
+    addXp(xpGain);
     if (isShiny) SFX.sunburst(); else SFX.harvest();
 
     const bedEl = roomLayerEl?.querySelector(`.garden-bed-slot[data-bed-idx="${bedIdx}"]`);
     spawnFx(
       parseFloat(bedEl?.style.left) || 62,
       100 - (parseFloat(bedEl?.style.bottom) || 30) - 10,
-      `${isShiny ? '🌟 Сияющий ★! ' : ''}${isDouble ? '✨ ×2! ' : ''}+${yieldCount} ${plant.name} · +${coinGain} 🪙`
+      `${isShiny ? '🌟 Сияющий ★! ' : ''}${isDouble ? '✨ ×2! ' : ''}+${yieldCount} ${plant.name}`
     );
     showToast(isShiny
-      ? `🌟 Сияющий урожай ★ с грядки: +${yieldCount} «${plant.name}» и ×2 монет (+${coinGain} 🪙, +${plant.xp} XP)!`
-      : `🥕 Собрано с грядки: +${yieldCount} «${plant.name}», +${coinGain} 🪙 и +${plant.xp} XP!`);
+      ? `🌟 Сияющий урожай ★ с грядки: вдвое больше, +${yieldCount} «${plant.name}» и +${xpGain} XP!`
+      : `🥕 Собрано с грядки: +${yieldCount} «${plant.name}» и +${xpGain} XP!`);
 
     syncRoomVisitors();
     renderHud();
@@ -15906,7 +16464,7 @@
       btn.innerHTML = `
         <img src="${plant.img}" alt="${escapeHtml(plant.name)}" />
         <strong>${escapeHtml(plant.name)}</strong>
-        <span>${plant.seedCost} ☀️ · ${formatGrowHoursOrMins(plant.growSec)} · +${plant.harvestCoins} 🪙</span>
+        <span>${plant.seedCost} ☀️ · ${formatGrowHoursOrMins(plant.growSec)} · ×${plant.harvestYield}</span>
         <span class="seed-stock-badge${stockQty === 0 ? ' is-empty' : ''}">🧺 В запасе: ${stockQty}</span>
         ${plantedBadgesHtml(state.gardenBeds, plant.id)}
       `;
@@ -16449,7 +17007,7 @@
               <button type="button" class="btn-soft small" ${canAfford ? '' : 'disabled'}>
                 В грядку · ${plant.seedCost} ☀️
               </button>
-              <span class="item-desc">×${plant.harvestYield}, +${plant.harvestCoins} 🪙</span>
+              <span class="item-desc">×${plant.harvestYield} шт.</span>
             </div>
           </div>
         `;
@@ -16488,7 +17046,7 @@
               <button type="button" class="btn-soft small" ${canAfford ? '' : 'disabled'}>
                 В горшок · ${plant.seedCost} ☀️
               </button>
-              <span class="item-desc">${Math.round(plant.growSec / 60)} мин · ×${plant.harvestYield}, +${plant.harvestCoins} 🪙</span>
+              <span class="item-desc">${Math.round(plant.growSec / 60)} мин · ×${plant.harvestYield} шт.</span>
             </div>
           </div>
         `;
@@ -17195,6 +17753,16 @@
           </details>
         `;
         drawerBodyEl.appendChild(intro);
+
+        const toSuper = getChestsToSuper();
+        const superCard = document.createElement('div');
+        superCard.className = 'item-card chest-super-card';
+        superCard.innerHTML = `
+          <strong>🎁 ${toSuper === 1 ? 'Следующий сундук с суперпризом!' : `До суперприза: ${toSuper} ${toSuper % 10 === 1 && toSuper !== 11 ? 'сундук' : toSuper % 10 >= 2 && toSuper % 10 <= 4 && (toSuper < 12 || toSuper > 14) ? 'сундука' : 'сундуков'}`}</strong>
+          <span>В каждом 20-м точно лежит что-то новое: мебель, одежда, растение, котик, рецепт, покупатель, продукт или мелодия.</span>
+          <div class="chest-super-bar"><i style="width:${((CHEST_SUPER_EVERY - toSuper) / CHEST_SUPER_EVERY) * 100}%"></i></div>
+        `;
+        drawerBodyEl.appendChild(superCard);
 
         // Spoiler-free "6 rare pools" overview (shows ONLY what the player already unlocked — never hidden totals!)
         const unlockedSeedsCnt = Object.keys(PLANTS).filter((id) => isPlantUnlocked(id)).length;
@@ -20673,6 +21241,7 @@
     if (state.musicOn) syncAudioEngine();
   }
   initTileBrush();
+  giveFirstDishes();
   window.addEventListener('pointerdown', unlockMusicOnce, { once: true });
   window.addEventListener('keydown', unlockMusicOnce, { once: true });
 
@@ -21076,6 +21645,7 @@
         const parsed = JSON.parse(r.result);
         localStorage.setItem(SAVE_KEY, JSON.stringify(parsed));
         state = loadState();
+        giveFirstDishes();
         switchZone(state.currentZone || 'greenhouse');
         renderHud();
         if (activeDrawer) renderDrawerContent();
@@ -21151,7 +21721,7 @@
     }
     if ((e.code === 'Space' || e.code === 'Enter') && chestModalEl && !chestModalEl.hidden && activeChestSession?.phase === 'quiz' && activeChestSession.wrongAnswered) {
       e.preventDefault();
-      dealAnotherChestQuestion();
+      dealAnotherChessPuzzle();
       return;
     }
     if (e.key === 'Escape') {
