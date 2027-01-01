@@ -6188,13 +6188,13 @@
     return Math.min(SIDE_ROOM_MAX, used / 100);
   }
 
-  function getDesktopRoomSize(vw, vh, usedSide) {
+  function getDesktopRoomSize(vw, vh, usedSide, rightSide = usedSide) {
     const { topSafe, botSafe } = getHudInsets(vh);
     // The buttons may cover a narrow strip of the room's own ceiling and floor, there is no furniture in it
     const TOP_LAP = 0.04;
     const BOTTOM_LAP = 0.03;
     const roomH = Math.max(200, (vh - topSafe - botSafe) / (1 - TOP_LAP - BOTTOM_LAP));
-    const w = Math.min(roomH * 16 / 9, vw / (1 + usedSide * 2));
+    const w = Math.min(roomH * 16 / 9, vw / (1 + usedSide + rightSide));
     return { topSafe: topSafe - roomH * TOP_LAP, availH: roomH, w, side: Math.min(SIDE_ROOM_MAX, Math.max(0, (vw - w) / 2 / w)) };
   }
 
@@ -6206,11 +6206,14 @@
     let w, h, left, top;
     let enablePanX = false;
     const room = getPreviewRoom();
-    // Keep the chess table on the wall to the left of the dairy stall and crates.
-    const marketWall = room === 'market' ? 0.22 : 0;
+    // Keep the chess table full-size on the left wall, clear of the dairy stall and crates.
+    const marketWall = room === 'market' ? 0.27 : 0;
+    const marketRight = room === 'market' ? 0.05 : 0;
     const usedSide = Math.max(marketWall, getUsedSideRoom(room));
     sideRoom = SIDE_ROOM_TOUCH;
-    const editShare = 1 + 2 * (isArranging() ? SIDE_ROOM_TOUCH : marketWall);
+    const editShare = isArranging()
+      ? 1 + SIDE_ROOM_TOUCH * 2
+      : (room === 'market' ? 1 + marketWall + marketRight : 1);
 
     if (deviceMode === 'phone') {
       if (isPortrait) {
@@ -6278,12 +6281,15 @@
       top = topSafe + (availH - h) * 0.5;
     } else {
       // The whole room fits between the top and the bottom buttons
-      const size = getDesktopRoomSize(vw, vh, usedSide);
+      const rightSide = room === 'market' ? Math.max(getUsedSideRoom(room), marketRight) : usedSide;
+      const size = getDesktopRoomSize(vw, vh, usedSide, rightSide);
       const { topSafe, availH } = size;
       sideRoom = size.side;
       w = size.w;
       h = w / imgRatio;
-      left = (vw - w) * 0.5;
+      left = room === 'market'
+        ? Math.min(vw - w * (1 + rightSide), Math.max(w * marketWall, (vw - w) * 0.5))
+        : (vw - w) * 0.5;
       top = topSafe + (availH - h) * 0.5;
     }
 
