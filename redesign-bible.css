@@ -6023,7 +6023,7 @@ body:not(.device-phone) .conservatory-viewport:not(.pan-x-enabled) .layout-float
 .chest-super-bar { height: 10px; border-radius: 6px; background: #f3e3d3; overflow: hidden; }
 .chest-super-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #e9a6b1, #b98fd0); }
 /* The chess master on the market */
-.market-chess-master { position: absolute; left: 27%; bottom: 8.5%; width: 14.5%; transform: translateX(-50%); z-index: 10; padding: 0; border: 0; background: none; cursor: pointer; }
+.market-chess-master { position: absolute; left: 13%; bottom: 2%; width: 22%; transform: translateX(-50%); z-index: 10; padding: 0; border: 0; background: none; cursor: pointer; }
 .market-chess-master img { display: block; width: 100%; height: auto; filter: var(--scene-light-filter); }
 .market-chess-sign { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); white-space: nowrap; padding: 4px 12px; border-radius: 999px; background: #fffaf0; border: 2px solid var(--line-cocoa); color: #5b4232; font-size: 13px; font-weight: 700; }
 .chess-game-card.chest-modal-card { max-width: 560px !important; max-height: calc(100dvh - 20px) !important; }
