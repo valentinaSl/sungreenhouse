@@ -527,6 +527,9 @@
   function isCatMissingTreat(cState, now = Date.now()) {
     return Boolean(cState && cState.permanent && !cState.sulking && cState.lastTreatAt && now - cState.lastTreatAt >= CAT_MISS_TREAT_MS);
   }
+  function isCatSad(cState, now = Date.now()) {
+    return Boolean(cState && (cState.sulking || isCatMissingTreat(cState, now)));
+  }
   const CAT_TREAT_COST_QTY = 1;                 // Нужно 1 штука урожая для угощения кота
 
   // Village Market Ingredients (starter + chest-unlockable; stored in state.basket so Kitchen works seamlessly!)
@@ -1942,10 +1945,27 @@
   const MAX_CATS_PER_ROOM = 4;
   const MAX_FAV_CATS = 4;
   const CAT_GARDEN_ROOM = 'garden';
-  // Cats that are not tamed yet drop in by themselves, but not every time and not on a schedule
+  // Cats that are not tamed yet drop in occasionally and leave cleanly when their visit ends
   const CAT_VISIT_ZONES = ['market', 'ogorod', 'cafe', 'greenhouse'];
-  const CAT_VISIT_CHANCE = 0.6;
-  const CAT_VISITORS_PER_ROOM = 2;
+  const CAT_VISIT_CHANCE = 0.35;
+  const CAT_VISITORS_PER_ROOM = 1;
+  const CAT_MAX_ACTIVE_VISITORS = 2;
+  const CAT_MAX_VISIT_STAY_MS = 60 * 60 * 1000;
+  const CAT_VISIT_STAY_MIN = 12;
+  const CAT_VISIT_STAY_MAX = 22;
+  const CAT_VISIT_COOLDOWN_MIN = 90;
+  const CAT_VISIT_COOLDOWN_MAX = 180;
+  const CAT_VISIT_FIRST_MIN = 30;
+  const CAT_VISIT_FIRST_MAX = 90;
+  function randomVisitCooldownMs() {
+    return (CAT_VISIT_COOLDOWN_MIN + Math.random() * (CAT_VISIT_COOLDOWN_MAX - CAT_VISIT_COOLDOWN_MIN)) * 60 * 1000;
+  }
+  function setCatVisitStay(cState, stayMinutes, now = Date.now()) {
+    if (!cState || cState.permanent) return;
+    const nextUntil = Math.max(cState.presentUntil || 0, now + stayMinutes * 60 * 1000);
+    cState.presentUntil = Math.min(nextUntil, now + CAT_MAX_VISIT_STAY_MS);
+    cState.nextVisitAt = Math.max(cState.nextVisitAt || 0, cState.presentUntil + randomVisitCooldownMs());
+  }
   const CAT_ROTATE_MIN_MS = 10 * 60 * 1000;
   const CAT_ROTATE_MAX_MS = 15 * 60 * 1000;
   // Poses and trips between rooms change at most once in this time
@@ -4016,8 +4036,13 @@
           acc[id] = { sulking: false, ...base.cats[id], ...(parsed.cats?.[id] || parsed.catsCopy?.[id] || {}) };
           const visitsMarket = acc[id].room === 'market' && !acc[id].permanent;
           if (!CAT_ZONE_IDS.includes(acc[id].room) && !visitsMarket) acc[id].room = 'greenhouse';
+          const nowLoad = Date.now();
           // The 3-day treat clock starts now for cats that never had a treat
-          if (acc[id].permanent && !acc[id].lastTreatAt) acc[id].lastTreatAt = Date.now();
+          if (acc[id].permanent && !acc[id].lastTreatAt) acc[id].lastTreatAt = nowLoad;
+          // Old saves stacked +60m per treat; keep active untamed visits within the 60m cap
+          if (!acc[id].permanent && acc[id].presentUntil > nowLoad + CAT_MAX_VISIT_STAY_MS) {
+            acc[id].presentUntil = nowLoad + CAT_MAX_VISIT_STAY_MS;
+          }
           return acc;
         }, {}),
         // Cats that came out of a chest whose opening was cut short (no record in the save): their reveal is still owed
@@ -9188,7 +9213,7 @@
         const cat = reward.item;
         if (!state.unlockedCats.includes(cat.id)) state.unlockedCats.push(cat.id);
         recordSurpriseKind('cat');
-        state.cats[cat.id].presentUntil = Math.max(now, state.cats[cat.id].presentUntil || 0) + 45 * 60 * 1000;
+        setCatVisitStay(state.cats[cat.id], 45, now);
         if (window.ConservatoryMusic && state.musicOn && typeof window.ConservatoryMusic.playCatArrival === 'function') {
           window.ConservatoryMusic.playCatArrival();
         }
@@ -12184,17 +12209,31 @@
     const minutes = (from, to) => (from + Math.random() * (to - from)) * 60 * 1000;
     let arrived = false;
     let planned = false;
+    let activeVisitors = Object.keys(CATS).filter((id) => {
+      const c = state.cats[id];
+      return c && !c.permanent && isCatUnlocked(id) && isCatPresent(id, now);
+    }).length;
     Object.keys(CATS).forEach((id) => {
       const cState = state.cats[id];
       if (!cState || cState.permanent || cState.sulking || !isCatUnlocked(id) || isCatPresent(id, now)) return;
       if (!cState.nextVisitAt) {
-        cState.nextVisitAt = now + minutes(2, 20);
+        cState.nextVisitAt = now + minutes(CAT_VISIT_FIRST_MIN, CAT_VISIT_FIRST_MAX);
+        planned = true;
+        return;
+      }
+      if (cState.presentUntil > 0 && cState.nextVisitAt <= cState.presentUntil) {
+        cState.nextVisitAt = Math.max(now, cState.presentUntil) + randomVisitCooldownMs();
         planned = true;
         return;
       }
       if (now < cState.nextVisitAt) return;
+      if (activeVisitors >= CAT_MAX_ACTIVE_VISITORS) {
+        cState.nextVisitAt = now + randomVisitCooldownMs();
+        planned = true;
+        return;
+      }
       planned = true;
-      cState.nextVisitAt = now + minutes(30, 90);
+      cState.nextVisitAt = now + randomVisitCooldownMs();
       if (Math.random() >= CAT_VISIT_CHANCE) return;
       const zones = CAT_VISIT_ZONES.filter((z) => {
         if (z === 'market' && isNightShiftMode()) return false;
@@ -12203,8 +12242,9 @@
       });
       if (zones.length === 0) return;
       cState.room = zones[Math.floor(Math.random() * zones.length)];
-      cState.presentUntil = now + minutes(15, 30);
-      cState.nextVisitAt = cState.presentUntil + minutes(30, 90);
+      cState.presentUntil = now + minutes(CAT_VISIT_STAY_MIN, CAT_VISIT_STAY_MAX);
+      cState.nextVisitAt = cState.presentUntil + randomVisitCooldownMs();
+      activeVisitors += 1;
       arrived = true;
     });
     // The tick redraws the current room by itself when its cats change
@@ -12943,7 +12983,8 @@
                 ${masteryBadge}
                 ${isDod ? '<span class="dod-chip">📌 Блюдо дня +20%</span>' : ''}
                 ${haveMp > 0 ? `<span class="masterpiece-chip">🌟 шедевров: ${haveMp}</span>` : ''}
-                <span class="tag-chip ${r.forCats ? '' : 'veg'}">${r.forCats ? 'Для котов 🐱' : `⏱ ${effMin}м`}</span>
+                <span class="tag-chip veg cook-time">⏱ ${effMin} мин</span>
+                ${r.forCats ? '<span class="tag-chip">Для котов 🐱</span>' : ''}
                 <span class="tag-chip dish-stock-chip${haveDish > 0 ? ' has-stock' : ''}">${stockLabel}</span>
               </div>
               <div class="item-desc"><strong>Нужно:</strong> ${ingText}</div>
@@ -13001,7 +13042,7 @@
     }
 
     // MODE 3: Full 3-Step Interactive Cooking Minigame ("Поле готовки")
-    cookingModalTitleEl.innerHTML = `Готовим: ${r.name} ${getDishPriceChip(r)}`;
+    cookingModalTitleEl.innerHTML = `Готовим: ${r.name} ${getDishPriceChip(r)} <span class="tag-chip veg cook-time">⏱ ${Math.round(getEffectiveCookSec(r) / 60)} мин</span>`;
     const stepBar = document.createElement('div');
     stepBar.className = 'cook-step-bar';
     const stepsMeta = [
@@ -15516,16 +15557,18 @@
   }
 
   function getCatPoseUrl(catId, pose) {
+    if (pose === 'sad') return getCatDisplayImg(CATS[catId], state.catAccessories?.[catId], { sulking: true });
     return pose === 'sit' ? getCatDisplayImg(CATS[catId], state.catAccessories?.[catId]) : catArtUrl(catId, getCatPoseKey(catId, pose));
   }
 
-  function isCatFreeToAct(catId) {
+  function isCatFreeToAct(catId, now = Date.now()) {
     const cState = state.cats[catId];
-    return Boolean(cState) && !cState.sulking && state.catGifts?.pending?.catId !== catId;
+    return Boolean(cState) && !isCatSad(cState, now) && state.catGifts?.pending?.catId !== catId;
   }
 
   function getCatPose(catId) {
     if (isArranging() || isShopPreviewActive()) return 'sit';
+    if (isCatSad(state.cats[catId])) return 'sad';
     const act = catActs[catId];
     if (!act || act.pose === 'walk') return 'sit';
     return isCatFreeToAct(catId) && hasCatPose(catId, act.pose) ? act.pose : 'sit';
@@ -15657,6 +15700,10 @@
     await walkCatLeg(wrap, walkers, trip, 0, legMs, 300);
     catActs[catId] = { pose: before };
     if (!spotEl.isConnected) return;
+    if (isCatSad(state.cats[catId])) {
+      renderCats();
+      return;
+    }
     spotEl.classList.remove('cat-walking');
     img.style.scale = '';
     wrap.style.transition = '';
@@ -15714,6 +15761,10 @@
     }
     ids.forEach((id, i) => { catActs[id] = { pose: before[i] }; });
     if (!spotEl.isConnected) return;
+    if (ids.some((id) => isCatSad(state.cats[id]))) {
+      renderCats();
+      return;
+    }
     spotEl.classList.remove('cat-walking', 'cat-chasing');
     walkers.forEach((w) => w.img.remove());
     wrap.append(...settled);
@@ -15766,6 +15817,10 @@
       catDuoActs[zone] = Math.random() < 0.6 ? pickCatDuo(ids, night, zone) : null;
     }
     ids.forEach((id) => {
+      if (isCatSad(state.cats[id], now)) {
+        catActs[id] = { pose: 'sad' };
+        return;
+      }
       if (isWalking(id) || (!isNewSlot && catActs[id] && catActs[id].pose !== 'walk')) return;
       let next = pickCatPose(id, zone);
       if (next.pose === 'walk') next = { pose: 'sit' };
@@ -16139,7 +16194,7 @@
       }
     }
     const stayMinutes = 60;
-    cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
+    setCatVisitStay(cState, stayMinutes, now);
     if (!cState.sulking) summonCatToRoom(catId, state.currentZone, { silent: true });
     openTreatCatId = null;
     addXp(20);
@@ -16213,7 +16268,7 @@
       }
     }
     const stayMinutes = 60;
-    cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
+    setCatVisitStay(cState, stayMinutes, now);
     if (!cState.sulking) summonCatToRoom(catId, state.currentZone, { silent: true });
     openTreatCatId = null;
     addXp(Math.max(16, Math.round(trustGain * 1.1)));
@@ -16316,7 +16371,7 @@
     }
 
     const stayMinutes = eff.stayMin;
-    cState.presentUntil = Math.max(now, cState.presentUntil || 0) + stayMinutes * 60 * 1000;
+    setCatVisitStay(cState, stayMinutes, now);
     summonCatToRoom(catId, state.currentZone, { silent: true });
     openTreatCatId = null;
 
@@ -21012,8 +21067,11 @@
         needCatRerender = true;
       } else if (shouldShow && el && !isPreviewedHere) {
         const cState = state.cats[id];
+        if (el.classList.contains('cat-sulking') !== isCatSad(cState, now)) {
+          needCatRerender = true;
+        }
         const tag = el.querySelector('.cat-tag');
-        if (tag && !cState.permanent) {
+        if (tag && !cState.permanent && !isCatSad(cState, now)) {
           tag.textContent = `${CATS[id].name} · ${formatDuration(cState.presentUntil - now)}`;
         }
       }
@@ -21021,6 +21079,7 @@
     if (needCatRerender) {
       renderCats(displayZone);
       renderZoneTabs();
+      if (activeDrawer === 'cats') renderDrawerContent();
     }
   }
 
