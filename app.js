@@ -8614,10 +8614,10 @@
 
   // ===== A game with the chess master on the market: the engine runs in the browser, loads only when asked =====
   const CHESS_LEVELS = [
-    { id: 'easy', name: 'Лёгкий', depth: 1, slip: 0.45 },
-    { id: 'friend', name: 'Средний', depth: 3, slip: 0.18 },
-    { id: 'strong', name: 'Сильный', depth: 7, slip: 0.03 },
-    { id: 'master', name: 'Мастер', depth: 13, slip: 0 }
+    { id: 'easy',   name: 'Лёгкий',  depth: 1,  skill: 0,  elo: 0,    slip: 0.45, slipPool: 8, blunder: 0.25, hint: 'Расслабленная игра — можно спокойно думать и ловить зевки (~600)' },
+    { id: 'friend', name: 'Средний', depth: 3,  skill: 2,  elo: 0,    slip: 0.40, slipPool: 6, blunder: 0.08, hint: 'Честная любительская партия, иногда ошибается (~1000)' },
+    { id: 'strong', name: 'Сильный', depth: 6,  skill: 8,  elo: 1450, slip: 0.10, slipPool: 4, blunder: 0,    hint: 'Крепкий клубный игрок без грубых зевков (~1450)' },
+    { id: 'master', name: 'Мастер',  depth: 13, skill: 20, elo: 0,    slip: 0,    slipPool: 1, blunder: 0,    hint: 'Полная сила Stockfish 19 — без пощады!' }
   ];
   const CHESS_ENGINE_URL = './assets/chess/engine/stockfish-19-lite-single.js';
   let ChessRules = null;
@@ -8634,7 +8634,8 @@
     const worker = new Worker(CHESS_ENGINE_URL);
     const engine = { worker, queue: Promise.resolve() };
     // One search at a time; resolves with the list of moves, the best first
-    engine.search = (fen, depth, lines) => {
+    // Always resets Skill Level and UCI_LimitStrength so hints/master stay at full strength after easy games
+    engine.search = (fen, depth, lines, opts = {}) => {
       const run = () => new Promise((resolve, reject) => {
         const found = [];
         const timer = setTimeout(() => finish(() => reject(new Error('engine timeout'))), 30000);
@@ -8652,6 +8653,11 @@
           const best = line.match(/^bestmove (\S+)/);
           if (best) finish(() => resolve(found.filter(Boolean).length > 0 ? found.filter(Boolean) : [best[1]]));
         };
+        const useElo = Boolean(opts.elo && opts.elo >= 1320);
+        const skill = Number.isFinite(opts.skill) ? Math.max(0, Math.min(20, Math.round(opts.skill))) : 20;
+        worker.postMessage(`setoption name UCI_LimitStrength value ${useElo ? 'true' : 'false'}`);
+        if (useElo) worker.postMessage(`setoption name UCI_Elo value ${Math.min(3190, Math.round(opts.elo))}`);
+        worker.postMessage(`setoption name Skill Level value ${skill}`);
         worker.postMessage(`setoption name MultiPV value ${lines}`);
         worker.postMessage(`position fen ${fen}`);
         worker.postMessage(`go depth ${depth}`);
@@ -8726,13 +8732,27 @@
     play.thinking = true;
     renderChessGame();
     try {
-      const slips = Math.random() < level.slip;
-      const [moves] = await Promise.all([
-        startChessEngine().search(play.chess.fen(), level.depth, slips ? 5 : 1),
-        new Promise((resolve) => setTimeout(resolve, 600))
-      ]);
-      if (chessPlay !== play || play.turn !== turn) return;
-      applyChessMove(slips ? moves[Math.floor(Math.random() * moves.length)] : moves[0]);
+      const legalMoves = play.chess.moves({ verbose: true });
+      const roll = Math.random();
+      let chosen = null;
+      if (legalMoves.length > 0 && roll < (level.blunder || 0)) {
+        // Honest human blunder / casual move on lower levels (Stockfish 19 even at Skill 0 rarely blunders)
+        await new Promise((resolve) => setTimeout(resolve, 650));
+        if (chessPlay !== play || play.turn !== turn) return;
+        const m = legalMoves[Math.floor(Math.random() * legalMoves.length)];
+        chosen = `${m.from}${m.to}${m.promotion || ''}`;
+      } else {
+        const slips = roll < (level.blunder || 0) + (level.slip || 0);
+        const pool = slips ? Math.max(2, level.slipPool || 5) : 1;
+        const [moves] = await Promise.all([
+          startChessEngine().search(play.chess.fen(), level.depth, pool, { skill: level.skill, elo: level.elo }),
+          new Promise((resolve) => setTimeout(resolve, 600))
+        ]);
+        if (chessPlay !== play || play.turn !== turn) return;
+        const pickFrom = slips && moves.length > 1 ? moves.slice(1) : moves;
+        chosen = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+      }
+      applyChessMove(chosen);
     } catch (err) {
       console.error('Chess engine', err);
       stopChessEngine();
@@ -8972,10 +8992,12 @@
     if (!game || !chess) {
       const pick = chessPlay.setup || (chessPlay.setup = { level: 'easy', color: 'w' });
       const row = (key, list) => `<div class="chess-game-row">${list.map(([id, name]) => `<button type="button" class="btn-soft small ${pick[key] === id ? 'is-on' : ''}" data-${key}="${id}">${name}</button>`).join('')}</div>`;
+      const activeLvl = CHESS_LEVELS.find((l) => l.id === pick.level) || CHESS_LEVELS[0];
       inner.innerHTML = `
         ${head('Садись, сыграем партию!')}
         <p class="chess-game-label">Как сильно мне играть?</p>
         ${row('level', CHESS_LEVELS.map((l) => [l.id, l.name]))}
+        <p class="chess-game-status" style="font-size:12.5px;font-weight:600;margin:2px 0 6px;opacity:0.85">${escapeHtml(activeLvl.hint || '')}</p>
         <p class="chess-game-label">Твои фигуры</p>
         ${row('color', [['w', 'Белые'], ['b', 'Чёрные'], ['r', 'Случайно']])}
         <div class="chess-game-row"><button type="button" class="btn-primary" id="chessStartBtn">Играть</button>${state.chessArchive?.length ? '<button type="button" class="btn-soft small" id="chessListBtn">Мои партии</button>' : ''}</div>`;
