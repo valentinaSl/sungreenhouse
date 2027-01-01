@@ -6023,11 +6023,31 @@ body:not(.device-phone) .conservatory-viewport:not(.pan-x-enabled) .layout-float
 .chest-super-bar { height: 10px; border-radius: 6px; background: #f3e3d3; overflow: hidden; }
 .chest-super-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #e9a6b1, #b98fd0); }
 /* The chess master on the market */
-.market-chess-master { position: absolute; left: 13%; bottom: 2%; width: 22%; transform: translateX(-50%); z-index: 10; padding: 0; border: 0; background: none; cursor: pointer; }
-.market-chess-master img { display: block; width: 100%; height: auto; filter: var(--scene-light-filter); }
-.market-chess-sign { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); white-space: nowrap; padding: 4px 12px; border-radius: 999px; background: #fffaf0; border: 2px solid var(--line-cocoa); color: #5b4232; font-size: 13px; font-weight: 700; }
+.market-chess-master {
+  position: absolute;
+  left: calc(1% - var(--market-wall, 0px));
+  bottom: 2%;
+  width: 22%;
+  z-index: 15;
+  pointer-events: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+/* Leave the transparent corner above the chessboard to the dairy stall. */
+.market-chess-master img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: auto;
+  clip-path: polygon(0 0, 72% 0, 72% 39%, 100% 39%, 100% 100%, 0 100%);
+  filter: var(--scene-light-filter);
+}
+.market-chess-sign { pointer-events: auto; position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); width: max-content; max-width: 100%; box-sizing: border-box; padding: 4px 12px; border-radius: 999px; background: #fffaf0; border: 2px solid var(--line-cocoa); color: #5b4232; font-size: 13px; font-weight: 700; }
 .chess-game-card.chest-modal-card { max-width: 560px !important; max-height: calc(100dvh - 20px) !important; }
 .chess-game-card .chess-board { width: min(100%, 470px, calc(100dvh - 270px)); margin: 8px auto; }
+.chess-game-card .chest-modal-close-x { z-index: 1; }
 .chess-game-card .chess-chest-head img { width: 62px; height: 72px; object-fit: contain; flex: none; }
 .chess-game-status { min-height: 22px; text-align: center; font-size: 14.5px; font-weight: 700; color: #6b4b36; }
 .chess-game-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }

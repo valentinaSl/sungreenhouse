@@ -6180,15 +6180,19 @@
     const isPortrait = vh > vw;
     let w, h, left, top;
     let enablePanX = false;
-    const usedSide = getUsedSideRoom(getPreviewRoom());
+    const room = getPreviewRoom();
+    // Keep the chess table on the wall to the left of the dairy stall.
+    const marketWall = room === 'market' ? 0.145 : 0;
+    const usedSide = Math.max(marketWall, getUsedSideRoom(room));
     sideRoom = SIDE_ROOM_TOUCH;
-    const editShare = isArranging() ? 1 + SIDE_ROOM_TOUCH * 2 : 1;
+    const editShare = 1 + 2 * (isArranging() ? SIDE_ROOM_TOUCH : marketWall);
 
     if (deviceMode === 'phone') {
       if (isPortrait) {
         const isLayoutOpen = isArranging();
         const topSafe = 94;
-        const botSafe = isLayoutOpen ? Math.round(vh * 0.42) + 8 : 114;
+        const dockSpace = marketWall ? Math.max(114, getHudInsets(vh).botSafe) : 114;
+        const botSafe = isLayoutOpen ? Math.round(vh * 0.42) + 8 : dockSpace;
         const availH = Math.max(220, vh - topSafe - botSafe);
         h = availH;
         w = Math.max(vw, Math.round(h * imgRatio));
@@ -6259,16 +6263,18 @@
     }
 
     // Touch screens: the side walls are reached by a swipe, when something stands there or can be put there
+    const touchSide = marketWall || Math.max(usedSide, SIDE_ROOM_TOUCH);
     const sidePan = deviceMode !== 'desktop' && (usedSide > 0 || (enablePanX && isArranging()))
-      && w * (1 + Math.max(usedSide, SIDE_ROOM_TOUCH) * 2) > vw + 6;
+      && w * (1 + touchSide * 2) > vw + 6;
     // The style, not offsetLeft: the room slides to its new place with a transition
     const wasLeft = parseInt(sceneStageEl.style.left, 10) || 0;
     const wasScroll = viewportEl.scrollLeft;
     if (sidePan) {
       if (!enablePanX) centerPan = centerPan || !viewportEl.classList.contains('pan-x-enabled');
       enablePanX = true;
-      left = w * STAGE_BLEED;
+      left = w * (marketWall || STAGE_BLEED);
     }
+    if (marketWall) sceneStageEl.style.setProperty('--market-wall', Math.min(left, w * 0.32) + 'px');
     viewportEl.classList.toggle('side-room-pan', sidePan);
     sceneStageEl.style.setProperty('--side-room', `${(-sideRoom * 100).toFixed(2)}%`);
     viewportEl.classList.toggle('pan-x-enabled', enablePanX);
@@ -14175,6 +14181,7 @@
       const master = document.createElement('button');
       master.type = 'button';
       master.className = 'market-chess-master';
+      master.disabled = Boolean(activeMarketStall);
       master.setAttribute('aria-label', 'Дедушка Лев: сыграть в шахматы');
       master.innerHTML = '<span class="market-chess-sign">Сыграем в шахматы?</span><img src="./assets/market/chess-master.webp?v=265" alt="" draggable="false" />';
       master.addEventListener('click', (e) => {
